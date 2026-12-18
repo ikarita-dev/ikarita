@@ -48,21 +48,21 @@
     {
       "open": "crate:shop-parse",
       "width": 820,
-      "height": 328,
-      "rowCount": 3,
+      "height": 478,
+      "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 760,
-        "height": 192,
-        "heightNow": 192
+        "height": 342,
+        "heightNow": 342
       },
       "head": {
         "x": 44,
         "y": 148,
         "width": 214.4,
         "height": 28,
-        "text": "crate shop-parse · 3 inside"
+        "text": "crate shop-parse · 4 inside"
       },
       "path": [
         {
@@ -85,7 +85,7 @@
       "contains": "M505.3 64C505.3 95 151.2 95 151.2 126L151.2 142L151.2 148",
       "boxes": [
         {
-          "part": "module:shop-parse::format",
+          "part": "binary:src/bin/repair.rs",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -96,7 +96,7 @@
           "height": 96
         },
         {
-          "part": "module:shop-parse::lexer",
+          "part": "module:shop-parse::format",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -107,13 +107,24 @@
           "height": 96
         },
         {
-          "part": "module:shop-parse::parser",
+          "part": "module:shop-parse::lexer",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
           "x": 546,
           "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:shop-parse::parser",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
           "width": 204,
           "height": 96
         }

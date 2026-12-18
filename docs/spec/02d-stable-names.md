@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the stable names"
 description: "Specifies the stable name of each part: the grammar, the crate key, the modules of a crate with several targets, the Go modules and packages, the data stores, and the error when two parts get the same stable name."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T00:48:17+09:00" }
 ---
 
 This file is the fourth of five files on the model of ikarita v0. It
@@ -75,6 +75,7 @@ folder        = "." / relative-path
 | crate | `crate:<crate key>` | `crate:shop-api`, `crate:xtask@tools/release` |
 | module | `module:<crate key>::<module path>` | `module:shop-api::routes::orders` |
 | module of a later target, when an earlier target has a different module with the same path | `module:<crate key>~<target>::<module path>` | `module:shop-cli~shop-migrate::plan` |
+| binary of a crate with a library (D366): the form `later-name`, the key is the root file | `binary:<root file>` | `binary:src/main.rs`, `binary:src/bin/shop-migrate.rs` |
 | Go module | `go-module:<folder of go.mod>` | `go-module:tools/sync`, `go-module:.` |
 | Go package | `go-package:<folder of the package>` | `go-package:tools/sync/internal/supplier` |
 | data store | `<kind>:<label>`, or `<kind>:<label>@<qualifier>` | `d1:shop-production`, `kv:CACHE@workers/a` |
@@ -92,7 +93,12 @@ names. [The Rust reader: modules](/spec/04b-rust-modules.md) applies it.
    `src/main.rs`. Else it is the first `bin` target in byte order of
    `name`. A crate always has one main target.
 3. A module path is counted from the root file of its target. The root
-   file of a target is not a module; it belongs to the crate. The name of
+   file of a target is not a module. It belongs to the crate, except the
+   root file of a `bin` target of a crate that also has a library target:
+   it is the **binary part** `binary:<root file>` (kind `binary`, label
+   the target name, parent the crate; D366). Two `bin` targets with one
+   root file (Cargo only warns) give one binary part, of the first target
+   in the order of rule 1. The name of
    a target is normally not in a stable name:
    `module:<crate key>::<module path>` (D130).
 4. Inside one target, all `mod` items that give the same module path are

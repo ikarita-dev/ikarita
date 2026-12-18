@@ -4,7 +4,7 @@ title: "ikarita v0 spec — adding a reader and the example repositories"
 description: "Specifies how a contributor adds a reader after v0, and the example repositories that test each reader, each pattern and the core."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T00:53:16+09:00" }
 ---
 
 This file specifies how a contributor adds a reader after v0, and the
@@ -157,7 +157,7 @@ files of `repo/` of each example at the build step that first needs it:
 ## example-shop
 
 The small, complete example. Level 1 has 9 parts and 12 relations; the
-repository has 31 parts, 29 of them code parts, and 5 code parts have no
+repository has 32 parts, 30 of them code parts, and 5 code parts have no
 description. A second example, `example-shop-before`, is the same
 repository at an earlier time; the core and the change view use the pair.
 [The example repository example-shop](/spec/03f-example-shop.md) gives

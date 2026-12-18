@@ -29,14 +29,14 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`crates/reader-rust/src/lookup.rs:12`](../../../../crates/reader-rust/src/lookup.rs#L12)
-- [module `ikarita-reader-rust::code`](code.md) · approximate · `use` line · [`crates/reader-rust/src/lookup.rs:14`](../../../../crates/reader-rust/src/lookup.rs#L14)
+- [module `ikarita-reader-rust::code`](code.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-rust/src/lookup.rs:14`](../../../../crates/reader-rust/src/lookup.rs#L14)
 - [module `ikarita-reader-rust::module_ids`](module_ids.md) · approximate · `use` line · [`crates/reader-rust/src/lookup.rs:15`](../../../../crates/reader-rust/src/lookup.rs#L15)
 
 Indirect: 17 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-rust::uses`](uses.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/uses.rs:16`](../../../../crates/reader-rust/src/uses.rs#L16)
+- [module `ikarita-reader-rust::uses`](uses.md) · approximate · `use` line, and 3 relations of parts inside · [`crates/reader-rust/src/uses.rs:15`](../../../../crates/reader-rust/src/uses.rs#L15)
 
 Indirect: 1 more part, through the parts above.
 
@@ -56,3 +56,23 @@ flowchart TB
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```
+
+## Inside
+
+This part has 1 part inside, 1 related part outside and 1 relation.
+
+```mermaid
+flowchart TB
+  crate__ikarita_reader_rust__code["module code"]:::outside
+  subgraph crate__ikarita_reader_rust__lookup ["module lookup"]
+    crate__ikarita_reader_rust__lookup__constant["module constant"]
+  end
+  crate__ikarita_reader_rust__lookup__constant -.-> crate__ikarita_reader_rust__code
+  classDef outside stroke-dasharray:4 3
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita-reader-rust::lookup::constant`](lookup/constant.md) · The module of a string constant (04c, "Binding names", D363): the module X that the names before the last name of a path name, with its last name N. The walk must not stop early. · uses 1, used by 0

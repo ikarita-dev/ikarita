@@ -53,5 +53,65 @@
         "lines": []
       }
     ]
+  },
+  {
+    "open": "crate:out-desktop",
+    "selected": [
+      {
+        "part": "binary:crates/out-desktop/src/main.rs",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:out-desktop",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:out-lib-and-bin",
+    "selected": [
+      {
+        "part": "binary:crates/out-lib-and-bin/src/main.rs",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:out-lib-and-bin",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:out-worker-and-bin",
+    "selected": [
+      {
+        "part": "binary:crates/out-worker-and-bin/src/main.rs",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:out-worker-and-bin",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:out-worker-and-desktop",
+    "selected": [
+      {
+        "part": "binary:crates/out-worker-and-desktop/src/main.rs",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:out-worker-and-desktop",
+        "boxes": [],
+        "lines": []
+      }
+    ]
   }
 ]

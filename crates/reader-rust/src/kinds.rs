@@ -8,5 +8,8 @@ pub(crate) const CRATE: PartKind = PartKind::new("crate", Role::App, "crate");
 /// A module of a crate.
 pub(crate) const MODULE: PartKind = PartKind::new("module", Role::Inside, "module");
 
+/// The root file of a `bin` target of a crate with a library (D366).
+pub(crate) const BINARY: PartKind = PartKind::new("binary", Role::Inside, "binary");
+
 /// Each kind of the reader.
-pub(crate) const KINDS: &[PartKind] = &[CRATE, MODULE];
+pub(crate) const KINDS: &[PartKind] = &[CRATE, MODULE, BINARY];

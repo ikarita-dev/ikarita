@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: folder, file names and header"
 description: "Specifies the folder docs/ikarita/, the files that the tool writes, overwrites and deletes there, the file name of the page of each part, and the header of each page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T01:01:29+09:00" }
 ---
 
 This file is the first of five files on the committed map: the markdown
@@ -222,6 +222,7 @@ the kinds of a later reader.
 | --- | --- |
 | crate | `crate/` K `.md` |
 | module | the folder of the page of its parent, `/`, [`@` E(target) `/`], E(label) `.md` |
+| later part inside a part whose key is not a path (the Rust `binary`, D366, D369) | the folder of the page of its parent, `/`, kind `-` E(label) `.md`: `crate/tool/binary-tool.md`. A module name has no `-`, so `binary-plan.md` never meets the page `plan.md` of a module `plan`. The core takes the kind from the data and names no kind (D204) |
 | Go module | `go-module/` F(folder) `.md` |
 | Go package | the folder of the page of its Go module, `/`, F(label) `.md` |
 | data store | `data-store/` kind `-` E(label) [`@` F(qualifier)] `.md` |

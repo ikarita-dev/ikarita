@@ -1,9 +1,9 @@
 //! The join by a shared name (07e, D78): each binding fact of the code
 //! becomes zero, one or more facts with `to`, by the candidates of its
-//! name, the top parts that run its code (D136) and their Wrangler
-//! folders.
+//! name, the top parts that run its code (D136), the Wrangler files whose
+//! Worker they are (D361), and else their Wrangler folders.
 
-use std::collections::{BTreeSet, HashMap, VecDeque};
+use std::collections::{BTreeSet, HashMap, HashSet, VecDeque};
 
 use ikarita_model::{
     FactKind, Kind, NotLookedFor, PartFact, SharedName, SharedNameType, StableName, UsesTarget,
@@ -11,14 +11,15 @@ use ikarita_model::{
 
 use crate::merge::Use;
 use crate::run::ReaderFacts;
+use crate::served::Parts;
 
 /// The text of the entry of a binding fact with no candidate (07e).
 pub(crate) const NO_DATA_STORE: &str = "binding names with no data store in a Wrangler file";
 
 /// The facts "uses" after the join, and the entries of `notLookedFor` of
-/// the join.
-pub(crate) fn joined_uses(all: &[ReaderFacts]) -> (Vec<Use>, Vec<NotLookedFor>) {
-    let join = Join::new(all);
+/// the join. `files` are the files of the tree.
+pub(crate) fn joined_uses(all: &[ReaderFacts], files: &[String]) -> (Vec<Use>, Vec<NotLookedFor>) {
+    let join = Join::new(all, files);
     // The top parts that run the code of each top part, and the targets
     // of each top part and name, each computed one time.
     let mut runners: HashMap<&StableName, BTreeSet<&StableName>> = HashMap::new();
@@ -65,10 +66,11 @@ thread_local! {
     static TARGETS_COMPUTED: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
 }
 
-/// One candidate: the part that carries the shared name, and the folder
-/// of its place.
+/// One candidate: the part that carries the shared name, and the file and
+/// the folder of its place.
 struct Candidate<'a> {
     part: &'a StableName,
+    file: &'a str,
     folder: &'a str,
 }
 
@@ -78,6 +80,10 @@ struct Join<'a> {
     candidates: HashMap<(SharedNameType, &'a Kind, &'a str), Vec<Candidate<'a>>>,
     /// The apps that depend on each app by a manifest, directly.
     users: HashMap<&'a StableName, Vec<&'a StableName>>,
+    /// The Wrangler files whose Worker is each top part (D361).
+    workers: HashMap<&'a StableName, BTreeSet<&'a str>>,
+    /// The Wrangler files that have a Worker.
+    with_worker: HashSet<&'a str>,
 }
 
 /// The folder of a path: `.` for a file in the root folder.
@@ -104,7 +110,7 @@ fn depth(folder: &str) -> usize {
 }
 
 impl<'a> Join<'a> {
-    fn new(all: &'a [ReaderFacts]) -> Self {
+    fn new(all: &'a [ReaderFacts], files: &[String]) -> Self {
         let mut parts = HashMap::new();
         let mut candidates: HashMap<_, Vec<Candidate>> = HashMap::new();
         for part in all.iter().flat_map(|facts| &facts.facts.parts) {
@@ -115,6 +121,7 @@ impl<'a> Join<'a> {
                     .or_default()
                     .push(Candidate {
                         part: &part.name,
+                        file: &shared.place.path,
                         folder: folder_of(&shared.place.path),
                     });
             }
@@ -125,10 +132,13 @@ impl<'a> Join<'a> {
                 users.entry(to).or_default().push(&fact.from);
             }
         }
+        let (workers, with_worker) = workers(all, files);
         Join {
             parts,
             candidates,
             users,
+            workers,
+            with_worker,
         }
     }
 
@@ -175,25 +185,86 @@ impl<'a> Join<'a> {
         let Some(candidates) = self.candidates.get(&key) else {
             return BTreeSet::new();
         };
+        // Step 4: the Wrangler files whose Worker is the top part (D361);
+        // for a top part with none, the folder rule over the files with no
+        // Worker.
+        let mut files: BTreeSet<&str> = BTreeSet::new();
         let mut folders: BTreeSet<&str> = BTreeSet::new();
         for runner in runners {
+            if let Some(own) = self.workers.get(runner) {
+                files.extend(own.iter().copied());
+                continue;
+            }
             let Some(own) = self.parts.get(runner).and_then(|part| part.folder.as_ref()) else {
                 continue;
             };
             let deepest = candidates
                 .iter()
+                .filter(|candidate| !self.with_worker.contains(candidate.file))
                 .map(|candidate| candidate.folder)
                 .filter(|folder| at_or_above(folder, own.as_str()))
                 .max_by_key(|folder| depth(folder));
             folders.extend(deepest);
         }
+        // Step 5: the candidates of those files; when there is none, all
+        // candidates (D136).
+        let chosen: BTreeSet<StableName> = candidates
+            .iter()
+            .filter(|candidate| {
+                files.contains(candidate.file)
+                    || (!self.with_worker.contains(candidate.file)
+                        && folders.contains(candidate.folder))
+            })
+            .map(|candidate| candidate.part.clone())
+            .collect();
+        if !chosen.is_empty() {
+            return chosen;
+        }
         candidates
             .iter()
-            .filter(|candidate| folders.is_empty() || folders.contains(candidate.folder))
             .map(|candidate| candidate.part.clone())
             .collect()
     }
 }
 
+/// The Wrangler files of each top part, and the files with a Worker.
+type Workers<'a> = (HashMap<&'a StableName, BTreeSet<&'a str>>, HashSet<&'a str>);
+
+/// The Worker of each Wrangler file (07e, D361): the top part of the part
+/// that owns the `main` of a scope, else of the App above the folder of
+/// `main`, as for a job (D281). A file with no `main`, or whose `main` has
+/// no App above it, has no Worker.
+fn workers<'a>(all: &'a [ReaderFacts], files: &[String]) -> Workers<'a> {
+    let mut workers: HashMap<&StableName, BTreeSet<&str>> = HashMap::new();
+    let mut with_worker = HashSet::new();
+    let mains: Vec<_> = all.iter().flat_map(|facts| &facts.facts.mains).collect();
+    if mains.is_empty() {
+        return (workers, with_worker);
+    }
+    let parts = Parts::new(all);
+    let listed: HashSet<&str> = files.iter().map(String::as_str).collect();
+    for fact in mains {
+        let owner = listed
+            .contains(fact.main.as_str())
+            .then(|| parts.owners.get(fact.main.as_str()).copied())
+            .flatten();
+        let Some(found) = owner.or_else(|| {
+            parts
+                .app_above(folder_of(&fact.main), false)
+                .map(|app| &app.name)
+        }) else {
+            continue;
+        };
+        workers
+            .entry(parts.top(found))
+            .or_default()
+            .insert(fact.file.as_str());
+        with_worker.insert(fact.file.as_str());
+    }
+    (workers, with_worker)
+}
+
+#[cfg(test)]
+mod main_tests;
 #[cfg(test)]
 mod tests;

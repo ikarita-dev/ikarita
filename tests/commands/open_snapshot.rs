@@ -94,8 +94,9 @@ fn the_snapshot_follows_14a() {
         serde_json::json!(["crates/shop-core/src/money.rs"])
     );
     assert!(!page.contains("lib.rs.new"));
-    // Level 1, the parts with parts inside, and the folder `crates/` (20a).
-    assert_eq!(snapshot["levels"].as_array().map(Vec::len), Some(7));
+    // Level 1, the parts with parts inside (with `crate:shop-admin` and its
+    // binary, D366), and the folder `crates/` (20a).
+    assert_eq!(snapshot["levels"].as_array().map(Vec::len), Some(8));
     assert_eq!(snapshot["levels"][0]["open"], Value::Null);
     assert_eq!(snapshot["levels"][0]["data"]["facts"]["parts"], 4);
     assert_eq!(

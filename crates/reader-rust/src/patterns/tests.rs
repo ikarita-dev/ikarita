@@ -19,7 +19,7 @@ pub fn app() -> Router { Router::new().route("/orders", get(list)) }
 #[tool(name = "find")]
 async fn find() {}
 #[event(fetch)]
-async fn fetch() {}
+async fn fetch() { worker::Router::new().get("/stock", stock).run(req, env).await }
 #[derive(Template)]
 #[template(path = "orders.html")]
 struct Orders;

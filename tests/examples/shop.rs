@@ -101,10 +101,8 @@ fn the_rust_reader_gives_the_relations_of_example_shop() {
     assert_eq!(lines, FACTS);
     // Each binding name of example-shop is a string literal.
     assert!(
-        facts
-            .not_looked_for
-            .iter()
-            .all(|entry| entry.text != "binding names that are not a string literal")
+        facts.not_looked_for.iter().all(|entry| entry.text
+            != "binding names that are not a string literal or a string constant")
     );
     // Level 1: each fact on the crates that contain its parts, without
     // the facts inside one crate (03f, "Level 1").

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Wrangler reader: files, parse and fields"
 description: "How the Wrangler reader of ikarita v0 finds the Wrangler files, parses TOML, JSON and JSONC with lines, which keys it reads for each kind of data store, its errors, what it does not read, and its example repositories."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T01:24:07+09:00" }
 ---
 
 This file is the first of two files on the Wrangler reader. The Wrangler
@@ -119,6 +119,7 @@ environment. The key path of a scope is empty for the top level and
 | `durable-object` | `[[durable_objects.bindings]]` | `"durable_objects": { "bindings": [ { … } ] }` | `name` (required, the binding name), `class_name` (required), `script_name` |
 | (the Worker) | `name = "…"` | `"name": "…"` | the name of the Worker |
 | (the served website, from `0.1.0-alpha.5`) | `main`, `assets.directory`, `site.bucket`, `pages_build_output_dir` | the same | one fact `served-folder`: see [The website that a Worker serves](/spec/19d-served-website.md) |
+| (the Worker of the file, from `0.1.0-alpha.11`) | `main` | the same | one `WorkerMainFact` for the top level and for each environment with its own `main`, from the root, with the line of the key; a `main` that leaves the repository gives none. The core joins the file to the App of its `main` ([The core: the join](/spec/07e-core-join.md), D361) |
 | (environments) | `[env.<name>]` | `"env": { "<name>": { … } }` | each key of this table, in the scope `env.<name>.` |
 
 In an environment, the TOML forms are `[[env.<name>.d1_databases]]` and so

@@ -4,7 +4,7 @@ title: "ikarita spec — description templates: the command, the view, ikarita.t
 description: "What 0.1.0-alpha.10 adds so that agents write the missing descriptions: the settings file ikarita.toml, the command ikarita template, the template view of the page, the proposed part, the templates by language, the words of the terminal, the hook, CI, AGENTS.md and the skill before and after a template, the file comment after the imports, and the last line of map. The first of two files on 0.1.0-alpha.10."
 tags: [ikarita, spec, alpha-10]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T02:14:40+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T06:01:47+09:00" }
 ---
 
 This file is the first of two files on `0.1.0-alpha.10`. The owner accepted
@@ -52,7 +52,7 @@ template = "doc"
 languages where a person can choose. Rust and Go have one doc comment
 that their own tools read, so they keep it with each template.
 
-| Template | JavaScript and TypeScript file | Rust module or crate | Go package |
+| Template | JavaScript and TypeScript file | Rust module, binary (D366) or crate | Go package |
 | --- | --- | --- | --- |
 | Doc comment | `/**` + ` * @file {description}` + ` */` | `//! {description}` | `// Package <name> {description}` |
 | Plain comment | `// {description}`, a run of lines | `//! {description}` | `// Package <name> {description}` |

@@ -1,0 +1,504 @@
+{
+  "format": 4,
+  "parts": [
+    {
+      "name": "crate:admin-worker",
+      "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
+      "label": "admin-worker",
+      "parent": null,
+      "outputs": [
+        "worker"
+      ],
+      "description": {
+        "summary": "The Worker of the administrators, deployed from deploy/admin.",
+        "docComment": {
+          "text": "The Worker of the administrators, deployed from deploy/admin.",
+          "place": {
+            "path": "crates/admin-worker/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "worker"
+      ],
+      "entryPoints": [
+        {
+          "interface": "worker",
+          "label": "fetch",
+          "pattern": "worker-event",
+          "place": {
+            "path": "crates/admin-worker/src/lib.rs",
+            "line": 6
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "crates/admin-worker/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/admin-worker/Cargo.toml",
+        "crates/admin-worker/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:app-worker",
+      "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
+      "label": "app-worker",
+      "parent": null,
+      "outputs": [
+        "worker"
+      ],
+      "description": {
+        "summary": "The Worker of the app.",
+        "docComment": {
+          "text": "The Worker of the app.",
+          "place": {
+            "path": "crates/app-worker/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "worker"
+      ],
+      "entryPoints": [
+        {
+          "interface": "worker",
+          "label": "fetch",
+          "pattern": "worker-event",
+          "place": {
+            "path": "crates/app-worker/src/lib.rs",
+            "line": 8
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "crates/app-worker/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/app-worker/Cargo.toml",
+        "crates/app-worker/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:b",
+      "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
+      "label": "b",
+      "parent": null,
+      "outputs": [
+        "worker"
+      ],
+      "description": {
+        "summary": "The Worker b, made from the classic template.",
+        "docComment": {
+          "text": "The Worker b, made from the classic template.",
+          "place": {
+            "path": "crates/b/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "worker"
+      ],
+      "entryPoints": [
+        {
+          "interface": "worker",
+          "label": "fetch",
+          "pattern": "worker-event",
+          "place": {
+            "path": "crates/b/src/lib.rs",
+            "line": 6
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "crates/b/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/b/Cargo.toml",
+        "crates/b/src/lib.rs",
+        "crates/b/wrangler.toml"
+      ]
+    },
+    {
+      "name": "crate:lib",
+      "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
+      "label": "lib",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "The code that only the Worker b uses.",
+        "docComment": {
+          "text": "The code that only the Worker b uses.",
+          "place": {
+            "path": "crates/lib/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "worker"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/lib/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/lib/Cargo.toml",
+        "crates/lib/src/lib.rs"
+      ]
+    },
+    {
+      "name": "d1:admin",
+      "kind": "d1",
+      "role": "data",
+      "form": "plain",
+      "word": "D1 database",
+      "label": "admin",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "binding",
+          "value": "DB"
+        },
+        {
+          "name": "database-name",
+          "value": "admin"
+        },
+        {
+          "name": "worker",
+          "value": "admin"
+        },
+        {
+          "name": "wrangler-file",
+          "value": "deploy/admin/wrangler.jsonc"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "deploy/admin/wrangler.jsonc",
+        "line": 6
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "d1:app",
+      "kind": "d1",
+      "role": "data",
+      "form": "plain",
+      "word": "D1 database",
+      "label": "app",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "binding",
+          "value": "DB"
+        },
+        {
+          "name": "database-name",
+          "value": "app"
+        },
+        {
+          "name": "worker",
+          "value": "app"
+        },
+        {
+          "name": "wrangler-file",
+          "value": "wrangler.jsonc"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "wrangler.jsonc",
+        "line": 7
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "d1:b-db",
+      "kind": "d1",
+      "role": "data",
+      "form": "plain",
+      "word": "D1 database",
+      "label": "b-db",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "binding",
+          "value": "DB"
+        },
+        {
+          "name": "database-name",
+          "value": "b-db"
+        },
+        {
+          "name": "worker",
+          "value": "b"
+        },
+        {
+          "name": "wrangler-file",
+          "value": "crates/b/wrangler.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/b/wrangler.toml",
+        "line": 6
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "d1:loose",
+      "kind": "d1",
+      "role": "data",
+      "form": "plain",
+      "word": "D1 database",
+      "label": "loose",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "binding",
+          "value": "DB"
+        },
+        {
+          "name": "database-name",
+          "value": "loose"
+        },
+        {
+          "name": "worker",
+          "value": "tools"
+        },
+        {
+          "name": "wrangler-file",
+          "value": "tools/wrangler.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/wrangler.toml",
+        "line": 5
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "module:app-worker::items",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "items",
+      "parent": "crate:app-worker",
+      "outputs": [],
+      "description": {
+        "summary": "Reads the items from the database.",
+        "docComment": {
+          "text": "Reads the items from the database.",
+          "place": {
+            "path": "crates/app-worker/src/items.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/app-worker/src/items.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/app-worker/src/items.rs"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "crate:admin-worker",
+      "to": "d1:admin",
+      "exact": true,
+      "found": [
+        {
+          "fact": "binding",
+          "place": {
+            "path": "crates/admin-worker/src/lib.rs",
+            "line": 8
+          },
+          "name": "DB"
+        }
+      ]
+    },
+    {
+      "from": "crate:b",
+      "to": "crate:lib",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "crates/b/Cargo.toml",
+            "line": 12
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "crates/b/src/lib.rs",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:lib",
+      "to": "d1:b-db",
+      "exact": true,
+      "found": [
+        {
+          "fact": "binding",
+          "place": {
+            "path": "crates/lib/src/lib.rs",
+            "line": 7
+          },
+          "name": "DB"
+        }
+      ]
+    },
+    {
+      "from": "module:app-worker::items",
+      "to": "d1:app",
+      "exact": true,
+      "found": [
+        {
+          "fact": "binding",
+          "place": {
+            "path": "crates/app-worker/src/items.rs",
+            "line": 7
+          },
+          "name": "DB"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    },
+    {
+      "text": "worker::Router routes that are not in one chain from Router::new",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

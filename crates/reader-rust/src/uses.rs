@@ -10,18 +10,20 @@ use ikarita_model::{
     UsesTarget,
 };
 
-use crate::code::{CodePath, ScopeCode};
+use crate::code::{BindingName, CodePath, ScopeCode};
 use crate::crates::Crate;
-use crate::dependencies::crate_folders;
-use crate::lookup::{AliasTable, At, CrateLookup, Lookup, TargetLookup};
+use crate::lookup::{AliasTable, At, Lookup};
 use crate::module_ids::ROOT;
 use crate::packages::Extra;
 use crate::parts::CrateCode;
 use crate::walk::Scope;
 
+pub(crate) use handlers::handler_owners;
+
 /// The entry for a binding method whose argument is not a string literal
-/// (04c, 04d).
-pub(crate) const NOT_LITERAL: &str = "binding names that are not a string literal";
+/// or a string constant (04c, 04d, D363).
+pub(crate) const NOT_LITERAL: &str =
+    "binding names that are not a string literal or a string constant";
 
 /// The facts of the code of the crates, and the entries of the binding
 /// calls that are not a string literal. `codes` is in the order of
@@ -32,7 +34,7 @@ pub(crate) fn code_facts(
     codes: &[CrateCode],
     parts: &[PartFact],
 ) -> (Vec<UsesFact>, Vec<NotLookedFor>, Extra) {
-    let lookup = lookup(crates, codes);
+    let lookup = crate_names::lookup(crates, codes);
     let (found, entries, extra) = collect(&lookup, crates, codes);
     (found.facts(parts), entries, extra)
 }
@@ -44,6 +46,7 @@ fn collect(
     crates: &[Crate],
     codes: &[CrateCode],
 ) -> (Found, Vec<NotLookedFor>, Extra) {
+    let strings = constants::Strings::of(codes);
     let mut found = Found::default();
     let mut entries = Vec::new();
     let mut extra = Extra::default();
@@ -52,7 +55,7 @@ fn collect(
         for (target, target_code) in code.targets.iter().enumerate() {
             for (module, scopes) in modules_of(&target_code.scopes) {
                 let from = if module == ROOT {
-                    Some(&code.name)
+                    Some(target_code.root.as_ref().unwrap_or(&code.name))
                 } else {
                     target_code.modules.get(&module)
                 };
@@ -72,6 +75,7 @@ fn collect(
                     from,
                     krate: item,
                     bindings,
+                    strings: &strings,
                     found: &mut found,
                     entries: &mut entries,
                     extra: &mut extra,
@@ -103,6 +107,7 @@ struct ModuleFacts<'l, 'a> {
     from: &'l StableName,
     krate: &'l Crate,
     bindings: bool,
+    strings: &'l constants::Strings,
     found: &'l mut Found,
     entries: &'l mut Vec<NotLookedFor>,
     extra: &'l mut Extra,
@@ -155,16 +160,23 @@ impl ModuleFacts<'_, '_> {
             return;
         }
         for call in &code.bindings {
-            match &call.name {
-                Some(name) => {
+            let name = match &call.name {
+                BindingName::Literal(name) => Some((name.as_str(), call.line)),
+                BindingName::Path(path) => self
+                    .strings
+                    .text(self.lookup, self.at, path, table)
+                    .map(|name| (name, path.line)),
+                BindingName::Other => None,
+            };
+            match name {
+                Some((name, line)) => {
                     let shared = SharedName {
                         name_type: SharedNameType::Binding,
                         kind: call.kind.into(),
-                        name: name.clone(),
+                        name: name.to_owned(),
                     };
                     let to = UsesTarget::Shared(shared);
-                    self.found
-                        .add(self.from, to, FactKind::Binding, file, call.line);
+                    self.found.add(self.from, to, FactKind::Binding, file, line);
                 }
                 None => self.entries.push(NotLookedFor {
                     text: NOT_LITERAL.to_owned(),
@@ -253,66 +265,11 @@ fn contains(
     false
 }
 
-/// The module trees and the crate names of each target (04c, "The names
-/// of the crates in the code").
-fn lookup<'a>(crates: &[Crate], codes: &'a [CrateCode]) -> Lookup<'a> {
-    let by_folder = crate_folders(crates);
-    let library = |item: &Crate| item.targets.iter().position(|target| target.library);
-    let library_name = |index: usize| {
-        let item = crates.get(index)?;
-        Some(item.targets.get(library(item)?)?.name.clone())
-    };
-    let mut lookups = Vec::new();
-    for (index, (item, code)) in crates.iter().zip(codes).enumerate() {
-        let mut targets = Vec::new();
-        for (target, target_code) in item.targets.iter().zip(&code.targets) {
-            let mut names: HashMap<String, usize> = HashMap::new();
-            for dependency in &item.path_dependencies {
-                let Some(&used) = by_folder.get(dependency.folder.as_str()) else {
-                    continue;
-                };
-                let name = match &dependency.rename {
-                    Some(rename) if library_name(used).is_some() => Some(rename.replace('-', "_")),
-                    Some(_) => None,
-                    None => library_name(used),
-                };
-                if let Some(name) = name {
-                    names.entry(name).or_insert(used);
-                }
-            }
-            if !target.library
-                && let Some(name) = library_name(index)
-            {
-                names.entry(name).or_insert(index);
-            }
-            let root = target_code
-                .scopes
-                .iter()
-                .find(|scope| scope.module == ROOT && scope.file == target.root);
-            for (crate_name, alias) in root
-                .map(|scope| &scope.code().externs)
-                .into_iter()
-                .flatten()
-            {
-                if let Some(&used) = names.get(crate_name) {
-                    names.entry(alias.clone()).or_insert(used);
-                }
-            }
-            targets.push(TargetLookup {
-                modules: &target_code.modules,
-                edition_2015: target.edition_2015,
-                crate_names: names,
-            });
-        }
-        lookups.push(CrateLookup {
-            name: &code.name,
-            ids: &code.ids,
-            library: library(item),
-            targets,
-        });
-    }
-    Lookup::new(lookups)
-}
+#[cfg(test)]
+mod binary_tests;
+mod constants;
+mod crate_names;
+mod handlers;
 
 #[cfg(test)]
 mod tests;

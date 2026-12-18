@@ -33,3 +33,20 @@ None.
 ## Neighbours
 
 None.
+
+## Inside
+
+This part has 1 part inside, 0 related parts outside and 0 relations.
+
+```mermaid
+flowchart TB
+  subgraph crate__out_desktop ["crate out-desktop · desktop app"]
+    crate__out_desktop__binary_out_desktop["binary out-desktop"]
+  end
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [binary `crates/out-desktop/src/main.rs`](out-desktop/binary-out-desktop.md) · No description in the code. · uses 0, used by 0

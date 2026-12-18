@@ -30,7 +30,11 @@ fn a_crate_counts_when_its_manifest_or_its_root_file_changes() {
     fresh.repo.write("Cargo.toml", &format!("{manifest}\n"));
     fresh.commit("manifest");
     assert_eq!(check(&fresh.repo, "HEAD~1", &[]).code, Some(1));
-    fresh.repo.write("src/main.rs", "fn main() {}\n");
+    // The root file of the binary is the place of the binary part (D366),
+    // not of the crate.
+    fresh
+        .repo
+        .write("src/main.rs", "//! Prints nothing.\n\nfn main() {}\n");
     fresh.commit("main");
     let ran = check(&fresh.repo, "HEAD~1", &[]);
     assert_eq!(

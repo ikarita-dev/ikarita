@@ -39,11 +39,12 @@ None.
 
 ## Inside
 
-This part has 3 parts inside, 0 related parts outside and 0 relations.
+This part has 4 parts inside, 0 related parts outside and 0 relations.
 
 ```mermaid
 flowchart TB
   subgraph crate__shop_parse ["crate shop-parse · library, binary"]
+    crate__shop_parse__binary_repair["binary repair"]
     crate__shop_parse__format["module format"]
     crate__shop_parse__lexer["module lexer"]
     crate__shop_parse__parser["module parser"]
@@ -54,6 +55,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
+- [binary `src/bin/repair.rs`](shop-parse/binary-repair.md) · No description in the code. · uses 0, used by 0
 - [module `shop-parse::format`](shop-parse/format.md) · Writes an order back as text. · uses 0, used by 0
 - [module `shop-parse::lexer`](shop-parse/lexer.md) · No description in the code. · uses 0, used by 0
 - [module `shop-parse::parser`](shop-parse/parser.md) · No description in the code. · uses 0, used by 0

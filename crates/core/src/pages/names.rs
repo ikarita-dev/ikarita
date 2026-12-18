@@ -181,9 +181,16 @@ fn app_piece(name: &StableName) -> String {
 }
 
 /// The segments of a part inside an app, below its parent: its label, and
-/// before it the target of a module of a later target.
+/// before it the target of a module of a later target. A part whose key
+/// is a path below a parent whose key is not a path (the binary of a
+/// crate, D366, D369) is kind `-` E(label): a module name has no `-`, so
+/// it never meets the page of a module.
 fn inside_pieces(part: &Part) -> Vec<String> {
     if part.name.key_is_path() {
+        let parent_is_path = part.parent.as_ref().is_none_or(StableName::key_is_path);
+        if !parent_is_path {
+            return vec![format!("{}-{}", part.kind, encode(&part.label))];
+        }
         return vec![encode_folder(&part.label)];
     }
     let target = later_target(part).map(|target| format!("@{}", encode(target)));

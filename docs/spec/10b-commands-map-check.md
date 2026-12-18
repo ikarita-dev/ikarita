@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: map and check"
 description: "Specifies the steps, the options, the text output and the help text of ikarita map and ikarita check."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T02:14:40+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T06:01:47+09:00" }
 ---
 
 This file is the second of five files on the commands. It gives the steps,
@@ -128,15 +128,15 @@ new       docs/ikarita/crate/shop-api/routes/refunds.md
 changed   docs/ikarita/README.md
 changed   docs/ikarita/crate/shop-api.md
 deleted   docs/ikarita/crate/shop-api/routes/legacy.md
-Wrote the map in docs/ikarita/: 1 new, 2 changed, 1 deleted, 30 unchanged.
-5 of 29 parts have no description in the code.
+Wrote the map in docs/ikarita/: 1 new, 2 changed, 1 deleted, 31 unchanged.
+5 of 30 parts have no description in the code.
 Commit docs/ikarita/ with the code.
 ```
 
 1. One file line for each file that is `new`, `changed` or `deleted`,
    sorted by path in byte order. No line for an unchanged file.
 2. The summary. When nothing changed:
-   `The map in docs/ikarita/ is current: 33 files, nothing to write.`
+   `The map in docs/ikarita/ is current: 34 files, nothing to write.`
 3. Only when n is not 0, where n and m are the counts of
    [The core](/spec/07a-core-map.md) (D354): before a description
    template, `<n> of <m> parts have no description. To let agents write
@@ -445,7 +445,7 @@ of the file.
 The map is current:
 
 ```text
-The map in docs/ikarita/ is current: 33 files.
+The map in docs/ikarita/ is current: 34 files.
 ```
 
 The map is current, and a part that the change touches has no
@@ -453,14 +453,14 @@ description. Before a description template (D354), one warning, and the
 exit code does not change:
 
 ```text
-The map in docs/ikarita/ is current: 33 files.
+The map in docs/ikarita/ is current: 34 files.
 warning: 1 changed part has no description. To let agents write it, run: ikarita template
 ```
 
 After a template, in the mode `fail` (exit 1):
 
 ```text
-The map in docs/ikarita/ is current: 33 files.
+The map in docs/ikarita/ is current: 34 files.
 error: no description: crates/shop-api/src/refunds.rs. Write a //! comment at the top of the file.
 To make this a warning, set the variable IKARITA_DESCRIPTIONS to warn (on GitHub: a variable of the repository), or run "ikarita check --descriptions warn".
 ```

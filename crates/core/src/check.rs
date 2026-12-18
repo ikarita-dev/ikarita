@@ -186,6 +186,9 @@ fn check_reader_facts(
             "a route or a variable of a Wrangler file".to_owned()
         })?;
     }
+    for fact in &facts.mains {
+        paths.place(&fact.place, &|| format!("the main of {}", fact.file))?;
+    }
     for fact in &facts.runs {
         if !parts
             .get(&fact.job)

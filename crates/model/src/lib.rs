@@ -37,7 +37,7 @@ pub use map::{
     Place, Relation, Span, Text,
 };
 pub use name::NAME;
-pub use package::{PackageFact, RunsFact, VariableFact};
+pub use package::{PackageFact, RunsFact, VariableFact, WorkerMainFact};
 pub use parse::{
     CHILD_WORK, ParseChannel, ParseServer, ParseStop, SECONDS_FOR_EACH_FILE, Served, time_limit,
 };

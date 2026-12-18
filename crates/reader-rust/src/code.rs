@@ -10,21 +10,21 @@ use std::collections::hash_map::Entry;
 
 use syn::visit::{self, Visit};
 use syn::{
-    Attribute, Expr, ExprCall, ExprMethodCall, ImplItem, Item, ItemMod, ItemUse, Lit, Macro, Path,
-    TraitItem, VisRestricted,
+    Attribute, ExprCall, ExprMethodCall, ImplItem, Item, ItemConst, ItemMod, ItemStatic, ItemUse,
+    Macro, Path, TraitItem, VisRestricted,
 };
-
-use ikarita_model::StoreKind;
 
 use crate::attrs::{impl_item_attrs, is_test_item, item_attrs, line, trait_item_attrs};
 use crate::source::unraw;
 
 mod address;
+mod binding;
 mod budget;
 mod env;
 mod expand;
 
 pub(crate) use address::ScopeAddresses;
+pub(crate) use binding::{BindingCall, BindingName, path_of};
 #[cfg(test)]
 pub(crate) use budget::PATHS;
 pub(crate) use budget::{OVER_PATHS, PathBudget};
@@ -50,24 +50,15 @@ pub(crate) struct UsePath {
     pub alias: Option<String>,
 }
 
-/// One call `<receiver>.<method>(<one argument>)` of a binding method.
-#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
-pub(crate) struct BindingCall {
-    pub kind: StoreKind,
-    /// The text of the literal; `None` when the argument is not a string
-    /// literal.
-    pub name: Option<String>,
-    /// The line of the literal, or of the name of the method when the
-    /// argument is not a string literal.
-    pub line: u32,
-}
-
 /// The code of one scope, in source order.
 #[derive(Clone, Debug, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub(crate) struct ScopeCode {
     pub uses: Vec<UsePath>,
     pub paths: Vec<CodePath>,
     pub bindings: Vec<BindingCall>,
+    /// The string constants `const N: &str = "…";` and `static N: &str`
+    /// of the scope, also inside function bodies: (N, text) (D363).
+    pub strings: Vec<(String, String)>,
     /// The reads of environment variables (21a).
     pub variables: Vec<VariableRead>,
     /// The addresses (22a).
@@ -79,15 +70,6 @@ pub(crate) struct ScopeCode {
     /// their own (04c).
     pub inner: Vec<ScopeCode>,
 }
-
-/// The binding methods of `worker::Env` and their kinds (04c).
-const BINDING_METHODS: [(&str, StoreKind); 5] = [
-    ("d1", StoreKind::D1),
-    ("bucket", StoreKind::R2),
-    ("kv", StoreKind::Kv),
-    ("queue", StoreKind::Queue),
-    ("durable_object", StoreKind::DurableObject),
-];
 
 /// The code of a list of items of one scope. A `mod` item at this level
 /// is not visited: it is a module of the tree with a scope of its own, or
@@ -163,6 +145,15 @@ impl<'b> Collector<'b> {
         }
     }
 
+    /// One string constant: each takes one step of the budget (D363).
+    fn string(&mut self, name: &syn::Ident, text: Option<String>) {
+        if let Some(text) = text
+            && self.budget.take()
+        {
+            self.code.strings.push((unraw(&name.to_string()), text));
+        }
+    }
+
     fn used(&mut self, used: UsePath) {
         let key = (used.path.leading_colon, used.path.segments, used.alias);
         match self.uses.entry(key) {
@@ -224,6 +215,16 @@ impl<'ast> Visit<'ast> for Collector<'_> {
         }
     }
 
+    fn visit_item_const(&mut self, item: &'ast ItemConst) {
+        self.string(&item.ident, binding::string_item(&item.ty, &item.expr));
+        visit::visit_item_const(self, item);
+    }
+
+    fn visit_item_static(&mut self, item: &'ast ItemStatic) {
+        self.string(&item.ident, binding::string_item(&item.ty, &item.expr));
+        visit::visit_item_static(self, item);
+    }
+
     fn visit_item_use(&mut self, item: &'ast ItemUse) {
         let mut paths = Vec::new();
         expand(
@@ -276,33 +277,10 @@ impl<'ast> Visit<'ast> for Collector<'_> {
         if let Some(read) = env::of_method(call) {
             self.variable(read);
         }
-        let method = call.method.to_string();
-        let kind = BINDING_METHODS
-            .iter()
-            .find(|(name, _)| *name == method)
-            .map(|(_, kind)| *kind);
-        if let (Some(kind), 1) = (kind, call.args.len())
+        if let Some(binding) = binding::binding_call(call)
             && self.budget.take()
         {
-            let literal = call.args.first().and_then(|argument| match argument {
-                Expr::Lit(literal) => match &literal.lit {
-                    Lit::Str(text) => Some((text.value(), line(text.span().start().line))),
-                    _ => None,
-                },
-                _ => None,
-            });
-            self.code.bindings.push(match literal {
-                Some((name, at)) => BindingCall {
-                    kind,
-                    name: Some(name),
-                    line: at,
-                },
-                None => BindingCall {
-                    kind,
-                    name: None,
-                    line: line(call.method.span().start().line),
-                },
-            });
+            self.code.bindings.push(binding);
         }
         visit::visit_expr_method_call(self, call);
     }

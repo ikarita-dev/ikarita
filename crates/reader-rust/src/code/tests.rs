@@ -1,3 +1,5 @@
+use ikarita_model::StoreKind;
+
 use super::*;
 
 fn code(text: &str) -> ScopeCode {
@@ -99,7 +101,7 @@ fn the_binding_calls_with_a_literal_or_with_another_argument() {
     let calls: Vec<(StoreKind, Option<&str>, u32)> = found
         .bindings
         .iter()
-        .map(|call| (call.kind, call.name.as_deref(), call.line))
+        .map(|call| (call.kind, call.name.literal(), call.line))
         .collect();
     assert_eq!(
         calls,
@@ -111,6 +113,72 @@ fn the_binding_calls_with_a_literal_or_with_another_argument() {
             (StoreKind::DurableObject, Some("CARTS"), 8),
         ]
     );
+}
+
+#[test]
+fn a_binding_argument_is_a_literal_a_path_or_other_after_one_reference() {
+    let found = code(
+        "fn f(env: Env) {\n    env.d1(DB);\n    env.queue(\n        &crate::config::JOBS,\n    );\n    env.kv(&\"CACHE\");\n    env.bucket(Self::FILES);\n    env.d1(concat!(\"D\", \"B\"));\n    env.d1(&&DB);\n}\n",
+    );
+    let shown: Vec<String> = found
+        .bindings
+        .iter()
+        .map(|call| match &call.name {
+            BindingName::Literal(text) => format!("literal {text} {}", call.line),
+            BindingName::Path(path) => {
+                format!("path {} {} {}", text(path), path.line, call.line)
+            }
+            BindingName::Other => format!("other {}", call.line),
+        })
+        .collect();
+    assert_eq!(
+        shown,
+        vec![
+            "path DB 2 2",
+            "path crate::config::JOBS 4 3",
+            "literal CACHE 6",
+            // A path with a `Self` start stays a path: the relations find
+            // no module for it and give the entry.
+            "path Self::FILES 7 7",
+            "other 8",
+            "other 9",
+        ]
+    );
+}
+
+#[test]
+fn the_string_constants_of_a_scope_also_in_bodies_never_in_a_test_item() {
+    let found = code(
+        "const DB: &str = \"DB\";\npub static JOBS: &'static str = r\"JOBS\";\nconst NUMBER: u32 = 1;\nconst OWNED: String = String::new();\nconst BYTES: &[u8] = b\"x\";\nconst NOT_LIT: &str = concat!(\"a\", \"b\");\nfn f() { const LOCAL: &str = \"L\"; }\n#[cfg(test)]\nconst TEST: &str = \"T\";\n#[cfg(feature = \"a\")]\nconst TWO: &str = \"A\";\n#[cfg(not(feature = \"a\"))]\nconst TWO: &str = \"B\";\nimpl S { const ASSOC: &str = \"S\"; }\nfn g() { mod inner { const IN: &str = \"I\"; } }\n",
+    );
+    let strings: Vec<(&str, &str)> = found
+        .strings
+        .iter()
+        .map(|(name, text)| (name.as_str(), text.as_str()))
+        .collect();
+    assert_eq!(
+        strings,
+        vec![
+            ("DB", "DB"),
+            ("JOBS", "JOBS"),
+            ("LOCAL", "L"),
+            ("TWO", "A"),
+            ("TWO", "B"),
+        ]
+    );
+    assert_eq!(
+        found.inner[0].strings,
+        vec![("IN".to_owned(), "I".to_owned())]
+    );
+}
+
+#[test]
+fn each_string_constant_takes_one_step_of_the_budget() {
+    let file = syn::parse_file("const A: &str = \"A\";\nconst B: &str = \"B\";\n").expect("parses");
+    let budget = crate::code::PathBudget::of(1);
+    let found = scope_code(&file.items, true, &budget);
+    assert_eq!(found.strings.len(), 1);
+    assert!(budget.is_spent());
 }
 
 #[test]

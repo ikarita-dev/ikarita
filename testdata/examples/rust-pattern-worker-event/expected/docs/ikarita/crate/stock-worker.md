@@ -20,6 +20,8 @@ x-ikarita-format: "1"
 
 ## Entry points and pages
 
+- REST `GET /stock/:product` · [`src/lib.rs:15`](../../../src/lib.rs#L15)
+- REST `POST /stock` · [`src/lib.rs:16`](../../../src/lib.rs#L16)
 - Worker `fetch` · [`src/lib.rs:12`](../../../src/lib.rs#L12)
 - Worker `queue` · [`src/lib.rs:34`](../../../src/lib.rs#L34)
 - Worker `scheduled` · [`src/lib.rs:28`](../../../src/lib.rs#L28)

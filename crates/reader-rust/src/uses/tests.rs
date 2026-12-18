@@ -7,7 +7,7 @@ use crate::crates::{CrateTarget, PathDependency};
 use crate::parts::{TreeFiles, add_crate};
 use crate::source::Sources;
 
-fn target(name: &str, root: &str, library: bool) -> CrateTarget {
+pub(super) fn target(name: &str, root: &str, library: bool) -> CrateTarget {
     CrateTarget {
         name: name.to_owned(),
         root: root.to_owned(),
@@ -17,7 +17,12 @@ fn target(name: &str, root: &str, library: bool) -> CrateTarget {
     }
 }
 
-fn a_crate(package: &str, targets: Vec<CrateTarget>, normal: &[&str], paths: &[&str]) -> Crate {
+pub(super) fn a_crate(
+    package: &str,
+    targets: Vec<CrateTarget>,
+    normal: &[&str],
+    paths: &[&str],
+) -> Crate {
     Crate {
         package: package.to_owned(),
         manifest: format!("{package}/Cargo.toml"),
@@ -40,7 +45,10 @@ fn a_crate(package: &str, targets: Vec<CrateTarget>, normal: &[&str], paths: &[&
 }
 
 /// The facts of the code of the crates, from the texts of their files.
-fn facts_of(crates: &[Crate], texts: &[(&str, &str)]) -> (Vec<String>, Vec<NotLookedFor>) {
+pub(super) fn facts_of(
+    crates: &[Crate],
+    texts: &[(&str, &str)],
+) -> (Vec<String>, Vec<NotLookedFor>) {
     let set: BTreeSet<String> = texts.iter().map(|(path, _)| (*path).to_owned()).collect();
     let read = |_: &str| None;
     let files = TreeFiles {

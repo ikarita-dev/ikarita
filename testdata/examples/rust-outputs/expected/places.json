@@ -143,6 +143,218 @@
         }
       ],
       "lines": []
+    },
+    {
+      "open": "crate:out-desktop",
+      "width": 416,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 355.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 221.6,
+        "height": 28,
+        "text": "crate out-desktop · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-outputs",
+          "x": 68.1,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "crate:out-desktop",
+          "text": "out-desktop",
+          "x": 219.7,
+          "y": 30,
+          "width": 127.8,
+          "height": 34
+        }
+      ],
+      "contains": "M283.6 64C283.6 95 154.8 95 154.8 126L154.8 142L154.8 148",
+      "boxes": [
+        {
+          "part": "binary:crates/out-desktop/src/main.rs",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 105.8,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "crate:out-lib-and-bin",
+      "width": 445,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 384.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 250.4,
+        "height": 28,
+        "text": "crate out-lib-and-bin · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-outputs",
+          "x": 66.9,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "crate:out-lib-and-bin",
+          "text": "out-lib-and-bin",
+          "x": 218.5,
+          "y": 30,
+          "width": 159,
+          "height": 34
+        }
+      ],
+      "contains": "M298 64C298 95 169.2 95 169.2 126L169.2 142L169.2 148",
+      "boxes": [
+        {
+          "part": "binary:crates/out-lib-and-bin/src/main.rs",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 120.2,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "crate:out-worker-and-bin",
+      "width": 466,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 406,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 272,
+        "height": 28,
+        "text": "crate out-worker-and-bin · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-outputs",
+          "x": 66,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "crate:out-worker-and-bin",
+          "text": "out-worker-and-bin",
+          "x": 217.6,
+          "y": 30,
+          "width": 182.4,
+          "height": 34
+        }
+      ],
+      "contains": "M308.8 64C308.8 95 180 95 180 126L180 142L180 148",
+      "boxes": [
+        {
+          "part": "binary:crates/out-worker-and-bin/src/main.rs",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 131,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "crate:out-worker-and-desktop",
+      "width": 495,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 434.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 300.8,
+        "height": 28,
+        "text": "crate out-worker-and-desktop · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-outputs",
+          "x": 64.8,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "crate:out-worker-and-desktop",
+          "text": "out-worker-and-desktop",
+          "x": 216.4,
+          "y": 30,
+          "width": 213.6,
+          "height": 34
+        }
+      ],
+      "contains": "M323.2 64C323.2 95 194.4 95 194.4 126L194.4 142L194.4 148",
+      "boxes": [
+        {
+          "part": "binary:crates/out-worker-and-desktop/src/main.rs",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 145.4,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
     }
   ],
   "compared": null

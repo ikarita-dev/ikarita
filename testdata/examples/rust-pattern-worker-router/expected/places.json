@@ -1,0 +1,331 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 474,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 413.2,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 279.2,
+        "height": 28,
+        "text": "rust-pattern-worker-router · 2 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-pattern-worker-router",
+          "x": 123.2,
+          "y": 30,
+          "width": 226.8,
+          "height": 34
+        }
+      ],
+      "contains": "M236.6 64C236.6 95 183.6 95 183.6 126L183.6 142L183.6 148",
+      "boxes": [
+        {
+          "part": "crate:items-worker",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 134.6,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:web",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 134.6,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "crate:items-worker",
+          "to": "js-app:web",
+          "removed": false,
+          "path": "M197.8 298L197.8 345",
+          "arrow": {
+            "x": 197.8,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-app:web",
+          "to": "crate:items-worker",
+          "removed": false,
+          "path": "M275.4 305L275.4 352",
+          "arrow": {
+            "x": 275.4,
+            "y": 298,
+            "direction": "up"
+          }
+        }
+      ]
+    },
+    {
+      "open": "crate:items-worker",
+      "width": 582,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 242,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 256,
+        "width": 228.8,
+        "height": 28,
+        "text": "crate items-worker · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-pattern-worker-router",
+          "x": 92.8,
+          "y": 30,
+          "width": 226.8,
+          "height": 34
+        },
+        {
+          "name": "crate:items-worker",
+          "text": "items-worker",
+          "x": 353.6,
+          "y": 30,
+          "width": 135.6,
+          "height": 34
+        }
+      ],
+      "contains": "M421.4 64C421.4 87 394 87 394 110L394 180C394 207 158.4 207 158.4 234L158.4 250L158.4 256",
+      "boxes": [
+        {
+          "part": "js-app:web",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 205,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "module:items-worker::admin",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:items-worker::items",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-app:web",
+          "to": "module:items-worker::items",
+          "removed": false,
+          "path": "M291 172C291 203 375.5 203 375.5 234L375.5 250L375.5 248L375.5 292C375.5 297.5 410 297.5 410 303",
+          "arrow": {
+            "x": 410,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-app:web",
+      "width": 409,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 348.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 214.4,
+        "height": 28,
+        "text": "Vite website web · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-pattern-worker-router",
+          "x": 37.8,
+          "y": 30,
+          "width": 226.8,
+          "height": 34
+        },
+        {
+          "name": "js-app:web",
+          "text": "web",
+          "x": 298.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M334.6 64C334.6 95 151.2 95 151.2 126L151.2 142L151.2 148",
+      "boxes": [
+        {
+          "part": "js-folder:web/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 102.2,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:items-worker",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 118.2,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-folder:web/src",
+          "to": "crate:items-worker",
+          "removed": false,
+          "path": "M204.2 298L204.2 318L204.2 334L204.2 389",
+          "arrow": {
+            "x": 204.2,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:web/src",
+      "width": 499,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 96.8,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 110.8,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-pattern-worker-router",
+          "x": 30,
+          "y": 30,
+          "width": 226.8,
+          "height": 34
+        },
+        {
+          "name": "js-app:web",
+          "text": "web",
+          "x": 290.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:web/src",
+          "text": "src",
+          "x": 396.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M432.8 64C432.8 95 196.4 95 196.4 126L196.4 142L196.4 148",
+      "boxes": [
+        {
+          "part": "js-file:web/src/app.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 147.4,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:items-worker",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 163.4,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:web/src/app.ts",
+          "to": "crate:items-worker",
+          "removed": false,
+          "path": "M249.4 298L249.4 318L249.4 334L249.4 389",
+          "arrow": {
+            "x": 249.4,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

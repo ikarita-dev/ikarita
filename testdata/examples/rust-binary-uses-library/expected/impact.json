@@ -1,0 +1,129 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:tool",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:tool",
+    "selected": [
+      {
+        "part": "binary:src/bin/repair.rs",
+        "boxes": [
+          {
+            "part": "module:tool::store",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "binary:src/bin/repair.rs",
+            "to": "module:tool::store",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "binary:src/main.rs",
+        "boxes": [
+          {
+            "part": "module:tool::args",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:tool::server",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:tool::store",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "binary:src/main.rs",
+            "to": "module:tool::args",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "binary:src/main.rs",
+            "to": "module:tool::server",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "binary:src/main.rs",
+            "to": "module:tool::store",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:tool",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:tool::args",
+        "boxes": [
+          {
+            "part": "binary:src/main.rs",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "binary:src/main.rs",
+            "to": "module:tool::args",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:tool::server",
+        "boxes": [
+          {
+            "part": "binary:src/main.rs",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "binary:src/main.rs",
+            "to": "module:tool::server",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:tool::store",
+        "boxes": [
+          {
+            "part": "binary:src/bin/repair.rs",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "binary:src/main.rs",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "binary:src/bin/repair.rs",
+            "to": "module:tool::store",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "binary:src/main.rs",
+            "to": "module:tool::store",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

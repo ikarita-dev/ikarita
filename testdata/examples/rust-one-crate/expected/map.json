@@ -2,6 +2,40 @@
   "format": 4,
   "parts": [
     {
+      "name": "binary:src/main.rs",
+      "kind": "binary",
+      "role": "inside",
+      "form": "plain",
+      "word": "binary",
+      "label": "shop-notes",
+      "parent": "crate:shop-notes",
+      "outputs": [],
+      "description": {
+        "summary": "The command that prints the notes.",
+        "docComment": {
+          "text": "The command that prints the notes.",
+          "place": {
+            "path": "src/main.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/main.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/main.rs"
+      ]
+    },
+    {
       "name": "crate:shop-notes",
       "kind": "crate",
       "role": "app",
@@ -43,8 +77,7 @@
       "span": null,
       "files": [
         "Cargo.toml",
-        "src/lib.rs",
-        "src/main.rs"
+        "src/lib.rs"
       ]
     }
   ],

@@ -2,6 +2,59 @@
   "format": 4,
   "parts": [
     {
+      "name": "binary:crates/shop-admin/src/main.rs",
+      "kind": "binary",
+      "role": "inside",
+      "form": "plain",
+      "word": "binary",
+      "label": "shop-admin",
+      "parent": "crate:shop-admin",
+      "outputs": [],
+      "description": {
+        "summary": "The window of the desktop app, with the commands that it calls.",
+        "docComment": {
+          "text": "The window of the desktop app, with the commands that it calls.",
+          "place": {
+            "path": "crates/shop-admin/src/main.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "desktop",
+          "label": "command list_orders",
+          "pattern": "tauri-command",
+          "place": {
+            "path": "crates/shop-admin/src/main.rs",
+            "line": 4
+          }
+        },
+        {
+          "interface": "desktop",
+          "label": "command set_price",
+          "pattern": "tauri-command",
+          "place": {
+            "path": "crates/shop-admin/src/main.rs",
+            "line": 10
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-admin/src/main.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-admin/src/main.rs"
+      ]
+    },
+    {
       "name": "crate:shop-admin",
       "kind": "crate",
       "role": "app",
@@ -29,26 +82,7 @@
         "askama",
         "tauri"
       ],
-      "entryPoints": [
-        {
-          "interface": "desktop",
-          "label": "command list_orders",
-          "pattern": "tauri-command",
-          "place": {
-            "path": "crates/shop-admin/src/main.rs",
-            "line": 4
-          }
-        },
-        {
-          "interface": "desktop",
-          "label": "command set_price",
-          "pattern": "tauri-command",
-          "place": {
-            "path": "crates/shop-admin/src/main.rs",
-            "line": 10
-          }
-        }
-      ],
+      "entryPoints": [],
       "pages": [
         {
           "label": "pages/orders.html",
@@ -75,7 +109,6 @@
       "files": [
         "crates/shop-admin/Cargo.toml",
         "crates/shop-admin/src/lib.rs",
-        "crates/shop-admin/src/main.rs",
         "crates/shop-admin/tauri.conf.json",
         "crates/shop-admin/templates/pages/orders.html",
         "crates/shop-admin/templates/pages/stock.html"
@@ -1850,10 +1883,6 @@
       "place": null
     },
     {
-      "text": "routes of worker::Router",
-      "place": null
-    },
-    {
       "text": "services that the code reaches by an address from configuration or a variable",
       "place": null
     },
@@ -1871,6 +1900,10 @@
     },
     {
       "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    },
+    {
+      "text": "worker::Router routes that are not in one chain from Router::new",
       "place": null
     }
   ],

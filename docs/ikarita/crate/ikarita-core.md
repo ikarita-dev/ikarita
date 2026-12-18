@@ -47,7 +47,7 @@ flowchart TB
 
 ## Inside
 
-This part has 25 parts inside, 2 related parts outside and 84 relations.
+This part has 25 parts inside, 2 related parts outside and 85 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -66,6 +66,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 3
 
 - [module `ikarita-core::addresses`](ikarita-core/addresses.md) · The address join (22a, D304 to D308): each `AddressFact` of a reader goes to the Worker of an own host, to a service of the catalog, or to a web address, by the steps of 22a; the core makes the web address parts. · uses 4, used by 4
+- [module `ikarita-core::join`](ikarita-core/join.md) · The join by a shared name (07e, D78): each binding fact of the code becomes zero, one or more facts with `to`, by the candidates of its name, the top parts that run its code (D136), the Wrangler files whose Worker they are (D361), and else their Wrangler folders. · uses 4, used by 2
 - [module `ikarita-core::not_looked_for`](ikarita-core/not_looked_for.md) · What the map did not look for (07a; 02b, D46): the general entries, the entries of each reader that ran and the entries of the core. · uses 6, used by 1
 - [module `ikarita-core::runs`](ikarita-core/runs.md) · The join of a job (21c, "The relations of a job"; D281): each `RunsFact` names the `main` of a Worker and a handler, and the core finds the part that runs the job, as the join of a served folder finds the Worker (19d). · uses 4, used by 2
 
@@ -73,8 +74,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita-core::calls`](ikarita-core/calls.md) · The line from a website to its API (22c, "The line from a website to its API"; D310, D311): each call of a file of a website to a path of its own site goes to the part that serves that path. · uses 4, used by 3
 - [module `ikarita-core::check`](ikarita-core/check.md) · The check of the facts of each reader (03a, "The core checks the facts"; 07a). · uses 3, used by 1
-- [module `ikarita-core::join`](ikarita-core/join.md) · The join by a shared name (07e, D78): each binding fact of the code becomes zero, one or more facts with `to`, by the candidates of its name, the top parts that run its code (D136) and their Wrangler folders. · uses 3, used by 2
-- [module `ikarita-core::served`](ikarita-core/served.md) · The join of the website that a Worker serves (19d, "The join"; D225): each fact `served-folder` of a reader has two paths, and the core finds the two parts by their folders. · uses 4, used by 5
+- [module `ikarita-core::served`](ikarita-core/served.md) · The join of the website that a Worker serves (19d, "The join"; D225): each fact `served-folder` of a reader has two paths, and the core finds the two parts by their folders. · uses 4, used by 6
 
 ### Row 5
 

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: entry-point patterns"
 description: "The six entry-point patterns of the Rust reader of ikarita v0 (Axum, Worker, rmcp, clap, Tauri, Askama) and the entries of what the Rust reader did not look for."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:17:09+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T01:10:30+09:00" }
 ---
 
 This file is the fourth of four files on the Rust reader. It specifies the
@@ -33,8 +33,11 @@ Each pattern is a separate small unit in the reader, with its own example
 - A pattern does not look inside test items.
 - The reader adds the pattern identifier, and finds the **owner** of an
   entry point or a page: the deepest part that contains the code at its
-  place. That is a module (also a module written inside a file), or the
-  crate for the code in a root file.
+  place. That is a module (also a module written inside a file), the
+  binary part for the code in the root file of a binary (D366), or the
+  crate for the code in a root file. One exception: a route of
+  `worker-router` whose handler is a path that resolves to a module of
+  the same crate belongs to that module (D365, "worker::Router routes").
 - The `pattern` of an entry point is the identifier in the table.
 - The interface types are machine values (D111): `rest`, `mcp`, `cli`,
   `worker` (the handlers `fetch`, `scheduled`, `queue`) and `desktop` (a
@@ -45,6 +48,7 @@ Each pattern is a separate small unit in the reader, with its own example
 | --- | --- | --- | --- | --- |
 | `axum-route` | `axum` | entry points | `rest` | `GET /products` |
 | `worker-event` | `worker` | entry points | `worker` | `fetch` |
+| `worker-router` | `worker` | entry points | `rest` | `GET /api/items/:id` |
 | `rmcp-tool` | `rmcp` | entry points | `mcp` | `tool find_product` |
 | `clap-command` | `clap` | entry points | `cli` | `shop export` |
 | `tauri-command` | `tauri` | entry points | `desktop` | `command load_orders` |
@@ -113,8 +117,8 @@ Gives, owned by `module:api::routes`: `REST GET /products`,
 `worker`. **Place:** the line of the attribute.
 
 **Does not match:** `#[event(start)]`, `#[event(email)]`,
-`#[event(connect)]`, and the routes of `worker::Router` (`.get("/path",
-…)`, `.post_async(…)`). These routes are not a pattern of v0 (D129). The entry `routes of worker::Router` says so.
+`#[event(connect)]`. The routes of `worker::Router` are the pattern
+`worker-router` (below; D364 changes D129).
 
 ```rust
 #[event(fetch)]
@@ -125,6 +129,58 @@ async fn nightly(event: ScheduledEvent, env: Env, _ctx: ScheduleContext) { ... }
 
 Gives, owned by the part that contains them: `Worker fetch`,
 `Worker scheduled`.
+
+## worker::Router routes
+
+The pattern `worker-router` (D364). It needs `worker` and gives entry
+points of the interface `rest`.
+
+**Matches:** a chain of method calls whose first receiver is a call whose
+path ends with `Router::new` (no argument) or `Router::with_data` (one
+argument). Each method call of the chain with **two arguments** and a name
+of the table gives one route. Each other call (`.run(req, env)`, `.await`)
+is skipped. The chain is walked one time, so a long chain costs its
+length. An axum chain (`.route(...)`) never matches.
+
+| Method names | Word |
+| --- | --- |
+| `get`, `post`, `put`, `patch`, `delete`, `head`, `options`, `connect`, `trace`, each also with `_async` | the name in capitals, without `_async` |
+| `on`, `on_async`, `or_else_any_method`, `or_else_any_method_async` | `ANY` |
+
+**Label:** `<WORD> <path>`, the path exactly as written (`/items/:id`,
+`/files/*path`). **Interface type:** `rest`. **Place:** the line of the
+path literal.
+
+**The owner: the module of the handler** (D365). The second argument is
+the handler. When it is a path that resolves by the rules of 04c (in the
+module of the call, with its alias table) to a module part of the same
+crate, that module owns the route. Else the owner by place stays: a
+closure, a function of the same module, a function in another crate (its
+`path` fact already gives a line), the name of a re-export. The owner is
+approximate, as a `path` fact: a re-export moves it. The reader settles
+the owner in the relations step, where the lookup of all modules exists.
+So the line from a website ([22c](/spec/22c-website-api-pages.md), D310)
+reaches the module that answers the route.
+
+**Does not match:** a path that is not a string literal gives the entry
+`worker::Router routes that are not a string literal`, with the line of
+the method name. A router that a variable or a function holds between two
+statements, a router passed to a function, or a route in a macro: the
+fixed entry `worker::Router routes that are not in one chain from
+Router::new` says so.
+
+```rust
+Router::new()
+    .get_async("/api/items", items::list)
+    .post_async("/api/items", create)      // use items::create;
+    .delete("/api/items/:id", |_, _| Response::empty())
+    .run(req, env)
+    .await
+```
+
+Gives `REST GET /api/items` and `REST POST /api/items` on
+`module:items-worker::items`, and `REST DELETE /api/items/:id` on the part
+of the call.
 
 ## rmcp tools
 
@@ -278,7 +334,7 @@ case" is given one time for each place.
 | a crate exists | `which Rust code a cfg condition or a feature turns off` | null |
 | a crate exists | `Rust code inside macro calls` | null |
 | a crate uses `axum` | `Axum routes from .merge, .route_service, .nest_service and .fallback, and .nest prefixes across functions` | null |
-| a crate uses `worker` | `routes of worker::Router` | null |
+| a crate uses `worker` | `worker::Router routes that are not in one chain from Router::new` | null |
 | a crate uses `clap` | `clap commands made with the builder API` | null |
 | a crate uses `tauri` | `whether a Tauri command is registered` | null |
 | each case | `Rust modules with no file` | the `mod` item |
@@ -288,8 +344,9 @@ case" is given one time for each place.
 | each case | `Cargo packages that cargo names at another path` | the `Cargo.toml` |
 | each case | `copies of published crates` | the `Cargo.toml` of the copy |
 | each case | `Cargo targets whose root file is not in the tree` | the `Cargo.toml` |
-| each case | `binding names that are not a string literal` | the call |
+| each case | `binding names that are not a string literal or a string constant` | the call |
 | each case | `Axum routes or prefixes that are not a string literal` | the call |
+| each case | `worker::Router routes that are not a string literal` | the call |
 | each case | `Axum routes with a method router that the map cannot read` | the call |
 | each case | `clap subcommands that the map does not find` | the field |
 | each case | `Rust files with paths over the limit of the map` | the file |
@@ -319,7 +376,9 @@ case" is given one time for each place.
 | D79 | Entry points and pages |
 | D106 | Entry points and pages; UTCP |
 | D111 | Entry points and pages (the interface types `worker` and `desktop`) |
-| D129 | Worker handlers |
+| D129 | Worker handlers (D364 changes it) |
+| D364, D365 | worker::Router routes |
+| D366 | Entry points and pages (the owner in the root file of a binary) |
 | D163 | What the Rust reader did not look for (the budget of paths; a file whose parse child stopped) |
 
 # Related

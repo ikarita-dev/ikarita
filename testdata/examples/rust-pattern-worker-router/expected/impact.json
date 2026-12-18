@@ -1,0 +1,213 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:items-worker",
+        "boxes": [
+          {
+            "part": "js-app:web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:items-worker",
+            "to": "js-app:web",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-app:web",
+            "to": "crate:items-worker",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:web",
+        "boxes": [
+          {
+            "part": "crate:items-worker",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:items-worker",
+            "to": "js-app:web",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-app:web",
+            "to": "crate:items-worker",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "crate:items-worker",
+    "selected": [
+      {
+        "part": "crate:items-worker",
+        "boxes": [
+          {
+            "part": "js-app:web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:web",
+            "to": "module:items-worker::items",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:web",
+        "boxes": [
+          {
+            "part": "module:items-worker::items",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:web",
+            "to": "module:items-worker::items",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:items-worker::admin",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:items-worker::items",
+        "boxes": [
+          {
+            "part": "js-app:web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:web",
+            "to": "module:items-worker::items",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:web",
+    "selected": [
+      {
+        "part": "crate:items-worker",
+        "boxes": [
+          {
+            "part": "js-folder:web/src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:web/src",
+            "to": "crate:items-worker",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:web",
+        "boxes": [
+          {
+            "part": "crate:items-worker",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:web/src",
+            "to": "crate:items-worker",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:web/src",
+        "boxes": [
+          {
+            "part": "crate:items-worker",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:web/src",
+            "to": "crate:items-worker",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:web/src",
+    "selected": [
+      {
+        "part": "crate:items-worker",
+        "boxes": [
+          {
+            "part": "js-file:web/src/app.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/app.ts",
+            "to": "crate:items-worker",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:web/src/app.ts",
+        "boxes": [
+          {
+            "part": "crate:items-worker",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/app.ts",
+            "to": "crate:items-worker",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:web/src",
+        "boxes": [
+          {
+            "part": "crate:items-worker",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/app.ts",
+            "to": "crate:items-worker",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

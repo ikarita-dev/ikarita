@@ -27,23 +27,30 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/patterns/summary.rs:7`](../../../../../crates/reader-rust/src/patterns/summary.rs#L7)
+- [module `ikarita-reader-rust::code`](../code.md) · approximate · `use` line · [`crates/reader-rust/src/patterns/summary.rs:10`](../../../../../crates/reader-rust/src/patterns/summary.rs#L10)
 - [module `ikarita-reader-rust::patterns::clap`](clap.md) · approximate · `use` line · [`crates/reader-rust/src/patterns/summary.rs:9`](../../../../../crates/reader-rust/src/patterns/summary.rs#L9)
 
 Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
-None.
+- [module `ikarita-reader-rust::patterns::worker_router`](worker_router.md) · approximate · `use` line · [`crates/reader-rust/src/patterns/worker_router.rs:14`](../../../../../crates/reader-rust/src/patterns/worker_router.rs#L14)
+
+Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita_reader_rust__code["module code"]:::outside
   crate__ikarita_reader_rust__patterns__clap["module clap"]
   crate__ikarita_reader_rust__patterns__summary["module summary"]:::this
+  crate__ikarita_reader_rust__patterns__worker_Urouter["module worker_router"]
   crate__ikarita_reader_rust__patterns__summary -.-> crate__ikarita_model
+  crate__ikarita_reader_rust__patterns__summary -.-> crate__ikarita_reader_rust__code
   crate__ikarita_reader_rust__patterns__summary -.-> crate__ikarita_reader_rust__patterns__clap
+  crate__ikarita_reader_rust__patterns__worker_Urouter -.-> crate__ikarita_reader_rust__patterns__summary
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

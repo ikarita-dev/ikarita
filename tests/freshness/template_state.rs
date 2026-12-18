@@ -20,7 +20,7 @@ fn before_a_template_the_hook_map_and_check_only_count() {
     assert!(!ran.stderr.contains("no description"), "{}", ran.stderr);
     assert!(
         ran.stdout.contains(
-            "1 of 2 parts has no description. To let agents write it, run: ikarita template\n"
+            "1 of 3 parts has no description. To let agents write it, run: ikarita template\n"
         ),
         "{}",
         ran.stdout
@@ -66,7 +66,7 @@ fn each_count_line_says_has_for_one_part_and_have_for_two() {
     let ran = fresh.tool(&["map"]);
     assert!(
         ran.stdout.contains(
-            "2 of 3 parts have no description. To let agents write them, run: ikarita template\n"
+            "2 of 4 parts have no description. To let agents write them, run: ikarita template\n"
         ),
         "{}",
         ran.stdout
@@ -91,7 +91,7 @@ fn each_count_line_says_has_for_one_part_and_have_for_two() {
     let ran = fresh.tool(&["map"]);
     assert!(
         ran.stdout
-            .contains("1 of 2 parts has no description in the code.\n"),
+            .contains("1 of 3 parts has no description in the code.\n"),
         "{}",
         ran.stdout
     );
@@ -99,7 +99,7 @@ fn each_count_line_says_has_for_one_part_and_have_for_two() {
     let ran = fresh.tool(&["map"]);
     assert!(
         ran.stdout
-            .contains("2 of 3 parts have no description in the code.\n"),
+            .contains("2 of 4 parts have no description in the code.\n"),
         "{}",
         ran.stdout
     );

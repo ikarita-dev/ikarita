@@ -1,0 +1,256 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:files-worker",
+        "boxes": [
+          {
+            "part": "d1:files",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "kv:CACHE",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "queue:file-jobs",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "r2:files",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:files-worker",
+            "to": "d1:files",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:files-worker",
+            "to": "kv:CACHE",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:files-worker",
+            "to": "queue:file-jobs",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:files-worker",
+            "to": "r2:files",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "d1:files",
+        "boxes": [
+          {
+            "part": "crate:files-worker",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:files-worker",
+            "to": "d1:files",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "kv:CACHE",
+        "boxes": [
+          {
+            "part": "crate:files-worker",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:files-worker",
+            "to": "kv:CACHE",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "queue:file-jobs",
+        "boxes": [
+          {
+            "part": "crate:files-worker",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:files-worker",
+            "to": "queue:file-jobs",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "r2:files",
+        "boxes": [
+          {
+            "part": "crate:files-worker",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:files-worker",
+            "to": "r2:files",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "crate:files-worker",
+    "selected": [
+      {
+        "part": "crate:files-worker",
+        "boxes": [
+          {
+            "part": "kv:CACHE",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "r2:files",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:files-worker::cache",
+            "to": "kv:CACHE",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:files-worker::files",
+            "to": "r2:files",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "kv:CACHE",
+        "boxes": [
+          {
+            "part": "module:files-worker::cache",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:files-worker::cache",
+            "to": "kv:CACHE",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:files-worker::bad",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:files-worker::cache",
+        "boxes": [
+          {
+            "part": "kv:CACHE",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:files-worker::config",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:files-worker::cache",
+            "to": "kv:CACHE",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:files-worker::cache",
+            "to": "module:files-worker::config",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:files-worker::config",
+        "boxes": [
+          {
+            "part": "module:files-worker::cache",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:files-worker::files",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:files-worker::cache",
+            "to": "module:files-worker::config",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:files-worker::files",
+            "to": "module:files-worker::config",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:files-worker::files",
+        "boxes": [
+          {
+            "part": "module:files-worker::config",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "r2:files",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:files-worker::files",
+            "to": "module:files-worker::config",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:files-worker::files",
+            "to": "r2:files",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "r2:files",
+        "boxes": [
+          {
+            "part": "module:files-worker::files",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:files-worker::files",
+            "to": "r2:files",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

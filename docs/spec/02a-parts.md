@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the parts"
 description: "Specifies the tree of parts, the roles, the kinds, the labels, the outputs, the tags, the link to the code, the span of a module written inside a file, the facts of a data store, and the rules of sameness."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T00:48:17+09:00" }
 ---
 
 This file is the first of five files on the model of ikarita v0. It
@@ -88,6 +88,7 @@ map data too, and it is on the box and on the card (D32).
 | --- | --- | --- | --- | --- |
 | `crate` | `app` | `plain` | crate | Rust |
 | `module` | `inside` | `plain` | module | Rust |
+| `binary` | `inside` | `plain` | binary | Rust: the root file of a `bin` target of a crate with a library (D366) |
 | `go-module` | `app` | `cut` | Go module | Go |
 | `go-package` | `inside` | `cut` | Go package | Go |
 | `d1` | `data` | `plain` | D1 database | Wrangler |

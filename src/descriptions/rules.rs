@@ -13,7 +13,7 @@ pub fn rule_of(part: &Part) -> String {
     match part.kind.as_str() {
         "crate" => "Write a //! comment at the top of the file, or a description in its Cargo.toml.".to_owned(),
         "module" if part.span.is_some() => "Write a //! comment at the top of the module.".to_owned(),
-        "module" => "Write a //! comment at the top of the file.".to_owned(),
+        "module" | "binary" => "Write a //! comment at the top of the file.".to_owned(),
         "go-package" => "Write a comment that starts with \"// Package <name>\" directly above the package line, in one file of the package (best doc.go).".to_owned(),
         "go-module" => "Write the package comment of the Go package in the folder of go.mod (best in doc.go).".to_owned(),
         "js-app" if part.code.path.rsplit('/').next() == Some("package.json") => format!(

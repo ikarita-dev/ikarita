@@ -218,6 +218,11 @@
     "open": "crate:shop-cli",
     "selected": [
       {
+        "part": "binary:crates/shop-cli/src/bin/shop-migrate.rs",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "crate:shop-cli",
         "boxes": [],
         "lines": []

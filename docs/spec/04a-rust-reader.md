@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: files, cargo, crates and tags"
 description: "How the Rust reader of ikarita v0 finds the Cargo packages, runs cargo, makes the crate parts with their outputs and tags, keeps its output the same on each computer, and which example repositories it needs."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T10:01:48+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T01:01:29+09:00" }
 ---
 
 This file is the first of four files on the Rust reader. It specifies the
@@ -271,8 +271,34 @@ Each crate is one part (D31, D33).
   null.
 - **Facts:** none.
 - **`ownFiles`:** its `Cargo.toml` and the `src_path` of each library and
-  `bin` target. **`folder`:** the folder of its `Cargo.toml`. The other
+  `bin` target, except the root file of a binary part (below).
+  **`folder`:** the folder of its `Cargo.toml`. The other
   files of a part are in [the modules](/spec/04b-rust-modules.md).
+
+## The binary of a crate with a library
+
+A crate with a library target and `bin` targets gives one more part for
+each `bin` target that counts (D366). So the lines from `main.rs` to the
+modules of the library show (D367). A crate with no library target is the
+binary itself and gives no binary part.
+
+- **Kind:** `binary` (role `inside`, word `binary`). No output.
+- **Stable name:** `binary:<root file>`, for example `binary:src/main.rs`
+  ([the stable names](/spec/02d-stable-names.md)).
+- **Label:** the target name. **Parent:** the crate.
+- **`code`:** `{ path: <root file>, line: null }`. **`span`:** null.
+- **`ownFiles`:** the root file; the crate no longer owns it.
+- **Description:** the `//!` comment of the root file.
+- **Page:** `binary-` E(target name) `.md` in the folder of the page of
+  the crate (D369, [the committed map](/spec/09a-committed-map.md)).
+- The modules of the binary (`mod commands;` in `main.rs`) keep their
+  names and their parent, the crate: a module can belong to the library
+  and to a binary.
+- The relations, the binding names, the variables, the addresses and the
+  entry points in the root file belong to the binary part (the owner by
+  place, [the patterns](/spec/04d-rust-patterns.md)).
+- When the root file of a `bin` target is also the root file of the
+  library, there is no binary part.
 
 ## Known limit: one very large function
 

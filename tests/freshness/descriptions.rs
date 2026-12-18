@@ -81,7 +81,7 @@ fn check_fails_on_a_changed_part_with_no_description_and_not_on_an_old_one() {
     assert_eq!(ran.code, Some(1), "{ran:?}");
     assert!(
         ran.stdout.ends_with(
-            "The map in docs/ikarita/ is current: 4 files.\n\
+            "The map in docs/ikarita/ is current: 5 files.\n\
              error: no description: src/alpha.rs. Write a //! comment at the top of the file.\n\
              To make this a warning, set the variable IKARITA_DESCRIPTIONS to warn (on GitHub: a variable of the repository), or run \"ikarita check --descriptions warn\".\n"
         ),
@@ -223,4 +223,47 @@ fn a_module_written_inside_a_file_counts_only_when_its_lines_change() {
         .write("src/lib.rs", &lib.replace("        1\n", "        2\n"));
     fresh.commit("inner line");
     assert_eq!(check(&fresh.repo, "HEAD~1", &[]).code, Some(1));
+}
+
+#[test]
+fn a_touched_binary_of_a_crate_with_a_library_counts_with_its_root_file() {
+    let fresh = Fresh::new();
+    // The binary of `rust-one-crate` has a description: no failure.
+    assert_eq!(check(&fresh.repo, "HEAD", &[]).code, Some(0));
+    let bare = "fn main() {\n    println!(\"{}\", shop_notes::count(&[]));\n}\n";
+    fresh.repo.write("src/main.rs", bare);
+    fresh.commit("no description");
+    // Before a template: one count, and no failure (D354).
+    let ran = check(&fresh.repo, "HEAD~1", &[]);
+    assert_eq!(ran.code, Some(0), "{ran:?}");
+    assert!(
+        ran.stdout.contains("1 changed part has no description."),
+        "{}",
+        ran.stdout
+    );
+    // After a template: the rule of its language, whatever the template.
+    fresh
+        .repo
+        .write("ikarita.toml", "[descriptions]\ntemplate = \"plain\"\n");
+    fresh.commit("template");
+    fresh
+        .repo
+        .write("src/main.rs", &bare.replace("&[]", "&[][..]"));
+    fresh.commit("binary again");
+    let ran = check(&fresh.repo, "HEAD~1", &[]);
+    assert_eq!(ran.code, Some(1), "{ran:?}");
+    assert!(
+        ran.stdout.contains(
+            "error: no description: src/main.rs. Write a //! comment at the top of the file.\n"
+        ),
+        "{}",
+        ran.stdout
+    );
+    // A change of the library alone does not touch the binary.
+    let lib = fresh.repo.read("src/lib.rs");
+    fresh
+        .repo
+        .write("src/lib.rs", &lib.replace("notes.len()", "notes.len() + 0"));
+    fresh.commit("library");
+    assert_eq!(check(&fresh.repo, "HEAD~1", &[]).code, Some(0));
 }

@@ -526,13 +526,13 @@
     },
     {
       "open": "crate:shop-cli",
-      "width": 582,
+      "width": 820,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 522,
+        "width": 760,
         "height": 192,
         "heightNow": 192
       },
@@ -541,13 +541,13 @@
         "y": 148,
         "width": 200,
         "height": 28,
-        "text": "crate shop-cli · 2 inside"
+        "text": "crate shop-cli · 3 inside"
       },
       "path": [
         {
           "name": null,
           "text": "committed-map-names",
-          "x": 79.4,
+          "x": 198.4,
           "y": 30,
           "width": 172.2,
           "height": 34
@@ -555,7 +555,7 @@
         {
           "name": "dir:crates",
           "text": "crates/",
-          "x": 285.6,
+          "x": 404.6,
           "y": 30,
           "width": 78.6,
           "height": 34
@@ -563,16 +563,16 @@
         {
           "name": "crate:shop-cli",
           "text": "shop-cli",
-          "x": 398.2,
+          "x": 517.2,
           "y": 30,
           "width": 104.4,
           "height": 34
         }
       ],
-      "contains": "M450.4 64C450.4 95 144 95 144 126L144 142L144 148",
+      "contains": "M569.4 64C569.4 95 144 95 144 126L144 142L144 148",
       "boxes": [
         {
-          "part": "module:shop-cli::plan",
+          "part": "binary:crates/shop-cli/src/bin/shop-migrate.rs",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -583,12 +583,23 @@
           "height": 96
         },
         {
-          "part": "module:shop-cli~shop-migrate::plan",
+          "part": "module:shop-cli::plan",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
           "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:shop-cli~shop-migrate::plan",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
           "y": 202,
           "width": 204,
           "height": 96

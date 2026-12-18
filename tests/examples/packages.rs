@@ -226,7 +226,7 @@ fn the_rust_reader_gives_the_packages_and_variables_of_variables_forms() {
     let entries = entries(&facts);
     for entry in vec![
         "environment variables with a name that is not a fixed text rust/src/not.rs:7",
-        "routes of worker::Router",
+        "worker::Router routes that are not in one chain from Router::new",
     ] as Vec<&str>
     {
         assert!(entries.iter().any(|e| e == entry), "{entry}");

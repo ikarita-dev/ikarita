@@ -20,19 +20,23 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - calls through a trait
 - entry points of frameworks with no pattern
 - outside services and databases that no package of the catalog names
-- routes of worker::Router
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 - whether a Tauri command is registered
 - which Rust code a cfg condition or a feature turns off
+- worker::Router routes that are not in one chain from Router::new
 
 ## Descriptions
 
-1 of 10 parts has no description in the code.
+5 of 14 parts have no description in the code.
 
 The description of a part is its doc comment in the code.
 
+- [binary `crates/out-desktop/src/main.rs`](crate/out-desktop/binary-out-desktop.md) · [`crates/out-desktop/src/main.rs`](../../crates/out-desktop/src/main.rs)
+- [binary `crates/out-lib-and-bin/src/main.rs`](crate/out-lib-and-bin/binary-out-lib-and-bin.md) · [`crates/out-lib-and-bin/src/main.rs`](../../crates/out-lib-and-bin/src/main.rs)
+- [binary `crates/out-worker-and-bin/src/main.rs`](crate/out-worker-and-bin/binary-out-worker-and-bin.md) · [`crates/out-worker-and-bin/src/main.rs`](../../crates/out-worker-and-bin/src/main.rs)
+- [binary `crates/out-worker-and-desktop/src/main.rs`](crate/out-worker-and-desktop/binary-out-worker-and-desktop.md) · [`crates/out-worker-and-desktop/src/main.rs`](../../crates/out-worker-and-desktop/src/main.rs)
 - [crate `out-binary`](crate/out-binary.md) · [`crates/out-binary/src/main.rs`](../../crates/out-binary/src/main.rs)
 
 ## The top of the repository

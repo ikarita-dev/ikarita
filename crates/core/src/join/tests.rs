@@ -10,14 +10,19 @@ use crate::run::ReaderFacts;
 use crate::tests::kinds::{CRATE, D1, KV, MODULE};
 use crate::tests::{folder, name, part};
 
-fn code_part(stable: &str, kind: &PartKind, own: &str, parent: Option<&str>) -> PartFact {
+pub(super) fn code_part(
+    stable: &str,
+    kind: &PartKind,
+    own: &str,
+    parent: Option<&str>,
+) -> PartFact {
     let mut made = part(stable, kind, &format!("{own}/Cargo.toml"));
     made.folder = Some(folder(own));
     made.parent = parent.map(name);
     made
 }
 
-fn store(stable: &str, kind: &PartKind, shared: &[(&str, &str, u32)]) -> PartFact {
+pub(super) fn store(stable: &str, kind: &PartKind, shared: &[(&str, &str, u32)]) -> PartFact {
     let mut made = part(stable, kind, shared[0].1);
     made.shared_names = shared
         .iter()
@@ -31,7 +36,7 @@ fn store(stable: &str, kind: &PartKind, shared: &[(&str, &str, u32)]) -> PartFac
     made
 }
 
-fn dependency(from: &str, to: &str) -> UsesFact {
+pub(super) fn dependency(from: &str, to: &str) -> UsesFact {
     UsesFact {
         from: name(from),
         target: UsesTarget::Part(name(to)),
@@ -41,7 +46,7 @@ fn dependency(from: &str, to: &str) -> UsesFact {
     }
 }
 
-fn binding(from: &str, kind: StoreKind, binding: &str, path: &str) -> UsesFact {
+pub(super) fn binding(from: &str, kind: StoreKind, binding: &str, path: &str) -> UsesFact {
     UsesFact {
         from: name(from),
         target: UsesTarget::Shared(SharedName {
@@ -67,7 +72,7 @@ fn join(rust: Facts, wrangler: Facts) -> (Vec<String>, Vec<NotLookedFor>) {
             facts: wrangler,
         },
     ];
-    let (uses, entries) = joined_uses(&all);
+    let (uses, entries) = joined_uses(&all, &[]);
     let lines = uses
         .iter()
         .filter(|fact| fact.fact == FactKind::Binding)
@@ -320,7 +325,7 @@ fn five_hundred_workers_that_use_one_library_join_one_time_for_each_name() {
             facts: wrangler,
         },
     ];
-    let (joined, entries) = joined_uses(&all);
+    let (joined, entries) = joined_uses(&all, &[]);
     let bindings = joined
         .iter()
         .filter(|fact| fact.fact == FactKind::Binding)

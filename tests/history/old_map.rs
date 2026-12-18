@@ -95,8 +95,14 @@ fn the_export_keeps_the_pointer_file_of_git_lfs() {
     let now = map_of_tree_with(&repository.tree(), std::env::var_os("PATH"), VERSION)
         .expect("the map of now")
         .0;
+    let krate = old
+        .map
+        .parts
+        .iter()
+        .find(|part| part.name.as_str() == "crate:shop-notes");
     assert!(
-        old.map.parts[0]
+        krate
+            .expect("the crate")
             .files
             .contains(&"assets/logo.bin".to_owned())
     );
@@ -199,7 +205,7 @@ fn the_cleanup_deletes_only_old_folders_of_the_tool() {
 fn the_old_map_and_the_ages_are_made_at_the_same_time() {
     let hist = Hist::with_example("rust-one-crate", "2026-11-01T00:00:00Z");
     let first = hist.rev("HEAD");
-    hist.repo.write("src/main.rs", "fn main() {}\n");
+    crate::history::ages::change_lib(&hist, "notes.len() + 0");
     hist.commit("2026-11-02T00:00:00Z");
     let repository = hist.repository();
     let history = history(&hist, &repository);
@@ -208,8 +214,9 @@ fn the_old_map_and_the_ages_are_made_at_the_same_time() {
     let (old, ages) = history.old_map_and_ages(Some(&first), &now, &status);
     let old = old.expect("a compared commit").expect("the old map");
     assert_eq!(old.map, expected_map("rust-one-crate"));
-    assert_eq!(ages.len(), 1);
-    assert_eq!(ages[0].after, Some(1));
+    assert_eq!(ages.len(), 2);
+    let crate_age = crate::history::ages::age_of(&ages, "crate:shop-notes");
+    assert_eq!(crate_age.after, Some(1));
     let (none, _) = history.old_map_and_ages(None, &now, &status);
     assert!(none.is_none());
 }

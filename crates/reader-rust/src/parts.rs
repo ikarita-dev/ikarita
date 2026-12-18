@@ -9,7 +9,7 @@ use crate::candidates::NOT_PARTS;
 use crate::code::OVER_PATHS;
 use crate::crates::Crate;
 use crate::docs::inner_description;
-use crate::kinds::CRATE;
+use crate::kinds::{BINARY, CRATE};
 use crate::manifest::manifest_description;
 use crate::merge::{TargetModules, folder_of, module_parts};
 use crate::module_ids::ModuleIds;
@@ -44,6 +44,9 @@ pub(crate) struct CrateCode {
 
 /// The scopes and the modules of one target.
 pub(crate) struct TargetCode {
+    /// The part of the root file: the binary part of a `bin` target of a
+    /// crate with a library (D366, D367); `None` for the crate.
+    pub root: Option<StableName>,
     pub scopes: Vec<Scope>,
     /// The stable name of each number of a module path of the target.
     pub modules: HashMap<usize, StableName>,
@@ -86,8 +89,22 @@ pub(crate) fn add_crate(
     let over_paths = std::mem::take(&mut walker.over_paths);
     let ids = std::mem::take(&mut walker.ids);
     let mut part = crate_part(item, name.clone(), files, sources)?;
-    part.own_files.retain(|path| files.set.contains(path));
+    let binaries = binary_parts(item, &name, files, sources)?;
+    part.own_files.retain(|path| {
+        files.set.contains(path) && !binaries.iter().any(|binary| binary.code.path == *path)
+    });
     facts.parts.push(part);
+    let roots: Vec<Option<StableName>> = item
+        .targets
+        .iter()
+        .map(|target| {
+            binaries
+                .iter()
+                .find(|binary| binary.code.path == target.root)
+                .map(|binary| binary.name.clone())
+        })
+        .collect();
+    facts.parts.extend(binaries);
     let modules = module_parts(key, &name, &ids, &targets)?;
     facts.parts.extend(modules.parts);
     facts.not_owned.extend(test_files);
@@ -122,7 +139,12 @@ pub(crate) fn add_crate(
     let targets = scopes
         .into_iter()
         .zip(modules.names)
-        .map(|(scopes, modules)| TargetCode { scopes, modules })
+        .zip(roots)
+        .map(|((scopes, modules), root)| TargetCode {
+            root,
+            scopes,
+            modules,
+        })
         .collect();
     Ok(CrateCode { name, ids, targets })
 }
@@ -157,6 +179,40 @@ fn crate_part(
         manifest_description(description, &item.manifest, &workspace_manifest, files.read)
     });
     Ok(part)
+}
+
+/// The binary part of each `bin` target whose root file is in the tree,
+/// when the crate also has a library target (D366): its label the target
+/// name, its parent the crate, its own file and place the root file, its
+/// description the `//!` of the root file. A crate with no library is
+/// the binary itself.
+fn binary_parts(
+    item: &Crate,
+    krate: &StableName,
+    files: &TreeFiles,
+    sources: &mut Sources,
+) -> Result<Vec<PartFact>, NameError> {
+    let Some(library) = item.targets.iter().find(|target| target.library) else {
+        return Ok(Vec::new());
+    };
+    let mut parts: Vec<PartFact> = Vec::new();
+    for target in &item.targets {
+        // Cargo only warns when two targets have one root file: that file
+        // gives one part, of the first target in the order of 02d.
+        let taken =
+            target.root == library.root || parts.iter().any(|part| part.code.path == target.root);
+        if target.library || taken || !files.set.contains(&target.root) {
+            continue;
+        }
+        let name = StableName::of_path(&BINARY, &target.root)?;
+        let mut part = PartFact::new(name, &BINARY, &target.name, Place::file(&target.root));
+        part.parent = Some(krate.clone());
+        part.own_files = vec![target.root.clone()];
+        let source = sources.get(&target.root);
+        part.doc_comment = inner_description(&target.root, &source.inner_docs);
+        parts.push(part);
+    }
+    Ok(parts)
 }
 
 /// The files in the folders `tests`, `examples`, `benches`, `target` and

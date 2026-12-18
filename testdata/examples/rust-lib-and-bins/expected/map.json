@@ -2,6 +2,74 @@
   "format": 4,
   "parts": [
     {
+      "name": "binary:src/bin/shop-migrate.rs",
+      "kind": "binary",
+      "role": "inside",
+      "form": "plain",
+      "word": "binary",
+      "label": "shop-migrate",
+      "parent": "crate:shop-cli",
+      "outputs": [],
+      "description": {
+        "summary": "Moves the data of the shop to a new format.",
+        "docComment": {
+          "text": "Moves the data of the shop to a new format.",
+          "place": {
+            "path": "src/bin/shop-migrate.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/bin/shop-migrate.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/bin/shop-migrate.rs"
+      ]
+    },
+    {
+      "name": "binary:src/main.rs",
+      "kind": "binary",
+      "role": "inside",
+      "form": "plain",
+      "word": "binary",
+      "label": "shop-cli",
+      "parent": "crate:shop-cli",
+      "outputs": [],
+      "description": {
+        "summary": "Runs the shop command line.",
+        "docComment": {
+          "text": "Runs the shop command line.",
+          "place": {
+            "path": "src/main.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/main.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/main.rs"
+      ]
+    },
+    {
       "name": "crate:shop-cli",
       "kind": "crate",
       "role": "app",
@@ -43,9 +111,7 @@
       "span": null,
       "files": [
         "Cargo.toml",
-        "src/bin/shop-migrate.rs",
-        "src/lib.rs",
-        "src/main.rs"
+        "src/lib.rs"
       ]
     },
     {

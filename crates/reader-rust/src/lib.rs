@@ -40,9 +40,10 @@ use crate::child::{Parser, RustServer};
 use crate::dependencies::dependency_facts;
 use crate::entries::fixed_entries;
 use crate::parts::{TreeFiles, add_crate};
+use crate::patterns::move_routes;
 use crate::source::Sources;
 use crate::stack::STACK;
-use crate::uses::code_facts;
+use crate::uses::{code_facts, handler_owners};
 use crate::workspaces::{Paths, workspaces};
 use ikarita_model::on_large_stack;
 
@@ -115,6 +116,7 @@ impl ikarita_model::Reader for RustReader {
             let mut sources = Sources::with_parser(parser);
             let mut facts = Facts::default();
             let mut codes = Vec::new();
+            let mut handlers = Vec::new();
             for item in &found {
                 let key = keys
                     .get(&item.manifest)
@@ -128,11 +130,14 @@ impl ikarita_model::Reader for RustReader {
                 let code =
                     add_crate(item, key, &files, &mut sources, &mut facts).map_err(internal)?;
                 let parts = facts.parts.get_mut(first..).unwrap_or_default();
-                let entries = patterns::apply(item, &code, &mut sources, parts);
+                let (entries, routes) = patterns::apply(item, &code, &mut sources, parts);
                 sources.summarize(Vec::new());
                 facts.not_looked_for.extend(entries);
+                handlers.extend(routes.into_iter().map(|route| (codes.len(), route)));
                 codes.push(code);
             }
+            let owners = handler_owners(&found, &codes, &handlers);
+            move_routes(&mut facts.parts, handlers, owners);
             let names: Vec<_> = codes.iter().map(|code| code.name.clone()).collect();
             facts.uses = dependency_facts(&found, &names, &read);
             let (uses, entries, mut extra) = code_facts(&found, &codes, &facts.parts);

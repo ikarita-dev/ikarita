@@ -30,14 +30,11 @@ pub fn age_of(ages: &[DescriptionAge], part: &str) -> DescriptionAge {
 fn the_last_change_of_the_description_and_the_commits_after_it() {
     let hist = Hist::with_example("rust-one-crate", "2026-11-02T09:00:00Z");
     let added = hist.rev("HEAD");
-    hist.repo.write(
-        "src/main.rs",
-        "fn main() {\n    println!(\"{}\", shop_notes::count(&[]));\n}\n",
-    );
+    // A line of the crate that is not its description (`main.rs` is the
+    // binary part, D366).
+    change_lib(&hist, "notes.len() + 0");
     hist.commit("2026-11-05T00:00:00Z");
-    let ages = ages(&hist);
-    assert_eq!(ages.len(), 1);
-    let age = &ages[0];
+    let age = &ages_of_one(&hist);
     assert_eq!(age.state, AgeState::Committed);
     assert_eq!(age.commit.as_deref(), Some(added.as_str()));
     assert_eq!(age.time, Some(1_793_610_000));
@@ -67,9 +64,9 @@ fn the_last_change_of_the_description_and_the_commits_after_it() {
         age.words()
             .ends_with("No commit changed this part after that.")
     );
-    hist.repo.write("src/main.rs", "fn main() {}\n");
+    change_lib(&hist, "notes.len() + 1");
     hist.commit("2026-11-07T00:00:00Z");
-    hist.repo.write("src/main.rs", "fn main() { }\n");
+    change_lib(&hist, "notes.len() + 2");
     hist.commit("2026-11-08T00:00:00Z");
     assert!(
         ages_of_one(&hist)
@@ -78,10 +75,22 @@ fn the_last_change_of_the_description_and_the_commits_after_it() {
     );
 }
 
+/// The age of the crate of `rust-one-crate`; its binary has the other.
 fn ages_of_one(hist: &Hist) -> DescriptionAge {
     let all = ages(hist);
-    assert_eq!(all.len(), 1);
-    all[0].clone()
+    assert_eq!(all.len(), 2);
+    age_of(&all, "crate:shop-notes")
+}
+
+/// Changes the body of `count` in `src/lib.rs`.
+pub fn change_lib(hist: &Hist, body: &str) {
+    let lib = hist.repo.read("src/lib.rs");
+    let at = lib.find("notes.len()").expect("the body of count");
+    let end = at + lib[at..].find('\n').expect("a line end");
+    hist.repo.write(
+        "src/lib.rs",
+        &format!("{}{body}{}", &lib[..at], &lib[end..]),
+    );
 }
 
 #[test]
@@ -148,18 +157,15 @@ fn with_no_commit_each_description_is_not_committed() {
     hist.repo
         .copy(&crate::harness::example("rust-one-crate").join("repo"));
     let ages = ages(&hist);
-    assert_eq!(ages.len(), 1);
-    assert_eq!(ages[0].state, AgeState::NotCommitted);
-    assert_eq!(
-        (
-            ages[0].commit.as_deref(),
-            ages[0].time,
-            ages[0].oldest,
-            ages[0].after
-        ),
-        (None, None, None, None)
-    );
-    assert_eq!(ages[0].words(), "Description changed, not committed.");
+    assert_eq!(ages.len(), 2);
+    for age in &ages {
+        assert_eq!(age.state, AgeState::NotCommitted);
+        assert_eq!(
+            (age.commit.as_deref(), age.time, age.oldest, age.after),
+            (None, None, None, None)
+        );
+        assert_eq!(age.words(), "Description changed, not committed.");
+    }
 }
 
 #[test]
@@ -191,10 +197,11 @@ fn a_git_call_that_does_not_stop_in_its_limit_gives_an_unknown_age() {
         .with_age_limit(Duration::from_secs(1));
     let map = hist.map_now(&repository);
     let ages = history.ages(&map, &history.uncommitted().expect("the status"));
-    assert_eq!(ages.len(), 1);
-    assert_eq!(ages[0].state, AgeState::Unknown);
-    assert_eq!(ages[0].words(), "The age of the description is not known.");
-    let json = serde_json::to_string(&ages[0]).expect("JSON");
+    assert_eq!(ages.len(), 2);
+    assert!(ages.iter().all(|age| age.state == AgeState::Unknown));
+    let age = age_of(&ages, "crate:shop-notes");
+    assert_eq!(age.words(), "The age of the description is not known.");
+    let json = serde_json::to_string(&age).expect("JSON");
     assert_eq!(
         json,
         r#"{"part":"crate:shop-notes","state":"unknown","commit":null,"time":null,"oldest":null,"after":null}"#

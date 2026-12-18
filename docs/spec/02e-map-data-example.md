@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the map data: an example"
 description: "Gives one complete example of valid map data, an excerpt of example-shop, in the exact byte form of the map data."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T08:53:32+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T01:10:37+09:00" }
 ---
 
 This file is the fifth of five files on the model of ikarita v0. It gives
@@ -274,10 +274,6 @@ the same texts.
       "place": null
     },
     {
-      "text": "routes of worker::Router",
-      "place": null
-    },
-    {
       "text": "services that the code reaches by an address from configuration or a variable",
       "place": null
     },
@@ -291,6 +287,10 @@ the same texts.
     },
     {
       "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    },
+    {
+      "text": "worker::Router routes that are not in one chain from Router::new",
       "place": null
     }
   ],

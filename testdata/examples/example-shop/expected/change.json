@@ -203,6 +203,17 @@
       }
     },
     {
+      "open": "crate:shop-admin",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
       "open": "crate:shop-api",
       "boxes": [
         {
