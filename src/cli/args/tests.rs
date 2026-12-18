@@ -57,25 +57,24 @@ fn the_version() {
 
 #[test]
 fn the_options_in_any_order() {
-    let map = |dry_run, json| {
+    let map = |dry_run, no_skill, json| {
         Parsed::Run(Command::Map {
             dry_run,
-            no_skill: false,
+            no_skill,
             json,
         })
     };
-    assert_eq!(parsed(&["map"]), map(false, false));
+    assert_eq!(parsed(&["map"]), map(false, false, false));
+    assert_eq!(parsed(&["map", "--no-skill"]), map(false, true, false));
     assert_eq!(
-        parsed(&["map", "--no-skill", "--dry-run"]),
-        Parsed::Run(Command::Map {
-            dry_run: true,
-            no_skill: true,
-            json: false,
-        })
+        parsed(&["map", "--json", "--dry-run"]),
+        map(true, false, true)
     );
-    assert_eq!(parsed(&["map", "--json", "--dry-run"]), map(true, true));
-    assert_eq!(parsed(&["map", "--dry-run", "--json"]), map(true, true));
-    assert_eq!(parsed(&["map", "--dry-run", "--"]), map(true, false));
+    assert_eq!(
+        parsed(&["map", "--dry-run", "--json"]),
+        map(true, false, true)
+    );
+    assert_eq!(parsed(&["map", "--dry-run", "--"]), map(true, false, false));
     assert_eq!(
         parsed(&["check", "--json"]),
         Parsed::Run(Command::Check { json: true })
