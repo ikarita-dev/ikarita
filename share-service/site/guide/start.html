@@ -29,24 +29,26 @@
 <pre class="g-out"><code>{{NAME}}: installed the git hooks pre-commit, pre-merge-commit, post-commit and post-merge; they keep the map current at each commit and merge.
 {{NAME}}: set the merge driver "{{NAME}}" in the git setting of this clone.
 {{NAME}}: wrote .github/workflows/{{NAME}}.yml; CI checks the map at each push and pull request.
+{{NAME}}: wrote the block of {{NAME}} in AGENTS.md: the rules for agents. Commit it with the code.
 new       docs/{{NAME}}/README.md
 new       docs/{{NAME}}/crate/shop-admin.md
 …
 Wrote the map in docs/{{NAME}}/: 33 new, 0 changed, 0 deleted, 0 unchanged.
 5 of 29 parts have no description in the code.
 Commit docs/{{NAME}}/ and .github/workflows/{{NAME}}.yml with the code.</code></pre>
-<p>The first map does four things:</p>
+<p>The first map does five things:</p>
 <ul class="g-list">
 <li><code>docs/{{NAME}}/</code>: one page for each part of the code.</li>
 <li>Four git hooks. They write the map again at each commit and merge.</li>
 <li>The merge driver <code>{{NAME}}</code>. At a merge, the hook makes the map of the merge.</li>
 <li><code>.github/workflows/{{NAME}}.yml</code>: a CI job that runs <code>{{NAME}} check</code>.</li>
+<li>A block of rules for agents in <code>AGENTS.md</code>: read the map before a change, and write the missing descriptions. It makes <code>AGENTS.md</code> when there is none, and changes no line outside its block. <code>{{NAME}} map <span class="nw">--no-agents</span></code> or <code>{{NAME_UPPER}}_NO_AGENTS=1</code> stops it.</li>
 </ul>
 </section>
 <section aria-labelledby="commit">
 <h2 id="commit"><a href="#commit">Commit it</a></h2>
-<p>Commit the map and the CI job with the code. Do not edit <code>docs/{{NAME}}/</code> by hand.</p>
-<div class="command"><code>git add docs/{{NAME}} .github/workflows/{{NAME}}.yml &amp;&amp; git commit -m "Add the map"</code><button type="button" class="copy" data-copy="git add docs/{{NAME}} .github/workflows/{{NAME}}.yml &amp;&amp; git commit -m &quot;Add the map&quot;" hidden>Copy</button></div>
+<p>Commit the map, the CI job and <code>AGENTS.md</code> with the code. Do not edit <code>docs/{{NAME}}/</code> by hand.</p>
+<div class="command"><code>git add docs/{{NAME}} .github/workflows/{{NAME}}.yml AGENTS.md &amp;&amp; git commit -m "Add the map"</code><button type="button" class="copy" data-copy="git add docs/{{NAME}} .github/workflows/{{NAME}}.yml AGENTS.md &amp;&amp; git commit -m &quot;Add the map&quot;" hidden>Copy</button></div>
 <p class="g-see">From now on, the hooks keep the map current. You do not run <code>{{NAME}} map</code> before a commit.</p>
 </section>
 <section aria-labelledby="open">

@@ -70,6 +70,7 @@
 <p>It writes <code>~/.claude/skills/ikarita/SKILL.md</code> when you have <code>~/.claude</code>, and <code>~/.agents/skills/ikarita/SKILL.md</code> when you have <code>~/.agents</code>, which other agent tools read. It never writes over a skill that ikarita did not write, and it prints where it wrote. After an update of ikarita, the next <code>ikarita map</code> updates the skill. It does nothing in CI, with <code>ikarita map --no-skill</code>, or when <code>IKARITA_NO_SKILL=1</code> is set.</p>
 <p>To install it again, or in the folder of another agent tool, run <code>ikarita skill</code> or <code>ikarita skill --dir &lt;folder&gt;</code>.</p>
 <p>An agent with no skill can still read the map: tell it to start at <code>docs/ikarita/README.md</code>.</p>
+<p>Each <code>ikarita map</code> also writes a short block of rules into <code>AGENTS.md</code> in the repository, which most agent tools read: read the map before a change, and write the description of each changed part that has none. It writes the block into <code>CLAUDE.md</code> too, only when that file exists and does not import <code>AGENTS.md</code>. It never changes a line outside the block. It does nothing in CI, with <code>ikarita map <span class="nw">--no-agents</span></code>, or when <code>IKARITA_NO_AGENTS=1</code> is set.</p>
 </section>
 <section aria-labelledby="before">
 <h2 id="before"><a href="#before">Ask before a change</a></h2>
