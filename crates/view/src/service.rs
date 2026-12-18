@@ -1,8 +1,9 @@
 //! The view of the share service (16a, "The view"; 14b, "The views"):
 //! four files at `/v/<version>/`, with no inline script and no inline
 //! style, so that the content policy of the service needs no hash (14e).
+//! The script is the one of the mode `shared` (D335).
 
-use crate::{GROUND, HTML, licence_line, named, script, style};
+use crate::{GROUND, HTML, Mode, licence_line, named, script, style};
 
 /// The names of the four files of the view, in the order of `files`.
 pub const VIEW_FILES: [&str; 4] = ["view.html", "ground.js", "view.css", "view.js"];
@@ -48,7 +49,7 @@ pub fn files(version: &str) -> [(&'static str, String); 4] {
         );
     let comment = licence_comment(version);
     let ground = format!("{comment}\n{}\n", ground(version));
-    let script = format!("{comment}\n{}", script(version));
+    let script = format!("{comment}\n{}", script(version, Mode::Shared));
     [
         (VIEW_FILES[0], html),
         (VIEW_FILES[1], ground),

@@ -5,7 +5,7 @@
 use std::fs;
 use std::path::Path;
 
-use super::script;
+use super::all_scripts;
 
 fn read(path: &str) -> String {
     fs::read_to_string(
@@ -18,7 +18,7 @@ fn read(path: &str) -> String {
 
 #[test]
 fn the_script_has_the_words_of_the_marks_the_summary_and_the_compared_point() {
-    let code = script("0.1.0");
+    let code = all_scripts("0.1.0");
     for words in [
         // 12c, "The marks".
         "'+ new'",
@@ -80,7 +80,7 @@ fn the_script_has_the_words_of_the_marks_the_summary_and_the_compared_point() {
 /// legend; the legend has only the marks of the view.
 #[test]
 fn the_legend_and_the_line_of_facts_have_no_list_of_limits() {
-    let code = script("0.1.0");
+    let code = all_scripts("0.1.0");
     for words in [
         "The map did not look for ",
         "'The map did not look for'",

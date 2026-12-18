@@ -279,21 +279,15 @@ function startMap(data) {
 
   startTabs((view) => go({ ...state, view }));
   startPartsButton(byId('parts'), byId('main'), byId('aside'), fit);
-  // A local page shares to its service; the other pages copy the link.
-  const service = data.mode === 'local' ? sendService() : null;
-  const here = () => canonical(state, data.homeOpen);
-  if (service) startSend(byId('share'), byId('tip'), service, here);
-  else startCopy(byId('share'), byId('tip'), data.mode, here);
+  // A local page shares to its service (`sendshare.js`); the other pages
+  // copy the link (`copy.js`). Each page holds one of the two (D335).
+  startShare(byId('share'), byId('tip'), () => canonical(state, data.homeOpen), data.mode);
   svg.hidden = false;
   byId('size').hidden = false;
   readAddress(true);
 }
 
 startGround();
-// The view of the share service has no data block (16a): a shared page (14e).
-if (document.getElementById('{{NAME}}-data') === null) startShared();
-else {
-  const data = readData();
-  if (data === null) showError('The data in this page cannot be read. Run "{{NAME}} open" again.');
-  else startMap(data);
-}
+// The start of a page of the tool (`start.js`) or of the view of the
+// share service (`shared.js`): each page holds one of the two (D335).
+startPage();

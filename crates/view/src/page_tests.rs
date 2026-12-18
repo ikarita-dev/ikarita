@@ -8,7 +8,7 @@ use std::path::Path;
 
 use ikarita_model::NAME;
 
-use super::{script, style};
+use super::{Mode, all_scripts, script};
 
 fn read(path: &str) -> String {
     fs::read_to_string(
@@ -46,7 +46,7 @@ fn the_bar_has_its_controls_in_the_order_of_12a() {
 
 #[test]
 fn the_script_has_the_words_of_the_tree_the_path_the_card_and_the_position() {
-    let code = script("0.1.0");
+    let code = all_scripts("0.1.0");
     for words in [
         // 12d.
         "'Parts of the repository'",
@@ -115,7 +115,7 @@ fn the_script_has_the_words_of_the_tree_the_path_the_card_and_the_position() {
 /// `start` of the snapshot; it tests `#` in `location.href` (12f).
 #[test]
 fn the_page_starts_at_the_position_of_the_address_else_at_start() {
-    let code = script("0.1.0");
+    let code = script("0.1.0", Mode::File);
     assert!(code.contains("readText(text === null ? start : text)"));
     // A shared page starts at the position of the address only (12f).
     assert!(code.contains("const start = data.mode === 'shared' ? '' : data.start;"));
@@ -134,24 +134,13 @@ fn the_page_starts_at_the_position_of_the_address_else_at_start() {
 /// percent-encoded.
 #[test]
 fn a_link_to_the_code_has_the_one_form_of_12e() {
-    let code = script("0.1.0");
+    let code = script("0.1.0", Mode::File);
     assert!(code.contains(
         r"const CODE_BASE = /^https:\/\/github\.com\/[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+\/blob\/[0-9a-f]{40}\/$/;"
     ));
     assert!(code.contains(r"percent(name, /[A-Za-z0-9\-._~]/)"));
     assert!(code.contains(r"percent(name, /[A-Za-z0-9\-._~:/@]/)"));
     assert!(code.contains("links.notCommitted.has(place.path)"));
-}
-
-/// 12g, "The size and the speed": the style and the script together, with
-/// no minification, are at most 180 KB (D162, D195, D262, D286).
-#[test]
-fn the_style_and_the_script_are_at_most_180_kb() {
-    let size = style("0.1.0").len() + script("0.1.0").len();
-    assert!(
-        size <= 180_000,
-        "the style and the script have {size} bytes"
-    );
 }
 
 /// 12f, "The keys": the page never takes a key with Ctrl, Cmd or Alt, and

@@ -1,5 +1,6 @@
 // The shared page (14e): it reads the key after `#`, fetches and unlocks
-// the bytes, and draws the snapshot; else one message of 14e.
+// the bytes, and draws the snapshot; else one message of 14e. Only the
+// view of the share service holds this file (D335).
 
 // The messages of a shared page (14e, "The messages"). The service writes
 // `not-found` and `stopped` with the same words on its own pages.
@@ -13,9 +14,6 @@ const SHARE_MESSAGES = {
   'service-error': 'The share service had an error. Load the page again later.',
   'unknown-format': 'This map has a format that this page does not know. Load the page again; if the message stays, report it.',
 };
-
-// The route of the locked bytes of a share (14b).
-const SHARES_ROUTE = '/api/v1/shares/';
 
 // The value of the first item `k=` after `#`, or null.
 function keyOfAddress() {
@@ -85,8 +83,13 @@ async function loadShare() {
   return { data, keyText };
 }
 
-// The start of a shared page.
-async function startShared() {
+// The start of the view of the share service (`main.js`). A shared link
+// has no data block (14e); the live map of the site has one (16a).
+async function startPage() {
+  if (document.getElementById('{{NAME}}-data') !== null) {
+    startData();
+    return;
+  }
   let loaded;
   try {
     loaded = await loadShare();
