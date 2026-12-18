@@ -273,7 +273,7 @@ of issue 6). The new work of `0.1.0-alpha.8` in the page:
 | **Total** | about 4 000 |
 
 The page of `0.1.0-alpha.7` has 174 466 bytes, so about 5 500 bytes are
-free. Measured at the build: 179 256 bytes (4 790 more, 744 free), with
+free. Measured at the build: 179 211 bytes (4 745 more, 789 free), with
 the hanging indent of a long row of `Entry points and pages` and the
 double click that opens the box of its first click when the fit moved
 the picture. The step of D317 that the build needed: none.

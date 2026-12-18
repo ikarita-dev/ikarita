@@ -132,8 +132,8 @@ The measures, release build, on a computer with Apple silicon:
 | --- | --- | --- |
 | `ikarita map --dry-run` of 1 000 JavaScript files of 5 KB, each with a constant address, a `fetch` of it, a `fetch` of a path and an import | at most 1 s | 0.21 to 0.23 s (1 010 parts: the files, the App, 7 web addresses) |
 | The first picture of `example-fleet` (`speed.spec.js`, Chromium) | less than 300 ms | 18.7 ms |
-| The style and the script | at most 180 000 bytes | 179 256 bytes (alpha.7: 174 466) |
-| The page of `example-fleet` with `example-fleet-before` | at most 465 000 bytes (D330) | 462 852 bytes |
+| The style and the script | at most 180 000 bytes | 179 211 bytes (alpha.7: 174 466) |
+| The page of `example-fleet` with `example-fleet-before` | at most 465 000 bytes (D330) | 462 807 bytes |
 
 The Rust and Go repositories of ticket 22 are not in this repository, so
 the build did not measure them again; the readers add one test of the
