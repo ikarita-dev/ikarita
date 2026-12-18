@@ -276,7 +276,7 @@ After a template, one line `no-description` for each part:
 
 ```text
 ikarita: no description: crates/shop-api/src/refunds.rs. Write a //! comment at the top of the file.
-ikarita: no description: lib/invoice-reminders.ts. Write it at the top of the file, as ikarita.toml says.
+ikarita: no description: src/orders/reminders.ts. Write it at the top of the file, as ikarita.toml says.
 ```
 
 1. One line for each part, in the order of the map data, at most 20.

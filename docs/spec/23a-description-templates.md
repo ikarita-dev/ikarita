@@ -4,7 +4,7 @@ title: "ikarita spec — description templates: the command, the view, ikarita.t
 description: "What 0.1.0-alpha.10 adds so that agents write the missing descriptions: the settings file ikarita.toml, the command ikarita template, the template view of the page, the proposed part, the templates by language, the words of the terminal, the hook, CI, AGENTS.md and the skill before and after a template, the file comment after the imports, and the last line of map. The first of two files on 0.1.0-alpha.10."
 tags: [ikarita, spec, alpha-10]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T02:00:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T04:10:00+09:00" }
 ---
 
 This file is the first of two files on `0.1.0-alpha.10`. The owner accepted
@@ -13,7 +13,7 @@ the design on 2026-12-18 (the plan and the pictures of the prototype
 says how the page saves the choice. The rows D346 to D360 and D391 to D395 are in [the decisions](/decisions.md).
 
 The reason: in `0.1.0-alpha.9`, CI fails on a changed part with no
-description (D342). A repository with many such parts (academy: 224 of
+description (D342). A repository with many such parts (for example, 224 of
 290) can then not change code before an agent writes text that nobody
 asked for, in a form that nobody chose. In `0.1.0-alpha.10` the person
 first chooses the form once. Until then, nothing blocks.
@@ -144,8 +144,8 @@ any, because there the choice matters. The tool computes it (Rust) and
 writes its stable name in the snapshot; the page does not compute it.
 
 Note: with the reader change of "The file comment after the imports",
-`lib/session.ts` of academy gets its description, so academy gets
-another proposed part. The test report names it.
+a file with a comment right after its imports gets its description, so a
+repository can get another proposed part. The test report names it.
 
 # The template view of the page
 
@@ -224,8 +224,8 @@ nothing blocks. After a template, each line names the file.
 | Where | Before a template | After a template |
 | --- | --- | --- |
 | `ikarita map` | `224 of 290 parts have no description. To let agents write them, run: ikarita template` | `224 of 290 parts have no description in the code.` (the line of alpha.9) |
-| hook, commit passes | `ikarita: 1 changed part has no description. To let agents write it, run: ikarita template` | `ikarita: no description: lib/invoice-reminders.ts. Write it at the top of the file, as ikarita.toml says.` |
-| `ikarita check` in CI | `warning: 1 changed part has no description. To let agents write it, run: ikarita template` (exit 0) | `error: no description: lib/invoice-reminders.ts. Write it at the top of the file, as ikarita.toml says.` (exit 1) |
+| hook, commit passes | `ikarita: 1 changed part has no description. To let agents write it, run: ikarita template` | `ikarita: no description: src/orders/reminders.ts. Write it at the top of the file, as ikarita.toml says.` |
+| `ikarita check` in CI | `warning: 1 changed part has no description. To let agents write it, run: ikarita template` (exit 0) | `error: no description: src/orders/reminders.ts. Write it at the top of the file, as ikarita.toml says.` (exit 1) |
 | `ikarita open` in a terminal | `Opened the map of shop in the browser: http://127.0.0.1:4317/` and `The page can save your description template in ikarita.toml. Stop with Ctrl+C.` | the same |
 
 - Each line before a template is shorter than 100 columns. It does not
@@ -271,12 +271,12 @@ TypeScript reader also takes, when the file has no file comment before
 its code, the first comment that comes right after the last `import`
 (only empty lines between). It is the file comment when an empty line
 comes after it, when it has a tag of step 3 of 19b, or when it has at
-least two lines of text. Academy has about 100 such files; the test
-report gives the count and 20 examples for the owner to read.
+least two lines of text. The test report of the lead gives the count
+in real repositories and 20 examples for the owner to read.
 
 **An `export … from` line counts as an `import`** in step 3 of 19b. So a
 barrel with a comment at its top gets that comment
-(`db/schema/index.ts` of academy).
+(for example a `db/schema/index.ts` that only re-exports its tables).
 
 This answers the open point "Does a `//` block at the top count with the
 Plain comment template?": a run of `//` lines already counts with each
@@ -287,7 +287,7 @@ template (19b); `db/schema/index.ts` had none only because an
 
 **(D357)** The last line names every file that the command
 wrote and that the person commits: `.github/workflows/ikarita.yml` is in
-it also when only its version line changed (academy and bookmarks showed
+it also when only its version line changed (two real repositories showed
 the bug). A test covers the raise of the version.
 
 # The data
