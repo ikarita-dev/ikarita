@@ -3,6 +3,7 @@
 
 use std::collections::HashMap;
 use std::path::PathBuf;
+use std::sync::Mutex;
 
 use serde_json::{Value, json};
 
@@ -10,6 +11,7 @@ use super::http::{Answer, Request};
 use super::top::top_of_file;
 use crate::settings::{self, Template};
 use crate::sharing::client::{self, Failure};
+use crate::snapshot::Descriptions;
 
 /// The most bytes of the body of `POST /template` (23b, rule 4).
 pub const TEMPLATE_BODY: usize = 4 * 1024;
@@ -38,9 +40,14 @@ pub struct Site {
     pub port: u16,
     /// The key of the page: 64 hexadecimal digits.
     pub key: String,
-    pub page: Vec<u8>,
+    /// The page, with the template of the last Save in its data.
+    pub page: Mutex<String>,
+    /// The value `descriptions` of the snapshot in the page.
+    pub descriptions: Mutex<Descriptions>,
     /// The content policy of the page.
     pub policy: String,
+    /// The script and the style of the template view (D391).
+    pub view: (String, String),
     /// The root of the repository.
     pub root: PathBuf,
     /// The file of each part of the snapshot that has one: the only
@@ -92,8 +99,24 @@ impl Site {
             return Answer {
                 status: 200,
                 kind: "text/html; charset=utf-8",
-                body: self.page.clone(),
+                body: lock(&self.page).clone().into_bytes(),
                 policy: self.policy.clone(),
+            };
+        }
+        // The template view holds no data: no key (D391).
+        let view = match request.path.as_str() {
+            ikarita_view::template::SCRIPT_PATH => {
+                Some(("text/javascript; charset=utf-8", &self.view.0))
+            }
+            ikarita_view::template::STYLE_PATH => Some(("text/css; charset=utf-8", &self.view.1)),
+            _ => None,
+        };
+        if let (Some((kind, text)), "GET") = (view, request.method.as_str()) {
+            return Answer {
+                status: 200,
+                kind,
+                body: text.clone().into_bytes(),
+                policy: "default-src 'none'".to_owned(),
             };
         }
         if !request
@@ -149,16 +172,32 @@ impl Site {
             None
         };
         match settings::write(&self.root, template, custom) {
-            Ok(changed) => Answer::json(
-                200,
-                &json!({
-                    "template": template.name(),
-                    "file": crate::messages::settings_file(),
-                    "changed": changed,
-                }),
-            ),
+            Ok(changed) => {
+                self.saved(template, custom);
+                Answer::json(
+                    200,
+                    &json!({
+                        "template": template.name(),
+                        "file": crate::messages::settings_file(),
+                        "changed": changed,
+                    }),
+                )
+            }
             Err(failed) => error(400, failed.code, &failed.message),
         }
+    }
+
+    /// After a Save, the page holds the new template, so a reload of the
+    /// tab shows it. Only the data block changes, which the content policy
+    /// does not hash.
+    fn saved(&self, template: Template, custom: Option<&str>) {
+        let mut words = lock(&self.descriptions);
+        let old = data_text(&words);
+        words.template = Some(template);
+        words.custom = custom.map(str::to_owned);
+        let new = data_text(&words);
+        let mut page = lock(&self.page);
+        *page = page.replacen(&old, &new, 1);
     }
 
     /// `POST /share`: the locked bytes to the share service (D349).
@@ -187,6 +226,20 @@ impl Site {
         }
         relay((self.forward)(Call::Delete { id, token }))
     }
+}
+
+/// The value of a lock, also after a panic of another holder.
+fn lock<T>(mutex: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
+    mutex
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+}
+
+/// The key and the value `descriptions` as the data block of the page
+/// holds them (each `<` as `\u003c`, 12a).
+fn data_text(words: &Descriptions) -> String {
+    let json = serde_json::to_string(words).unwrap_or_default();
+    format!("\"descriptions\":{}", json.replace('<', "\\u003c"))
 }
 
 /// The name of a header of the API in lower case: `<name>-<words>`.

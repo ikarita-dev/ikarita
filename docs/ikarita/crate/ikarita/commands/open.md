@@ -27,7 +27,7 @@ None.
 - [crate `ikarita-core`](../../ikarita-core.md) · approximate · 1 relation of a part inside · [`src/commands/open/page_file.rs:12`](../../../../../src/commands/open/page_file.rs#L12)
 - [crate `ikarita-exec`](../../ikarita-exec.md) · approximate · 2 relations of parts inside · [`src/commands/open/browser.rs:12`](../../../../../src/commands/open/browser.rs#L12)
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · 1 relation of a part inside · [`src/commands/open/page_file.rs:13`](../../../../../src/commands/open/page_file.rs#L13)
-- [crate `ikarita-view`](../../ikarita-view.md) · approximate · path in the code, and 1 relation of a part inside · [`src/commands/open.rs:90`](../../../../../src/commands/open.rs#L90)
+- [crate `ikarita-view`](../../ikarita-view.md) · approximate · path in the code, and 2 relations of parts inside · [`src/commands/open.rs:90`](../../../../../src/commands/open.rs#L90)
 - [module `ikarita::commands::now`](now.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/commands/open.rs:13`](../../../../../src/commands/open.rs#L13)
 - [module `ikarita::errors`](../errors.md) · approximate · `use` line, and 2 relations of parts inside · [`src/commands/open.rs:14`](../../../../../src/commands/open.rs#L14)
 - [module `ikarita::history`](../history.md) · approximate · 3 relations of parts inside · [`src/commands/open.rs:15`](../../../../../src/commands/open.rs#L15)

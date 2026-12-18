@@ -39,7 +39,7 @@ None.
 - [crate `ikarita-reader-rust`](ikarita-reader-rust.md) · exact · Cargo dependency · [`Cargo.toml:55`](../../../Cargo.toml#L55)
 - [crate `ikarita-reader-wrangler`](ikarita-reader-wrangler.md) · exact · Cargo dependency · [`Cargo.toml:57`](../../../Cargo.toml#L57)
 - [crate `ikarita-share`](ikarita-share.md) · exact · Cargo dependency, and 11 relations of parts inside · [`Cargo.toml:64`](../../../Cargo.toml#L64)
-- [crate `ikarita-view`](ikarita-view.md) · exact · Cargo dependency, and 2 relations of parts inside · [`Cargo.toml:62`](../../../Cargo.toml#L62)
+- [crate `ikarita-view`](ikarita-view.md) · exact · Cargo dependency, and 4 relations of parts inside · [`Cargo.toml:62`](../../../Cargo.toml#L62)
 
 Indirect: 1 more part, through the parts above.
 
@@ -53,7 +53,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 30 parts inside, 8 related parts outside and 165 relations.
+This part has 30 parts inside, 8 related parts outside and 167 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -77,14 +77,14 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita::descriptions`](ikarita/descriptions.md) · The rule of the descriptions (10b, 11a, D341 to D343): the parts that a change touches and that have no description in the code. · uses 9, used by 3
 - [module `ikarita::hook`](ikarita/hook.md) · `<name> hook <event>` (10c, 11a): only for the hook scripts of the tool and the lines that a repository with its own folder of hooks adds (D121). · uses 16, used by 1
 - [module `ikarita::proposed`](ikarita/proposed.md) · The proposed part of the template view (23a, "The proposed part"; D351): the view opens on one real file part with no description, so the person sees the preview on their own code at once. · uses 2, used by 1
-- [module `ikarita::serve`](ikarita/serve.md) · The local server of `open` and `template` in a terminal (23b; D347 to D350): only the standard library, `127.0.0.1` only, one request at a time on one thread, the page as one complete file. · uses 3, used by 1
+- [module `ikarita::serve`](ikarita/serve.md) · The local server of `open` and `template` in a terminal (23b; D347 to D350): only the standard library, `127.0.0.1` only, one request at a time on one thread, the page as one complete file. · uses 5, used by 1
 - [module `ikarita::sharing`](ikarita/sharing.md) · What `share` and `unshare` need besides the snapshot and the lock (14a, 14c): the address of the service and the argument of `unshare`, the requests to the service, the local record of the shares, and the delete token. · uses 7, used by 2
 
 ### Row 5
 
 - [module `ikarita::history`](ikarita/history.md) · The change view as a library (13a, 13b): what `open` and `share` read from the git history. · uses 8, used by 4
 - [module `ikarita::skill`](ikarita/skill.md) · The skill (15): the text that tells an agent how to use the tool. · uses 6, used by 3
-- [module `ikarita::snapshot`](ikarita/snapshot.md) · The snapshot (14a, "The snapshot"): the one JSON document that the interactive page draws. · uses 8, used by 2
+- [module `ikarita::snapshot`](ikarita/snapshot.md) · The snapshot (14a, "The snapshot"): the one JSON document that the interactive page draws. · uses 8, used by 3
 
 ### Row 6
 

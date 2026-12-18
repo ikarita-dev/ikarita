@@ -1,0 +1,243 @@
+// The template view (23a; D347 to D360, D391): one section left of the
+// card, the live preview in the card, the button and the chip of the
+// bar, and Save. Only the local server sends this file, next to the
+// page; no delivery of the page holds it (D336). It registers one
+// function, which the page calls with its own helpers.
+
+const TPL_NAMES = { doc: 'Doc comment', plain: 'Plain comment', custom: 'Custom' };
+const TPL_FORMS = { doc: '/** @file … */', plain: '// …', custom: 'your header' };
+const TPL_NONE = 'What this file does, in one sentence.';
+const TPL_PLACE = '{description}';
+const TPL_JS = /\.[cm]?[jt]sx?$/;
+
+// The words in lines of at most 40 characters: the first line starts
+// with `first`, each next line with `next`.
+function tplWrap(text, first, next) {
+  const out = [first];
+  let empty = true;
+  for (const word of text.split(' ')) {
+    if (!empty && out[out.length - 1].length + word.length > 40) {
+      out.push(next);
+      empty = true;
+    }
+    out[out.length - 1] += (empty ? '' : ' ') + word;
+    empty = false;
+  }
+  return out;
+}
+
+// The language of a part, by the file of its code: its comment form.
+function tplLanguage(part) {
+  const path = part.code.path;
+  return /\.rs$/.test(path) ? 'rust' : /\.go$/.test(path) ? 'go' : 'js';
+}
+
+// The comment that the template adds at the top of the file of a part,
+// with the text of the description. Rust and Go keep their own form with
+// each template (D352).
+function tplComment(pick, part, text, custom) {
+  const language = tplLanguage(part);
+  if (language === 'rust') return tplWrap(text, '//! ', '//! ');
+  if (language === 'go') return tplWrap(`Package ${part.label} ${text}`, '// ', '// ');
+  if (pick === 'doc') return ['/**', ...tplWrap(`@file ${text}`, ' * ', ' * '), ' */'];
+  if (pick === 'plain') return tplWrap(text, '// ', '// ');
+  return custom.trim().split('\n').flatMap((line) => {
+    const at = line.indexOf(TPL_PLACE);
+    if (at < 0) return [line];
+    const lines = tplWrap(text, line.slice(0, at), /^\s*(\*|\/\/)?\s?/.exec(line)[0]);
+    lines[lines.length - 1] += line.slice(at + TPL_PLACE.length);
+    return lines;
+  });
+}
+
+// The first rule of a custom template that the text breaks, or null: the
+// rules and the words of the tool (23a, "Custom"; D353, D393).
+function tplRule(text) {
+  if (text.split(TPL_PLACE).length !== 2) return 'Write {description} exactly one time.';
+  const trimmed = text.trim();
+  const lines = trimmed.split('\n');
+  const block = /^\/\*[\s\S]*\*\/$/.test(trimmed) && trimmed.length >= 4 && !trimmed.slice(2, -2).includes('*/');
+  if (!block && !lines.every((line) => line.trim().startsWith('//'))) {
+    return 'Write a comment: start with /* and end with */, or start each line with //.';
+  }
+  if (lines.length > 12 || new TextEncoder().encode(trimmed).length > 600) return 'Use at most 12 lines and 600 bytes.';
+  const before = lines.slice(0, lines.findIndex((line) => line.includes(TPL_PLACE)));
+  if (before.some((line) => /^\s*(\/\*+|\*|\/\/)?\s*@/.test(line))) return 'Put {description} before each line that starts with @.';
+  return null;
+}
+
+// The view. `tools` holds the helpers of the page; `go(name)` shows a
+// part with its card; `refresh()` draws the bar and the card again.
+function makeTemplates(tools, data, stage, go, refresh) {
+  const { element, levelText } = tools;
+  const key = document.querySelector('meta[name="{{NAME}}-key"]').content;
+  const words = data.descriptions;
+  const state = { open: false, pick: words.template, note: null, custom: words.custom || '/**\n * {description}\n */' };
+  const parts = data.now.parts;
+  const hasJs = parts.some((part) => TPL_JS.test(part.code.path));
+  const languages = [...new Set(parts.map(tplLanguage))].filter((language) => language !== 'js');
+  const forms = hasJs ? TPL_FORMS : { doc: languages.map((language) => (language === 'go' ? '// Package <name> …' : '//! …')).join(' · ') };
+  const tops = new Map();
+  const ask = (path, init) => fetch(path, { ...init, credentials: 'omit', cache: 'no-store', headers: { 'X-{{NAME}}-Key': key, ...(init || {}).headers } });
+
+  const field = element('textarea', 'tpl-field', null, { rows: 5, spellcheck: 'false', 'aria-label': 'The custom template' });
+  field.value = state.custom;
+  const rule = element('p', 'tpl-rule');
+  const radios = Object.keys(forms).map((name) => element('input', null, null, { type: 'radio', name: 'tpl', value: name }));
+  const rows = radios.map((radio) => element('label', 'tpl-row', [radio, element('b', null, TPL_NAMES[radio.value]),
+    element('code', null, forms[radio.value]), radio.value === 'custom' ? [field, rule] : null]));
+  const save = element('button', 'card-button primary tpl-save', 'Save', { type: 'button' });
+  const note = element('p', 'tpl-note', null, { role: 'status' });
+  const close = element('button', 'tool tpl-close', '×', { type: 'button', title: 'Close', 'aria-label': 'Close the templates' });
+  const section = element('section', 'tpl', [close, element('h2', null, 'Choose a description template'),
+    element('p', 'tpl-say', 'Agents will add this comment at the top of each file they change.'), rows, save, note],
+  { 'aria-label': 'Description template' });
+  section.hidden = true;
+  stage.prepend(section);
+
+  // True when the pick is the saved template, with the same text.
+  const saved = () => state.pick === words.template && (state.pick !== 'custom' || state.custom === words.custom);
+
+  // The section after each change of the state.
+  function show() {
+    const broken = state.pick === 'custom' ? tplRule(state.custom) : null;
+    for (const radio of radios) radio.checked = radio.value === state.pick;
+    field.hidden = state.pick !== 'custom';
+    rule.textContent = broken || '';
+    rule.hidden = field.hidden || !broken;
+    const same = saved();
+    save.disabled = !state.pick || same || Boolean(broken);
+    save.hidden = Boolean(state.note) && !state.failed;
+    note.replaceChildren(...(state.note || []));
+    note.classList.toggle('failed', Boolean(state.failed));
+    note.hidden = !state.note;
+    section.hidden = !state.open;
+    stage.classList.toggle('templating', state.open);
+    refresh();
+  }
+  const change = () => {
+    state.note = null;
+    state.failed = false;
+    show();
+  };
+  radios.forEach((radio) => radio.addEventListener('change', () => {
+    state.pick = radio.value;
+    change();
+  }));
+  field.addEventListener('input', () => {
+    state.custom = field.value;
+    change();
+  });
+  close.addEventListener('click', () => {
+    state.open = false;
+    change();
+  });
+
+  // Save: the server writes `<name>.toml` (23b). The answer of a bad
+  // text names the rule; no answer means that the server stopped.
+  save.addEventListener('click', async () => {
+    save.disabled = true;
+    const custom = state.pick === 'custom' ? state.custom : null;
+    const file = element('code', null, '{{NAME}}.toml');
+    try {
+      const answer = await ask('/template', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ template: state.pick, custom }) });
+      const body = await answer.json().catch(() => null);
+      if (!answer.ok) throw new Error(body && body.error ? body.error.message : `The server answered ${answer.status}.`);
+      Object.assign(words, { template: state.pick, custom });
+      state.failed = false;
+      document.documentElement.classList.add('templated');
+      state.note = [element('span', 'tpl-sign', '✓'), ' Saved in ', file, '. Commit it with your next change.'];
+    } catch (error) {
+      state.note = error instanceof TypeError ? ['The map server stopped. Run ', element('code', null, '{{NAME}} template'), ' again to save.'] : [error.message];
+      state.failed = true;
+    }
+    show();
+  });
+
+  // The file of the preview: the file of the part, else, for a folder, its
+  // first file with no description in the order of the tree, else its
+  // index file (23a).
+  const holds = (part) => Boolean(part.folder) || part.word === 'folder' || part.role === 'app';
+  function fileOf(part) {
+    if (!holds(part)) return part;
+    const folder = part.name.slice(part.name.indexOf(':') + 1).replace(/^\.$/, '');
+    const inside = parts.filter((item) => !holds(item) && /\.[a-z]+$/.test(item.code.path) && item.code.path.startsWith(folder ? `${folder}/` : ''))
+      .sort((a, b) => (a.code.path < b.code.path ? -1 : 1));
+    return inside.find((item) => !item.description) || inside.find((item) => /(^|\/)index\.[^/]+$/.test(item.code.path)) || null;
+  }
+
+  // The top of the file, from the server: undefined while it comes, false
+  // when the server does not answer.
+  function top(part) {
+    if (tops.has(part.name)) return tops.get(part.name);
+    tops.set(part.name, undefined);
+    ask(`/top/${encodeURIComponent(part.name)}`).then((answer) => (answer.ok ? answer.json() : false), () => false)
+      .then((found) => {
+        tops.set(part.name, found);
+        if (state.open) refresh();
+      });
+    return undefined;
+  }
+
+  // The lines of `Top of <path>`: the added lines in green, then the
+  // first lines of the file.
+  function topLines(file, pick) {
+    const text = file.description ? file.description.summary : TPL_NONE;
+    const added = pick ? [...tplComment(pick, file, text, state.custom), ''] : [];
+    const found = file.code.line > 1 ? false : top(file);
+    const lines = added.map((line, at) => element('div', 'tpl-add', [element('i', null, `+${at + 1}`), line]));
+    (found ? found.lines.slice(0, 6) : []).forEach((line, at) => lines.push(element('div', null, [element('i', null, `${at + added.length + 1}`), line])));
+    if (found && found.lines.length > 6) lines.push(element('div', null, [element('i'), '…']));
+    return [element('p', 'tpl-on', ['Top of ', element('code', null, file.code.path)]), element('pre', 'tpl-top', lines)];
+  }
+
+  return {
+    // Opens the view on a part, or on the proposed part (D351).
+    open(name) {
+      state.open = true;
+      const chosen = name || words.proposed;
+      if (chosen) go(chosen);
+      change();
+      // On a phone the page is wider than the screen (D359).
+      section.scrollIntoView({ block: 'nearest', inline: 'end' });
+    },
+    // The button of the bar before a template; the chip after it.
+    bar() {
+      const chosen = words.template;
+      const button = chosen
+        ? element('button', 'tool tpl-chip', [element('span', 'tpl-sign', '✓'), ` ${TPL_NAMES[chosen]}`], { type: 'button', title: `Description template: ${TPL_NAMES[chosen]}. Click to change it.` })
+        : element('button', 'tool tpl-flag', '! No template', { type: 'button', title: 'Choose a description template' });
+      button.addEventListener('click', () => this.open(null));
+      return button;
+    },
+    // The button of a card with no description, before a template.
+    button(part) {
+      if (words.template || state.open) return null;
+      const button = element('button', 'card-button tpl-choose', 'Choose a description template', { type: 'button' });
+      button.addEventListener('click', () => this.open(part.name));
+      return button;
+    },
+    // "What it does" while the view is open: `content` is the content of
+    // the card. Null when the view is closed.
+    preview(part, content) {
+      if (!state.open) return null;
+      const file = fileOf(part);
+      const after = file ? topLines(file, state.pick) : [];
+      if (state.pick && saved()) return [content, after];
+      const shown = file || part;
+      if (!state.pick) return [content, element('p', 'tpl-on', 'On the map'), boxOf(shown, null), after];
+      return [element('span', 'tpl-chip', `Preview: ${TPL_NAMES[state.pick]}`), element('p', 'tpl-on', 'On the map'),
+        boxOf(shown, shown.description ? shown.description.summary : TPL_NONE), after];
+    },
+  };
+
+  // The box as it shows on the map, with the text of the preview.
+  function boxOf(part, text) {
+    const box = element('div', 'tpl-box', levelText(part, null).slice(0, 3));
+    if (text !== null) box.lastChild.replaceChildren(text);
+    box.lastChild.classList.toggle('quiet', text === TPL_NONE);
+    return box;
+  }
+}
+
+globalThis.{{NAME}}Templates = makeTemplates;

@@ -41,7 +41,7 @@ None.
 
 ## Used by
 
-- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 2 relations of parts inside · [`Cargo.toml:62`](../../../Cargo.toml#L62)
+- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 4 relations of parts inside · [`Cargo.toml:62`](../../../Cargo.toml#L62)
 - [crate `xtask`](xtask.md) · exact · Cargo dependency, and 3 relations of parts inside · [`xtask/Cargo.toml:13`](../../../xtask/Cargo.toml#L13)
 
 ## Neighbours
@@ -60,15 +60,18 @@ flowchart TB
 
 ## Inside
 
-This part has 2 parts inside, 1 related part outside and 1 relation.
+This part has 3 parts inside, 2 related parts outside and 2 relations.
 
 ```mermaid
 flowchart TB
+  crate__ikarita("crate ikarita · library, binary"):::outside
   crate__xtask("crate xtask · binary"):::outside
   subgraph crate__ikarita_view ["crate ikarita-view · library"]
     crate__ikarita_view__policy["module policy"]
     crate__ikarita_view__service["module service"]
+    crate__ikarita_view__template["module template"]
   end
+  crate__ikarita -.-> crate__ikarita_view__template
   crate__xtask -.-> crate__ikarita_view__service
   classDef outside stroke-dasharray:4 3
 ```
@@ -79,3 +82,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita-view::policy`](ikarita-view/policy.md) · The content policy of the local page (12g, "The content policy"): a `<meta http-equiv="Content-Security-Policy">` that allows no outside source, and only the inline script and style blocks of the page, each by the SHA-256 hash of its exact text. · uses 0, used by 0
 - [module `ikarita-view::service`](ikarita-view/service.md) · The view of the share service (16a, "The view"; 14b, "The views"): four files at `/v/<version>/`, with no inline script and no inline style, so that the content policy of the service needs no hash (14e). · uses 0, used by 1
+- [module `ikarita-view::template`](ikarita-view/template.md) · The template view (23a, 23b; D391): its script and its style, which only the local server sends, next to the page, at the paths below. · uses 0, used by 1

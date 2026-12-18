@@ -94,6 +94,7 @@
   color: var(--soft);
 }
 .summary.none { font-style: italic; color: var(--earth); }
+.templated .summary.none { color: var(--quiet); }
 .summary code { font-size: 0.95em; }
 .l4 {
   flex-shrink: 0;

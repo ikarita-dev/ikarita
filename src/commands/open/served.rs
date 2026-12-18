@@ -55,8 +55,13 @@ pub fn serve_page(
     let site = Site {
         port,
         key,
-        page: page.into_bytes(),
+        page: std::sync::Mutex::new(page),
+        descriptions: std::sync::Mutex::new(now.descriptions.clone()),
         policy,
+        view: (
+            ikarita_view::template::script(run.version),
+            ikarita_view::template::style(run.version),
+        ),
         root: repository.root.clone(),
         files: now.part_files(),
         forward: forward(service.clone(), run.version.to_owned(), run.env.to_vec()),

@@ -16,6 +16,7 @@ use ikarita_model::NAME;
 
 mod policy;
 pub mod service;
+pub mod template;
 
 pub use policy::policy;
 
@@ -242,7 +243,13 @@ fn page(
     } else {
         service
     };
-    let content = policy::policy(&[&ground, &script], &[&style], connect);
+    let mut content = policy::policy(&[&ground, &script], &[&style], connect);
+    if key.is_some() {
+        // The template view comes from the server itself (D391).
+        content = content
+            .replace("script-src ", "script-src 'self' ")
+            .replace("style-src ", "style-src 'self' ");
+    }
     let mut head = format!("<meta http-equiv=\"Content-Security-Policy\" content=\"{content}\">");
     if let Some(service) = service {
         head.push_str(&format!(
@@ -252,12 +259,25 @@ fn page(
     if let Some(key) = key {
         head.push_str(&format!("\n<meta name=\"{NAME}-key\" content=\"{key}\">"));
     }
+    // The served page loads the template view next to it, before its own
+    // script, which calls it (D391).
+    let (link, tag) = if key.is_some() {
+        (
+            format!(
+                "\n<link rel=\"stylesheet\" href=\"{}\">",
+                template::STYLE_PATH
+            ),
+            format!("<script src=\"{}\"></script>\n", template::SCRIPT_PATH),
+        )
+    } else {
+        (String::new(), String::new())
+    };
     let view = named(HTML, version)
         .replace("{{LICENCE}}", &licence_line(version))
         .replace("{{POLICY}}", &head)
         .replace("{{GROUND}}", &format!("<script>{ground}</script>"))
-        .replace("{{STYLE}}", &format!("<style>{style}</style>"))
-        .replace("{{SCRIPT}}", &format!("<script>{script}</script>"));
+        .replace("{{STYLE}}", &format!("<style>{style}</style>{link}"))
+        .replace("{{SCRIPT}}", &format!("{tag}<script>{script}</script>"));
     // The data goes in last, so that no text of the data is read as a
     // token. The data block is not a script that runs, so the policy
     // needs no hash for it.

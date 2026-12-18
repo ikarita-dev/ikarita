@@ -59,7 +59,8 @@ fn the_script_has_the_words_of_the_tree_the_path_the_card_and_the_position() {
         "`Go to ${part.label}`",
         &format!("'{NAME}.tree'"),
         // 12e.
-        "'No description in the code. The description of a part is its doc comment.'",
+        "'No description in the code.'",
+        "'Your agent will add the description, using your template, the next time it changes this file.'",
         "`From ${manifest.file}`",
         "Not on the map: ",
         "not read: ",

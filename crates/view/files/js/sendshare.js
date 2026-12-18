@@ -81,17 +81,24 @@ async function lockShare(plain) {
 }
 
 // A request to the share service: no cookie, cache, redirect or
-// referrer; a stop after 60 s. Gives the status and the JSON or null.
+// referrer; a stop after 60 s. Gives the status and the JSON or null. A
+// page of the local server sends it through its server, to `/share`,
+// with its key (D349).
 async function askService(service, path, init) {
   const signal = typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(SEND_WAIT) : undefined;
+  const key = document.querySelector('meta[name="{{NAME}}-key"]');
+  const url = key ? path.replace(SHARES_ROUTE.slice(0, -1), '/share') : `${service}${path}`;
+  const headers = key ? { ...init.headers, 'X-{{NAME}}-Key': key.content } : init.headers;
   let response;
   try {
-    response = await fetch(`${service}${path}`, {
-      ...init, credentials: 'omit', cache: 'no-store', redirect: 'error', referrerPolicy: 'no-referrer', signal,
+    response = await fetch(url, {
+      ...init, headers, credentials: 'omit', cache: 'no-store', redirect: 'error', referrerPolicy: 'no-referrer', signal,
     });
   } catch (error) {
-    throw sendFailure(error && error.name === 'TimeoutError' ? 'timeout' : 'network');
+    throw sendFailure(error && error.name === 'TimeoutError' ? 'timeout' : key ? 'stopped' : 'network');
   }
+  // The server names a failure of its own request with 502 or 504.
+  if (key && [502, 504].includes(response.status)) throw sendFailure(response.status === 504 ? 'timeout' : 'network');
   const body = await response.json().catch(() => null);
   return { status: response.status, body };
 }
@@ -184,6 +191,7 @@ function sendReason(error, service) {
     answer: `The share service at ${service} did not give a correct answer.`,
     'too-large': 'The map is too large to share: the locked map is larger than 2 MiB.',
     browser: 'This browser cannot lock the map: it needs the Web Crypto API and CompressionStream.',
+    stopped: 'The map server stopped. Run {{NAME}} open again to share.',
   };
   return reasons[error && error.message] || 'The page could not read its map.';
 }

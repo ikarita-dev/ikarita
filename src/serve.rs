@@ -6,6 +6,8 @@
 pub mod http;
 pub mod routes;
 #[cfg(test)]
+mod limits_tests;
+#[cfg(test)]
 mod tests;
 pub mod top;
 

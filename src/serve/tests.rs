@@ -4,14 +4,14 @@
 
 use std::collections::HashMap;
 use std::io::{Read, Write};
-use std::net::{Ipv4Addr, TcpListener, TcpStream};
+use std::net::{Ipv4Addr, TcpStream};
 use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::Duration;
 
-use super::http::{Request, answer_bytes, read_request};
+use super::http::{Request, answer_bytes};
 use super::routes::{Call, Site, decoded};
-use super::{bind, handle, new_key};
+use super::{bind, handle};
 use crate::sharing::client;
 
 const KEY: &str = "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff";
@@ -36,8 +36,12 @@ fn site(root: PathBuf) -> Site {
     Site {
         port: 4400,
         key: KEY.to_owned(),
-        page: b"<!doctype html>".to_vec(),
+        page: std::sync::Mutex::new(
+            "<!doctype html>{\"descriptions\":{\"template\":null,\"custom\":null,\"proposed\":null},\"served\":true}".to_owned(),
+        ),
+        descriptions: std::sync::Mutex::new(crate::snapshot::Descriptions::default()),
         policy: "default-src 'none'; connect-src 'self'".to_owned(),
+        view: ("// script".to_owned(), "/* style */".to_owned()),
         root,
         files: HashMap::from([("js-file:lib/a.ts".to_owned(), "lib/a.ts".to_owned())]),
         forward: Box::new(|call| {
@@ -114,6 +118,21 @@ fn each_call_but_the_page_needs_the_key() {
             assert_eq!(answer.status, 403, "{method} {path} {key:?}");
         }
     }
+    // The template view needs no key, but the Host (D391).
+    let script = site.answer(&request("GET", "/template.js", &[HOST], b""));
+    assert_eq!(
+        (script.status, script.kind, script.body),
+        (200, "text/javascript; charset=utf-8", b"// script".to_vec())
+    );
+    let style = site.answer(&request("GET", "/template.css", &[HOST], b""));
+    assert_eq!((style.status, style.kind), (200, "text/css; charset=utf-8"));
+    let elsewhere = site.answer(&request(
+        "GET",
+        "/template.js",
+        &[("host", "evil.example:4400")],
+        b"",
+    ));
+    assert_eq!(elsewhere.status, 421);
     let answer = site.answer(&request("GET", "/other", &[HOST, WITH_KEY], b""));
     assert_eq!((answer.status, answer.body.len()), (404, 0));
 }
@@ -225,8 +244,12 @@ fn the_template_is_written_by_rename_with_the_rules_of_the_command() {
     assert_eq!(value["error"]["code"], "settings-bad");
     assert_eq!(post(br#"{"template":"jsdoc"}"#).status, 400);
     assert_eq!(post(b"not json").status, 400);
-    let answer = post(br#"{"template":"custom","custom":"// Team: web\n// {description}"}"#);
+    let answer = post(br#"{"template":"custom","custom":"// Team: web <x>\n// {description}"}"#);
     assert_eq!(answer.status, 200);
+    // The page holds the saved template now, each `<` as in a data block.
+    let page = site.answer(&request("GET", "/", &[HOST], b""));
+    let text = String::from_utf8(page.body).expect("text");
+    assert!(text.contains(r#""descriptions":{"template":"custom","custom":"// Team: web \u003cx>\n// {description}","proposed":null},"served":true"#), "{text}");
     let names: Vec<String> = std::fs::read_dir(&root)
         .expect("list")
         .flatten()
@@ -268,41 +291,6 @@ fn share_goes_through_the_server() {
 }
 
 #[test]
-fn the_limits_of_a_request() {
-    let limit = |method: &str, path: &str| super::routes::body_limit(method, path);
-    let read = |bytes: &[u8]| read_request(&mut &bytes[..], |_| Ok(()), limit);
-    let good = read(b"POST /template HTTP/1.1\r\nHost: a\r\nContent-Length: 2\r\n\r\n{}");
-    assert_eq!(good.map(|request| request.body), Some(b"{}".to_vec()));
-    let head = format!("GET / HTTP/1.1\r\nX-Long: {}\r\n\r\n", "a".repeat(8 * 1024));
-    assert_eq!(read(head.as_bytes()), None);
-    let big = format!(
-        "POST /template HTTP/1.1\r\nContent-Length: {}\r\n\r\n",
-        4 * 1024 + 1
-    );
-    assert_eq!(read(big.as_bytes()), None);
-    assert!(
-        read(
-            format!(
-                "POST /share HTTP/1.1\r\nContent-Length: {}\r\n\r\n",
-                3 * 1024 * 1024
-            )
-            .as_bytes()
-        )
-        .is_none()
-    );
-    assert_eq!(
-        read(b"POST /template HTTP/1.1\r\nTransfer-Encoding: chunked\r\n\r\n"),
-        None
-    );
-    assert_eq!(read(b"GET / HTTP/1.1\r\nContent-Length: 2\r\n\r\nab"), None);
-    assert_eq!(read(b"GET / HTTP/2\r\n\r\n"), None);
-    assert_eq!(
-        read(b"POST /template HTTP/1.1\r\nContent-Length: 5\r\n\r\n{}"),
-        None
-    );
-}
-
-#[test]
 fn a_slow_request_is_closed_and_a_real_one_is_answered() {
     let (listener, port) = bind(4500..=4500).expect("bind");
     let mut site = site(folder("socket"));
@@ -320,7 +308,7 @@ fn a_slow_request_is_closed_and_a_real_one_is_answered() {
     let mut text = String::new();
     stream.read_to_string(&mut text).expect("read");
     assert!(text.starts_with("HTTP/1.1 200 OK\r\n"), "{text}");
-    assert!(text.ends_with("<!doctype html>"));
+    assert!(text.contains("\r\n\r\n<!doctype html>"));
     // A head that never ends: the server closes it after its time.
     let mut slow = TcpStream::connect((Ipv4Addr::LOCALHOST, port)).expect("connect");
     slow.set_read_timeout(Some(Duration::from_secs(20)))
@@ -332,16 +320,4 @@ fn a_slow_request_is_closed_and_a_real_one_is_answered() {
     assert!(rest.is_empty());
     assert!(start.elapsed() < Duration::from_secs(15));
     thread.join().expect("the server");
-}
-
-#[test]
-fn the_port_steps_when_the_first_is_busy() {
-    let busy = TcpListener::bind((Ipv4Addr::LOCALHOST, 4600)).expect("bind");
-    let (next, port) = bind(4600..=4601).expect("bind");
-    assert_eq!(port, 4601);
-    let (_other, port) = bind(4600..=4601).expect("bind");
-    assert!(port != 4600 && port != 4601 && port != 0);
-    drop((busy, next));
-    assert_eq!(new_key().expect("key").len(), 64);
-    assert_ne!(new_key().expect("key"), new_key().expect("key"));
 }
