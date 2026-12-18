@@ -31,3 +31,74 @@ fn a_file_that_is_not_there_cannot_be_read() {
     let mut files = super::JsFiles::new(PathBuf::from("/nonexistent-folder-of-ikarita"), None);
     assert!(files.read("none.js").is_err());
 }
+
+/// The facts of a file that the parse reads.
+fn file(path: &str, text: &str) -> super::JsFile {
+    match read(path, text.as_bytes()) {
+        Read::File { file, .. } => *file,
+        other => panic!("not read: {other:?}"),
+    }
+}
+
+#[test]
+fn a_component_file_gives_the_lines_of_the_file() {
+    let text = "<template>\n  <RouterView />\n</template>\n<script setup lang=\"ts\">\n// The frame of each screen.\n\nimport TopBar from \"@/components/TopBar.vue\";\nconst x: number = fetch(\"/api/cart\");\n</script>\n";
+    let found = file("src/App.vue", text);
+    assert!(!found.partial);
+    assert_eq!(found.imports[0].name, "@/components/TopBar.vue");
+    assert_eq!(found.imports[0].line, 7);
+    let doc = found.doc.expect("a description");
+    assert_eq!(
+        (doc.text.as_str(), doc.first_line),
+        ("The frame of each screen.", 5)
+    );
+    assert_eq!(found.path_calls[0].line, 8);
+}
+
+#[test]
+fn a_component_file_with_a_src_an_unread_block_an_open_block_and_an_html_comment() {
+    let src = file(
+        "a/Cart.vue",
+        "<template><a/></template>\n<script src=\"./cart.ts\"></script>\n",
+    );
+    assert_eq!(
+        (src.imports[0].name.as_str(), src.imports[0].line),
+        ("./cart.ts", 2)
+    );
+    let coffee = file(
+        "a/Legacy.vue",
+        "<script lang=\"coffee\">\nimport a from './a'\n</script>\n",
+    );
+    assert_eq!((coffee.unread, coffee.imports.len()), (Some(1), 0));
+    let open = file("a/Open.vue", "<script>\nimport a from \"./a\";\n");
+    assert!(open.partial);
+    let badge = file(
+        "a/Badge.vue",
+        "<!-- A small round count on an icon. -->\n<template><b/></template>\n",
+    );
+    assert_eq!(
+        badge.doc.expect("a description").text,
+        "A small round count on an icon."
+    );
+    let both = file(
+        "a/B.vue",
+        "<!-- The HTML comment. -->\n<script>\n// The script comment.\n\nexport default {};\n</script>\n",
+    );
+    assert_eq!(both.doc.expect("a description").text, "The script comment.");
+}
+
+#[test]
+fn the_limits_hold_for_a_component_file() {
+    let template = format!("<template><p>{}</p></template>", "x".repeat(6_000));
+    assert_eq!(read("a/Wide.vue", template.as_bytes()), Read::Minified);
+    assert_eq!(read("a/Latin.svelte", b"<p>\xe9</p>"), Read::Refused);
+    // The tokens of the masked text count: a template has none.
+    let long = format!(
+        "<template>\n{}</template>\n<script>a();</script>\n",
+        "<p>a b c</p>\n".repeat(200_000)
+    );
+    assert!(matches!(
+        read("a/Long.vue", long.as_bytes()),
+        Read::File { .. }
+    ));
+}

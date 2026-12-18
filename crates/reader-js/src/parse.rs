@@ -68,6 +68,9 @@ pub(crate) struct JsFile {
     pub named: Vec<crate::named::Named>,
     /// The line of its first `export default`.
     pub default_export: Option<u32>,
+    /// The line of the tag of the first script block of a component file
+    /// in a language that the map cannot read (D378).
+    pub unread: Option<u32>,
 }
 
 /// The three parsers of the reader; one for each run.
@@ -102,14 +105,19 @@ impl JsParser {
         })
     }
 
-    /// The facts of a file by the grammar of its extension. A JavaScript
-    /// file with an error is parsed again with TSX, which reads the simple
-    /// forms of Flow; the second tree counts when it has no error (19a).
+    /// The facts of a file by the grammar of its extension.
     pub(crate) fn read(&mut self, path: &str, source: &str) -> JsFile {
-        let tree = match crate::paths::extension(path) {
-            Some("tsx") => self.tsx.parse(source, None),
-            Some("ts" | "mts" | "cts") => self.typescript.parse(source, None),
-            _ => {
+        self.read_as(Grammar::of_path(path), source)
+    }
+
+    /// The facts of a text by a grammar. A JavaScript text with an error
+    /// is parsed again with TSX, which reads the simple forms of Flow; the
+    /// second tree counts when it has no error (19a).
+    pub(crate) fn read_as(&mut self, grammar: Grammar, source: &str) -> JsFile {
+        let tree = match grammar {
+            Grammar::Tsx => self.tsx.parse(source, None),
+            Grammar::TypeScript => self.typescript.parse(source, None),
+            Grammar::JavaScript => {
                 let tree = self.javascript.parse(source, None);
                 if tree
                     .as_ref()
@@ -131,6 +139,26 @@ impl JsParser {
             },
             |tree| facts_of(&tree, source),
         )
+    }
+}
+
+/// The grammar of the parser for a text.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Grammar {
+    /// JavaScript, with the second parse in TSX of 19a.
+    JavaScript,
+    TypeScript,
+    Tsx,
+}
+
+impl Grammar {
+    /// The grammar of a code file by its extension.
+    fn of_path(path: &str) -> Self {
+        match crate::paths::extension(path) {
+            Some("tsx") => Grammar::Tsx,
+            Some("ts" | "mts" | "cts") => Grammar::TypeScript,
+            _ => Grammar::JavaScript,
+        }
     }
 }
 

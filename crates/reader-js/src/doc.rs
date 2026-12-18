@@ -66,7 +66,7 @@ fn is_divider(lines: &[(u32, String)]) -> bool {
 }
 
 /// True for a comment of a tool or of a licence (19b, step 1).
-fn is_for_a_tool(text: &str) -> bool {
+pub(crate) fn is_for_a_tool(text: &str) -> bool {
     if text.starts_with("/*!") || text.starts_with("///") {
         return true;
     }

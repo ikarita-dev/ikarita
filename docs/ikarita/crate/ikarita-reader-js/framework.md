@@ -31,7 +31,7 @@ None.
 - [module `ikarita-reader-js::leave`](leave.md) · approximate · path in the code · [`crates/reader-js/src/framework.rs:120`](../../../../crates/reader-js/src/framework.rs#L120)
 - [module `ikarita-reader-js::paths`](paths.md) · approximate · `use` line · [`crates/reader-js/src/framework.rs:12`](../../../../crates/reader-js/src/framework.rs#L12)
 
-Indirect: 21 more parts, through the parts above.
+Indirect: 22 more parts, through the parts above.
 
 ## Used by
 

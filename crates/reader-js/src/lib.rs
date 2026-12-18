@@ -15,6 +15,7 @@ mod address;
 mod apps;
 mod calls;
 mod child;
+mod component;
 mod custom;
 mod doc;
 mod entries;
@@ -50,6 +51,7 @@ mod workers;
 #[cfg(test)]
 mod support;
 
+pub use component::{Top, top_of};
 pub use custom::{Custom, PLACE};
 pub use entries::not_looked_for_texts;
 pub use kinds::{JS_APP, JS_FOLDER};

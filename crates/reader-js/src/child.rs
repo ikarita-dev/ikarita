@@ -11,6 +11,7 @@ use std::path::{Path, PathBuf};
 use ikarita_model::{ParseChannel, ParseServer, ParseStop, ReaderError, Served, time_limit};
 use serde::{Deserialize, Serialize};
 
+use crate::component::{self, Flavor};
 use crate::parse::{JsFile, JsParser};
 use crate::stack::STACK;
 use crate::tokens;
@@ -142,7 +143,12 @@ impl JsServer {
         if is_minified(source) {
             return (Ok(Read::Minified), 0);
         }
-        let count = tokens::count(source.as_bytes());
+        // A component file: the parser reads its script blocks (D377).
+        let masked = Flavor::of(path).map(|flavor| component::mask(flavor, source));
+        let text = masked
+            .as_ref()
+            .map_or(source, |masked| masked.text.as_str());
+        let count = tokens::count(text.as_bytes());
         if count > tokens::TOKENS {
             return (Ok(Read::Refused), 0);
         }
@@ -153,7 +159,15 @@ impl JsServer {
                 Err(message) => return (Err(Failure::Internal { message }), 0),
             },
         };
-        let file = self.parser.insert(parser).read(path, source);
+        let parser = self.parser.insert(parser);
+        let file = match masked {
+            Some(masked) => {
+                let mut file = parser.read_as(masked.grammar, &masked.text);
+                masked.finish(&mut file);
+                file
+            }
+            None => parser.read(path, source),
+        };
         let read = Read::File {
             generated: is_generated(source),
             file: Box::new(file),

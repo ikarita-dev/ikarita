@@ -28,9 +28,10 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/child.rs:11`](../../../../crates/reader-js/src/child.rs#L11)
-- [module `ikarita-reader-js::parse`](parse.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/child.rs:14`](../../../../crates/reader-js/src/child.rs#L14)
-- [module `ikarita-reader-js::stack`](stack.md) · approximate · `use` line · [`crates/reader-js/src/child.rs:15`](../../../../crates/reader-js/src/child.rs#L15)
-- [module `ikarita-reader-js::tokens`](tokens.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/child.rs:16`](../../../../crates/reader-js/src/child.rs#L16)
+- [module `ikarita-reader-js::component`](component.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-js/src/child.rs:14`](../../../../crates/reader-js/src/child.rs#L14)
+- [module `ikarita-reader-js::parse`](parse.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/child.rs:15`](../../../../crates/reader-js/src/child.rs#L15)
+- [module `ikarita-reader-js::stack`](stack.md) · approximate · `use` line · [`crates/reader-js/src/child.rs:16`](../../../../crates/reader-js/src/child.rs#L16)
+- [module `ikarita-reader-js::tokens`](tokens.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/child.rs:17`](../../../../crates/reader-js/src/child.rs#L17)
 
 Indirect: 7 more parts, through the parts above.
 
