@@ -225,10 +225,10 @@ jobs:
         working-directory: share-service
       - run: cargo test --locked --test share
 
-  # The views of the share service never change (D84, 16b): each folder of
-  # share-service/assets/v/ that this push or pull request adds is the view
-  # that this build makes; each folder that existed before keeps the bytes
-  # of the commit that added it, and is never removed.
+  # A released view of the share service never changes (D84, 16b): the
+  # folder of a version with a tag v<version> has the bytes of that tag; the
+  # folder of a version with no tag yet is the view that this build makes;
+  # a folder of the commit before the push is never removed.
   view:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -237,6 +237,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+          fetch-tags: true
       - name: Install the Rust of rust-toolchain.toml
         run: rustup toolchain install
       - name: Check the views
@@ -259,17 +260,21 @@ jobs:
               fi
             done
           fi
+          # A released view has the bytes of its tag. A view before its tag
+          # can be made again while the release is prepared, so it must be
+          # the view that this build makes. The working tree is compared,
+          # with the files that git does not track.
           for folder in "$views"/*/; do
             [ -d "$folder" ] || continue
             version=$(basename "$folder")
-            if [ -n "$BASE" ] && ! git cat-file -e "$BASE:$views/$version" 2>/dev/null; then
-              cargo xtask view --check "$version" || failed=1
-            else
-              added=$(git log --diff-filter=A --format=%H -- "$views/$version" | tail -n 1)
-              if ! git diff --quiet "$added" HEAD -- "$views/$version"; then
-                echo "$views/$version changed after $added: a view never changes (D84)"
+            if git rev-parse -q --verify "refs/tags/v$version" > /dev/null; then
+              if ! git diff --quiet "v$version" -- "$views/$version" \
+                || [ -n "$(git ls-files --others -- "$views/$version")" ]; then
+                echo "$views/$version is not the view of the tag v$version: a released view never changes (D84)"
                 failed=1
               fi
+            else
+              cargo xtask view --check "$version" || failed=1
             fi
           done
           exit "$failed"
