@@ -68,11 +68,14 @@ test('Escape goes back to the box of the click, and a step of the path shows tha
   expect(await focused(page)).toBe(WEB);
 });
 
-test('a module with one module in it still opens itself', async ({ page }) => {
+test('a part with one part in it still opens itself', async ({ page }) => {
   const data = snapshot(pages().shop);
   const only = data.levels.filter((item) => item.open !== null && item.data.parts.length === 1);
+  expect(only.length).toBeGreaterThan(0);
   for (const item of only) {
-    const { parent } = data.now.parts.find((part) => part.name === item.open);
+    // The level whose picture has the box: a folder of the page can hold
+    // a top part (crate:shop-admin and its binary, D366).
+    const parent = data.levels.find((level) => level.places.boxes.some((place) => place.part === item.open)).open;
     await open(page, pages().shop, canonical({ open: parent }, data.homeOpen));
     await inside(page, item.open).click();
     expect((await shown(page)).open).toBe(item.open);

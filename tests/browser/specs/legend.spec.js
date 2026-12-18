@@ -108,8 +108,8 @@ test('the card of a part shows the limits of the map in its code, and only there
   await open(page, file, '');
   const limits = page.locator('.card .card-section.limits');
   const items = () => limits.locator('li').evaluateAll((nodes) => nodes.map((node) => [...node.children].map((child) => child.textContent)));
-  // The crate: a file of its folder that no module owns.
-  await goTo(page, 'sel=crate:shop-parse');
+  // The binary of the crate (D366): the file of its root.
+  await goTo(page, 'open=crate:shop-parse&sel=binary:src/bin/repair.rs');
   await expect(limits.locator('.card-heading')).toHaveText('Not looked for here');
   expect(await items()).toEqual([['files with a syntax error', 'src/bin/repair.rs']]);
   // It is the last section of the small card, after "Code" (12e).

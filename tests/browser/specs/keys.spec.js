@@ -57,7 +57,9 @@ test('the keys of the tree move the focus, expand, open and show', async ({ page
   const top = await rows();
   // The folders of level 1 are open: first the crates with parts inside,
   // then the others, then the data stores (D167).
-  expect(top.slice(1)).toEqual(['dir:crates', 'crate:shop-api', 'crate:shop-core', 'crate:shop-store', 'crate:shop-admin', 'crate:shop-cli', 'crate:shop-notify', 'dir:tools', 'go-module:tools/sync', 'r2:shop-files', 'd1:shop-production']);
+  // shop-admin has its binary inside (D366).
+  expect(top.slice(1)).toEqual(['dir:crates', 'crate:shop-admin', 'crate:shop-api', 'crate:shop-core', 'crate:shop-store', 'crate:shop-cli', 'crate:shop-notify', 'dir:tools', 'go-module:tools/sync', 'r2:shop-files', 'd1:shop-production']);
+  await page.keyboard.press('ArrowDown');
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('ArrowDown');
   expect(await focused(page)).toBe('crate:shop-api');
@@ -81,6 +83,7 @@ test('the keys of the tree move the focus, expand, open and show', async ({ page
   expect(await focused(page)).toBe('');
   // Enter on a part with parts inside opens it, and the focus goes to the
   // box of the open part.
+  await page.keyboard.press('ArrowDown');
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
