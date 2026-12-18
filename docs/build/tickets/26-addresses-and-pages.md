@@ -7,7 +7,7 @@ x-wayfinder-status: in-progress
 x-wayfinder-blocked-by: ["25"]
 x-ikarita-milestone: "0.1.0-alpha.8"
 tags: [ikarita, build, alpha-8]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T12:19:13+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T13:08:52+09:00" }
 ---
 
 ## Question
@@ -142,6 +142,13 @@ The Rust and Go repositories of ticket 22 are not in this repository, so
 the build did not measure them again; the readers add one test of the
 first bytes of each string to a walk that they already make (22d, "The
 speed").
+
+The addresses, the website calls, the pages of frameworks and `Used for`
+are in the release `0.1.0-alpha.8`, which is prepared and not published.
+It adds no crate. The style and the script of a page are 179 798 bytes of
+180 000, and the page of `example-fleet` is 463 396 bytes of 465 000. A
+share of `0.1.0-alpha.7` holds a snapshot 5, and the test of the older
+shares now locks one, so the view of `0.1.0-alpha.7` must open it (D263).
 
 ## Related
 
