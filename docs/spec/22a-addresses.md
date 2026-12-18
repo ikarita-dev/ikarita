@@ -312,7 +312,8 @@ each **site** of the repository (D306):
 ## The facts of a part
 
 The address join adds to a service (21a) and gives a web address these
-facts, in this order after the facts of 21a:
+facts. In the order of the names of facts (02b), `host` comes after
+`vercel-file` and before `package`, the first fact of 21a (D323):
 
 | `name` | Value | From |
 | --- | --- | --- |

@@ -65,11 +65,11 @@ fn each_list_has_the_machine_values_of_the_spec_in_its_order() {
             "worker",
             "wrangler-file",
             "vercel-file",
+            "host",
             "package",
             "schema",
             "variable",
-            "variable-by-name",
-            "host"
+            "variable-by-name"
         ]
     );
     assert_eq!(
