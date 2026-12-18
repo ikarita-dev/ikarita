@@ -4,7 +4,7 @@ title: "ikarita spec — description templates: the command, the view, ikarita.t
 description: "What 0.1.0-alpha.10 adds so that agents write the missing descriptions: the settings file ikarita.toml, the command ikarita template, the template view of the page, the proposed part, the templates by language, the words of the terminal, the hook, CI, AGENTS.md and the skill before and after a template, the file comment after the imports, and the last line of map. The first of two files on 0.1.0-alpha.10."
 tags: [ikarita, spec, alpha-10]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T02:09:28+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T06:01:47+09:00" }
 ---
 
 This file is the first of two files on `0.1.0-alpha.10`. The owner accepted
@@ -270,9 +270,18 @@ nothing blocks. After a template, each line names the file.
 TypeScript reader also takes, when the file has no file comment before
 its code, the first comment that comes right after the last `import`
 (only empty lines between). It is the file comment when an empty line
-comes after it, when it has a tag of step 3 of 19b, or when it has at
-least two lines of text. The test report of the lead gives the count
-in real repositories and 20 examples for the owner to read.
+or nothing comes after it, or when it has a tag of step 3 of 19b: the
+same test as at the top of the file (D396; it amends D356). The first
+rule also took two lines of text; on a real repository, this took
+comments that explain the next declaration (`// Reuse the connection
+pool across dev hot-reloads; …` directly above `const globalForDb = …`)
+as the description of the file. A wrong description is worse than "No
+description in the code."
+
+**A section divider is never the file comment** (D396), at the top or
+after the imports: a comment whose first line of text, without the
+markers, starts with two or more of `─ ━ - = * # ~ _` (for example
+`// ── Clients ─────`, `// ===== Helpers =====`, `/* ----- */`).
 
 **An `export … from` line counts as an `import`** in step 3 of 19b. So a
 barrel with a comment at its top gets that comment
@@ -304,8 +313,9 @@ the bug). A test covers the raise of the version.
 
 1. The words `What this file does, in one sentence.` for a file with no
    description in the preview (the prototype showed a real sentence).
-2. The rule "two lines of text" for a comment after the imports: the test
-   report shows what it gives before the merge.
+2. Closed by D396: the rule "two lines of text" for a comment after the
+   imports took comments of the next declaration on a real repository,
+   so it is removed.
 
 # Related
 

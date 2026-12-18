@@ -19,7 +19,17 @@ fn the_block_has_its_markers_and_the_version() {
     assert!(text.ends_with("<!-- ikarita:end -->\n"));
     assert!(text.contains("docs/ikarita/README.md"));
     assert!(text.contains("Never edit `docs/ikarita/` by hand."));
-    assert!(text.lines().all(|line| line.len() <= 78));
+    // Both states wrap at the same width as the rest of the block.
+    for templated in [false, true] {
+        let text = block("0.1.0", templated);
+        for line in text.lines().filter(|line| !line.starts_with("<!--")) {
+            assert!(
+                line.chars().count() <= 76,
+                "{} columns: {line}",
+                line.chars().count()
+            );
+        }
+    }
 }
 
 #[test]

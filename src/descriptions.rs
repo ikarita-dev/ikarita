@@ -225,12 +225,17 @@ pub fn print_notes(output: &mut Output, missing: &[Missing], template: Option<Te
     if missing.len() > SHOWN {
         output.note(Notice {
             code: "no-description",
-            message: format!(
-                "no description: {} more parts; see \"Descriptions\" in docs/{NAME}/README.md.",
-                missing.len() - SHOWN
-            ),
+            message: more_parts(missing.len() - SHOWN),
         });
     }
+}
+
+/// The last line of the notes after a template, for the parts after
+/// the first `SHOWN`: `1 more part` or `<n> more parts`.
+#[must_use]
+pub fn more_parts(count: usize) -> String {
+    let parts = if count == 1 { "part" } else { "parts" };
+    format!("no description: {count} more {parts}; see \"Descriptions\" in docs/{NAME}/README.md.")
 }
 
 /// The line before a template (D354): `1 changed part has no

@@ -2,8 +2,9 @@
 //! comment that is not for a tool or a licence, when an empty line, an
 //! import or nothing comes after it, or when it has a tag of a file. With
 //! no such comment, the first comment right after the last import, when
-//! an empty line comes after it, it has a tag of a file, or it has two
-//! lines of text (D356). An `export … from` line counts as an import.
+//! an empty line or nothing comes after it, or it has a tag of a file
+//! (D356, D396). An `export … from` line counts as an import. A section
+//! divider is never the file comment (D396).
 
 use serde::{Deserialize, Serialize};
 use tree_sitter::Node;
@@ -44,6 +45,25 @@ pub(crate) struct FileDoc {
 
 /// The tags that make a comment the comment of the file.
 const FILE_TAGS: [&str; 4] = ["@fileoverview", "@file", "@module", "@packageDocumentation"];
+
+/// The marks of a section divider (D396).
+const DIVIDER_MARKS: [char; 8] = ['─', '━', '-', '=', '*', '#', '~', '_'];
+
+/// True when the first line of text of a comment, without its markers,
+/// starts with two or more marks of a divider, for example
+/// `// ── Clients ─────` or `/* ----- */` (D396).
+fn is_divider(lines: &[(u32, String)]) -> bool {
+    lines
+        .iter()
+        .map(|(_, line)| line.trim())
+        .find(|line| !line.is_empty())
+        .is_some_and(|line| {
+            line.chars()
+                .take_while(|c| DIVIDER_MARKS.contains(c))
+                .count()
+                >= 2
+        })
+}
 
 /// True for a comment of a tool or of a licence (19b, step 1).
 fn is_for_a_tool(text: &str) -> bool {
@@ -99,8 +119,9 @@ fn after_imports(items: &[Item<'_>], error: Option<usize>) -> Option<FileDoc> {
 }
 
 /// The file comment that starts at the item `at`: a comment, or a run of
-/// `//` lines. After the imports (`late`), two lines of text also make it
-/// the file comment, and an import after it does not.
+/// `//` lines. After the imports (`late`), an import directly after it
+/// does not make it the file comment; a comment directly above a
+/// declaration describes the declaration (D396).
 fn comment_at(
     items: &[Item<'_>],
     mut at: usize,
@@ -139,6 +160,9 @@ fn comment_at(
         return None;
     }
     let lines = lines_of(&group);
+    if is_divider(&lines) {
+        return None;
+    }
     let tagged = lines
         .iter()
         .any(|(_, line)| FILE_TAGS.iter().any(|tag| line.starts_with(tag)));
@@ -150,14 +174,7 @@ fn comment_at(
         }
     };
     let doc = text_of(lines)?;
-    let long = late
-        && doc
-            .text
-            .lines()
-            .filter(|line| !line.trim().is_empty())
-            .count()
-            >= 2;
-    (after_ok || tagged || long).then_some(doc)
+    (after_ok || tagged).then_some(doc)
 }
 
 /// The lines of the comments of a group with no markers, each with its

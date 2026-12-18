@@ -1,4 +1,4 @@
-use super::{Missing, count_and_command, parts_have};
+use super::{Missing, count_and_command, more_parts, parts_have};
 
 fn missing(line: Option<u32>) -> Missing {
     Missing {
@@ -40,4 +40,16 @@ fn the_line_before_a_template_counts_and_names_one_command() {
         "2 changed parts have no description. To let agents write them, run: ikarita template"
     );
     assert!(count_and_command(1).len() < 100 - "ikarita: ".len());
+}
+
+#[test]
+fn the_line_of_the_other_parts_agrees_with_its_count() {
+    assert_eq!(
+        more_parts(1),
+        "no description: 1 more part; see \"Descriptions\" in docs/ikarita/README.md."
+    );
+    assert_eq!(
+        more_parts(2),
+        "no description: 2 more parts; see \"Descriptions\" in docs/ikarita/README.md."
+    );
 }

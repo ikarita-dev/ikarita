@@ -38,7 +38,9 @@ pub fn block(version: &str, templated: bool) -> String {
 3. Never edit `docs/{NAME}/` by hand.
 
 Each commit prints the changed parts with no description, and
-`{NAME} check` in CI fails on them. "
+`{NAME} check` in CI fails on them. {NAME} writes this block and keeps it
+current: do not edit it.
+"
         )
     } else {
         format!(
@@ -48,6 +50,7 @@ Each commit prints the changed parts with no description, and
    Never choose the template yourself.
 3. Never edit `docs/{NAME}/` by hand.
 
+{NAME} writes this block and keeps it current: do not edit it.
 "
         )
     };
@@ -62,8 +65,7 @@ Before you change code:
 
 1. Read `docs/{NAME}/README.md`. Then read the page of each part that you
    will change, and its \"Used by\": these parts can break.
-{rule}{NAME} writes this block and keeps it current: do not edit it.
-{end}
+{rule}{end}
 ",
         start = start_text(),
         end = end_line(),

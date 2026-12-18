@@ -31,7 +31,7 @@ None.
 - [crate `ikarita-share`](../ikarita-share.md) · approximate · 3 relations of parts inside · [`src/commands/share.rs:10`](../../../../src/commands/share.rs#L10)
 - [crate `ikarita-view`](../ikarita-view.md) · approximate · 3 relations of parts inside · [`src/commands/open.rs:90`](../../../../src/commands/open.rs#L90)
 - [module `ikarita::agents`](agents.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:143`](../../../../src/commands/map.rs#L143)
-- [module `ikarita::cli`](cli.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:288`](../../../../src/commands/map.rs#L288)
+- [module `ikarita::cli`](cli.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:294`](../../../../src/commands/map.rs#L294)
 - [module `ikarita::compare`](compare.md) · approximate · 2 relations of parts inside · [`src/commands/check.rs:16`](../../../../src/commands/check.rs#L16)
 - [module `ikarita::descriptions`](descriptions.md) · approximate · 2 relations of parts inside · [`src/commands/check_descriptions.rs:14`](../../../../src/commands/check_descriptions.rs#L14)
 - [module `ikarita::errors`](errors.md) · approximate · `use` line, path in the code, and 14 relations of parts inside · [`src/commands.rs:26`](../../../../src/commands.rs#L26)

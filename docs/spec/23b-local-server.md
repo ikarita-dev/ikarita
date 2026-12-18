@@ -4,7 +4,7 @@ title: "ikarita spec — the local server of open and template, its safety, the 
 description: "How ikarita open and ikarita template serve the page from 127.0.0.1 in a terminal, so that Save writes ikarita.toml and the card shows the top of a file: the port, the key, the requests, what stays one file, the Share button through the server, what the page does when the server stops, the size within 180 000 bytes, and the tests. The second of two files on 0.1.0-alpha.10."
 tags: [ikarita, spec, alpha-10]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T02:00:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T02:14:48+09:00" }
 ---
 
 This file is the second of two files on `0.1.0-alpha.10`.
