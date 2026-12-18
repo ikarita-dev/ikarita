@@ -4,7 +4,7 @@ title: "ikarita spec — the TypeScript and JavaScript reader: the parts inside 
 description: "How the TypeScript and JavaScript reader makes the folder and file parts of an App, what it leaves out (tests, stories, configuration, scripts, build output, one-time helpers), and where a description comes from."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T06:58:31+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T09:20:00+09:00" }
 ---
 
 This file is the second of five files on the TypeScript and JavaScript
@@ -247,6 +247,16 @@ the file, and only 39 with a `/** */` text for it. Without `//`, the
 map would say "no description in the code" under a file that has one. Go
 has the same rule.
 
+**A comment directly above a declaration, also in a component file**
+(D399). The rule of step 3 applies at the top of the first script block
+of a `.vue`, `.svelte` or `.astro` file too. Example: an Astro layout
+starts with `// The frame of each page: head, font and colours.` and the
+next line is `interface Props {`. The comment describes `Props`, so the
+file gets no description. On a real Astro repository this was 1 file of
+36. To make it the file comment, put an empty line after it, or the tag
+`@file` (the template Doc comment writes it). The owner kept this rule on
+2026-12-19 and can come back to it in a later work on descriptions.
+
 The core cuts the first sentence, as for each reader. With no comment, the
 map says "no description in the code" (D52). The reader never makes a
 text from a name.
@@ -257,7 +267,7 @@ text from a name.
 | --- | --- |
 | D35, D203 | What is left out |
 | D52 | Descriptions |
-| D353, D356, D396 | Descriptions (after the imports; a section divider; a custom template) |
+| D353, D356, D396, D399 | Descriptions (after the imports; a section divider; a custom template; a comment above a declaration in a component file) |
 | D126 | What is left out |
 | D205, D222 | Folders and files |
 | D210 | A folder that holds only one folder |
