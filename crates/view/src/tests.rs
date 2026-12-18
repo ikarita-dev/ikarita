@@ -290,10 +290,14 @@ fn the_card_keeps_the_zoom_and_the_move_to_a_box_uses_the_width_that_the_card_le
         !camera.contains("0.85"),
         "a large level keeps the full width"
     );
-    assert!(camera.contains("const k = Math.max(Math.min((cw - 16) / W, ah / H, LARGEST_FIT), 0.01);"));
+    assert!(
+        camera.contains("const k = Math.max(Math.min((cw - 16) / W, ah / H, LARGEST_FIT), 0.01);")
+    );
     assert!(camera.contains("camera.x = (W - Math.max(cw - fitRoom, W * k + 16) / k) / 2;"));
     assert!(camera.contains("Math.max(x, Math.min(camera.x + 8 / camera.k, end))"));
-    assert!(read("js/level.js").contains("'data-at': `${head.x} ${head.y} ${frame ? frame.x + frame.width - head.width : 0}`"));
+    assert!(read("js/level.js").contains(
+        "'data-at': `${head.x} ${head.y} ${frame ? frame.x + frame.width - head.width : 0}`"
+    ));
     assert!(camera.contains("function revealBox(stage, box, camera, room) {"));
     let main = read("js/main.js");
     assert!(main.contains("revealBox(stage, box, camera, card.room())"));

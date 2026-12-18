@@ -19,9 +19,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - Rust relations through a re-export, a glob import or a method call
 - SQL tables
 - UTCP entry points
-- addresses whose host is not a fixed text
-  - [`src/sharing/address.rs:16`](../../src/sharing/address.rs#L16)
-- calls over the network with no fixed address or path in the code
+- calls over the network
 - calls through a trait
 - entry points of frameworks with no pattern
 - environment variables with a name that is not a fixed text
@@ -31,7 +29,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`share-service/wrangler.toml:78`](../../share-service/wrangler.toml#L78)
 - outside services and databases that no package of the catalog names
 - routes of worker::Router
-- services that the code reaches by an address from configuration or a variable
+- services that the code reaches by an address
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 - variables and secrets of a Worker

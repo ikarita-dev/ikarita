@@ -23,7 +23,7 @@ x-ikarita-format: "1"
 ## Not known from the code
 
 - Whether this schedule runs in production. A deploy can change it.
-- Why the app needs this job, beyond what the description of the part that it runs says.
+- What the job does.
 - What happens when the job fails.
 - How important it is for the people who use the app.
 
