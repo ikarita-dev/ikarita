@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: the join by a shared name"
 description: "Specifies how the core joins a binding name that a reader gives in the code to the data stores that carry that name: the candidates, the top parts that run the code, the Wrangler folders, the scope, the relations, and the examples."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T01:24:07+09:00" }
 ---
 
 This file specifies the third step of the core of
@@ -53,14 +53,27 @@ For each binding fact X, with `from` = A and `toName` = N:
    the Cargo graph, directly or through other crates. Reason: the code of a library runs
    inside each program that includes it, with the bindings of that
    program (D136).
-4. **The Wrangler folder of each top part.** For each top part V of step
-   3: take the folders of the candidates that are at or above the folder
-   of V. When there is one or more, the Wrangler folder of V is the deepest
-   of them (the folder with the most names). Else V has no Wrangler
-   folder.
-5. **The scope.** When at least one top part has a Wrangler folder, the
-   scope is the candidates whose folder is one of these Wrangler folders.
-   Else the scope is all candidates (D136).
+4. **The Wrangler files of each top part** (D361, from `0.1.0-alpha.11`).
+   The **Worker of a Wrangler file** is the App of its `main`, by the
+   function of the join of a job (D281): the part that owns the file of
+   `main`, else the App above the folder of `main`; its top part. Each
+   scope counts: the top level and each environment with its own `main`
+   (the reader gives one `WorkerMainFact` for each, 03a). A file with no
+   `main`, or whose `main` has no App above it, has **no Worker**. For
+   each top part V of step 3:
+   1. The Wrangler files of V are the files whose Worker is V.
+   2. When V has none: the folder rule. Take the folders of the
+      candidates of the files with no Worker that are at or above the
+      folder of V. When there is one or more, the Wrangler folder of V is
+      the deepest of them (the folder with the most names).
+5. **The scope.** The scope is the candidates of the files of step 4.1
+   and the candidates of the files with no Worker in the Wrangler folders
+   of step 4.2, over all top parts. When it is empty, the scope is all
+   candidates (D136). The relation stays exact (D45): `main` is data. A
+   command (`build.command`), the `worker` dependency and "one Worker
+   crate" connect no file (D362). **Known limit:** one file with two
+   Workers (a different `main` in an environment) gives the candidates of
+   the whole file to both.
 6. **The relations.** Each part that has a candidate in the scope gives
    one fact with `from` = A, `to` = that part, `fact` = `binding`, the
    `place` of X, and the binding name `name` of N. Several candidates of

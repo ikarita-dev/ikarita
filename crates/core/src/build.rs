@@ -52,7 +52,7 @@ pub fn build_map(
         facts.facts.sort();
     }
     check_facts(tree, &all)?;
-    let (mut uses, mut joined) = joined_uses(&all);
+    let (mut uses, mut joined) = joined_uses(&all, &tree.files);
     let (served, entries, servers) = served_uses(&all, &tree.files);
     uses.extend(served);
     joined.extend(entries);

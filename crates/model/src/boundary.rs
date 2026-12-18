@@ -14,7 +14,7 @@ use std::path::PathBuf;
 use crate::address::{AddressFact, PathCallFact, RouteFact, VarAddressFact};
 use crate::kind::{Kind, PartKind};
 use crate::map::{EntryPoint, Fact, NotLookedFor, Page, Place, Span, Text};
-use crate::package::{PackageFact, RunsFact, VariableFact};
+use crate::package::{PackageFact, RunsFact, VariableFact, WorkerMainFact};
 use crate::parse::ParseServer;
 use crate::runner::{CommandRunner, ReaderError};
 use crate::stable_name::{Folder, StableName};
@@ -76,6 +76,8 @@ pub struct Facts {
     pub variables: Vec<VariableFact>,
     /// The code that each job runs (21c).
     pub runs: Vec<RunsFact>,
+    /// The `main` of each scope of each Wrangler file (07e, D361).
+    pub mains: Vec<WorkerMainFact>,
     /// The addresses of the code (22a).
     pub addresses: Vec<AddressFact>,
     /// The calls of a website to a path of its own site (22c).
@@ -246,6 +248,7 @@ impl Facts {
         sort_unique(&mut self.packages);
         sort_unique(&mut self.variables);
         sort_unique(&mut self.runs);
+        sort_unique(&mut self.mains);
         sort_unique(&mut self.addresses);
         sort_unique(&mut self.path_calls);
         sort_unique(&mut self.routes);

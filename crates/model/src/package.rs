@@ -48,6 +48,18 @@ pub struct VariableFact {
     pub place: Place,
 }
 
+/// The `main` of one scope of a Wrangler file (07e, D361): the core finds
+/// the Worker of the file, the App of its `main`, as for a job (D281).
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct WorkerMainFact {
+    /// The Wrangler file.
+    pub file: String,
+    /// The `main` of the scope, from the root.
+    pub main: String,
+    /// The key `main` in the file.
+    pub place: Place,
+}
+
 /// A job runs the code of the `main` of its Worker (21c, "The relations
 /// of a job"): the reader does not know the parts of the other readers,
 /// so the core finds the part (D281).

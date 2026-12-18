@@ -1,0 +1,204 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:admin-worker",
+        "boxes": [
+          {
+            "part": "d1:admin",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:admin-worker",
+            "to": "d1:admin",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:app-worker",
+        "boxes": [
+          {
+            "part": "d1:app",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:app-worker",
+            "to": "d1:app",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:b",
+        "boxes": [
+          {
+            "part": "crate:lib",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "d1:b-db",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:b",
+            "to": "crate:lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:lib",
+            "to": "d1:b-db",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "crate:lib",
+        "boxes": [
+          {
+            "part": "crate:b",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "d1:b-db",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:b",
+            "to": "crate:lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:lib",
+            "to": "d1:b-db",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "d1:admin",
+        "boxes": [
+          {
+            "part": "crate:admin-worker",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:admin-worker",
+            "to": "d1:admin",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "d1:app",
+        "boxes": [
+          {
+            "part": "crate:app-worker",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:app-worker",
+            "to": "d1:app",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "d1:b-db",
+        "boxes": [
+          {
+            "part": "crate:b",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:lib",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:b",
+            "to": "crate:lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:lib",
+            "to": "d1:b-db",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "d1:loose",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:app-worker",
+    "selected": [
+      {
+        "part": "crate:app-worker",
+        "boxes": [
+          {
+            "part": "d1:app",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:app-worker::items",
+            "to": "d1:app",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "d1:app",
+        "boxes": [
+          {
+            "part": "module:app-worker::items",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:app-worker::items",
+            "to": "d1:app",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:app-worker::items",
+        "boxes": [
+          {
+            "part": "d1:app",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:app-worker::items",
+            "to": "d1:app",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

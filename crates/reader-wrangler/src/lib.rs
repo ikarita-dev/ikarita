@@ -70,6 +70,7 @@ fn read_files(
     let chosen = files::choose(files);
     let mut wrangler_files = Vec::with_capacity(chosen.files.len());
     let mut served = Vec::new();
+    let mut worker_mains = Vec::new();
     let mut entries = Vec::new();
     let mut job_files = Vec::with_capacity(chosen.files.len());
     let mut routes = Vec::new();
@@ -85,6 +86,7 @@ fn read_files(
         let top = parse_file(path, &bytes(path)?)?;
         let read = fields::fields(path, index, &top)?;
         served.extend(served::served(path, &top)?);
+        worker_mains.extend(served::worker_mains(path, &top)?);
         let mains = served::mains(path, &top)?;
         let (found, route_entries) = routes::routes(path, &top, &mains);
         routes.extend(found);
@@ -129,6 +131,7 @@ fn read_files(
         not_looked_for,
         served,
         runs: jobs.runs,
+        mains: worker_mains,
         routes,
         ..Facts::default()
     };

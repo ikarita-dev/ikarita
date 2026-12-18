@@ -4,7 +4,7 @@
 //! top level, as Wrangler does.
 
 use ikarita_jsonc::{Member, Node, Value};
-use ikarita_model::{Place, ReaderError, ServedFact};
+use ikarita_model::{Place, ReaderError, ServedFact, WorkerMainFact};
 
 /// The keys of the served folder, in the order of the reader.
 const FOLDER_KEYS: [(&str, Option<&str>); 3] = [
@@ -46,6 +46,40 @@ pub(crate) fn served(path: &str, top: &Node) -> Result<Vec<ServedFact>, ReaderEr
                 to_path: join(base, &folder)?,
                 place: Place::line(path, line),
                 name: folder,
+            })
+        })
+        .collect();
+    facts.sort();
+    facts.dedup();
+    Ok(facts)
+}
+
+/// The `main` of the top level and of each environment with its own
+/// `main`, from the root, with the line of its key (07e, D361). An
+/// environment with no `main` runs the `main` of the top level, which has
+/// its fact already. A `main` that leaves the repository gives no fact.
+///
+/// # Errors
+///
+/// `BrokenManifest` for a key of a scope with a value of the wrong type.
+pub(crate) fn worker_mains(path: &str, top: &Node) -> Result<Vec<WorkerMainFact>, ReaderError> {
+    let base = path.rsplit_once('/').map_or(".", |(folder, _)| folder);
+    let (top_main, _) = scope(path, top, "")?;
+    let mut found = vec![top_main];
+    if let Some(members) = top.member("env").and_then(|env| env.node.members()) {
+        for environment in members {
+            let prefix = format!("env.{}.", environment.key);
+            found.push(scope(path, &environment.node, &prefix)?.0);
+        }
+    }
+    let mut facts: Vec<WorkerMainFact> = found
+        .into_iter()
+        .flatten()
+        .filter_map(|(main, line)| {
+            Some(WorkerMainFact {
+                file: path.to_owned(),
+                main: join(base, &main)?,
+                place: Place::line(path, line),
             })
         })
         .collect();
@@ -163,7 +197,7 @@ fn join(folder: &str, relative: &str) -> Option<String> {
 
 #[cfg(test)]
 mod tests {
-    use super::served;
+    use super::{served, worker_mains};
 
     #[test]
     fn each_scope_takes_the_main_and_the_folder_of_the_top_level() {
@@ -192,6 +226,38 @@ mod tests {
                 ),
                 ("src/a.ts", "web/dist", Some(4), "web/dist")
             ]
+        );
+    }
+
+    #[test]
+    fn the_main_of_the_top_level_and_of_each_environment_with_its_own() {
+        let text = "{\n  \"main\": \"../../crates/admin-worker/build/index.js\",\n  \"env\": {\n    \"a\": { \"main\": \"src/a.ts\" },\n    \"b\": {},\n    \"c\": { \"main\": \"../../../out.js\" }\n  }\n}\n";
+        let top = ikarita_jsonc::parse(text).expect("valid");
+        let facts = worker_mains("deploy/admin/wrangler.jsonc", &top).expect("facts");
+        let found: Vec<(&str, &str, Option<u32>)> = facts
+            .iter()
+            .map(|fact| (fact.file.as_str(), fact.main.as_str(), fact.place.line))
+            .collect();
+        assert_eq!(
+            found,
+            [
+                (
+                    "deploy/admin/wrangler.jsonc",
+                    "crates/admin-worker/build/index.js",
+                    Some(2)
+                ),
+                (
+                    "deploy/admin/wrangler.jsonc",
+                    "deploy/admin/src/a.ts",
+                    Some(4)
+                ),
+            ]
+        );
+        let none = ikarita_jsonc::parse(r#"{ "name": "x" }"#).expect("valid");
+        assert!(
+            worker_mains("wrangler.jsonc", &none)
+                .expect("facts")
+                .is_empty()
         );
     }
 

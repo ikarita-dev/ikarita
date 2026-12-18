@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the smaller example repositories"
 description: "Lists the smaller example repositories of ikarita v0: one for each case of a reader, of a pattern and of the places, each with what it proves."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T01:10:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T01:24:07+09:00" }
 ---
 
 This file lists the smaller example repositories of v0, each with what it
@@ -104,6 +104,7 @@ pattern of v0 has one (D106).
 | `wrangler-durable-objects` | A `script_name` that a Wrangler file of the tree has (also the name of an environment), one that no file has, and the same `class_name` in two Workers. |
 | `wrangler-missing-names` | A D1 entry with no `database_name`, an R2 entry with no `bucket_name`, and a named D1 database whose name is the binding name of the first (the qualifier). |
 | `wrangler-not-read` | Each key of "What the reader does not read" of [The Wrangler reader](/spec/06a-wrangler-reader.md), at the top level and in an environment. |
+| `wrangler-worker-main` | The Worker of a Wrangler file is the App of its `main` (D361): the root file of `crates/app-worker` (issue #7), a file in `deploy/admin/` for `crates/admin-worker` (case E), `crates/b/wrangler.toml` and the library `crates/lib` that only `b` uses (case D), and `tools/wrangler.toml` with no `main` (no line to `d1:loose`). |
 
 # The TypeScript and JavaScript reader
 

@@ -1,0 +1,248 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 1058,
+      "height": 628,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 998,
+        "height": 492,
+        "heightNow": 492
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 236,
+        "height": 28,
+        "text": "wrangler-worker-main · 8 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "wrangler-worker-main",
+          "x": 439,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        }
+      ],
+      "contains": "M529 64C529 95 162 95 162 126L162 142L162 148",
+      "boxes": [
+        {
+          "part": "crate:admin-worker",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 189,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:app-worker",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 427,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:b",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 665,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:lib",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 427,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "d1:admin",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 70,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "d1:app",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 308,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "d1:b-db",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 546,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "d1:loose",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 784,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "crate:admin-worker",
+          "to": "d1:admin",
+          "removed": false,
+          "path": "M291 298C291 321 231.5 321 231.5 344L231.5 456C231.5 475.5 172 475.5 172 495",
+          "arrow": {
+            "x": 172,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:app-worker",
+          "to": "d1:app",
+          "removed": false,
+          "path": "M529 298C529 321 410 321 410 344L410 456L410 495",
+          "arrow": {
+            "x": 410,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:b",
+          "to": "crate:lib",
+          "removed": false,
+          "path": "M767 298C767 321.5 529 321.5 529 345",
+          "arrow": {
+            "x": 529,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:lib",
+          "to": "d1:b-db",
+          "removed": false,
+          "path": "M529 448C529 471.5 648 471.5 648 495",
+          "arrow": {
+            "x": 648,
+            "y": 502,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "crate:app-worker",
+      "width": 409,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 348.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 214.4,
+        "height": 28,
+        "text": "crate app-worker · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "wrangler-worker-main",
+          "x": 37.2,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "crate:app-worker",
+          "text": "app-worker",
+          "x": 251.2,
+          "y": 30,
+          "width": 120,
+          "height": 34
+        }
+      ],
+      "contains": "M311.2 64C311.2 95 151.2 95 151.2 126L151.2 142L151.2 148",
+      "boxes": [
+        {
+          "part": "module:app-worker::items",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 102.2,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "d1:app",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 118.2,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "module:app-worker::items",
+          "to": "d1:app",
+          "removed": false,
+          "path": "M204.2 298L204.2 318L204.2 334L204.2 389",
+          "arrow": {
+            "x": 204.2,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}
