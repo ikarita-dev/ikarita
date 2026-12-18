@@ -17,6 +17,7 @@ x-ikarita-format: "1"
 > The view of the share service (16a, "The view"; 14b, "The views"):
 > four files at `/v/<version>/`, with no inline script and no inline
 > style, so that the content policy of the service needs no hash (14e).
+> The script is the one of the mode `shared` (D335).
 
 ## Entry points and pages
 
