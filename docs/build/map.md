@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T16:18:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T18:06:15+09:00" }
 ---
 
 ## Destination
@@ -90,7 +90,10 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
   `0.1.0-alpha.9` is the size of the view (D335 to D339); the second work
   is "descriptions are part of the work": the block of `AGENTS.md`, the
   lines of the commit and the rule of `ikarita check` on the descriptions
-  of the changed parts (D340 to D344).
+  of the changed parts (D340 to D344). Both are built, with the line
+  `Version:` of the legend (D345), and the release `0.1.0-alpha.9` is
+  prepared. Slice 9 of step 26 (the Wrangler variables, D329) is not in
+  `0.1.0-alpha.9`.
 
 ## Decisions so far
 

@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T14:16:38+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T18:06:08+09:00" }
 ---
 
 ## Question
@@ -149,6 +149,25 @@ on d69ac5f5, where the workflow `ci` passed for the push of
 data files (`ikarita-view` with each file of `files/`, `ikarita-share`
 with `testdata/lock-vector.json`, `ikarita` with `skill/SKILL.md`) also
 have each file in their package.
+
+The release `0.1.0-alpha.9` (the size of the view, D335 to D339;
+descriptions are part of the work, D340 to D344; the line `Version:` of
+the legend, D345) is prepared, and nothing is published. It adds no
+crate: the list of `.github/release/publish-new-crates.sh` is empty, and
+the sparse index has each of the twelve crates (at `0.1.0-alpha.8`), so
+the job `crates` publishes the twelve with Trusted Publishing.
+`cargo package --list -p ikarita-model` has the three files of the
+catalog; `ikarita-view` has each file of `files/`, with the new
+`files/js/lock.js` and `files/js/start.js`; `ikarita-share` has
+`testdata/lock-vector.json` and `ikarita` has `skill/SKILL.md`. The view
+of the service is now made from the file list of its own delivery
+(D335): `cargo xtask view --check 0.1.0-alpha.9` passes, and so do the
+steps of the CI job `view`, run here on the branch (the views of
+`0.1.0-alpha.2` to `0.1.0-alpha.8` equal their tags). This release
+changes what ikarita writes into a repository (the block of
+`AGENTS.md`) and makes CI fail on a changed part with no description;
+the README says both, how to turn off the block, how to make the rule a
+warning, and what happens to a CI job file at the upgrade.
 
 **What is built.** `.github/workflows/release.yml`, as
 [16b](/spec/16b-tests-release.md) says ("The release" and "The workflow
