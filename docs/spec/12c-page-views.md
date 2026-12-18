@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the views and the marks"
 description: "Specifies the three views of the interactive page, each mark with its colour on ink and on paper, its sign, its word and its border, the marks on boxes, on lines and in the tree, the summary of the change view, the impact view and its sentence, the legend panel and the legend of each view, and the rule of contrast."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T17:43:39+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T16:11:26+09:00" }
 ---
 
 This file specifies what each view of the interactive page shows, and how
@@ -229,6 +229,15 @@ signs of the current view (D184): the heading `Marks in this view` (700
 10.5px, capitals, letter spacing 0.05em, `--quiet`), then the entries of
 the view ("The legend of each view"). What the map did not look for is not
 in the panel: see [The card](/spec/12e-page-card.md) (D186).
+
+**From `0.1.0-alpha.9`** the last line of the panel, under the entries,
+names the tool and the version of the view: `Version: ikarita <version>`
+(D345). It is 400 10.5px/14px mono, `--quiet`, with a 1 px `--line`
+border above it, 8 px of padding above the text and 10 px of margin above
+the border. The version is the version of the view that runs: the
+version of the tool in the pages of `open` and of `open --out`, and the
+version of the share in a shared map, because the service serves the
+view of that version (D84).
 
 A change of the view or of the level draws the panel again and keeps it
 open. Escape, the button `Legend` and a large card close it.

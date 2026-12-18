@@ -52,6 +52,14 @@
 }
 .legend-entries .role-sign { margin: 3px 0 0 7px; }
 .legend-entries li.word-entry { grid-template-columns: 1fr; gap: 2px; }
+/* The last line: the tool and its version, quiet (D345). */
+.legend-version {
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font: 400 10.5px/14px var(--mono);
+  color: var(--quiet);
+}
 
 /* The samples of the legend. */
 .sample { display: inline-block; margin-top: 2px; }
