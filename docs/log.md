@@ -2,6 +2,7 @@
 
 ## 2026-12-19
 
+- The build of `0.1.0-alpha.10` (description templates, `23a`, `23b`) on the branch `feat/alpha-10-templates`; the version is not raised. `ikarita.toml` holds the description template; `ikarita template` (with `doc`, `plain` or `custom --text` for agents) chooses it; before a template, `map`, the hook and `check` only count and name `ikarita template`, and after it they name each file and CI fails. `open` and `template` in a terminal serve the page from `127.0.0.1` (ports 4317 to 4326) with the template view, the top of the real file, Save and Share through the server. The first slice put the template view in the `local` delivery and took it to 180 040 bytes, over D336; the lead chose that the server sends the template view as two files (D391). A page with no server has no view and no button (D392). The lead accepted the ten departures of the build (D393) and decided D394 and D395 while the owner slept. The `template` result now has `warnings` (10a), and the usage error of a bad `--text` no longer has two full stops. Sizes: `local` 174 892, `file` 162 061, `shared` 170 942, the template view 16 141 bytes.
 - The draft spec of `0.1.0-alpha.10` (description templates): `23a` and `23b`, with the proposed rows D346 to D360. They wait for the owner's yes; no product code before it.
 
 ## 2026-12-18

@@ -4,12 +4,12 @@ title: "ikarita spec — the local server of open and template, its safety, the 
 description: "How ikarita open and ikarita template serve the page from 127.0.0.1 in a terminal, so that Save writes ikarita.toml and the card shows the top of a file: the port, the key, the requests, what stays one file, the Share button through the server, what the page does when the server stops, the size within 180 000 bytes, and the tests. The second of two files on 0.1.0-alpha.10."
 tags: [ikarita, spec, alpha-10]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T00:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T02:00:00+09:00" }
 ---
 
 This file is the second of two files on `0.1.0-alpha.10`.
 [23a](/spec/23a-description-templates.md) says what the person sees. This
-file says how the page talks to the tool. The rows D346 to D360 are in [the decisions](/decisions.md).
+file says how the page talks to the tool. The rows D346 to D360 and D391 to D395 are in [the decisions](/decisions.md).
 
 # When the page is served
 
@@ -26,10 +26,17 @@ file says how the page talks to the tool. The rows D346 to D360 are in [the deci
 - "In a terminal" means that stdin and stdout are terminals. Reason: an
   agent or a script that runs `ikarita open` must not wait forever. The
   skill says `open` is for a person (it says so today).
-- **The page stays one file**: the server sends the same complete page
-  (mode `local`, with the flag `served`); it does not split it into
-  files. So D61 stays true for what the page is; only the way it reaches
-  the browser changes.
+- **The page plus the template view** (D391; it changes D347): the
+  server sends the same complete page (mode `local`, with the flag
+  `served`), with two more tags that load the template view from the
+  server: `<link rel="stylesheet" href="/template.css">` and `<script
+  src="/template.js"></script>`. The map, the card and the views are in
+  the page as before; only the template view, which works only with the
+  server, comes in two files. The page loads them with the page: the
+  content policy has `require-trusted-types-for 'script'`, so the page
+  cannot add a script tag at the first click.
+- A page with no server has no template view and no button for it
+  (D392; [23a](/spec/23a-description-templates.md)).
 - `open` in a terminal still records the look (D138), prints its lines
   ([23a](/spec/23a-description-templates.md)) and then waits.
 
@@ -60,6 +67,8 @@ file says how the page talks to the tool. The rows D346 to D360 are in [the deci
 | Route | Answer |
 | --- | --- |
 | `GET /` | the page (`text/html; charset=utf-8`, `Cache-Control: no-store`) |
+| `GET /template.js` | the script of the template view (`text/javascript; charset=utf-8`), public |
+| `GET /template.css` | the style of the template view (`text/css; charset=utf-8`), public |
 | `GET /top/<stable name>` | the top of the file of that part (below), as JSON |
 | `POST /template` | writes `ikarita.toml`; the body is `{ "template": "doc" }` or with `"custom": "<text>"` |
 | `POST /share` | the Share button through the server (below) |
@@ -73,7 +82,8 @@ file says how the page talks to the tool. The rows D346 to D360 are in [the deci
    This stops a site that points its own name at `127.0.0.1` (DNS
    rebinding).
 2. **Key**: the server makes a random key of 32 bytes (OS random) at its
-   start and writes it in the page. Each request but `GET /` must send it
+   start and writes it in the page. Each request but `GET /` and the two
+   files of the template view (they hold no data) must send it
    in the header `X-Ikarita-Key`, else 403. A page of another origin
    cannot read our page, and a custom header from another origin needs a
    preflight, which the server refuses (`OPTIONS` gives 405, with no
@@ -92,8 +102,11 @@ file says how the page talks to the tool. The rows D346 to D360 are in [the deci
    with the same rules as the command (`settings-bad` gives 400 with the
    message). It changes only the keys of `[descriptions]` (23a).
 7. The answers have `X-Content-Type-Options: nosniff`, `Referrer-Policy:
-   no-referrer` and a `Content-Security-Policy` that allows only the
-   inline style and script of the page and `connect-src 'self'`.
+   no-referrer` and a `Content-Security-Policy`. The policy of the page
+   allows its inline style and script by hash, `'self'` for the style
+   and the script of the template view, `img-src data:` for its empty
+   icon (so a browser asks no icon of the server), and `connect-src
+   'self'`.
 
 # The top of a file
 
@@ -124,19 +137,24 @@ needs a deploy of the service and an update of each company copy.
 
 The page in the browser stays complete: the map, the card and the views
 work. Only the calls to the server fail: Save says `The map server
-stopped. Run ikarita template again to save.`, the preview shows the
-added lines only, and Share says the same with `ikarita open`.
+stopped. Run ikarita template again to save.` and stays, the preview
+shows the added lines only, and Share says `The map server stopped. Run
+ikarita open again to share.` When another server answers on the port,
+Save says `The map server started again. Reload the page to save.`
+After a Save, the server puts the saved template in the page that it
+serves, so a reload shows it (D394).
 
 # The size
 
-**(D360)** The style and the script stay at most 180 000 bytes
+**(D360, D391)** The style and the script stay at most 180 000 bytes
 in each delivery (D336), with no minification. Free before the work:
-7 241 bytes (`local` 172 759). The prototype's part costs about 5 000.
-The worker measures after the first slice of the page (the section, the
-preview and the bottom bar) and reports the three numbers before the
-rest. The template view and the server calls are only in the `local`
-delivery; the `file` and `shared` deliveries get only the words of
-"Before" and "After" and the off button. The data and the HTML of
+7 241 bytes (`local` 172 759). The first slice put the template view in
+the `local` delivery and took it to 180 040 bytes; so the template view
+is in no delivery (D391). It has at most 24 000 bytes, style and script
+together, with no minification, and a test checks it. Each delivery
+gets only the small hooks and the words of "Before" and "After". At the
+end of the build: `local` 174 892, `file` 162 061, `shared` 170 942, the
+template view 16 141. The data and the HTML of
 `example-fleet` stay at most 285 000 bytes (D338; 1 402 free): the new
 snapshot fields must fit.
 
@@ -155,7 +173,7 @@ snapshot fields must fit.
   block of `AGENTS.md` in each state, an alpha.9 job file at the raise.
 - **Browser tests**: the view from the bottom bar, the card button and
   `?template`, each pick and the preview, Custom with a bad text, Save
-  against a test server, the server stopped, the read-only page, the
+  against the server, the server stopped, the page with no server, the
   colours after a template, the chip, 390, 1440, 1920 and 2560 px, ink and
   paper.
 - **The command**: `ikarita template doc`, `custom --text`, `--json`, and
