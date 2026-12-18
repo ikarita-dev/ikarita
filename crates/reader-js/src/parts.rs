@@ -5,17 +5,20 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use ikarita_model::{
-    EntryPoint, Folder, Interface, Listed, NotLookedFor, Page, PartFact, Place, ReaderError,
-    StableName, Text,
+    Folder, Listed, NotLookedFor, Page, PartFact, Place, ReaderError, StableName, Text,
 };
 
 use crate::apps::{Apps, Owner};
 use crate::child::Read;
 use crate::doc::FileDoc;
 use crate::kinds::{JS_APP, JS_FILE, JS_FOLDER};
-use crate::paths::{file_name, folder_of, folders_below, in_folder, is_html, is_typescript};
+use crate::paths::{file_name, folder_of, folders_below, in_folder, is_html};
 use crate::scan::Repo;
 use crate::word::Words;
+
+mod files;
+
+use files::{file_word, framework_files, handlers};
 
 /// The names of an index file, in their order (19b).
 const INDEX: [&str; 8] = [
@@ -212,65 +215,6 @@ pub(crate) fn parts(
         parts.push(part);
     }
     Ok((parts, entries))
-}
-
-/// The word of a file part other than `JavaScript file` (19b, 25a):
-/// TypeScript, or the word of the framework of a component file (D379).
-fn file_word(path: &str) -> Option<&'static str> {
-    match crate::paths::extension(path)? {
-        "vue" => Some("Vue component"),
-        "svelte" => Some("Svelte component"),
-        "astro" => Some("Astro component"),
-        _ if is_typescript(path) => Some("TypeScript file"),
-        _ => None,
-    }
-}
-
-/// The files of the list that each App of a framework owns (22c); none
-/// for the other Apps.
-fn framework_files<'r>(repo: &Repo<'r>, apps: &Apps, facts: &[AppFacts<'_>]) -> Vec<Vec<&'r str>> {
-    let mut owned: Vec<Vec<&str>> = vec![Vec::new(); apps.list.len()];
-    let framework = |at: usize| {
-        matches!(
-            facts[at].words.word,
-            "Next.js app" | "Astro website" | "SvelteKit app" | "Nuxt app"
-        )
-    };
-    if !(0..apps.list.len()).any(framework) {
-        return owned;
-    }
-    for path in repo.files {
-        if crate::paths::is_skipped(path) {
-            continue;
-        }
-        if let Owner::App(at) = apps.owner(repo, path)
-            && framework(at)
-        {
-            owned[at].push(path.as_str());
-        }
-    }
-    owned
-}
-
-/// The entry points of the handlers of a file that is the `main` of a
-/// Wrangler file (21c, the pattern `js-worker-handler`).
-fn handlers(repo: &Repo<'_>, path: &str, reads: &HashMap<String, Read>) -> Vec<EntryPoint> {
-    let main = repo
-        .workers
-        .iter()
-        .any(|w| w.mains.iter().any(|m| m == path));
-    let Some(Read::File { file, .. }) = reads.get(path).filter(|_| main) else {
-        return Vec::new();
-    };
-    file.handlers
-        .iter()
-        .map(|handler| EntryPoint {
-            interface: Interface::Worker,
-            label: handler.name.clone(),
-            pattern: "js-worker-handler".to_owned(),
-            place: Place::line(path, handler.line),
-        })
-        .collect()
 }
 
 fn internal(error: ikarita_model::NameError) -> ReaderError {

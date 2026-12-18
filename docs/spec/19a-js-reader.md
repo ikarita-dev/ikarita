@@ -4,7 +4,7 @@ title: "ikarita spec — the TypeScript and JavaScript reader: files, Apps, word
 description: "How the TypeScript and JavaScript reader finds its files and its Apps (packages, plain websites, Worker projects), gives their word, outputs and tags, which configuration it reads as data, its parser, its limits and its speed."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T06:58:31+09:00" }
 ---
 
 This file is the first of five files on the TypeScript and JavaScript
@@ -52,9 +52,10 @@ routes of Next.js, Astro and SvelteKit ([22a](/spec/22a-addresses.md),
 `cts`, `js`, `jsx`, `mjs` or `cjs`, in lowercase.
 
 **The component files** are the files with the extension `vue`, `svelte`
-or `astro`. The reader cannot read them yet. They are no boxes. The map
-names them with their number, as a language that it cannot read (D209).
-They still show that a package is an App.
+or `astro`. Since `0.1.0-alpha.12` the reader reads their script blocks
+([25a](/spec/25a-component-files.md), D376 to D382): a kept component
+file is a part, as a code file is. They still show that a package is an
+App.
 
 # The configuration that the reader reads as data
 
@@ -222,6 +223,8 @@ names `next` in `peerDependencies`, and it is a `library`, not a
 | names `electron` | `Electron app` |
 | its code is the `main` of a Wrangler file | `Worker` |
 | has `vite.config.*`, and an `index.html` in its folder or in a folder directly in it, or a Wrangler file serves its folder or a folder in it | `Vite website` |
+| names `vue`, and the App holds a `.vue` file (D383) | `Vue app` |
+| names `svelte`, and the App holds a `.svelte` file (D383) | `Svelte app` |
 | a Wrangler file serves its folder or a folder in it, and it has no `bin` (D238) | `website` |
 | has `bin` | `command-line program` |
 | has `main`, `module` or `exports`, and neither an `index.html` nor sign 5 | `library` |
@@ -396,7 +399,9 @@ Each entry has the place of the file, and the line when one applies.
 | `imports that leave the repository` | each import |
 | `imports whose module is not a fixed text` | each file, at its first line |
 | `files that JavaScript loads with new URL or import.meta.glob` | each file, at its first line |
-| `imports in Vue, Svelte and Astro files` | the repository, place null, when it has such a file |
+| `scripts of component files in a language that the map cannot read` | each file, at the tag of its first such block (D378) |
+| `components that a template uses with no import line` | the repository, place null, when it keeps a component file (D385) |
+| `components and functions that the framework imports with no import line` | the `package.json` of each Nuxt app, and of each App that names `unplugin-vue-components` or `unplugin-auto-import` (D385) |
 | `JavaScript and TypeScript files outside a package and a website` | each crate, each Go module, and each folder of the root with loose files: the first file. A file that `19b` leaves out, and a file of a package with nothing left, do not count (D235) |
 | `JavaScript and TypeScript files that the map reads only in part` | each file |
 | `JavaScript and TypeScript files with imports over the limit of the map` | each file |

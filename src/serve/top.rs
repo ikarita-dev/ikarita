@@ -95,7 +95,11 @@ mod tests {
     use super::top_of_file;
 
     fn top(path: &str, text: &str) -> super::Top {
-        let root = std::env::temp_dir().join(format!("ikarita-top-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!(
+            "{}-top-{}",
+            ikarita_model::NAME,
+            std::process::id()
+        ));
         let full = root.join(path);
         std::fs::create_dir_all(full.parent().expect("a folder")).expect("folder");
         std::fs::write(&full, text).expect("write");

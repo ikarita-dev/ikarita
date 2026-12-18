@@ -4,7 +4,7 @@
 //! comment. The tree is walked with a cursor, not by recursion.
 
 use serde::{Deserialize, Serialize};
-use tree_sitter::{Language, Node, Parser, Tree};
+use tree_sitter::{Node, Tree};
 
 use crate::address::{Collector, FoundAddress, PathCall};
 use crate::doc::{FileDoc, file_doc, items};
@@ -73,102 +73,13 @@ pub(crate) struct JsFile {
     pub unread: Option<u32>,
 }
 
-/// The three parsers of the reader; one for each run.
-pub(crate) struct JsParser {
-    javascript: Parser,
-    typescript: Parser,
-    tsx: Parser,
-}
-
-fn parser(language: Language, name: &str) -> Result<Parser, String> {
-    let mut parser = Parser::new();
-    parser
-        .set_language(&language)
-        .map_err(|error| format!("the grammar of {name} cannot be loaded: {error}"))?;
-    Ok(parser)
-}
-
-impl JsParser {
-    /// The parsers with their grammars.
-    ///
-    /// # Errors
-    ///
-    /// A text when a grammar does not fit the library: a defect.
-    pub(crate) fn new() -> Result<Self, String> {
-        Ok(JsParser {
-            javascript: parser(tree_sitter_javascript::LANGUAGE.into(), "JavaScript")?,
-            typescript: parser(
-                tree_sitter_typescript::LANGUAGE_TYPESCRIPT.into(),
-                "TypeScript",
-            )?,
-            tsx: parser(tree_sitter_typescript::LANGUAGE_TSX.into(), "TSX")?,
-        })
-    }
-
-    /// The facts of a file by the grammar of its extension.
-    pub(crate) fn read(&mut self, path: &str, source: &str) -> JsFile {
-        self.read_as(Grammar::of_path(path), source)
-    }
-
-    /// The facts of a text by a grammar. A JavaScript text with an error
-    /// is parsed again with TSX, which reads the simple forms of Flow; the
-    /// second tree counts when it has no error (19a).
-    pub(crate) fn read_as(&mut self, grammar: Grammar, source: &str) -> JsFile {
-        let tree = match grammar {
-            Grammar::Tsx => self.tsx.parse(source, None),
-            Grammar::TypeScript => self.typescript.parse(source, None),
-            Grammar::JavaScript => {
-                let tree = self.javascript.parse(source, None);
-                if tree
-                    .as_ref()
-                    .is_some_and(|tree| tree.root_node().has_error())
-                {
-                    match self.tsx.parse(source, None) {
-                        Some(second) if !second.root_node().has_error() => Some(second),
-                        _ => tree,
-                    }
-                } else {
-                    tree
-                }
-            }
-        };
-        tree.map_or_else(
-            || JsFile {
-                partial: true,
-                ..JsFile::default()
-            },
-            |tree| facts_of(&tree, source),
-        )
-    }
-}
-
-/// The grammar of the parser for a text.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(crate) enum Grammar {
-    /// JavaScript, with the second parse in TSX of 19a.
-    JavaScript,
-    TypeScript,
-    Tsx,
-}
-
-impl Grammar {
-    /// The grammar of a code file by its extension.
-    fn of_path(path: &str) -> Self {
-        match crate::paths::extension(path) {
-            Some("tsx") => Grammar::Tsx,
-            Some("ts" | "mts" | "cts") => Grammar::TypeScript,
-            _ => Grammar::JavaScript,
-        }
-    }
-}
-
 /// The line (from 1) of a node.
 pub(crate) fn line_of(node: Node<'_>) -> u32 {
     u32::try_from(node.start_position().row).map_or(u32::MAX, |row| row.saturating_add(1))
 }
 
 /// The facts of a tree.
-fn facts_of(tree: &Tree, source: &str) -> JsFile {
+pub(super) fn facts_of(tree: &Tree, source: &str) -> JsFile {
     let root = tree.root_node();
     let error = root.has_error().then(|| first_error(tree)).flatten();
     let mut file = JsFile {
@@ -356,6 +267,10 @@ pub(crate) fn fixed_text(node: Node<'_>, source: &str) -> Option<String> {
     }
     Some(value)
 }
+
+mod grammar;
+
+pub(crate) use grammar::{Grammar, JsParser};
 
 #[cfg(test)]
 mod tests;

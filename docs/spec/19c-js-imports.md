@@ -4,7 +4,7 @@ title: "ikarita spec — the TypeScript and JavaScript reader: the imports"
 description: "Which imports of TypeScript and JavaScript make a relation, how the reader finds the file of a module name (relative paths, tsconfig paths, package names, exports), and how it counts each import that it cannot resolve."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:06:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T06:58:31+09:00" }
 ---
 
 This file is the third of five files on the TypeScript and JavaScript
@@ -107,7 +107,10 @@ P is a path from the root of the repository. The first that is in the list:
 3. P with `.ts`, `.tsx`, `.d.ts`, `.mts`, `.cts`, `.js`, `.jsx`, `.mjs`,
    `.cjs`, `.json`, in this order.
 4. P is a folder: its index file, in the order of `19b`, with
-   `index.d.ts` after `index.tsx`.
+   `index.d.ts` after `index.tsx`. After each of these tries, two last
+   tries: `<path>.vue`, then `<path>/index.vue` (D380: Vue CLI and Nuxt 2
+   find them). After `paths` of `tsconfig.json` gives no match, the fixed
+   aliases of a framework apply (25a, "The aliases of frameworks"; D381).
 
 What the file gives:
 
@@ -115,7 +118,7 @@ What the file gives:
 | --- | --- |
 | a kept code file | the relation |
 | a left-out code file | no relation; the entry `imports of a file that the map leaves out`. No entry for a file of types only (`.d.ts`) |
-| a component file (`.vue`, `.svelte`, `.astro`) | no relation; the entry `imports in Vue, Svelte and Astro files` says it |
+| a kept component file (`.vue`, `.svelte`, `.astro`) | the relation, as for a code file (25a, D380) |
 | CSS, JSON, a picture, each other file | no relation, no entry: it is no code |
 
 ## The paths of tsconfig

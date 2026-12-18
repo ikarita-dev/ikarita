@@ -275,8 +275,9 @@ ikarita in `AGENTS.md` in a commit.
 
 ikarita reads the code with four readers: Rust (the crates and modules of
 a Cargo workspace), Go (the modules and packages), TypeScript and
-JavaScript (the apps, their folders, their code files, and the pages and
-routes of Next.js, Astro and SvelteKit) and Wrangler
+JavaScript (the apps, their folders, their code files, the script blocks
+of their Vue, Svelte and Astro components, the pages and routes of
+Next.js, Astro and SvelteKit, and the pages of Nuxt) and Wrangler
 (the data stores of the Workers, the websites that they serve, and
 their crons and queue consumers). The TypeScript and JavaScript reader
 also reads the crons of `vercel.json`. The Rust, Go, and TypeScript and
@@ -386,10 +387,20 @@ of the map lists what the map did not look for.
 For TypeScript and JavaScript, the map shows the apps, their folders and
 code files, and the imports between them. It does not find yet:
 
-- the routes of Express, Hono, Fastify, Nuxt, Remix and React Router
-  (the pages and routes of Next.js, Astro and SvelteKit are on the map);
+- the routes of Express, Hono, Fastify, Remix and React Router, and the
+  server routes of Nuxt (the pages and routes of Next.js, Astro and
+  SvelteKit, and the pages of Nuxt, are on the map);
 - the code that uses a database of a Wrangler file of Cloudflare;
-- the imports in Vue, Svelte and Astro files.
+- the template of a Vue, Svelte or Astro component: a component that a
+  template uses with no import line (global registration, the
+  auto-imports of Nuxt) has no line to it. The first page of the map says
+  so.
+
+The first `ikarita map` after the update to `0.1.0-alpha.12` changes the
+committed map of a repository with `.vue`, `.svelte` or `.astro` files,
+on purpose: each component file gets a page and its import lines, Vue,
+Svelte and Astro leave "Languages that the map cannot read", and the
+pages of SvelteKit and Astro move to the page of their file.
 
 Tests, scripts, configuration files and helpers that only a script uses
 are left out. The card of the app gives their numbers. The map names each

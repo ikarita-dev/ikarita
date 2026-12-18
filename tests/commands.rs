@@ -8,6 +8,7 @@
 
 mod commands {
     pub mod check;
+    pub mod component_speed;
     pub mod executable;
     pub mod fleet;
     pub mod folder;
