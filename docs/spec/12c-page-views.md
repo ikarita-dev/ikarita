@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the views and the marks"
 description: "Specifies the three views of the interactive page, each mark with its colour on ink and on paper, its sign, its word and its border, the marks on boxes, on lines and in the tree, the summary of the change view, the impact view and its sentence, the legend panel and the legend of each view, and the rule of contrast."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T15:59:27+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T16:11:26+09:00" }
 ---
 
 This file specifies what each view of the interactive page shows, and how
@@ -231,7 +231,7 @@ the view ("The legend of each view"). What the map did not look for is not
 in the panel: see [The card](/spec/12e-page-card.md) (D186).
 
 **From `0.1.0-alpha.9`** the last line of the panel, under the entries,
-names the tool and the version of the view: `Made with ikarita <version>`
+names the tool and the version of the view: `Version: ikarita <version>`
 (D340). It is 400 10.5px/14px mono, `--quiet`, with a 1 px `--line`
 border above it, 8 px of padding above the text and 10 px of margin above
 the border. The version is the version of the view that runs: the
