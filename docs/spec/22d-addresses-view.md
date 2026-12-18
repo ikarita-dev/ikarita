@@ -4,7 +4,7 @@ title: "ikarita spec — addresses, website calls and pages on the card, the pic
 description: "What 0.1.0-alpha.8 shows of a service found by an address, the section Used for of a service, a web address and a database, of a web address, of the line from a website to its API and of the pages of frameworks: the exact words of the card and of what is not known, the cap of the list of pages, the place in the pictures, the committed pages and what changes in the committed map of a repository, the map data format 4 and the snapshot 6, the size of the style and the script within 180 000 bytes, the speed, what waits, and the open questions. The last of four files on 0.1.0-alpha.8."
 tags: [ikarita, spec, alpha-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T13:15:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T12:19:13+09:00" }
 ---
 
 This file is the last of four files on `0.1.0-alpha.8`.
@@ -276,7 +276,9 @@ The page of `0.1.0-alpha.7` has 174 466 bytes, so about 5 500 bytes are
 free. Measured at the build: 179 211 bytes (4 745 more, 789 free), with
 the hanging indent of a long row of `Entry points and pages` and the
 double click that opens the box of its first click when the fit moved
-the picture. The step of D317 that the build needed: none.
+the picture. The step of D317 that the build needed: none. After the fix
+round of D331 and D332 (the zoom with the card, the head of the frame,
+the wheel over the card): 179 798 bytes (202 free).
 
 **Where the bytes come from, in this order** (D317). The build measures
 the page of `0.1.0-alpha.7` first, and stops after the first step that

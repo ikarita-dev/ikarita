@@ -7,7 +7,7 @@ x-wayfinder-status: in-progress
 x-wayfinder-blocked-by: ["25"]
 x-ikarita-milestone: "0.1.0-alpha.8"
 tags: [ikarita, build, alpha-8]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T13:15:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T12:19:13+09:00" }
 ---
 
 ## Question
@@ -124,7 +124,10 @@ Slices 1 to 8 are built on `feat/alpha-8`; slice 9 moved to
 `0.1.0-alpha.9` (D329). The owner's answers of 2026-12-18 added `Used for`
 (D322), the variables by prefix (D323), the new lines of `Not known from
 the code` (D324), the fold (D325), the fit when the card opens (D326) and
-the skill at `map` (D327, D328).
+the skill at `map` (D327, D328). The last fix round of 2026-12-18: the card
+keeps the zoom and the head of the frame stays in the stage (D331), the
+wheel over the card scrolls the card (D332, issue 13), and a static file
+of a framework has the path that the website serves (D333).
 
 The measures, release build, on a computer with Apple silicon:
 
@@ -132,8 +135,8 @@ The measures, release build, on a computer with Apple silicon:
 | --- | --- | --- |
 | `ikarita map --dry-run` of 1 000 JavaScript files of 5 KB, each with a constant address, a `fetch` of it, a `fetch` of a path and an import | at most 1 s | 0.21 to 0.23 s (1 010 parts: the files, the App, 7 web addresses) |
 | The first picture of `example-fleet` (`speed.spec.js`, Chromium) | less than 300 ms | 18.7 ms |
-| The style and the script | at most 180 000 bytes | 179 211 bytes (alpha.7: 174 466) |
-| The page of `example-fleet` with `example-fleet-before` | at most 465 000 bytes (D330) | 462 807 bytes |
+| The style and the script | at most 180 000 bytes | 179 798 bytes (alpha.7: 174 466; 179 211 before D331 and D332) |
+| The page of `example-fleet` with `example-fleet-before` | at most 465 000 bytes (D330) | 463 394 bytes |
 
 The Rust and Go repositories of ticket 22 are not in this repository, so
 the build did not measure them again; the readers add one test of the
