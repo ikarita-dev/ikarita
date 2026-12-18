@@ -5,6 +5,8 @@
 
 const { test, expect } = require('@playwright/test');
 const { pages, snapshot, watch, open, goTo } = require('../support/page');
+const { NAME } = require('../support/repo');
+const { VERSION } = require('../support/service');
 
 const legendItems = (page) => page.locator('#legend .legend-entries li').allTextContents();
 
@@ -38,6 +40,22 @@ test('the legend says how many parts have no description only when the number is
   await page.click('#facts .legend-button');
   expect((await legendItems(page)).join(' ')).not.toContain('no description');
   await expect(page.locator('#facts')).not.toContainText('no description');
+});
+
+test('the last line of the legend names the tool and the version of the view (D340)', async ({ page }) => {
+  // The page of `open` and the page of `open --out`; the shared view is in
+  // shared.spec.js.
+  for (const file of [pages().shopLocal, pages().shop]) {
+    const watched = await watch(page, file);
+    await open(page, file, '');
+    await page.click('#facts .legend-button');
+    for (const view of ['structure', 'change', 'impact']) {
+      await goTo(page, `view=${view}`);
+      await expect(page.locator('#legend > :last-child')).toHaveText(`Made with ${NAME} ${VERSION}`);
+      await expect(page.locator('#legend .legend-version')).toBeVisible();
+    }
+    expect(await watched.all()).toEqual([]);
+  }
 });
 
 test('the button Legend is always highlighted, and aria-expanded says if the panel shows', async ({ page }) => {

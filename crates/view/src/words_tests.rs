@@ -5,6 +5,8 @@
 use std::fs;
 use std::path::Path;
 
+use ikarita_model::NAME;
+
 use super::all_scripts;
 
 fn read(path: &str) -> String {
@@ -72,6 +74,19 @@ fn the_script_has_the_words_of_the_marks_the_summary_and_the_compared_point() {
         "'▼ uses, indirect: through other parts'",
     ] {
         assert!(code.contains(words), "the script has no {words}");
+    }
+}
+
+/// 12c, "The legend panel" (D340): the last line of the legend names the
+/// tool and the version of the view that runs.
+#[test]
+fn the_legend_names_the_version_of_its_view() {
+    for version in ["0.1.0", "0.2.0-alpha.1"] {
+        let words = format!("'Made with {NAME} {version}'");
+        assert!(
+            all_scripts(version).contains(&words),
+            "the script has no {words}"
+        );
     }
 }
 

@@ -8,7 +8,8 @@ const fs = require('node:fs');
 const { test, expect } = require('@playwright/test');
 const { shown } = require('../support/page');
 const { IMAGE, SCRIPT } = require('../support/hostile');
-const { olderVersions } = require('../support/service');
+const { olderVersions, VERSION } = require('../support/service');
+const { NAME } = require('../support/repo');
 
 // The service runs on localhost: the page needs its network.
 test.use({ offline: false });
@@ -99,6 +100,10 @@ test('a link opens at its position, with the line of a shared page', async ({ pa
   await expect(page.locator('#note .snapshot')).toHaveText(
     `Shared snapshot · ${commit} · made ${minute(snapshot.made)} · this link stops on ${minute(share('fleet').expires)}`,
   );
+  // The legend names the version of the view of the share (D340).
+  await page.click('#facts .legend-button');
+  await expect(page.locator('#legend > :last-child')).toHaveText(`Made with ${NAME} ${VERSION}`);
+  await page.click('#facts .legend-button');
   // Home is only the key, and stays home after a reload.
   await page.click('#home');
   expect((await shown(page)).hash).toBe(`k=${share('fleet').key}`);
