@@ -15,6 +15,17 @@ pub(crate) fn code_span(text: &str) -> String {
     if text.is_empty() {
         return EMPTY.to_owned();
     }
+    // Most texts need no change, no longer fence and no padding: one pass
+    // on the bytes finds them (the bytes of a character that is not ASCII
+    // are all 0x80 or more).
+    let plain = !text.starts_with(' ')
+        && !text.ends_with(' ')
+        && !text
+            .bytes()
+            .any(|byte| byte <= 0x1f || byte == 0x7f || byte == b'`');
+    if plain {
+        return format!("`{text}`");
+    }
     let text: String = text
         .chars()
         .map(|c| {
@@ -119,9 +130,14 @@ pub(crate) fn page_link(text: &str, from: &str, to: &str) -> String {
 /// The code link from the page `from` to a place of the code (09c,
 /// "Links": to a file, a line, the escape and the text of a code link).
 pub(crate) fn code_link(from: &str, place: &Place) -> String {
-    let depth = folders(from).len();
-    let mut target = "../".repeat(depth + 2);
-    target.push_str(&escape_target(&place.path));
+    let (text, target) = code_link_parts(place);
+    format!("[{text}]({}{target})", code_prefix(from))
+}
+
+/// The part of a code link that is the same on each page: its text, and
+/// its target after the `../` of `code_prefix`.
+pub(crate) fn code_link_parts(place: &Place) -> (String, String) {
+    let mut target = escape_target(&place.path);
     let text = match place.line {
         Some(line) => {
             let _ = write!(target, "#L{line}");
@@ -129,7 +145,13 @@ pub(crate) fn code_link(from: &str, place: &Place) -> String {
         }
         None => code_span(&place.path),
     };
-    format!("[{text}]({target})")
+    (text, target)
+}
+
+/// The start of the target of each code link of the page `from`: the
+/// `../` up to the root of the repository.
+pub(crate) fn code_prefix(from: &str) -> String {
+    "../".repeat(folders(from).len() + 2)
 }
 
 /// A fence of a fenced code block: its character and its length.
