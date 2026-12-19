@@ -1,11 +1,10 @@
 // The button `Share` of a local page (12f, 14c; D192 to D195): one click
 // locks the snapshot (14d), sends only the locked bytes, copies the link
 // and offers the delete. The key is only in the link. No request before
-// the click (12g). Only the local page holds this file; the other pages
-// have `copy.js` in its place (D335).
+// the click (12g). The other pages have `copy.js` (D335).
 
-// The largest locked share (14b), the days of a share (14c), the time
-// that the page waits for the service, and the key of the kept tokens.
+// The largest locked share (14b), the days of a share (14c), the wait for
+// the service, and the key of the kept tokens.
 const SEND_LARGEST = 2097152;
 const SEND_DAYS = 30;
 const SEND_WAIT = 60000;
@@ -14,13 +13,12 @@ const SEND_ID = /^[A-Za-z0-9_-]{22}$/;
 const SEND_TOKEN = /^[A-Za-z0-9_-]{43}$/;
 const SEND_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
 
-// The address of the share service of the page: each local page names
-// it in a `<meta>` (D192).
+// Each local page names its share service in a `<meta>` (D192).
 function sendService() {
   return document.querySelector('meta[name="{{NAME}}-share-service"]').content;
 }
 
-// A failure of a share, by the name of its reason (`sendReason`).
+// `name` is a key of `sendReason`.
 function sendFailure(name, detail) {
   const error = new Error(name);
   error.detail = detail;
@@ -38,8 +36,8 @@ function base64urlText(bytes) {
   return text;
 }
 
-// The snapshot of a share (14c, step 3): the data block with the mode
-// `shared`. Only the head changes, and it is checked.
+// The data block with the mode `shared` (14c, step 3). Only the head
+// changes, and it is checked.
 function sharedSnapshot(position) {
   const block = byId('{{NAME}}-data').textContent;
   const text = block.replace(/\\\\|\\u003c/g, (found) => (found === '\\u003c' ? '<' : found));
@@ -80,10 +78,9 @@ async function lockShare(plain) {
   return { key, locked };
 }
 
-// A request to the share service: no cookie, cache, redirect or
-// referrer; a stop after 60 s. Gives the status and the JSON or null. A
-// page of the local server sends it through its server, to `/share`,
-// with its key (D349).
+// No cookie, cache, redirect or referrer; a stop after 60 s. Gives the
+// status and the JSON or null. A page of the local server sends through
+// its server, to `/share`, with its key (D349).
 async function askService(service, path, init) {
   const signal = typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(SEND_WAIT) : undefined;
   const key = document.querySelector('meta[name="{{NAME}}-key"]');
@@ -103,7 +100,6 @@ async function askService(service, path, init) {
   return { status: response.status, body };
 }
 
-// The failure of an answer that is not the expected one.
 function refusal(status, body) {
   if (status === 429) return sendFailure('too-many');
   const error = body && body.error;
@@ -111,8 +107,8 @@ function refusal(status, body) {
   return message ? sendFailure('refused', message) : sendFailure('answer');
 }
 
-// The whole share (14c, steps 3 to 9, in the browser): lock, send, keep
-// the token. Gives the link with the key and the position.
+// Lock, send, keep the token (14c, steps 3 to 9). Gives the link with the
+// key and the position.
 async function shareMap(service, position) {
   const subtle = globalThis.crypto && crypto.subtle;
   if (!subtle || typeof CompressionStream !== 'function' || typeof fetch !== 'function') throw sendFailure('browser');
@@ -152,8 +148,7 @@ function keptTokens() {
     && SEND_TIME.test(item.expires) && Date.parse(item.expires) > now);
 }
 
-// Writes the list with one more item, or one item less; false when the
-// browser keeps nothing (a private window).
+// False when the browser keeps nothing (a private window).
 function keepToken(added, removedId) {
   try {
     const list = keptTokens().filter((item) => item.id !== removedId);
@@ -181,7 +176,6 @@ function copyLater(linkPromise) {
   return linkPromise.then((link) => clipboard.writeText(link));
 }
 
-// The short line of the reason of a failure.
 function sendReason(error, service) {
   const reasons = {
     network: `The page could not reach the share service at ${service}.`,
@@ -196,13 +190,12 @@ function sendReason(error, service) {
   return reasons[error && error.message] || 'The page could not read its map.';
 }
 
-// The command that shares the map at the position (14c).
+// The command of the share at the position (14c).
 function shareCommand(service, position) {
   const where = position === '' ? '' : ` '${position}'`;
   return `{{NAME}} share${where}${service === 'https://{{NAME}}.dev' ? '' : ` --service ${service}`}`;
 }
 
-// The button and its message under the bar.
 function startShare(button, tip, position) {
   const service = sendService();
   button.lastChild.nodeValue = 'Share';

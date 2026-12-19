@@ -40,8 +40,7 @@ function canonical(position, homeOpen) {
   ].filter(Boolean).join('&');
 }
 
-// The steps of "From a position to what the page shows" (12f). Gives
-// the position and the notices.
+// "From a position to what the page shows" (12f).
 function resolvePosition(found, map) {
   const notices = [];
   const absent = (item) => `The position names a part that is not on this map: ${item.shown}.`;
@@ -79,16 +78,15 @@ function resolvePosition(found, map) {
   return { position: { view, open, sel }, notices };
 }
 
-// The item `k=<key>` of a shared page (12f, "The address and the
-// history"): always first after `#`; '' in the other modes.
+// `k=<key>` of a shared page, always first after `#` (12f, "The address
+// and the history"); '' in the other modes.
 let addressKey = '';
 
 function keepAddressKey(keyText) {
   addressKey = `k=${keyText}`;
 }
 
-// The text after the first `#`, or null with no `#`; without `k=<key>`
-// in a shared page.
+// After the first `#`, without `k=<key>`; null with no `#`.
 function addressText() {
   const href = window.location.href;
   if (!href.includes('#')) return null;
@@ -97,14 +95,12 @@ function addressText() {
   return text.slice(addressKey.length + 1);
 }
 
-// The text after `#` of the address of a position: `k=<key>`, then `&`
-// when the position is not empty, then its text, in a shared page.
+// In a shared page, `k=<key>` first, then `&` and the position.
 function addressOf(text) {
   if (addressKey === '') return text;
   return text === '' ? addressKey : `${addressKey}&${text}`;
 }
 
-// The complete address of the page at a position.
 function fullAddress(text) {
   return `${window.location.href.split('#')[0]}#${addressOf(text)}`;
 }
@@ -118,8 +114,8 @@ function inFrame() {
   }
 }
 
-// Writes the canonical text in the history (12f). In a frame home has no
-// `#`: an empty fragment scrolls the page around the frame (D169).
+// In a frame home has no `#`: an empty fragment scrolls the page around
+// the frame (D169).
 function writeAddress(text, push) {
   const href = window.location.href;
   const write = (address) => window.history[push ? 'pushState' : 'replaceState'](null, '', address);

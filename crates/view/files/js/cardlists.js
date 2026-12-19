@@ -1,14 +1,13 @@
 // The lists of the card (12e): the neighbours (14a), "Uses", "Used by",
 // and "Entry points and pages".
 
-// A section: a heading, with a count in a chip, then its content.
 function section(cls, title, count, content) {
   const heading = element('h3', 'card-heading', [title, count === null ? null : element('span', 'count-chip', count)]);
   return element('section', `card-section ${cls}`, [heading, content]);
 }
 
-// The neighbours of a part S (07b): the lines of now of the level of its
-// parent, and the parts at depth 2 or more of the impact walk.
+// The lines of now of the level of the parent, and the parts at depth 2
+// or more of the impact walk (07b).
 function neighboursOf(part, levels, relations) {
   const level = levels.get(part.parent === null ? '' : part.parent);
   const lines = [];
@@ -22,13 +21,12 @@ function neighboursOf(part, levels, relations) {
   return { uses: items('from', 'to'), usedBy: items('to', 'from'), indirectUses: indirect(true), indirectUsedBy: indirect(false) };
 }
 
-// A link to a part: its kind word and its label.
 function partLink(part, cls, go) {
   return actionButton(`part-link ${cls}`, [element('span', 'link-kind', part.word), ' ', part.label], () => go(part.name));
 }
 
-// "Uses" or "Used by": a sample of the line, the other part, how the
-// relation was found (D48), and its places (D28).
+// A sample of the line, the other part, how the relation was found (D48),
+// and its places (D28).
 function neighbourSection(cls, title, items, indirect, world) {
   const rows = items.map(({ part, line, direct }) => {
     const how = line.exact ? 'exact' : 'approximate';
@@ -47,7 +45,6 @@ function neighbourSection(cls, title, items, indirect, world) {
   ]);
 }
 
-// The parts inside a part, at each depth.
 function insideParts(name, all) {
   return [...all.values()].filter((part) => {
     for (let up = part.parent; up !== null; up = all.has(up) ? all.get(up).parent : null) if (up === name) return true;
@@ -55,8 +52,8 @@ function insideParts(name, all) {
   });
 }
 
-// The order of 02b: the entry points by interface type, label and place,
-// then the pages by label and place.
+// The entry points by interface type, label and place, then the pages by
+// label and place (02b).
 function itemOrder(a, b) {
   const rank = (item) => (item.page ? 9 : INTERFACE_BADGES.findIndex(([value]) => value === item.item.interface));
   const [p, q] = [a.item.place, b.item.place];
@@ -64,8 +61,7 @@ function itemOrder(a, b) {
     || (p.line === null ? -1 : p.line) - (q.line === null ? -1 : q.line);
 }
 
-// "Entry points and pages" of the part and its parts inside (D33, D111),
-// or null.
+// "Entry points and pages" of the part and its parts inside (D33, D111).
 function entrySection(part, world) {
   const items = [];
   const owners = [part, ...insideParts(part.name, world.parts)];

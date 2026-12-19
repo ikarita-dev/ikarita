@@ -1,6 +1,5 @@
-/* The button `Parts`, the button `Share position`, the path in the bar,
-   the tree in the aside, the tip of the copy and the live region (12a,
-   12d, 12f). */
+/* The buttons `Parts` and `Share position`, the path, the tree, the tip
+   and the live region (12a, 12d, 12f). */
 .parts, .share { display: inline-flex; align-items: center; gap: 7px; }
 .parts-icon {
   position: relative;
@@ -18,8 +17,7 @@
   background: currentColor;
 }
 
-/* The button `Share position` (D168): a share icon of thin square lines
-   in the colour of the text. */
+/* The icon of `Share position` (D168). */
 .share-icon { flex-shrink: 0; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: square; }
 
 /* The path: each item but the open part becomes narrower when the path
@@ -91,8 +89,7 @@
 .icon { flex-shrink: 0; overflow: visible; }
 .icon path { fill: var(--box); stroke: var(--muted); stroke-width: 1.1; }
 .icon path.extra { fill: none; }
-/* A folder row (D167): the outline of a folder, not filled, and the final
-   `/` of its name in the quiet colour. */
+/* A folder row (D167): an outline, and a quiet final `/`. */
 .folder-icon path { fill: none; stroke: var(--quiet); }
 .row .slash { color: var(--quiet); }
 .row.removed .name { text-decoration: line-through; color: var(--removed); }
@@ -146,8 +143,7 @@
 .tip-command { display: block; margin: 2px 0 6px; overflow-wrap: anywhere; color: var(--text); }
 .tip-command:last-child { margin-bottom: 0; }
 .tip-line { margin-top: 6px; }
-/* The message of Share in a local page (D192): the link in a field when
-   the browser did not copy it, and the buttons Delete link and Close. */
+/* The message of Share in a local page (D192). */
 .tip-field {
   display: block;
   width: 100%;

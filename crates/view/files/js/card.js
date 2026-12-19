@@ -8,11 +8,10 @@ function cardButton(text, primary, action) {
   return actionButton(primary ? 'card-button primary' : 'card-button', text, (event) => action(event.detail === 0));
 }
 
-// The head. `box` is the box of the part on the drawing: it has the words
-// of the mark and says if the part is outside or open.
+// `box` on the drawing has the words of the mark and says if the part is
+// outside or open.
 function cardHead(part, removed, box, world) {
-  // The name first, then the kind line under it (D270); the box keeps the
-  // kind word above the name.
+  // The name, then the kind line (D270); the box has the kind word first.
   const head = element('div', 'card-head', [
     element('h2', removed ? 'card-label removed' : 'card-label', part.label),
     element('div', 'card-kind', [kindNodes(part), outputWords(part).map((word) => element('span', 'chip', word))]),
@@ -36,16 +35,16 @@ function cardHead(part, removed, box, world) {
   return head;
 }
 
-// "Facts" of a part that is not code, or "What it does" of a code part with the age
-// of its description (12e, D52, D117, D147).
+// "Facts" of a part that is not code, or "What it does" with the age of
+// the description (12e, D52, D117, D147).
 function aboutSection(part, removed, world) {
   const facts = part.facts.length > 0 && element('ul', 'facts-list', storeFacts(part).map(([word, value]) => element('li', 'fact', [`${word} `, element('code', null, value)])));
   if (!isCode(part)) return section('about', 'Facts', null, facts || element('p', 'none-here', 'None.'));
   const text = part.description;
   const content = [];
-  // An app with an output is built from a manifest that can have a text, so
-  // its card names the source of each text (D117).
-  // Before a template only the words; after it, what the agent will do (23a).
+  // An app with an output has a manifest that can have a text, so the card
+  // names the source of each text (D117). After a template: what the agent
+  // will do (23a).
   if (!text) {
     content.push(element('p', 'no-description', 'No description in the code.'), world.templated
       ? element('p', 'agent-will', 'Your agent will add the description, using your template, the next time it changes this file.')
@@ -74,8 +73,8 @@ function aboutSection(part, removed, world) {
   return section('about', 'What it does', null, (!removed && world.template.preview(part, content)) || content);
 }
 
-// The sections, in the order of the small card; the large card puts
-// "Uses" and "Used by" in the second column.
+// In the order of the small card; the large card puts "Uses" and "Used
+// by" in its second column.
 function cardSections(part, removed, world) {
   const left = [part.folder ? insideSection(part, world) : aboutSection(part, removed, world)];
   // "Used for" comes first: what the app uses the service for (D322).
@@ -103,8 +102,8 @@ function cardSections(part, removed, world) {
   ])]);
 }
 
-// The card over the stage. The large card makes `covered` inert;
-// `onSize(large)` runs after the button of the size.
+// The large card makes `covered` inert; `onSize(large)` runs after the
+// button of the size.
 function makeCard(stage, covered, onSize) {
   const icon = svgElement('path', {});
   const size = element('button', 'card-size', svgElement('svg', { width: 16, height: 16, 'aria-hidden': 'true' }, icon), { type: 'button' });
@@ -129,7 +128,7 @@ function makeCard(stage, covered, onSize) {
   });
   setLarge(false);
   return {
-    // The card of a part, or no card (null); the next card is small.
+    // No card for null; the next card is small.
     show(part, removed, box, world) {
       card.hidden = part === null;
       if (part === null) {
@@ -147,8 +146,7 @@ function makeCard(stage, covered, onSize) {
       setLarge(false);
       onSize(false);
     },
-    // The room of the small card (12b): the width of the stage at the
-    // right of its left side, 390 px; 0 with no small card.
+    // The width of the stage right of the small card, 390 px; else 0 (12b).
     room: () => (card.hidden || large() ? 0 : stage.clientWidth - card.offsetLeft),
   };
 }

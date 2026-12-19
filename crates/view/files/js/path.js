@@ -3,15 +3,15 @@
 
 const TREE_KEY = '{{NAME}}.tree';
 
-// The path of the open part: `go(name)` opens a level (null: level 1),
-// `keep()` removes the selection; `flash` when a new level came in.
+// `go(name)` opens a level (null: level 1), `keep()` removes the
+// selection; `flash` when a new level came in.
 function showPath(node, data, parts, open, actions, flash) {
   if (open === null) {
     node.replaceChildren(element('span', 'path-root', data.repository, { title: 'The top of the repository' }));
     return;
   }
-  // An App in the root folder with the name of the repository is one step
-  // with the repository when it is the only App there (D429, D436).
+  // The only App of the root folder with the name of the repository is one
+  // step with the repository (D429, D436).
   const roots = [...parts.values()].filter((part) => part.parent === null && part.name.endsWith(':.')).length;
   const merged = (part) => roots === 1 && part.parent === null && part.name.endsWith(':.') && part.label === data.repository;
   const chain = [];
@@ -33,8 +33,7 @@ function showPath(node, data, parts, open, actions, flash) {
   }
 }
 
-// The button `Parts` hides or shows the aside; the browser keeps the
-// choice when it can (D81).
+// The button `Parts` hides or shows the aside (D81).
 function startPartsButton(button, main, aside, changed) {
   let shown = kept(TREE_KEY) !== 'hidden';
   const apply = () => {

@@ -11,8 +11,7 @@ function startTabs(show) {
   for (const tab of tabs()) tab.addEventListener('click', () => show(tab.dataset.view));
 }
 
-// The button `Legend`: it shows or hides the panel; `draw` draws the
-// panel when it shows.
+// `draw` draws the panel when it shows.
 function makeLegendButton(panel, draw) {
   const button = actionButton('tool legend-button', 'Legend', () => {
     panel.hidden = !panel.hidden;

@@ -1,13 +1,11 @@
 // The note under the bar (12a): the snapshot line, the summary of the
 // change view, and the impact help. Hidden with no item.
 
-// A date and time of a snapshot in UTC, to the minute.
 function utcMinute(text) {
   return `${text.slice(0, 10)} ${text.slice(11, 16)} UTC`;
 }
 
-// The line of a snapshot (14e, D89): in a shared page with the stop date
-// of the answer of the service.
+// In a shared page with the stop date from the service (14e, D89).
 function snapshotLine(data) {
   let commit = 'no commit yet';
   if (data.commit) {
@@ -22,8 +20,7 @@ function snapshotLine(data) {
   ]);
 }
 
-// The summary of the change view (12c, D99): four counts, then the words
-// of the compared point.
+// Four counts, then the words of the compared point (12c, D99).
 function changeSummary(data, levelChange) {
   const words = element('span', 'compared', comparedWords(data.compared, data.uncommitted));
   const title = comparedTitle(data.compared);
@@ -48,7 +45,7 @@ function impactLine(label, { usedBy, uses }) {
   ]);
 }
 
-// Draws the note, with the notices of a changed position (12f).
+// With the notices of a changed position (12f).
 function showNote(node, data, change, state, notices, impact, label) {
   node.replaceChildren();
   if (data.mode === 'file' || data.mode === 'shared') append(node, snapshotLine(data));

@@ -8,8 +8,7 @@ const OUTPUT_WORDS = {
   'desktop-app': 'desktop app',
 };
 
-// The reasons of the files of an App that are not on the map (19b, D203):
-// the word for one file and for more.
+// Why files of an App are not on the map (19b, D203): one file, more.
 const LEFT_OUT_WORDS = {
   tests: ['test', 'tests'],
   benchmarks: ['benchmark', 'benchmarks'],
@@ -44,8 +43,7 @@ const INTERFACE_BADGES = [
   ['desktop', 'Desktop'],
 ];
 
-// A fact whose word is its name, as `queue` or `binding`, has no entry:
-// the page shows the name (D317).
+// A fact whose word is its name, as `queue`, has no entry (D317).
 const FACT_WORDS = {
   'database-name': 'database name',
   'bucket-name': 'bucket name',
@@ -64,7 +62,7 @@ const FACT_WORDS = {
 };
 
 // What the code does not prove, for each role that is not code (21d,
-// D283). The map data does not hold these texts.
+// D283); not in the map data.
 const IMPORTANT = 'How important it is for the people who use the app.';
 const NOT_KNOWN = {
   outside: [
@@ -98,22 +96,22 @@ const FOUND_WORDS = {
   path: 'path in the code',
 };
 
-// True for a code part: an app, or a part inside an app. The other roles
-// (data, outside service, job) show facts in place of a description (02a).
+// An app, or a part inside an app. The other roles show facts in place of
+// a description (02a).
 function isCode(part) {
   return part.role === 'app' || part.role === 'inside';
 }
 
-// The outputs that the word of the part does not already say: a `Vite
-// website` is a website, and a program is a binary (D242).
+// The outputs that the word does not say: a `Vite website` is a website,
+// a program is a binary (D242).
 function outputWords(part) {
   const said = part.word.toLowerCase();
   return part.outputs.map((output) => OUTPUT_WORDS[output] || output)
     .filter((word) => !said.includes(word.toLowerCase()) && !(word === 'binary' && said.includes('program')));
 }
 
-// The badges of a code part: its interface types, then `Page` (D33,
-// D111); none that line 1 already says (D242, D268).
+// The interface types, then `Page` (D33, D111); none that line 1 says
+// (D242, D268).
 function badgeWords(part) {
   const found = new Set(part.entryPoints.map((entry) => entry.interface));
   const said = new Set([part.word, ...outputWords(part)].join(' ').toLowerCase().split(/\s+/));
@@ -123,19 +121,17 @@ function badgeWords(part) {
   return words;
 }
 
-// The facts of a part, each as a word and a value.
 function storeFacts(part) {
   return part.facts.map((fact) => [FACT_WORDS[fact.name] || fact.name, fact.value]);
 }
 
-// How a line was found (12e): each word of `found` of `direct` (the
-// relation of the line, 14a, or null) once, then the parts inside.
+// How a line was found (12e): each word of `found` of `direct` (14a, or
+// null) once, then the parts inside.
 function foundWords(line, direct) {
   const words = [];
   for (const item of direct ? direct.found : []) {
-    // A binding, a served folder, a package, a queue, a handler, an
-    // address, a path and a Ruby constant name their item (19d: "serves `web/dist`"; 21d:
-    // "runs `scheduled`"; 22d: "address `api.nasa.gov`").
+    // These name their item (19d: "serves `web/dist`"; 21d: "runs
+    // `scheduled`"; 22d: "address `api.nasa.gov`").
     const named = { binding: 'binding', 'served-folder': 'serves', 'served-folder-above': 'serves', package: 'package', consumes: 'takes messages from', runs: 'runs', address: 'address', calls: 'calls', constant: 'constant' }[item.fact];
     const word = named
       ? (item.name === null ? named : `${named} \`${item.name}\``)

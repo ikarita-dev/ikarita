@@ -1,8 +1,6 @@
 /* The two grounds (12g, "The colour tokens"): each colour is defined once,
    here. Ink, the default, is on :root, so the page is right before any
-   script runs; paper is on :root[data-ground="paper"], never on the
-   switch button of the same name. A ground changes the
-   colours only, never a size, a place, a font or the layout (D97). */
+   script runs. A ground changes the colours only (D97). */
 :root {
   color-scheme: dark;
   --bg: #1a1b26;

@@ -1,18 +1,15 @@
 // The drawing of one level (12b) from the places of the tool: the page
 // calculates no place and no route (D91).
 
-// The key of a line: its two ends.
 function lineKey(from, to) {
   return `${from}\n${to}`;
 }
 
-// The direct relation of a line of a level: `direct` is its index in
-// `now.relations`, or null (14a).
+// `direct` of a line is its index in `now.relations`, or null (14a).
 function directOf(line, relations) {
   return line && line.direct !== null ? relations[line.direct] : null;
 }
 
-// The lines of one line of the level, with its look.
 function lineGroup(place, line, parts, relations) {
   const from = parts.get(place.from);
   const to = parts.get(place.to);
@@ -37,8 +34,8 @@ function lineGroup(place, line, parts, relations) {
   ]);
 }
 
-// The number for `<n> inside ›`: the parts of now of its level, or the
-// inside boxes that the change view shows (12b).
+// `<n> inside ›`: the parts of now of its level, or the inside boxes that
+// the change view shows (12b).
 function insideOf(inner, all) {
   if (!inner) return 0;
   if (!all) return inner.data.facts.parts;
@@ -54,8 +51,8 @@ function onlyFolder(name, levels, parts, all) {
   return part && part.word === 'folder' && levels.has(part.name) ? part.name : null;
 }
 
-// The frame that a view draws, in the coordinates of the picture: its
-// height is `frame.height` in the change view, else `frame.heightNow`.
+// The frame of a view: `frame.height` in the change view, else
+// `frame.heightNow`.
 function frameOf(places, all) {
   const frame = places.frame;
   if (!frame) return null;
@@ -72,8 +69,7 @@ function placesOf({ places }, all) {
   } : places;
 }
 
-// The size that a view fits (D171): only the change view takes the room
-// of its removed boxes.
+// Only the change view fits the room of its removed boxes (D171).
 function pictureOf(places, all) {
   if (all) return { width: places.width, height: places.height };
   const extent = (only) => {
@@ -93,7 +89,6 @@ function pictureOf(places, all) {
   };
 }
 
-// A text in a foreignObject of a place of the picture.
 function placedText(place, cls, content) {
   const text = element('div', `text ${cls}`, content);
   text.style.width = `${place.width}px`;
@@ -104,10 +99,9 @@ function placedText(place, cls, content) {
 // The height of a path box (20b).
 const PATH_HEIGHT = 34;
 
-// The text of a path box: the repository, the label of a folder with its
-// `/`, or the label of a part (20b, D267). An App of the root folder with
-// the name of the repository that has its own step shows its kind word
-// (D436).
+// The repository, the label of a folder with its `/`, or the label of a
+// part (20b, D267). An App of the root folder with the name of the
+// repository and its own step shows its kind word (D436).
 function pathLabel(item, parts, repository) {
   if (item.name === null) return repository;
   const part = parts.get(item.name);
@@ -146,15 +140,14 @@ function pathGroup(places, all, open, go, texts) {
   return svgElement('g', { class: 'path-row' }, nodes);
 }
 
-// Draws the level in the SVG. Only the change view shows a box with
-// `changeOnly` and a line with `removed` (12b).
+// Only the change view shows a box with `changeOnly` and a line with
+// `removed` (12b).
 function drawLevel(svg, view, entering) {
   const { level, parts, levels, relations } = view;
   const { data } = level;
   const all = view.view === 'change';
   const places = placesOf(level, all);
-  // The line of the data at the same position as the line of the places
-  // (14a): the two lists have the same length and order.
+  // The lines of the data and of the places have the same order (14a).
   const lines = svgElement('g', { class: 'lines' });
   places.lines.forEach((place, at) => {
     if (place.removed && !all) return;
@@ -189,7 +182,6 @@ function drawLevel(svg, view, entering) {
   svg.replaceChildren(path, lines, boxes);
 }
 
-// The boxes and the lines of a part on the drawing.
 function boxesOf(svg, name) {
   return [...svg.querySelectorAll('.box')].filter((box) => box.dataset.part === name);
 }
@@ -199,8 +191,8 @@ function linesOf(svg, name) {
     .filter((line) => line.dataset.from === name || line.dataset.to === name);
 }
 
-// Draws the lines last, so that they are above the other lines; the boxes
-// stay above each line.
+// Last in their group, the lines are above the other lines and under the
+// boxes.
 function raiseLines(lines) {
   for (const line of lines) line.parentNode.appendChild(line);
 }
@@ -213,8 +205,8 @@ function lightPart(svg, name, on) {
   if (on) raiseLines(lines);
 }
 
-// The look of the selected part and of its lines (12b). In the impact
-// view the lines of the selected part keep the look of their mark.
+// The selected part and its lines (12b). In the impact view its lines keep
+// the look of their mark.
 function showSelection(svg, name, lines) {
   for (const box of svg.querySelectorAll('.box')) {
     const chosen = box.dataset.part === name;

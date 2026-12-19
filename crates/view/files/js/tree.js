@@ -1,14 +1,12 @@
 // The tree of parts in the aside (12d): its rows, clicks and keys.
 
-// The icon of a folder row: the outline of a folder with a tab, not
-// filled, so that it is not a part (12d, D167).
+// A folder outline, not filled, so that it is not a part (12d, D167).
 function folderIcon() {
   return svgElement('svg', { class: 'icon folder-icon', width: 14, height: 11, 'aria-hidden': 'true' },
     [svgElement('path', { d: 'M0.5 0.5H5L6.5 2.5H13.5V10.5H0.5Z' }), svgElement('path', { d: 'M0.5 4H13.5' })]);
 }
 
-// The quiet mark of a closed folder row with a marked part inside (12c),
-// or null.
+// The quiet mark of a closed folder row with a marked part inside (12c).
 function folderMark(view, marks) {
   if (marks.length === 0) return null;
   if (view === 'change') return { cls: 'm-changed', word: `${CHANGED_INSIDE} this folder`, sign: '~', light: true };
@@ -26,8 +24,7 @@ function folderMark(view, marks) {
 function makeTree(aside, world) {
   const tree = element('div', 'tree', null, { role: 'tree', 'aria-label': 'Parts of the repository' });
   aside.replaceChildren(element('div', 'aside-label', 'Parts'), tree);
-  // The rows of the views: the removed parts have rows only in the change
-  // view (12d).
+  // Only the change view has rows of removed parts (12d).
   const now = [...world.parts.values()];
   const models = {
     plain: treeModel(world.repository, now),
@@ -40,12 +37,12 @@ function makeTree(aside, world) {
 
   const model = () => (state.view === 'change' ? models.change : models.plain);
   const nodeOf = (key) => model().nodes.get(key);
-  // The key of the row of a part: its own row, or the row of the
-  // repository for the part of the root folder that has none.
+  // The row of the repository holds the part of the root folder that has
+  // no row.
   const keyOf = (name) => (nodeOf(name) ? name : (nodeOf('').carries === name ? '' : null));
   const rowOf = (key) => (key === null ? null : tree.querySelector(`[data-key="${CSS.escape(key)}"]`));
   const rows = () => [...tree.querySelectorAll('.row')];
-  // The keys of the rows above a part, from the repository down.
+  // From the repository down.
   const above = (name) => {
     const keys = [];
     const start = nodeOf(keyOf(name));
@@ -54,7 +51,6 @@ function makeTree(aside, world) {
     }
     return keys;
   };
-  // The marks of the parts below a row.
   const marksBelow = (key) => nodeOf(key).children.flatMap((child) => {
     const mark = nodeOf(child).part ? world.markOf(child) : null;
     return [...(mark ? [mark] : []), ...marksBelow(child)];
@@ -109,8 +105,8 @@ function makeTree(aside, world) {
     if (lit !== null) markFromMap(lit, true);
   }
 
-  // A box under the pointer marks the row of its part, or with a dashed
-  // line its nearest row that shows (D94).
+  // A box under the pointer marks its row, or with a dashed line its
+  // nearest row that shows (D94).
   function markFromMap(part, on) {
     for (const item of tree.querySelectorAll('.lit, .hint')) item.classList.remove('lit', 'hint');
     lit = on ? part : null;
@@ -122,8 +118,8 @@ function makeTree(aside, world) {
     }
   }
 
-  // A row shows in the aside: only the aside scrolls, never the page or a
-  // page around a frame, as `scrollIntoView` would (D169).
+  // Only the aside scrolls, never the page or a page around a frame, as
+  // `scrollIntoView` would (D169).
   function reveal(item) {
     const area = aside.getBoundingClientRect();
     const box = item.getBoundingClientRect();
@@ -131,8 +127,8 @@ function makeTree(aside, world) {
     else if (box.bottom > area.bottom) aside.scrollTop += Math.ceil(box.bottom - area.bottom);
   }
 
-  // A new position: the rows above the open and selected part expand, and
-  // the row of the selected part scrolls into the aside.
+  // The rows above the open and the selected part expand; the selected
+  // row scrolls into the aside.
   function show(next) {
     const moved = next.open !== state.open || next.sel !== state.sel;
     state = next;
@@ -165,8 +161,8 @@ function makeTree(aside, world) {
     item.focus();
   };
 
-  // A double click (the first click drew the rows again, so no
-  // `dblclick`): it opens a part with parts inside.
+  // No `dblclick`: the first click drew the rows again. A double click
+  // opens a part with parts inside.
   tree.addEventListener('click', (event) => {
     const item = event.target.closest('.row');
     if (!item) return;

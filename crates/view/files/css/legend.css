@@ -1,6 +1,5 @@
 /* The view tabs, the summary of the change view and the sentence of the
-   impact view in the note, the button `Legend` and the legend panel (12a,
-   12c). */
+   impact view, the button `Legend` and the legend panel (12a, 12c). */
 .views button[aria-selected="true"] { background: var(--accent-fill); color: var(--bg); }
 
 .note .tallies { display: inline-flex; gap: 6px; margin-right: 10px; }

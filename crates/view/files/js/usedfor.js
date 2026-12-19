@@ -1,6 +1,6 @@
 // "Used for" of an outside service, a web address and a database (22d,
-// D322, D325): each part that uses it, by the path of its parent, with the
-// description of the part and how the code reaches it.
+// D322, D325): each part that uses it, by the path of its parent, with
+// its description and how the code reaches it.
 
 // The parts above a part, the top first.
 function partsAbove(part, all) {
