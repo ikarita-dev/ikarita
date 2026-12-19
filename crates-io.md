@@ -12,36 +12,57 @@ always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.11`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.12`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.10`, for Rust code:
+New since `0.1.0-alpha.11`, for Vue, Svelte and Astro:
 
-- **A binding name in a Rust constant gives the line to its database.**
-  `const DB_BINDING: &str = "DB";` with `env.d1(DB_BINDING)` now gives
-  the line to the D1 database that the Wrangler file binds to `DB`, as
-  `env.d1("DB")` does. A `static`, a `use` of the constant and a
-  constant of another crate of the repository also count. A re-export
-  does not count; the first page of the map names such a binding name.
-- **A Wrangler file belongs to the Worker that its `main` names.** For
-  example, a root `wrangler.jsonc` with
-  `main = "crates/app-worker/build/index.js"` gives its databases to the
-  crate `app-worker`. A library of another Worker no longer gets a line
-  to them. A Wrangler file with no `main` uses the folder rule as
-  before.
-- **The routes of `worker::Router`.** Each route in one chain from
-  `Router::new` or `Router::with_data` is now an entry point, for
-  example `GET /api/items`. It is on the card of the module of its
-  handler, so the line from a website that calls the route reaches that
-  module. The first page of the map names the routes that are not in
-  one chain.
-- **The programs of a crate with a library.** `src/main.rs` and each
-  file in `src/bin/` is now a part `binary-<name>` inside the crate,
-  with its page `binary-<name>.md`. So `main.rs` gets its lines to the
-  modules of the library of the same crate.
+- **Component files are on the map.** The reader now reads the script
+  blocks of each `.vue`, `.svelte` and `.astro` file: `<script>` and
+  `<script setup>` of Vue, the scripts of Svelte, and the `---` block
+  and the scripts of Astro. Each file is a part with the word
+  `Vue component`, `Svelte component` or `Astro component`, and has its
+  own page. Each line number is the line in the file.
+- **The imports of component files are exact lines.** An import from a
+  component file gives a line, and so does an import of one, for
+  example `import Cart from "./Cart.vue"`. An import with no extension,
+  such as `./Cart`, also finds `Cart.vue` or `Cart/index.vue`, as Vue CLI
+  and Nuxt 2 do.
+- **The aliases of frameworks.** When the `paths` of `tsconfig.json`
+  give no match, these names now find their file: `~/`, `@/`, `~~/` and
+  `@@/` of Nuxt, `$lib` of SvelteKit, and `@/` of Vue CLI (`src/`) and of
+  the Laravel Vite plugin (`resources/js/`). `#imports` of Nuxt and
+  `$app` of SvelteKit are modules of the framework: they give no line
+  and no entry.
+- **The description of a component file** is the comment at the top of
+  its first script block (Astro: the `---` block). A `.vue` or
+  `.svelte` file with no script can have an HTML comment `<!-- … -->` on
+  line 1. A comment directly above a declaration, for example above
+  `interface Props`, describes that declaration and not the file: put an
+  empty line after it, or the tag `@file`. The template view shows the
+  template inside the first script block, and the lines of the hook and
+  of CI say where to write it.
+- **The words `Vue app` and `Svelte app`.** A Vue CLI app or a Laravel
+  app with Vue was a `Node.js program`. It is now a `Vue app`: a website
+  with the static folder `public/`. A Vite app keeps `Vite website`.
+- **The pages of Nuxt.** Each file in the `pages/` folder of a Nuxt app
+  is a page, with its route as the code writes it, for example
+  `/users/_id` (Nuxt 2) or `/users/[id]` (Nuxt 3). The pages of
+  SvelteKit and Astro are now on the page of their file.
+- **Two new entries in "What the map did not look for".** A component
+  that a template uses with no import line has no line to it. For a
+  Nuxt app, or an app with `unplugin-vue-components` or
+  `unplugin-auto-import`, the map also names the components and
+  functions that the framework imports with no import line.
+
+The first `ikarita map` after the update changes the committed map of a
+repository with `.vue`, `.svelte` or `.astro` files, on purpose: each
+component file gets a page and its import lines, Vue, Svelte and Astro
+leave "Languages that the map cannot read", and the pages of SvelteKit
+and Astro move to the page of their file. Commit the new map.
 
 ikarita reads Rust, Go, TypeScript and JavaScript, Wrangler files and
 `vercel.json`, on any host: the catalog has 63 services and database
@@ -50,7 +71,8 @@ hosts of their APIs. These sources are not read yet:
 
 - An address whose host is made at run time, for example from a variable
   or a configuration file. The first page of the map names the file.
-- The routes of Express, Hono, Fastify, Nuxt, Remix and React Router.
+- The routes of Express, Hono, Fastify, Remix and React Router, and the
+  server routes of Nuxt.
 - A job of another scheduler than Wrangler and `vercel.json`, for example
   a cron of a server or a timer in code.
 - The code of another language, for example Python, Ruby or PHP. The map
@@ -65,7 +87,7 @@ ikarita runs on macOS and Linux, on arm64 and x86-64. Windows is not
 supported yet.
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.11
+cargo install ikarita --locked --version 0.1.0-alpha.12
 ```
 
 ikarita needs git 2.31 or later. To read Rust code it also needs `cargo`,
@@ -391,12 +413,6 @@ code files, and the imports between them. It does not find yet:
   auto-imports of Nuxt) has no line to it. The first page of the map says
   so.
 
-The first `ikarita map` after the update to `0.1.0-alpha.12` changes the
-committed map of a repository with `.vue`, `.svelte` or `.astro` files,
-on purpose: each component file gets a page and its import lines, Vue,
-Svelte and Astro leave "Languages that the map cannot read", and the
-pages of SvelteKit and Astro move to the page of their file.
-
 Tests, scripts, configuration files and helpers that only a script uses
 are left out. The card of the app gives their numbers. The map names each
 language that it cannot read, for example `not read: Shell 10 files`.
@@ -415,7 +431,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.11+source`). The first release
+with `+source` (for example `0.1.0-alpha.12+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that
