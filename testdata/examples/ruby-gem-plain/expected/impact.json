@@ -1,0 +1,431 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "ruby-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "ruby-app:.",
+    "selected": [
+      {
+        "part": "ruby-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:exe",
+        "boxes": [
+          {
+            "part": "ruby-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:exe",
+            "to": "ruby-folder:lib",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:lib",
+        "boxes": [
+          {
+            "part": "ruby-folder:exe",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:exe",
+            "to": "ruby-folder:lib",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:exe",
+    "selected": [
+      {
+        "part": "ruby-file:exe/tidy-csv",
+        "boxes": [
+          {
+            "part": "ruby-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:exe/tidy-csv",
+            "to": "ruby-folder:lib",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:exe",
+        "boxes": [
+          {
+            "part": "ruby-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:exe/tidy-csv",
+            "to": "ruby-folder:lib",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:lib",
+        "boxes": [
+          {
+            "part": "ruby-file:exe/tidy-csv",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:exe/tidy-csv",
+            "to": "ruby-folder:lib",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:lib",
+    "selected": [
+      {
+        "part": "ruby-folder:exe",
+        "boxes": [
+          {
+            "part": "ruby-folder:lib/tidy",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:exe",
+            "to": "ruby-folder:lib/tidy",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:lib",
+        "boxes": [
+          {
+            "part": "ruby-folder:exe",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:exe",
+            "to": "ruby-folder:lib/tidy",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:lib/tidy",
+        "boxes": [
+          {
+            "part": "ruby-folder:exe",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:exe",
+            "to": "ruby-folder:lib/tidy",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:lib/tidy",
+    "selected": [
+      {
+        "part": "ruby-file:lib/tidy/csv.rb",
+        "boxes": [
+          {
+            "part": "ruby-folder:exe",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-folder:lib/tidy/csv",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:lib/tidy/csv.rb",
+            "to": "ruby-folder:lib/tidy/csv",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:exe",
+            "to": "ruby-file:lib/tidy/csv.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:exe",
+        "boxes": [
+          {
+            "part": "ruby-file:lib/tidy/csv.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-folder:lib/tidy/csv",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:lib/tidy/csv.rb",
+            "to": "ruby-folder:lib/tidy/csv",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-folder:exe",
+            "to": "ruby-file:lib/tidy/csv.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:exe",
+            "to": "ruby-folder:lib/tidy/csv",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:lib/tidy",
+        "boxes": [
+          {
+            "part": "ruby-folder:exe",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:exe",
+            "to": "ruby-file:lib/tidy/csv.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:exe",
+            "to": "ruby-folder:lib/tidy/csv",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:lib/tidy/csv",
+        "boxes": [
+          {
+            "part": "ruby-file:lib/tidy/csv.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-folder:exe",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:lib/tidy/csv.rb",
+            "to": "ruby-folder:lib/tidy/csv",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:exe",
+            "to": "ruby-file:lib/tidy/csv.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:exe",
+            "to": "ruby-folder:lib/tidy/csv",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:lib/tidy/csv",
+    "selected": [
+      {
+        "part": "ruby-file:lib/tidy/csv.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:lib/tidy/csv/reader.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:lib/tidy/csv/version.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:lib/tidy/csv.rb",
+            "to": "ruby-file:lib/tidy/csv/reader.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:lib/tidy/csv.rb",
+            "to": "ruby-file:lib/tidy/csv/version.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:lib/tidy/csv/reader.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:lib/tidy/csv.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:lib/tidy/csv/writer.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-folder:exe",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:lib/tidy/csv.rb",
+            "to": "ruby-file:lib/tidy/csv/reader.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:lib/tidy/csv/writer.rb",
+            "to": "ruby-file:lib/tidy/csv/reader.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:exe",
+            "to": "ruby-file:lib/tidy/csv/writer.rb",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:lib/tidy/csv/version.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:lib/tidy/csv.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:lib/tidy/csv.rb",
+            "to": "ruby-file:lib/tidy/csv/version.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:lib/tidy/csv/writer.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:lib/tidy/csv/reader.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-folder:exe",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:lib/tidy/csv/writer.rb",
+            "to": "ruby-file:lib/tidy/csv/reader.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:exe",
+            "to": "ruby-file:lib/tidy/csv/writer.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:exe",
+        "boxes": [
+          {
+            "part": "ruby-file:lib/tidy/csv/reader.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-file:lib/tidy/csv/writer.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:lib/tidy/csv/writer.rb",
+            "to": "ruby-file:lib/tidy/csv/reader.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-folder:exe",
+            "to": "ruby-file:lib/tidy/csv/writer.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:lib/tidy/csv",
+        "boxes": [
+          {
+            "part": "ruby-file:lib/tidy/csv.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-folder:exe",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:lib/tidy/csv.rb",
+            "to": "ruby-file:lib/tidy/csv/reader.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:lib/tidy/csv.rb",
+            "to": "ruby-file:lib/tidy/csv/version.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:exe",
+            "to": "ruby-file:lib/tidy/csv/writer.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

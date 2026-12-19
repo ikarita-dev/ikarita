@@ -1,0 +1,19 @@
+source "https://rubygems.org"
+
+gem "rails", "~> 8.0"
+gem "pg", "~> 1.5"
+gem "puma"
+gem "turbo-rails"
+gem "stimulus-rails"
+gem "jsbundling-rails"
+gem "stripe"
+gem "aws-sdk-s3", require: false
+gem "sidekiq"
+
+group :development, :test do
+  gem "debug"
+end
+
+group :test do
+  gem "capybara"
+end

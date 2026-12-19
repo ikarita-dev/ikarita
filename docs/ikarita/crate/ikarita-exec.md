@@ -34,7 +34,7 @@ None.
 
 ## Used by
 
-- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, path in the code, and 8 relations of parts inside · [`Cargo.toml:60`](../../../Cargo.toml#L60)
+- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, path in the code, and 8 relations of parts inside · [`Cargo.toml:63`](../../../Cargo.toml#L63)
 - [crate `ikarita-git`](ikarita-git.md) · exact · Cargo dependency, `use` line, path in the code · [`crates/git/Cargo.toml:11`](../../../crates/git/Cargo.toml#L11)
 
 ## Neighbours

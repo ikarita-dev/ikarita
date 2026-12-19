@@ -1,0 +1,223 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 582,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 214.4,
+        "height": 28,
+        "text": "ruby-read-in-part · 2 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-read-in-part",
+          "x": 212.7,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        }
+      ],
+      "contains": "M291 64C291 95 151.2 95 151.2 126L151.2 142L151.2 148",
+      "boxes": [
+        {
+          "part": "ruby-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-app:extra",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "ruby-app:.",
+      "width": 820,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 192.8,
+        "height": 28,
+        "text": "Sinatra app . · 4 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-read-in-part",
+          "x": 278.7,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:.",
+          "text": ".",
+          "x": 469.3,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M505.3 64C505.3 95 140.4 95 140.4 126L140.4 142L140.4 148",
+      "boxes": [
+        {
+          "part": "ruby-file:app.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-file:broken.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-file:latin.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-file:prices.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-file:app.rb",
+          "to": "ruby-file:prices.rb",
+          "removed": false,
+          "path": "M172 298C172 321.5 371.2 321.5 371.2 345",
+          "arrow": {
+            "x": 371.2,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-file:broken.rb",
+          "to": "ruby-file:prices.rb",
+          "removed": false,
+          "path": "M410 298C410 321.5 448.8 321.5 448.8 345",
+          "arrow": {
+            "x": 448.8,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "ruby-app:extra",
+      "width": 423,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 362.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 228.8,
+        "height": 28,
+        "text": "Ruby program extra · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-read-in-part",
+          "x": 75.6,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:extra",
+          "text": "extra",
+          "x": 266.2,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M306.7 64C306.7 95 158.4 95 158.4 126L158.4 142L158.4 148",
+      "boxes": [
+        {
+          "part": "ruby-file:extra/main.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 109.4,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    }
+  ],
+  "compared": null
+}

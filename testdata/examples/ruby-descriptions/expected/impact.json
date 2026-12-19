@@ -1,0 +1,222 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "ruby-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-app:gems/only-description",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "ruby-app:.",
+    "selected": [
+      {
+        "part": "ruby-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:lib",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "ruby-app:gems/only-description",
+    "selected": [
+      {
+        "part": "ruby-app:gems/only-description",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:gems/only-description/lib",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app",
+    "selected": [
+      {
+        "part": "ruby-folder:app",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app/models",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app/services",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app/models",
+    "selected": [
+      {
+        "part": "ruby-file:app/models/divider.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/models/gap.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/models/magic.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/models/nodoc.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/models/rubocop.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/models/yard.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app/models",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app/models/admin",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app/models/admin",
+    "selected": [
+      {
+        "part": "ruby-file:app/models/admin/compact.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/models/admin/outer.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/models/admin/report.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app/models/admin",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app/services",
+    "selected": [
+      {
+        "part": "ruby-file:app/services/billing.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app/services",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app/services/billing",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app/services/billing",
+    "selected": [
+      {
+        "part": "ruby-file:app/services/billing/invoice.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app/services/billing",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:gems/only-description/lib",
+    "selected": [
+      {
+        "part": "ruby-folder:gems/only-description/lib",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:gems/only-description/lib/only",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:gems/only-description/lib/only",
+    "selected": [
+      {
+        "part": "ruby-file:gems/only-description/lib/only/description.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:gems/only-description/lib/only",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:lib",
+    "selected": [
+      {
+        "part": "ruby-file:lib/script.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:lib",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

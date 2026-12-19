@@ -1,0 +1,594 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 582,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 221.6,
+        "height": 28,
+        "text": "mixed-rails-go-cli · 2 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-rails-go-cli",
+          "x": 208.8,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        }
+      ],
+      "contains": "M291 64C291 95 154.8 95 154.8 126L154.8 142L154.8 148",
+      "boxes": [
+        {
+          "part": "go-module:cli",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "go-module:cli",
+      "width": 387,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 326.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 192.8,
+        "height": 28,
+        "text": "Go module cli · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-rails-go-cli",
+          "x": 58.2,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "go-module:cli",
+          "text": "cli",
+          "x": 256.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M292.6 64C292.6 95 140.4 95 140.4 126L140.4 142L140.4 148",
+      "boxes": [
+        {
+          "part": "go-package:cli",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 91.4,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "ruby-app:.",
+      "width": 394,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 334,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 200,
+        "height": 28,
+        "text": "Rails app shop · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-rails-go-cli",
+          "x": 61.2,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:.",
+          "text": "shop",
+          "x": 259.6,
+          "y": 30,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M296.2 64C296.2 95 144 95 144 126L144 142L144 148",
+      "boxes": [
+        {
+          "part": "ruby-folder:app",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 95,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-folder:lib",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 95,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-folder:app",
+          "to": "ruby-folder:lib",
+          "removed": false,
+          "path": "M197 298L197 345",
+          "arrow": {
+            "x": 197,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "ruby-folder:app",
+      "width": 437,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 65.6,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 79.6,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder app · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-rails-go-cli",
+          "x": 30,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:.",
+          "text": "shop",
+          "x": 228.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app",
+          "text": "app",
+          "x": 334.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M370.4 64C370.4 95 165.2 95 165.2 126L165.2 142L165.2 148",
+      "boxes": [
+        {
+          "part": "ruby-folder:app/models",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 116.2,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-folder:lib",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 132.2,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-folder:app/models",
+          "to": "ruby-folder:lib",
+          "removed": false,
+          "path": "M218.2 298L218.2 318L218.2 334L218.2 389",
+          "arrow": {
+            "x": 218.2,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "ruby-folder:app/models",
+      "width": 582,
+      "height": 630,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 192.8,
+        "height": 28,
+        "text": "folder models · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-rails-go-cli",
+          "x": 41.4,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:.",
+          "text": "shop",
+          "x": 239.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app",
+          "text": "app",
+          "x": 345.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app/models",
+          "text": "models",
+          "x": 451.8,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M496.2 64C496.2 95 140.4 95 140.4 126L140.4 142L140.4 148",
+      "boxes": [
+        {
+          "part": "ruby-file:app/models/order.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 189,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-file:app/models/application_record.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-folder:app/models/concerns",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-folder:lib",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 205,
+          "y": 546,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-file:app/models/order.rb",
+          "to": "ruby-file:app/models/application_record.rb",
+          "removed": false,
+          "path": "M239.3 298C239.3 321.5 172 321.5 172 345",
+          "arrow": {
+            "x": 172,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-file:app/models/order.rb",
+          "to": "ruby-folder:app/models/concerns",
+          "removed": false,
+          "path": "M342.7 298C342.7 321.5 410 321.5 410 345",
+          "arrow": {
+            "x": 410,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-file:app/models/order.rb",
+          "to": "ruby-folder:lib",
+          "removed": false,
+          "path": "M291 298L291 344L291 456L291 468L291 484L291 539",
+          "arrow": {
+            "x": 291,
+            "y": 546,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "ruby-folder:app/models/concerns",
+      "width": 681,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 169.8,
+        "y": 242,
+        "width": 341.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 183.8,
+        "y": 256,
+        "width": 207.2,
+        "height": 28,
+        "text": "folder concerns · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-rails-go-cli",
+          "x": 30,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:.",
+          "text": "shop",
+          "x": 228.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app",
+          "text": "app",
+          "x": 334.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app/models",
+          "text": "models",
+          "x": 440.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app/models/concerns",
+          "text": "concerns",
+          "x": 546.4,
+          "y": 30,
+          "width": 104.4,
+          "height": 34
+        }
+      ],
+      "contains": "M598.6 64C598.6 87 467.3 87 467.3 110L467.3 180C467.3 207 287.4 207 287.4 234L287.4 250L287.4 256",
+      "boxes": [
+        {
+          "part": "ruby-file:app/models/order.rb",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 254.4,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "ruby-file:app/models/concerns/priceable.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 238.4,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-file:app/models/order.rb",
+          "to": "ruby-file:app/models/concerns/priceable.rb",
+          "removed": false,
+          "path": "M340.4 172C340.4 203 408 203 408 234L408 250L408 248L408 292C408 297.5 340.4 297.5 340.4 303",
+          "arrow": {
+            "x": 340.4,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "ruby-folder:lib",
+      "width": 437,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 65.6,
+        "y": 242,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 79.6,
+        "y": 256,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder lib · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-rails-go-cli",
+          "x": 30,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:.",
+          "text": "shop",
+          "x": 228.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:lib",
+          "text": "lib",
+          "x": 334.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M370.4 64C370.4 87 321.2 87 321.2 110L321.2 180C321.2 207 165.2 207 165.2 234L165.2 250L165.2 256",
+      "boxes": [
+        {
+          "part": "ruby-folder:app",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 132.2,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "ruby-file:lib/tax_table.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 116.2,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-folder:app",
+          "to": "ruby-file:lib/tax_table.rb",
+          "removed": false,
+          "path": "M218.2 172C218.2 203 267.8 203 267.8 234L267.8 250L267.8 248L267.8 292C267.8 297.5 218.2 297.5 218.2 303",
+          "arrow": {
+            "x": 218.2,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

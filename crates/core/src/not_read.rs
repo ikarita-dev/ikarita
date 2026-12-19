@@ -33,7 +33,6 @@ const LANGUAGES: &[(&str, &[&str])] = &[
     ("Perl", &["pl", "pm"]),
     ("PowerShell", &["ps1"]),
     ("Python", &["py"]),
-    ("Ruby", &["rb"]),
     ("Scala", &["scala"]),
     ("Shell", &["sh", "bash", "zsh"]),
     ("Swift", &["swift"]),

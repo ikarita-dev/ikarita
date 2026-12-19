@@ -1,0 +1,54 @@
+---
+type: Part
+title: "Rails app shop"
+description: "No description in the code."
+x-ikarita-format: "1"
+---
+
+[Map](../README.md) › Rails app `shop`
+
+# Rails app `shop`
+
+- Kind: Rails app
+- Output: website
+- Code: [`config/application.rb`](../../../config/application.rb)
+- Tags: `rails`
+
+## What it does
+
+No description in the code.
+
+Not on the map: 1 configuration file.
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+None.
+
+## Used by
+
+None.
+
+## Neighbours
+
+None.
+
+## Inside
+
+This part has 1 part inside, 0 related parts outside and 0 relations.
+
+```mermaid
+flowchart TB
+  subgraph ruby_app___Aroot ["Rails app shop · website"]
+    ruby_app___Aroot__app["folder app"]
+  end
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [folder `app`](@root/app.md) · No description in the code. · uses 0, used by 0

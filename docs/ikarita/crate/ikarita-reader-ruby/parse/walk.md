@@ -1,0 +1,43 @@
+---
+type: Part
+title: "module ikarita-reader-ruby::parse::walk"
+description: "The walk of the tree of a code file (27c, \"The references\", \"The resolution\"; 27b, \"Descriptions\"): each `class` and `module` with its full name, each constant reference with the nesting around it, each `require` line, and the comments that fill a whole line."
+x-ikarita-format: "1"
+---
+
+[Map](../../../README.md) › [crate `ikarita-reader-ruby`](../../ikarita-reader-ruby.md) › [module `ikarita-reader-ruby::parse`](../parse.md) › module `ikarita-reader-ruby::parse::walk`
+
+# module `ikarita-reader-ruby::parse::walk`
+
+- Kind: module
+- Code: [`crates/reader-ruby/src/parse/walk.rs`](../../../../../crates/reader-ruby/src/parse/walk.rs)
+
+## What it does
+
+> The walk of the tree of a code file (27c, "The references", "The
+> resolution"; 27b, "Descriptions"): each `class` and `module` with its
+> full name, each constant reference with the nesting around it, each
+> `require` line, and the comments that fill a whole line. In a tree
+> with an error, only the nodes before the first error count (D229).
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [module `ikarita-reader-ruby::parse::doc`](doc.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/parse/walk.rs:11`](../../../../../crates/reader-ruby/src/parse/walk.rs#L11)
+
+## Used by
+
+None.
+
+## Neighbours
+
+```mermaid
+flowchart TB
+  crate__ikarita_reader_ruby__parse__doc["module doc"]
+  crate__ikarita_reader_ruby__parse__walk["module walk"]:::this
+  crate__ikarita_reader_ruby__parse__walk -.-> crate__ikarita_reader_ruby__parse__doc
+  classDef this stroke-width:3px
+```

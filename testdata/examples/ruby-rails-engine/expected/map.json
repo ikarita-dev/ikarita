@@ -1,0 +1,591 @@
+{
+  "format": 5,
+  "parts": [
+    {
+      "name": "ruby-app:app-host",
+      "kind": "ruby-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Rails app",
+      "label": "host",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The host app of the accounts.",
+        "docComment": {
+          "text": "The host app of the accounts.",
+          "place": {
+            "path": "app-host/config/application.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "rails"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app-host/config/application.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app-host/Gemfile",
+        "app-host/config/application.rb"
+      ]
+    },
+    {
+      "name": "ruby-app:gems/accounts",
+      "kind": "ruby-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Rails engine",
+      "label": "accounts",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Sign-in by a magic link for Rails apps.",
+        "docComment": {
+          "text": "Sign-in by a magic link.",
+          "place": {
+            "path": "gems/accounts/lib/accounts.rb",
+            "line": 3
+          },
+          "lastLine": 3
+        },
+        "manifestDescription": {
+          "text": "Sign-in by a magic link for Rails apps.",
+          "place": {
+            "path": "gems/accounts/accounts.gemspec",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [
+        "rails"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "gems/accounts/accounts.gemspec",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "gems/accounts/accounts.gemspec"
+      ]
+    },
+    {
+      "name": "ruby-file:app-host/app/controllers/sessions_controller.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "sessions_controller.rb",
+      "parent": "ruby-folder:app-host/app/controllers",
+      "outputs": [],
+      "description": {
+        "summary": "Signs a person in with a magic link.",
+        "docComment": {
+          "text": "Signs a person in with a magic link.",
+          "place": {
+            "path": "app-host/app/controllers/sessions_controller.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app-host/app/controllers/sessions_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app-host/app/controllers/sessions_controller.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:gems/accounts/app/controllers/accounts/sessions_controller.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "sessions_controller.rb",
+      "parent": "ruby-folder:gems/accounts/app/controllers/accounts",
+      "outputs": [],
+      "description": {
+        "summary": "The sign-in pages of the engine.",
+        "docComment": {
+          "text": "The sign-in pages of the engine.",
+          "place": {
+            "path": "gems/accounts/app/controllers/accounts/sessions_controller.rb",
+            "line": 2
+          },
+          "lastLine": 2
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "gems/accounts/app/controllers/accounts/sessions_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "gems/accounts/app/controllers/accounts/sessions_controller.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:gems/accounts/app/services/accounts/magic_link.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "magic_link.rb",
+      "parent": "ruby-folder:gems/accounts/app/services/accounts",
+      "outputs": [],
+      "description": {
+        "summary": "Sends a link that signs a person in.",
+        "docComment": {
+          "text": "Sends a link that signs a person in.",
+          "place": {
+            "path": "gems/accounts/app/services/accounts/magic_link.rb",
+            "line": 2
+          },
+          "lastLine": 2
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "gems/accounts/app/services/accounts/magic_link.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "gems/accounts/app/services/accounts/magic_link.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:gems/accounts/lib/accounts.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "accounts.rb",
+      "parent": "ruby-folder:gems/accounts/lib",
+      "outputs": [],
+      "description": {
+        "summary": "Sign-in by a magic link.",
+        "docComment": {
+          "text": "Sign-in by a magic link.",
+          "place": {
+            "path": "gems/accounts/lib/accounts.rb",
+            "line": 3
+          },
+          "lastLine": 3
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "gems/accounts/lib/accounts.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "gems/accounts/lib/accounts.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:gems/accounts/lib/accounts/engine.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "engine.rb",
+      "parent": "ruby-folder:gems/accounts/lib/accounts",
+      "outputs": [],
+      "description": {
+        "summary": "Mounts the accounts in a Rails app.",
+        "docComment": {
+          "text": "Mounts the accounts in a Rails app.",
+          "place": {
+            "path": "gems/accounts/lib/accounts/engine.rb",
+            "line": 2
+          },
+          "lastLine": 2
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "gems/accounts/lib/accounts/engine.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "gems/accounts/lib/accounts/engine.rb"
+      ]
+    },
+    {
+      "name": "ruby-folder:app-host/app",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "parent": "ruby-app:app-host",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app-host/app/controllers/sessions_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app-host/app/controllers",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "controllers",
+      "parent": "ruby-folder:app-host/app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app-host/app/controllers/sessions_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:gems/accounts/app",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "parent": "ruby-app:gems/accounts",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "gems/accounts/app/controllers/accounts/sessions_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:gems/accounts/app/controllers",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "controllers",
+      "parent": "ruby-folder:gems/accounts/app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "gems/accounts/app/controllers/accounts/sessions_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:gems/accounts/app/controllers/accounts",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "accounts",
+      "parent": "ruby-folder:gems/accounts/app/controllers",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "gems/accounts/app/controllers/accounts/sessions_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:gems/accounts/app/services",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "services",
+      "parent": "ruby-folder:gems/accounts/app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "gems/accounts/app/services/accounts/magic_link.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:gems/accounts/app/services/accounts",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "accounts",
+      "parent": "ruby-folder:gems/accounts/app/services",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "gems/accounts/app/services/accounts/magic_link.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:gems/accounts/lib",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "lib",
+      "parent": "ruby-app:gems/accounts",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "gems/accounts/lib/accounts.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:gems/accounts/lib/accounts",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "accounts",
+      "parent": "ruby-folder:gems/accounts/lib",
+      "outputs": [],
+      "description": {
+        "summary": "Sign-in by a magic link.",
+        "docComment": {
+          "text": "Sign-in by a magic link.",
+          "place": {
+            "path": "gems/accounts/lib/accounts.rb",
+            "line": 3
+          },
+          "lastLine": 3
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "gems/accounts/lib/accounts/engine.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "ruby-app:app-host",
+      "to": "ruby-app:gems/accounts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package-dependency",
+          "place": {
+            "path": "app-host/Gemfile",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app-host/app/controllers/sessions_controller.rb",
+      "to": "ruby-file:gems/accounts/app/services/accounts/magic_link.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app-host/app/controllers/sessions_controller.rb",
+            "line": 4
+          },
+          "name": "Accounts::MagicLink"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:gems/accounts/app/controllers/accounts/sessions_controller.rb",
+      "to": "ruby-file:gems/accounts/app/services/accounts/magic_link.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "gems/accounts/app/controllers/accounts/sessions_controller.rb",
+            "line": 5
+          },
+          "name": "MagicLink"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:gems/accounts/lib/accounts.rb",
+      "to": "ruby-file:gems/accounts/lib/accounts/engine.rb",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "gems/accounts/lib/accounts.rb",
+            "line": 1
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:gems/accounts/lib/accounts/engine.rb",
+      "to": "ruby-file:gems/accounts/lib/accounts.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "gems/accounts/lib/accounts/engine.rb",
+            "line": 4
+          },
+          "name": "Accounts"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "constants that Ruby finds through an ancestor or by a name in a string",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "ruby-app:app-host",
+      "reason": "configuration",
+      "files": 1
+    },
+    {
+      "app": "ruby-app:gems/accounts",
+      "reason": "generated",
+      "files": 1
+    }
+  ],
+  "notRead": []
+}

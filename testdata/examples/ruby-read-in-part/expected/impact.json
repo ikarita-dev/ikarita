@@ -1,0 +1,104 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "ruby-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-app:extra",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "ruby-app:.",
+    "selected": [
+      {
+        "part": "ruby-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:prices.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app.rb",
+            "to": "ruby-file:prices.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:broken.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:prices.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:broken.rb",
+            "to": "ruby-file:prices.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:latin.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:prices.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:broken.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app.rb",
+            "to": "ruby-file:prices.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:broken.rb",
+            "to": "ruby-file:prices.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-app:extra",
+    "selected": [
+      {
+        "part": "ruby-app:extra",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:extra/main.rb",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

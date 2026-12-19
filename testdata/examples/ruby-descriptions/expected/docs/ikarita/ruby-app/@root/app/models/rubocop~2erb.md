@@ -1,0 +1,33 @@
+---
+type: Part
+title: "Ruby file app/models/rubocop.rb"
+description: "No description in the code."
+x-ikarita-format: "1"
+---
+
+[Map](../../../../README.md) › [Rails app `notes`](../../../@root.md) › [folder `app`](../../app.md) › [folder `app/models`](../models.md) › Ruby file `app/models/rubocop.rb`
+
+# Ruby file `app/models/rubocop.rb`
+
+- Kind: Ruby file
+- Code: [`app/models/rubocop.rb`](../../../../../../app/models/rubocop.rb)
+
+## What it does
+
+No description in the code.
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+None.
+
+## Used by
+
+None.
+
+## Neighbours
+
+None.

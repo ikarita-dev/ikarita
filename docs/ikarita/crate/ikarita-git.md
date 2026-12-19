@@ -42,7 +42,7 @@ Indirect: 1 more part, through the parts above.
 
 ## Used by
 
-- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 18 relations of parts inside · [`Cargo.toml:61`](../../../Cargo.toml#L61)
+- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 18 relations of parts inside · [`Cargo.toml:64`](../../../Cargo.toml#L64)
 
 ## Neighbours
 

@@ -1,0 +1,336 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "go-module:cli",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "go-module:cli",
+    "selected": [
+      {
+        "part": "go-module:cli",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:cli",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "ruby-app:.",
+    "selected": [
+      {
+        "part": "ruby-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app",
+        "boxes": [
+          {
+            "part": "ruby-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app",
+            "to": "ruby-folder:lib",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:lib",
+        "boxes": [
+          {
+            "part": "ruby-folder:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app",
+            "to": "ruby-folder:lib",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app",
+    "selected": [
+      {
+        "part": "ruby-folder:app",
+        "boxes": [
+          {
+            "part": "ruby-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/models",
+            "to": "ruby-folder:lib",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/models",
+        "boxes": [
+          {
+            "part": "ruby-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/models",
+            "to": "ruby-folder:lib",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:lib",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/models",
+            "to": "ruby-folder:lib",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app/models",
+    "selected": [
+      {
+        "part": "ruby-file:app/models/application_record.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/order.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/order.rb",
+            "to": "ruby-file:app/models/application_record.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/models/order.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/application_record.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-folder:app/models/concerns",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/order.rb",
+            "to": "ruby-file:app/models/application_record.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/models/order.rb",
+            "to": "ruby-folder:app/models/concerns",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/models/order.rb",
+            "to": "ruby-folder:lib",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/models",
+        "boxes": [
+          {
+            "part": "ruby-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/order.rb",
+            "to": "ruby-folder:lib",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/models/concerns",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/order.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/order.rb",
+            "to": "ruby-folder:app/models/concerns",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:lib",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/order.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/order.rb",
+            "to": "ruby-folder:lib",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app/models/concerns",
+    "selected": [
+      {
+        "part": "ruby-file:app/models/concerns/priceable.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/order.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/order.rb",
+            "to": "ruby-file:app/models/concerns/priceable.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/models/order.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/concerns/priceable.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/order.rb",
+            "to": "ruby-file:app/models/concerns/priceable.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/models/concerns",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/order.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/order.rb",
+            "to": "ruby-file:app/models/concerns/priceable.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:lib",
+    "selected": [
+      {
+        "part": "ruby-file:lib/tax_table.rb",
+        "boxes": [
+          {
+            "part": "ruby-folder:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app",
+            "to": "ruby-file:lib/tax_table.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app",
+        "boxes": [
+          {
+            "part": "ruby-file:lib/tax_table.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app",
+            "to": "ruby-file:lib/tax_table.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:lib",
+        "boxes": [
+          {
+            "part": "ruby-folder:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app",
+            "to": "ruby-file:lib/tax_table.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

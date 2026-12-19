@@ -1,0 +1,655 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "ruby-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-app:other",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "ruby-app:.",
+    "selected": [
+      {
+        "part": "ruby-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "ruby-app:other",
+    "selected": [
+      {
+        "part": "ruby-app:other",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:other/app",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app",
+    "selected": [
+      {
+        "part": "ruby-folder:app",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app/helpers",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app/models",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/services",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/services",
+            "to": "ruby-folder:app/models",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/services",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/services",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app/helpers",
+    "selected": [
+      {
+        "part": "ruby-file:app/helpers/application_helper.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app/helpers",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app/models",
+    "selected": [
+      {
+        "part": "ruby-file:app/models/both.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/foo_bar.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/models/foobar.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/both.rb",
+            "to": "ruby-file:app/models/foo_bar.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/models/both.rb",
+            "to": "ruby-file:app/models/foobar.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/models/child.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/order.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/child.rb",
+            "to": "ruby-file:app/models/order.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/models/foo_bar.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/both.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/both.rb",
+            "to": "ruby-file:app/models/foo_bar.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/models/foobar.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/both.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/both.rb",
+            "to": "ruby-file:app/models/foobar.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/models/order.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/child.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-folder:app/services",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/child.rb",
+            "to": "ruby-file:app/models/order.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/services",
+            "to": "ruby-file:app/models/order.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/models/user.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app/models",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/services",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/services",
+            "to": "ruby-file:app/models/order.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/services",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/order.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/services",
+            "to": "ruby-file:app/models/order.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app/services",
+    "selected": [
+      {
+        "part": "ruby-file:app/services/fetcher.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/services/http_client.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/services/fetcher.rb",
+            "to": "ruby-file:app/services/http_client.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/services/http_client.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/services/fetcher.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/services/fetcher.rb",
+            "to": "ruby-file:app/services/http_client.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/services/uses_admin.rb",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/services/admin",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/services/uses_admin.rb",
+            "to": "ruby-folder:app/services/admin",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/models",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/services/billing",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/services/billing",
+            "to": "ruby-folder:app/models",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/services",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/services/billing",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/services/admin",
+        "boxes": [
+          {
+            "part": "ruby-file:app/services/uses_admin.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/services/uses_admin.rb",
+            "to": "ruby-folder:app/services/admin",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/services/billing",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/services/billing",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app/services/admin",
+    "selected": [
+      {
+        "part": "ruby-file:app/services/admin/a.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/services/uses_admin.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/services/uses_admin.rb",
+            "to": "ruby-file:app/services/admin/a.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/services/admin/b.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/services/admin/c.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/services/uses_admin.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/services/admin/a.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/services/uses_admin.rb",
+            "to": "ruby-file:app/services/admin/a.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/services/admin",
+        "boxes": [
+          {
+            "part": "ruby-file:app/services/uses_admin.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/services/uses_admin.rb",
+            "to": "ruby-file:app/services/admin/a.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app/services/billing",
+    "selected": [
+      {
+        "part": "ruby-file:app/services/billing/caller.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/services/billing/order.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-file:app/services/billing/refund.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/services/billing/caller.rb",
+            "to": "ruby-file:app/services/billing/refund.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/services/billing/refund.rb",
+            "to": "ruby-file:app/services/billing/order.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/services/billing/refund.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/services/billing/compact.rb",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/services/billing/compact.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/services/billing/order.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/services/billing/caller.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-file:app/services/billing/refund.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/services/billing/caller.rb",
+            "to": "ruby-file:app/services/billing/refund.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/services/billing/refund.rb",
+            "to": "ruby-file:app/services/billing/order.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/services/billing/refund.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/services/billing/caller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:app/services/billing/order.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/services/billing/caller.rb",
+            "to": "ruby-file:app/services/billing/refund.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/services/billing/refund.rb",
+            "to": "ruby-file:app/services/billing/order.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/services/billing/refund.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/models",
+        "boxes": [
+          {
+            "part": "ruby-file:app/services/billing/caller.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-file:app/services/billing/compact.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:app/services/billing/refund.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/services/billing/caller.rb",
+            "to": "ruby-file:app/services/billing/refund.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/services/billing/compact.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/services/billing/refund.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/services/billing",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/services/billing/compact.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/services/billing/refund.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:other/app",
+    "selected": [
+      {
+        "part": "ruby-folder:other/app",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:other/app/models",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:other/app/models",
+    "selected": [
+      {
+        "part": "ruby-file:other/app/models/account.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:other/app/models/user.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:other/app/models/account.rb",
+            "to": "ruby-file:other/app/models/user.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:other/app/models/user.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:other/app/models/account.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:other/app/models/account.rb",
+            "to": "ruby-file:other/app/models/user.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:other/app/models",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

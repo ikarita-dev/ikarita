@@ -1,0 +1,433 @@
+{
+  "format": 5,
+  "parts": [
+    {
+      "name": "ruby-app:.",
+      "kind": "ruby-app",
+      "role": "app",
+      "form": "plain",
+      "word": "command-line program",
+      "label": "tidy-csv",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "Reads messy CSV files and writes clean ones.",
+        "docComment": {
+          "text": "Cleans the rows of a CSV file.",
+          "place": {
+            "path": "lib/tidy/csv.rb",
+            "line": 7
+          },
+          "lastLine": 7
+        },
+        "manifestDescription": {
+          "text": "Reads messy CSV files and writes clean ones.",
+          "place": {
+            "path": "tidy-csv.gemspec",
+            "line": 4
+          },
+          "lastLine": 4
+        }
+      },
+      "facts": [],
+      "tags": [
+        "thor"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tidy-csv.gemspec",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "Gemfile",
+        "bin/console",
+        "tidy-csv.gemspec"
+      ]
+    },
+    {
+      "name": "ruby-file:exe/tidy-csv",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "tidy-csv",
+      "parent": "ruby-folder:exe",
+      "outputs": [],
+      "description": {
+        "summary": "The command tidy-csv.",
+        "docComment": {
+          "text": "The command tidy-csv.",
+          "place": {
+            "path": "exe/tidy-csv",
+            "line": 2
+          },
+          "lastLine": 2
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "exe/tidy-csv",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "exe/tidy-csv"
+      ]
+    },
+    {
+      "name": "ruby-file:lib/tidy/csv.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "csv.rb",
+      "parent": "ruby-folder:lib/tidy",
+      "outputs": [],
+      "description": {
+        "summary": "Cleans the rows of a CSV file.",
+        "docComment": {
+          "text": "Cleans the rows of a CSV file.",
+          "place": {
+            "path": "lib/tidy/csv.rb",
+            "line": 7
+          },
+          "lastLine": 7
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "lib/tidy/csv.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "lib/tidy/csv.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:lib/tidy/csv/reader.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "reader.rb",
+      "parent": "ruby-folder:lib/tidy/csv",
+      "outputs": [],
+      "description": {
+        "summary": "Reads the rows of a file, also with a broken quote.",
+        "docComment": {
+          "text": "Reads the rows of a file, also with a broken quote.",
+          "place": {
+            "path": "lib/tidy/csv/reader.rb",
+            "line": 3
+          },
+          "lastLine": 3
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "lib/tidy/csv/reader.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "lib/tidy/csv/reader.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:lib/tidy/csv/version.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "version.rb",
+      "parent": "ruby-folder:lib/tidy/csv",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "lib/tidy/csv/version.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "lib/tidy/csv/version.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:lib/tidy/csv/writer.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "writer.rb",
+      "parent": "ruby-folder:lib/tidy/csv",
+      "outputs": [],
+      "description": {
+        "summary": "Writes the clean rows.",
+        "docComment": {
+          "text": "Writes the clean rows.",
+          "place": {
+            "path": "lib/tidy/csv/writer.rb",
+            "line": 3
+          },
+          "lastLine": 3
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "lib/tidy/csv/writer.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "lib/tidy/csv/writer.rb"
+      ]
+    },
+    {
+      "name": "ruby-folder:exe",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "exe",
+      "parent": "ruby-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "exe/tidy-csv",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:lib",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "lib",
+      "parent": "ruby-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "lib/tidy/csv.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:lib/tidy",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "tidy",
+      "parent": "ruby-folder:lib",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "lib/tidy/csv.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:lib/tidy/csv",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "csv",
+      "parent": "ruby-folder:lib/tidy",
+      "outputs": [],
+      "description": {
+        "summary": "Cleans the rows of a CSV file.",
+        "docComment": {
+          "text": "Cleans the rows of a CSV file.",
+          "place": {
+            "path": "lib/tidy/csv.rb",
+            "line": 7
+          },
+          "lastLine": 7
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "lib/tidy/csv/reader.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "ruby-file:exe/tidy-csv",
+      "to": "ruby-file:lib/tidy/csv.rb",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "exe/tidy-csv",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:exe/tidy-csv",
+      "to": "ruby-file:lib/tidy/csv/writer.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "exe/tidy-csv",
+            "line": 6
+          },
+          "name": "Tidy::Csv::Writer"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:lib/tidy/csv.rb",
+      "to": "ruby-file:lib/tidy/csv/reader.rb",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "lib/tidy/csv.rb",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:lib/tidy/csv.rb",
+      "to": "ruby-file:lib/tidy/csv/version.rb",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "lib/tidy/csv.rb",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:lib/tidy/csv/writer.rb",
+      "to": "ruby-file:lib/tidy/csv/reader.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "lib/tidy/csv/writer.rb",
+            "line": 6
+          },
+          "name": "Reader"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "constants that Ruby finds through an ancestor or by a name in a string",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "ruby-app:.",
+      "reason": "tests",
+      "files": 1
+    }
+  ],
+  "notRead": []
+}
