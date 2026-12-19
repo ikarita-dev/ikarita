@@ -45,6 +45,9 @@ const REQUEST: [&str; 9] = [
 const REQUEST_CLASSES: [&str; 6] = ["Get", "Post", "Put", "Patch", "Delete", "Head"];
 
 /// The keys of the option of a client (27e): `Faraday.new(url: …)`.
+/// `url:` counts only in a call of `new`: in another call it is often an
+/// address that a service opens, such as the TwiML of a phone call
+/// (D474).
 const BASE_KEYS: [&str; 3] = ["url", "base_url", "base_uri"];
 
 /// The head of an expression: its fixed start, whether the expression is
@@ -107,6 +110,9 @@ fn positional<'t>(call: Node<'t>) -> Vec<Node<'t>> {
 
 /// The values of the keys `url:`, `base_url:` and `base_uri:` of a call.
 fn base_options<'t>(call: Node<'t>, source: &str) -> Vec<Node<'t>> {
+    let new = call
+        .child_by_field_name("method")
+        .is_some_and(|method| text(method, source) == "new");
     let Some(list) = call.child_by_field_name("arguments") else {
         return Vec::new();
     };
@@ -118,8 +124,7 @@ fn base_options<'t>(call: Node<'t>, source: &str) -> Vec<Node<'t>> {
             let name = text(key, source)
                 .trim_start_matches(':')
                 .trim_end_matches(':');
-            BASE_KEYS
-                .contains(&name)
+            (BASE_KEYS.contains(&name) && (new || name != "url"))
                 .then(|| pair.child_by_field_name("value"))?
         })
         .collect()

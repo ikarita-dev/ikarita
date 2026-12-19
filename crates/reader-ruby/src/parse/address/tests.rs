@@ -88,6 +88,10 @@ def send_mail
   HTTParty.post(ENV.fetch("MAIL_URL", DEFAULT_URL))
 end
 
+def call(client)
+  client.calls.create(url: "https://twiml.phonely.dev/hello.xml")
+end
+
 def list(url = "https://lists.gardenly.dev/all.txt")
   HTTParty.get(url)
 end
@@ -98,8 +102,9 @@ end
         [
             one("api.skyfacts.dev", true, 3),
             one("hooks.pondly.dev", true, 6),
-            one("lists.gardenly.dev", true, 14),
+            one("lists.gardenly.dev", true, 18),
             one("mail.postbird.dev", true, 8),
+            one("twiml.phonely.dev", false, 15),
         ]
     );
 }
