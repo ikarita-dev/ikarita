@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T09:27:02+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T09:36:37+09:00" }
 ---
 
 ## Question
@@ -193,6 +193,24 @@ slow macOS runner). This release changes what ikarita writes into a
 repository (`ikarita.toml`, after `ikarita template`) and what fails in
 CI: before a template, a changed part with no description fails
 nothing. The README says both.
+
+The release `0.1.0-alpha.11` (the Rust gaps of `24a`, D361 to D369: the
+Wrangler file of the Worker that its `main` names, #7; a binding name in
+a string constant, #14; the routes of `worker::Router`, #15; a binary
+part for each program of a crate with a library, #16) is prepared, and
+nothing is published. The branch first takes the release branch of
+`0.1.0-alpha.10`. It adds no crate: the list of
+`.github/release/publish-new-crates.sh` is empty, and the twelve crates
+are the twelve of `0.1.0-alpha.10`, so the job `crates` publishes the
+twelve with Trusted Publishing. The new files of `ikarita-reader-rust`
+and `ikarita-core` are all in `src/`, so `cargo package --list` has
+them. `cargo xtask view --check 0.1.0-alpha.11` passes; the views of
+`0.1.0-alpha.2` to `0.1.0-alpha.10` do not change. This release changes
+no page code, no snapshot and no `format` (D368): the test of the older
+shares gives a share of `0.1.0-alpha.10` the live map that
+`0.1.0-alpha.10` made for its site, a snapshot 7 with no binary part.
+The committed map of a repository with a Rust binary or a Worker router
+gets new pages and lines at the upgrade. The README says what is new.
 
 **What is built.** `.github/workflows/release.yml`, as
 [16b](/spec/16b-tests-release.md) says ("The release" and "The workflow

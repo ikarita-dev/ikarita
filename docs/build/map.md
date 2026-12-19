@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T09:27:02+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T09:36:37+09:00" }
 ---
 
 ## Destination
@@ -95,7 +95,9 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
   Slice 9 of step 26 (the Wrangler variables, D329) is not in
   `0.1.0-alpha.9`. `0.1.0-alpha.10` is the description templates
   (`23a`, `23b`, D346 to D360 and D391 to D396): it is built, and its
-  release is prepared.
+  release is prepared. `0.1.0-alpha.11` is the Rust gaps #7, #14, #15
+  and #16 (`24a`, D361 to D369): it is built, and its release is
+  prepared.
 
 ## Decisions so far
 
