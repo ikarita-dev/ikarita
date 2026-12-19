@@ -24,7 +24,7 @@ function readLinks(data) {
 // `<path>:<line>` or `<path>`, a link only to that exact place; `before`
 // has no test of `notCommitted` (D146).
 function placeNode(links, place, before) {
-  const text = (place.line === null ? place.path : `${place.path}:${place.line}`).split(/(?<=\/)/).map((piece) => [piece, element('wbr')]);
+  const text = breakable(place.line === null ? place.path : `${place.path}:${place.line}`);
   const base = before ? links.before : links.now;
   if (base === null || (!before && links.notCommitted.has(place.path))) return element('span', 'place', text);
   const path = place.path.split('/').map((name) => percent(name, /[A-Za-z0-9\-._~]/)).join('/');
