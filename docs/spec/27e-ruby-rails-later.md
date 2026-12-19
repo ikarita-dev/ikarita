@@ -4,7 +4,7 @@ title: "ikarita spec 27e — the Ruby reader after release A: routes, views and 
 description: "The draft of the two later Ruby releases: release B reads config/routes.rb into REST entry points on the controller files, lists the views of a controller as its pages and draws the model associations, with one fixed copy of the English inflection rules of Rails; release C reads the declared schedules (Solid Queue recurring.yml, sidekiq-cron, whenever) as jobs, finds services by address in Ruby code, reads config/importmap.rb for the JavaScript reader, and lets a Rails app serve the calls of its own JavaScript. What stays out of all three releases. The fifth of five files on the Ruby reader."
 tags: [ikarita, spec, ruby, issue-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T22:16:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T22:38:33+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-19T12:58:00+09:00" }
 ---
 
@@ -133,7 +133,7 @@ the lowest line (D449).
 # Release C: jobs, addresses and the import map
 
 **Built** on the branch `feat/ruby-c` (2026-12-19), as this section
-says, with the details of D470 to D481. The code is in
+says, with the details of D470 to D482. The code is in
 `crates/reader-ruby/src/` (`yaml.rs`, `jobs.rs`, `parse/address.rs`,
 `services.rs`), `crates/reader-js/src/importmap.rs` and the case `Rails
 app` of the servers of the core (`calls.rs`). The example
@@ -261,7 +261,8 @@ of a Stimulus controller gets the dashed `calls` line to the controller
 file that owns the route.
 
 As built: the case 3 of the servers (22c) also takes the word `Rails
-app`. The browser code that the core joins into a Rails app counts as a
+app`. A path that two controllers own (`GET /history` and `POST
+/history`) gets its line when the `fetch` has a literal method (D482). The browser code that the core joins into a Rails app counts as a
 website for the calls, as a website of 19a does (D480).
 
 # What stays out of all three releases
@@ -289,7 +290,7 @@ website for the calls, as a website of 19a does (D480).
 | D420 | The import map |
 | D421 | The calls of the JavaScript of a Rails app |
 | D444 to D451 | Release B, as built |
-| D470 to D481 | Release C, as built |
+| D470 to D482 | Release C, as built |
 | D14, D33, D206, D313 | The routes; Jobs |
 
 # Related

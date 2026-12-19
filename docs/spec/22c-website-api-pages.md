@@ -4,7 +4,7 @@ title: "ikarita spec — the line from a website to its API, and the pages and r
 description: "How 0.1.0-alpha.8 draws a dashed line from a file of a website that calls a path of its own site (fetch('/api/…')) to the part that serves that path, exactly when the line is drawn and when it is not; and how the TypeScript and JavaScript reader lists the pages and the route handlers of Next.js (app router and pages router), Astro and SvelteKit from their file names, with the route path as label, so that a Vercel cron also reaches its route file. The third of four files on 0.1.0-alpha.8."
 tags: [ikarita, spec, alpha-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T22:06:03+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T22:38:33+09:00" }
 ---
 
 This file is the third of four files on `0.1.0-alpha.8`. It has two
@@ -163,7 +163,8 @@ then `and N more` (D314). The committed page lists each item.
 The JavaScript reader gives a new list in its `Facts` (03a):
 
 ```text
-PathCallFact { from: StableName, path: string, open: bool, place: Place }
+PathCallFact { from: StableName, path: string, open: bool,
+               method: string | null, place: Place }
 ```
 
 The reader gives a `PathCallFact` for each **request call** (22a, the
@@ -175,7 +176,13 @@ with `/` and not with `//`:
   substitution (`` `/api/places?type=${t}` `` gives `/api/places`);
 - `open` is true when a substitution comes before a `?` or a `#`
   (`` `/api/v1/items/${id}` `` gives `/api/v1/items/`, open);
-- one fact for each `from` and `path`, with the lowest line.
+- `method` (D482) is the method in capitals: the name of the call
+  (`axios.post` gives `POST`), else the literal string of the key
+  `method` of the options object (`{ method: "post" }` gives `POST`),
+  else `GET` when the call has no options or options with no `method`.
+  It is null when the options are not an object literal, or have a
+  spread or a `method` that is not a literal;
+- one fact for each `from`, `path` and `method`, with the lowest line.
 
 Only the path and its literal start are kept, never a value of a
 substitution. A call with a full address is an address (22a), not a path.
@@ -217,8 +224,10 @@ not count):
   segment of the route (`/api/v1/items/` matches `PATCH
   /api/v1/items/{id}`).
 
-The method is not compared: the reader does not read the options of the
-call.
+The method breaks a tie only (D482): when the routes that match have two
+or more owners and the call has a method, only the routes of that method
+and the routes `ANY` count. A call whose method is null keeps all the
+routes. With one owner, the method is not compared.
 
 ## When the line is drawn
 

@@ -46,7 +46,7 @@ pub(crate) fn calls_uses(all: &[ReaderFacts], servers: &Servers) -> (Vec<Use>, V
             children.entry(parent).or_default().push(part);
         }
     }
-    let mut routes: HashMap<&StableName, Vec<(&StableName, &str)>> = HashMap::new();
+    let mut routes: HashMap<&StableName, Vec<Route<'_>>> = HashMap::new();
     let mut uses: BTreeMap<(StableName, StableName, String), Place> = BTreeMap::new();
     let mut lonely: BTreeMap<&StableName, &Place> = BTreeMap::new();
     for fact in facts {
@@ -82,11 +82,11 @@ pub(crate) fn calls_uses(all: &[ReaderFacts], servers: &Servers) -> (Vec<Use>, V
             let list = routes
                 .entry(server)
                 .or_insert_with(|| routes_of(&parts, &children, server));
-            let owners: BTreeSet<&StableName> = list
+            let matched: Vec<&Route<'_>> = list
                 .iter()
-                .filter(|(_, route)| route_match(route, &fact.path, fact.open).is_some())
-                .map(|(owner, _)| *owner)
+                .filter(|(_, _, route)| route_match(route, &fact.path, fact.open).is_some())
                 .collect();
+            let owners = owners_of(&matched, fact.method.as_deref());
             let target = match owners.iter().next() {
                 Some(owner) if owners.len() == 1 && !chain.contains(owner) => Some(*owner),
                 _ if worker && !chain.contains(&server) => Some(server),
@@ -121,6 +121,24 @@ pub(crate) fn calls_uses(all: &[ReaderFacts], servers: &Servers) -> (Vec<Use>, V
     (uses, entries)
 }
 
+/// A route of a server: its owner, its method and its path.
+type Route<'a> = (&'a StableName, &'a str, &'a str);
+
+/// The owners of the routes that match a path. When they are two or
+/// more and the call has a literal method, only the routes of that method
+/// (or `ANY`) count (22c, D482).
+fn owners_of<'a>(matched: &[&Route<'a>], method: Option<&str>) -> BTreeSet<&'a StableName> {
+    let all: BTreeSet<&StableName> = matched.iter().map(|(owner, _, _)| *owner).collect();
+    let Some(method) = method.filter(|_| all.len() > 1) else {
+        return all;
+    };
+    matched
+        .iter()
+        .filter(|(_, of, _)| *of == method || *of == "ANY")
+        .map(|(owner, _, _)| *owner)
+        .collect()
+}
+
 /// The part and each part that contains it.
 fn chain<'a>(parts: &Parts<'a>, from: &'a StableName) -> Vec<&'a StableName> {
     let mut seen = vec![from];
@@ -142,12 +160,12 @@ fn chain<'a>(parts: &Parts<'a>, from: &'a StableName) -> Vec<&'a StableName> {
 }
 
 /// The routes of a server: the `rest` entry points of the server and of
-/// each part inside it, with their owner and their route path.
+/// each part inside it, with their owner, their method and their path.
 fn routes_of<'a>(
     parts: &Parts<'a>,
     children: &HashMap<&'a StableName, Vec<&'a PartFact>>,
     server: &'a StableName,
-) -> Vec<(&'a StableName, &'a str)> {
+) -> Vec<Route<'a>> {
     let mut list = Vec::new();
     let mut stack: Vec<&PartFact> = parts.by_name.get(server).copied().into_iter().collect();
     let mut seen = BTreeSet::new();
@@ -157,9 +175,9 @@ fn routes_of<'a>(
         }
         for entry in &part.entry_points {
             if entry.interface == Interface::Rest
-                && let Some((_, route)) = entry.label.split_once(' ')
+                && let Some((method, route)) = entry.label.split_once(' ')
             {
-                list.push((&part.name, route));
+                list.push((&part.name, method, route));
             }
         }
         stack.extend(children.get(&part.name).into_iter().flatten().copied());

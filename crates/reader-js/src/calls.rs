@@ -74,9 +74,11 @@ pub(crate) fn calls(
         if !websites.get(at).copied().unwrap_or(false) {
             continue;
         }
-        let mut paths: BTreeMap<&str, (bool, u32)> = BTreeMap::new();
+        // One fact for each path and method (D482), at its lowest line.
+        let mut paths: BTreeMap<(&str, Option<&str>), (bool, u32)> = BTreeMap::new();
         for call in &file.path_calls {
-            let item = paths.entry(&call.path).or_insert((call.open, call.line));
+            let key = (call.path.as_str(), call.method.as_deref());
+            let item = paths.entry(key).or_insert((call.open, call.line));
             if call.line < item.1 {
                 *item = (call.open, call.line);
             }
@@ -84,10 +86,11 @@ pub(crate) fn calls(
         calls.path_calls.extend(
             paths
                 .into_iter()
-                .map(|(path_text, (open, line))| PathCallFact {
+                .map(|((path_text, method), (open, line))| PathCallFact {
                     from: from.clone(),
                     path: path_text.to_owned(),
                     open,
+                    method: method.map(str::to_owned),
                     place: Place::line(path, line),
                 }),
         );

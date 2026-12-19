@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T22:16:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T22:38:33+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -446,10 +446,11 @@ verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 | D479 | 2026-12-19 | **The packages of an App that the core joins into a Rails app (D423) go to the Rails app,** as its files: the pins of the browser code are then packages of the Rails app (27e, D420). Asked during the build of release C; decided by the lead while the owner slept; the owner has not confirmed it. |
 | D480 | 2026-12-19 | **The browser code that the core joins into a Rails app counts as a website for the calls of 22c,** and the case 3 of the servers takes the word `Rails app`, so a `fetch("/orders")` of a Stimulus controller gets the dashed line to the controller file of the route (22c, 27e, D421). Asked during the build of release C; decided by the lead while the owner slept; the owner has not confirmed it. |
 | D481 | 2026-12-19 | **In Ruby, the default of a parameter (`def list(url = "https://…")`, `url: "https://…"`) is a binding of the address rule;** a constant is a binding of the whole file, a local variable or a parameter only of its method (22a, 27e). Asked during the build of release C; decided by the lead while the owner slept; the owner has not confirmed it. |
+| D482 | 2026-12-19 | **The method of a call breaks a tie of 22c:** when the routes that match a path call have two or more owners, a call with a literal method (`fetch(url, { method: "POST" })`, `axios.post`, or `GET` with no options or no `method`) keeps only the routes of that method and the routes `ANY`; with exactly one owner left, the call gets its line. A method that is not a literal keeps the rule before. Reason: in the real test, `GET /history` and `POST /history` went to two controllers, and the `fetch` with `POST` got no line (22c, 27e). Asked by the lead after the real test of release C; decided by the lead while the owner slept; the owner has not confirmed it. |
 
 # Notes
 
-- D470–D481 come from the build of the Ruby release C (27e) on 2026-12-19, while the owner slept, and from its real test on four Rails apps.
+- D470–D482 come from the build of the Ruby release C (27e) on 2026-12-19, while the owner slept, and from its real test on four Rails apps.
 - D434 builds open point 6 of the spec of Ruby, which the owner accepted.
 - D429–D433 come from the second pictures of the four real Rails apps on 2026-12-19.
 - D423–D428 come from the first pictures of four real Rails apps on 2026-12-19: the owner changed D422 for Rails and confirmed the other rows.
