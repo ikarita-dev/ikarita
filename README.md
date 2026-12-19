@@ -3,7 +3,7 @@ type: Readme
 title: ikarita
 description: "ikarita: the map of your code. A command-line tool that writes an always-current map of the Rust, Go, TypeScript, JavaScript and Ruby code of one repository into the repository, and checks in CI that the map is current. Alpha."
 tags: [ikarita, readme]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T18:51:40+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T21:58:32+09:00" }
 ---
 
 # ikarita
@@ -20,68 +20,62 @@ always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.13`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.14`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.12`, for Ruby (the first of three releases for
+New since `0.1.0-alpha.13`, for Rails (the second of three releases for
 Ruby):
 
-- **Ruby code is on the map.** A new reader reads the Ruby code of the
-  repository. It needs no `ruby` and no `bundle`, and it runs no code. A
-  gem (a `.gemspec`), a Rails app or engine, a Sinatra, Hanami or Rack
-  app (`config.ru`) and a Ruby program (a `Gemfile`) are apps with their
-  own box. Open one to see its folders and its `.rb` files. The
-  description of a file is the block of `#` lines directly above its
-  class or module. A gem uses the `summary` of its gemspec.
-- **A Rails app is one box.** All that is in the folder of a Rails app
-  or engine is inside its box, also its browser code in `app/javascript`
-  and a `package.json` that only builds that code. A program whose
-  `package.json` is in the folder of the Rails app, for example a
-  Node.js program, is a part inside the Rails app. A website in its own
-  subfolder, outside the folders of Rails, stays its own box.
-- **The folders of Rails have their own words.** For example,
-  `app/models` is `Rails models`, `app/controllers` is
-  `Rails controllers`, and `app/javascript` is `browser code`. The same
-  is true for views, helpers, jobs, mailers, channels, components and
-  concerns.
-- **The lines between Ruby files.** `require` and `require_relative`
-  give exact lines. A constant name, for example `Order` in a
-  controller, gives a dashed line to the file that owns it by the naming
-  rule of Zeitwerk, here `app/models/order.rb`. These lines are
-  approximate: the map does not follow the ancestors of a class or
-  `constantize`, and its first page says so. A base class of the app,
-  for example `ApplicationRecord` or `ApplicationController`, gets no
-  line; the card of the file names it.
-- **Gems are services and databases.** The catalog has 52 gems, for
-  example `stripe`, `aws-sdk-s3`, `twilio-ruby`, `sentry-ruby`, `pg` and
-  `redis`. `sidekiq` goes to Redis. The OmniAuth gems for Google, X and
-  Facebook go to three new sign-in services. Active Record goes to the
-  database of each `adapter:` of `config/database.yml`, so each model
-  reaches, for example, PostgreSQL.
-- **Variables.** `ENV["X"]`, `ENV.fetch("X")` and `ENV.key?("X")` give
-  the names of the variables, never their values. A read in a file of
-  `config/` counts for the whole app. The map never reads the encrypted
-  credentials.
-- **A line from a local address to a program.** A string
-  `http://127.0.0.1:<port>` or `http://localhost:<port>` in Ruby code
-  gives a dashed line to the one program of the repository whose start
-  script listens on that port.
-- **The box of a service shows one package,** with no version, for
-  example `package stripe in Gemfile`. The card shows each package.
+- **The routes are entry points.** The reader reads `config/routes.rb`
+  of each Rails app and engine, and each file that `draw` names, as
+  data. Each route is an entry point `REST` of its controller file, for
+  example `GET /orders/:id` on `app/controllers/orders_controller.rb`,
+  at the line of `def show`. It reads `get`, `post`, `patch`, `put`,
+  `delete`, `match`, `root`, `resources` and `resource` (with `only:`
+  and `except:`), nested resources, `member`, `collection`, `shallow`,
+  `namespace`, `scope`, `controller`, `concern` and `concerns:`. Both
+  branches of an `if` count. The `mount` of an engine of the repository
+  is the entry point `ANY /reports/*` of the engine. A route of the
+  host app finds its controller also in an engine of the repository.
+- **Routes that a gem adds are listed as not read.** A method of a gem,
+  for example `devise_for :users`, gives no route. The first page of the
+  map names it at its line, under "What the map did not look for". So
+  does a route whose controller is not on the map, and a route whose path
+  is not a fixed text.
+- **The views are pages of their controller.** Each view in
+  `app/views/orders/`, for example `orders/show.html.erb`, is a page of
+  `orders_controller.rb`. A view of `app/views/order_mailer/` is a page
+  of the mailer. A partial and a layout are no page. The card of a
+  controller lists its routes and its views in "Entry points and pages",
+  and the card of the Rails app lists those of all its parts.
+- **The associations are dashed lines.** `belongs_to`, `has_one`,
+  `has_many` and `has_and_belongs_to_many` give a dashed line to the
+  model of the name, also with `class_name:` and `through:`. The line
+  says its call, for example `has_many :line_items`. `polymorphic: true`
+  gives no line.
+- **The inflection rules of Rails.** The reader holds the English rules
+  of Rails, so `resource :profile` finds `ProfilesController` and
+  `has_many :people` finds `Person`. It also reads the
+  `irregular`, `uncountable` and `acronym` calls and the simple `plural`
+  and `singular` rules of `config/initializers/inflections.rb`. The first
+  page of the map names a rule that it cannot read.
+- **A long box label breaks at a natural point.** A label breaks only
+  after `_`, `-`, `/` or a space, or before the extension, for example
+  `playlists_` / `controller.rb`. A line that does not fit ends with
+  `…`. This is true for each language.
 
 The first `ikarita map` after the update changes the committed map of a
-repository with Ruby code, on purpose: Ruby leaves "Languages that the
-map cannot read", and each Ruby app gets its pages and lines. The map
-data is now format 5 (the new relation `constant`). Commit the new map.
+Rails app, on purpose: its controller files get their routes and views,
+and its models get the lines of their associations. The map data keeps
+format 5. Commit the new map.
 
-**Next, not released yet: more of Rails.** The next release reads the
-routes of `config/routes.rb`, the views as pages of their controller,
-and the associations of the models. A later release reads the jobs of
-`config/recurring.yml` and of other schedules, the addresses of the HTTP
-calls of Ruby, and the import map of a Rails app.
+**Next, not released yet: the jobs and the addresses of Ruby.** The next
+release reads the jobs of `config/recurring.yml`, sidekiq-cron and
+whenever, the services that Ruby code reaches by an address, and the
+import map of a Rails app.
 
 ikarita reads Rust, Go, TypeScript, JavaScript and Ruby, Wrangler files
 and `vercel.json`, on any host: the catalog has 66 services and database
@@ -106,7 +100,7 @@ ikarita runs on macOS and Linux, on arm64 and x86-64. Windows is not
 supported yet.
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.13
+cargo install ikarita --locked --version 0.1.0-alpha.14
 ```
 
 ikarita needs git 2.31 or later. To read Rust code it also needs `cargo`,
@@ -316,7 +310,8 @@ JavaScript (the apps, their folders, their code files, the script blocks
 of their Vue, Svelte and Astro components, the pages and routes of
 Next.js, Astro and SvelteKit, and the pages of Nuxt), Ruby (the gems,
 the Rails apps and engines, the Rack apps and the Ruby programs, their
-folders and files, and their `require` and constant names) and Wrangler
+folders and files, their `require` and constant names, the routes and
+views of Rails and the associations of the models) and Wrangler
 (the data stores of the Workers, the websites that they serve, and
 their crons and queue consumers). The TypeScript and JavaScript reader
 also reads the crons of `vercel.json`. The Rust, Go, and TypeScript and
@@ -436,11 +431,15 @@ code files, and the imports between them. It does not find yet:
   so.
 
 For Ruby, the map shows the apps, their folders and `.rb` files, the
-lines of `require` and of constant names, and the gems of the catalog. It
-does not find yet:
+lines of `require`, of constant names and of the associations, the routes
+of `config/routes.rb` and the views of Rails, and the gems of the
+catalog. It does not find yet:
 
-- the routes of `config/routes.rb`, the views as pages, and the
-  associations of the models (`belongs_to`, `has_many`);
+- the routes that a gem adds with a method (`devise_for`), a route whose
+  path is not a fixed text, and an inflection rule with a complex regular
+  expression. The first page of the map names each one at its line;
+- a link between views: the content of a template is not read, so a view
+  that another controller renders by name is no page of it;
 - the jobs of `config/recurring.yml`, sidekiq-cron and whenever, and the
   addresses of the HTTP calls of Ruby;
 - a constant that Ruby finds through an ancestor of a class, or by a
@@ -465,7 +464,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.13+source`). The first release
+with `+source` (for example `0.1.0-alpha.14+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that

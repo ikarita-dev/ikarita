@@ -124,6 +124,9 @@
 <li>The description of a file is the block of <code>#</code> lines directly above its class or module. A gem uses the <code>summary</code> of its gemspec.</li>
 <li>A gem of the catalog gives the box of its service or database, for example <code>stripe</code> or <code>sidekiq</code> to Redis. Active Record gives the database of <code>config/database.yml</code>. The card shows the names of the variables of <code>ENV</code>, never their values.</li>
 <li>A local address such as <code>http://127.0.0.1:4100</code> in Ruby code gives a dashed line to the program of the repository that listens on that port.</li>
+<li>Each route of <code>config/routes.rb</code> is an entry point of its controller file, for example <code>GET /orders/:id</code> on <code>orders_controller.rb</code>, at the line of <code>def show</code>. The card of the controller lists its routes under <strong>Entry points and pages</strong>. A route that a gem adds with a method, such as <code>devise_for</code>, is not read: the first page of the map names it.</li>
+<li>Each view in <code>app/views/orders/</code>, for example <code>orders/show.html.erb</code>, is a page of <code>orders_controller.rb</code>. A partial and a layout are no page.</li>
+<li>An association of a model, such as <code>has_many :line_items</code>, gives a dashed line to the model of that name. The line says its call. The names follow the inflection rules of Rails and of <code>config/initializers/inflections.rb</code>.</li>
 </ul>
 </section>
 <section aria-labelledby="services">
@@ -172,7 +175,7 @@
 </ul>
 <p>For Rust, it also does not look for code inside macro calls, relations through a re-export, a glob import or a method call, and code that a <code>cfg</code> condition or a feature turns off.</p>
 <p>For TypeScript and JavaScript, it does not find yet the routes of Express, Hono, Fastify, Remix and React Router, the server routes of Nuxt, the code that uses a database of Cloudflare, and the template of a Vue, Svelte or Astro component.</p>
-<p>For Ruby, it does not find yet the routes of <code>config/routes.rb</code>, the views as pages, the associations of the models, the jobs of schedules, and a constant that Ruby finds through an ancestor or by a name in a string.</p>
+<p>For Ruby, it does not find yet the routes that a gem adds with a method, the content of a template, the jobs of schedules, the services that Ruby code reaches by an address, and a constant that Ruby finds through an ancestor or by a name in a string.</p>
 <p>The line at the bottom of the first picture names the languages that ikarita cannot read, for example <code>not read: Shell 10 files</code>.</p>
 <p>When a limit applies to one place in the code, for example a file with a syntax error, the card of that part shows it under <strong>Not looked for here</strong>. The first page of the map, <code>docs/ikarita/README.md</code>, lists each limit of your map.</p>
 </section>
