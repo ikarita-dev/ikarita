@@ -7,19 +7,10 @@ const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
 // Appends text, nodes and lists of them; null, undefined and false add
 // nothing.
 function append(node, content) {
-  if (content === undefined || content === null || content === false) return;
-  if (Array.isArray(content)) {
-    for (const item of content) append(node, item);
-    return;
-  }
-  if (typeof content === 'string' || typeof content === 'number') {
-    node.appendChild(document.createTextNode(String(content)));
-    return;
-  }
-  node.appendChild(content);
+  if (Array.isArray(content)) for (const item of content) append(node, item);
+  else if (content !== undefined && content !== null && content !== false) node.append(content);
 }
 
-// A node with its attributes and its content.
 function filled(node, attributes, content) {
   for (const [key, value] of Object.entries(attributes || {})) node.setAttribute(key, String(value));
   append(node, content);
@@ -36,7 +27,6 @@ function svgElement(tag, attributes, content) {
   return filled(document.createElementNS(SVG_NAMESPACE, tag), attributes, content);
 }
 
-// A button that runs `act` on a click.
 function actionButton(className, content, act, attributes) {
   const node = element('button', className, content, { type: 'button', ...attributes });
   node.addEventListener('click', act);
@@ -71,7 +61,6 @@ function onHover(node, light) {
   }
 }
 
-// `1 part`, `2 parts`.
 function plural(count, one, many) {
   return count === 1 ? `1 ${one}` : `${count} ${many}`;
 }
