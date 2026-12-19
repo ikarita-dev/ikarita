@@ -24,9 +24,7 @@ function neighboursOf(part, levels, relations) {
 
 // A link to a part: its kind word and its label.
 function partLink(part, cls, go) {
-  const link = element('button', `part-link ${cls}`, [element('span', 'link-kind', part.word), ' ', part.label], { type: 'button' });
-  link.addEventListener('click', () => go(part.name));
-  return link;
+  return actionButton(`part-link ${cls}`, [element('span', 'link-kind', part.word), ' ', part.label], () => go(part.name));
 }
 
 // "Uses" or "Used by": a sample of the line, the other part, how the

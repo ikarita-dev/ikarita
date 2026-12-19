@@ -13,16 +13,7 @@ function insideCounts(counts) {
 function folderGroup(place, part, look) {
   const { width: w } = place;
   const label = `folder ${part.label}, ${look.insideCount} inside`;
-  return svgElement('g', {
-    class: 'box folder',
-    transform: `translate(${place.x} ${place.y})`,
-    role: 'button',
-    tabindex: 0,
-    'aria-pressed': 'false',
-    'aria-label': label,
-    'data-label': label,
-    'data-part': part.name,
-  }, [
+  return svgElement('g', boxAttributes(place, 'box folder', label, part.name), [
     svgElement('path', { class: 'shape', d: roundedRectangle(w, place.height, 2.5) }),
     svgElement('path', { class: 'shape-extra', d: `M0 10H${0.36 * w}L${0.36 * w + 10} 0` }),
     placedText(place, '', [

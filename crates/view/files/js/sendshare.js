@@ -41,7 +41,7 @@ function base64urlText(bytes) {
 // The snapshot of a share (14c, step 3): the data block with the mode
 // `shared`. Only the head changes, and it is checked.
 function sharedSnapshot(position) {
-  const block = document.getElementById('{{NAME}}-data').textContent;
+  const block = byId('{{NAME}}-data').textContent;
   const text = block.replace(/\\\\|\\u003c/g, (found) => (found === '\\u003c' ? '<' : found));
   const data = JSON.parse(text);
   const head = (mode, start) => JSON.stringify({
@@ -212,11 +212,7 @@ function startShare(button, tip, position) {
     tip.replaceChildren(...lines);
     tip.hidden = false;
   };
-  const action = (words, act) => {
-    const node = element('button', 'tool', words, { type: 'button' });
-    node.addEventListener('click', act);
-    return node;
-  };
+  const action = (words, act) => actionButton('tool', words, act);
   const actions = (...buttons) => element('div', 'tip-actions', [...buttons, action('Close', () => { tip.hidden = true; })]);
   const line = (words) => element('div', 'tip-line', words);
 

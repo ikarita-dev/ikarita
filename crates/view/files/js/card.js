@@ -5,9 +5,7 @@ const LARGER = 'M9.5 6.5 13.5 2.5M9.5 2.5h4v4M6.5 9.5 2.5 13.5M2.5 9.5v4h4';
 const SMALLER = 'M13.5 2.5 9.5 6.5M9.5 2.5v4h4M2.5 13.5 6.5 9.5M2.5 9.5h4v4';
 
 function cardButton(text, primary, action) {
-  const button = element('button', primary ? 'card-button primary' : 'card-button', text, { type: 'button' });
-  button.addEventListener('click', (event) => action(event.detail === 0));
-  return button;
+  return actionButton(primary ? 'card-button primary' : 'card-button', text, (event) => action(event.detail === 0));
 }
 
 // The head. `box` is the box of the part on the drawing: it has the words
@@ -41,10 +39,8 @@ function cardHead(part, removed, box, world) {
 // "Facts" of a part that is not code, or "What it does" of a code part with the age
 // of its description (12e, D52, D117, D147).
 function aboutSection(part, removed, world) {
-  if (!isCode(part)) {
-    const facts = storeFacts(part).map(([word, value]) => element('li', 'fact', [`${word} `, element('code', null, value)]));
-    return section('about', 'Facts', null, facts.length > 0 ? element('ul', 'facts-list', facts) : element('p', 'none-here', 'None.'));
-  }
+  const facts = part.facts.length > 0 && element('ul', 'facts-list', storeFacts(part).map(([word, value]) => element('li', 'fact', [`${word} `, element('code', null, value)])));
+  if (!isCode(part)) return section('about', 'Facts', null, facts || element('p', 'none-here', 'None.'));
   const text = part.description;
   const content = [];
   // An app with an output is built from a manifest that can have a text, so
@@ -65,8 +61,7 @@ function aboutSection(part, removed, world) {
     }
   }
   // The base class and the module of Ruby code (D424, D426).
-  const facts = storeFacts(part).map(([word, value]) => element('li', 'fact', [`${word} `, element('code', null, value)]));
-  if (facts.length > 0) content.push(element('ul', 'facts-list', facts));
+  if (facts) content.push(facts);
   const age = text && !removed ? world.ages.get(part.name) : null;
   if (ageWords(age)) {
     const changed = world.view === 'change' && world.change && world.change.part(part.name);

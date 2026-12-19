@@ -62,6 +62,8 @@ function makeTree(aside, world) {
   const isOpen = (node) => node.key === state.open || (node.key === '' && (state.open === null || state.open === node.carries));
   const isFolder = (node) => node.type === 'folder' || node.source;
 
+  const markNode = (mark) => mark && element('span', `tmark ${mark.cls}${mark.light ? ' light' : ''}`, mark.sign, { title: mark.word });
+
   function name(node) {
     if (!isFolder(node)) return element('span', 'name', node.label, { title: node.title });
     return element('span', 'name', [node.label.slice(0, -1), element('span', 'slash', '/')], { title: node.title });
@@ -78,15 +80,13 @@ function makeTree(aside, world) {
     if (node.type === 'repository') {
       item.classList.add('repository');
       const mark = node.carries === null ? null : world.markOf(node.carries);
-      append(item, [element('span', 'repo-icon', null, { 'aria-hidden': 'true' }), element('span', 'name', node.label),
-        mark && element('span', `tmark ${mark.cls}${mark.light ? ' light' : ''}`, mark.sign, { title: mark.word })]);
+      append(item, [element('span', 'repo-icon', null, { 'aria-hidden': 'true' }), element('span', 'name', node.label), markNode(mark)]);
       return item;
     }
     const chevron = element('span', `chev${has ? '' : ' none'}${expanded.has(key) ? ' turned' : ''}`, has ? '›' : null, { 'aria-hidden': 'true' });
     const closedFolder = node.type === 'folder' && !expanded.has(key) && state.view !== 'structure';
     const mark = node.part ? world.markOf(key) : (closedFolder ? folderMark(state.view, marksBelow(key)) : null);
-    append(item, [chevron, isFolder(node) ? folderIcon() : partIcon(node.part), name(node),
-      mark && element('span', `tmark ${mark.cls}${mark.light ? ' light' : ''}`, mark.sign, { title: mark.word })]);
+    append(item, [chevron, isFolder(node) ? folderIcon() : partIcon(node.part), name(node), markNode(mark)]);
     item.classList.toggle('removed', world.removed.has(key));
     item.classList.toggle('selected', key === state.sel);
     item.setAttribute('aria-selected', String(key === state.sel));
@@ -208,8 +208,6 @@ function makeTree(aside, world) {
       world.light(item.dataset.key, on);
     }
   };
-  for (const [type, on] of [['mouseover', true], ['mouseout', false], ['focusin', true], ['focusout', false]]) {
-    tree.addEventListener(type, pointer(on));
-  }
+  onHover(tree, pointer);
   return { show, markFromMap };
 }

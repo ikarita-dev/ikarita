@@ -9,11 +9,7 @@ function startGround() {
   for (const button of buttons) {
     button.addEventListener('click', () => {
       root.dataset.ground = button.dataset.ground;
-      try {
-        localStorage.setItem('{{NAME}}.ground', button.dataset.ground);
-      } catch (error) {
-        // A private window: the choice is not kept.
-      }
+      keep('{{NAME}}.ground', button.dataset.ground);
       show();
     });
   }
@@ -21,7 +17,6 @@ function startGround() {
 }
 
 function startMap(data) {
-  const byId = (id) => document.getElementById(id);
   // The folders as parts of the page (20a), with the role `folder`; the
   // tree keeps the parts of the map data (12d).
   const held = new Map(data.folders.flatMap((folder) => folder.items.map((item) => [item, folder.name])));
@@ -272,9 +267,7 @@ function startMap(data) {
       if (on && event.type === 'focusin' && box.matches(':focus-visible')) revealBox(stage, box, camera, card.room());
     }
   };
-  for (const [type, on] of [['mouseover', true], ['mouseout', false], ['focusin', true], ['focusout', false]]) {
-    svg.addEventListener(type, light(on));
-  }
+  onHover(svg, light);
   followDrag(svg, camera, () => select(null));
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !event.defaultPrevented) escape();

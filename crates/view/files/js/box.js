@@ -73,17 +73,21 @@ function outsideText(part) {
 
 // The button `<n> inside ›`, which opens the part.
 function insideButton(count, open) {
-  const button = element('button', 'inside', [`${count} inside`, element('span', 'sign', '›')]);
-  button.type = 'button';
   // Not a stop of Tab: the box is the stop (12f).
-  button.tabIndex = -1;
-  button.title = 'Open: show the parts inside';
-  button.addEventListener('click', (event) => {
+  const button = actionButton('inside', [`${count} inside`, element('span', 'sign', '›')], (event) => {
     event.stopPropagation();
     open();
-  });
+  }, { tabindex: -1, title: 'Open: show the parts inside' });
   button.addEventListener('dblclick', (event) => event.stopPropagation());
   return button;
+}
+
+// The group of a box: a button with its label, at its place.
+function boxAttributes(place, cls, label, name) {
+  return {
+    class: cls, transform: `translate(${place.x} ${place.y})`, role: 'button', tabindex: 0,
+    'aria-pressed': 'false', 'aria-label': label, 'data-label': label, 'data-part': name,
+  };
 }
 
 // One box. `place` is its place; `look` says what it is:
@@ -96,16 +100,7 @@ function boxGroup(place, part, look) {
   if (look.outside) classes.push('outside');
   if (!isCode(part)) classes.push({ data: 'store', outside: 'outside-service' }[part.role] || part.role);
   const label = partName(part);
-  const group = svgElement('g', {
-    class: classes.join(' '),
-    transform: `translate(${place.x} ${place.y})`,
-    role: 'button',
-    tabindex: 0,
-    'aria-pressed': 'false',
-    'aria-label': label,
-    'data-label': label,
-    'data-part': part.name,
-  });
+  const group = svgElement('g', boxAttributes(place, classes.join(' '), label, part.name));
   group.appendChild(svgElement('path', { class: 'shape', d: shape.path }));
   if (shape.extra) group.appendChild(svgElement('path', { class: 'shape-extra', d: shape.extra }));
   const ending = look.insideCount > 0 ? insideButton(look.insideCount, look.open) : null;

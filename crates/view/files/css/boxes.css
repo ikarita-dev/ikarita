@@ -50,13 +50,6 @@
   overflow: hidden;
   white-space: nowrap;
 }
-.kind {
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: var(--quiet);
-}
 .role-sign { flex-shrink: 0; fill: none; stroke: var(--quiet); stroke-width: 1.2; }
 .chip {
   flex-shrink: 0;

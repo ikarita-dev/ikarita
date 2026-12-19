@@ -14,7 +14,7 @@ function knownSnapshot(data) {
 // The snapshot of the block, or null when it cannot be parsed or has a
 // version that this view does not know.
 function readData() {
-  const block = document.getElementById('{{NAME}}-data');
+  const block = byId('{{NAME}}-data');
   if (!block) return null;
   try {
     const data = JSON.parse(block.textContent);
@@ -26,19 +26,19 @@ function readData() {
 
 // The page of an error (12a): the message fills the stage.
 function showError(message) {
-  document.getElementById('main').classList.remove('no-aside');
-  document.getElementById('aside').hidden = false;
-  document.getElementById('note').hidden = true;
+  byId('main').classList.remove('no-aside');
+  byId('aside').hidden = false;
+  byId('note').hidden = true;
   // The attribute, not the property: an SVG element has no `hidden`.
   for (const id of ['map', 'facts', 'size', 'parts', 'path', 'views', 'share']) {
-    document.getElementById(id).setAttribute('hidden', '');
+    byId(id).setAttribute('hidden', '');
   }
   const box = element('div', 'error', [
     element('h1', null, 'The map cannot be opened'),
     element('p', null, message),
   ]);
   box.setAttribute('role', 'alert');
-  document.getElementById('stage').appendChild(box);
+  byId('stage').appendChild(box);
 }
 
 // The start of a page with its data block: the map, or the page of an

@@ -132,12 +132,9 @@ function pathGroup(places, all, open, go, texts) {
     const middle = item.y + PATH_HEIGHT / 2;
     const text = texts[index];
     if (next) nodes.push(svgElement('path', { class: 'contains', d: `M${item.x + item.width} ${middle}H${next.x}` }));
-    const attributes = { class: 'path-box', transform: `translate(${item.x} ${item.y})` };
-    if (last && open !== null) {
-      Object.assign(attributes, { class: 'box open-part path-box', role: 'button', tabindex: 0, 'aria-pressed': 'false', 'aria-label': text, 'data-label': text, 'data-part': open });
-    } else if (!last) {
-      Object.assign(attributes, { class: 'path-box crumb', 'aria-hidden': 'true' });
-    }
+    let attributes = { class: 'path-box', transform: `translate(${item.x} ${item.y})` };
+    if (last && open !== null) attributes = boxAttributes(item, 'box open-part path-box', text, open);
+    else if (!last) attributes = { ...attributes, class: 'path-box crumb', 'aria-hidden': 'true' };
     const group = svgElement('g', attributes, [
       svgElement('rect', { class: 'shape', width: item.width, height: PATH_HEIGHT, rx: 2.5 }),
       placedText({ ...item, height: PATH_HEIGHT }, '', [element('div', 'l1', [markWord('mark-word'), element('span', 'label', text)]), markWord('stale-word')]),

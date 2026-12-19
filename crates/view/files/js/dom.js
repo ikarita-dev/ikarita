@@ -19,23 +19,56 @@ function append(node, content) {
   node.appendChild(content);
 }
 
-// An HTML element with its class, its content and its attributes.
-function element(tag, className, content, attributes) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
+// A node with its attributes and its content.
+function filled(node, attributes, content) {
   for (const [key, value] of Object.entries(attributes || {})) node.setAttribute(key, String(value));
   append(node, content);
   return node;
 }
 
-// An SVG element with its attributes and its content.
+function element(tag, className, content, attributes) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  return filled(node, attributes, content);
+}
+
 function svgElement(tag, attributes, content) {
-  const node = document.createElementNS(SVG_NAMESPACE, tag);
-  for (const [key, value] of Object.entries(attributes || {})) {
-    node.setAttribute(key, String(value));
-  }
-  append(node, content);
+  return filled(document.createElementNS(SVG_NAMESPACE, tag), attributes, content);
+}
+
+// A button that runs `act` on a click.
+function actionButton(className, content, act, attributes) {
+  const node = element('button', className, content, { type: 'button', ...attributes });
+  node.addEventListener('click', act);
   return node;
+}
+
+const byId = (id) => document.getElementById(id);
+
+// A choice that the browser keeps when it can: a private window keeps
+// none, and its value is then null.
+function keep(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch (error) {
+    // Not kept.
+  }
+}
+
+function kept(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch (error) {
+    return null;
+  }
+}
+
+// `light(true)` for the pointer over or the focus in a node, `light(false)`
+// when it goes out.
+function onHover(node, light) {
+  for (const [type, on] of [['mouseover', true], ['mouseout', false], ['focusin', true], ['focusout', false]]) {
+    node.addEventListener(type, light(on));
+  }
 }
 
 // `1 part`, `2 parts`.

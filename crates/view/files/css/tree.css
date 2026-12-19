@@ -40,8 +40,7 @@
   color: var(--soft);
   cursor: pointer;
 }
-.crumb:hover { border-color: var(--quiet); background: var(--panel-3); color: var(--text); text-decoration: underline; }
-.crumb-kind { font-size: 9.5px; letter-spacing: 0.03em; text-transform: uppercase; color: var(--quiet); }
+.crumb:hover { text-decoration: underline; }
 .crumb.current, .crumb.current:hover {
   flex-shrink: 0;
   border-color: var(--text);
@@ -140,8 +139,6 @@
   z-index: 10;
   max-width: 640px;
   padding: 8px 12px;
-  background: var(--raise);
-  border: 1px solid var(--text);
   font-size: 12px;
   color: var(--soft);
 }
