@@ -47,7 +47,7 @@ const REQUEST_CLASSES: [&str; 6] = ["Get", "Post", "Put", "Patch", "Delete", "He
 /// The keys of the option of a client (27e): `Faraday.new(url: …)`.
 /// `url:` counts only in a call of `new`: in another call it is often an
 /// address that a service opens, such as the TwiML of a phone call
-/// (D474).
+/// (D475).
 const BASE_KEYS: [&str; 3] = ["url", "base_url", "base_uri"];
 
 /// The head of an expression: its fixed start, whether the expression is

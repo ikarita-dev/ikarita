@@ -4,7 +4,7 @@ title: "ikarita spec — the line from a website to its API, and the pages and r
 description: "How 0.1.0-alpha.8 draws a dashed line from a file of a website that calls a path of its own site (fetch('/api/…')) to the part that serves that path, exactly when the line is drawn and when it is not; and how the TypeScript and JavaScript reader lists the pages and the route handlers of Next.js (app router and pages router), Astro and SvelteKit from their file names, with the route path as label, so that a Vercel cron also reaches its route file. The third of four files on 0.1.0-alpha.8."
 tags: [ikarita, spec, alpha-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T06:58:31+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T22:06:03+09:00" }
 ---
 
 This file is the third of four files on `0.1.0-alpha.8`. It has two
@@ -193,7 +193,10 @@ For a file F of a website App A, the core finds the **servers** of A
    when its served folder is in A: the part that owns its `main` (19d,
    "From").
 3. **The framework of A.** When A has the word `Next.js app`,
-   `Astro website` or `SvelteKit app`: A itself.
+   `Astro website`, `SvelteKit app` or `Rails app`: A itself. The
+   browser code of a Rails app is joined into it (D423), so its files are
+   files of the Rails app, which counts as a website for this rule
+   (27e, D421, D480).
 
 A server is never F and never a part that contains F; such a server only
 counts for the match below.

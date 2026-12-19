@@ -4,7 +4,7 @@ title: "ikarita spec — the TypeScript and JavaScript reader: the imports"
 description: "Which imports of TypeScript and JavaScript make a relation, how the reader finds the file of a module name (relative paths, tsconfig paths, package names, exports), and how it counts each import that it cannot resolve."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T06:58:31+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T22:06:03+09:00" }
 ---
 
 This file is the third of five files on the TypeScript and JavaScript
@@ -192,7 +192,9 @@ The rules were tried on 30 real repositories with 2 663 kept files and
 | a file that is left out | 8 | 0.1 % |
 
 380 of the 457 are three names that a host program gives to its plugins.
-The others are names of an import map of Rails. The 47 are files that a
+The others are names of an import map of Rails: since the Ruby
+release C, the reader reads `config/importmap.rb` and finds them (27e,
+D420, D474). The 47 are files that a
 build makes, for example a package of WebAssembly, and copies of code of
 another project.
 
