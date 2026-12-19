@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T18:06:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T11:08:54+09:00" }
 ---
 
 ## Destination
@@ -91,9 +91,15 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
   is "descriptions are part of the work": the block of `AGENTS.md`, the
   lines of the commit and the rule of `ikarita check` on the descriptions
   of the changed parts (D340 to D344). Both are built, with the line
-  `Version:` of the legend (D345), and the release `0.1.0-alpha.9` is
-  prepared. Slice 9 of step 26 (the Wrangler variables, D329) is not in
-  `0.1.0-alpha.9`.
+  `Version:` of the legend (D345), and `0.1.0-alpha.9` is released.
+  Slice 9 of step 26 (the Wrangler variables, D329) is not in
+  `0.1.0-alpha.9`. `0.1.0-alpha.10` is the description templates
+  (`23a`, `23b`, D346 to D360 and D391 to D396): it is built, and its
+  release is prepared. `0.1.0-alpha.11` is the Rust gaps #7, #14, #15
+  and #16 (`24a`, D361 to D369): it is built, and its release is
+  prepared. `0.1.0-alpha.12` is the component files of Vue, Svelte and
+  Astro and the pages of Nuxt (issue #12, `25a`, `25b`, D376 to D387 and
+  D397 to D399): it is built, and its release is prepared.
 
 ## Decisions so far
 

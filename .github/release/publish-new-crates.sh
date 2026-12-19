@@ -12,8 +12,8 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 
 # The new crates of this version, after the crate that they need at the
-# same version, in the order of their dependencies. 0.1.0-alpha.9 adds no
-# crate (nor did 0.1.0-alpha.6 to 0.1.0-alpha.8), so the list is empty and
+# same version, in the order of their dependencies. 0.1.0-alpha.12 adds
+# no crate (nor did 0.1.0-alpha.6 to 0.1.0-alpha.11), so the list is empty and
 # the job `crates` publishes all twelve with Trusted Publishing.
 # 0.1.0-alpha.5 listed "ikarita-model ikarita-jsonc ikarita-reader-js" here.
 crates=""

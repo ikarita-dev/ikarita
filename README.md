@@ -3,7 +3,7 @@ type: Readme
 title: ikarita
 description: "ikarita: the map of your code. A command-line tool that writes an always-current map of the Rust, Go, TypeScript and JavaScript code of one repository into the repository, and checks in CI that the map is current. Alpha."
 tags: [ikarita, readme]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T02:14:48+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T11:07:26+09:00" }
 ---
 
 # ikarita
@@ -20,42 +20,57 @@ always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.9`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.12`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.8`:
+New since `0.1.0-alpha.11`, for Vue, Svelte and Astro:
 
-- **ikarita now writes into `AGENTS.md`.** Each `ikarita map` and each
-  commit write a short block of rules for agents into `AGENTS.md` at the
-  root, between `<!-- ikarita:start … -->` and `<!-- ikarita:end -->`.
-  It makes `AGENTS.md` when there is none, and never changes a line
-  outside the block. It also writes the block into `CLAUDE.md`, only when
-  that file exists and does not import `AGENTS.md`. To stop it, run
-  `ikarita map --no-agents` or set `IKARITA_NO_AGENTS=1`. See
-  "Descriptions are part of the work".
-- Each commit prints one line for each part that it changes and that has
-  no description, with the comment form of its language. The commit
-  passes.
-- **CI now fails on a changed part with no description.** `ikarita check`
-  with a base commit fails when the change touches a part that has no
-  description. A part that the change does not touch never counts, so old
-  parts with no description never fail. To make it a warning, set
-  `IKARITA_DESCRIPTIONS` to `warn` as a variable of the GitHub repository,
-  or run `ikarita check --descriptions warn`.
-- The CI job file gives the base commit to `ikarita check`. At the
-  upgrade, a CI job file that you did not change gets the new text. A
-  file that you changed keeps its text and gets only the new line
-  `IKARITA_VERSION`: with no base, the rule of the descriptions does not
-  run, and `ikarita check` says why. To get the rule, add the base by
-  hand (see "The first map sets up the repository").
-- The skill for agents tells an agent to write the description of each
-  part that it changes, and how to repair the failure in CI.
-- The legend of the map ends with the line `Version: ikarita <version>`.
-- Each page of the map holds only the code that it can run, so the pages
-  are smaller.
+- **Component files are on the map.** The reader now reads the script
+  blocks of each `.vue`, `.svelte` and `.astro` file: `<script>` and
+  `<script setup>` of Vue, the scripts of Svelte, and the `---` block
+  and the scripts of Astro. Each file is a part with the word
+  `Vue component`, `Svelte component` or `Astro component`, and has its
+  own page. Each line number is the line in the file.
+- **The imports of component files are exact lines.** An import from a
+  component file gives a line, and so does an import of one, for
+  example `import Cart from "./Cart.vue"`. An import with no extension,
+  such as `./Cart`, also finds `Cart.vue` or `Cart/index.vue`, as Vue CLI
+  and Nuxt 2 do.
+- **The aliases of frameworks.** When the `paths` of `tsconfig.json`
+  give no match, these names now find their file: `~/`, `@/`, `~~/` and
+  `@@/` of Nuxt, `$lib` of SvelteKit, and `@/` of Vue CLI (`src/`) and of
+  the Laravel Vite plugin (`resources/js/`). `#imports` of Nuxt and
+  `$app` of SvelteKit are modules of the framework: they give no line
+  and no entry.
+- **The description of a component file** is the comment at the top of
+  its first script block (Astro: the `---` block). A `.vue` or
+  `.svelte` file with no script can have an HTML comment `<!-- … -->` on
+  line 1. A comment directly above a declaration, for example above
+  `interface Props`, describes that declaration and not the file: put an
+  empty line after it, or the tag `@file`. The template view shows the
+  template inside the first script block, and the lines of the hook and
+  of CI say where to write it.
+- **The words `Vue app` and `Svelte app`.** A Vue CLI app or a Laravel
+  app with Vue was a `Node.js program`. It is now a `Vue app`: a website
+  with the static folder `public/`. A Vite app keeps `Vite website`.
+- **The pages of Nuxt.** Each file in the `pages/` folder of a Nuxt app
+  is a page, with its route as the code writes it, for example
+  `/users/_id` (Nuxt 2) or `/users/[id]` (Nuxt 3). The pages of
+  SvelteKit and Astro are now on the page of their file.
+- **Two new entries in "What the map did not look for".** A component
+  that a template uses with no import line has no line to it. For a
+  Nuxt app, or an app with `unplugin-vue-components` or
+  `unplugin-auto-import`, the map also names the components and
+  functions that the framework imports with no import line.
+
+The first `ikarita map` after the update changes the committed map of a
+repository with `.vue`, `.svelte` or `.astro` files, on purpose: each
+component file gets a page and its import lines, Vue, Svelte and Astro
+leave "Languages that the map cannot read", and the pages of SvelteKit
+and Astro move to the page of their file. Commit the new map.
 
 ikarita reads Rust, Go, TypeScript and JavaScript, Wrangler files and
 `vercel.json`, on any host: the catalog has 63 services and database
@@ -64,7 +79,8 @@ hosts of their APIs. These sources are not read yet:
 
 - An address whose host is made at run time, for example from a variable
   or a configuration file. The first page of the map names the file.
-- The routes of Express, Hono, Fastify, Nuxt, Remix and React Router.
+- The routes of Express, Hono, Fastify, Remix and React Router, and the
+  server routes of Nuxt.
 - A job of another scheduler than Wrangler and `vercel.json`, for example
   a cron of a server or a timer in code.
 - The code of another language, for example Python, Ruby or PHP. The map
@@ -79,7 +95,7 @@ ikarita runs on macOS and Linux, on arm64 and x86-64. Windows is not
 supported yet.
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.9
+cargo install ikarita --locked --version 0.1.0-alpha.12
 ```
 
 ikarita needs git 2.31 or later. To read Rust code it also needs `cargo`,
@@ -132,8 +148,8 @@ ikarita skill                   # install the skill again, or in --dir
 Commit `docs/ikarita/` with the code. Do not edit it by hand. In CI, run
 `ikarita check`: it fails when the map is not the map of the code, and,
 after a description template, with the base commit of the change, when
-a part that the change touches has no description. Run `ikarita --help` and `ikarita <command> --help`
-for each option.
+a part that the change touches has no description. Run `ikarita --help`
+and `ikarita <command> --help` for each option.
 
 `ikarita open` writes one page that holds everything in the cache folder
 of the user and opens it in the browser. In a terminal, a small server
@@ -219,8 +235,9 @@ miss and impossible to merge:
   `AGENTS.md` at the root, between `<!-- ikarita:start … -->` and
   `<!-- ikarita:end -->`, and keeps it current: read `docs/ikarita/`
   before you change code, and, after a template, write the description of
-  each file that you change and that has none, in the template. It makes `AGENTS.md` when there is none, and
-  never changes a line outside the block. It writes the block into
+  each file that you change and that has none, in the template. It makes
+  `AGENTS.md` when there is none, and never changes a line outside the
+  block. It writes the block into
   `CLAUDE.md` too, only when that file exists and does not import
   `AGENTS.md` (`@AGENTS.md`). The hook puts the block into the commit
   only when the file has no other change that is not staged. It does
@@ -231,9 +248,9 @@ miss and impossible to merge:
   form of its language:
   `ikarita: no description: src/refunds.rs. Write a //! comment at the top of the file.`
   The commit passes.
-- After a template, `ikarita check` in CI fails on such a part. Only the parts that the
-  change touches count, so a repository with many parts with no
-  description can start at once. To make it a warning, set the variable
+- After a template, `ikarita check` in CI fails on such a part. Only the
+  parts that the change touches count, so a repository with many parts
+  with no description can start at once. To make it a warning, set the variable
   `IKARITA_DESCRIPTIONS` to `warn` in the settings of the GitHub
   repository (Settings, Secrets and variables, Actions, Variables), or run
   `ikarita check --descriptions warn`.
@@ -404,12 +421,6 @@ code files, and the imports between them. It does not find yet:
   auto-imports of Nuxt) has no line to it. The first page of the map says
   so.
 
-The first `ikarita map` after the update to `0.1.0-alpha.12` changes the
-committed map of a repository with `.vue`, `.svelte` or `.astro` files,
-on purpose: each component file gets a page and its import lines, Vue,
-Svelte and Astro leave "Languages that the map cannot read", and the
-pages of SvelteKit and Astro move to the page of their file.
-
 Tests, scripts, configuration files and helpers that only a script uses
 are left out. The card of the app gives their numbers. The map names each
 language that it cannot read, for example `not read: Shell 10 files`.
@@ -428,7 +439,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.9+source`). The first release
+with `+source` (for example `0.1.0-alpha.12+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that
