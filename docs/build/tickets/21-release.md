@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T11:08:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T13:40:00+09:00" }
 ---
 
 ## Question
@@ -178,10 +178,9 @@ warning, and what happens to a CI job file at the upgrade.
 The release `0.1.0-alpha.10` (description templates and `ikarita.toml`,
 D346 to D360 and D391 to D396; the local server of `open` and
 `template` in a terminal; a file comment after the imports, D356 and
-D396; the last line of `map` names the CI job file, D357) is prepared,
-and nothing is published. It adds no crate: the list of
+D396; the last line of `map` names the CI job file, D357) followed on 2026-12-19 (run 50421104684): each job passed, the twelve crates are on crates.io, and its GitHub Release has the same files. The tag is on d2aef9b5, where the workflow `ci` passed for the push of `main` (run 50418388803); the owner approved the environment `release` two times. It adds no crate: the list of
 `.github/release/publish-new-crates.sh` is empty, and the twelve crates
-are the twelve of `0.1.0-alpha.9`, so the job `crates` publishes the
+are the twelve of `0.1.0-alpha.9`, so the job `crates` published the
 twelve with Trusted Publishing. `cargo package --list -p ikarita-view`
 has each file of `files/`, with the new `files/template/template.css`
 and `files/template/template.js` (the template view, which only the
@@ -197,11 +196,10 @@ nothing. The README says both.
 The release `0.1.0-alpha.11` (the Rust gaps of `24a`, D361 to D369: the
 Wrangler file of the Worker that its `main` names, #7; a binding name in
 a string constant, #14; the routes of `worker::Router`, #15; a binary
-part for each program of a crate with a library, #16) is prepared, and
-nothing is published. The branch first takes the release branch of
+part for each program of a crate with a library, #16) followed on 2026-12-19 (run 50431086124): each job passed, the twelve crates are on crates.io, and its GitHub Release has the same files. The tag is on f782b5fc, where the workflow `ci` passed for the push of `main` (run 50428859306); the owner approved the environment `release` two times. The branch first takes the release branch of
 `0.1.0-alpha.10`. It adds no crate: the list of
 `.github/release/publish-new-crates.sh` is empty, and the twelve crates
-are the twelve of `0.1.0-alpha.10`, so the job `crates` publishes the
+are the twelve of `0.1.0-alpha.10`, so the job `crates` published the
 twelve with Trusted Publishing. The new files of `ikarita-reader-rust`
 and `ikarita-core` are all in `src/`, so `cargo package --list` has
 them. `cargo xtask view --check 0.1.0-alpha.11` passes; the views of
@@ -214,10 +212,10 @@ gets new pages and lines at the upgrade. The README says what is new.
 
 The release `0.1.0-alpha.12` (the component files of Vue, Svelte and
 Astro and the pages of Nuxt, issue #12: `25a`, `25b`, D376 to D387 and
-D397 to D399) is prepared, and nothing is published. The branch first
+D397 to D399) followed on 2026-12-19 (run 50435119522): each job passed, the twelve crates are on crates.io, and its GitHub Release has the same files. The tag is on 9008c570, where the workflow `ci` passed for the push of `main` (run 50433401143); the owner approved the environment `release` two times. The branch first
 takes the release branch of `0.1.0-alpha.11`. It adds no crate: the list
 of `.github/release/publish-new-crates.sh` is empty, and the twelve
-crates are the twelve of `0.1.0-alpha.11`, so the job `crates` publishes
+crates are the twelve of `0.1.0-alpha.11`, so the job `crates` published
 the twelve with Trusted Publishing. The new files of
 `ikarita-reader-js` are all in `src/`, so `cargo package --list` has
 them. `cargo xtask view --check 0.1.0-alpha.12` passes; the views of
