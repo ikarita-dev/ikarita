@@ -41,22 +41,18 @@ function levelText(part, ending, width) {
   return lines;
 }
 
-// The facts on the box of a part that is not code. With a package, only
-// the first package, with no version: `package stripe in Gemfile`; the
-// card shows each fact (D438).
+// The facts on the box of a part that is not code: only the first package,
+// with no version (`package stripe in Gemfile`); for a data store with no
+// package only its first fact, so that no text is cut; else each fact, as
+// the hosts of a web address. The card shows each fact (D438).
 function boxFacts(part) {
-  const facts = [];
   const pkg = part.facts.find((fact) => fact.name === 'package');
   if (pkg) {
     const at = pkg.value.lastIndexOf(' in ');
-    const name = pkg.value.split(' ')[0];
-    return ['package ', element('code', null, name), at === -1 ? '' : pkg.value.slice(at)];
+    return ['package ', element('code', null, pkg.value.split(' ')[0]), at === -1 ? '' : pkg.value.slice(at)];
   }
-  storeFacts(part).forEach(([word, value], index) => {
-    if (index > 0) facts.push(' · ');
-    facts.push(`${word} `, element('code', null, value));
-  });
-  return facts;
+  const facts = storeFacts(part).slice(0, part.role === 'data' ? 1 : undefined);
+  return facts.flatMap(([word, value], index) => [index > 0 ? ' · ' : '', `${word} `, element('code', null, value)]);
 }
 
 // The text of an outside box: the kind word on line 1, the label with the

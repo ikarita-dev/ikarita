@@ -264,7 +264,8 @@ programs on the port, there is no line (D441). Example:
 `ruby-rails-node-program`.
 
 The box of a service or a database shows only its first package, with no
-version (`package stripe in Gemfile`); the card shows each fact. A
+version (`package stripe in Gemfile`), and the box of a data store with no
+package only its first fact; the card shows each fact. A
 package has one fact for each manifest: the declaration with its version,
 and no bare fact of a use beside it (D438).
 
