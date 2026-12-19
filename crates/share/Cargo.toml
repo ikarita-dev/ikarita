@@ -8,7 +8,7 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-ikarita-model = { path = "../model", version = "=0.1.0-alpha.9" }
+ikarita-model = { path = "../model", version = "=0.1.0-alpha.11" }
 # The lock (14d, "The libraries of the tool"): only with the feature
 # `lock`, so that the share service, which never reads a snapshot (D83),
 # has no code that could unlock one.

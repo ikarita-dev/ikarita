@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.9 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.11 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>Keep it current: the guide of ikarita</title>
@@ -9,8 +9,8 @@
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.9">
-<script src="/site/site.js?v=0.1.0-alpha.9"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.11">
+<script src="/site/site.js?v=0.1.0-alpha.11"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -66,8 +66,10 @@
 <section aria-labelledby="commit">
 <h2 id="commit"><a href="#commit">At a commit</a></h2>
 <p>Change the code and commit it as always. The hook writes the map and adds it to the same commit. It never stops a commit.</p>
-<p>When the commit changes a part that has no description, the hook names it, with the comment form of its language:</p>
-<pre class="g-out"><code>ikarita: no description: crate shop-notify (crates/shop-notify/src/lib.rs): write a //! comment at the top of the file, or a description in its Cargo.toml.</code></pre>
+<p>When the commit changes a part that has no description, the hook counts it. Before a description template, it only names the command that chooses one:</p>
+<pre class="g-out"><code>ikarita: 1 changed part has no description. To let agents write it, run: ikarita template</code></pre>
+<p>After a template (<code>ikarita template</code>, <a href="/guide/use-it-with-your-agent#describe">Ask for the missing descriptions</a>), the hook names each file, with the comment form of its language:</p>
+<pre class="g-out"><code>ikarita: no description: crates/shop-notify/src/lib.rs. Write a //! comment at the top of the file, or a description in its Cargo.toml.</code></pre>
 <p>Write the description in the next commit, or CI fails.</p>
 <p>Each other clone gets the hooks at its first <code>ikarita map</code>, <code>check</code> or <code>open</code>.</p>
 </section>
@@ -82,14 +84,15 @@
 different docs/ikarita/crate/shop-notify.md
 The map in docs/ikarita/ is not the map of the code: 2 different, 0 missing, 0 extra, 0 foreign.
 Run "ikarita map" and commit the result.</code></pre>
-<p>The exit code is 0 when the map is current, 1 when it is not or a changed part has no description, and 2 when the check could not run.</p>
+<p>The exit code is 0 when the map is current, 1 when it is not or, after a description template, a changed part has no description, and 2 when the check could not run.</p>
 </section>
 <section aria-labelledby="ci">
 <h2 id="ci"><a href="#ci">In CI</a></h2>
 <p>The first map writes <code>.github/workflows/ikarita.yml</code>. This job runs <code>ikarita check</code> at each push and pull request. For another CI, install ikarita in the job and run the same command.</p>
-<p>The job gives the check the commit before the change. The check then also fails when a part that the change touches has no description:</p>
-<pre class="g-out"><code>1 changed part has no description in the code (the change since d5fa2c4):
-  crate shop-notify (crates/shop-notify/src/lib.rs): write a //! comment at the top of the file, or a description in its Cargo.toml.</code></pre>
+<p>The job gives the check the commit before the change. Before a description template, a part that the change touches and that has no description gives only a warning:</p>
+<pre class="g-out"><code>warning: 1 changed part has no description. To let agents write it, run: ikarita template</code></pre>
+<p>After a template, the check fails on it:</p>
+<pre class="g-out"><code>error: no description: crates/shop-notify/src/lib.rs. Write a //! comment at the top of the file, or a description in its Cargo.toml.</code></pre>
 <p>Only the parts that the change touches count. An old part with no description never fails, so you can start at once. To make this a warning, set the variable <code>IKARITA_DESCRIPTIONS</code> to <code>warn</code> in the settings of the GitHub repository (Settings, Secrets and variables, Actions, Variables), or run <code>ikarita check <span class="nw">--descriptions warn</span></code>.</p>
 <p>At a new version of ikarita, a job file that you did not change gets the new text. A job file that you changed gets only the new version, so it gives no base commit, and the check of the descriptions does not run. The <a href="https://github.com/ikarita-dev/ikarita#the-first-map-sets-up-the-repository">README</a> says how to add the base.</p>
 </section>
