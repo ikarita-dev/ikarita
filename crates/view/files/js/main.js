@@ -22,9 +22,6 @@ function startGround() {
 
 function startMap(data) {
   const byId = (id) => document.getElementById(id);
-  // An App in the root folder has the label `.`: the map data never holds
-  // the name of the repository (02a), so the page shows it (D427).
-  for (const part of data.now.parts) if (part.role === 'app' && part.label === '.') part.label = data.repository;
   // The folders as parts of the page (20a), with the role `folder`; the
   // tree keeps the parts of the map data (12d).
   const held = new Map(data.folders.flatMap((folder) => folder.items.map((item) => [item, folder.name])));

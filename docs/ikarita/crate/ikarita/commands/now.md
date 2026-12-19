@@ -34,7 +34,7 @@ None.
 - [module `ikarita::proposed`](../proposed.md) · approximate · `use` line · [`src/commands/now.rs:16`](../../../../../src/commands/now.rs#L16)
 - [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/commands/now.rs:17`](../../../../../src/commands/now.rs#L17)
 - [module `ikarita::settings`](../settings.md) · approximate · `use` line, path in the code · [`src/commands/now.rs:18`](../../../../../src/commands/now.rs#L18)
-- [module `ikarita::snapshot`](../snapshot.md) · approximate · `use` line, path in the code · [`src/commands/now.rs:19`](../../../../../src/commands/now.rs#L19)
+- [module `ikarita::snapshot`](../snapshot.md) · approximate · `use` line, path in the code · [`src/commands/now.rs:20`](../../../../../src/commands/now.rs#L20)
 
 ## Used by
 

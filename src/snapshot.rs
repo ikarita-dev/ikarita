@@ -41,6 +41,17 @@ impl Mode {
     }
 }
 
+/// Gives each App in the root folder with the label `.` the name of the
+/// repository, for the page only (D427): the map data never holds the name
+/// of the repository (02a, "Sameness").
+pub fn name_root_apps(map: &mut Map, repository: &str) {
+    for part in &mut map.parts {
+        if part.role == Role::App && part.label == "." {
+            repository.clone_into(&mut part.label);
+        }
+    }
+}
+
 /// `Commit { id }` (14a).
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 pub struct Commit {
@@ -266,4 +277,27 @@ pub fn snapshot_json(header: &Header, now: &Map, views: &Views) -> String {
     let mut text = serde_json::to_string(&document).expect("the snapshot always serializes");
     text.push('\n');
     text
+}
+
+#[cfg(test)]
+mod tests {
+    use ikarita_model::Map;
+
+    use super::name_root_apps;
+
+    #[test]
+    fn the_page_shows_the_name_of_the_repository_for_an_app_in_the_root_folder() {
+        let text = include_str!("../testdata/examples/ruby-rails-esbuild/expected/map.json");
+        let mut map = Map::from_json(text).expect("a map");
+        name_root_apps(&mut map, "phone-desk");
+        let label = |name: &str| {
+            map.parts
+                .iter()
+                .find(|part| part.name.as_str() == name)
+                .map(|part| part.label.clone())
+        };
+        assert_eq!(label("ruby-app:.").as_deref(), Some("phone-desk"));
+        // A folder keeps its label.
+        assert_eq!(label("ruby-folder:app").as_deref(), Some("app"));
+    }
 }

@@ -50,7 +50,7 @@ None.
 - [module `ikarita::sharing`](sharing.md) · approximate · 14 relations of parts inside · [`src/commands/open.rs:20`](../../../../src/commands/open.rs#L20)
 - [module `ikarita::shown`](shown.md) · approximate · 6 relations of parts inside · [`src/commands/hooks.rs:20`](../../../../src/commands/hooks.rs#L20)
 - [module `ikarita::skill`](skill.md) · approximate · 8 relations of parts inside · [`src/commands/first_map.rs:20`](../../../../src/commands/first_map.rs#L20)
-- [module `ikarita::snapshot`](snapshot.md) · approximate · 6 relations of parts inside · [`src/commands/now.rs:19`](../../../../src/commands/now.rs#L19)
+- [module `ikarita::snapshot`](snapshot.md) · approximate · 6 relations of parts inside · [`src/commands/now.rs:20`](../../../../src/commands/now.rs#L20)
 - [module `ikarita::version`](version.md) · approximate · `use` line, and 4 relations of parts inside · [`src/commands.rs:32`](../../../../src/commands.rs#L32)
 - [module `ikarita::write`](write.md) · approximate · 2 relations of parts inside · [`src/commands/map.rs:28`](../../../../src/commands/map.rs#L28)
 
