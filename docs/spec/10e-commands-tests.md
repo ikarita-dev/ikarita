@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: tests"
 description: "Specifies the tests of the commands of ikarita: each command, each message, the help texts, the JSON documents, map, check, open, skill, the streams, the signals, the hooks, and the text of the skill."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T00:53:21+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T21:05:30+09:00" }
 ---
 
 This file is the fifth file on the commands. It gives the tests of the
@@ -79,7 +79,9 @@ folder, and deletes the folder at the end.
    replace a read-only page), `docs/ikarita/` keeps its bytes and no
    temporary file stays. `SIGTERM` at 100 random moments of `map` on
    `example-fleet`: the folder is the old map or the new map, and no
-   temporary file stays. `SIGTERM` while a fake `cargo` sleeps: the tool
+   temporary file stays. The runs use four copies of the example at the
+   same time; a moment is at most two times the shortest full map, and a
+   run that ends before its moment gets no signal. `SIGTERM` while a fake `cargo` sleeps: the tool
    exits 143, and the fake `cargo` stops.
 7. **check.** Exit 0 on a fresh map; exit 1 for each group and for "no
    map yet"; exit 2 for a reader error, for `tool-older` and for
