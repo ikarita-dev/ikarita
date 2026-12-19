@@ -12,13 +12,13 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 
 # The new crates of this version, after the crate that they need at the
-# same version, in the order of their dependencies. 0.1.0-alpha.13, the
-# release of the Ruby reader (27a), adds `ikarita-reader-ruby`, which needs
-# `ikarita-model`; the job `crates` then skips these two and publishes the
-# other eleven with Trusted Publishing. 0.1.0-alpha.6 to 0.1.0-alpha.12
-# added no crate (an empty list), and 0.1.0-alpha.5 listed
-# "ikarita-model ikarita-jsonc ikarita-reader-js" here.
-crates="ikarita-model ikarita-reader-ruby"
+# same version, in the order of their dependencies. 0.1.0-alpha.15 adds
+# no crate (nor did 0.1.0-alpha.14), so the list is empty and the job
+# `crates` publishes all thirteen with Trusted Publishing. 0.1.0-alpha.13
+# listed "ikarita-model ikarita-reader-ruby" here, 0.1.0-alpha.6 to
+# 0.1.0-alpha.12 had an empty list, and 0.1.0-alpha.5 listed
+# "ikarita-model ikarita-jsonc ikarita-reader-js".
+crates=""
 
 mode=${1:-}
 if [ $# -gt 1 ] || { [ -n "$mode" ] && [ "$mode" != --publish ]; }; then
