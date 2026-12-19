@@ -4,7 +4,8 @@
 //! time of the tests of D318. The goal of D387 (at most 1 second for the
 //! release build) is measured on the computer of the measures of 19a.
 
-use super::harness::TestRepo;
+use crate::harness::TestRepo;
+use crate::{alone, map_in_time};
 
 /// The extension, the template and the script of the file `n`, which
 /// imports the next file.
@@ -35,6 +36,7 @@ fn component(n: usize) -> (String, String) {
 
 #[test]
 fn a_thousand_component_files_have_their_map_in_time() {
+    let _alone = alone();
     let repo = TestRepo::new();
     repo.write(
         "package.json",
@@ -45,11 +47,7 @@ fn a_thousand_component_files_have_their_map_in_time() {
         repo.write(&path, &text);
     }
     repo.commit_all();
-    let start = std::time::Instant::now();
-    let ran = repo.run(&["map", "--json", "--dry-run"]);
-    let time = start.elapsed();
-    assert_eq!(ran.code, Some(0), "{}", ran.stderr);
-    assert!(time.as_secs() < 30, "the map took {time:?}");
+    let ran = map_in_time(&repo, "components");
     let parts = ran.stdout.matches("\"kind\": \"js-file\"").count()
         + ran.stdout.matches("\"kind\":\"js-file\"").count();
     assert_eq!(parts, 1_000, "each component file is a part");

@@ -4,7 +4,7 @@ title: "ikarita spec 25b — component files: the words Vue app and Svelte app, 
 description: "What 0.1.0-alpha.12 adds after the component files of 25a: the words Vue app and Svelte app, the pages of Nuxt 2, 3 and 4 with their route paths, what stays out, the data and the committed map, the example repositories, the tests, the order of work, size and speed, the open questions with the answers of the lead, and the proposed decision rows D376 to D387. The second of two files on 0.1.0-alpha.12."
 tags: [ikarita, spec, alpha-12]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T07:17:16+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-20T01:49:01+09:00" }
 ---
 
 This file is the second of two files on `0.1.0-alpha.12`.
@@ -226,7 +226,8 @@ speed fixture (below).
 - **Speed** (D387): a generated tree of 1 000 component files of 5 KB
   (one third each of `.vue`, `.svelte` and `.astro`; a template of 3 KB
   and a script of 2 KB each): `ikarita map` in at most 1 second, on the
-  computer of the measures of 19a.
+  computer of the measures of 19a. The test runs alone, in the test
+  binary of the speed tests (16b, "The speed tests", D495).
 
 # The order of work
 
