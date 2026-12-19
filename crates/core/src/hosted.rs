@@ -12,7 +12,7 @@
 
 use std::collections::{HashMap, HashSet};
 
-use ikarita_model::{Facts, PartFact, StableName, UsesTarget};
+use ikarita_model::{Facts, LeftOutReason, PartFact, StableName, UsesTarget};
 
 use crate::run::ReaderFacts;
 
@@ -73,6 +73,9 @@ fn nest_inside(all: &mut [ReaderFacts]) {
             }
         }
     }
+    // The files that each moved App left out count for its host (02a: only
+    // an App has them).
+    let mut left: Vec<(usize, StableName, Vec<(LeftOutReason, u32)>)> = Vec::new();
     for (at, facts) in all.iter_mut().enumerate() {
         let inside = std::mem::take(&mut facts.facts.inside);
         for part in facts.facts.parts.iter_mut() {
@@ -80,7 +83,7 @@ fn nest_inside(all: &mut [ReaderFacts]) {
                 continue;
             }
             let own = folder(part).unwrap_or_default().to_owned();
-            if let Some((_, host, _)) = hosts
+            if let Some((reader, host, _)) = hosts
                 .iter()
                 .find(|(reader, _, found)| *reader != at && *found == own)
             {
@@ -88,7 +91,19 @@ fn nest_inside(all: &mut [ReaderFacts]) {
                 // A part inside an App has the role `inside` (02a); it keeps
                 // its kind and its word.
                 part.role = ikarita_model::Role::Inside;
+                left.push((*reader, host.clone(), std::mem::take(&mut part.left_out)));
             }
+        }
+    }
+    for (reader, host, counts) in left {
+        if let Some(into) = all[reader].facts.parts.iter_mut().find(|p| p.name == host) {
+            for (reason, count) in counts {
+                match into.left_out.iter_mut().find(|(own, _)| *own == reason) {
+                    Some((_, total)) => *total += count,
+                    None => into.left_out.push((reason, count)),
+                }
+            }
+            into.left_out.sort();
         }
     }
 }
