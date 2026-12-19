@@ -1,6 +1,5 @@
-/* The drawing of a level (12b, 20b): the shapes of the boxes, their text,
-   the frame with its head, the path row, and the lines. A size here is a
-   point of the picture, which the page scales. */
+/* The drawing of a level (12b, 20b). A size here is a point of the
+   picture, which the page scales. */
 .box { cursor: pointer; outline: none; }
 .shape { fill: var(--box); stroke: var(--box-line); stroke-width: 1; }
 .shape-extra { fill: none; stroke: var(--box-line); stroke-width: 1; }
@@ -50,13 +49,6 @@
   overflow: hidden;
   white-space: nowrap;
 }
-.kind {
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: var(--quiet);
-}
 .role-sign { flex-shrink: 0; fill: none; stroke: var(--quiet); stroke-width: 1.2; }
 .chip {
   flex-shrink: 0;
@@ -81,8 +73,8 @@
 }
 .outside .label { font-size: 12.5px; min-width: 0; }
 .outside .l2 { display: flex; align-items: center; gap: 6px; margin-top: 1px; }
-/* A long label has two lines, and the description one (D432). */
-/* Tighter lines, and the one line of the description never shrinks. */
+/* A long label has two tighter lines, and the description one that never
+   shrinks (D432). */
 .label.wraps { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; white-space: normal; overflow-wrap: anywhere; line-height: 1.2; }
 .label.wraps + .summary { flex-shrink: 0; -webkit-line-clamp: 1; line-clamp: 1; }
 .summary {

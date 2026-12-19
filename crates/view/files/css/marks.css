@@ -21,10 +21,9 @@
 .box.marked.selected .shape, .box.marked.selected .shape-extra { stroke: var(--text); stroke-width: 2.4; }
 .box.marked .kind, .box.marked .chip.outside-word { color: var(--soft); }
 .box.m-removed .label { text-decoration: line-through; text-decoration-thickness: 1.5px; }
-/* The words of a mark (12c) are inside the box, where no line goes: the
-   word of the mark is the first item of line 1, and the kind word and the
-   chips after it show only when they fit whole; the word "description not
-   updated" is a line under a description of one line. */
+/* The words of a mark are inside the box, where no line goes (12c): first
+   on line 1, where the kind word and the chips show only when they fit
+   whole; "description not updated" under a description of one line. */
 .mark-word, .stale-word {
   flex-shrink: 0;
   max-width: 100%;

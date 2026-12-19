@@ -1,6 +1,5 @@
 /* The view tabs, the summary of the change view and the sentence of the
-   impact view in the note, the button `Legend` and the legend panel (12a,
-   12c). */
+   impact view, the button `Legend` and the legend panel (12a, 12c). */
 .views button[aria-selected="true"] { background: var(--accent-fill); color: var(--bg); }
 
 .note .tallies { display: inline-flex; gap: 6px; margin-right: 10px; }
@@ -29,17 +28,8 @@
   max-height: calc(100% - 60px);
   overflow-y: auto;
   padding: 14px 16px;
-  background: var(--raise);
-  border: 1px solid var(--text);
 }
-.legend-heading {
-  margin: 0 0 8px;
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--quiet);
-}
+.legend-heading { margin: 0 0 8px; }
 .legend-entries { margin: 0; padding: 0; list-style: none; }
 .legend-entries li {
   display: grid;

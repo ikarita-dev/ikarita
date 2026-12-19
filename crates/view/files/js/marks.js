@@ -11,8 +11,8 @@ const CHANGE_MARKS = {
 const CHANGED_INSIDE = '~ changed inside';
 const NOT_UPDATED = 'description not updated';
 
-// The summary of the change view: the key of `counts`, the class, the sign
-// and the word of each count, in their order (12c, "The change view").
+// The counts of the change view: the key of `counts`, the class, the sign
+// and the word (12c, "The change view").
 const SUMMARY = [
   ['new', 'm-new', '+', 'new'],
   ['changed', 'm-changed', '~', 'changed'],
@@ -24,8 +24,7 @@ const SUMMARY = [
 const USED_BY = '▲ used by';
 const USES = '▼ uses';
 
-// The change data in maps: the change of a part, the change of a level,
-// and the removed parts. Null with no change data.
+// Null with no change data.
 function readChange(data) {
   if (!data.change) return null;
   const parts = new Map(data.change.parts.map((item) => [item.part, item]));
@@ -37,7 +36,7 @@ function readChange(data) {
   };
 }
 
-// The mark of a part on a level, as { cls, word, stale }, or null.
+// { cls, word, stale }, or null.
 function changeMark(change, levelChange, name) {
   const box = levelChange ? levelChange.boxes.find((item) => item.part === name) : null;
   if (!box || !CHANGE_MARKS[box.mark]) return null;
@@ -49,7 +48,7 @@ function changeMark(change, levelChange, name) {
   return mark;
 }
 
-// The level on which the open part is a box: of its parent, else up to
+// The level where the open part is a box: of its parent, else up to
 // level 1 (12c).
 function levelAbove(name, parts, levels) {
   const self = parts.get(name);
@@ -63,8 +62,8 @@ function levelAbove(name, parts, levels) {
   }
 }
 
-// The marks of the change view on one level: { boxes, lines, open }, with
-// the boxes and the lines by key, and the mark of the box of the open part.
+// The marks of the change view on one level, with the mark of the box of
+// the open part.
 function changeMarks(change, level, parts, levels) {
   const boxes = new Map();
   const lines = new Map();
@@ -85,7 +84,7 @@ function changeMarks(change, level, parts, levels) {
 }
 
 // The depth of each part that the lines reach from the seeds, forward
-// (uses) or against the lines (used by); the seeds are taken out (07d).
+// (uses) or back (used by); without the seeds (07d).
 function walkFrom(seeds, lines, forward) {
   const depth = new Map(seeds.map((name) => [name, 0]));
   let front = seeds;
@@ -105,8 +104,8 @@ function walkFrom(seeds, lines, forward) {
   return depth;
 }
 
-// The marks of the impact view on one level (07d): { seeds, boxes, lines,
-// usedBy, uses }, or null; a mark is { uses, direct } (12c).
+// The marks of the impact view on one level (07d), or null; a mark is
+// { uses, direct } (12c).
 function impactMarks(level, selected) {
   const places = level.places;
   const now = places.boxes.filter((place) => !place.changeOnly);
@@ -153,27 +152,22 @@ function impactWord(mark) {
 // `uncommitted` of the snapshot (14a).
 function comparedWords(compared, uncommitted) {
   const short = compared.commit ? compared.commit.slice(0, 7) : '';
-  let words;
-  if (compared.case === 'look') {
-    words = `Compared with ${short}, your last look on ${(compared.time || '').slice(0, 10)}.`;
-  } else if (compared.case === 'parent') {
-    words = `Compared with ${short}, the parent of HEAD. No earlier look at an older commit of this branch.`;
-  } else if (compared.case === 'since') {
-    words = `Compared with ${short} (--since ${compared.since}).`;
-  } else if (compared.case === 'first-commit') {
-    return 'Nothing to compare: HEAD is the first commit.';
-  } else if (compared.case === 'shallow') {
-    return 'Nothing to compare: the parent of HEAD is not in this clone (a shallow clone).';
-  } else if (compared.case === 'no-commit') {
-    return 'Nothing to compare: the repository has no commit yet.';
-  } else {
-    return `No change to show: the map of ${short} could not be made. ${compared.message || ''}`.trim();
-  }
-  if (uncommitted) words += ' The map of now includes changes that are not committed.';
-  return words;
+  const nothing = {
+    'first-commit': 'Nothing to compare: HEAD is the first commit.',
+    shallow: 'Nothing to compare: the parent of HEAD is not in this clone (a shallow clone).',
+    'no-commit': 'Nothing to compare: the repository has no commit yet.',
+  }[compared.case];
+  if (nothing) return nothing;
+  const words = {
+    look: `Compared with ${short}, your last look on ${(compared.time || '').slice(0, 10)}.`,
+    parent: `Compared with ${short}, the parent of HEAD. No earlier look at an older commit of this branch.`,
+    since: `Compared with ${short} (--since ${compared.since}).`,
+  }[compared.case];
+  if (!words) return `No change to show: the map of ${short} could not be made. ${compared.message || ''}`.trim();
+  return uncommitted ? words + ' The map of now includes changes that are not committed.' : words;
 }
 
-// The tooltip of the words: the full commit and the time of the case.
+// The tooltip: the full commit and the time.
 function comparedTitle(compared) {
   if (!compared.commit) return '';
   return compared.time ? `${compared.commit} · ${compared.time}` : compared.commit;

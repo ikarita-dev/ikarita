@@ -1,9 +1,8 @@
 // The motion between two views (12b, "The motion"; issue #6, D292): the
-// boxes, the frame, the lines and the viewBox go from their places in the
-// last view to the places of the new view in 0.2 s, ease-out. The tool
-// calculated both places (D91). A route that changes goes through the
-// forms between its old and its new points, so a line never leaves its
-// boxes. A box or a line that only the new view has comes in during the
+// boxes, the frame, the lines and the viewBox go to the places of the new
+// view in 0.2 s, ease-out; the tool calculated both (D91). A changed
+// route goes through the forms between its old and new points, so a line
+// never leaves its boxes. What only the new view has comes in during the
 // second half. With `prefers-reduced-motion: reduce`, all jump.
 
 const MOTION_MS = 200;
@@ -20,7 +19,7 @@ function fade(node, p, opacity) {
   else node.removeAttribute('style');
 }
 
-// The points along the route `d`, measured on the path of the line.
+// The points along `d`, measured on the path of the line.
 function samplesOf(path, d) {
   path.setAttribute('d', d);
   const length = path.getTotalLength();
@@ -40,8 +39,8 @@ function motionBefore(svg) {
   return { boxes, lines, frame: frame && frame.getAttribute('height'), view: svg.getAttribute('viewBox') };
 }
 
-// The steps of the motion: each sets its attributes at the time p (0 to
-// 1) and the eased time e; at p = 1 each element is as the view drew it.
+// Each step sets its attributes at the time p (0 to 1) and the eased time
+// e; at p = 1 each element is as the view drew it.
 function motionSteps(svg, before) {
   const steps = [];
   const comeIn = (nodes) => steps.push((p) => {
@@ -98,7 +97,6 @@ function motionSteps(svg, before) {
   return steps;
 }
 
-// The motion from the drawing `before` to the drawing of now.
 function motionAfter(svg, before) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const run = motionRun;

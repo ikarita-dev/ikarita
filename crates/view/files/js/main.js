@@ -9,11 +9,7 @@ function startGround() {
   for (const button of buttons) {
     button.addEventListener('click', () => {
       root.dataset.ground = button.dataset.ground;
-      try {
-        localStorage.setItem('{{NAME}}.ground', button.dataset.ground);
-      } catch (error) {
-        // A private window: the choice is not kept.
-      }
+      keep('{{NAME}}.ground', button.dataset.ground);
       show();
     });
   }
@@ -21,8 +17,7 @@ function startGround() {
 }
 
 function startMap(data) {
-  const byId = (id) => document.getElementById(id);
-  // The folders as parts of the page (20a), with the role `folder`; the
+  // The folders are parts of the page with the role `folder` (20a); the
   // tree keeps the parts of the map data (12d).
   const held = new Map(data.folders.flatMap((folder) => folder.items.map((item) => [item, folder.name])));
   for (const level of data.levels) {
@@ -54,7 +49,7 @@ function startMap(data) {
   let clicked = null;
 
   const levelOf = (open) => levels.get(open === null ? '' : open);
-  // The level of now of a removed part, and its highest removed ancestor, whose box is there (12f).
+  // A removed part shows at the box of its highest removed ancestor (12f).
   function removedPlace(name) {
     let part = removed.get(name);
     while (removed.has(part.parent)) part = removed.get(part.parent);
@@ -95,8 +90,8 @@ function startMap(data) {
   const focusBox = (name) => boxesOf(svg, name).slice(0, 1).forEach((box) => box.focus());
   const select = (name) => go({ ...state, sel: name });
   const through = (name) => onlyFolder(name, levels, parts, state.view === 'change');
-  // Opens a part. A click on a box goes through each folder that is the
-  // only content (D243); a step of the path shows `exact`ly that part.
+  // A click on a box goes through each folder that is the only content
+  // (D243); a step of the path opens `exact`ly that part.
   function openLevel(name, keyboard, exact) {
     if (!levelOf(name)) return;
     let open = name;
@@ -104,8 +99,8 @@ function startMap(data) {
     go({ ...state, open, sel: null }, { clicked: name });
     if (keyboard) focusBox(open);
   }
-  // The box that Escape goes back to: the one that the person clicked,
-  // else the highest one that a click goes through to the open part.
+  // Escape goes back to the clicked box, else to the highest box that a
+  // click goes through to the open part.
   function boxAbove() {
     if (clicked !== null) return clicked;
     let box = state.open;
@@ -113,7 +108,7 @@ function startMap(data) {
     while (parent() !== null && parent() !== data.homeOpen && through(parent()) === box) box = parent();
     return box;
   }
-  // Shows a part: the level that it is on, with the part selected (12d).
+  // The level of a part, with the part selected (12d).
   function showPart(name) {
     if (name === state.open) select(name);
     else if (removed.has(name)) go({ ...state, open: removedPlace(name).open, sel: removedPlace(name).box });
@@ -135,8 +130,8 @@ function startMap(data) {
     // True after a template is chosen (23a).
     get templated() { return Boolean(data.descriptions && data.descriptions.template); },
   };
-  // The template view comes from the local server, next to the page
-  // (`template.js`, 23b, D391); a page with no server has none (D392).
+  // Only the local server gives the template view (`template.js`, 23b,
+  // D391, D392).
   const served = globalThis.{{NAME}}Templates;
   const templates = world.template = served && data.served
     ? served({ element, levelText }, data, stage, showPart, () => {
@@ -175,12 +170,11 @@ function startMap(data) {
     if (hovered !== null) lightPart(svg, hovered, true);
   }
 
-  // The line of facts of the open level, with the button of the template.
   function drawFacts() {
     showFacts(byId('facts'), levelOf(state.open), [templates.bar(), legendButton], data.now.notRead || []);
   }
 
-  // The move that shows the selected box left of the small card (12b, "Showing a box").
+  // The selected box shows left of the small card (12b, "Showing a box").
   function showSelectedBox() {
     const box = state.sel === null || card.isLarge() ? null : boxesOf(svg, state.sel)[0];
     if (box) revealBox(stage, box, camera, card.room());
@@ -197,8 +191,8 @@ function startMap(data) {
     else if (!large) showSelectedBox();
   }
 
-  // Each change of the position; `how` is { notices, replace (the same
-  // entry of the history), first (the start) }.
+  // Each change of the position. `how`: { notices, replace (the same entry
+  // of the history), first (the start) }.
   function go(next, how = {}) {
     const level = next.open !== state.open || how.first;
     const view = next.view !== state.view;
@@ -216,16 +210,16 @@ function startMap(data) {
     showPath(byId('path'), data, parts, state.open, pathActions, level && !how.first);
     card.show(state.sel === null ? null : drawn.get(state.sel), removed.has(state.sel), boxesOf(svg, state.sel)[0], world);
     if (level && !how.first) byId('live').textContent = levelWords(data, parts, levelOf(state.open), state.open);
-    // A new view, and a card that opens or closes, fit again while the
-    // picture is at its automatic fit (12b, "The fit"; D171, D326).
+    // At the automatic fit, a new view and a card that opens or closes fit
+    // again (12b, "The fit"; D171, D326).
     if (level || (view && camera.isAutomatic()) || camera.roomChanged()) fit();
     else if (chosen) showSelectedBox();
     writeAddress(canonical(state, data.homeOpen), !how.replace && (level || view));
     if (view && !level) motionAfter(svg, before);
   }
 
-  // The start, Back and Forward, and a new text after `#`: the position of
-  // the address, else `start` (12f, "Home and the start").
+  // The start, Back, Forward and a new text after `#`: the position of the
+  // address, else `start` (12f, "Home and the start").
   function readAddress(first) {
     const text = addressText();
     // The second event of one move, after the page wrote the address.
@@ -272,9 +266,7 @@ function startMap(data) {
       if (on && event.type === 'focusin' && box.matches(':focus-visible')) revealBox(stage, box, camera, card.room());
     }
   };
-  for (const [type, on] of [['mouseover', true], ['mouseout', false], ['focusin', true], ['focusout', false]]) {
-    svg.addEventListener(type, light(on));
-  }
+  onHover(svg, light);
   followDrag(svg, camera, () => select(null));
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !event.defaultPrevented) escape();
@@ -286,7 +278,7 @@ function startMap(data) {
   byId('smaller').addEventListener('click', () => camera.scaleAtCentre(0.8));
   byId('larger').addEventListener('click', () => camera.scaleAtCentre(1.25));
   byId('fit').addEventListener('click', fit);
-  // A new window size fits again at the automatic fit; else the scale and the place stay (D171).
+  // A new window size fits again only at the automatic fit (D171).
   window.addEventListener('resize', () => {
     if (camera.isAutomatic() || pendingFit) fit();
   });
@@ -296,8 +288,7 @@ function startMap(data) {
 
   startTabs((view) => go({ ...state, view }));
   startPartsButton(byId('parts'), byId('main'), byId('aside'), fit);
-  // A local page shares to its service (`sendshare.js`); the other pages
-  // copy the link (`copy.js`). Each page holds one of the two (D335).
+  // `sendshare.js` in a local page, else `copy.js` (D335).
   startShare(byId('share'), byId('tip'), () => canonical(state, data.homeOpen), data.mode);
   svg.hidden = false;
   byId('size').hidden = false;
@@ -306,6 +297,6 @@ function startMap(data) {
 }
 
 startGround();
-// The start of a page of the tool (`start.js`) or of the view of the
-// share service (`shared.js`): each page holds one of the two (D335).
+// `start.js` in a page of the tool, `shared.js` in the view of the share
+// service (D335).
 startPage();

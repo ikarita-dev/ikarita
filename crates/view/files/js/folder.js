@@ -1,28 +1,18 @@
 // The folder box and the section `Inside` of its card (20b, D255). The
 // page gives a folder the role `folder`; it has no description (D52).
 
-// The inside counts of a folder with a mark in the change view (20a): each
-// count that is not 0, with its sign and its colour.
+// The counts of a folder in the change view (20a): each one that is not
+// 0, with its sign and its colour.
 function insideCounts(counts) {
   return SUMMARY.slice(0, 3).filter(([key]) => counts[key] > 0)
     .map(([key, cls, sign, word]) => [element('span', cls, `${sign}${counts[key]} ${word}`), ' · ']);
 }
 
-// One folder box. `look` is { insideCount, open, items (the labels of its
-// items), counts (the inside counts, or null) }.
+// `look` is { insideCount, open, items (the labels), counts (or null) }.
 function folderGroup(place, part, look) {
   const { width: w } = place;
   const label = `folder ${part.label}, ${look.insideCount} inside`;
-  return svgElement('g', {
-    class: 'box folder',
-    transform: `translate(${place.x} ${place.y})`,
-    role: 'button',
-    tabindex: 0,
-    'aria-pressed': 'false',
-    'aria-label': label,
-    'data-label': label,
-    'data-part': part.name,
-  }, [
+  return svgElement('g', boxAttributes(place, 'box folder', label, part.name), [
     svgElement('path', { class: 'shape', d: roundedRectangle(w, place.height, 2.5) }),
     svgElement('path', { class: 'shape-extra', d: `M0 10H${0.36 * w}L${0.36 * w + 10} 0` }),
     placedText(place, '', [
@@ -36,8 +26,8 @@ function folderGroup(place, part, look) {
   ]);
 }
 
-// `Inside` of the card of a folder: each item as a link, by label, and the
-// number of relations between the parts inside.
+// `Inside` of a folder: each item as a link, by label, and the relations
+// between them.
 function insideSection(part, world) {
   const items = part.folder.items.map((name) => world.parts.get(name)).sort((a, b) => codeOrder(a.label, b.label));
   const count = part.folder.relations;

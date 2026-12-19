@@ -1,5 +1,5 @@
-/* The main area: the aside and the stage, with what lies over the
-   picture (12a, "The three areas", "The line of facts", "The size of the picture", "The page of an error"). */
+/* The aside and the stage, with what lies over the picture (12a, "The
+   three areas", "The line of facts", "The size of the picture"). */
 .main {
   flex: 1;
   min-height: 0;
@@ -14,14 +14,7 @@
   background: var(--chrome);
   border-right: 1px solid var(--line);
 }
-.aside-label {
-  margin: 2px 14px 6px;
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--quiet);
-}
+.aside-label { margin: 2px 14px 6px; }
 
 .stage {
   position: relative;
@@ -42,8 +35,7 @@
 }
 .map.moving { cursor: grabbing; }
 /* The map in a frame that takes the wheel (12b, "The map in a frame";
-   D170): a border of 2 px in the accent colour inside the stage, over
-   each thing on it, that takes no pointer. */
+   D170): a border inside the stage that takes no pointer. */
 .stage.active::after {
   content: "";
   position: absolute;

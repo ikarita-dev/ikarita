@@ -29,7 +29,14 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
   color: var(--soft);
   cursor: pointer;
 }
-.tool:hover, .tool[aria-pressed="true"] { border-color: var(--quiet); background: var(--panel-3); color: var(--text); }
+.tool:hover, .tool[aria-pressed="true"], .card-size:hover, .card-button:hover, .crumb:hover { border-color: var(--quiet); background: var(--panel-3); color: var(--text); }
+
+/* The small heading of an area, and the kind word of a part. */
+.aside-label, .legend-heading, .card-heading { font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--quiet); }
+.kind, .link-kind, .crumb-kind { font-size: 9.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: var(--quiet); }
+
+/* A panel over the page: the card, the legend and the tip. */
+.card, .legend, .tip { background: var(--raise); border: 1px solid var(--text); }
 
 /* A segment: one border around its buttons. */
 .segment {

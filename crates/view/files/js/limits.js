@@ -1,14 +1,14 @@
 // The limits of the map on the card (12e, "Not looked for here"; D186).
 
-// The folder that a code part holds ('' is the root), or null (12d):
-// `a/b` for the module `a/b.rs` or `a/b/mod.rs`.
+// The folder of a code part ('' is the root), or null (12d): `a/b` for
+// the module `a/b.rs` or `a/b/mod.rs`.
 function heldFolder(part) {
   if (part.role === 'app' || isFolderPart(part)) return partFolder(part).join('/');
   return part.code.line === null ? part.code.path.replace(/(\/mod)?\.rs$/, '') : null;
 }
 
-// The part of a place: the part of that file, else the part with the
-// deepest folder that holds it; or null.
+// The part of that file, else the part with the deepest folder that holds
+// it; or null.
 function ownerOf(place, parts) {
   let owner = null;
   let depth = -1;

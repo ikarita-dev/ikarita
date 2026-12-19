@@ -5,16 +5,16 @@
 const SNAPSHOT_VERSION = 7;
 const MAP_FORMAT = 5;
 
-// True when the view knows the values `snapshot` and `now.format` of a
-// snapshot (14a, "The encoding"; 14e, step 5).
+// The view knows `snapshot` and `now.format` (14a, "The encoding"; 14e,
+// step 5).
 function knownSnapshot(data) {
   return Boolean(data && data.snapshot === SNAPSHOT_VERSION && data.now && data.now.format === MAP_FORMAT);
 }
 
-// The snapshot of the block, or null when it cannot be parsed or has a
-// version that this view does not know.
+// Null when the block cannot be parsed or has a version that this view
+// does not know.
 function readData() {
-  const block = document.getElementById('{{NAME}}-data');
+  const block = byId('{{NAME}}-data');
   if (!block) return null;
   try {
     const data = JSON.parse(block.textContent);
@@ -26,25 +26,23 @@ function readData() {
 
 // The page of an error (12a): the message fills the stage.
 function showError(message) {
-  document.getElementById('main').classList.remove('no-aside');
-  document.getElementById('aside').hidden = false;
-  document.getElementById('note').hidden = true;
+  byId('main').classList.remove('no-aside');
+  byId('aside').hidden = false;
+  byId('note').hidden = true;
   // The attribute, not the property: an SVG element has no `hidden`.
   for (const id of ['map', 'facts', 'size', 'parts', 'path', 'views', 'share']) {
-    document.getElementById(id).setAttribute('hidden', '');
+    byId(id).setAttribute('hidden', '');
   }
   const box = element('div', 'error', [
     element('h1', null, 'The map cannot be opened'),
     element('p', null, message),
   ]);
   box.setAttribute('role', 'alert');
-  document.getElementById('stage').appendChild(box);
+  byId('stage').appendChild(box);
 }
 
-// The start of a page with its data block: the map, or the page of an
-// error. Each page but a shared link has one: the local page, the page of
-// `open --out` and the live map of the site, which uses the view of the
-// service (16a).
+// The map, or the page of an error. Each page but a shared link has a
+// data block, also the live map of the site (16a).
 function startData() {
   const data = readData();
   if (data === null) showError('The data in this page cannot be read. Run "{{NAME}} open" again.');

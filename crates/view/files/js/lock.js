@@ -1,7 +1,6 @@
-// The layout of a locked snapshot and its stream (14d), common to the
-// lock of the button `Share` of a local page (`sendshare.js`) and to the
-// unlock of a shared page (`unlock.js`). The page of `open --out` has
-// neither, so it does not hold this file (D335).
+// The layout of a locked snapshot and its stream (14d), for the lock of
+// `sendshare.js` and the unlock of `unlock.js`. The page of `open --out`
+// has neither (D335).
 
 // The magic and version of the layout: `IKS1`, also the additional
 // authenticated data.
@@ -18,8 +17,7 @@ function lockFailure() {
   return new Error('wrong-key');
 }
 
-// The output of a (de)compression stream (14d); `wrong-key` over
-// `largest` bytes.
+// `wrong-key` over `largest` bytes (14d).
 async function throughStream(stream, input, largest) {
   const writer = stream.writable.getWriter();
   // A damaged input makes the write and the close fail; the read below

@@ -55,7 +55,6 @@ const ROLE_SIGNS = {
   folder: [null, ['M0.5 1.5H4L5.5 3H10.5V9.5H0.5Z']],
 };
 
-// The word of a part, with the sign of its role before it when it has one.
 function kindNodes(part) {
   const word = element('span', 'kind', part.word);
   const sign = ROLE_SIGNS[part.role];
