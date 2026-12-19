@@ -140,6 +140,9 @@ pub(crate) const fn store_fact_word(name: FactName) -> &'static str {
         FactName::Schedule => "Schedule (UTC)",
         FactName::Queue => "Queue",
         FactName::Route => "Route",
+        FactName::Class => "Class",
+        FactName::Command => "Command",
+        FactName::ScheduleFile => "Schedule file",
         FactName::VercelFile => "vercel.json",
         FactName::Package => "Package",
         FactName::Schema => "Prisma schema",
@@ -154,6 +157,19 @@ pub(crate) const fn store_fact_word(name: FactName) -> &'static str {
         FactName::BaseClass => "Base class",
         FactName::Module => "Module",
     }
+}
+
+/// The kinds of jobs whose schedule runs in UTC: Cloudflare and Vercel
+/// (21d). A Ruby schedule runs in the time zone of the app (27e, D418).
+const UTC_KINDS: [&str; 2] = ["cron-trigger", "vercel-cron"];
+
+/// The word of a fact of a part: `Schedule (UTC)` only for a job of
+/// `UTC_KINDS`.
+pub(crate) fn fact_word(part: &Part, name: FactName) -> &'static str {
+    if name == FactName::Schedule && !UTC_KINDS.contains(&part.kind.as_str()) {
+        return "Schedule";
+    }
+    store_fact_word(name)
 }
 
 /// The word of a role that the word of a kind does not make clear: an

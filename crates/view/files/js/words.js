@@ -58,6 +58,7 @@ const FACT_WORDS = {
   'variable-by-name': 'variable with its name',
   schedule: 'schedule (UTC)',
   'vercel-file': 'vercel.json',
+  'schedule-file': 'schedule file',
   'base-class': 'base class',
 };
 
@@ -121,8 +122,10 @@ function badgeWords(part) {
   return words;
 }
 
+// A Ruby schedule runs in the time zone of the app (27e, D418).
 function storeFacts(part) {
-  return part.facts.map((fact) => [FACT_WORDS[fact.name] || fact.name, fact.value]);
+  const utc = part.kind === 'cron-trigger' || part.kind === 'vercel-cron';
+  return part.facts.map((fact) => [fact.name === 'schedule' && !utc ? 'schedule' : FACT_WORDS[fact.name] || fact.name, fact.value]);
 }
 
 // How a line was found (12e): each word of `found` of `direct` (14a, or

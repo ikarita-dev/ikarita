@@ -287,6 +287,11 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<F
         .collect::<Result<Vec<_>, _>>()?;
     let services = crate::services::services(repo, run, files, &parts, &own, &app_names)?;
     list.extend(services.entries);
+    // The jobs of the declared schedules (27e, D418).
+    let jobs = crate::jobs::jobs(repo, run, files, &own, &kept)?;
+    list.extend(jobs.entries);
+    parts.extend(jobs.parts);
+    all.extend(jobs.uses);
     let mut facts = Facts {
         parts,
         uses: all,

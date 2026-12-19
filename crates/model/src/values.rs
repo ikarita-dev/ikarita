@@ -168,6 +168,11 @@ machine_values! {
         Queue = "queue",
         /// The route of a Vercel cron job (21c).
         Route = "route",
+        /// The job class of a Ruby schedule (27e, D418).
+        Class = "class",
+        /// The command of a Ruby schedule: Solid Queue `command`, a
+        /// whenever `runner`, `rake` or `command` (27e, D418).
+        Command = "command",
         Environment = "environment",
         Producer = "producer",
         Consumer = "consumer",
@@ -175,6 +180,8 @@ machine_values! {
         WranglerFile = "wrangler-file",
         /// The `vercel.json` of a Vercel cron job (21c).
         VercelFile = "vercel-file",
+        /// The file that declares a Ruby schedule (27e, D418).
+        ScheduleFile = "schedule-file",
         /// A host of the addresses of a service or a web address (22a):
         /// the first fact of the part, so its box shows it first (D323).
         Host = "host",

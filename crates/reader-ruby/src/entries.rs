@@ -24,6 +24,9 @@ pub(crate) const INFLECTIONS: &str = "inflection rules that the map cannot read"
 pub(crate) const NOT_ON_MAP: &str = "routes whose controller is not on the map";
 pub(crate) const GEM_ROUTES: &str = "routes that a gem adds with a method";
 pub(crate) const PATH_NOT_FIXED: &str = "routes whose path is not a fixed text";
+pub(crate) const UNREADABLE_JOBS: &str = "job files that cannot be read";
+pub(crate) const NO_CODE: &str = "jobs whose code is not on the map";
+pub(crate) const IN_CODE_JOBS: &str = "job schedules in code";
 
 /// Each fixed text of `notLookedFor` that the reader gives (09c): a test
 /// checks that each one is safe as markdown.
@@ -46,6 +49,10 @@ pub fn not_looked_for_texts() -> Vec<String> {
         NOT_ON_MAP,
         GEM_ROUTES,
         PATH_NOT_FIXED,
+        UNREADABLE_JOBS,
+        NO_CODE,
+        IN_CODE_JOBS,
+        ikarita_model::HOST_NOT_FIXED,
     ]
     .map(str::to_owned)
     .into_iter()

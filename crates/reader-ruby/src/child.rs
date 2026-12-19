@@ -30,6 +30,8 @@ pub(crate) enum Kind {
     Database,
     /// A file of calls as data: the routes and the inflections (27e).
     Dsl,
+    /// A schedule file of YAML (27e, D418).
+    Yaml,
 }
 
 /// One request: one file.
@@ -60,6 +62,9 @@ pub(crate) enum Read {
     Adapters(Vec<String>),
     /// The calls of a file of calls as data (27e).
     Dsl(Box<DslFile>),
+    /// The top mapping of a schedule file of YAML, or `None` for a file
+    /// that the small reader cannot read (27e, D418).
+    Yaml(Option<Vec<crate::yaml::Entry>>),
 }
 
 /// Why a request has no reply: the error of the reader.
@@ -211,6 +216,9 @@ impl RbServer {
         if kind == Kind::Database {
             return (Ok(Read::Adapters(crate::services::adapters(source))), 0);
         }
+        if kind == Kind::Yaml {
+            return (Ok(Read::Yaml(crate::yaml::read(source))), 0);
+        }
         if kind == Kind::Code && is_minified(source) {
             return (Ok(Read::Minified), 0);
         }
@@ -234,7 +242,7 @@ impl RbServer {
             Kind::Gemfile => Read::Gemfile(Box::new(parser.gemfile(source))),
             Kind::Gemspec => Read::Gemspec(Box::new(parser.gemspec(source))),
             Kind::Dsl => Read::Dsl(Box::new(parser.dsl(source))),
-            Kind::Database => Read::Refused,
+            Kind::Database | Kind::Yaml => Read::Refused,
         };
         (Ok(read), count)
     }
