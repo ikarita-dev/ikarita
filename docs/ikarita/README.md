@@ -61,7 +61,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [crate `ikarita`](crate/ikarita.md) · library, binary · The map of your code: an always-current graphic view of the architecture of a Rust, Go, TypeScript or JavaScript repository. · uses 11, used by 0
+- [crate `ikarita`](crate/ikarita.md) · library, binary · The map of your code: an always-current graphic view of the architecture of a Rust, Go, TypeScript, JavaScript or Ruby repository. · uses 11, used by 0
 - [crate `ikarita-share-service`](crate/ikarita-share-service.md) · Worker · The share service: one Cloudflare Worker that stores and serves locked snapshots. · uses 2, used by 1
 - [crate `xtask`](crate/xtask.md) · binary · The tasks of the repository. · uses 2, used by 0
 

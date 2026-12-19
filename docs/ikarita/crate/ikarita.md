@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "crate ikarita"
-description: "The map of your code: an always-current graphic view of the architecture of a Rust, Go, TypeScript or JavaScript repository."
+description: "The map of your code: an always-current graphic view of the architecture of a Rust, Go, TypeScript, JavaScript or Ruby repository."
 x-ikarita-format: "1"
 ---
 
@@ -15,7 +15,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-The `description` in `Cargo.toml`: The map of your code: an always-current graphic view of the architecture of a Rust, Go, TypeScript or JavaScript repository.
+The `description` in `Cargo.toml`: The map of your code: an always-current graphic view of the architecture of a Rust, Go, TypeScript, JavaScript or Ruby repository.
 
 The doc comment:
 

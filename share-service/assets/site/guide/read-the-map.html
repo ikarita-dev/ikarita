@@ -92,7 +92,7 @@
 <ul class="g-list">
 <li><strong>What it does</strong>: the doc comment, and when it last changed.</li>
 <li><strong>Uses</strong> and <strong>Used by</strong>: the relations, each with its place in the code.</li>
-<li><code>exact</code>: the relation comes from a Cargo dependency, an import in Go, TypeScript or JavaScript, or a binding name. <code>approximate</code>: it comes from the text of the code, with no type-check.</li>
+<li><code>exact</code>: the relation comes from a Cargo dependency, an import in Go, TypeScript or JavaScript, a <code>require</code> in Ruby, or a binding name. <code>approximate</code>: it comes from the text of the code, with no type-check, for example a constant name in Ruby.</li>
 </ul>
 </section>
 <section aria-labelledby="impact">
@@ -114,11 +114,23 @@
 <li>When a Cloudflare Worker serves a website, a line goes from the Worker to the website. It comes from the Wrangler file. The line is dashed when another website could have made the served folder.</li>
 </ul>
 </section>
+<section aria-labelledby="ruby">
+<h2 id="ruby"><a href="#ruby">Ruby</a></h2>
+<ul class="g-list">
+<li>A gem, a Rails app or engine, a Sinatra, Hanami or Rack app and a Ruby program are apps with their own box. ikarita runs no Ruby code and needs no <code>ruby</code>.</li>
+<li>A Rails app is one box: its browser code in <code>app/javascript</code> and a <code>package.json</code> that only builds it are inside. A program with its own <code>package.json</code> in the folder of the Rails app is a part inside it. A website in its own subfolder, outside the folders of Rails, is its own box.</li>
+<li>The folders of Rails have their own words, for example <code>Rails models</code>, <code>Rails controllers</code> and <code>browser code</code>.</li>
+<li><code>require</code> and <code>require_relative</code> give a line. A constant name, for example <code>Order</code>, gives a dashed line to the file that owns it by the naming rule of Zeitwerk, for example <code>app/models/order.rb</code>. A base class of the app, such as <code>ApplicationRecord</code>, gives no line.</li>
+<li>The description of a file is the block of <code>#</code> lines directly above its class or module. A gem uses the <code>summary</code> of its gemspec.</li>
+<li>A gem of the catalog gives the box of its service or database, for example <code>stripe</code> or <code>sidekiq</code> to Redis. Active Record gives the database of <code>config/database.yml</code>. The card shows the names of the variables of <code>ENV</code>, never their values.</li>
+<li>A local address such as <code>http://127.0.0.1:4100</code> in Ruby code gives a dashed line to the program of the repository that listens on that port.</li>
+</ul>
+</section>
 <section aria-labelledby="services">
 <h2 id="services"><a href="#services">Outside services, databases and jobs</a></h2>
 <p>The map shows the outside services, the databases and the jobs that your code proves. It shows them on the first picture, in the frame.</p>
 <ul class="g-list">
-<li>An outside service, for example <code>Stripe</code>, has its own box when a package of the catalog of ikarita names it: a dependency, an import or a crate. A package that is not in the catalog never makes a service.</li>
+<li>An outside service, for example <code>Stripe</code>, has its own box when a package of the catalog of ikarita names it: a dependency, an import, a crate or a gem. A package that is not in the catalog never makes a service.</li>
 <li>A database, for example <code>PostgreSQL</code>, has one box for each engine that a package of the catalog names. The data and the outside services are in the last rows of the frame.</li>
 <li>A job runs on a schedule or on a message: a cron of a Wrangler file or of <code>vercel.json</code>, or a consumer of a queue. Its box is in the first row of the frame, above the code that it runs, with a line to that code.</li>
 <li>The card of each of these parts gives its facts, for example the package, the names of the variables that the code reads, or the schedule. The map reads the names of variables, never their values.</li>
@@ -160,6 +172,7 @@
 </ul>
 <p>For Rust, it also does not look for code inside macro calls, relations through a re-export, a glob import or a method call, and code that a <code>cfg</code> condition or a feature turns off.</p>
 <p>For TypeScript and JavaScript, it does not find yet the routes of Express, Hono, Fastify, Remix and React Router, the server routes of Nuxt, the code that uses a database of Cloudflare, and the template of a Vue, Svelte or Astro component.</p>
+<p>For Ruby, it does not find yet the routes of <code>config/routes.rb</code>, the views as pages, the associations of the models, the jobs of schedules, and a constant that Ruby finds through an ancestor or by a name in a string.</p>
 <p>The line at the bottom of the first picture names the languages that ikarita cannot read, for example <code>not read: Shell 10 files</code>.</p>
 <p>When a limit applies to one place in the code, for example a file with a syntax error, the card of that part shows it under <strong>Not looked for here</strong>. The first page of the map, <code>docs/ikarita/README.md</code>, lists each limit of your map.</p>
 </section>
