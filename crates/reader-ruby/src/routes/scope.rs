@@ -9,6 +9,8 @@ use crate::parse::Arg;
 /// The resource around a block.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub(crate) struct Resource {
+    /// True for `resources`, false for `resource`.
+    pub plural: bool,
     /// The controller as a path (`admin/orders`).
     pub controller: String,
     /// `/orders`.

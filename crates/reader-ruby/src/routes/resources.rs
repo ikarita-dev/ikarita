@@ -70,7 +70,10 @@ impl Draw<'_> {
             } else {
                 join("", &segment)
             };
-            let shallow_here = scope.shallow && scope.resource.is_some();
+            // As Rails: `shallow` holds for a resource inside a plural
+            // resource, also when the option is on the resource itself.
+            let shallow_here = (scope.shallow || shallow)
+                && scope.resource.as_ref().is_some_and(|parent| parent.plural);
             let collection = match (&scope.resource, shallow_here) {
                 (Some(parent), true) => join(
                     &format!("{}{}", scope.shallow_path, parent.own_nested),
@@ -111,6 +114,7 @@ impl Draw<'_> {
                 module: module_scope.module.clone(),
                 controller: Some(controller.clone()),
                 resource: Some(Resource {
+                    plural,
                     controller,
                     collection,
                     member,

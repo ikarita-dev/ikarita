@@ -49,7 +49,7 @@ flowchart TB
 
 ## Inside
 
-This part has 4 parts inside, 4 related parts outside and 5 relations.
+This part has 4 parts inside, 4 related parts outside and 7 relations.
 
 ```mermaid
 flowchart TB
@@ -64,6 +64,8 @@ flowchart TB
     ruby_app___Aroot__app__models__concerns["Rails concerns concerns"]
   end
   ruby_app___Aroot__app__models__application_Urecord_T2erb --> data_store__database_postgresql
+  ruby_app___Aroot__app__models__customer_T2erb -.-> ruby_app___Aroot__app__models__order_T2erb
+  ruby_app___Aroot__app__models__order_T2erb -.-> ruby_app___Aroot__app__models__customer_T2erb
   ruby_app___Aroot__app__models__order_T2erb -.-> ruby_app___Aroot__app__models__concerns
   ruby_app___Aroot__app__models__order_T2erb -.-> ruby_app___Aroot__lib
   ruby_app___Aroot__app__controllers -.-> ruby_app___Aroot__app__models__order_T2erb
@@ -76,9 +78,9 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [Ruby file `app/models/application_record.rb`](models/application_record~2erb.md) · No description in the code. · uses 1, used by 0
-- [Ruby file `app/models/customer.rb`](models/customer~2erb.md) · No description in the code. · uses 0, used by 0
-- [Ruby file `app/models/order.rb`](models/order~2erb.md) · One purchase of a customer: its lines, its total and its state. · uses 2, used by 2
+- [Ruby file `app/models/customer.rb`](models/customer~2erb.md) · No description in the code. · uses 1, used by 1
 
 ### Row 2
 
+- [Ruby file `app/models/order.rb`](models/order~2erb.md) · One purchase of a customer: its lines, its total and its state. · uses 3, used by 3
 - [Rails concerns `app/models/concerns`](models/concerns.md) · No description in the code. · uses 0, used by 1

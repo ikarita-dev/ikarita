@@ -145,6 +145,10 @@ fn shallow_concerns_mounts_branches_and_gems() {
   resources :posts, shallow: true, concerns: :commentable
   resources :articles do
     concerns :commentable
+    resources :tags, only: [:index, :show], shallow: true
+  end
+  resource :account, only: [] do
+    resources :keys, only: :show, shallow: true
   end
   mount Sidekiq::Web => "/sidekiq"
   mount Letters::Engine, at: "/letters"
@@ -169,6 +173,9 @@ end
         &drawn,
         "GET /articles/:article_id/comments/:id -> comments#show",
     );
+    has(&drawn, "GET /articles/:article_id/tags -> tags#index");
+    has(&drawn, "GET /tags/:id -> tags#show");
+    has(&drawn, "GET /account/keys/:id -> keys#show");
     has(&drawn, "GET /debug -> debug#show");
     has(&drawn, "GET /status -> status#show");
     has(&drawn, "GET /secret -> secrets#show");
@@ -192,8 +199,8 @@ end
     assert_eq!(
         entries,
         [
-            ("routes that a gem adds with a method", Some(16)),
-            ("routes whose path is not a fixed text", Some(21)),
+            ("routes that a gem adds with a method", Some(20)),
+            ("routes whose path is not a fixed text", Some(25)),
         ]
     );
 }

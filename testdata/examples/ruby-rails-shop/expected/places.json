@@ -934,13 +934,13 @@
     },
     {
       "open": "ruby-folder:app/models",
-      "width": 820,
+      "width": 582,
       "height": 738,
       "rowCount": 6,
       "frame": {
         "x": 30,
         "y": 242,
-        "width": 760,
+        "width": 522,
         "height": 342,
         "heightNow": 342
       },
@@ -955,7 +955,7 @@
         {
           "name": null,
           "text": "ruby-rails-shop",
-          "x": 172.1,
+          "x": 53.1,
           "y": 30,
           "width": 141,
           "height": 34
@@ -963,7 +963,7 @@
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 347.1,
+          "x": 228.1,
           "y": 30,
           "width": 72,
           "height": 34
@@ -971,7 +971,7 @@
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 453.1,
+          "x": 334.1,
           "y": 30,
           "width": 72,
           "height": 34
@@ -979,13 +979,13 @@
         {
           "name": "ruby-folder:app/models",
           "text": "models",
-          "x": 559.1,
+          "x": 440.1,
           "y": 30,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M603.5 64C603.5 87 421.7 87 421.7 110L421.7 180C421.7 207 136.8 207 136.8 234L136.8 250L136.8 256",
+      "contains": "M484.5 64C484.5 87 302.7 87 302.7 110L302.7 180C302.7 207 136.8 207 136.8 234L136.8 250L136.8 256",
       "boxes": [
         {
           "part": "ruby-folder:app/controllers",
@@ -993,7 +993,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 208.9,
+          "x": 89.9,
           "y": 118,
           "width": 195.8,
           "height": 54
@@ -1004,13 +1004,13 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 438.7,
+          "x": 319.7,
           "y": 118,
           "width": 172.4,
           "height": 54
         },
         {
-          "part": "ruby-file:app/models/application_record.rb",
+          "part": "ruby-file:app/models/customer.rb",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -1021,7 +1021,7 @@
           "height": 96
         },
         {
-          "part": "ruby-file:app/models/customer.rb",
+          "part": "ruby-file:app/models/application_record.rb",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -1036,9 +1036,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 546,
-          "y": 310,
+          "row": 4,
+          "x": 70,
+          "y": 460,
           "width": 204,
           "height": 96
         },
@@ -1054,25 +1054,25 @@
           "height": 96
         },
         {
-          "part": "database:postgresql",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 5,
-          "x": 206.8,
-          "y": 654,
-          "width": 200.4,
-          "height": 54
-        },
-        {
           "part": "ruby-folder:lib",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
           "row": 5,
-          "x": 441.2,
+          "x": 87.8,
           "y": 654,
           "width": 172,
+          "height": 54
+        },
+        {
+          "part": "database:postgresql",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 293.8,
+          "y": 654,
+          "width": 200.4,
           "height": 54
         }
       ],
@@ -1081,31 +1081,53 @@
           "from": "ruby-file:app/models/application_record.rb",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M172 406C172 429 227.5 429 227.5 452L227.5 564L227.5 576L227.5 592C227.5 619.5 307 619.5 307 647",
+          "path": "M410 406C410 429 291 429 291 452L291 564L291 576L291 592C291 619.5 394 619.5 394 647",
           "arrow": {
-            "x": 307,
+            "x": 394,
             "y": 654,
             "direction": "down"
           }
         },
         {
-          "from": "ruby-file:app/models/order.rb",
-          "to": "ruby-folder:app/models/concerns",
+          "from": "ruby-file:app/models/customer.rb",
+          "to": "ruby-file:app/models/order.rb",
           "removed": false,
-          "path": "M609.2 406C609.2 429.5 410 429.5 410 453",
+          "path": "M133.2 406C133.2 429.5 113.9 429.5 113.9 453",
           "arrow": {
-            "x": 410,
+            "x": 113.9,
             "y": 460,
             "direction": "down"
           }
         },
         {
           "from": "ruby-file:app/models/order.rb",
+          "to": "ruby-file:app/models/customer.rb",
+          "removed": false,
+          "path": "M210.8 413C210.8 436.5 152.6 436.5 152.6 460",
+          "arrow": {
+            "x": 210.8,
+            "y": 406,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "ruby-file:app/models/order.rb",
+          "to": "ruby-folder:app/models/concerns",
+          "removed": false,
+          "path": "M274 508L301 508",
+          "arrow": {
+            "x": 308,
+            "y": 508,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "ruby-file:app/models/order.rb",
           "to": "ruby-folder:lib",
           "removed": false,
-          "path": "M686.8 406C686.8 429 598.3 429 598.3 452L598.3 564L598.3 576L598.3 592C598.3 619.5 527.2 619.5 527.2 647",
+          "path": "M172 556L172 576L172 592C172 619.5 173.8 619.5 173.8 647",
           "arrow": {
-            "x": 527.2,
+            "x": 173.8,
             "y": 654,
             "direction": "down"
           }
@@ -1114,10 +1136,10 @@
           "from": "ruby-folder:app/controllers",
           "to": "ruby-file:app/models/order.rb",
           "removed": false,
-          "path": "M306.8 172C306.8 203 549.1 203 549.1 234L549.1 250L549.1 248L549.1 292C549.1 297.5 609.2 297.5 609.2 303",
+          "path": "M187.8 172C187.8 203 246.6 203 246.6 234L246.6 250L246.6 248L246.6 292C246.6 297 289.4 297 289.4 302L289.4 414C289.4 433.5 191.4 433.5 191.4 453",
           "arrow": {
-            "x": 609.2,
-            "y": 310,
+            "x": 191.4,
+            "y": 460,
             "direction": "down"
           }
         },
@@ -1125,10 +1147,10 @@
           "from": "ruby-folder:app/services",
           "to": "ruby-file:app/models/order.rb",
           "removed": false,
-          "path": "M524.9 172C524.9 203 612.3 203 612.3 234L612.3 250L612.3 248L612.3 292C612.3 297.5 686.8 297.5 686.8 303",
+          "path": "M405.9 172C405.9 203 326.3 203 326.3 234L326.3 250L326.3 248L326.3 292C326.3 297 292.6 297 292.6 302L292.6 414C292.6 433.5 230.1 433.5 230.1 453",
           "arrow": {
-            "x": 686.8,
-            "y": 310,
+            "x": 230.1,
+            "y": 460,
             "direction": "down"
           }
         }

@@ -1,0 +1,6 @@
+source "https://rubygems.org"
+
+gem "rails"
+gem "devise"
+gem "sidekiq"
+gem "reports", path: "engines/reports"
