@@ -40,7 +40,7 @@ flowchart TB
 
 ## Inside
 
-This part has 6 parts inside, 1 related part outside and 10 relations.
+This part has 7 parts inside, 1 related part outside and 11 relations.
 
 ```mermaid
 flowchart TB
@@ -48,6 +48,7 @@ flowchart TB
   subgraph ruby_app___Aroot__app__models ["Rails models models"]
     ruby_app___Aroot__app__models__application_Urecord_T2erb["Ruby file application_record.rb"]
     ruby_app___Aroot__app__models__appointment_T2erb["Ruby file appointment.rb"]
+    ruby_app___Aroot__app__models__appointment_Ureminder_Upreference_T2erb["Ruby file appointment_reminder_preference.rb"]
     ruby_app___Aroot__app__models__note_T2erb["Ruby file note.rb"]
     ruby_app___Aroot__app__models__patient_T2erb["Ruby file patient.rb"]
     ruby_app___Aroot__app__models__staff_Umember_T2erb["Ruby file staff_member.rb"]
@@ -56,6 +57,7 @@ flowchart TB
   ruby_app___Aroot__app__models__appointment_T2erb -.-> ruby_app___Aroot__app__models__patient_T2erb
   ruby_app___Aroot__app__models__appointment_T2erb -.-> ruby_app___Aroot__app__models__staff_Umember_T2erb
   ruby_app___Aroot__app__models__appointment_T2erb -.-> ruby_app___Aroot__app__models__billing
+  ruby_app___Aroot__app__models__appointment_Ureminder_Upreference_T2erb -.-> ruby_app___Aroot__app__models__appointment_T2erb
   ruby_app___Aroot__app__models__note_T2erb -.-> ruby_app___Aroot__app__models__patient_T2erb
   ruby_app___Aroot__app__models__patient_T2erb -.-> ruby_app___Aroot__app__models__appointment_T2erb
   ruby_app___Aroot__app__models__patient_T2erb -.-> ruby_app___Aroot__app__models__note_T2erb
@@ -71,9 +73,13 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [Ruby file `app/models/application_record.rb`](models/application_record~2erb.md) · No description in the code. · uses 0, used by 0
-- [Ruby file `app/models/appointment.rb`](models/appointment~2erb.md) · One visit of a patient at a time with a member of the staff. · uses 3, used by 4
+- [Ruby file `app/models/appointment_reminder_preference.rb`](models/appointment_reminder_preference~2erb.md) · When and how a patient wants a reminder of an appointment. · uses 1, used by 0
 
 ### Row 2
+
+- [Ruby file `app/models/appointment.rb`](models/appointment~2erb.md) · One visit of a patient at a time with a member of the staff. · uses 3, used by 5
+
+### Row 3
 
 - [Ruby file `app/models/note.rb`](models/note~2erb.md) · A text that a member of the staff writes. · uses 1, used by 1
 - [Ruby file `app/models/patient.rb`](models/patient~2erb.md) · A person who visits the clinic. · uses 2, used by 3

@@ -440,6 +440,10 @@
         "part": "ruby-file:app/models/appointment.rb",
         "boxes": [
           {
+            "part": "ruby-file:app/models/appointment_reminder_preference.rb",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "ruby-file:app/models/note.rb",
             "mark": "used-by-indirect"
           },
@@ -475,6 +479,11 @@
             "from": "ruby-file:app/models/appointment.rb",
             "to": "ruby-folder:app/models/billing",
             "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/models/appointment_reminder_preference.rb",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "used-by-direct"
           },
           {
             "from": "ruby-file:app/models/note.rb",
@@ -514,10 +523,86 @@
         ]
       },
       {
+        "part": "ruby-file:app/models/appointment_reminder_preference.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/appointment.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/models/note.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-file:app/models/patient.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-file:app/models/staff_member.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-folder:app/models/billing",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/appointment.rb",
+            "to": "ruby-file:app/models/patient.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/appointment.rb",
+            "to": "ruby-file:app/models/staff_member.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/appointment.rb",
+            "to": "ruby-folder:app/models/billing",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/appointment_reminder_preference.rb",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/models/note.rb",
+            "to": "ruby-file:app/models/patient.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/patient.rb",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/patient.rb",
+            "to": "ruby-file:app/models/note.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/staff_member.rb",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-folder:app/models/billing",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
         "part": "ruby-file:app/models/note.rb",
         "boxes": [
           {
             "part": "ruby-file:app/models/appointment.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-file:app/models/appointment_reminder_preference.rb",
             "mark": "used-by-indirect"
           },
           {
@@ -551,6 +636,11 @@
           {
             "from": "ruby-file:app/models/appointment.rb",
             "to": "ruby-folder:app/models/billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/appointment_reminder_preference.rb",
+            "to": "ruby-file:app/models/appointment.rb",
             "mark": "used-by-indirect"
           },
           {
@@ -598,6 +688,10 @@
             "mark": "used-by-direct"
           },
           {
+            "part": "ruby-file:app/models/appointment_reminder_preference.rb",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "ruby-file:app/models/note.rb",
             "mark": "used-by-direct"
           },
@@ -628,6 +722,11 @@
           {
             "from": "ruby-file:app/models/appointment.rb",
             "to": "ruby-folder:app/models/billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/appointment_reminder_preference.rb",
+            "to": "ruby-file:app/models/appointment.rb",
             "mark": "used-by-indirect"
           },
           {
@@ -675,6 +774,10 @@
             "mark": "used-by-direct"
           },
           {
+            "part": "ruby-file:app/models/appointment_reminder_preference.rb",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "ruby-file:app/models/note.rb",
             "mark": "used-by-indirect"
           },
@@ -705,6 +808,11 @@
           {
             "from": "ruby-file:app/models/appointment.rb",
             "to": "ruby-folder:app/models/billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/appointment_reminder_preference.rb",
+            "to": "ruby-file:app/models/appointment.rb",
             "mark": "used-by-indirect"
           },
           {
@@ -850,6 +958,10 @@
             "mark": "used-by-direct"
           },
           {
+            "part": "ruby-file:app/models/appointment_reminder_preference.rb",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "ruby-file:app/models/note.rb",
             "mark": "used-by-indirect"
           },
@@ -881,6 +993,11 @@
             "from": "ruby-file:app/models/appointment.rb",
             "to": "ruby-folder:app/models/billing",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/models/appointment_reminder_preference.rb",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "used-by-indirect"
           },
           {
             "from": "ruby-file:app/models/note.rb",

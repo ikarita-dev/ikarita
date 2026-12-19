@@ -30,7 +30,7 @@ Indirect: 3 more parts, through the parts above.
 
 - [Ruby file `app/models/appointment.rb`](appointment~2erb.md) · approximate · 1 relation of a part inside · [`app/models/appointment.rb:5`](../../../../../../app/models/appointment.rb#L5)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Neighbours
 

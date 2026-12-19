@@ -36,3 +36,26 @@ test('an association line says its call on one line', async ({ page }) => {
     .map((code) => code.textContent));
   expect(broken).toEqual([]);
 });
+
+// A box label of two lines breaks only after `_`, `-`, `/` or a space, or
+// before the last `.`; each line is whole, or ends with `…` (D450).
+test('a long box label breaks only at a natural point', async ({ page }) => {
+  const file = pages().railsRoutes;
+  for (const hash of ['open=ruby-folder:app/controllers', MODELS]) {
+    await open(page, file, hash);
+    const lines = await page.locator('#map .label.wraps').evaluateAll((all) => all.map((label) => ({
+      label: label.textContent,
+      lines: [...label.children].map((line) => ({
+        text: line.textContent,
+        rows: line.getClientRects().length,
+        cut: line.scrollWidth > line.clientWidth + 0.5,
+      })),
+    })));
+    expect(lines.length).toBeGreaterThan(0);
+    for (const { label, lines: [one, two] } of lines) {
+      expect(one.text + two.text).toBe(label);
+      expect(one.text.endsWith('_') || one.text.endsWith('-') || one.text.endsWith('/') || one.text.endsWith(' ') || /^\.[^.]*$/.test(two.text)).toBe(true);
+      expect([one.rows, two.rows, one.cut, two.cut]).toEqual([1, 1, false, false]);
+    }
+  }
+});

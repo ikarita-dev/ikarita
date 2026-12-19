@@ -34,7 +34,7 @@ Indirect: 2 more parts, through the parts above.
 - [Ruby file `app/models/note.rb`](note~2erb.md) · approximate · `belongs_to :patient` · [`app/models/note.rb:4`](../../../../../../app/models/note.rb#L4)
 - [Rails controllers `app/controllers`](../controllers.md) · approximate · 1 relation of a part inside · [`app/controllers/patients_controller.rb:4`](../../../../../../app/controllers/patients_controller.rb#L4)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 

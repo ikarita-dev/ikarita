@@ -893,21 +893,21 @@
     {
       "open": "ruby-folder:app/models",
       "width": 1058,
-      "height": 586,
-      "rowCount": 5,
+      "height": 736,
+      "rowCount": 6,
       "frame": {
         "x": 30,
         "y": 242,
         "width": 998,
-        "height": 342,
-        "heightNow": 342
+        "height": 492,
+        "heightNow": 492
       },
       "head": {
         "x": 44,
         "y": 256,
         "width": 185.6,
         "height": 28,
-        "text": "Rails models · 6 inside"
+        "text": "Rails models · 7 inside"
       },
       "path": [
         {
@@ -968,7 +968,7 @@
           "height": 96
         },
         {
-          "part": "ruby-file:app/models/appointment.rb",
+          "part": "ruby-file:app/models/appointment_reminder_preference.rb",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -979,13 +979,24 @@
           "height": 96
         },
         {
-          "part": "ruby-file:app/models/patient.rb",
+          "part": "ruby-file:app/models/appointment.rb",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 70,
+          "x": 427,
           "y": 460,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-file:app/models/patient.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 70,
+          "y": 610,
           "width": 204,
           "height": 96
         },
@@ -994,9 +1005,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
+          "row": 5,
           "x": 308,
-          "y": 460,
+          "y": 610,
           "width": 204,
           "height": 96
         },
@@ -1005,9 +1016,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
+          "row": 5,
           "x": 546,
-          "y": 460,
+          "y": 610,
           "width": 204,
           "height": 96
         },
@@ -1016,9 +1027,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
+          "row": 5,
           "x": 784,
-          "y": 460,
+          "y": 610,
           "width": 204,
           "height": 96
         }
@@ -1028,10 +1039,10 @@
           "from": "ruby-file:app/models/appointment.rb",
           "to": "ruby-file:app/models/patient.rb",
           "removed": false,
-          "path": "M583.4 406C583.4 429.5 191.4 429.5 191.4 453",
+          "path": "M464.4 556C464.4 579.5 191.4 579.5 191.4 603",
           "arrow": {
             "x": 191.4,
-            "y": 460,
+            "y": 610,
             "direction": "down"
           }
         },
@@ -1039,10 +1050,10 @@
           "from": "ruby-file:app/models/appointment.rb",
           "to": "ruby-file:app/models/staff_member.rb",
           "removed": false,
-          "path": "M635.1 406C635.1 429.5 609.2 429.5 609.2 453",
+          "path": "M516.1 556C516.1 579.5 609.2 579.5 609.2 603",
           "arrow": {
             "x": 609.2,
-            "y": 460,
+            "y": 610,
             "direction": "down"
           }
         },
@@ -1050,9 +1061,20 @@
           "from": "ruby-file:app/models/appointment.rb",
           "to": "ruby-folder:app/models/billing",
           "removed": false,
-          "path": "M686.8 406C686.8 429.5 847.2 429.5 847.2 453",
+          "path": "M567.8 556C567.8 579.5 847.2 579.5 847.2 603",
           "arrow": {
             "x": 847.2,
+            "y": 610,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-file:app/models/appointment_reminder_preference.rb",
+          "to": "ruby-file:app/models/appointment.rb",
+          "removed": false,
+          "path": "M648 406C648 429.5 567.8 429.5 567.8 453",
+          "arrow": {
+            "x": 567.8,
             "y": 460,
             "direction": "down"
           }
@@ -1061,10 +1083,10 @@
           "from": "ruby-file:app/models/note.rb",
           "to": "ruby-file:app/models/patient.rb",
           "removed": false,
-          "path": "M410 460C410 440 152.6 433 152.6 453",
+          "path": "M410 610C410 590 152.6 583 152.6 603",
           "arrow": {
             "x": 152.6,
-            "y": 460,
+            "y": 610,
             "direction": "down"
           }
         },
@@ -1072,10 +1094,10 @@
           "from": "ruby-file:app/models/patient.rb",
           "to": "ruby-file:app/models/appointment.rb",
           "removed": false,
-          "path": "M609.2 413C609.2 436.5 230.1 436.5 230.1 460",
+          "path": "M490.2 563C490.2 586.5 230.1 586.5 230.1 610",
           "arrow": {
-            "x": 609.2,
-            "y": 406,
+            "x": 490.2,
+            "y": 556,
             "direction": "up"
           }
         },
@@ -1083,10 +1105,10 @@
           "from": "ruby-file:app/models/patient.rb",
           "to": "ruby-file:app/models/note.rb",
           "removed": false,
-          "path": "M274 508L301 508",
+          "path": "M274 658L301 658",
           "arrow": {
             "x": 308,
-            "y": 508,
+            "y": 658,
             "direction": "right"
           }
         },
@@ -1094,10 +1116,10 @@
           "from": "ruby-file:app/models/staff_member.rb",
           "to": "ruby-file:app/models/appointment.rb",
           "removed": false,
-          "path": "M660.9 413C660.9 436.5 686.8 436.5 686.8 460",
+          "path": "M541.9 563C541.9 586.5 686.8 586.5 686.8 610",
           "arrow": {
-            "x": 660.9,
-            "y": 406,
+            "x": 541.9,
+            "y": 556,
             "direction": "up"
           }
         },
@@ -1105,10 +1127,10 @@
           "from": "ruby-folder:app/controllers",
           "to": "ruby-file:app/models/appointment.rb",
           "removed": false,
-          "path": "M566.2 172C566.2 203 613.5 203 613.5 234L613.5 250L613.5 248L613.5 292C613.5 297.5 648 297.5 648 303",
+          "path": "M566.2 172C566.2 203 529 203 529 234L529 250L529 248L529 292L529 302L529 414C529 433.5 490.2 433.5 490.2 453",
           "arrow": {
-            "x": 648,
-            "y": 310,
+            "x": 490.2,
+            "y": 460,
             "direction": "down"
           }
         },
@@ -1116,10 +1138,10 @@
           "from": "ruby-folder:app/controllers",
           "to": "ruby-file:app/models/patient.rb",
           "removed": false,
-          "path": "M491.8 172C491.8 203 407.5 203 407.5 234L407.5 250L407.5 248L407.5 292C407.5 297 291 297 291 302L291 414C291 433.5 113.9 433.5 113.9 453",
+          "path": "M491.8 172C491.8 203 449.1 203 449.1 234L449.1 250L449.1 248L449.1 292C449.1 297 291 297 291 302L291 414C291 433 255.1 433 255.1 452L255.1 564C255.1 583.5 113.9 583.5 113.9 603",
           "arrow": {
             "x": 113.9,
-            "y": 460,
+            "y": 610,
             "direction": "down"
           }
         },
@@ -1127,10 +1149,10 @@
           "from": "ruby-folder:app/models/billing",
           "to": "ruby-file:app/models/appointment.rb",
           "removed": false,
-          "path": "M712.6 413C712.6 436.5 924.8 436.5 924.8 460",
+          "path": "M593.6 563C593.6 586.5 924.8 586.5 924.8 610",
           "arrow": {
-            "x": 712.6,
-            "y": 406,
+            "x": 593.6,
+            "y": 556,
             "direction": "up"
           }
         }

@@ -1012,6 +1012,45 @@
       ]
     },
     {
+      "name": "ruby-file:app/models/appointment_reminder_preference.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "appointment_reminder_preference.rb",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": {
+        "summary": "When and how a patient wants a reminder of an appointment.",
+        "docComment": {
+          "text": "When and how a patient wants a reminder of an appointment.",
+          "place": {
+            "path": "app/models/appointment_reminder_preference.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationRecord"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/appointment_reminder_preference.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/appointment_reminder_preference.rb"
+      ]
+    },
+    {
       "name": "ruby-file:app/models/billing/invoice.rb",
       "kind": "ruby-file",
       "role": "inside",
@@ -1679,6 +1718,21 @@
             "line": 4
           },
           "name": "belongs_to :doctor"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/models/appointment_reminder_preference.rb",
+      "to": "ruby-file:app/models/appointment.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/models/appointment_reminder_preference.rb",
+            "line": 3
+          },
+          "name": "belongs_to :appointment"
         }
       ]
     },

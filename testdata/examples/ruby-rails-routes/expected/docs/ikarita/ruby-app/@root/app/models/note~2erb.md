@@ -31,7 +31,7 @@ Indirect: 3 more parts, through the parts above.
 
 - [Ruby file `app/models/patient.rb`](patient~2erb.md) · approximate · `has_many :notes` · [`app/models/patient.rb:4`](../../../../../../app/models/patient.rb#L4)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Neighbours
 
