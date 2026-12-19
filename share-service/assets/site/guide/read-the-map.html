@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.9 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.12 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>Read the map: the guide of ikarita</title>
@@ -9,8 +9,8 @@
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.9">
-<script src="/site/site.js?v=0.1.0-alpha.9"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.12">
+<script src="/site/site.js?v=0.1.0-alpha.12"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -108,7 +108,8 @@
 <ul class="g-list">
 <li>Each package that runs or is built, and each website, is an app with its own box. A <code>package.json</code> that only holds tools, such as a linter, gives no box.</li>
 <li>Open an app to see a box for each folder and each code file. A line between two files is an import.</li>
-<li>The description of an app comes from its <code>package.json</code> or from the comment at the start of its first file. The description of a file is the comment at its start.</li>
+<li>Each <code>.vue</code>, <code>.svelte</code> and <code>.astro</code> file is a box too, for example <code>Vue component</code>. The map reads its script blocks, not its template. So a component that a template uses with no import line has no line to it.</li>
+<li>The description of an app comes from its <code>package.json</code> or from the comment at the start of its first file. The description of a file is the comment at its start. In a component file, it is the comment at the start of its first script block (Astro: the <code>---</code> block).</li>
 <li>Tests, scripts, configuration files and one-time helpers that only a script uses have no box. The card of the app gives their numbers, for example <code>Not on the map: 50 tests, 4 helpers.</code></li>
 <li>When a Cloudflare Worker serves a website, a line goes from the Worker to the website. It comes from the Wrangler file. The line is dashed when another website could have made the served folder.</li>
 </ul>
@@ -139,7 +140,7 @@
 <li>An address in the code, for example <code>"https://api.stripe.com/v1/charges"</code>, gives a line to its service when its host is in the catalog of ikarita. Then a package and an address of one service give one box.</li>
 <li>Another host gives a <strong>web address</strong> box, for example <code>nasa.gov</code>, only when the same file sends a request to the address. A link that a person opens gives no box. The card of a web address shows its hosts, never a variable.</li>
 <li>The map reads the host, never the path or the query. A host that is made at run time, for example from a variable, is not on the map. The first page of the map names the file.</li>
-<li>For Next.js, Astro and SvelteKit, the card of a website lists its pages and its routes, with the route path, for example <code>/blog/[slug]</code> or <code>POST /api/orders</code>. A long list shows the first 30 items, and <code>and N more</code> opens the rest.</li>
+<li>For Next.js, Astro, SvelteKit and Nuxt, the card of a website lists its pages and its routes, with the route path, for example <code>/blog/[slug]</code> or <code>POST /api/orders</code>. A long list shows the first 30 items, and <code>and N more</code> opens the rest.</li>
 <li>When a file of a website calls a path of its own site, for example <code>fetch('/api/orders')</code>, a dashed line goes to the part that serves that path.</li>
 </ul>
 </section>
@@ -158,7 +159,7 @@
 <li>tests, examples, benchmarks and build scripts</li>
 </ul>
 <p>For Rust, it also does not look for code inside macro calls, relations through a re-export, a glob import or a method call, and code that a <code>cfg</code> condition or a feature turns off.</p>
-<p>For TypeScript and JavaScript, it does not find yet the routes of Express, Hono, Fastify, Nuxt, Remix and React Router, the code that uses a database of Cloudflare, and the imports in Vue, Svelte and Astro files.</p>
+<p>For TypeScript and JavaScript, it does not find yet the routes of Express, Hono, Fastify, Remix and React Router, the server routes of Nuxt, the code that uses a database of Cloudflare, and the template of a Vue, Svelte or Astro component.</p>
 <p>The line at the bottom of the first picture names the languages that ikarita cannot read, for example <code>not read: Shell 10 files</code>.</p>
 <p>When a limit applies to one place in the code, for example a file with a syntax error, the card of that part shows it under <strong>Not looked for here</strong>. The first page of the map, <code>docs/ikarita/README.md</code>, lists each limit of your map.</p>
 </section>
