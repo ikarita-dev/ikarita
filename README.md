@@ -1,9 +1,9 @@
 ---
 type: Readme
 title: ikarita
-description: "ikarita: the map of your code. A command-line tool that writes an always-current map of the Rust, Go, TypeScript and JavaScript code of one repository into the repository, and checks in CI that the map is current. Alpha."
+description: "ikarita: the map of your code. A command-line tool that writes an always-current map of the Rust, Go, TypeScript, JavaScript and Ruby code of one repository into the repository, and checks in CI that the map is current. Alpha."
 tags: [ikarita, readme]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T17:46:04+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T18:51:40+09:00" }
 ---
 
 # ikarita
@@ -12,7 +12,7 @@ generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T17:46:04+09:00" 
 "map".
 
 Agents write code faster than a person can read it. ikarita reads the
-Rust, Go, TypeScript and JavaScript code of one repository and writes a
+Rust, Go, TypeScript, JavaScript and Ruby code of one repository and writes a
 map of its architecture into the repository, in `docs/ikarita/`: one
 markdown page for each part, with its description, its files and its
 relations to the other parts. The map is made from the code, so it is
@@ -20,70 +20,73 @@ always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.12`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.13`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.11`, for Vue, Svelte and Astro:
+New since `0.1.0-alpha.12`, for Ruby (the first of three releases for
+Ruby):
 
-- **Component files are on the map.** The reader now reads the script
-  blocks of each `.vue`, `.svelte` and `.astro` file: `<script>` and
-  `<script setup>` of Vue, the scripts of Svelte, and the `---` block
-  and the scripts of Astro. Each file is a part with the word
-  `Vue component`, `Svelte component` or `Astro component`, and has its
-  own page. Each line number is the line in the file.
-- **The imports of component files are exact lines.** An import from a
-  component file gives a line, and so does an import of one, for
-  example `import Cart from "./Cart.vue"`. An import with no extension,
-  such as `./Cart`, also finds `Cart.vue` or `Cart/index.vue`, as Vue CLI
-  and Nuxt 2 do.
-- **The aliases of frameworks.** When the `paths` of `tsconfig.json`
-  give no match, these names now find their file: `~/`, `@/`, `~~/` and
-  `@@/` of Nuxt, `$lib` of SvelteKit, and `@/` of Vue CLI (`src/`) and of
-  the Laravel Vite plugin (`resources/js/`). `#imports` of Nuxt and
-  `$app` of SvelteKit are modules of the framework: they give no line
-  and no entry.
-- **The description of a component file** is the comment at the top of
-  its first script block (Astro: the `---` block). A `.vue` or
-  `.svelte` file with no script can have an HTML comment `<!-- … -->` on
-  line 1. A comment directly above a declaration, for example above
-  `interface Props`, describes that declaration and not the file: put an
-  empty line after it, or the tag `@file`. The template view shows the
-  template inside the first script block, and the lines of the hook and
-  of CI say where to write it.
-- **The words `Vue app` and `Svelte app`.** A Vue CLI app or a Laravel
-  app with Vue was a `Node.js program`. It is now a `Vue app`: a website
-  with the static folder `public/`. A Vite app keeps `Vite website`.
-- **The pages of Nuxt.** Each file in the `pages/` folder of a Nuxt app
-  is a page, with its route as the code writes it, for example
-  `/users/_id` (Nuxt 2) or `/users/[id]` (Nuxt 3). The pages of
-  SvelteKit and Astro are now on the page of their file.
-- **Two new entries in "What the map did not look for".** A component
-  that a template uses with no import line has no line to it. For a
-  Nuxt app, or an app with `unplugin-vue-components` or
-  `unplugin-auto-import`, the map also names the components and
-  functions that the framework imports with no import line.
+- **Ruby code is on the map.** A new reader reads the Ruby code of the
+  repository. It needs no `ruby` and no `bundle`, and it runs no code. A
+  gem (a `.gemspec`), a Rails app or engine, a Sinatra, Hanami or Rack
+  app (`config.ru`) and a Ruby program (a `Gemfile`) are apps with their
+  own box. Open one to see its folders and its `.rb` files. The
+  description of a file is the block of `#` lines directly above its
+  class or module. A gem uses the `summary` of its gemspec.
+- **A Rails app is one box.** All that is in the folder of a Rails app
+  or engine is inside its box, also its browser code in `app/javascript`
+  and a `package.json` that only builds that code. A program whose
+  `package.json` is in the folder of the Rails app, for example a
+  Node.js program, is a part inside the Rails app. A website in its own
+  subfolder, outside the folders of Rails, stays its own box.
+- **The folders of Rails have their own words.** For example,
+  `app/models` is `Rails models`, `app/controllers` is
+  `Rails controllers`, and `app/javascript` is `browser code`. The same
+  is true for views, helpers, jobs, mailers, channels, components and
+  concerns.
+- **The lines between Ruby files.** `require` and `require_relative`
+  give exact lines. A constant name, for example `Order` in a
+  controller, gives a dashed line to the file that owns it by the naming
+  rule of Zeitwerk, here `app/models/order.rb`. These lines are
+  approximate: the map does not follow the ancestors of a class or
+  `constantize`, and its first page says so. A base class of the app,
+  for example `ApplicationRecord` or `ApplicationController`, gets no
+  line; the card of the file names it.
+- **Gems are services and databases.** The catalog has 52 gems, for
+  example `stripe`, `aws-sdk-s3`, `twilio-ruby`, `sentry-ruby`, `pg` and
+  `redis`. `sidekiq` goes to Redis. The OmniAuth gems for Google, X and
+  Facebook go to three new sign-in services. Active Record goes to the
+  database of each `adapter:` of `config/database.yml`, so each model
+  reaches, for example, PostgreSQL.
+- **Variables.** `ENV["X"]`, `ENV.fetch("X")` and `ENV.key?("X")` give
+  the names of the variables, never their values. A read in a file of
+  `config/` counts for the whole app. The map never reads the encrypted
+  credentials.
+- **A line from a local address to a program.** A string
+  `http://127.0.0.1:<port>` or `http://localhost:<port>` in Ruby code
+  gives a dashed line to the one program of the repository whose start
+  script listens on that port.
+- **The box of a service shows one package,** with no version, for
+  example `package stripe in Gemfile`. The card shows each package.
 
 The first `ikarita map` after the update changes the committed map of a
-repository with `.vue`, `.svelte` or `.astro` files, on purpose: each
-component file gets a page and its import lines, Vue, Svelte and Astro
-leave "Languages that the map cannot read", and the pages of SvelteKit
-and Astro move to the page of their file. Commit the new map.
+repository with Ruby code, on purpose: Ruby leaves "Languages that the
+map cannot read", and each Ruby app gets its pages and lines. The map
+data is now format 5 (the new relation `constant`). Commit the new map.
 
-**Next, not released yet: Ruby.** The next release reads Ruby: gems, Rails
-apps and engines, Rack and Sinatra apps and Ruby programs, their folders
-and files with the `#` comment above the class as the description, the
-relations of `require` and of constant names (dashed lines), and the gems
-of the catalog as services and databases, also the database of
-`config/database.yml`. A Rails app and its JavaScript are one box. The
-format of the map data becomes 5 (the new relation `constant`).
+**Next, not released yet: more of Rails.** The next release reads the
+routes of `config/routes.rb`, the views as pages of their controller,
+and the associations of the models. A later release reads the jobs of
+`config/recurring.yml` and of other schedules, the addresses of the HTTP
+calls of Ruby, and the import map of a Rails app.
 
-ikarita reads Rust, Go, TypeScript and JavaScript, Wrangler files and
-`vercel.json`, on any host: the catalog has 63 services and database
-engines and their packages on npm, crates.io and Go modules, and the
-hosts of their APIs. These sources are not read yet:
+ikarita reads Rust, Go, TypeScript, JavaScript and Ruby, Wrangler files
+and `vercel.json`, on any host: the catalog has 66 services and database
+engines and their packages on npm, crates.io, Go modules and RubyGems,
+and the hosts of their APIs. These sources are not read yet:
 
 - An address whose host is made at run time, for example from a variable
   or a configuration file. The first page of the map names the file.
@@ -91,7 +94,7 @@ hosts of their APIs. These sources are not read yet:
   server routes of Nuxt.
 - A job of another scheduler than Wrangler and `vercel.json`, for example
   a cron of a server or a timer in code.
-- The code of another language, for example Python, Ruby or PHP. The map
+- The code of another language, for example Python or PHP. The map
   names it with its number of files, for example `not read: Python 40
   files`.
 
@@ -103,12 +106,12 @@ ikarita runs on macOS and Linux, on arm64 and x86-64. Windows is not
 supported yet.
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.12
+cargo install ikarita --locked --version 0.1.0-alpha.13
 ```
 
 ikarita needs git 2.31 or later. To read Rust code it also needs `cargo`,
-and to read Go code it needs `go`. TypeScript and JavaScript need nothing
-more, not even Node.js. `cargo install` needs Rust 1.89 or later and a C
+and to read Go code it needs `go`. TypeScript, JavaScript and Ruby need
+nothing more, not even Node.js or Ruby. `cargo install` needs Rust 1.89 or later and a C
 compiler.
 
 ### Binaries
@@ -233,8 +236,9 @@ miss and impossible to merge:
   your own header with `{description}`. Save writes `ikarita.toml` at the
   root; commit it. An agent or a script runs `ikarita template doc`,
   `ikarita template plain` or `ikarita template custom --text '<text>'`.
-  A Rust part keeps `//!` and a Go package keeps `// Package <name>`
-  with each template.
+  A Rust part keeps `//!`, a Go package keeps `// Package <name>`, and
+  a Ruby file keeps `#` lines directly above its class or module, with
+  each template.
 - Before a template, ikarita only counts the parts with no description
   and names `ikarita template`; nothing fails, and agents add no
   description comments. After a template, the lines below name each
@@ -306,16 +310,18 @@ ikarita in `AGENTS.md` in a commit.
 
 ## How it works
 
-ikarita reads the code with four readers: Rust (the crates and modules of
+ikarita reads the code with five readers: Rust (the crates and modules of
 a Cargo workspace), Go (the modules and packages), TypeScript and
 JavaScript (the apps, their folders, their code files, the script blocks
 of their Vue, Svelte and Astro components, the pages and routes of
-Next.js, Astro and SvelteKit, and the pages of Nuxt) and Wrangler
+Next.js, Astro and SvelteKit, and the pages of Nuxt), Ruby (the gems,
+the Rails apps and engines, the Rack apps and the Ruby programs, their
+folders and files, and their `require` and constant names) and Wrangler
 (the data stores of the Workers, the websites that they serve, and
 their crons and queue consumers). The TypeScript and JavaScript reader
 also reads the crons of `vercel.json`. The Rust, Go, and TypeScript and
 JavaScript readers also give the packages and the addresses that the
-code uses. The core finds in them the packages and the hosts of the
+code uses; the Ruby reader gives the gems and the variables. The core finds in them the packages and the hosts of the
 catalog of outside services and databases (`crates/model/catalog/`). A reader only reads files; the Rust reader also runs `cargo metadata`, and
 the Go reader `go list`. No reader builds or runs your code. The core
 turns the facts of the readers into the map data: the parts, their
@@ -400,9 +406,9 @@ Each limit has an issue in
 [docs/issues](https://github.com/ikarita-dev/ikarita/tree/main/docs/issues).
 
 The map shows the outside services and the databases that a package of
-its catalog names, on npm, crates.io and Go modules, and the databases,
-queues and buckets of a Wrangler file of Cloudflare. It does not show
-yet:
+its catalog names, on npm, crates.io, Go modules and RubyGems, and the
+databases, queues and buckets of a Wrangler file of Cloudflare. It does
+not show yet:
 
 - an outside service or a database that no package or host of the
   catalog names, when the code reaches it with no request call;
@@ -429,6 +435,18 @@ code files, and the imports between them. It does not find yet:
   auto-imports of Nuxt) has no line to it. The first page of the map says
   so.
 
+For Ruby, the map shows the apps, their folders and `.rb` files, the
+lines of `require` and of constant names, and the gems of the catalog. It
+does not find yet:
+
+- the routes of `config/routes.rb`, the views as pages, and the
+  associations of the models (`belongs_to`, `has_many`);
+- the jobs of `config/recurring.yml`, sidekiq-cron and whenever, and the
+  addresses of the HTTP calls of Ruby;
+- a constant that Ruby finds through an ancestor of a class, or by a
+  name in a string (`constantize`, `const_get`). The lines of constant
+  names are approximate, and the first page of the map says so.
+
 Tests, scripts, configuration files and helpers that only a script uses
 are left out. The card of the app gives their numbers. The map names each
 language that it cannot read, for example `not read: Shell 10 files`.
@@ -447,7 +465,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.12+source`). The first release
+with `+source` (for example `0.1.0-alpha.13+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that

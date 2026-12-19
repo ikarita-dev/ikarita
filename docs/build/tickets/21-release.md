@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T13:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T19:03:57+09:00" }
 ---
 
 ## Question
@@ -226,6 +226,31 @@ and the snapshot 7 (D386): the test of the older shares gives a share of
 snapshot 7 with the binary part of `shop-admin`. The committed map of a
 repository with `.vue`, `.svelte` or `.astro` files changes at the
 upgrade, on purpose. The README says what is new.
+
+The release `0.1.0-alpha.13` (Ruby release A: the Ruby reader, `27a` to
+`27d`, D400 to D413 and D423 to D443) is prepared. It is the second
+release with a new crate, `ikarita-reader-ruby`, so it uses the steps of
+"A new crate" of [16b](/spec/16b-tests-release.md): the list of
+`.github/release/publish-new-crates.sh` is
+`ikarita-model ikarita-reader-ruby`, because the new crate needs
+`ikarita-model` at the same version. The dry run of the script passes
+(it says that `ikarita-model` is on crates.io without `0.1.0-alpha.13`
+and that `ikarita-reader-ruby` is new; both crates package and build
+from their packages), and so does `cargo publish --workspace --dry-run
+--locked` for the thirteen crates. The job `crates` lists
+`ikarita-reader-ruby` after `ikarita-reader-js` and before `ikarita`,
+the one crate that needs it; it skips the two crates that the script
+published, and publishes the other eleven with Trusted Publishing.
+`cargo package --list -p ikarita-reader-ruby` has each file of `src/`.
+`cargo xtask view --check 0.1.0-alpha.13` passes; the views of
+`0.1.0-alpha.2` to `0.1.0-alpha.12` do not change. The map data is
+format 5 (D412), so the view of `0.1.0-alpha.13` refuses a snapshot of
+`0.1.0-alpha.12`: the test of the older shares gives a share of
+`0.1.0-alpha.12` the live map that `0.1.0-alpha.12` made for its site (a
+snapshot 7 with map data of format 4, the same as the one of
+`0.1.0-alpha.11` except `made`), and it opens with the view of its
+version. The committed map of a repository with Ruby code changes at
+the upgrade, on purpose. The README says what is new.
 
 **What is built.** `.github/workflows/release.yml`, as
 [16b](/spec/16b-tests-release.md) says ("The release" and "The workflow
