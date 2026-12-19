@@ -247,17 +247,17 @@
     {
       "open": "js-folder:app/javascript",
       "width": 630,
-      "height": 328,
-      "rowCount": 3,
+      "height": 478,
+      "rowCount": 4,
       "frame": {
-        "x": 53.7,
+        "x": 115.3,
         "y": 134,
-        "width": 522,
-        "height": 192,
-        "heightNow": 192
+        "width": 398.8,
+        "height": 342,
+        "heightNow": 342
       },
       "head": {
-        "x": 67.7,
+        "x": 129.3,
         "y": 148,
         "width": 264.8,
         "height": 28,
@@ -297,7 +297,7 @@
           "height": 34
         }
       ],
-      "contains": "M539.4 64C539.4 95 200.1 95 200.1 126L200.1 142L200.1 148",
+      "contains": "M539.4 64C539.4 95 261.7 95 261.7 126L261.7 142L261.7 148",
       "boxes": [
         {
           "part": "js-file:app/javascript/application.js",
@@ -305,7 +305,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 93.7,
+          "x": 212.7,
           "y": 202,
           "width": 204,
           "height": 96
@@ -315,30 +315,42 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 331.7,
-          "y": 202,
+          "row": 3,
+          "x": 212.7,
+          "y": 352,
           "width": 204,
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "js-file:app/javascript/application.js",
+          "to": "js-folder:app/javascript/controllers",
+          "removed": false,
+          "path": "M314.7 298L314.7 345",
+          "arrow": {
+            "x": 314.7,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
     },
     {
       "open": "js-folder:app/javascript/controllers",
       "width": 774,
-      "height": 328,
-      "rowCount": 3,
+      "height": 436,
+      "rowCount": 4,
       "frame": {
         "x": 205.2,
-        "y": 134,
+        "y": 242,
         "width": 362.8,
         "height": 192,
         "heightNow": 192
       },
       "head": {
         "x": 219.2,
-        "y": 148,
+        "y": 256,
         "width": 228.8,
         "height": 28,
         "text": "folder controllers · 1 inside"
@@ -385,21 +397,44 @@
           "height": 34
         }
       ],
-      "contains": "M679.3 64C679.3 95 333.6 95 333.6 126L333.6 142L333.6 148",
+      "contains": "M679.3 64C679.3 87 533.5 87 533.5 110L533.5 180C533.5 207 333.6 207 333.6 234L333.6 250L333.6 256",
       "boxes": [
+        {
+          "part": "js-file:app/javascript/application.js",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 277,
+          "y": 118,
+          "width": 219.2,
+          "height": 54
+        },
         {
           "part": "js-file:app/javascript/controllers/map_controller.js",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 284.6,
-          "y": 202,
+          "y": 310,
           "width": 204,
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "js-file:app/javascript/application.js",
+          "to": "js-file:app/javascript/controllers/map_controller.js",
+          "removed": false,
+          "path": "M386.6 172C386.6 203 465 203 465 234L465 250L465 248L465 292C465 297.5 386.6 297.5 386.6 303",
+          "arrow": {
+            "x": 386.6,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
     },
     {
       "open": "ruby-app:.",

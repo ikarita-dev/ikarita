@@ -27,7 +27,7 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/entries.rs:7`](../../../../crates/reader-js/src/entries.rs#L7)
 - [module `ikarita-reader-js::resolve`](resolve.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/entries.rs:9`](../../../../crates/reader-js/src/entries.rs#L9)
 
-Indirect: 17 more parts, through the parts above.
+Indirect: 18 more parts, through the parts above.
 
 ## Used by
 

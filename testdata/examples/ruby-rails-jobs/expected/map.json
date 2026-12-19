@@ -1,0 +1,1230 @@
+{
+  "format": 5,
+  "parts": [
+    {
+      "name": "js-file:app/javascript/application.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "application.js",
+      "parent": "js-folder:app/javascript",
+      "outputs": [],
+      "description": {
+        "summary": "The entry of the browser code.",
+        "docComment": {
+          "text": "The entry of the browser code.",
+          "place": {
+            "path": "app/javascript/application.js",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/javascript/application.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/javascript/application.js"
+      ]
+    },
+    {
+      "name": "js-file:app/javascript/controllers/application.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "application.js",
+      "parent": "js-folder:app/javascript/controllers",
+      "outputs": [],
+      "description": {
+        "summary": "The Stimulus application.",
+        "docComment": {
+          "text": "The Stimulus application.",
+          "place": {
+            "path": "app/javascript/controllers/application.js",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/javascript/controllers/application.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/javascript/controllers/application.js"
+      ]
+    },
+    {
+      "name": "js-file:app/javascript/controllers/index.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "index.js",
+      "parent": "js-folder:app/javascript/controllers",
+      "outputs": [],
+      "description": {
+        "summary": "Registers the Stimulus controllers.",
+        "docComment": {
+          "text": "Registers the Stimulus controllers.",
+          "place": {
+            "path": "app/javascript/controllers/index.js",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/javascript/controllers/index.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/javascript/controllers/index.js"
+      ]
+    },
+    {
+      "name": "js-file:app/javascript/controllers/reading_controller.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "reading_controller.js",
+      "parent": "js-folder:app/javascript/controllers",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/javascript/controllers/reading_controller.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/javascript/controllers/reading_controller.js"
+      ]
+    },
+    {
+      "name": "js-folder:app/javascript",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "browser code",
+      "label": "javascript",
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/javascript/application.js",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/javascript/controllers",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "controllers",
+      "parent": "js-folder:app/javascript",
+      "outputs": [],
+      "description": {
+        "summary": "Registers the Stimulus controllers.",
+        "docComment": {
+          "text": "Registers the Stimulus controllers.",
+          "place": {
+            "path": "app/javascript/controllers/index.js",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/javascript/controllers/index.js",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "recurring-task:clear_solid_queue_finished_jobs",
+      "kind": "recurring-task",
+      "role": "job",
+      "form": "plain",
+      "word": "recurring task",
+      "label": "clear_solid_queue_finished_jobs",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "schedule",
+          "value": "every hour at minute 12"
+        },
+        {
+          "name": "command",
+          "value": "SolidQueue::Job.clear_finished_in_batches(sleep_between_batches: 0.3)"
+        },
+        {
+          "name": "environment",
+          "value": "production"
+        },
+        {
+          "name": "schedule-file",
+          "value": "config/recurring.yml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/recurring.yml",
+        "line": 16
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "recurring-task:water_plants",
+      "kind": "recurring-task",
+      "role": "job",
+      "form": "plain",
+      "word": "recurring task",
+      "label": "water_plants",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "schedule",
+          "value": "every day at 6am"
+        },
+        {
+          "name": "class",
+          "value": "WaterPlantsJob"
+        },
+        {
+          "name": "environment",
+          "value": "development"
+        },
+        {
+          "name": "environment",
+          "value": "production"
+        },
+        {
+          "name": "schedule-file",
+          "value": "config/recurring.yml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/recurring.yml",
+        "line": 7
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-app:.",
+      "kind": "ruby-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Rails app",
+      "label": ".",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The app that waters the plants of a greenhouse.",
+        "docComment": {
+          "text": "The app that waters the plants of a greenhouse.",
+          "place": {
+            "path": "config/application.rb",
+            "line": 4
+          },
+          "lastLine": 4
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "module",
+          "value": "Greenhouse"
+        }
+      ],
+      "tags": [
+        "rails"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/application.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "Gemfile",
+        "config/application.rb",
+        "config/importmap.rb",
+        "config/recurring.yml",
+        "config/routes.rb",
+        "config/schedule.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/controllers/api/readings_controller.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "readings_controller.rb",
+      "parent": "ruby-folder:app/controllers/api",
+      "outputs": [],
+      "description": {
+        "summary": "Takes the readings of the sensors.",
+        "docComment": {
+          "text": "Takes the readings of the sensors.",
+          "place": {
+            "path": "app/controllers/api/readings_controller.rb",
+            "line": 2
+          },
+          "lastLine": 2
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "POST /api/readings",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/api/readings_controller.rb",
+            "line": 4
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/api/readings_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/controllers/api/readings_controller.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/controllers/application_controller.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "application_controller.rb",
+      "parent": "ruby-folder:app/controllers",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/application_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/controllers/application_controller.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/controllers/plants_controller.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "plants_controller.rb",
+      "parent": "ruby-folder:app/controllers",
+      "outputs": [],
+      "description": {
+        "summary": "Shows the plants of the greenhouse.",
+        "docComment": {
+          "text": "Shows the plants of the greenhouse.",
+          "place": {
+            "path": "app/controllers/plants_controller.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /plants",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/plants_controller.rb",
+            "line": 3
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /plants/:id",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/plants_controller.rb",
+            "line": 7
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/plants_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/controllers/plants_controller.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/jobs/application_job.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "application_job.rb",
+      "parent": "ruby-folder:app/jobs",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/jobs/application_job.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/jobs/application_job.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/jobs/water_plants_job.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "water_plants_job.rb",
+      "parent": "ruby-folder:app/jobs",
+      "outputs": [],
+      "description": {
+        "summary": "Waters each plant that the forecast says is dry.",
+        "docComment": {
+          "text": "Waters each plant that the forecast says is dry.",
+          "place": {
+            "path": "app/jobs/water_plants_job.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationJob"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/jobs/water_plants_job.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/jobs/water_plants_job.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/application_record.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "application_record.rb",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/application_record.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/application_record.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/plant.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "plant.rb",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": {
+        "summary": "A plant of the greenhouse, with its last reading.",
+        "docComment": {
+          "text": "A plant of the greenhouse, with its last reading.",
+          "place": {
+            "path": "app/models/plant.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationRecord"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/plant.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/plant.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/services/care_advisor.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "care_advisor.rb",
+      "parent": "ruby-folder:app/services",
+      "outputs": [],
+      "description": {
+        "summary": "Asks an AI model how to care for a plant.",
+        "docComment": {
+          "text": "Asks an AI model how to care for a plant.",
+          "place": {
+            "path": "app/services/care_advisor.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/services/care_advisor.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/services/care_advisor.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/services/sensor_hub.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "sensor_hub.rb",
+      "parent": "ruby-folder:app/services",
+      "outputs": [],
+      "description": {
+        "summary": "Lists the sensors of the hub.",
+        "docComment": {
+          "text": "Lists the sensors of the hub.",
+          "place": {
+            "path": "app/services/sensor_hub.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/services/sensor_hub.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/services/sensor_hub.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/services/weather_client.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "weather_client.rb",
+      "parent": "ruby-folder:app/services",
+      "outputs": [],
+      "description": {
+        "summary": "Reads the forecast of the next day.",
+        "docComment": {
+          "text": "Reads the forecast of the next day.",
+          "place": {
+            "path": "app/services/weather_client.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/services/weather_client.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/services/weather_client.rb"
+      ]
+    },
+    {
+      "name": "ruby-folder:app",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "parent": "ruby-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/api/readings_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/controllers",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Rails controllers",
+      "label": "controllers",
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/api/readings_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/controllers/api",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "api",
+      "parent": "ruby-folder:app/controllers",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/api/readings_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/jobs",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Rails jobs",
+      "label": "jobs",
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/jobs/application_job.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/models",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Rails models",
+      "label": "models",
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/application_record.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/services",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "services",
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/services/care_advisor.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:openai",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "AI service",
+      "label": "OpenAI",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "host",
+          "value": "api.openai.com"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/services/care_advisor.rb",
+        "line": 3
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:posthog",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "analytics service",
+      "label": "PostHog",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "posthog-js 1.200.0 in config/importmap.rb"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/importmap.rb",
+        "line": 6
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "web-address:sensorly.dev",
+      "kind": "web-address",
+      "role": "outside",
+      "form": "plain",
+      "word": "web address",
+      "label": "hub.sensorly.dev",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "host",
+          "value": "hub.sensorly.dev"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/services/sensor_hub.rb",
+        "line": 4
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "web-address:skyfacts.dev",
+      "kind": "web-address",
+      "role": "outside",
+      "form": "plain",
+      "word": "web address",
+      "label": "api.skyfacts.dev",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "host",
+          "value": "api.skyfacts.dev"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/services/weather_client.rb",
+        "line": 3
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "whenever-job:1.day, at: \"4:30 am\"",
+      "kind": "whenever-job",
+      "role": "job",
+      "form": "plain",
+      "word": "whenever job",
+      "label": "1.day, at: \"4:30 am\"",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "schedule",
+          "value": "1.day, at: \"4:30 am\""
+        },
+        {
+          "name": "command",
+          "value": "runner \"Plant.archive_dead\""
+        },
+        {
+          "name": "schedule-file",
+          "value": "config/schedule.rb"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/schedule.rb",
+        "line": 2
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "js-file:app/javascript/application.js",
+      "to": "js-file:app/javascript/controllers/index.js",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/javascript/application.js",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/javascript/application.js",
+      "to": "service:posthog",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/javascript/application.js",
+            "line": 3
+          },
+          "name": "posthog-js"
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/javascript/controllers/index.js",
+      "to": "js-file:app/javascript/controllers/application.js",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/javascript/controllers/index.js",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/javascript/controllers/index.js",
+      "to": "js-file:app/javascript/controllers/reading_controller.js",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/javascript/controllers/index.js",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/javascript/controllers/reading_controller.js",
+      "to": "ruby-file:app/controllers/api/readings_controller.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "calls",
+          "place": {
+            "path": "app/javascript/controllers/reading_controller.js",
+            "line": 4
+          },
+          "name": "/api/readings"
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/javascript/controllers/reading_controller.js",
+      "to": "ruby-file:app/controllers/plants_controller.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "calls",
+          "place": {
+            "path": "app/javascript/controllers/reading_controller.js",
+            "line": 8
+          },
+          "name": "/plants/"
+        }
+      ]
+    },
+    {
+      "from": "recurring-task:clear_solid_queue_finished_jobs",
+      "to": "ruby-app:.",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs",
+          "place": {
+            "path": "config/recurring.yml",
+            "line": 16
+          },
+          "name": "SolidQueue::Job.clear_finished_in_batches(sleep_between_batches: 0.3)"
+        }
+      ]
+    },
+    {
+      "from": "recurring-task:water_plants",
+      "to": "ruby-file:app/jobs/water_plants_job.rb",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs",
+          "place": {
+            "path": "config/recurring.yml",
+            "line": 7
+          },
+          "name": "WaterPlantsJob"
+        }
+      ]
+    },
+    {
+      "from": "ruby-app:.",
+      "to": "service:posthog",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "config/importmap.rb",
+            "line": 6
+          },
+          "name": "posthog-js"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/api/readings_controller.rb",
+      "to": "ruby-file:app/models/plant.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/controllers/api/readings_controller.rb",
+            "line": 5
+          },
+          "name": "Plant"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/plants_controller.rb",
+      "to": "ruby-file:app/models/plant.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/controllers/plants_controller.rb",
+            "line": 4
+          },
+          "name": "Plant"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/jobs/water_plants_job.rb",
+      "to": "ruby-file:app/services/weather_client.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/jobs/water_plants_job.rb",
+            "line": 4
+          },
+          "name": "WeatherClient"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/services/care_advisor.rb",
+      "to": "service:openai",
+      "exact": false,
+      "found": [
+        {
+          "fact": "address",
+          "place": {
+            "path": "app/services/care_advisor.rb",
+            "line": 3
+          },
+          "name": "api.openai.com"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/services/sensor_hub.rb",
+      "to": "web-address:sensorly.dev",
+      "exact": false,
+      "found": [
+        {
+          "fact": "address",
+          "place": {
+            "path": "app/services/sensor_hub.rb",
+            "line": 4
+          },
+          "name": "hub.sensorly.dev"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/services/weather_client.rb",
+      "to": "web-address:skyfacts.dev",
+      "exact": false,
+      "found": [
+        {
+          "fact": "address",
+          "place": {
+            "path": "app/services/weather_client.rb",
+            "line": 3
+          },
+          "name": "api.skyfacts.dev"
+        }
+      ]
+    },
+    {
+      "from": "whenever-job:1.day, at: \"4:30 am\"",
+      "to": "ruby-app:.",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs",
+          "place": {
+            "path": "config/schedule.rb",
+            "line": 2
+          },
+          "name": "runner \"Plant.archive_dead\""
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "constants that Ruby finds through an ancestor or by a name in a string",
+      "place": null
+    },
+    {
+      "text": "database packages that do not name their engine",
+      "place": {
+        "path": "app/models/application_record.rb",
+        "line": 1
+      }
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "ruby-app:.",
+      "reason": "configuration",
+      "files": 4
+    }
+  ],
+  "notRead": []
+}

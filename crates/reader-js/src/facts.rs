@@ -97,9 +97,11 @@ pub(crate) fn facts(
             joins: crate::browser::joins(repo, app),
         });
     }
+    // The browser code of a Rails app calls the routes of its own app
+    // (27e, D421): its path calls count as those of a website.
     let websites: Vec<bool> = app_facts
         .iter()
-        .map(|facts| facts.words.outputs.contains(&Output::Website))
+        .map(|facts| facts.words.outputs.contains(&Output::Website) || facts.joins)
         .collect();
     let joins = run
         .apps

@@ -147,8 +147,19 @@
     "selected": [
       {
         "part": "js-file:app/javascript/application.js",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-folder:app/javascript/controllers",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/javascript/application.js",
+            "to": "js-folder:app/javascript/controllers",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "js-folder:app/javascript",
@@ -157,8 +168,19 @@
       },
       {
         "part": "js-folder:app/javascript/controllers",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-file:app/javascript/application.js",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/javascript/application.js",
+            "to": "js-folder:app/javascript/controllers",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   },
@@ -166,14 +188,52 @@
     "open": "js-folder:app/javascript/controllers",
     "selected": [
       {
+        "part": "js-file:app/javascript/application.js",
+        "boxes": [
+          {
+            "part": "js-file:app/javascript/controllers/map_controller.js",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/javascript/application.js",
+            "to": "js-file:app/javascript/controllers/map_controller.js",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
         "part": "js-file:app/javascript/controllers/map_controller.js",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-file:app/javascript/application.js",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/javascript/application.js",
+            "to": "js-file:app/javascript/controllers/map_controller.js",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "js-folder:app/javascript/controllers",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-file:app/javascript/application.js",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/javascript/application.js",
+            "to": "js-file:app/javascript/controllers/map_controller.js",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   },

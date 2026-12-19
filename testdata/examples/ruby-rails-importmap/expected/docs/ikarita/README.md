@@ -20,8 +20,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - database packages that do not name their engine
   - [`app/models/application_record.rb:1`](../../app/models/application_record.rb#L1)
 - entry points of frameworks with no pattern
-- imports of a name that no package.json declares
-  - [`app/javascript/application.js:2`](../../app/javascript/application.js#L2)
 - outside services and databases that no package of the catalog names
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts

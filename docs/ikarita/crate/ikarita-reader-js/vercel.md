@@ -33,11 +33,11 @@ None.
 - [module `ikarita-reader-js::paths`](paths.md) · approximate · `use` line · [`crates/reader-js/src/vercel.rs:17`](../../../../crates/reader-js/src/vercel.rs#L17)
 - [module `ikarita-reader-js::scan`](scan.md) · approximate · `use` line · [`crates/reader-js/src/vercel.rs:18`](../../../../crates/reader-js/src/vercel.rs#L18)
 
-Indirect: 11 more parts, through the parts above.
+Indirect: 12 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-js::facts`](facts.md) · approximate · path in the code · [`crates/reader-js/src/facts.rs:223`](../../../../crates/reader-js/src/facts.rs#L223)
+- [module `ikarita-reader-js::facts`](facts.md) · approximate · path in the code · [`crates/reader-js/src/facts.rs:225`](../../../../crates/reader-js/src/facts.rs#L225)
 - [module `ikarita-reader-js::scan`](scan.md) · approximate · path in the code · [`crates/reader-js/src/scan.rs:38`](../../../../crates/reader-js/src/scan.rs#L38)
 
 Indirect: 17 more parts, through the parts above.

@@ -28,6 +28,7 @@ mod facts;
 mod framework;
 mod handlers;
 mod html;
+mod importmap;
 mod keep;
 mod kinds;
 mod leave;

@@ -22,7 +22,7 @@ None.
 
 ## Uses
 
-None.
+- [folder `app/javascript/controllers`](controllers.md) · exact · 1 relation of a part inside · [`app/javascript/application.js:2`](../../../../../../app/javascript/application.js#L2)
 
 ## Used by
 
@@ -30,4 +30,10 @@ None.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  ruby_app___Aroot__app__javascript__application_T2ejs["JavaScript file application.js"]:::this
+  ruby_app___Aroot__app__javascript__controllers["folder controllers"]
+  ruby_app___Aroot__app__javascript__application_T2ejs --> ruby_app___Aroot__app__javascript__controllers
+  classDef this stroke-width:3px
+```

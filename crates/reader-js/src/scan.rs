@@ -36,6 +36,9 @@ pub(crate) struct Repo<'a> {
     /// The crons of each `vercel.json`, by its path; `None` for a file
     /// that cannot be read (21c).
     pub vercel: BTreeMap<&'a str, Option<Vec<crate::vercel::Cron>>>,
+    /// The pins of each `config/importmap.rb`, by the folder of its Rails
+    /// app (27e, D420).
+    pub importmaps: BTreeMap<String, crate::importmap::Importmap>,
 }
 
 impl<'a> Repo<'a> {
@@ -56,6 +59,7 @@ impl<'a> Repo<'a> {
             pages: HashSet::new(),
             prisma: BTreeMap::new(),
             vercel: BTreeMap::new(),
+            importmaps: BTreeMap::new(),
         };
         for path in files {
             for folder in upward(folder_of(path)) {
@@ -74,6 +78,17 @@ impl<'a> Repo<'a> {
                 "vercel.json" => {
                     repo.vercel
                         .insert(path, crate::vercel::crons(&bytes(path)?));
+                }
+                "importmap.rb"
+                    if path == "config/importmap.rb" || path.ends_with("/config/importmap.rb") =>
+                {
+                    let bytes = bytes(path)?;
+                    if bytes.len() <= LIMIT {
+                        let rails = folder_of(folder_of(path));
+                        let text = String::from_utf8_lossy(&bytes);
+                        repo.importmaps
+                            .insert(rails.to_owned(), crate::importmap::read(&text));
+                    }
                 }
                 "Cargo.toml" | "go.mod" => {
                     repo.manifests.insert(folder_of(path));

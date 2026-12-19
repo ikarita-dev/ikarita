@@ -26,9 +26,10 @@ None.
 
 - [module `ikarita-reader-js::alias`](alias.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/resolve.rs:7`](../../../../crates/reader-js/src/resolve.rs#L7)
 - [module `ikarita-reader-js::apps`](apps.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/resolve.rs:8`](../../../../crates/reader-js/src/resolve.rs#L8)
-- [module `ikarita-reader-js::paths`](paths.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-js/src/resolve.rs:9`](../../../../crates/reader-js/src/resolve.rs#L9)
-- [module `ikarita-reader-js::scan`](scan.md) · approximate · `use` line · [`crates/reader-js/src/resolve.rs:10`](../../../../crates/reader-js/src/resolve.rs#L10)
-- [module `ikarita-reader-js::tsconfig`](tsconfig.md) · approximate · `use` line · [`crates/reader-js/src/resolve.rs:11`](../../../../crates/reader-js/src/resolve.rs#L11)
+- [module `ikarita-reader-js::importmap`](importmap.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/resolve.rs:9`](../../../../crates/reader-js/src/resolve.rs#L9)
+- [module `ikarita-reader-js::paths`](paths.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-js/src/resolve.rs:10`](../../../../crates/reader-js/src/resolve.rs#L10)
+- [module `ikarita-reader-js::scan`](scan.md) · approximate · `use` line · [`crates/reader-js/src/resolve.rs:11`](../../../../crates/reader-js/src/resolve.rs#L11)
+- [module `ikarita-reader-js::tsconfig`](tsconfig.md) · approximate · `use` line · [`crates/reader-js/src/resolve.rs:12`](../../../../crates/reader-js/src/resolve.rs#L12)
 
 Indirect: 14 more parts, through the parts above.
 
@@ -44,31 +45,7 @@ Indirect: 14 more parts, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_reader_js__alias["module alias"]
-  crate__ikarita_reader_js__apps["module apps"]
-  crate__ikarita_reader_js__entries["module entries"]
-  crate__ikarita_reader_js__entry["module entry"]
-  crate__ikarita_reader_js__facts["module facts"]
-  crate__ikarita_reader_js__packages["module packages"]
-  crate__ikarita_reader_js__paths["module paths"]
-  crate__ikarita_reader_js__resolve["module resolve"]:::this
-  crate__ikarita_reader_js__run["module run"]
-  crate__ikarita_reader_js__scan["module scan"]
-  crate__ikarita_reader_js__tsconfig["module tsconfig"]
-  crate__ikarita_reader_js__entries -.-> crate__ikarita_reader_js__resolve
-  crate__ikarita_reader_js__entry -.-> crate__ikarita_reader_js__resolve
-  crate__ikarita_reader_js__facts -.-> crate__ikarita_reader_js__resolve
-  crate__ikarita_reader_js__packages -.-> crate__ikarita_reader_js__resolve
-  crate__ikarita_reader_js__resolve -.-> crate__ikarita_reader_js__alias
-  crate__ikarita_reader_js__resolve -.-> crate__ikarita_reader_js__apps
-  crate__ikarita_reader_js__resolve -.-> crate__ikarita_reader_js__paths
-  crate__ikarita_reader_js__resolve -.-> crate__ikarita_reader_js__scan
-  crate__ikarita_reader_js__resolve -.-> crate__ikarita_reader_js__tsconfig
-  crate__ikarita_reader_js__run -.-> crate__ikarita_reader_js__resolve
-  classDef this stroke-width:3px
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.
 
 ## Inside
 
