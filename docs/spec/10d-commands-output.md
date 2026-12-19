@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: JSON and messages"
 description: "Specifies the JSON result of ikarita map, check, open, hooks, skill and template field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T02:14:48+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T21:05:08+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
@@ -269,7 +269,7 @@ gives them as `hook-failed`.
 | `toolchain-missing` | `CommandFailed` of `cargo metadata` when the Rust toolchain of the toolchain file of the repository is not installed ([The command runner](/spec/03e-command-runner.md)) | `"<command>" needs the Rust toolchain <channel> in <folder>, and it is not installed` (`<folder>` as for `command-failed`) | `Install it with "rustup toolchain install <channel>", then run the command again.` |
 | `root-not-utf8` | `CommandFailed` of `cargo metadata` when the path of the repository is not UTF-8 (only on Linux; [The command runner](/spec/03e-command-runner.md)) | `the path of the repository is not valid UTF-8, and "<command>" takes only UTF-8 paths` | `Move the repository to a path that is valid UTF-8, then run the command again.` |
 | `same-stable-name` | `SameStableName` ([The stable names](/spec/02d-stable-names.md)) | `two parts have the stable name <name>: <place> and <place>` (each place `<path>:<line>`, or `<path>` when its line is null; more than two joined with `, ` and a last ` and `) | `Rename the folder or the file of one of them, then run the command again.` |
-| `nothing-to-map` | `NothingToMap` ([The core](/spec/07a-core-map.md)) | `found no Cargo.toml, go.mod or Wrangler file and no TypeScript or JavaScript app in this repository, outside the folders that ikarita skips (testdata, node_modules, target, vendor, and names that start with ".")` | `ikarita v0 maps Rust, Go, TypeScript and JavaScript code.` |
+| `nothing-to-map` | `NothingToMap` ([The core](/spec/07a-core-map.md)) | `found no Cargo.toml, go.mod or Wrangler file and no TypeScript, JavaScript or Ruby app in this repository, outside the folders that ikarita skips (testdata, node_modules, target, vendor, and names that start with ".")` | `ikarita v0 maps Rust, Go, TypeScript, JavaScript and Ruby code.` |
 
 The row of `broken-manifest` comes from the `BrokenManifest` of the
 reader: its `path` and its `message`. For a `Cargo.toml`, the `message`

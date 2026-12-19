@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the skill"
 description: "Specifies the skill of ikarita: what it is, its complete text and header, where the command ikarita skill installs it, how the first ikarita map installs it and a later map updates it, and how a new version of the tool updates it."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T14:27:43+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T21:05:08+09:00" }
 ---
 
 This file specifies the skill, the text that tells an agent how to use
@@ -110,8 +110,8 @@ and CI runs `ikarita check`. It does not show changes that are not committed.
 3. Read "Used by" on these pages: these parts can break with your change;
    check them after it. "Indirect" counts those that use it through others.
 4. Read "What the map did not look for": two parts with no line can still be
-   related (a call over the network). `approximate`: from a parse with no
-   type-check; `exact`: a Cargo dependency, a Go import or a binding name.
+   related (a call over the network). `approximate`: a parse, no type-check;
+   `exact`: a Cargo dependency, an import, a `require` or a binding name.
 5. A part that you change says "No description in the code.": see below.
 6. For the data as JSON, run `ikarita map --json --dry-run`.
    The key `data` inside `map` holds the parts and the relations.

@@ -94,7 +94,27 @@ fn nothing_to_map() {
         &repo,
         &[],
         "nothing-to-map",
-        "found no Cargo.toml, go.mod or Wrangler file and no TypeScript or JavaScript app in this repository, outside the folders that ikarita skips (testdata, node_modules, target, vendor, and names that start with \".\"). ikarita v0 maps Rust, Go, TypeScript and JavaScript code.",
+        "found no Cargo.toml, go.mod or Wrangler file and no TypeScript, JavaScript or Ruby app in this repository, outside the folders that ikarita skips (testdata, node_modules, target, vendor, and names that start with \".\"). ikarita v0 maps Rust, Go, TypeScript, JavaScript and Ruby code.",
+    );
+}
+
+/// A `Gemfile` that only installs tools gives no App (27a), as a
+/// `package.json` that only holds a linter (D236): nothing to map, and the
+/// message names Ruby (D460).
+#[test]
+fn a_gemfile_of_tools_only_is_nothing_to_map() {
+    let repo = TestRepo::new();
+    repo.write(
+        "Gemfile",
+        "source \"https://rubygems.org\"\n\ngem \"jekyll\"\n",
+    );
+    repo.write("_config.yml", "title: A site\n");
+    repo.commit_all();
+    both(
+        &repo,
+        &[],
+        "nothing-to-map",
+        "found no Cargo.toml, go.mod or Wrangler file and no TypeScript, JavaScript or Ruby app in this repository, outside the folders that ikarita skips (testdata, node_modules, target, vendor, and names that start with \".\"). ikarita v0 maps Rust, Go, TypeScript, JavaScript and Ruby code.",
     );
 }
 

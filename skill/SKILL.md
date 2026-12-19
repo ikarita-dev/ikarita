@@ -20,8 +20,8 @@ and CI runs `{{NAME}} check`. It does not show changes that are not committed.
 3. Read "Used by" on these pages: these parts can break with your change;
    check them after it. "Indirect" counts those that use it through others.
 4. Read "What the map did not look for": two parts with no line can still be
-   related (a call over the network). `approximate`: from a parse with no
-   type-check; `exact`: a Cargo dependency, a Go import or a binding name.
+   related (a call over the network). `approximate`: a parse, no type-check;
+   `exact`: a Cargo dependency, an import, a `require` or a binding name.
 5. A part that you change says "No description in the code.": see below.
 6. For the data as JSON, run `{{NAME}} map --json --dry-run`.
    The key `data` inside `map` holds the parts and the relations.

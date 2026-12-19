@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: from the facts to the map data"
 description: "Specifies how the core runs the readers and makes the map data from their facts: the run, the check, the join by a shared name, the merge of the relations, the descriptions, the files and their hashes, what the map did not look for, the final sort, and what the core adds around the map data."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T21:05:08+09:00" }
 ---
 
 This file specifies how the core makes the map data from the facts of the
@@ -34,11 +34,11 @@ tree. Each step uses only the result of the steps before it.
    `go`, `wrangler`, `js`), with the list of files.
 3. When no reader recognises a file, or when no reader that ran gives a
    part or an entry (a repository whose only `package.json` holds a
-   linter, D236), the tool stops and writes no map (D59). The error is `NothingToMap`. It has no field.
+   linter, D236, or whose only `Gemfile` installs tools, 27a), the tool stops and writes no map (D59). The error is `NothingToMap`. It has no field.
    [The commands: output and messages](/spec/10d-commands-output.md) gives its message: it must say
    that the tool found no `Cargo.toml`, no `go.mod`, no Wrangler file and
-   no TypeScript or JavaScript app outside the skipped folders, and that
-   ikarita maps Rust, Go, TypeScript and JavaScript. In a hook, it is one line and the commit passes (D73).
+   no TypeScript, JavaScript or Ruby app outside the skipped folders, and
+   that ikarita maps Rust, Go, TypeScript, JavaScript and Ruby (D460). In a hook, it is one line and the commit passes (D73).
 4. The core calls `read` of each reader that recognises files. The readers
    run at the same time, each on its own thread, with the same tree and the
    same `CommandRunner`. The core waits until each of them has finished.
