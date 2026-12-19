@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-ruby::child"
-description: "The parse of the reader in its parse child (27a, \"The limits\"; 03e; D163)."
+description: "The parse of the reader in its parse child (27a, \"The limits\"; 03e; D163, D490)."
 x-ikarita-format: "1"
 ---
 
@@ -15,12 +15,13 @@ x-ikarita-format: "1"
 ## What it does
 
 > The parse of the reader in its parse child (27a, "The limits"; 03e;
-> D163). One request is one file: a code file, a `Gemfile` or a
-> `.gemspec`. The reply says that a limit refuses the file, that it is
-> minified, or gives its facts. The reader sends the requests to the
-> parse child of the runner, or with no child serves them itself, with
-> the same code. A child that stops on a file loses only that file: it
-> is refused.
+> D163, D490). One request holds one or more files: code files, a
+> `Gemfile`, a `.gemspec`. The reply gives, for each file, that a limit
+> refuses it, that it is minified, or its facts. The reader sends the
+> requests to the parse child of the runner, or with no child serves
+> them itself, with the same code. When a child stops on a request, the
+> reader sends each of its files alone: a file that stops a child alone
+> is refused, and costs only itself.
 
 ## Entry points and pages
 
@@ -28,9 +29,9 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/child.rs:13`](../../../../crates/reader-ruby/src/child.rs#L13)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-ruby/src/child.rs:13`](../../../../crates/reader-ruby/src/child.rs#L13)
 - [module `ikarita-reader-ruby::parse`](parse.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/child.rs:16`](../../../../crates/reader-ruby/src/child.rs#L16)
-- [module `ikarita-reader-ruby::services`](services.md) · approximate · path in the code · [`crates/reader-ruby/src/child.rs:212`](../../../../crates/reader-ruby/src/child.rs#L212)
+- [module `ikarita-reader-ruby::services`](services.md) · approximate · path in the code · [`crates/reader-ruby/src/child.rs:131`](../../../../crates/reader-ruby/src/child.rs#L131)
 - [module `ikarita-reader-ruby::stack`](stack.md) · approximate · `use` line · [`crates/reader-ruby/src/child.rs:17`](../../../../crates/reader-ruby/src/child.rs#L17)
 - [module `ikarita-reader-ruby::tokens`](tokens.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/child.rs:18`](../../../../crates/reader-ruby/src/child.rs#L18)
 
@@ -53,3 +54,25 @@ Indirect: 6 more parts, through the parts above.
 ## Neighbours
 
 This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.
+
+## Inside
+
+This part has 2 parts inside, 1 related part outside and 1 relation.
+
+```mermaid
+flowchart TB
+  crate__ikarita_model("crate ikarita-model · library"):::outside
+  subgraph crate__ikarita_reader_ruby__child ["module child"]
+    crate__ikarita_reader_ruby__child__batch["module batch"]
+    crate__ikarita_reader_ruby__child__files["module files"]
+  end
+  crate__ikarita_reader_ruby__child__files -.-> crate__ikarita_model
+  classDef outside stroke-dasharray:4 3
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita-reader-ruby::child::batch`](child/batch.md) · The bound of one request of the reader to its parse child (03e, 27a; D490): the most files and the most bytes in it. · uses 0, used by 0
+- [module `ikarita-reader-ruby::child::files`](child/files.md) · The side of the reader: the files of one run, parsed once each, with many files in each request to the parse child (03e, 27a; D163, D490). · uses 1, used by 0
