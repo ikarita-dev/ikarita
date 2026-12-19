@@ -300,6 +300,7 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<F
         packages: services.packages,
         variables: services.variables,
         local_calls: services.local_calls,
+        addresses: services.addresses,
         hosts,
         folder_words,
         ..Facts::default()

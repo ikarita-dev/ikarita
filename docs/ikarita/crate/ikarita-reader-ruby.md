@@ -38,7 +38,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 18 relations of parts inside · [`crates/reader-ruby/Cargo.toml:11`](../../../crates/reader-ruby/Cargo.toml#L11)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 19 relations of parts inside · [`crates/reader-ruby/Cargo.toml:11`](../../../crates/reader-ruby/Cargo.toml#L11)
 
 ## Used by
 
@@ -58,7 +58,7 @@ flowchart TB
 
 ## Inside
 
-This part has 27 parts inside, 1 related part outside and 117 relations.
+This part has 27 parts inside, 1 related part outside and 118 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -105,7 +105,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 7
 
 - [module `ikarita-reader-ruby::kinds`](ikarita-reader-ruby/kinds.md) · The kinds of the parts of the Ruby reader (27a, 27b; D204, D402): an App, its folders and its code files; and the jobs of the declared schedules (27e, D418). · uses 1, used by 4
-- [module `ikarita-reader-ruby::parse`](ikarita-reader-ruby/parse.md) · The parse of one code file with tree-sitter (27a, "The parser"; 27b, "Descriptions"; 27c, "The references"): its `class` and `module` declarations with their doc comments, its constant references with their nesting, its `require` lines, and its file comment. · uses 0, used by 10
+- [module `ikarita-reader-ruby::parse`](ikarita-reader-ruby/parse.md) · The parse of one code file with tree-sitter (27a, "The parser"; 27b, "Descriptions"; 27c, "The references"): its `class` and `module` declarations with their doc comments, its constant references with their nesting, its `require` lines, and its file comment. · uses 1, used by 10
 - [module `ikarita-reader-ruby::paths`](ikarita-reader-ruby/paths.md) · The paths of the repository (27a, "Rules for the whole reader"): the folder and the name of a path, a path from a folder, and the code files. · uses 0, used by 15
 - [module `ikarita-reader-ruby::rails`](ikarita-reader-ruby/rails.md) · The words of the known folders of Rails (27b, D425) and the base classes of a Rails app that get no line (27c, D424). · uses 1, used by 2
 - [module `ikarita-reader-ruby::stack`](ikarita-reader-ruby/stack.md) · The size of the stack on which the reader parses (19a, 27a): tree-sitter parses with a stack of its own, and the reader walks a tree with a cursor, not by recursion; the large stack is a margin for the code of the libraries. · uses 0, used by 1

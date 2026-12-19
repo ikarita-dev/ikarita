@@ -237,3 +237,41 @@ fn two_apps_with_one_task_key_get_a_qualifier() {
     part(&facts, "recurring-task:clear@one");
     part(&facts, "recurring-task:clear@two");
 }
+
+#[test]
+fn the_addresses_of_a_file_and_of_an_initializer() {
+    let mut files: Vec<(&str, &str)> = BASE.to_vec();
+    files.push((
+        "app/services/weather.rb",
+        "class Weather\n  BASE = \"https://api.skyfacts.dev\"\n  def today = Net::HTTP.get(URI(\"#{BASE}/today\"))\n  def other = Net::HTTP.get(URI(\"#{BASE}/other\"))\n  def link = \"https://#{zone}.skyfacts.dev\"\nend\n",
+    ));
+    files.push((
+        "config/initializers/hooks.rb",
+        "HOOKS = Faraday.new(url: \"https://hooks.pondly.dev\")\n",
+    ));
+    let facts = read(&files);
+    let list: Vec<(&str, &str, bool, Option<u32>)> = facts
+        .addresses
+        .iter()
+        .map(|a| (a.from.as_str(), a.host.as_str(), a.request, a.place.line))
+        .collect();
+    assert_eq!(
+        list,
+        [
+            ("ruby-app:.", "hooks.pondly.dev", true, Some(1)),
+            (
+                "ruby-file:app/services/weather.rb",
+                "api.skyfacts.dev",
+                true,
+                Some(2)
+            ),
+        ]
+    );
+    assert!(
+        facts
+            .not_looked_for
+            .iter()
+            .any(|e| e.text == "addresses whose host is not a fixed text"
+                && e.place.as_ref().and_then(|p| p.line) == Some(5))
+    );
+}
