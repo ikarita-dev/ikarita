@@ -31,6 +31,14 @@ const APP: &[(&str, &str)] = &[
         "require \"aws-sdk-s3\"\nclass Upload\n  def call = Aws::S3::Client.new(region: ENV[\"AWS_REGION\"])\n  def other = ENV[name]\n  def test = Mongo::Client.new\nend\n",
     ),
     (
+        "app/services/stripe/helper.rb",
+        "module Stripe\n  class Helper\n  end\nend\n",
+    ),
+    (
+        "app/services/only_helper.rb",
+        "class OnlyHelper\n  def call = Stripe::Helper.new\nend\n",
+    ),
+    (
         "app/services/stripe_sync.rb",
         "# The own class of the app, with the name of a gem.\nclass StripeSync\n  def call = Stripe::Customer.list\nend\n",
     ),

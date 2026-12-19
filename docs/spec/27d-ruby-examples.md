@@ -4,7 +4,7 @@ title: "ikarita spec 27d — the Ruby reader: examples, tests, data, order of wo
 description: "The made-up example repositories of release A of the Ruby reader (a Rails app, a plain gem, a Rails engine in the same repository, a Sinatra app, loose scripts and a Homebrew formula, a Go command line beside a Rails app, descriptions, constants, errors, services), the tests of the same kinds as the other readers, the change of the map data and of the committed map, the order of work, the size and the speed goal. The fourth of five files on the Ruby reader."
 tags: [ikarita, spec, ruby, issue-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T14:19:19+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T14:39:46+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-19T12:58:00+09:00" }
 ---
 
@@ -250,6 +250,12 @@ variables with a name that is not a fixed text`).
   one Rails app (models, services, controllers that name each other in
   nested modules): `ikarita map` in at most 1 second, on the computer of
   the measures of 19a.
+- **Measured in release A**: the binary is 2.6 MB larger (13 889 888 to
+  16 506 416 bytes). The speed test (`tests/commands/ruby_speed.rs`)
+  makes 1 000 files of about 5 KB; `ikarita map` of the release build
+  takes 0.64 s. The first build took 1.35 s: the walk asked tree-sitter
+  for the parent of each node, and tree-sitter finds it from the root.
+  The walk now keeps the kinds of the parents in a stack.
 
 # Decisions covered
 

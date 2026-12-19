@@ -107,11 +107,16 @@ pub(crate) fn services(
             for reference in &file.references {
                 let name = reference.name.trim_start_matches("::");
                 let segments: Vec<&str> = name.split("::").collect();
+                // The constant of a gem, unless the code names a class or
+                // module of the App below it: `Twilio::Resolver` when the
+                // App opens `module Twilio` is the App's own code, while
+                // `Twilio::REST::Client` and `Twilio` are the gem.
                 let found = (1..=segments.len()).rev().find_map(|end| {
                     let prefix = segments[..end].join("::");
-                    libs.get(prefix.as_str())
-                        .filter(|_| !own[at].knows(&prefix))
-                        .cloned()
+                    let packages = libs.get(prefix.as_str())?;
+                    let own_name = (end + 1..=segments.len())
+                        .any(|upto| own[at].knows(&segments[..upto].join("::")));
+                    (!own_name).then(|| packages.clone())
                 });
                 for package in found.unwrap_or_default() {
                     if package == ACTIVE_RECORD || all.contains(package) {

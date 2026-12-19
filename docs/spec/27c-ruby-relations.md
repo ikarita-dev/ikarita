@@ -4,7 +4,7 @@ title: "ikarita spec 27c — the Ruby reader: relations, gems, services, databas
 description: "Which relations the Ruby reader gives: require_relative and require to a file of the repository (exact), a constant name that the naming rule of Zeitwerk and the class and module declarations resolve to a file (approximate), the gems of the repository (exact); and its facts for the catalog join: the gems of a Gemfile and a gemspec, the constants and requires that use them, the database engine of config/database.yml, the names of environment variables, the new ecosystem rubygems and its first catalog rows. The third of five files on the Ruby reader."
 tags: [ikarita, spec, ruby, issue-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T14:18:39+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T14:36:20+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-19T12:58:00+09:00" }
 ---
 
@@ -174,7 +174,7 @@ The Ruby reader gives `PackageFact`s (21a) with the new ecosystem
 | Kind | From | Fact |
 | --- | --- | --- |
 | Declared (`declared: true`) | the App | each `gem` of the Gemfile in a group other than only `development` and `test` (a gem with no group counts), and each `add_dependency` / `add_runtime_dependency` of the gemspec; `version` = the first requirement string as written (`~> 13.0`), else null; `manifest` = the Gemfile or gemspec; `place` = the line of the call |
-| Used (`declared: false`) | the deepest code part: the file | a constant reference whose start is the `lib` of a `rubygems` row (`Stripe`, `Aws::S3`, `Twilio`), when the App declares that gem in any group and no known name of the App is that constant; or a `require` of the gem name, or of a path that starts with it and `/` |
+| Used (`declared: false`) | the deepest code part: the file | a constant reference whose start is the `lib` of a `rubygems` row (`Stripe`, `Aws::S3`, `Twilio`), when the App declares that gem in any group and the reference names no class or module of the App below that constant (`Twilio::Resolver` is the App's code when it opens `module Twilio`; `Twilio::REST::Client` stays the gem); or a `require` of the gem name, or of a path that starts with it and `/` |
 
 - **The column `lib`** of `packages.txt` (21b) holds, for `rubygems`, the
   constant of the gem: a gem is called by its constant, and Bundler

@@ -9,8 +9,9 @@ function markWord(cls) {
 }
 
 // A label wider than its box goes onto a second line, and the
-// description then has one line (D432): 7.8 px for each character.
-const LABEL_CHAR = 7.8;
+// description then has one line (D432): 8.4 px for each character, a
+// little more than the 8.1 px of the font, so a label never gets cut.
+const LABEL_CHAR = 8.4;
 
 // The text of a box: the kind word and chips, the label, the description
 // or the facts, and the badges.
