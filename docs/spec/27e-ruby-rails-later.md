@@ -4,7 +4,7 @@ title: "ikarita spec 27e — the Ruby reader after release A: routes, views and 
 description: "The draft of the two later Ruby releases: release B reads config/routes.rb into REST entry points on the controller files, lists the views of a controller as its pages and draws the model associations, with one fixed copy of the English inflection rules of Rails; release C reads the declared schedules (Solid Queue recurring.yml, sidekiq-cron, whenever) as jobs, finds services by address in Ruby code, reads config/importmap.rb for the JavaScript reader, and lets a Rails app serve the calls of its own JavaScript. What stays out of all three releases. The fifth of five files on the Ruby reader."
 tags: [ikarita, spec, ruby, issue-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T21:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T21:38:08+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-19T12:58:00+09:00" }
 ---
 
@@ -16,7 +16,7 @@ release A.
 # Release B: the entry points of Rails and the associations
 
 **Built** on the branch `feat/ruby-b` (2026-12-19), as this section
-says, with the details of D444 to D449. The code is in
+says, with the details of D444 to D451. The code is in
 `crates/reader-ruby/src/` (`inflect.rs`, `routes.rs`, `views.rs`,
 `entry_points.rs`, `associations.rs`). The example
 `testdata/examples/ruby-rails-routes` shows each form of the table below.
@@ -77,8 +77,10 @@ and each `config/routes/<name>.rb` that a `draw :name` names, as data.
   never under a singular resource (D446).
 - A route of an engine keeps the path that the engine writes; the mount
   says where the engine is (D447).
-- A route of the host whose controller is in an engine of the repository
-  is `not on the map`: the controller is not in the same App.
+- A route of the host whose controller is not in its App finds the one
+  controller file of that name in a Rails engine of the repository (the
+  index of 27c of each engine). Two or more matches: no item, and the
+  entry `routes whose controller is not on the map` (D451).
 - **`mount`** (`mount Accounts::Engine => "/accounts"`, `at:`): one item
   `ANY /accounts/*` on the engine App, at the line of its `class Engine`,
   when the constant is a Rails engine of the repository; else on the
@@ -213,7 +215,7 @@ file that owns the route.
 | D419 | Services by address |
 | D420 | The import map |
 | D421 | The calls of the JavaScript of a Rails app |
-| D444 to D449 | Release B, as built |
+| D444 to D451 | Release B, as built |
 | D14, D33, D206, D313 | The routes; Jobs |
 
 # Related

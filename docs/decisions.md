@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T21:22:43+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T21:38:08+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -431,6 +431,8 @@ verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 | D447 | 2026-12-19 | **A route of an engine keeps the path that the engine writes (`GET /sessions/new`), not the path under its `mount`;** the `mount` of an engine of the repository is the entry point `ANY /accounts/*` of the engine App, at the line of its `class Engine`. Reason: 27e says the path as Rails writes it, and the mount says where the engine is (27e); decided by the lead while the owner slept; the owner has not confirmed it. |
 | D448 | 2026-12-19 | **A view is a page also with no format in its name (`show.erb`), as Rails accepts it; a view of `app/views/<name>_mailer/` is a page of the mailer file.** A view that another controller renders by name, or a view of a gem controller (`devise/`), is no page: the content of a template is not read (27e) (27e); decided by the lead while the owner slept; the owner has not confirmed it. |
 | D449 | 2026-12-19 | **The association lines and the constant lines between two files are one relation with one item of `found`: the one at the lowest line,** as for each other constant line (27c). `through:` names the target by its own name; when no model has that name, there is no line (27e); decided by the lead while the owner slept; the owner has not confirmed it. |
+| D450 | 2026-12-19 | **A long box label breaks only at a natural point:** after `_`, `-`, `/` or a space, or before the last `.` (the extension). The first line takes as many pieces as fit; a line that still does not fit ends with `…`. It holds for each box label of the level, of each language (12b, changes the cut of D432). Reason: `playlists_controller.r` / `b` was hard to read; decided by the lead while the owner slept; the owner has not confirmed it. |
+| D451 | 2026-12-19 | **A route of a host Rails app whose controller is in a Rails engine of the same repository goes to that controller file:** the one match of the index of 27c across the engines of the repository; with two or more matches no item and the entry `routes whose controller is not on the map` (27e). Asked by the lead after the real test; decided by the lead while the owner slept; the owner has not confirmed it. |
 | D460 | 2026-12-19 | **The message `nothing-to-map` names Ruby: `found no Cargo.toml, go.mod or Wrangler file and no TypeScript, JavaScript or Ruby app in this repository, …`, and `ikarita v0 maps Rust, Go, TypeScript, JavaScript and Ruby code.`** It names no `Gemfile`, as it names no `package.json` (D236): a `Gemfile` that only installs tools gives no App (27a), so the repository has a `Gemfile` and still nothing to map. The skill says that each import (Go, TypeScript, JavaScript) and a `require` (Ruby) is an exact relation, not only a Go import. This extends D246 to Ruby. Decided by the lead while the owner slept; the owner has not confirmed it. |
 
 # Notes
