@@ -27,7 +27,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-12 of 17 parts have no description in the code.
+12 of 18 parts have no description in the code.
 
 The description of a part is its doc comment in the code.
 
@@ -46,13 +46,15 @@ The description of a part is its doc comment in the code.
 
 ## The top of the repository
 
-The top of the repository has 3 parts and 1 relation.
+The top of the repository has 4 parts and 2 relations.
 
 ```mermaid
 flowchart TB
   js_app__cli_T2dsite("website cli-site")
   ruby_app___Aroot("Rails app . · website")
+  outside_service__service_anthropic[/"AI service Anthropic"/]
   outside_service__service_twilio[/"SMS service Twilio"/]
+  ruby_app___Aroot --> outside_service__service_anthropic
   ruby_app___Aroot --> outside_service__service_twilio
 ```
 
@@ -61,8 +63,9 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [website `cli-site`](js-app/cli~2dsite.md) · No description in the code. · uses 0, used by 0
-- [Rails app `.`](ruby-app/@root.md) · website · The phone desk: calls between the support team and the customers. · uses 1, used by 0
+- [Rails app `.`](ruby-app/@root.md) · website · The phone desk: calls between the support team and the customers. · uses 2, used by 0
 
 ### Row 2
 
+- [AI service `Anthropic`](outside-service/service-anthropic.md) · AI service. · uses 0, used by 1
 - [SMS service `Twilio`](outside-service/service-twilio.md) · SMS service. · uses 0, used by 1

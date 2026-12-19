@@ -24,6 +24,8 @@ None.
 
 - [Rails models `app/models`](models.md) · approximate · 1 relation of a part inside · [`app/controllers/calls_controller.rb:3`](../../../../../app/controllers/calls_controller.rb#L3)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
 None.

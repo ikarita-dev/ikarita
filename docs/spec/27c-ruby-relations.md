@@ -4,7 +4,7 @@ title: "ikarita spec 27c — the Ruby reader: relations, gems, services, databas
 description: "Which relations the Ruby reader gives: require_relative and require to a file of the repository (exact), a constant name that the naming rule of Zeitwerk and the class and module declarations resolve to a file (approximate), the gems of the repository (exact); and its facts for the catalog join: the gems of a Gemfile and a gemspec, the constants and requires that use them, the database engine of config/database.yml, the names of environment variables, the new ecosystem rubygems and its first catalog rows. The third of five files on the Ruby reader."
 tags: [ikarita, spec, ruby, issue-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T17:38:28+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T18:26:04+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-19T12:58:00+09:00" }
 ---
 
@@ -263,11 +263,16 @@ the one program on the port, with the fact `address` and the name
 programs on the port, there is no line (D441). Example:
 `ruby-rails-node-program`.
 
-The box of a service or a database shows only its first package, with no
-version (`package stripe in Gemfile`), and the box of a data store with no
+The box of a service or a database shows one package, with no version
+(`package stripe in Gemfile`), and the box of a data store with no
 package only its first fact; the card shows each fact. A
 package has one fact for each manifest: the declaration with its version,
-and no bare fact of a use beside it (D438).
+and no bare fact of a use beside it (D438). The package line is never
+cut: the name stays whole and never breaks at a hyphen, and the box
+leaves out ` in <manifest>` when the line does not fit; a data store
+leaves out the word of its fact (D442). The box
+shows first a package of the reader of the Apps that use the service:
+the gem for a Rails app, `package.json` for a JavaScript program (D443).
 
 # What the map did not look for
 

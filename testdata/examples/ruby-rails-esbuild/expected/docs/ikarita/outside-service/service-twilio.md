@@ -11,7 +11,7 @@ x-ikarita-format: "1"
 
 - Kind: SMS service
 - Role: outside service
-- Code: [`package.json:11`](../../../package.json#L11)
+- Code: [`package.json:12`](../../../package.json#L12)
 
 ## Used for
 
@@ -19,9 +19,14 @@ x-ikarita-format: "1"
 
 - [JavaScript file `app/javascript/controllers/phone_controller.js`](../ruby-app/@root/app/javascript/controllers/phone_controller~2ejs.md): Calls a customer from the browser. Package `@twilio/voice-sdk`.
 
+`. › app › models ›`
+
+- [Ruby file `app/models/call.rb`](../ruby-app/@root/app/models/call~2erb.md): One phone call with a customer. Package `twilio-ruby`.
+
 ## What it does
 
 - Package: `@twilio/voice-sdk ^2.12.2 in package.json`
+- Package: `twilio-ruby ~> 7.9 in Gemfile`
 
 ## Not known from the code
 
@@ -36,7 +41,7 @@ None.
 
 ## Used by
 
-- [Rails app `.`](../ruby-app/@root.md) · exact · package `@twilio/voice-sdk`, and 1 relation of a part inside · [`package.json:11`](../../../package.json#L11)
+- [Rails app `.`](../ruby-app/@root.md) · exact · package `twilio-ruby`, package `@twilio/voice-sdk`, and 2 relations of parts inside · [`Gemfile:7`](../../../Gemfile#L7)
 
 ## Neighbours
 

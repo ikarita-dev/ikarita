@@ -11,6 +11,10 @@
         "part": "ruby-app:.",
         "boxes": [
           {
+            "part": "service:anthropic",
+            "mark": "uses-direct"
+          },
+          {
             "part": "service:twilio",
             "mark": "uses-direct"
           }
@@ -18,8 +22,29 @@
         "lines": [
           {
             "from": "ruby-app:.",
+            "to": "service:anthropic",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-app:.",
             "to": "service:twilio",
             "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:anthropic",
+        "boxes": [
+          {
+            "part": "ruby-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-app:.",
+            "to": "service:anthropic",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -67,6 +92,10 @@
             "mark": "uses-direct"
           },
           {
+            "part": "service:anthropic",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "service:twilio",
             "mark": "uses-indirect"
           }
@@ -79,6 +108,11 @@
           },
           {
             "from": "js-folder:app/javascript/controllers",
+            "to": "service:anthropic",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/javascript/controllers",
             "to": "service:twilio",
             "mark": "uses-indirect"
           }
@@ -88,11 +122,20 @@
         "part": "js-folder:app/javascript",
         "boxes": [
           {
+            "part": "service:anthropic",
+            "mark": "uses-direct"
+          },
+          {
             "part": "service:twilio",
             "mark": "uses-direct"
           }
         ],
         "lines": [
+          {
+            "from": "js-folder:app/javascript/controllers",
+            "to": "service:anthropic",
+            "mark": "uses-direct"
+          },
           {
             "from": "js-folder:app/javascript/controllers",
             "to": "service:twilio",
@@ -108,6 +151,10 @@
             "mark": "used-by-direct"
           },
           {
+            "part": "service:anthropic",
+            "mark": "uses-direct"
+          },
+          {
             "part": "service:twilio",
             "mark": "uses-direct"
           }
@@ -120,8 +167,38 @@
           },
           {
             "from": "js-folder:app/javascript/controllers",
+            "to": "service:anthropic",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/javascript/controllers",
             "to": "service:twilio",
             "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:anthropic",
+        "boxes": [
+          {
+            "part": "js-file:app/javascript/application.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/javascript/controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/javascript/application.js",
+            "to": "js-folder:app/javascript/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/javascript/controllers",
+            "to": "service:anthropic",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -206,11 +283,31 @@
         ]
       },
       {
+        "part": "js-file:app/javascript/controllers/summary_controller.js",
+        "boxes": [
+          {
+            "part": "service:anthropic",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/javascript/controllers/summary_controller.js",
+            "to": "service:anthropic",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
         "part": "js-folder:app/javascript/controllers",
         "boxes": [
           {
             "part": "js-file:app/javascript/application.js",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "service:anthropic",
+            "mark": "uses-direct"
           },
           {
             "part": "service:twilio",
@@ -227,6 +324,27 @@
             "from": "js-file:app/javascript/controllers/phone_controller.js",
             "to": "service:twilio",
             "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/javascript/controllers/summary_controller.js",
+            "to": "service:anthropic",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:anthropic",
+        "boxes": [
+          {
+            "part": "js-file:app/javascript/controllers/summary_controller.js",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/javascript/controllers/summary_controller.js",
+            "to": "service:anthropic",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -294,11 +412,20 @@
         "part": "ruby-app:.",
         "boxes": [
           {
+            "part": "service:anthropic",
+            "mark": "uses-direct"
+          },
+          {
             "part": "service:twilio",
             "mark": "uses-direct"
           }
         ],
         "lines": [
+          {
+            "from": "ruby-folder:app",
+            "to": "service:anthropic",
+            "mark": "uses-direct"
+          },
           {
             "from": "ruby-folder:app",
             "to": "service:twilio",
@@ -310,6 +437,10 @@
         "part": "ruby-folder:app",
         "boxes": [
           {
+            "part": "service:anthropic",
+            "mark": "uses-direct"
+          },
+          {
             "part": "service:twilio",
             "mark": "uses-direct"
           }
@@ -317,8 +448,29 @@
         "lines": [
           {
             "from": "ruby-folder:app",
+            "to": "service:anthropic",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app",
             "to": "service:twilio",
             "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:anthropic",
+        "boxes": [
+          {
+            "part": "ruby-folder:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app",
+            "to": "service:anthropic",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -347,11 +499,20 @@
         "part": "js-folder:app/javascript",
         "boxes": [
           {
+            "part": "service:anthropic",
+            "mark": "uses-direct"
+          },
+          {
             "part": "service:twilio",
             "mark": "uses-direct"
           }
         ],
         "lines": [
+          {
+            "from": "js-folder:app/javascript",
+            "to": "service:anthropic",
+            "mark": "uses-direct"
+          },
           {
             "from": "js-folder:app/javascript",
             "to": "service:twilio",
@@ -368,6 +529,10 @@
         "part": "ruby-folder:app",
         "boxes": [
           {
+            "part": "service:anthropic",
+            "mark": "uses-direct"
+          },
+          {
             "part": "service:twilio",
             "mark": "uses-direct"
           }
@@ -375,6 +540,16 @@
         "lines": [
           {
             "from": "js-folder:app/javascript",
+            "to": "service:anthropic",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/javascript",
+            "to": "service:twilio",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/models",
             "to": "service:twilio",
             "mark": "uses-direct"
           }
@@ -386,6 +561,10 @@
           {
             "part": "ruby-folder:app/models",
             "mark": "uses-direct"
+          },
+          {
+            "part": "service:twilio",
+            "mark": "uses-indirect"
           }
         ],
         "lines": [
@@ -393,6 +572,11 @@
             "from": "ruby-folder:app/controllers",
             "to": "ruby-folder:app/models",
             "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/models",
+            "to": "service:twilio",
+            "mark": "uses-indirect"
           }
         ]
       },
@@ -402,12 +586,37 @@
           {
             "part": "ruby-folder:app/controllers",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "service:twilio",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "ruby-folder:app/controllers",
             "to": "ruby-folder:app/models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/models",
+            "to": "service:twilio",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:anthropic",
+        "boxes": [
+          {
+            "part": "js-folder:app/javascript",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/javascript",
+            "to": "service:anthropic",
             "mark": "used-by-direct"
           }
         ]
@@ -418,11 +627,29 @@
           {
             "part": "js-folder:app/javascript",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
             "from": "js-folder:app/javascript",
+            "to": "service:twilio",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/models",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/models",
             "to": "service:twilio",
             "mark": "used-by-direct"
           }
@@ -502,9 +729,18 @@
           {
             "part": "ruby-folder:app/controllers",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "service:twilio",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
+          {
+            "from": "ruby-file:app/models/call.rb",
+            "to": "service:twilio",
+            "mark": "uses-direct"
+          },
           {
             "from": "ruby-folder:app/controllers",
             "to": "ruby-file:app/models/call.rb",
@@ -518,9 +754,18 @@
           {
             "part": "ruby-file:app/models/call.rb",
             "mark": "uses-direct"
+          },
+          {
+            "part": "service:twilio",
+            "mark": "uses-indirect"
           }
         ],
         "lines": [
+          {
+            "from": "ruby-file:app/models/call.rb",
+            "to": "service:twilio",
+            "mark": "uses-indirect"
+          },
           {
             "from": "ruby-folder:app/controllers",
             "to": "ruby-file:app/models/call.rb",
@@ -534,13 +779,47 @@
           {
             "part": "ruby-folder:app/controllers",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "service:twilio",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
           {
+            "from": "ruby-file:app/models/call.rb",
+            "to": "service:twilio",
+            "mark": "uses-direct"
+          },
+          {
             "from": "ruby-folder:app/controllers",
             "to": "ruby-file:app/models/call.rb",
             "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:twilio",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/call.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/call.rb",
+            "to": "service:twilio",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-file:app/models/call.rb",
+            "mark": "used-by-indirect"
           }
         ]
       }

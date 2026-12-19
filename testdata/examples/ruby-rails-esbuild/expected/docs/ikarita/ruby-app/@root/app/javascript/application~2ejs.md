@@ -24,7 +24,7 @@ None.
 
 - [folder `app/javascript/controllers`](controllers.md) · exact · 1 relation of a part inside · [`app/javascript/application.js:2`](../../../../../../app/javascript/application.js#L2)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Used by
 

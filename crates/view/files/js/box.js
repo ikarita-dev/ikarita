@@ -15,17 +15,18 @@ const LABEL_CHAR = 8.4;
 
 // The text of a box: the kind word and chips, the label, the description
 // or the facts, and the badges.
-function levelText(part, ending, width) {
+function levelText(part, ending, width, readers) {
+  const wraps = part.label.length * LABEL_CHAR > width - 22;
   const lines = [
     element('div', 'l1', [
       markWord('mark-word'),
       kindNodes(part),
       outputWords(part).map((word) => element('span', 'chip', word)),
     ]),
-    element('div', part.label.length * LABEL_CHAR > width - 22 ? 'label wraps' : 'label', part.label),
+    element('div', wraps ? 'label wraps' : 'label', part.label),
   ];
   if (!isCode(part)) {
-    lines.push(element('div', 'summary', boxFacts(part)));
+    lines.push(element('div', 'summary', boxFacts(part, width, wraps ? 1 : 2, readers)));
     return lines;
   }
   if (part.description) {
@@ -41,17 +42,18 @@ function levelText(part, ending, width) {
   return lines;
 }
 
-// The facts on the box of a part that is not code: only the first package,
-// with no version (`package stripe in Gemfile`); for a data store with no
-// package only its first fact, so that no text is cut; else each fact, as
-// the hosts of a web address. The card shows each fact (D438).
-function boxFacts(part) {
-  const pkg = part.facts.find((fact) => fact.name === 'package');
-  if (pkg) {
-    const at = pkg.value.lastIndexOf(' in ');
-    return ['package ', element('code', null, pkg.value.split(' ')[0]), at === -1 ? '' : pkg.value.slice(at)];
+// The facts on the box of a part that is not code: one package (D438), or
+// the first fact of a data store, with no word when it does not fit
+// (D442), or each fact. An outside service has 17 px padding on each side.
+function boxFacts(part, width, lines, readers) {
+  const room = width - (part.role === 'outside' ? 34 : 22);
+  const words = packageWords(part, room, lines, readers);
+  if (words) return words;
+  const facts = storeFacts(part);
+  if (part.role === 'data' && facts.length > 0) {
+    const [word, value] = facts[0];
+    return [(word.length + value.length + 2) * 6.6 > room * lines ? '' : `${word} `, element('code', null, value)];
   }
-  const facts = storeFacts(part).slice(0, part.role === 'data' ? 1 : undefined);
   return facts.flatMap(([word, value], index) => [index > 0 ? ' · ' : '', `${word} `, element('code', null, value)]);
 }
 
@@ -85,7 +87,8 @@ function insideButton(count, open) {
 }
 
 // One box. `place` is its place; `look` says what it is:
-// { outside, insideCount, open }.
+// { outside, insideCount, open, readers }: `readers` are the readers of
+// the Apps that use the part (D443).
 function boxGroup(place, part, look) {
   const { width: w, height: h } = place;
   const shape = shapeOf(part, w, h);
@@ -106,7 +109,7 @@ function boxGroup(place, part, look) {
   group.appendChild(svgElement('path', { class: 'shape', d: shape.path }));
   if (shape.extra) group.appendChild(svgElement('path', { class: 'shape-extra', d: shape.extra }));
   const ending = look.insideCount > 0 ? insideButton(look.insideCount, look.open) : null;
-  group.appendChild(placedText(place, '', look.outside ? outsideText(part) : levelText(part, ending, w)));
+  group.appendChild(placedText(place, '', look.outside ? outsideText(part) : levelText(part, ending, w, look.readers)));
   group.appendChild(svgElement('title', {}, partName(part)));
   return group;
 }

@@ -23,7 +23,7 @@ None.
 
 ## Uses
 
-None.
+- [SMS service `Twilio`](../../../../outside-service/service-twilio.md) · exact · package `twilio-ruby` · [`app/models/call.rb:3`](../../../../../../app/models/call.rb#L3)
 
 ## Used by
 
@@ -35,6 +35,8 @@ None.
 flowchart TB
   ruby_app___Aroot__app__models__call_T2erb["Ruby file call.rb"]:::this
   ruby_app___Aroot__app__controllers["Rails controllers controllers"]:::outside
+  outside_service__service_twilio[/"SMS service Twilio"/]:::outside
+  ruby_app___Aroot__app__models__call_T2erb --> outside_service__service_twilio
   ruby_app___Aroot__app__controllers -.-> ruby_app___Aroot__app__models__call_T2erb
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

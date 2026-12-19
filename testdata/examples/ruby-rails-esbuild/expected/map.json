@@ -104,6 +104,40 @@
       ]
     },
     {
+      "name": "js-file:app/javascript/controllers/summary_controller.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "summary_controller.js",
+      "parent": "js-folder:app/javascript/controllers",
+      "outputs": [],
+      "description": {
+        "summary": "Writes a short summary of a call.",
+        "docComment": {
+          "text": "Writes a short summary of a call.",
+          "place": {
+            "path": "app/javascript/controllers/summary_controller.js",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/javascript/controllers/summary_controller.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/javascript/controllers/summary_controller.js"
+      ]
+    },
+    {
       "name": "js-file:app/views/pwa/service-worker.js",
       "kind": "js-file",
       "role": "inside",
@@ -480,6 +514,32 @@
       "files": []
     },
     {
+      "name": "service:anthropic",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "AI service",
+      "label": "Anthropic",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "@ai-sdk/anthropic ^2.0.0 in package.json"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "package.json",
+        "line": 10
+      },
+      "span": null,
+      "files": []
+    },
+    {
       "name": "service:twilio",
       "kind": "service",
       "role": "outside",
@@ -493,6 +553,10 @@
         {
           "name": "package",
           "value": "@twilio/voice-sdk ^2.12.2 in package.json"
+        },
+        {
+          "name": "package",
+          "value": "twilio-ruby ~> 7.9 in Gemfile"
         }
       ],
       "tags": [],
@@ -500,7 +564,7 @@
       "pages": [],
       "code": {
         "path": "package.json",
-        "line": 11
+        "line": 12
       },
       "span": null,
       "files": []
@@ -538,6 +602,36 @@
       ]
     },
     {
+      "from": "js-file:app/javascript/controllers/summary_controller.js",
+      "to": "service:anthropic",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/javascript/controllers/summary_controller.js",
+            "line": 3
+          },
+          "name": "@ai-sdk/anthropic"
+        }
+      ]
+    },
+    {
+      "from": "ruby-app:.",
+      "to": "service:anthropic",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "package.json",
+            "line": 10
+          },
+          "name": "@ai-sdk/anthropic"
+        }
+      ]
+    },
+    {
       "from": "ruby-app:.",
       "to": "service:twilio",
       "exact": true,
@@ -545,8 +639,16 @@
         {
           "fact": "package",
           "place": {
+            "path": "Gemfile",
+            "line": 7
+          },
+          "name": "twilio-ruby"
+        },
+        {
+          "fact": "package",
+          "place": {
             "path": "package.json",
-            "line": 11
+            "line": 12
           },
           "name": "@twilio/voice-sdk"
         }
@@ -564,6 +666,21 @@
             "line": 3
           },
           "name": "Call"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/models/call.rb",
+      "to": "service:twilio",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/models/call.rb",
+            "line": 3
+          },
+          "name": "twilio-ruby"
         }
       ]
     }
