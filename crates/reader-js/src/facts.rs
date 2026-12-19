@@ -6,8 +6,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 use ikarita_model::{
     FactKind, Facts, LeftOutReason, ListenFact, NotLookedFor, Output, Place, ReaderError,
-    StableName, UsesFact,
-    UsesTarget,
+    StableName, UsesFact, UsesTarget,
 };
 
 use crate::apps::{Owner, Source};
@@ -122,12 +121,21 @@ pub(crate) fn facts(
         .collect::<Result<Vec<_>, _>>()?;
     // The ports of the programs (D441).
     let mut listens = Vec::new();
-    for app in run.apps.list.iter().filter(|app| app.source == Source::Package) {
+    for app in run
+        .apps
+        .list
+        .iter()
+        .filter(|app| app.source == Source::Package)
+    {
         let Some(package) = repo.packages.get(app.folder.as_str()) else {
             continue;
         };
         let name = StableName::of_path(&JS_APP, &app.folder).map_err(internal)?;
-        for port in package.starts.iter().flat_map(|script| crate::listen::ports(script)) {
+        for port in package
+            .starts
+            .iter()
+            .flat_map(|script| crate::listen::ports(script))
+        {
             listens.push(ListenFact {
                 app: name.clone(),
                 port,

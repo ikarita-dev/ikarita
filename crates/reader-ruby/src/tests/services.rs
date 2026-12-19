@@ -161,9 +161,16 @@ fn the_tags_of_a_rails_app_are_its_main_frameworks() {
             "class ApplicationRecord < ActiveRecord::Base\nend\n",
         ),
     ]);
-    let app = facts.parts.iter().find(|part| part.name.as_str() == "ruby-app:.");
+    let app = facts
+        .parts
+        .iter()
+        .find(|part| part.name.as_str() == "ruby-app:.");
     assert_eq!(
         app.map(|app| app.tags.clone()),
-        Some(vec!["devise".to_owned(), "rails".to_owned(), "turbo-rails".to_owned()])
+        Some(vec![
+            "devise".to_owned(),
+            "rails".to_owned(),
+            "turbo-rails".to_owned()
+        ])
     );
 }

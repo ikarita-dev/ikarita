@@ -11,7 +11,9 @@
 use std::collections::HashMap;
 use std::path::PathBuf;
 
-use crate::address::{AddressFact, ListenFact, LocalCallFact, PathCallFact, RouteFact, VarAddressFact};
+use crate::address::{
+    AddressFact, ListenFact, LocalCallFact, PathCallFact, RouteFact, VarAddressFact,
+};
 use crate::kind::{Kind, PartKind};
 use crate::map::{EntryPoint, Fact, NotLookedFor, Page, Place, Span, Text};
 use crate::package::{PackageFact, RunsFact, VariableFact, WorkerMainFact};

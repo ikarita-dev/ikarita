@@ -22,8 +22,8 @@ mod stack;
 mod values;
 
 pub use address::{
-    Address, AddressFact, HOST_NOT_FIXED, ListenFact, LocalCallFact, PathCallFact, RouteFact, VarAddressFact, address_of,
-    is_reserved,
+    Address, AddressFact, HOST_NOT_FIXED, ListenFact, LocalCallFact, PathCallFact, RouteFact,
+    VarAddressFact, address_of, is_reserved,
 };
 pub use boundary::{
     Facts, FolderWord, PartFact, PartSharedName, Reader, ServedFact, SharedName, Tree, UsesFact,

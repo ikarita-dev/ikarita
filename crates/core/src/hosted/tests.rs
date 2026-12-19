@@ -272,15 +272,24 @@ fn a_program_in_the_folder_of_a_rails_app_is_a_part_inside_it() {
     let mut facts = all(ruby(true), program);
     join_hosted(&mut facts);
     let parent = |name_of: &str| {
-        let part = facts[0].facts.parts.iter().find(|part| part.name == name(name_of));
-        part.and_then(|part| part.parent.clone()).map(|parent| parent.as_str().to_owned())
+        let part = facts[0]
+            .facts
+            .parts
+            .iter()
+            .find(|part| part.name == name(name_of));
+        part.and_then(|part| part.parent.clone())
+            .map(|parent| parent.as_str().to_owned())
     };
     assert_eq!(parent("js-app:."), Some("ruby-app:.".to_owned()));
     assert_eq!(parent("js-folder:tools"), Some("js-app:.".to_owned()));
     assert_eq!(facts[0].facts.parts[0].role, Role::Inside);
     // The left out files of the program count for the Rails app (02a).
     assert!(facts[0].facts.parts[0].left_out.is_empty());
-    let rails = facts[1].facts.parts.iter().find(|part| part.name == name("ruby-app:."));
+    let rails = facts[1]
+        .facts
+        .parts
+        .iter()
+        .find(|part| part.name == name("ruby-app:."));
     assert_eq!(
         rails.map(|part| part.left_out.clone()),
         Some(vec![(LeftOutReason::Minified, 2)])

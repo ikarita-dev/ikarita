@@ -28,7 +28,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-js::facts`](facts.md) · approximate · path in the code · [`crates/reader-js/src/facts.rs:130`](../../../../crates/reader-js/src/facts.rs#L130)
+- [module `ikarita-reader-js::facts`](facts.md) · approximate · path in the code · [`crates/reader-js/src/facts.rs:137`](../../../../crates/reader-js/src/facts.rs#L137)
 
 ## Neighbours
 

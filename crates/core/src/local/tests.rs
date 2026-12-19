@@ -1,8 +1,6 @@
 //! The line from a local address to the program on its port (D441).
 
-use ikarita_model::{
-    FactKind, Facts, ListenFact, LocalCallFact, Place, ReaderId, UsesTarget,
-};
+use ikarita_model::{FactKind, Facts, ListenFact, LocalCallFact, Place, ReaderId, UsesTarget};
 
 use super::join_local;
 use crate::run::ReaderFacts;

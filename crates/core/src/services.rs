@@ -159,14 +159,17 @@ fn without_bare_packages(facts: &mut BTreeSet<Fact>) {
         .collect();
     facts.retain(|fact| {
         fact.name != FactName::Package
-            || !fact.value.split_once(" in ").is_some_and(|(name, manifest)| {
-                !name.contains(' ')
-                    && packages.iter().any(|other| {
-                        other != &fact.value
-                            && other.starts_with(&format!("{name} "))
-                            && other.ends_with(&format!(" in {manifest}"))
-                    })
-            })
+            || !fact
+                .value
+                .split_once(" in ")
+                .is_some_and(|(name, manifest)| {
+                    !name.contains(' ')
+                        && packages.iter().any(|other| {
+                            other != &fact.value
+                                && other.starts_with(&format!("{name} "))
+                                && other.ends_with(&format!(" in {manifest}"))
+                        })
+                })
     });
 }
 

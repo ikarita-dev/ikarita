@@ -37,7 +37,9 @@ fn port_of(address: &str) -> Option<u16> {
     let rest = address
         .strip_prefix("http://127.0.0.1:")
         .or_else(|| address.strip_prefix("http://localhost:"))?;
-    let digits: &str = &rest[..rest.find(|c: char| !c.is_ascii_digit()).unwrap_or(rest.len())];
+    let digits: &str = &rest[..rest
+        .find(|c: char| !c.is_ascii_digit())
+        .unwrap_or(rest.len())];
     digits.parse().ok().filter(|port| *port > 0)
 }
 

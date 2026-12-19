@@ -60,6 +60,9 @@ pub(crate) fn join_hosted(all: &mut [ReaderFacts]) {
     }
 }
 
+/// The counts of the files that a part left out, by reason.
+type LeftOut = Vec<(LeftOutReason, u32)>;
+
 /// Makes each App of `inside` a part of the App of `hosts` of another
 /// reader with the same folder (D440): a program in the folder of a Rails
 /// app is a part of the Rails app, with its own parts.
@@ -75,7 +78,7 @@ fn nest_inside(all: &mut [ReaderFacts]) {
     }
     // The files that each moved App left out count for its host (02a: only
     // an App has them).
-    let mut left: Vec<(usize, StableName, Vec<(LeftOutReason, u32)>)> = Vec::new();
+    let mut left: Vec<(usize, StableName, LeftOut)> = Vec::new();
     for (at, facts) in all.iter_mut().enumerate() {
         let inside = std::mem::take(&mut facts.facts.inside);
         for part in facts.facts.parts.iter_mut() {

@@ -110,6 +110,10 @@ fn a_rails_app_beside_another_app_in_the_root_folder_keeps_its_step() {
     );
     assert_eq!(
         texts(&map, &all, Some("go-package:app")).0,
-        ["shop".to_owned(), "Rails app shop".to_owned(), "app".to_owned()]
+        [
+            "shop".to_owned(),
+            "Rails app shop".to_owned(),
+            "app".to_owned()
+        ]
     );
 }

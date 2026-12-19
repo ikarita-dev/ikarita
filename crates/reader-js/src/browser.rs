@@ -149,7 +149,8 @@ pub(crate) fn rails_error_page(repo: &Repo<'_>, folder: &str, page: &str) -> boo
     let rest = if folder == "." {
         Some(page)
     } else {
-        page.strip_prefix(folder).and_then(|rest| rest.strip_prefix('/'))
+        page.strip_prefix(folder)
+            .and_then(|rest| rest.strip_prefix('/'))
     };
     let Some(name) = rest
         .and_then(|rest| rest.strip_prefix("public/"))
@@ -163,7 +164,9 @@ pub(crate) fn rails_error_page(repo: &Repo<'_>, folder: &str, page: &str) -> boo
         && (words.is_empty()
             || words.strip_prefix('-').is_some_and(|words| {
                 !words.is_empty()
-                    && words.bytes().all(|byte| byte.is_ascii_lowercase() || byte == b'-')
+                    && words
+                        .bytes()
+                        .all(|byte| byte.is_ascii_lowercase() || byte == b'-')
             }))
         && repo.has(&in_folder(folder, "config/application.rb"))
 }

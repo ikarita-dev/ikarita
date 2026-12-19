@@ -152,13 +152,14 @@ pub(crate) fn services(
                     item.path = path;
                 }
             }
-            out.local_calls.extend(file.locals.iter().map(|local| LocalCallFact {
-                from: part.name.clone(),
-                port: local.port,
-                address: local.address.clone(),
-                variable: local.variable.clone(),
-                place: Place::line(path, local.line),
-            }));
+            out.local_calls
+                .extend(file.locals.iter().map(|local| LocalCallFact {
+                    from: part.name.clone(),
+                    port: local.port,
+                    address: local.address.clone(),
+                    variable: local.variable.clone(),
+                    place: Place::line(path, local.line),
+                }));
             for read in &file.env {
                 match &read.name {
                     Some(name) => {

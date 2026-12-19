@@ -83,8 +83,16 @@ fn crates(removed: bool) -> LevelPicture {
         ],
         head: Some("crates/ · 6 inside".to_owned()),
         outside: vec![
-            (stable("d1:shop-production"), "shop-production".to_owned(), "D1 database".to_owned()),
-            (stable("r2:shop-files"), "shop-files".to_owned(), "R2 bucket".to_owned()),
+            (
+                stable("d1:shop-production"),
+                "shop-production".to_owned(),
+                "D1 database".to_owned(),
+            ),
+            (
+                stable("r2:shop-files"),
+                "shop-files".to_owned(),
+                "R2 bucket".to_owned(),
+            ),
         ],
     }
 }

@@ -227,7 +227,14 @@ fn a_local_address_has_its_port_and_the_variable_whose_default_it_is() {
     let locals: Vec<(u16, &str, Option<&str>, u32)> = file
         .locals
         .iter()
-        .map(|local| (local.port, local.address.as_str(), local.variable.as_deref(), local.line))
+        .map(|local| {
+            (
+                local.port,
+                local.address.as_str(),
+                local.variable.as_deref(),
+                local.line,
+            )
+        })
         .collect();
     assert_eq!(
         locals,
