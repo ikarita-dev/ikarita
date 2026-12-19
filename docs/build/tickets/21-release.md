@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-20T01:13:06+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-20T02:33:07+09:00" }
 ---
 
 ## Question
@@ -261,8 +261,11 @@ version. The committed map of a repository with Ruby code changes at
 the upgrade, on purpose. The README says what is new.
 
 The release `0.1.0-alpha.14` (Ruby release B: the routes, the views
-and the associations of Rails, `27e`, D414 to D417 and D444 to D451) is
-prepared, and nothing is published. The branch starts from the merge of
+and the associations of Rails, `27e`, D414 to D417 and D444 to D451) was
+followed on 2026-12-20 (run 50509100987), with the tag on 7ada1446 (run
+50507385586 of `ci`); each job passed. While the owner slept, the lead
+approved the environment `release` two times, because the owner asked
+for it, for this release and the next one only. The branch starts from the merge of
 `feat/ruby-b` into `development`. It adds no crate: the list of
 `.github/release/publish-new-crates.sh` is empty (its dry run says
 "nothing to publish"), and the thirteen crates are the thirteen of
@@ -282,7 +285,12 @@ is new.
 The release `0.1.0-alpha.15` (Ruby release C: the jobs of the declared
 schedules, the services by address in Ruby code, the import map and the
 calls of the browser code of a Rails app, `27e`, D418 to D421 and D470
-to D482) is prepared, and nothing is published. The branch first takes
+to D482) was followed on 2026-12-20 (run 50516273485), with the tag on
+cdf8d0f3 (run 50514054861 of `ci`); each job passed. The first push of
+`main` (136971f1) failed in `ci` because the speed test of Ruby took
+32.6 s on macOS Intel; the speed tests now have their own test binary
+(D495), and the second push passed. The lead approved the environment
+`release` two times, as for `0.1.0-alpha.14`. The branch first takes
 the release branch of `0.1.0-alpha.14` (a conflict in the log only). It
 adds no crate: the list of `.github/release/publish-new-crates.sh` is
 empty (its dry run says "nothing to publish"), and the thirteen crates
