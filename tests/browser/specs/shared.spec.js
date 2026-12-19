@@ -183,8 +183,8 @@ test('the HTML of a snapshot is drawn as text', async ({ page }) => {
 // opens after the format of the map data went from 1 to 2, to 3 and to 4
 // (D84, D214, D291, D316). From 0.1.0-alpha.6 the first box can be a
 // folder. A share of 0.1.0-alpha.8 or 0.1.0-alpha.9 holds a snapshot 6,
-// and a share of 0.1.0-alpha.10 a snapshot 7, as this version writes
-// (D360, D368). Each share still opens with the view of its own version:
+// and a share of 0.1.0-alpha.10 or 0.1.0-alpha.11 a snapshot 7, as this
+// version writes (D360, D368). Each share still opens with the view of its own version:
 // the legend of 0.1.0-alpha.8 and older has no line `Version:`, and from
 // 0.1.0-alpha.9 the line names the version of the share (D345).
 for (const version of olderVersions()) {
