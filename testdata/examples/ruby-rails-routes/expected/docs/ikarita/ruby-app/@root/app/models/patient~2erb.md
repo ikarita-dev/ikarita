@@ -23,15 +23,15 @@ None.
 
 ## Uses
 
-- [Ruby file `app/models/appointment.rb`](appointment~2erb.md) · approximate · constant `has_many :appointments` · [`app/models/patient.rb:3`](../../../../../../app/models/patient.rb#L3)
-- [Ruby file `app/models/note.rb`](note~2erb.md) · approximate · constant `has_many :notes` · [`app/models/patient.rb:4`](../../../../../../app/models/patient.rb#L4)
+- [Ruby file `app/models/appointment.rb`](appointment~2erb.md) · approximate · `has_many :appointments` · [`app/models/patient.rb:3`](../../../../../../app/models/patient.rb#L3)
+- [Ruby file `app/models/note.rb`](note~2erb.md) · approximate · `has_many :notes` · [`app/models/patient.rb:4`](../../../../../../app/models/patient.rb#L4)
 
 Indirect: 2 more parts, through the parts above.
 
 ## Used by
 
-- [Ruby file `app/models/appointment.rb`](appointment~2erb.md) · approximate · constant `belongs_to :patient` · [`app/models/appointment.rb:3`](../../../../../../app/models/appointment.rb#L3)
-- [Ruby file `app/models/note.rb`](note~2erb.md) · approximate · constant `belongs_to :patient` · [`app/models/note.rb:4`](../../../../../../app/models/note.rb#L4)
+- [Ruby file `app/models/appointment.rb`](appointment~2erb.md) · approximate · `belongs_to :patient` · [`app/models/appointment.rb:3`](../../../../../../app/models/appointment.rb#L3)
+- [Ruby file `app/models/note.rb`](note~2erb.md) · approximate · `belongs_to :patient` · [`app/models/note.rb:4`](../../../../../../app/models/note.rb#L4)
 - [Rails controllers `app/controllers`](../controllers.md) · approximate · 1 relation of a part inside · [`app/controllers/patients_controller.rb:4`](../../../../../../app/controllers/patients_controller.rb#L4)
 
 Indirect: 2 more parts, through the parts above.

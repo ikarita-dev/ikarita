@@ -23,13 +23,13 @@ None.
 
 ## Uses
 
-- [Ruby file `app/models/patient.rb`](patient~2erb.md) · approximate · constant `belongs_to :patient` · [`app/models/note.rb:4`](../../../../../../app/models/note.rb#L4)
+- [Ruby file `app/models/patient.rb`](patient~2erb.md) · approximate · `belongs_to :patient` · [`app/models/note.rb:4`](../../../../../../app/models/note.rb#L4)
 
 Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
-- [Ruby file `app/models/patient.rb`](patient~2erb.md) · approximate · constant `has_many :notes` · [`app/models/patient.rb:4`](../../../../../../app/models/patient.rb#L4)
+- [Ruby file `app/models/patient.rb`](patient~2erb.md) · approximate · `has_many :notes` · [`app/models/patient.rb:4`](../../../../../../app/models/patient.rb#L4)
 
 Indirect: 4 more parts, through the parts above.
 

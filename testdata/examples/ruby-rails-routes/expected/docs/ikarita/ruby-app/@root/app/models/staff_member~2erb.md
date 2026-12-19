@@ -23,13 +23,13 @@ None.
 
 ## Uses
 
-- [Ruby file `app/models/appointment.rb`](appointment~2erb.md) · approximate · constant `has_many :appointments` · [`app/models/staff_member.rb:3`](../../../../../../app/models/staff_member.rb#L3)
+- [Ruby file `app/models/appointment.rb`](appointment~2erb.md) · approximate · `has_many :appointments` · [`app/models/staff_member.rb:3`](../../../../../../app/models/staff_member.rb#L3)
 
 Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
-- [Ruby file `app/models/appointment.rb`](appointment~2erb.md) · approximate · constant `belongs_to :doctor` · [`app/models/appointment.rb:4`](../../../../../../app/models/appointment.rb#L4)
+- [Ruby file `app/models/appointment.rb`](appointment~2erb.md) · approximate · `belongs_to :doctor` · [`app/models/appointment.rb:4`](../../../../../../app/models/appointment.rb#L4)
 
 Indirect: 4 more parts, through the parts above.
 

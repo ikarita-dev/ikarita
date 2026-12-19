@@ -135,10 +135,11 @@ function foundWords(line, direct) {
   for (const item of direct ? direct.found : []) {
     // A binding, a served folder, a package, a queue, a handler, an
     // address, a path and a Ruby constant name their item (19d: "serves `web/dist`"; 21d:
-    // "runs `scheduled`"; 22d: "address `api.nasa.gov`").
+    // "runs `scheduled`"; 22d: "address `api.nasa.gov`"); an association only its call, on one line (D444).
     const named = { binding: 'binding', 'served-folder': 'serves', 'served-folder-above': 'serves', package: 'package', consumes: 'takes messages from', runs: 'runs', address: 'address', calls: 'calls', constant: 'constant' }[item.fact];
     const word = named
-      ? (item.name === null ? named : `${named} \`${item.name}\``)
+      ? (item.name === null ? named : item.fact === 'constant' && item.name.includes(' ')
+        ? `\`${item.name.replace(' ', '\u00a0')}\`` : `${named} \`${item.name}\``)
       : FOUND_WORDS[item.fact] || item.fact;
     if (!words.includes(word)) words.push(word);
   }

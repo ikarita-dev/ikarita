@@ -93,7 +93,7 @@ function entrySection(part, world) {
   const rows = items.sort(itemOrder).map(({ item, owner, page, change }) => element('li', 'entry', [
     element('div', 'entry-head', [
       element('span', 'badge entry-badge', page ? 'Page' : badges.get(item.interface) || item.interface),
-      element('span', 'entry-label', item.label),
+      element('span', 'entry-label', item.label.split(/(?<=\/)/).map((piece) => [piece, element('wbr')])),
       owner !== part && [' · ', partLink(owner, 'owner', world.go)],
       change && element('span', `item-chip m-${change}`, change),
     ]),

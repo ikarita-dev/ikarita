@@ -23,11 +23,11 @@ None.
 
 ## Uses
 
-- [Ruby file `app/models/appointment.rb`](../appointment~2erb.md) · approximate · constant `belongs_to :appointment` · [`app/models/billing/invoice.rb:4`](../../../../../../../app/models/billing/invoice.rb#L4)
+- [Ruby file `app/models/appointment.rb`](../appointment~2erb.md) · approximate · `belongs_to :appointment` · [`app/models/billing/invoice.rb:4`](../../../../../../../app/models/billing/invoice.rb#L4)
 
 ## Used by
 
-- [Ruby file `app/models/appointment.rb`](../appointment~2erb.md) · approximate · constant `has_one :invoice` · [`app/models/appointment.rb:5`](../../../../../../../app/models/appointment.rb#L5)
+- [Ruby file `app/models/appointment.rb`](../appointment~2erb.md) · approximate · `has_one :invoice` · [`app/models/appointment.rb:5`](../../../../../../../app/models/appointment.rb#L5)
 
 ## Neighbours
 
