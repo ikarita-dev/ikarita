@@ -527,6 +527,21 @@
       ]
     },
     {
+      "from": "js-file:app/javascript/application.js",
+      "to": "js-file:app/javascript/controllers/map_controller.js",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/javascript/application.js",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
       "from": "ruby-file:app/controllers/trips_controller.rb",
       "to": "ruby-file:app/models/trip.rb",
       "exact": false,
@@ -588,13 +603,6 @@
     {
       "text": "entry points of frameworks with no pattern",
       "place": null
-    },
-    {
-      "text": "imports of a name that no package.json declares",
-      "place": {
-        "path": "app/javascript/application.js",
-        "line": 2
-      }
     },
     {
       "text": "outside services and databases that no package of the catalog names",

@@ -7,6 +7,7 @@
 use serde::{Deserialize, Serialize};
 use tree_sitter::{Node, Parser, Tree};
 
+mod address;
 mod doc;
 mod dsl;
 mod env;
@@ -14,6 +15,7 @@ mod gemfile;
 mod model;
 mod walk;
 
+pub(crate) use address::FoundAddress;
 pub(crate) use doc::Doc;
 pub(crate) use dsl::{Arg, DslFile};
 pub(crate) use env::{EnvRead, LocalAddress};
@@ -90,6 +92,10 @@ pub(crate) struct RbFile {
     pub associations: Vec<Association>,
     /// The first line of each `def` name (27e, D415).
     pub defs: Vec<Def>,
+    /// The addresses of the strings (22a, 27e, D419).
+    pub addresses: Vec<FoundAddress>,
+    /// The first line of a string whose host is not a fixed text (D302).
+    pub host_dynamic: Option<u32>,
     /// True when the tree has an error: the file is read only in part
     /// (D229).
     pub partial: bool,
@@ -128,7 +134,11 @@ impl RbParser {
                 partial: true,
                 ..RbFile::default()
             },
-            |tree| walk::facts_of(&tree, source),
+            |tree| {
+                let mut file = walk::facts_of(&tree, source);
+                address::addresses(&tree, source, &mut file);
+                file
+            },
         )
     }
 

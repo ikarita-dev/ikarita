@@ -49,6 +49,10 @@ pub(crate) struct DslCall {
     pub block: bool,
     /// The index of the call whose block holds this call.
     pub parent: Option<u32>,
+    /// The arguments as written, for an `every` of whenever whose first
+    /// argument is a literal time (27e, D418): `1.day, at: "4:30 am"`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub written: Option<String>,
 }
 
 /// The calls of one file.
@@ -104,24 +108,26 @@ pub(super) fn dsl_of(tree: &Tree, source: &str) -> DslFile {
                 break;
             }
             let block = node.child_by_field_name("block");
+            let list = node.child_by_field_name("arguments");
+            let written = (text(method, source) == "every")
+                .then_some(list)
+                .flatten()
+                .filter(|list| {
+                    list.named_child(0)
+                        .is_some_and(|first| is_time(first, source))
+                })
+                .map(|list| cut(text(list, source).trim_matches(['(', ')', ' '])));
             let index = u32::try_from(file.calls.len()).unwrap_or(u32::MAX);
             file.calls.push(DslCall {
-                receiver: node.child_by_field_name("receiver").map(|receiver| {
-                    let written = text(receiver, source);
-                    let mut end = written.len().min(RECEIVER);
-                    while !written.is_char_boundary(end) {
-                        end -= 1;
-                    }
-                    written[..end].to_owned()
-                }),
+                receiver: node
+                    .child_by_field_name("receiver")
+                    .map(|receiver| cut(text(receiver, source))),
                 method: text(method, source).to_owned(),
-                args: node
-                    .child_by_field_name("arguments")
-                    .map(|list| arguments(list, source))
-                    .unwrap_or_default(),
+                args: list.map(|list| arguments(list, source)).unwrap_or_default(),
                 line: line_of(node),
                 block: block.is_some(),
                 parent,
+                written,
             });
             if let Some(body) = block.and_then(|block| block.child_by_field_name("body")) {
                 children.push((body, Some(index)));
@@ -140,6 +146,31 @@ pub(super) fn dsl_of(tree: &Tree, source: &str) -> DslFile {
         stack.extend(children.into_iter().rev());
     }
     file
+}
+
+/// A text of at most `RECEIVER` bytes.
+fn cut(written: &str) -> String {
+    let mut end = written.len().min(RECEIVER);
+    while !written.is_char_boundary(end) {
+        end -= 1;
+    }
+    written[..end].to_owned()
+}
+
+/// True for a literal time of whenever: a symbol (`:hour`), a fixed
+/// string (`"0 3 * * *"`), a list, or a number with a unit (`1.day`).
+fn is_time(node: Node<'_>, source: &str) -> bool {
+    match node.kind() {
+        "simple_symbol" | "array" | "symbol_array" | "string_array" => true,
+        "string" => fixed_text(node, source).is_some(),
+        "call" => {
+            node.child_by_field_name("arguments").is_none()
+                && node
+                    .child_by_field_name("receiver")
+                    .is_some_and(|number| matches!(number.kind(), "integer" | "float"))
+        }
+        _ => false,
+    }
 }
 
 /// The arguments of an argument list.

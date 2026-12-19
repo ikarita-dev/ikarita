@@ -95,6 +95,7 @@ fn an_address_or_a_path_call_of_a_part_that_is_not_a_code_part() {
             from: name("module:a::a"),
             path: "/api".to_owned(),
             open: false,
+            method: None,
             place: Place::line("src/none.rs", 2),
         });
     });

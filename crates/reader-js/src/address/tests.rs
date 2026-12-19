@@ -192,6 +192,36 @@ fetch(path);
 }
 
 #[test]
+fn the_method_of_a_path_call() {
+    let source = r#"fetch("/a");
+fetch("/b", { method: "post", headers: {} });
+fetch("/c", { method: verb });
+fetch("/d", { ...options });
+axios.delete("/e");
+fetch("/f", options);
+fetch("/g", { body: "x" });
+"#;
+    let file = read("src/a.ts", source);
+    let methods: Vec<(&str, Option<&str>)> = file
+        .path_calls
+        .iter()
+        .map(|p| (p.path.as_str(), p.method.as_deref()))
+        .collect();
+    assert_eq!(
+        methods,
+        [
+            ("/a", Some("GET")),
+            ("/b", Some("POST")),
+            ("/c", None),
+            ("/d", None),
+            ("/e", Some("DELETE")),
+            ("/f", None),
+            ("/g", Some("GET")),
+        ]
+    );
+}
+
+#[test]
 fn a_request_call_reads_a_variable() {
     let source = "export default { fetch(req, env) { return fetch(env.WEBHOOK_URL, { method: \"POST\" }); } };\nfetch(process.env.API_URL + \"/x\");\n";
     let file = read("src/index.ts", source);

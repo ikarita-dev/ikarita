@@ -23,6 +23,7 @@ mod entry_points;
 mod facts;
 mod index;
 mod inflect;
+mod jobs;
 mod keep;
 mod kinds;
 mod parse;
@@ -38,6 +39,7 @@ mod tokens;
 mod top;
 mod views;
 mod word;
+mod yaml;
 
 pub use entries::not_looked_for_texts;
 pub use kinds::{RUBY_APP, RUBY_FILE, RUBY_FOLDER};

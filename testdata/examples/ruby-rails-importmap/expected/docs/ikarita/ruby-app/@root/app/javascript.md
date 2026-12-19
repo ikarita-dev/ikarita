@@ -34,7 +34,7 @@ None.
 
 ## Inside
 
-This part has 2 parts inside, 0 related parts outside and 0 relations.
+This part has 2 parts inside, 0 related parts outside and 1 relation.
 
 ```mermaid
 flowchart TB
@@ -42,11 +42,15 @@ flowchart TB
     ruby_app___Aroot__app__javascript__application_T2ejs["JavaScript file application.js"]
     ruby_app___Aroot__app__javascript__controllers["folder controllers"]
   end
+  ruby_app___Aroot__app__javascript__application_T2ejs --> ruby_app___Aroot__app__javascript__controllers
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 
 ### Row 1
 
-- [JavaScript file `app/javascript/application.js`](javascript/application~2ejs.md) · The entry of the browser code. · uses 0, used by 0
-- [folder `app/javascript/controllers`](javascript/controllers.md) · No description in the code. · uses 0, used by 0
+- [JavaScript file `app/javascript/application.js`](javascript/application~2ejs.md) · The entry of the browser code. · uses 1, used by 0
+
+### Row 2
+
+- [folder `app/javascript/controllers`](javascript/controllers.md) · No description in the code. · uses 0, used by 1

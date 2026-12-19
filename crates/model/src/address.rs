@@ -32,6 +32,10 @@ pub struct PathCallFact {
     pub path: String,
     /// True when a substitution comes before a `?` or a `#`.
     pub open: bool,
+    /// The method of the call in capitals: a literal `method:`, the name
+    /// of the call (`axios.post`), or `GET` with no method; `None` when
+    /// it is not a literal (22c, D482).
+    pub method: Option<String>,
     pub place: Place,
 }
 

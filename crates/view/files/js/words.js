@@ -57,7 +57,9 @@ const FACT_WORDS = {
   variable: 'variable that these files read',
   'variable-by-name': 'variable with its name',
   schedule: 'schedule (UTC)',
+  'local-schedule': 'schedule',
   'vercel-file': 'vercel.json',
+  'schedule-file': 'schedule file',
   'base-class': 'base class',
 };
 

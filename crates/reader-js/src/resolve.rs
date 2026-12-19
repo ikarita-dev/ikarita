@@ -6,7 +6,8 @@ use std::collections::HashMap;
 
 use crate::alias::{Alias, Aliases};
 use crate::apps::{Apps, Owner, Source};
-use crate::paths::{folder_of, in_folder, is_source, join, upward};
+use crate::importmap::{Importmap, Pinned};
+use crate::paths::{at_or_below, folder_of, in_folder, is_source, join, upward};
 use crate::scan::Repo;
 use crate::tsconfig::{Configs, split_package};
 
@@ -98,6 +99,22 @@ pub(crate) struct Resolver<'a, 'r, 'b> {
     names: HashMap<String, Vec<usize>>,
     /// The aliases of each App (D381).
     aliases: Vec<Aliases>,
+    /// The import map of each App: the folder of the Rails app whose
+    /// `app/javascript` is in the App, and its pins (27e, D420).
+    importmaps: Vec<Option<(&'a str, &'a Importmap)>>,
+}
+
+/// The import map of the deepest Rails app whose `app/javascript` is in
+/// the folder (27e, D420).
+pub(crate) fn importmap_of<'a>(
+    repo: &'a Repo<'_>,
+    folder: &str,
+) -> Option<(&'a str, &'a Importmap)> {
+    repo.importmaps
+        .iter()
+        .filter(|(rails, _)| at_or_below(folder, &in_folder(rails, "app/javascript")))
+        .max_by_key(|(rails, _)| rails.len())
+        .map(|(rails, map)| (rails.as_str(), map))
 }
 
 /// The file of a path P (19c, "The file of a path"): the first that is in
@@ -172,6 +189,11 @@ impl<'a, 'r, 'b> Resolver<'a, 'r, 'b> {
             }
         }
         let aliases = apps.list.iter().map(|app| Aliases::of(repo, app)).collect();
+        let importmaps = apps
+            .list
+            .iter()
+            .map(|app| importmap_of(repo, &app.folder))
+            .collect();
         Resolver {
             repo,
             apps,
@@ -179,6 +201,7 @@ impl<'a, 'r, 'b> Resolver<'a, 'r, 'b> {
             left,
             names,
             aliases,
+            importmaps,
         }
     }
 
@@ -252,6 +275,17 @@ impl<'a, 'r, 'b> Resolver<'a, 'r, 'b> {
             Some(Alias::Leaves) => return Target::Leaves,
             Some(Alias::Framework) => return Target::Nothing,
             None => {}
+        }
+        // The pins of `config/importmap.rb` (27e, D420): after `paths`.
+        if let Some((rails, map)) = own.and_then(|at| self.importmaps[at]) {
+            let repo = self.repo;
+            match map.find(rails, name, &|path| file_of(repo, path).is_some()) {
+                Some(Pinned::Path(path)) => {
+                    return file_of(repo, &path).map_or(Target::NotHeld, kind_of);
+                }
+                Some(Pinned::Package) => return Target::Nothing,
+                None => {}
+            }
         }
         let (package, rest) = split_package(name);
         match self.app_named(package) {

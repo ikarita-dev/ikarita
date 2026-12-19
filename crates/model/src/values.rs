@@ -162,12 +162,16 @@ machine_values! {
         ClassName = "class-name",
         DefinedIn = "defined-in",
         ScriptName = "script-name",
-        /// A cron expression of a job (21c).
+        /// A cron expression of a job (21c); a Ruby schedule is local (27e).
         Schedule = "schedule",
+        LocalSchedule = "local-schedule",
         /// A queue that a queue consumer takes messages from (21c).
         Queue = "queue",
         /// The route of a Vercel cron job (21c).
         Route = "route",
+        /// The job class and the command of a Ruby schedule (27e, D418).
+        Class = "class",
+        Command = "command",
         Environment = "environment",
         Producer = "producer",
         Consumer = "consumer",
@@ -175,6 +179,8 @@ machine_values! {
         WranglerFile = "wrangler-file",
         /// The `vercel.json` of a Vercel cron job (21c).
         VercelFile = "vercel-file",
+        /// The file that declares a Ruby schedule (27e, D418).
+        ScheduleFile = "schedule-file",
         /// A host of the addresses of a service or a web address (22a):
         /// the first fact of the part, so its box shows it first (D323).
         Host = "host",

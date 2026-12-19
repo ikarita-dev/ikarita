@@ -26,8 +26,15 @@ None.
 
 ## Used by
 
-None.
+- [JavaScript file `app/javascript/application.js`](../application~2ejs.md) · exact · import · [`app/javascript/application.js:2`](../../../../../../../app/javascript/application.js#L2)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  ruby_app___Aroot__app__javascript__application_T2ejs["JavaScript file application.js"]:::outside
+  ruby_app___Aroot__app__javascript__controllers__map_Ucontroller_T2ejs["JavaScript file map_controller.js"]:::this
+  ruby_app___Aroot__app__javascript__application_T2ejs --> ruby_app___Aroot__app__javascript__controllers__map_Ucontroller_T2ejs
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

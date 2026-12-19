@@ -4,7 +4,7 @@ title: "ikarita spec 27e — the Ruby reader after release A: routes, views and 
 description: "The draft of the two later Ruby releases: release B reads config/routes.rb into REST entry points on the controller files, lists the views of a controller as its pages and draws the model associations, with one fixed copy of the English inflection rules of Rails; release C reads the declared schedules (Solid Queue recurring.yml, sidekiq-cron, whenever) as jobs, finds services by address in Ruby code, reads config/importmap.rb for the JavaScript reader, and lets a Rails app serve the calls of its own JavaScript. What stays out of all three releases. The fifth of five files on the Ruby reader."
 tags: [ikarita, spec, ruby, issue-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T21:38:08+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T22:38:33+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-19T12:58:00+09:00" }
 ---
 
@@ -132,6 +132,15 @@ the lowest line (D449).
 
 # Release C: jobs, addresses and the import map
 
+**Built** on the branch `feat/ruby-c` (2026-12-19), as this section
+says, with the details of D470 to D482. The code is in
+`crates/reader-ruby/src/` (`yaml.rs`, `jobs.rs`, `parse/address.rs`,
+`services.rs`), `crates/reader-js/src/importmap.rs` and the case `Rails
+app` of the servers of the core (`calls.rs`). The example
+`testdata/examples/ruby-rails-jobs` (made-up names) shows a task of
+Solid Queue, a whenever job, three Ruby calls by address, the pins of
+an import map and two `fetch` lines to the routes of the Rails app.
+
 ## Jobs from declared schedules (D418, D206)
 
 Only a schedule that a configuration file declares is a job (D206). The
@@ -159,6 +168,33 @@ job → code direction and the `runs` fact are those of 21c.
   queue of `sidekiq.yml` with no schedule, `good_job` cron in Ruby code
   (the entry `job schedules in code`).
 
+As built:
+
+- The facts are `local-schedule`, `environment`, `class`, `command` and
+  `schedule-file`, in this order (02a). `local-schedule` has the word
+  `schedule` with no `(UTC)`: the fact `schedule` of a Cloudflare cron
+  trigger and a Vercel cron job keeps `schedule (UTC)` (21d, D478). The
+  core and the view know the difference from the name of the fact,
+  never from the kind (D204). The page writes `Schedule`, `Class`,
+  `Command` and `Schedule file`.
+- A label that two Apps have for the same kind gets `@<folder>` in its
+  stable name (as 21c).
+- The YAML reader also reads a one-line flow form (`args: [1, 2]`), a
+  block sequence and a block text as a value that it does not use: they
+  are common in a schedule of sidekiq. A tab in the indent, a
+  multi-line flow form or plain text, an anchor, an alias, a merge key,
+  a tag, `<%` and a second document give the entry (D470).
+- sidekiq: the schedule is the first of `cron`, `every`, `at`, `in`,
+  `interval`; a job with no `class` whose key starts with a capital
+  letter runs the class of that name, as sidekiq-scheduler does (D471).
+- whenever: one job for each distinct time; the commands of the `every`
+  blocks with that time are the facts `command` (`runner
+  "Report.daily"`, `rake "cache:clear"`). An `every` whose time is not a
+  literal (a variable, a call) and the gem `good_job` in the `Gemfile`
+  give the entry `job schedules in code`, at the line (D476).
+- The entry `jobs whose code is not on the map` comes once for each
+  job, at its first declaration, when its class has no owner (D477).
+
 ## Services by address (D419)
 
 The address rule of 22a gets the Ruby forms:
@@ -174,6 +210,25 @@ The address rule of 22a gets the Ruby forms:
 In the research, OpenAI, Anthropic and a mail API are reached only by
 `Net::HTTP` and an address: no gem names them.
 
+As built:
+
+- The walk of the addresses is a second walk of the tree, only for a
+  file whose text holds `://`: the other files cost nothing.
+- Each name that starts with `fetch_` is a request name, as in the rule
+  of Rust, and `Net::HTTP::Head` is a request class (D473).
+- `ENV.fetch("NAME", "https://…")` has the head of its default (D472).
+- The key `url:` is an option of a client only in a call of `new`
+  (`Faraday.new(url: …)`): in another call, such as the TwiML address of
+  a phone call, it is a value that a service opens (D475). `base_url:`
+  and `base_uri:` count in each call.
+- A binding is also the default of a parameter (`def list(url =
+  "https://…")`, `url: "https://…"`). A constant is a binding of the
+  whole file; a local variable or a parameter only of its method (D481).
+- The address goes from the part that owns the file, as a gem of 27b
+  (a file of `config/` gives it to the App). A part gives one address
+  for each host, at its lowest line; a host that is not a fixed text gives the entry
+  `addresses whose host is not a fixed text` (22a).
+
 ## The import map (D420)
 
 The JavaScript reader reads `config/importmap.rb` of a Rails app as data:
@@ -181,8 +236,22 @@ The JavaScript reader reads `config/importmap.rb` of a Rails app as data:
 `pin_all_from "app/javascript/<folder>", under: "<prefix>"`. An import
 of a pinned name then finds its file in `app/javascript/`, exact (19c,
 step 5 comes after `paths`). A pin to an address (`to: "https://…"`) is a
-third-party package. Today each Stimulus import of an import-map app is
-the entry `imports of a name that no package.json declares`.
+third-party package. Before release C, each Stimulus import of an
+import-map app was the entry `imports of a name that no package.json
+declares`.
+
+As built (D474):
+
+- A pin finds a file only when the repository holds that file in
+  `app/javascript/` (`pin "application"`, `pin_all_from
+  "app/javascript/controllers", under: "controllers"`). A pin to an
+  address, or to a file outside `app/javascript/` (a file of
+  `vendor/javascript/`), is a package: no line, no entry.
+- A pinned package that the catalog knows (21a) gives the fact
+  `package` with the version of its comment (`# @2.1.0`) and the file
+  `config/importmap.rb`, as a package of a `package.json`.
+- The browser code of the Rails app is joined into it (D423); its
+  packages are then packages of the Rails app (D479).
 
 ## The calls of the JavaScript of a Rails app (D421)
 
@@ -190,6 +259,11 @@ A Rails app is a server (22c, "The server of a website") of the
 JavaScript App whose folder is its App folder, so a `fetch("/orders/…")`
 of a Stimulus controller gets the dashed `calls` line to the controller
 file that owns the route.
+
+As built: the case 3 of the servers (22c) also takes the word `Rails
+app`. A path that two controllers own (`GET /history` and `POST
+/history`) gets its line when the `fetch` has a literal method (D482). The browser code that the core joins into a Rails app counts as a
+website for the calls, as a website of 19a does (D480).
 
 # What stays out of all three releases
 
@@ -216,6 +290,7 @@ file that owns the route.
 | D420 | The import map |
 | D421 | The calls of the JavaScript of a Rails app |
 | D444 to D451 | Release B, as built |
+| D470 to D482 | Release C, as built |
 | D14, D33, D206, D313 | The routes; Jobs |
 
 # Related

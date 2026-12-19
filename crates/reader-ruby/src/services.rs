@@ -6,8 +6,8 @@
 use std::collections::{BTreeMap, HashMap};
 
 use ikarita_model::{
-    Ecosystem, LocalCallFact, NotLookedFor, PackageFact, PartFact, Place, ReaderError, StableName,
-    VariableFact, catalog,
+    AddressFact, Ecosystem, HOST_NOT_FIXED, LocalCallFact, NotLookedFor, PackageFact, PartFact,
+    Place, ReaderError, StableName, VariableFact, catalog,
 };
 
 use crate::child::{Kind, RbFiles, Read};
@@ -29,6 +29,8 @@ pub(crate) struct Services {
     pub entries: Vec<NotLookedFor>,
     /// The local addresses (27c, D441).
     pub local_calls: Vec<LocalCallFact>,
+    /// The addresses of the code (22a, 27e, D419).
+    pub addresses: Vec<AddressFact>,
 }
 
 /// Each distinct `adapter:` of a `config/database.yml` whose value is a
@@ -160,6 +162,18 @@ pub(crate) fn services(
                     variable: local.variable.clone(),
                     place: Place::line(path, local.line),
                 }));
+            out.addresses
+                .extend(file.addresses.iter().map(|found| AddressFact {
+                    from: part.name.clone(),
+                    host: found.host.clone(),
+                    request: found.request,
+                    variable: None,
+                    place: Place::line(path, found.line),
+                }));
+            if let Some(line) = file.host_dynamic {
+                out.entries
+                    .push(entry(HOST_NOT_FIXED, Some(Place::line(path, line))));
+            }
             for read in &file.env {
                 match &read.name {
                     Some(name) => {
@@ -205,6 +219,10 @@ pub(crate) fn services(
             out.entries.push(entry(NO_ENGINE, Some(fact.place.clone())));
         }
     }
+    // One address for each part, host and request, at its lowest place.
+    out.addresses.sort();
+    out.addresses
+        .dedup_by(|b, a| (&a.from, &a.host, a.request) == (&b.from, &b.host, b.request));
     for ((from, name), (line, path)) in variables {
         out.variables.push(VariableFact {
             from: from.clone(),

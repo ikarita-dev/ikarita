@@ -51,6 +51,13 @@ pub(crate) fn join_hosted(all: &mut [ReaderFacts]) {
     for pair in pairs(all) {
         let renamed = move_parts(all, &pair);
         for facts in all.iter_mut() {
+            // Its packages go to the host App, not to a folder (D423): the
+            // pins of an import map too (27e, D420).
+            for fact in &mut facts.facts.packages {
+                if fact.from == pair.app {
+                    fact.from = pair.host.clone();
+                }
+            }
             rename(&mut facts.facts, &renamed);
         }
     }

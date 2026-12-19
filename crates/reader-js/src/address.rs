@@ -29,7 +29,53 @@ pub(crate) struct FoundAddress {
 pub(crate) struct PathCall {
     pub path: String,
     pub open: bool,
+    /// The method in capitals, `None` when it is not a literal (D482).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub method: Option<String>,
     pub line: u32,
+}
+
+/// The method names of a call such as `axios.post` (22c, D482).
+const METHODS: [&str; 6] = ["get", "post", "put", "patch", "delete", "head"];
+
+/// The method of a request call with a path (22c, D482): the name of the
+/// call (`axios.post`), else the literal `method` of its options, else
+/// `GET` when it has no options or options with no `method`. `None` for
+/// options or a method that are not a literal.
+fn method_of(name: Option<&str>, arguments: Node<'_>, source: &str) -> Option<String> {
+    if let Some(name) = name.filter(|name| METHODS.contains(name)) {
+        return Some(name.to_ascii_uppercase());
+    }
+    let mut cursor = arguments.walk();
+    let Some(options) = arguments.named_children(&mut cursor).nth(1) else {
+        return Some("GET".to_owned());
+    };
+    if options.kind() != "object" {
+        return None;
+    }
+    let mut cursor = options.walk();
+    let mut method = Some("GET".to_owned());
+    for item in options.named_children(&mut cursor) {
+        match item.kind() {
+            "pair" => {
+                let key = item.child_by_field_name("key").map(|k| text(k, source));
+                if key.map(|k| k.trim_matches(['"', '\''])) == Some("method") {
+                    method = item
+                        .child_by_field_name("value")
+                        .filter(|v| v.kind() == "string")
+                        .map(|v| {
+                            text(v, source)
+                                .trim_matches(['"', '\''])
+                                .to_ascii_uppercase()
+                        });
+                }
+            }
+            "spread_element" => method = None,
+            "shorthand_property_identifier" if text(item, source) == "method" => method = None,
+            _ => {}
+        }
+    }
+    method
 }
 
 /// The most names that one head follows (22a, "A binding").
@@ -151,6 +197,18 @@ impl<'t> Collector<'t> {
             let Some(arguments) = call.child_by_field_name("arguments") else {
                 continue;
             };
+            let name = match call.kind() {
+                "new_expression" => None,
+                _ => call
+                    .child_by_field_name("function")
+                    .and_then(|f| match f.kind() {
+                        "identifier" => Some(text(f, source)),
+                        "member_expression" => {
+                            f.child_by_field_name("property").map(|p| text(p, source))
+                        }
+                        _ => None,
+                    }),
+            };
             let request = match call.kind() {
                 "new_expression" => call.child_by_field_name("constructor").is_some_and(|c| {
                     matches!(text(c, source), "Request" | "WebSocket" | "EventSource")
@@ -184,6 +242,7 @@ impl<'t> Collector<'t> {
                     paths.push(PathCall {
                         path: head.start[..end.unwrap_or(head.start.len())].to_owned(),
                         open: end.is_none() && !head.complete,
+                        method: method_of(name, arguments, source),
                         line: line_of(*call),
                     });
                 }

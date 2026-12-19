@@ -13,9 +13,9 @@ use crate::apps::{Owner, Source};
 use crate::child::Read;
 use crate::entries::{ENV_DYNAMIC, NO_ENGINE, PRISMA, entry};
 use crate::kinds::{JS_APP, JS_FILE};
-use crate::paths::{folder_of, upward};
+use crate::paths::{at_or_below, folder_of, in_folder, upward};
 use crate::prisma;
-use crate::resolve::Target;
+use crate::resolve::{Target, importmap_of};
 use crate::run::Run;
 use crate::scan::Repo;
 use crate::tsconfig::split_package;
@@ -95,8 +95,40 @@ pub(crate) fn found(
             }
         }
     }
+    // The pins of `config/importmap.rb` that the catalog names: declared
+    // by the App of its `app/javascript` (27e, D420).
+    for (rails, map) in &repo.importmaps {
+        let javascript = in_folder(rails, "app/javascript");
+        let Some(app) = run
+            .apps
+            .list
+            .iter()
+            .filter(|app| at_or_below(&app.folder, &javascript))
+            .max_by_key(|app| app.folder.len())
+        else {
+            continue;
+        };
+        let from = StableName::of_path(&JS_APP, &app.folder).map_err(internal)?;
+        let manifest = in_folder(rails, "config/importmap.rb");
+        for pin in &map.pins {
+            if catalog.names(Ecosystem::Npm, &pin.name) {
+                keep(PackageFact {
+                    from: from.clone(),
+                    ecosystem: Ecosystem::Npm,
+                    name: pin.name.clone(),
+                    declared: true,
+                    place: Place::line(&manifest, pin.line),
+                    package: pin.name.clone(),
+                    variants: Vec::new(),
+                    version: pin.version.clone(),
+                    manifest: manifest.clone(),
+                    schema: None,
+                });
+            }
+        }
+    }
     for path in kept {
-        let Owner::App(_) = run.apps.owner(repo, path) else {
+        let Owner::App(at) = run.apps.owner(repo, path) else {
             continue;
         };
         let Some(Read::File { file, .. }) = run.reads.get(path) else {
@@ -118,9 +150,14 @@ pub(crate) fn found(
                     .iter()
                     .flatten()
                     .find(|d| d.name == package)?;
-                Some((manifest, dep))
+                Some((manifest.path.clone(), dep.version.clone()))
             });
-            let Some((manifest, dep)) = declaring else {
+            let pinned = || {
+                let (rails, map) = importmap_of(repo, &run.apps.list[at].folder)?;
+                let pin = map.pin(package)?;
+                Some((in_folder(rails, "config/importmap.rb"), pin.version.clone()))
+            };
+            let Some((manifest, version)) = declaring.or_else(pinned) else {
                 continue;
             };
             keep(PackageFact {
@@ -131,8 +168,8 @@ pub(crate) fn found(
                 place: Place::line(path, import.line),
                 package: package.to_owned(),
                 variants: Vec::new(),
-                version: dep.version.clone(),
-                manifest: manifest.path.clone(),
+                version,
+                manifest,
                 schema: None,
             });
         }

@@ -35,8 +35,14 @@ fn call(from: &str, path: &str, open: bool, line: u32) -> PathCallFact {
         from: StableName::from_text(from),
         path: path.to_owned(),
         open,
+        method: Some("GET".to_owned()),
         place: Place::line(from.trim_start_matches("file:"), line),
     }
+}
+
+fn with_method(mut fact: PathCallFact, method: Option<&str>) -> PathCallFact {
+    fact.method = method.map(str::to_owned);
+    fact
 }
 
 fn run(
@@ -168,4 +174,66 @@ fn a_worker_in_the_same_app_two_servers_and_the_entry() {
         ]
     );
     assert_eq!(entries, [format!("{NO_SERVER} lonely/a.ts")]);
+}
+
+#[test]
+fn the_method_of_a_call_chooses_between_two_owners_of_a_path() {
+    let parts = vec![
+        part(&APP, "app:music", None, "Rails app"),
+        part(
+            &FILE,
+            "file:app/javascript/player.js",
+            Some("app:music"),
+            "",
+        ),
+        route(
+            part(
+                &FILE,
+                "file:app/controllers/history.rb",
+                Some("app:music"),
+                "",
+            ),
+            "GET /history",
+        ),
+        route(
+            part(
+                &FILE,
+                "file:app/controllers/plays.rb",
+                Some("app:music"),
+                "",
+            ),
+            "POST /history",
+        ),
+        route(
+            part(&FILE, "file:app/controllers/any.rb", Some("app:music"), ""),
+            "ANY /items",
+        ),
+        route(
+            part(
+                &FILE,
+                "file:app/controllers/items.rb",
+                Some("app:music"),
+                "",
+            ),
+            "GET /items",
+        ),
+    ];
+    let player = "file:app/javascript/player.js";
+    let calls = vec![
+        with_method(call(player, "/history", false, 2), Some("POST")),
+        call(player, "/history", false, 3),
+        with_method(call(player, "/history", false, 4), None),
+        with_method(call(player, "/items", false, 5), Some("DELETE")),
+        call(player, "/items", false, 6),
+    ];
+    let (uses, entries) = run(parts, calls, &Servers::default());
+    assert_eq!(
+        uses,
+        [
+            "file:app/javascript/player.js -> file:app/controllers/any.rb /items",
+            "file:app/javascript/player.js -> file:app/controllers/history.rb /history",
+            "file:app/javascript/player.js -> file:app/controllers/plays.rb /history",
+        ]
+    );
+    assert!(entries.is_empty());
 }
