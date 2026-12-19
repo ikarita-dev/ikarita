@@ -78,9 +78,15 @@ fn a_website_in_the_folder_of_a_package_that_only_builds_is_its_own_app() {
         ("app/javascript/application.js", ""),
         ("cli-site/index.html", r#"<script src="app.js"></script>"#),
         ("cli-site/app.js", ""),
-        ("public/help/index.html", r#"<script src="help.js"></script>"#),
+        (
+            "public/help/index.html",
+            r#"<script src="help.js"></script>"#,
+        ),
         ("public/help/help.js", ""),
-        ("app/assets/demo/index.html", r#"<script src="demo.js"></script>"#),
+        (
+            "app/assets/demo/index.html",
+            r#"<script src="demo.js"></script>"#,
+        ),
         ("app/assets/demo/demo.js", ""),
     ]);
     let apps = find(&repo);

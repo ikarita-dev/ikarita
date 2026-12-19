@@ -108,7 +108,9 @@ pub fn part_folder(part: &Part) -> Vec<&str> {
     if key == joined || (folder.is_empty() && key == ".") {
         return folder;
     }
-    if part.code.path == "config/application.rb" || part.code.path.ends_with("/config/application.rb") {
+    if part.code.path == "config/application.rb"
+        || part.code.path.ends_with("/config/application.rb")
+    {
         return folder[..folder.len() - 1].to_vec();
     }
     match folder.iter().rposition(|name| *name == "src") {

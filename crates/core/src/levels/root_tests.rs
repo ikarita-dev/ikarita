@@ -31,7 +31,9 @@ fn rails_root() -> Map {
             "Rails models".clone_into(&mut part.word);
             part.code = Place::file("app/models/user.rb");
         })
-        .with("go-module:cli", |part| part.code = Place::file("cli/go.mod"))
+        .with("go-module:cli", |part| {
+            part.code = Place::file("cli/go.mod")
+        })
         .build()
 }
 
@@ -48,7 +50,10 @@ fn texts(map: &Map, all: &[Level], open: Option<&str>) -> (Vec<String>, String) 
 #[test]
 fn the_folder_of_a_rails_app_is_the_folder_above_config() {
     let map = rails_root();
-    let app = map.parts.iter().find(|part| part.name.as_str() == "go-module:.");
+    let app = map
+        .parts
+        .iter()
+        .find(|part| part.name.as_str() == "go-module:.");
     assert_eq!(app.map(part_folder), Some(Vec::new()));
     let mut nested = map.parts[0].clone();
     nested.name = ikarita_model::StableName::from_text("go-module:web");

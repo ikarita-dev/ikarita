@@ -119,6 +119,28 @@ pub(crate) fn joins(repo: &Repo<'_>, app: &App) -> bool {
     }
 }
 
+/// The folders of a Rails app that hold no website of its own (D433).
+const RAILS_FOLDERS: [&str; 12] = [
+    "app", "bin", "config", "db", "lib", "log", "public", "spec", "storage", "test", "tmp",
+    "vendor",
+];
+
+/// True when the folder of a website is in the folder of a package that
+/// only builds the browser code of a Rails app (D423), and not in a folder
+/// of Rails: the website is an App of its own (D433).
+pub(crate) fn beside_rails(repo: &Repo<'_>, app: &App, folder: &str) -> bool {
+    let rest = if app.folder == "." {
+        folder
+    } else {
+        folder
+            .strip_prefix(app.folder.as_str())
+            .and_then(|rest| rest.strip_prefix('/'))
+            .unwrap_or("")
+    };
+    let first = rest.split('/').next().unwrap_or("");
+    !first.is_empty() && first != "." && !RAILS_FOLDERS.contains(&first) && joins(repo, app)
+}
+
 /// The folder of the browser code of a joining App: `app/javascript`.
 pub(crate) fn browser_folder(app: &App) -> String {
     if app.source == Source::Importmap {

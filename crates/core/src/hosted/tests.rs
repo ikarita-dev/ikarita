@@ -1,8 +1,8 @@
 //! The join of the hosted Apps (D423), from facts made in the test.
 
 use ikarita_model::{
-    FactKind, Facts, FolderWord, LeftOutReason, PackageFact, PartFact, PartKind, Place, ReaderId, Role,
-    UsesFact, UsesTarget,
+    FactKind, Facts, FolderWord, LeftOutReason, PackageFact, PartFact, PartKind, Place, ReaderId,
+    Role, UsesFact, UsesTarget,
 };
 
 use super::join_hosted;
