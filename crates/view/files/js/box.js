@@ -1,20 +1,20 @@
 // The box of a part (12b): its group, shape, text and title.
 
-// A word of a mark (12c), hidden with no mark: first on line 1, or under
-// the description ("description not updated").
+// Hidden with no mark: first on line 1, or under the description
+// ("description not updated") (12c).
 function markWord(cls) {
   const word = element('span', cls);
   word.hidden = true;
   return word;
 }
 
-// A label wider than its box goes onto a second line, and the
-// description then has one line (D432): 8.4 px for each character, a
-// little more than the 8.1 px of the font, so a label never gets cut.
+// A label wider than its box has two lines, and the description one
+// (D432): 8.4 px for each character, more than the 8.1 px of the font,
+// so a label never gets cut.
 const LABEL_CHAR = 8.4;
 
-// The text of a box: the kind word and chips, the label, the description
-// or the facts, and the badges.
+// The kind word and chips, the label, the description or the facts, and
+// the badges.
 function levelText(part, ending, width, readers) {
   const wraps = part.label.length * LABEL_CHAR > width - 22;
   const lines = [
@@ -42,9 +42,9 @@ function levelText(part, ending, width, readers) {
   return lines;
 }
 
-// The facts on the box of a part that is not code: one package (D438), or
-// the first fact of a data store, with no word when it does not fit
-// (D442), or each fact. An outside service has 17 px padding on each side.
+// One package (D438), or the first fact of a data store, with no word
+// when it does not fit (D442), or each fact. An outside service has 17 px
+// padding on each side.
 function boxFacts(part, width, lines, readers) {
   const room = width - (part.role === 'outside' ? 34 : 22);
   const words = packageWords(part, room, lines, readers);
@@ -57,9 +57,8 @@ function boxFacts(part, width, lines, readers) {
   return facts.flatMap(([word, value], index) => [index > 0 ? ' · ' : '', `${word} `, element('code', null, value)]);
 }
 
-// The text of an outside box: the kind word on line 1, the label with the
-// chip `outside` on line 2. The box is wide enough for both lines, so no
-// word is cut (D435).
+// The kind word, then the label with the chip `outside`. The box is wide
+// enough for both lines (D435).
 function outsideText(part) {
   return [
     element('div', 'l1', [markWord('mark-word'), kindNodes(part)]),
@@ -71,24 +70,25 @@ function outsideText(part) {
   ];
 }
 
-// The button `<n> inside ›`, which opens the part.
 function insideButton(count, open) {
-  const button = element('button', 'inside', [`${count} inside`, element('span', 'sign', '›')]);
-  button.type = 'button';
   // Not a stop of Tab: the box is the stop (12f).
-  button.tabIndex = -1;
-  button.title = 'Open: show the parts inside';
-  button.addEventListener('click', (event) => {
+  const button = actionButton('inside', [`${count} inside`, element('span', 'sign', '›')], (event) => {
     event.stopPropagation();
     open();
-  });
+  }, { tabindex: -1, title: 'Open: show the parts inside' });
   button.addEventListener('dblclick', (event) => event.stopPropagation());
   return button;
 }
 
-// One box. `place` is its place; `look` says what it is:
-// { outside, insideCount, open, readers }: `readers` are the readers of
-// the Apps that use the part (D443).
+function boxAttributes(place, cls, label, name) {
+  return {
+    class: cls, transform: `translate(${place.x} ${place.y})`, role: 'button', tabindex: 0,
+    'aria-pressed': 'false', 'aria-label': label, 'data-label': label, 'data-part': name,
+  };
+}
+
+// `look` is { outside, insideCount, open, readers }: `readers` are the
+// readers of the Apps that use the part (D443).
 function boxGroup(place, part, look) {
   const { width: w, height: h } = place;
   const shape = shapeOf(part, w, h);
@@ -96,16 +96,7 @@ function boxGroup(place, part, look) {
   if (look.outside) classes.push('outside');
   if (!isCode(part)) classes.push({ data: 'store', outside: 'outside-service' }[part.role] || part.role);
   const label = partName(part);
-  const group = svgElement('g', {
-    class: classes.join(' '),
-    transform: `translate(${place.x} ${place.y})`,
-    role: 'button',
-    tabindex: 0,
-    'aria-pressed': 'false',
-    'aria-label': label,
-    'data-label': label,
-    'data-part': part.name,
-  });
+  const group = svgElement('g', boxAttributes(place, classes.join(' '), label, part.name));
   group.appendChild(svgElement('path', { class: 'shape', d: shape.path }));
   if (shape.extra) group.appendChild(svgElement('path', { class: 'shape-extra', d: shape.extra }));
   const ending = look.insideCount > 0 ? insideButton(look.insideCount, look.open) : null;

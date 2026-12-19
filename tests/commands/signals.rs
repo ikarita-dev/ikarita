@@ -5,7 +5,7 @@
 use std::collections::BTreeMap;
 use std::fs;
 use std::os::unix::process::ExitStatusExt;
-use std::process::{Command, Stdio};
+use std::process::{Child, Command, ExitStatus, Stdio};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use super::executable::write_executable;
@@ -13,6 +13,16 @@ use super::harness::{TestRepo, files};
 
 /// The number of runs with a signal at a random moment.
 const RUNS: usize = 100;
+
+/// The number of copies of the example; each has `RUNS / COPIES` runs, in a
+/// thread of its own.
+const COPIES: usize = 4;
+
+/// The number of full maps that give the time of one map. The shortest
+/// counts, also of the runs that end before the signal: a map that other
+/// tests slow down would make the range of the moments too long, and most
+/// runs would then end before the signal.
+const MEASURES: usize = 3;
 
 fn terminate(pid: u32) {
     let status = Command::new("/bin/kill")
@@ -46,6 +56,31 @@ impl Random {
     }
 }
 
+/// One full `map` from its start to its end.
+fn time_one_map(repo: &TestRepo) -> Duration {
+    let started = Instant::now();
+    assert_eq!(repo.run(&["map"]).code, Some(0));
+    started.elapsed()
+}
+
+/// Waits for the end of the child, but sends `SIGTERM` when `moment` comes
+/// first. A child that ends before the moment is not waited for until the
+/// moment: a signal after the end changes nothing.
+fn signal_at(child: &mut Child, started: Instant, moment: Duration) -> ExitStatus {
+    let deadline = started + moment;
+    loop {
+        if let Some(status) = child.try_wait().expect("a wait") {
+            return status;
+        }
+        let now = Instant::now();
+        if now >= deadline {
+            terminate(child.id());
+            return child.wait().expect("a wait");
+        }
+        std::thread::sleep((deadline - now).min(Duration::from_millis(1)));
+    }
+}
+
 fn restore(repo: &TestRepo, old: &BTreeMap<String, Vec<u8>>) {
     let folder = repo.root.join("docs/ikarita");
     fs::remove_dir_all(&folder).expect("a removal");
@@ -54,37 +89,53 @@ fn restore(repo: &TestRepo, old: &BTreeMap<String, Vec<u8>>) {
     }
 }
 
-#[test]
-fn a_signal_at_any_moment_leaves_the_old_or_the_new_map() {
+/// What the runs of one repository give: the runs that the signal
+/// stopped, the runs that finished, and the shortest map.
+struct Runs {
+    stopped: usize,
+    finished: usize,
+    took: Duration,
+}
+
+/// `runs` maps of a new copy of the example, each with a signal at a
+/// random moment.
+fn signal_runs(runs: usize, seed: u64) -> Runs {
     let repo = TestRepo::with_example("example-fleet");
     assert_eq!(repo.run(&["map"]).code, Some(0));
     let old = repo.map_folder();
     change_each_description(&repo);
-    let started = Instant::now();
-    assert_eq!(repo.run(&["map"]).code, Some(0));
-    let took = started.elapsed();
+    let mut took = time_one_map(&repo);
     let new = repo.map_folder();
+    for _ in 1..MEASURES {
+        restore(&repo, &old);
+        took = took.min(time_one_map(&repo));
+        assert_eq!(repo.map_folder(), new);
+    }
     assert_ne!(old, new);
-    let longest = u64::try_from(took.as_micros()).unwrap_or(u64::MAX).max(1) * 3 / 2;
-    let seed = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map_or(1, |since| u64::from(since.subsec_nanos()));
     let mut random = Random(seed);
     let (mut stopped, mut finished) = (0, 0);
-    for run in 0..RUNS {
+    for run in 0..runs {
         restore(&repo, &old);
+        let started = Instant::now();
         let mut child = repo
             .command(&["map"])
             .stdout(Stdio::null())
             .stderr(Stdio::null())
             .spawn()
             .expect("the binary starts");
-        std::thread::sleep(Duration::from_micros(random.below(longest)));
-        terminate(child.id());
-        let status = child.wait().expect("a wait");
+        // Twice the shortest map: a map slower than the shortest still
+        // gets a signal near its end.
+        let longest = u64::try_from(took.as_micros()).unwrap_or(u64::MAX).max(1) * 2;
+        let moment = Duration::from_micros(random.below(longest));
+        let status = signal_at(&mut child, started, moment);
         // Before the tool sets its handler, the signal stops it at once.
         match (status.code(), status.signal()) {
-            (Some(0), _) => finished += 1,
+            (Some(0), _) => {
+                // A full map in this run: a shorter one makes the range of
+                // the next moments shorter.
+                took = took.min(started.elapsed());
+                finished += 1;
+            }
             (Some(143), _) | (None, Some(15)) => stopped += 1,
             other => panic!("run {run}: exit {other:?}"),
         }
@@ -97,6 +148,33 @@ fn a_signal_at_any_moment_leaves_the_old_or_the_new_map() {
             "run {run}: a temporary file stays"
         );
     }
+    Runs {
+        stopped,
+        finished,
+        took,
+    }
+}
+
+#[test]
+fn a_signal_at_any_moment_leaves_the_old_or_the_new_map() {
+    let seed = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_or(1, |since| u64::from(since.subsec_nanos()));
+    // The runs are independent: each copy of the example has its runs in
+    // its own thread, so that the runs use more than one processor.
+    let all: Vec<Runs> = std::thread::scope(|scope| {
+        let threads: Vec<_> = (0..COPIES)
+            .map(|copy| scope.spawn(move || signal_runs(RUNS / COPIES, seed + copy as u64)))
+            .collect();
+        threads
+            .into_iter()
+            .map(|thread| thread.join().expect("the runs of a copy pass"))
+            .collect()
+    });
+    let stopped: usize = all.iter().map(|runs| runs.stopped).sum();
+    let finished: usize = all.iter().map(|runs| runs.finished).sum();
+    assert_eq!(stopped + finished, RUNS);
+    let took = all.iter().map(|runs| runs.took).min().unwrap_or_default();
     eprintln!(
         "note: {stopped} runs stopped by the signal, {finished} finished; a map took {took:?}"
     );

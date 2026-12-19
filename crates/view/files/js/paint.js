@@ -4,7 +4,6 @@
 const MARK_CLASSES = ['marked', 'm-new', 'm-changed', 'm-removed', 'm-affected',
   'i-usedby', 'i-uses', 'direct', 'indirect', 'dim', 'seed', 'stale'];
 
-// Removes each mark of the drawing.
 function clearMarks(svg) {
   svg.classList.remove('has-focus');
   for (const node of svg.querySelectorAll('.box, .line, .frame')) node.classList.remove(...MARK_CLASSES);
@@ -17,7 +16,6 @@ function clearMarks(svg) {
   for (const box of svg.querySelectorAll('.box')) box.setAttribute('aria-label', box.dataset.label);
 }
 
-// One mark on a box: its classes, its word, and the word in its label.
 // `mark` is { classes, word, stale }.
 function markBox(box, mark) {
   box.classList.add('marked', ...mark.classes);
@@ -37,8 +35,8 @@ function markBox(box, mark) {
   box.setAttribute('aria-label', `${box.dataset.label}, ${mark.word}${mark.stale ? `, ${NOT_UPDATED}` : ''}`);
 }
 
-// The point of the sign of a line: the first of 0.5, 0.4, 0.6, 0.3, 0.7
-// of its length not within 12 points of the frame top or bottom (12c).
+// The first of 0.5, 0.4, 0.6, 0.3, 0.7 of the length of the line not
+// within 12 points of the frame top or bottom (12c).
 function signPoint(path, frame) {
   const length = path.getTotalLength();
   const near = (point) => frame !== null
@@ -51,8 +49,7 @@ function signPoint(path, frame) {
   return path.getPointAtLength(length / 2);
 }
 
-// The sign of a new or a removed line: a square of 14 × 14 points with the
-// sign in its middle.
+// A square of 14 × 14 points with the sign in its middle.
 function addSign(line, text, frame) {
   const point = signPoint(line.querySelector('.path'), frame);
   line.appendChild(svgElement('g', { class: 'sign', 'aria-hidden': 'true' }, [
@@ -61,8 +58,7 @@ function addSign(line, text, frame) {
   ]));
 }
 
-// The marks of the change view. `frame` is the frame that the view draws
-// (in the coordinates of the picture), or null.
+// `frame` is the frame that the view draws, or null.
 function paintChange(svg, marks, frame) {
   clearMarks(svg);
   for (const box of svg.querySelectorAll('.box')) {
@@ -80,8 +76,7 @@ function paintChange(svg, marks, frame) {
   raiseLines(marked);
 }
 
-// The marks of the impact view for the selected part; `impact` is the
-// result of the walk, or null with no selected part.
+// `impact` is null with no selected part.
 function paintImpact(svg, impact) {
   clearMarks(svg);
   if (impact === null) return;

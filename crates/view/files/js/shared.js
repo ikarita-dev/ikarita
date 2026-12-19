@@ -86,7 +86,7 @@ async function loadShare() {
 // The start of the view of the share service (`main.js`). A shared link
 // has no data block (14e); the live map of the site has one (16a).
 async function startPage() {
-  if (document.getElementById('{{NAME}}-data') !== null) {
+  if (byId('{{NAME}}-data') !== null) {
     startData();
     return;
   }

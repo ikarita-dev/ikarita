@@ -1,8 +1,8 @@
 // The legend panel (12c, "The legend panel", "The legend of each view";
 // D184): only the marks and the signs of the view.
 
-// The entries of each view: the sample (its classes and its text) and
-// the words. Words between backticks are in the code style.
+// The sample (its classes) and the words; words between backticks are in
+// the code style.
 const FRAME_ENTRIES = [
   ['frame', 'The frame holds the parts of this picture. The boxes above it are the path: each one contains the next.'],
   ['line contains', '`contains`'],
@@ -32,8 +32,8 @@ const VIEW_ENTRIES = {
   ],
 };
 
-// The sample of an entry: a box, a line (with its sign when it is new or
-// removed), the frame, or a word on a box.
+// A box, a line (with its sign when it is new or removed), the frame, or
+// a word on a box.
 function sample(classes) {
   if (classes === 'stale') return element('span', 'sample word-sample', NOT_UPDATED);
   if (classes === 'none') return element('span', 'sample word-sample none', 'no description in the code');
@@ -64,12 +64,11 @@ function roleEntries(data) {
     .map((role) => [`role ${role}`, entries[role]]);
 }
 
-// The last line of the panel: the tool and the version of this view. A
-// shared map opens in the view of its version (D84), so the line is the
-// version of the share (D345).
+// A shared map opens in the view of its version (D84), so the last line is
+// the version of the share (D345).
 const VERSION_LINE = 'Version: {{NAME}} {{VERSION}}';
 
-// Draws the panel for the view and the picture (20b).
+// For the view and the picture (20b).
 function showLegend(node, data, view, places) {
   const has = (test) => places.boxes.some(test);
   const entries = FRAME_ENTRIES.concat(

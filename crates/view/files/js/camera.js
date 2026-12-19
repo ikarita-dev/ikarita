@@ -5,16 +5,14 @@ const SMALLEST = 0.25;
 const LARGEST = 3;
 const LARGEST_FIT = 1.5;
 
-// `room` gives the room of the small card at the right of the stage, or
-// 0 with no small card.
+// `room()`: the room of the small card at the right of the stage, or 0.
 function makeCamera(stage, svg, percent, room) {
   const camera = { k: 1, x: 0, y: 0, width: 0, height: 0 };
-  // The top of the stage in the window at the last view, and whether a
-  // fit was ever applied (the first layout).
+  // The top of the stage at the last view, and whether a fit was ever
+  // applied (the first layout).
   let top = stage.getBoundingClientRect().top;
   let fitted = false;
-  // True while the picture is at the last fit: a move or a size of the
-  // reader ends it, a fit starts it (D171, D191).
+  // True from a fit to a move or a size of the reader (D171, D191).
   let automatic = false;
   // The room of the card at the last fit (D326).
   let fitRoom = 0;
@@ -37,8 +35,8 @@ function makeCamera(stage, svg, percent, room) {
     }
   }
 
-  // The fit (12b): k of the full width, a low level a little above the
-  // middle. `after` shows the selected box.
+  // k of the full width, a low level a little above the middle (12b).
+  // `after` shows the selected box.
   function fit(after) {
     const { cw, ch } = size();
     const W = camera.width;
@@ -60,8 +58,8 @@ function makeCamera(stage, svg, percent, room) {
     automatic = true;
   }
 
-  // The stage changed its size, not the window (the note, 12b): the first
-  // layout fits; later the scale and the place in the window stay.
+  // A new size of the stage, not of the window (the note, 12b): the first
+  // layout fits; later the scale and the place stay.
   function follow() {
     if (!fitted) {
       fit();
@@ -72,7 +70,6 @@ function makeCamera(stage, svg, percent, room) {
     apply();
   }
 
-  // Multiplies k by the factor around a point of the stage in px.
   function scaleAt(factor, px, py) {
     // A fit can be under SMALLEST: then `−` keeps k.
     const k = Math.min(LARGEST, Math.max(Math.min(SMALLEST, camera.k), camera.k * factor));
@@ -83,15 +80,14 @@ function makeCamera(stage, svg, percent, room) {
     apply();
   }
 
-  // A move of the page itself (12b, "Showing a box"): it keeps whether
-  // the picture is automatic (D191).
+  // A move of the page itself keeps the automatic fit (12b, "Showing a
+  // box"; D191).
   function shift(dx, dy) {
     camera.x -= dx / camera.k;
     camera.y -= dy / camera.k;
     apply();
   }
 
-  // A move of the reader: the picture is no longer automatic.
   function moveBy(dx, dy) {
     automatic = false;
     shift(dx, dy);
@@ -102,9 +98,9 @@ function makeCamera(stage, svg, percent, room) {
     scaleAt(factor, cw / 2, ch / 2);
   }
 
-  // In a frame the map is first not active: the wheel belongs to the page
-  // around it. A press in the stage makes it active; a press outside, the
-  // loss of the focus or Escape ends it (D170). The top window: active.
+  // In a frame the wheel first belongs to the page around it. A press in
+  // the stage makes the map active; a press outside, the loss of the focus
+  // or Escape ends it (D170).
   const framed = inFrame();
   let active = !framed;
   const activate = (on) => {
@@ -119,9 +115,9 @@ function makeCamera(stage, svg, percent, room) {
   }, true);
   window.addEventListener('blur', () => activate(false));
 
-  // The wheel: with Ctrl or Cmd (and a pinch), the size around the
-  // pointer; without a key, the move. Not active, or over the card or the
-  // legend: nothing, not prevented, so the card scrolls (D332).
+  // Ctrl or Cmd (and a pinch) sizes around the pointer; no key moves. Not
+  // active, or over the card or the legend: not prevented, so the card
+  // scrolls (D332).
   stage.addEventListener('wheel', (event) => {
     if (!active || event.target.closest('.card, .legend')) return;
     event.preventDefault();
@@ -137,8 +133,7 @@ function makeCamera(stage, svg, percent, room) {
     fit,
     follow,
     isAutomatic: () => automatic,
-    // True while the picture is automatic and the card changed the free
-    // width since the fit (12b, D326).
+    // The card changed the free width since the automatic fit (12b, D326).
     roomChanged: () => automatic && fitRoom !== room(),
     // The map in a frame takes the wheel; `release` ends it (Escape).
     isActive: () => framed && active,
@@ -146,8 +141,6 @@ function makeCamera(stage, svg, percent, room) {
     scaleAtCentre,
     moveBy,
     shift,
-    // The size of the picture of the level: the width and the height of
-    // its places.
     setPicture(width, height) {
       camera.width = width;
       camera.height = height;
@@ -156,8 +149,8 @@ function makeCamera(stage, svg, percent, room) {
   };
 }
 
-// A box that must show (12b): the smallest move that shows it with 16 px
-// of space in the free area (the stage less `room` and the line of facts).
+// The smallest move that shows a box with 16 px of space in the free area:
+// the stage less `room` and the line of facts (12b).
 function revealBox(stage, box, camera, room) {
   const s = stage.getBoundingClientRect();
   const r = box.querySelector('.shape').getBoundingClientRect();

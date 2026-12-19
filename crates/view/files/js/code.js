@@ -14,15 +14,15 @@ function percent(text, keep) {
   return out;
 }
 
-// The links of the snapshot; a base of another form is null.
+// A base of another form is null.
 function readLinks(data) {
   const links = data.codeLinks || {};
   const base = (text) => (CODE_BASE.test(text) ? text : null);
   return { now: base(links.now), before: base(links.before), notCommitted: new Set(links.notCommitted || []) };
 }
 
-// A place `<path>:<line>` or `<path>`, a link only to that exact place;
-// `before` has no test of `notCommitted` (D146).
+// `<path>:<line>` or `<path>`, a link only to that exact place; `before`
+// has no test of `notCommitted` (D146).
 function placeNode(links, place, before) {
   const text = (place.line === null ? place.path : `${place.path}:${place.line}`).split(/(?<=\/)/).map((piece) => [piece, element('wbr')]);
   const base = before ? links.before : links.now;
@@ -55,7 +55,7 @@ function docText(text) {
   return blocks;
 }
 
-// The words of the age of a description (13b), or null.
+// The age of a description (13b), or null.
 function ageWords(age) {
   if (!age) return null;
   if (age.state === 'not-committed') return 'Description changed, not committed.';

@@ -3,48 +3,39 @@
 
 const TREE_KEY = '{{NAME}}.tree';
 
-// The path of the open part: `go(name)` opens a level (null: level 1),
-// `keep()` removes the selection; `flash` when a new level came in.
+// `go(name)` opens a level (null: level 1), `keep()` removes the
+// selection; `flash` when a new level came in.
 function showPath(node, data, parts, open, actions, flash) {
   if (open === null) {
     node.replaceChildren(element('span', 'path-root', data.repository, { title: 'The top of the repository' }));
     return;
   }
-  // An App in the root folder with the name of the repository is one step
-  // with the repository when it is the only App there (D429, D436).
+  // The only App of the root folder with the name of the repository is one
+  // step with the repository (D429, D436).
   const roots = [...parts.values()].filter((part) => part.parent === null && part.name.endsWith(':.')).length;
   const merged = (part) => roots === 1 && part.parent === null && part.name.endsWith(':.') && part.label === data.repository;
   const chain = [];
   for (let part = parts.get(open); part; part = parts.get(part.parent)) if (!merged(part)) chain.unshift(part);
-  const item = (content, title, action) => {
-    const button = element('button', 'crumb', content, title ? { type: 'button', title } : { type: 'button' });
-    button.addEventListener('click', (event) => action(event.detail === 0));
-    return button;
-  };
+  const item = (content, title, action) => actionButton('crumb', content, (event) => action(event.detail === 0), title && { title });
+  const current = (button) => { button.className = flash ? 'crumb current flash' : 'crumb current'; };
   const top = item(data.repository, 'Go to the top of the repository', (keyboard) => actions.go(null, keyboard));
-  if (chain.length === 0) top.className = flash ? 'crumb current flash' : 'crumb current';
+  if (chain.length === 0) current(top);
   node.replaceChildren(top);
   for (const part of chain) {
     const content = [element('span', 'crumb-kind', part.word), ' ', part.label];
     const last = part.name === open;
     const button = last ? item(content, null, actions.keep) : item(content, `Go to ${part.label}`, (keyboard) => actions.go(part.name, keyboard));
     if (last) {
-      button.className = flash ? 'crumb current flash' : 'crumb current';
+      current(button);
       button.setAttribute('aria-current', 'location');
     }
     append(node, [element('span', 'crumb-sign', '›', { 'aria-hidden': 'true' }), button]);
   }
 }
 
-// The button `Parts` hides or shows the aside; the browser keeps the
-// choice when it can (D81).
+// The button `Parts` hides or shows the aside (D81).
 function startPartsButton(button, main, aside, changed) {
-  let shown = true;
-  try {
-    shown = localStorage.getItem(TREE_KEY) !== 'hidden';
-  } catch (error) {
-    // The tree shows.
-  }
+  let shown = kept(TREE_KEY) !== 'hidden';
   const apply = () => {
     aside.hidden = !shown;
     main.classList.toggle('no-aside', !shown);
@@ -52,11 +43,7 @@ function startPartsButton(button, main, aside, changed) {
   };
   button.addEventListener('click', () => {
     shown = !shown;
-    try {
-      localStorage.setItem(TREE_KEY, shown ? 'shown' : 'hidden');
-    } catch (error) {
-      // The choice is not kept.
-    }
+    keep(TREE_KEY, shown ? 'shown' : 'hidden');
     apply();
     changed();
   });

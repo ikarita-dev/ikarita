@@ -20,9 +20,9 @@ function userReaders(parts, relations) {
   return new Map([...counts].map(([name, own]) => [name, [...own].sort((a, b) => b[1] - a[1]).map(([reader]) => reader)]));
 }
 
-// The package line, with no version: first a package of the reader of the
-// Apps that use the part. The name is whole; ` in <manifest>` is left out
-// when the line does not fit. A character is 6.6 px (the widest font).
+// No version; first a package of the reader of the Apps that use the
+// part. The name is whole; ` in <manifest>` goes when the line does not
+// fit. A character is 6.6 px (the widest font).
 function packageWords(part, width, lines, readers) {
   const packages = part.facts.filter((fact) => fact.name === 'package');
   const manifest = (fact) => fact.value.split(' in ').pop();
