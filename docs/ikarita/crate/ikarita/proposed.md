@@ -27,7 +27,7 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/proposed.rs:12`](../../../../src/proposed.rs#L12)
 - [module `ikarita::descriptions`](descriptions.md) · approximate · `use` line · [`src/proposed.rs:14`](../../../../src/proposed.rs#L14)
 
-Indirect: 35 more parts, through the parts above.
+Indirect: 36 more parts, through the parts above.
 
 ## Used by
 

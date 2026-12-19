@@ -41,7 +41,7 @@ None.
 - [module `ikarita-reader-ruby::services`](services.md) · approximate · `use` line · [`crates/reader-ruby/src/services.rs:17`](../../../../crates/reader-ruby/src/services.rs#L17)
 - [module `ikarita-reader-ruby::word`](word.md) · approximate · `use` line · [`crates/reader-ruby/src/word.rs:10`](../../../../crates/reader-ruby/src/word.rs#L10)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 

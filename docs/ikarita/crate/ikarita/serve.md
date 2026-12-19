@@ -25,7 +25,8 @@ None.
 
 ## Uses
 
-- [crate `ikarita-reader-js`](../ikarita-reader-js.md) · approximate · 1 relation of a part inside · [`src/serve/top.rs:16`](../../../../src/serve/top.rs#L16)
+- [crate `ikarita-reader-js`](../ikarita-reader-js.md) · approximate · 1 relation of a part inside · [`src/serve/top.rs:20`](../../../../src/serve/top.rs#L20)
+- [crate `ikarita-reader-ruby`](../ikarita-reader-ruby.md) · approximate · 1 relation of a part inside · [`src/serve/top.rs:85`](../../../../src/serve/top.rs#L85)
 - [crate `ikarita-share`](../ikarita-share.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:225`](../../../../src/serve/routes.rs#L225)
 - [crate `ikarita-view`](../ikarita-view.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:108`](../../../../src/serve/routes.rs#L108)
 - [module `ikarita::settings`](settings.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:12`](../../../../src/serve/routes.rs#L12)
@@ -46,7 +47,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 3 parts inside, 7 related parts outside and 9 relations.
+This part has 3 parts inside, 8 related parts outside and 10 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -59,4 +60,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 2
 
 - [module `ikarita::serve::http`](serve/http.md) · The HTTP/1.1 of the local server (23b, D348): one request on one connection, read with limits of size and time, and one answer with `Connection: close`. · uses 0, used by 1
-- [module `ikarita::serve::top`](serve/top.md) · The top of a file for the preview of the template view (23b, "The top of a file"; D350): the first 12 lines, each cut at 200 characters, and the line of the first import. · uses 1, used by 1
+- [module `ikarita::serve::top`](serve/top.md) · The top of a file for the preview of the template view (23b, "The top of a file"; D350): the first 12 lines, each cut at 200 characters, and the line of the first import. · uses 2, used by 1

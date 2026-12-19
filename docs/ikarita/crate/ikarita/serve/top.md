@@ -24,6 +24,10 @@ x-ikarita-format: "1"
 > block (D382): `above` counts the lines of the list before the place
 > of the comment. When that place is below the first lines, the list
 > starts at the line of the start tag, and `from` is its line.
+>
+> In a Ruby file it goes directly above the class or module that the
+> file is named after, else the first one (27b, "The preview"): when that
+> line is below line 6, the list starts 2 lines above it.
 
 ## Entry points and pages
 
@@ -31,7 +35,8 @@ None.
 
 ## Uses
 
-- [crate `ikarita-reader-js`](../../ikarita-reader-js.md) · approximate · `use` line, path in the code · [`src/serve/top.rs:16`](../../../../../src/serve/top.rs#L16)
+- [crate `ikarita-reader-js`](../../ikarita-reader-js.md) · approximate · `use` line, path in the code · [`src/serve/top.rs:20`](../../../../../src/serve/top.rs#L20)
+- [crate `ikarita-reader-ruby`](../../ikarita-reader-ruby.md) · approximate · path in the code · [`src/serve/top.rs:85`](../../../../../src/serve/top.rs#L85)
 
 ## Used by
 
@@ -44,10 +49,12 @@ Indirect: 1 more part, through the parts above.
 ```mermaid
 flowchart TB
   crate__ikarita_reader_js("crate ikarita-reader-js · library"):::outside
+  crate__ikarita_reader_ruby("crate ikarita-reader-ruby · library"):::outside
   crate__ikarita__serve__routes["module routes"]
   crate__ikarita__serve__top["module top"]:::this
   crate__ikarita__serve__routes -.-> crate__ikarita__serve__top
   crate__ikarita__serve__top -.-> crate__ikarita_reader_js
+  crate__ikarita__serve__top -.-> crate__ikarita_reader_ruby
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

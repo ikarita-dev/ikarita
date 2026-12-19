@@ -28,10 +28,12 @@ mod run;
 mod services;
 mod stack;
 mod tokens;
+mod top;
 mod word;
 
 pub use entries::not_looked_for_texts;
 pub use kinds::{RUBY_APP, RUBY_FILE, RUBY_FOLDER};
+pub use top::top_line;
 
 use ikarita_model::{
     CommandRunner, Facts, ParseServer, PartKind, Reader, ReaderError, ReaderId, Tree,

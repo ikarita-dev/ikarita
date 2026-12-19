@@ -29,15 +29,16 @@ function tplWrap(text, first, next) {
 // The language of a part, by the file of its code: its comment form.
 function tplLanguage(part) {
   const path = part.code.path;
-  return /\.rs$/.test(path) ? 'rust' : /\.go$/.test(path) ? 'go' : 'js';
+  return /\.rs$/.test(path) ? 'rust' : /\.go$/.test(path) ? 'go' : /\.rb$/.test(path) ? 'ruby' : 'js';
 }
 
 // The comment that the template adds at the top of the file of a part,
 // with the text of the description. Rust and Go keep their own form with
-// each template (D352).
+// each template (D352), and Ruby a # block above the class (D405).
 function tplComment(pick, part, text, custom) {
   const language = tplLanguage(part);
   if (language === 'rust') return tplWrap(text, '//! ', '//! ');
+  if (language === 'ruby') return tplWrap(text, '# ', '# ');
   if (language === 'go') return tplWrap(`Package ${part.label} ${text}`, '// ', '// ');
   if (pick === 'doc') return ['/**', ...tplWrap(`@file ${text}`, ' * ', ' * '), ' */'];
   if (pick === 'plain') return tplWrap(text, '// ', '// ');
@@ -76,7 +77,7 @@ function makeTemplates(tools, data, stage, go, refresh) {
   const parts = data.now.parts;
   const hasJs = parts.some((part) => TPL_JS.test(part.code.path));
   const languages = [...new Set(parts.map(tplLanguage))].filter((language) => language !== 'js');
-  const forms = hasJs ? TPL_FORMS : { doc: languages.map((language) => (language === 'go' ? '// Package <name> …' : '//! …')).join(' · ') };
+  const forms = hasJs ? TPL_FORMS : { doc: languages.map((language) => ({ go: '// Package <name> …', ruby: '# …' }[language] || '//! …')).join(' · ') };
   const tops = new Map();
   const ask = (path, init) => fetch(path, { ...init, credentials: 'omit', cache: 'no-store', headers: { 'X-{{NAME}}-Key': key, ...(init || {}).headers } });
 
@@ -192,10 +193,12 @@ function makeTemplates(tools, data, stage, go, refresh) {
     let comment = pick ? tplComment(pick, file, text, state.custom) : [];
     if (pick && form === 'html') comment = tplWrap(text, '<!-- ', '     ').map((line, at, all) => (at === all.length - 1 ? `${line} -->` : line));
     if (pick && form === 'fence') comment = ['---', ...comment, '---'];
-    const added = pick ? [...comment, ''] : [];
     const above = found ? found.above || 0 : 0;
     const from = found ? found.from || 1 : 1;
     const shown = found ? found.lines.slice(0, Math.max(6, above + 3)) : [];
+    // A Ruby block goes directly above its class, with its indent.
+    const indent = form === 'ruby' ? /^\s*/.exec(shown[above] || '')[0] : '';
+    const added = !pick ? [] : form === 'ruby' ? comment.map((line) => indent + line) : [...comment, ''];
     const row = (line, number, kind) => element('div', kind, [element('i', null, number), line]);
     const lines = from > 1 ? [row('…')] : [];
     shown.forEach((line, at) => {

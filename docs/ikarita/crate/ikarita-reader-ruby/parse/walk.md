@@ -27,7 +27,7 @@ None.
 ## Uses
 
 - [module `ikarita-reader-ruby::parse::doc`](doc.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/parse/walk.rs:11`](../../../../../crates/reader-ruby/src/parse/walk.rs#L11)
-- [module `ikarita-reader-ruby::parse::env`](env.md) · approximate · path in the code · [`crates/reader-ruby/src/parse/walk.rs:89`](../../../../../crates/reader-ruby/src/parse/walk.rs#L89)
+- [module `ikarita-reader-ruby::parse::env`](env.md) · approximate · path in the code · [`crates/reader-ruby/src/parse/walk.rs:94`](../../../../../crates/reader-ruby/src/parse/walk.rs#L94)
 
 ## Used by
 

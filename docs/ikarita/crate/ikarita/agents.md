@@ -33,7 +33,7 @@ None.
 - [module `ikarita::setup`](setup.md) · approximate · `use` line, and 1 relation of a part inside · [`src/agents.rs:25`](../../../../src/agents.rs#L25)
 - [module `ikarita::version`](version.md) · approximate · 1 relation of a part inside · [`src/agents/block.rs:12`](../../../../src/agents/block.rs#L12)
 
-Indirect: 32 more parts, through the parts above.
+Indirect: 33 more parts, through the parts above.
 
 ## Used by
 

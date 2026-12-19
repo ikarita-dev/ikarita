@@ -39,7 +39,7 @@ None.
 
 ## Used by
 
-- [crate `ikarita`](ikarita.md) · exact · Cargo dependency · [`Cargo.toml:61`](../../../Cargo.toml#L61)
+- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 1 relation of a part inside · [`Cargo.toml:61`](../../../Cargo.toml#L61)
 
 ## Neighbours
 
@@ -55,7 +55,7 @@ flowchart TB
 
 ## Inside
 
-This part has 19 parts inside, 1 related part outside and 72 relations.
+This part has 20 parts inside, 1 related part outside and 73 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -64,6 +64,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-reader-ruby::facts`](ikarita-reader-ruby/facts.md) · The facts of a run (27a to 27c): the parts, the relations of the `require` lines, of the constants and of the gems of the repository, the files that are not owned, and what the map did not look for. · uses 12, used by 0
+- [module `ikarita-reader-ruby::top`](ikarita-reader-ruby/top.md) · The line of the description of a Ruby file for the preview of the template view (27b, "The preview"): the class or module that the file is named after, else the first one. · uses 1, used by 0
 
 ### Row 2
 
@@ -83,7 +84,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 5
 
 - [module `ikarita-reader-ruby::deps`](ikarita-reader-ruby/deps.md) · The gems of the repository (27c, "The gems of the repository"): an exact `package-dependency` from an App to the App of a gem that its Gemfile names by `path:` or by name, or that its gemspec names. · uses 2, used by 1
-- [module `ikarita-reader-ruby::index`](ikarita-reader-ruby/~69ndex.md) · The constants of an App (27c, "Constants by the naming rule of Zeitwerk"; D403, D407): the name of each kept file from its root, the full name of each `class` and `module`, the owner of a known name, and the file of a reference by the lexical nesting of Ruby. · uses 1, used by 3
+- [module `ikarita-reader-ruby::index`](ikarita-reader-ruby/~69ndex.md) · The constants of an App (27c, "Constants by the naming rule of Zeitwerk"; D403, D407): the name of each kept file from its root, the full name of each `class` and `module`, the owner of a known name, and the file of a reference by the lexical nesting of Ruby. · uses 1, used by 4
 - [module `ikarita-reader-ruby::keep`](ikarita-reader-ruby/keep.md) · What the reader keeps and what it leaves out (27b, "What the reader keeps", "What is left out"; D404, D406): the folders that Rails or the gem loads, and the reason of each left-out file for the quiet line. · uses 4, used by 3
 - [module `ikarita-reader-ruby::require`](ikarita-reader-ruby/require.md) · The file of a `require` line (27c, "require_relative, require and autoload"): `require_relative` from the folder of the file, `require` from the load folders of the App, `load` from the App folder. · uses 4, used by 1
 - [module `ikarita-reader-ruby::word`](ikarita-reader-ruby/word.md) · The word, the outputs and the tags of an App (27a, "The word, the outputs and the tags"; D32, D204, D242). · uses 4, used by 6

@@ -34,7 +34,7 @@ None.
 - [module `ikarita::output`](output.md) · approximate · `use` line · [`src/settings.rs:23`](../../../../src/settings.rs#L23)
 - [module `ikarita::setup`](setup.md) · approximate · 1 relation of a part inside · [`src/settings.rs:24`](../../../../src/settings.rs#L24)
 
-Indirect: 31 more parts, through the parts above.
+Indirect: 32 more parts, through the parts above.
 
 ## Used by
 

@@ -217,12 +217,14 @@ does not read then names only Python and PHP. The skill stays at most
 with no rule removed (as D398).
 
 ```markdown
-- Ruby file: `#` lines directly above the class or module that the file
-  is named after (`app/models/order.rb`: `class Order`), no empty line
-  between; never in the `# frozen_string_literal` line. A gem: `summary`
-  in its `.gemspec`. A Rails app: above `module <App>` in
-  `config/application.rb`.
+- Ruby: `#` lines directly above the class or module of the file, with no
+  empty line; a Rails app: above `module <App>`; a gem: its gemspec `summary`.
 ```
+
+The build shortened item 4 of "Before you change code" and the item of
+Rust to keep the skill at 100 lines, with no rule removed; the hook line
+names `config/application.rb` and the magic comment needs no word, as it
+is never directly above the class.
 
 # Decisions covered
 

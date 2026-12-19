@@ -42,7 +42,7 @@ None.
 - [module `ikarita::settings`](settings.md) · approximate · `use` line · [`src/descriptions.rs:28`](../../../../src/descriptions.rs#L28)
 - [module `ikarita::shown`](shown.md) · approximate · `use` line · [`src/descriptions.rs:29`](../../../../src/descriptions.rs#L29)
 
-Indirect: 28 more parts, through the parts above.
+Indirect: 29 more parts, through the parts above.
 
 ## Used by
 

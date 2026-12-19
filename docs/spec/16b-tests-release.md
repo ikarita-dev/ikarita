@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T16:17:10+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T14:23:41+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -478,6 +478,14 @@ The run of the workflow waits for the approval of step 8 during it.
 crate of the tool that they need at the same version. Update its list for
 each release with a new crate. It skips a version that is on crates.io,
 and step 8 does the same. With no argument it is a dry run.
+
+**The release of the Ruby reader** (27a) is a release with a new crate:
+the list is `ikarita-model ikarita-reader-ruby`. Before its tag, the owner
+makes the token of step 1 for these two crates; after step 2 the owner
+adds the trusted publisher of `ikarita-reader-ruby` (the owner
+`ikarita-dev`, the repository `ikarita`, the workflow `release.yml`, the
+environment `release`) and adds the other owners of the crates, as for
+`ikarita-reader-js`.
 
 **The target folder.** On a computer, `cargo publish` (also with
 `--dry-run`) puts the build of the package in `target/debug/ikarita`.

@@ -52,7 +52,9 @@ Before you change code:
    in the code."), write its description at the top of the file, in the
    template of `ikarita.toml`, in the same change. In a .vue, .svelte or
    .astro file, write it at the top of the first script block (Astro: the
-   --- block). The first sentence says what the part does for the app.
+   --- block). In a Ruby file, write it as # lines directly above the
+   class or module of the file. The first sentence says what the part
+   does for the app.
    The skill `ikarita` gives the rule of each language.
 3. Never edit `docs/ikarita/` by hand.
 

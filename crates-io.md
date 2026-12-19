@@ -49,6 +49,14 @@ New since `0.1.0-alpha.8`:
 - Each page of the map holds only the code that it can run, so the pages
   are smaller.
 
+**Next, not released yet: Ruby.** The next release reads Ruby: gems, Rails
+apps and engines, Rack and Sinatra apps and Ruby programs, their folders
+and files with the `#` comment above the class as the description, the
+relations of `require` and of constant names (dashed lines), and the gems
+of the catalog as services and databases, also the database of
+`config/database.yml`. A Rails app and its JavaScript are one box. The
+format of the map data becomes 5 (the new relation `constant`).
+
 ikarita reads Rust, Go, TypeScript and JavaScript, Wrangler files and
 `vercel.json`, on any host: the catalog has 63 services and database
 engines and their packages on npm, crates.io and Go modules, and the

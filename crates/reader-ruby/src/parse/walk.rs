@@ -52,6 +52,9 @@ pub(super) fn facts_of(tree: &Tree, source: &str) -> RbFile {
         seen: HashSet::new(),
     };
     let mut cursor = tree.walk();
+    // The kinds of the nodes above the cursor: `Node::parent` searches from
+    // the root, so the walk keeps them itself.
+    let mut above: Vec<&'static str> = Vec::new();
     loop {
         let node = cursor.node();
         while walk
@@ -61,22 +64,24 @@ pub(super) fn facts_of(tree: &Tree, source: &str) -> RbFile {
         {
             walk.scopes.pop();
         }
-        let descend = node.start_byte() < limit && walk.node(node, cursor.field_name());
+        let parent = above.last().copied();
+        let descend = node.start_byte() < limit && walk.node(node, cursor.field_name(), parent);
         if descend && cursor.goto_first_child() {
+            above.push(node.kind());
             continue;
         }
         while !cursor.goto_next_sibling() {
             if !cursor.goto_parent() {
                 return walk.finish();
             }
+            above.pop();
         }
     }
 }
 
 impl<'s> Walk<'s> {
     /// Takes the facts of one node; false when its children give no more.
-    fn node(&mut self, node: Node<'_>, field: Option<&str>) -> bool {
-        let parent = node.parent().map(|parent| parent.kind());
+    fn node(&mut self, node: Node<'_>, field: Option<&str>, parent: Option<&str>) -> bool {
         match (field, parent) {
             (Some("name"), Some("class" | "module")) => return false,
             (Some("left"), Some("assignment" | "operator_assignment"))
