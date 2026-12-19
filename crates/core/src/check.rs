@@ -228,9 +228,13 @@ fn check_uses(
     }
     let shared = matches!(fact.target, UsesTarget::Shared(_));
     // The core gives `package` and the served folders itself (21a, 19d);
-    // only `consumes` and `runs` of a reader have a name (21c).
+    // only `consumes` and `runs` (21c) and `constant` (27c) of a reader
+    // have a name.
     let core = fact.fact == FactKind::Package || fact.fact.is_served();
-    let named = matches!(fact.fact, FactKind::Consumes | FactKind::Runs);
+    let named = matches!(
+        fact.fact,
+        FactKind::Consumes | FactKind::Runs | FactKind::Constant
+    );
     let name = fact.name.as_ref().is_some_and(|name| !name.is_empty());
     if core || name != named || (!named && fact.name.is_some()) {
         return Err(defect(

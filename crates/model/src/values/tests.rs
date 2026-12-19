@@ -43,7 +43,8 @@ fn each_list_has_the_machine_values_of_the_spec_in_its_order() {
             "consumes",
             "runs",
             "address",
-            "calls"
+            "calls",
+            "constant"
         ]
     );
     assert_eq!(
@@ -74,7 +75,7 @@ fn each_list_has_the_machine_values_of_the_spec_in_its_order() {
     );
     assert_eq!(
         texts(ReaderId::ALL, ReaderId::as_str),
-        ["rust", "go", "wrangler", "js"]
+        ["rust", "go", "wrangler", "js", "ruby"]
     );
     assert_eq!(
         texts(LeftOutReason::ALL, LeftOutReason::as_str),
@@ -90,6 +91,7 @@ fn each_list_has_the_machine_values_of_the_spec_in_its_order() {
             "built",
             "types",
             "minified",
+            "packaging",
             "third-party"
         ]
     );
@@ -190,7 +192,8 @@ fn the_facts_with_a_name() {
             FactKind::Consumes,
             FactKind::Runs,
             FactKind::Address,
-            FactKind::Calls
+            FactKind::Calls,
+            FactKind::Constant
         ]
     );
 }

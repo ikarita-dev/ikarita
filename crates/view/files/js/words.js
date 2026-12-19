@@ -133,9 +133,9 @@ function foundWords(line, direct) {
   const words = [];
   for (const item of direct ? direct.found : []) {
     // A binding, a served folder, a package, a queue, a handler, an
-    // address and a path name their item (19d: "serves `web/dist`"; 21d:
+    // address, a path and a Ruby constant name their item (19d: "serves `web/dist`"; 21d:
     // "runs `scheduled`"; 22d: "address `api.nasa.gov`").
-    const named = { binding: 'binding', 'served-folder': 'serves', 'served-folder-above': 'serves', package: 'package', consumes: 'takes messages from', runs: 'runs', address: 'address', calls: 'calls' }[item.fact];
+    const named = { binding: 'binding', 'served-folder': 'serves', 'served-folder-above': 'serves', package: 'package', consumes: 'takes messages from', runs: 'runs', address: 'address', calls: 'calls', constant: 'constant' }[item.fact];
     const word = named
       ? (item.name === null ? named : `${named} \`${item.name}\``)
       : FOUND_WORDS[item.fact] || item.fact;

@@ -134,6 +134,8 @@ machine_values! {
         Built = "built",
         Types = "types",
         Minified = "minified",
+        /// A Homebrew formula or cask of a Ruby repository (27b, D406).
+        Packaging = "packaging",
         ThirdParty = "third-party",
     }
 }
@@ -214,6 +216,9 @@ machine_values! {
         /// (22c), or a Vercel cron reaches a route by a dynamic segment
         /// (D321): approximate.
         Calls = "calls",
+        /// A Ruby file names a constant that the used file owns (27c,
+        /// D403): approximate.
+        Constant = "constant",
     }
 }
 
@@ -233,6 +238,7 @@ machine_values! {
         Go = "go",
         Wrangler = "wrangler",
         Js = "js",
+        Ruby = "ruby",
     }
 }
 
@@ -305,6 +311,7 @@ impl FactKind {
                 | FactKind::Runs
                 | FactKind::Address
                 | FactKind::Calls
+                | FactKind::Constant
         )
     }
 

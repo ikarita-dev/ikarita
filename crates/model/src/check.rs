@@ -205,7 +205,7 @@ fn check_relation(
         let binding = found.fact.has_name();
         ensure!(
             named == binding && (binding || found.name.is_none()),
-            "the relation {from} -> {to}: only the facts binding, served-folder, served-folder-above, package, consumes, runs, address and calls have a name"
+            "the relation {from} -> {to}: only the facts binding, served-folder, served-folder-above, package, consumes, runs, address, calls and constant have a name"
         );
     }
     Ok(())

@@ -41,6 +41,7 @@ pub(crate) fn left_out_line(items: &[&LeftOut]) -> Option<String> {
                 LeftOutReason::Built => ("built file", "built files"),
                 LeftOutReason::Types => ("file of types", "files of types"),
                 LeftOutReason::Minified => ("minified file", "minified files"),
+                LeftOutReason::Packaging => ("packaging file", "packaging files"),
                 LeftOutReason::ThirdParty => ("third-party file", "third-party files"),
             };
             let word = if item.files == 1 { one } else { more };
@@ -102,7 +103,8 @@ pub(crate) fn relation_fact_word(fact: FactKind, name: Option<&str>) -> String {
         | FactKind::Consumes
         | FactKind::Runs
         | FactKind::Address
-        | FactKind::Calls => {
+        | FactKind::Calls
+        | FactKind::Constant => {
             let word = match fact {
                 FactKind::Package => "package",
                 FactKind::Consumes => "takes messages from",
@@ -110,6 +112,8 @@ pub(crate) fn relation_fact_word(fact: FactKind, name: Option<&str>) -> String {
                 FactKind::Address => "address",
                 // 22d, "The words": "calls `/api/forecast`".
                 FactKind::Calls => "calls",
+                // 27c: "constant `Billing::Refund`".
+                FactKind::Constant => "constant",
                 _ => "runs",
             };
             match name {
