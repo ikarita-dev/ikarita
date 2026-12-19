@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T20:21:09+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T22:01:16+09:00" }
 ---
 
 ## Question
@@ -259,6 +259,25 @@ snapshot 7 with map data of format 4, the same as the one of
 `0.1.0-alpha.11` except `made`), and it opens with the view of its
 version. The committed map of a repository with Ruby code changes at
 the upgrade, on purpose. The README says what is new.
+
+The release `0.1.0-alpha.14` (Ruby release B: the routes, the views
+and the associations of Rails, `27e`, D414 to D417 and D444 to D451) is
+prepared, and nothing is published. The branch starts from the merge of
+`feat/ruby-b` into `development`. It adds no crate: the list of
+`.github/release/publish-new-crates.sh` is empty (its dry run says
+"nothing to publish"), and the thirteen crates are the thirteen of
+`0.1.0-alpha.13`, so the job `crates` publishes the thirteen with
+Trusted Publishing; `ikarita-reader-ruby` has its trusted publisher
+since `0.1.0-alpha.13`. The new files of `ikarita-reader-ruby` are all in
+`src/`, so `cargo package --list` has them. `cargo xtask view --check
+0.1.0-alpha.14` passes; the views of `0.1.0-alpha.2` to `0.1.0-alpha.13`
+do not change. The map data keeps format 5 and the snapshot 7: the test
+of the older shares gives a share of `0.1.0-alpha.13` the live map that
+`0.1.0-alpha.13` made for its site (kept as it was in
+`snapshot-7-format-5.json`; the one of `0.1.0-alpha.14` differs only in
+`made`), and it opens with the view of its version. The committed map
+of a Rails app changes at the upgrade, on purpose. The README says what
+is new.
 
 **What is built.** `.github/workflows/release.yml`, as
 [16b](/spec/16b-tests-release.md) says ("The release" and "The workflow
