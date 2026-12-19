@@ -127,6 +127,9 @@
 <li>Each route of <code>config/routes.rb</code> is an entry point of its controller file, for example <code>GET /orders/:id</code> on <code>orders_controller.rb</code>, at the line of <code>def show</code>. The card of the controller lists its routes under <strong>Entry points and pages</strong>. A route that a gem adds with a method, such as <code>devise_for</code>, is not read: the first page of the map names it.</li>
 <li>Each view in <code>app/views/orders/</code>, for example <code>orders/show.html.erb</code>, is a page of <code>orders_controller.rb</code>. A partial and a layout are no page.</li>
 <li>An association of a model, such as <code>has_many :line_items</code>, gives a dashed line to the model of that name. The line says its call. The names follow the inflection rules of Rails and of <code>config/initializers/inflections.rb</code>.</li>
+<li>Each task of <code>config/recurring.yml</code> (Solid Queue), each job of sidekiq-cron or sidekiq-scheduler, and each time of the <code>every</code> blocks of whenever is a job box, with a line to the file of its class. Its card shows the schedule as written, the environments and the class or the command. The schedule has no <code>(UTC)</code>: it runs in the time zone of the app.</li>
+<li>A call of <code>Net::HTTP</code>, <code>URI.open</code>, Faraday or HTTParty to a fixed address gives a line to the service of its host.</li>
+<li>The pins of <code>config/importmap.rb</code> are imports between the browser files, for example from <code>application.js</code> to each Stimulus controller. A <code>fetch("/orders")</code> in the browser code gives a dashed line to the controller file of that route.</li>
 </ul>
 </section>
 <section aria-labelledby="services">
@@ -135,7 +138,7 @@
 <ul class="g-list">
 <li>An outside service, for example <code>Stripe</code>, has its own box when a package of the catalog of ikarita names it: a dependency, an import, a crate or a gem. A package that is not in the catalog never makes a service.</li>
 <li>A database, for example <code>PostgreSQL</code>, has one box for each engine that a package of the catalog names. The data and the outside services are in the last rows of the frame.</li>
-<li>A job runs on a schedule or on a message: a cron of a Wrangler file or of <code>vercel.json</code>, or a consumer of a queue. Its box is in the first row of the frame, above the code that it runs, with a line to that code.</li>
+<li>A job runs on a schedule or on a message: a cron of a Wrangler file or of <code>vercel.json</code>, a schedule of Solid Queue, sidekiq-cron, sidekiq-scheduler or whenever, or a consumer of a queue. Its box is in the first row of the frame, above the code that it runs, with a line to that code.</li>
 <li>The card of each of these parts gives its facts, for example the package, the names of the variables that the code reads, or the schedule. The map reads the names of variables, never their values.</li>
 <li>The card also has the section <strong>Not known from the code</strong>. It lists what the code cannot prove, for example whether a key is set in production, or what the app does when the service fails.</li>
 <li>The card of a service, a web address and a database starts with <strong>Used for</strong>: each part of your code that uses it, with the description of that part and how it reaches it. The parts are grouped by their folder. The parts with no description show as one line.</li>
@@ -175,7 +178,7 @@
 </ul>
 <p>For Rust, it also does not look for code inside macro calls, relations through a re-export, a glob import or a method call, and code that a <code>cfg</code> condition or a feature turns off.</p>
 <p>For TypeScript and JavaScript, it does not find yet the routes of Express, Hono, Fastify, Remix and React Router, the server routes of Nuxt, the code that uses a database of Cloudflare, and the template of a Vue, Svelte or Astro component.</p>
-<p>For Ruby, it does not find yet the routes that a gem adds with a method, the content of a template, the jobs of schedules, the services that Ruby code reaches by an address, and a constant that Ruby finds through an ancestor or by a name in a string.</p>
+<p>For Ruby, it does not find yet the routes that a gem adds with a method, the content of a template, the tables and the queries of Active Record, a schedule in code, and a constant that Ruby finds through an ancestor or by a name in a string.</p>
 <p>The line at the bottom of the first picture names the languages that ikarita cannot read, for example <code>not read: Shell 10 files</code>.</p>
 <p>When a limit applies to one place in the code, for example a file with a syntax error, the card of that part shows it under <strong>Not looked for here</strong>. The first page of the map, <code>docs/ikarita/README.md</code>, lists each limit of your map.</p>
 </section>

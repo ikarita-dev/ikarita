@@ -12,62 +12,46 @@ always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.14`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.15`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.13`, for Rails (the second of three releases for
+New since `0.1.0-alpha.14`, for Rails (the last of three releases for
 Ruby):
 
-- **The routes are entry points.** The reader reads `config/routes.rb`
-  of each Rails app and engine, and each file that `draw` names, as
-  data. Each route is an entry point `REST` of its controller file, for
-  example `GET /orders/:id` on `app/controllers/orders_controller.rb`,
-  at the line of `def show`. It reads `get`, `post`, `patch`, `put`,
-  `delete`, `match`, `root`, `resources` and `resource` (with `only:`
-  and `except:`), nested resources, `member`, `collection`, `shallow`,
-  `namespace`, `scope`, `controller`, `concern` and `concerns:`. Both
-  branches of an `if` count. The `mount` of an engine of the repository
-  is the entry point `ANY /reports/*` of the engine. A route of the
-  host app finds its controller also in an engine of the repository.
-- **Routes that a gem adds are listed as not read.** A method of a gem,
-  for example `devise_for :users`, gives no route. The first page of the
-  map names it at its line, under "What the map did not look for". So
-  does a route whose controller is not on the map, and a route whose path
-  is not a fixed text.
-- **The views are pages of their controller.** Each view in
-  `app/views/orders/`, for example `orders/show.html.erb`, is a page of
-  `orders_controller.rb`. A view of `app/views/order_mailer/` is a page
-  of the mailer. A partial and a layout are no page. The card of a
-  controller lists its routes and its views in "Entry points and pages",
-  and the card of the Rails app lists those of all its parts.
-- **The associations are dashed lines.** `belongs_to`, `has_one`,
-  `has_many` and `has_and_belongs_to_many` give a dashed line to the
-  model of the name, also with `class_name:` and `through:`. The line
-  says its call, for example `has_many :line_items`. `polymorphic: true`
-  gives no line.
-- **The inflection rules of Rails.** The reader holds the English rules
-  of Rails, so `resource :profile` finds `ProfilesController` and
-  `has_many :people` finds `Person`. It also reads the
-  `irregular`, `uncountable` and `acronym` calls and the simple `plural`
-  and `singular` rules of `config/initializers/inflections.rb`. The first
-  page of the map names a rule that it cannot read.
-- **A long box label breaks at a natural point.** A label breaks only
-  after `_`, `-`, `/` or a space, or before the extension, for example
-  `playlists_` / `controller.rb`. A line that does not fit ends with
-  `…`. This is true for each language.
+- **Jobs from declared schedules.** Each task of `config/recurring.yml`
+  (Solid Queue), each key of a schedule of sidekiq-cron or
+  sidekiq-scheduler, and each time of the `every` blocks of whenever
+  (`config/schedule.rb`) is a job box. Its card shows its schedule as
+  written, its environments, its class or its command, and its file.
+  The schedule has no `(UTC)`: it runs in the time zone of the app. A
+  line goes from the job to the file of its class. A job whose class is
+  not on the map, a schedule in code (for example `good_job` or an
+  `every` with a variable), and a schedule file that the map cannot read
+  are named on the first page of the map.
+- **Services by an address in Ruby code.** A call of `Net::HTTP`,
+  `URI.open`, Faraday or HTTParty to a fixed address gives a line to the
+  service of its host, also when no gem names the service. The address
+  can be in a constant, a local variable, the default of a parameter or
+  `ENV.fetch("NAME", "https://…")`. The map never reads the value of a
+  variable.
+- **The import map of a Rails app.** The JavaScript reader reads
+  `config/importmap.rb`. A `pin` or a `pin_all_from` to a file in
+  `app/javascript/` makes the import of that name an exact line between
+  the browser files, for example from `application.js` to each Stimulus
+  controller. A pinned package that the catalog knows goes to its
+  service, with the version of its comment.
+- **The browser code calls its own Rails app.** A `fetch("/orders")` in
+  the browser code of a Rails app gives a dashed line to the controller
+  file of that route. When two controllers have the same path, the
+  method of the call (`POST`, `axios.post`) chooses the route.
 
 The first `ikarita map` after the update changes the committed map of a
-Rails app, on purpose: its controller files get their routes and views,
-and its models get the lines of their associations. The map data keeps
-format 5. Commit the new map.
-
-**Next, not released yet: the jobs and the addresses of Ruby.** The next
-release reads the jobs of `config/recurring.yml`, sidekiq-cron and
-whenever, the services that Ruby code reaches by an address, and the
-import map of a Rails app.
+Rails app, on purpose: it gets the job boxes, the lines of its import
+map and of its calls, and the services that its Ruby code reaches by an
+address. The map data keeps format 5. Commit the new map.
 
 ikarita reads Rust, Go, TypeScript, JavaScript and Ruby, Wrangler files
 and `vercel.json`, on any host: the catalog has 66 services and database
@@ -78,8 +62,9 @@ and the hosts of their APIs. These sources are not read yet:
   or a configuration file. The first page of the map names the file.
 - The routes of Express, Hono, Fastify, Remix and React Router, and the
   server routes of Nuxt.
-- A job of another scheduler than Wrangler and `vercel.json`, for example
-  a cron of a server or a timer in code.
+- A job of another scheduler than Wrangler, `vercel.json`, Solid Queue,
+  sidekiq-cron, sidekiq-scheduler and whenever, for example a cron of a
+  server or a timer in code.
 - The code of another language, for example Python or PHP. The map
   names it with its number of files, for example `not read: Python 40
   files`.
@@ -92,7 +77,7 @@ ikarita runs on macOS and Linux, on arm64 and x86-64. Windows is not
 supported yet.
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.14
+cargo install ikarita --locked --version 0.1.0-alpha.15
 ```
 
 ikarita needs git 2.31 or later. To read Rust code it also needs `cargo`,
@@ -303,12 +288,15 @@ of their Vue, Svelte and Astro components, the pages and routes of
 Next.js, Astro and SvelteKit, and the pages of Nuxt), Ruby (the gems,
 the Rails apps and engines, the Rack apps and the Ruby programs, their
 folders and files, their `require` and constant names, the routes and
-views of Rails and the associations of the models) and Wrangler
+views of Rails, the associations of the models and the jobs of their
+schedule files) and Wrangler
 (the data stores of the Workers, the websites that they serve, and
 their crons and queue consumers). The TypeScript and JavaScript reader
 also reads the crons of `vercel.json`. The Rust, Go, and TypeScript and
 JavaScript readers also give the packages and the addresses that the
-code uses; the Ruby reader gives the gems and the variables. The core finds in them the packages and the hosts of the
+code uses; the Ruby reader gives the gems, the variables and the
+addresses. The TypeScript and JavaScript reader also reads the import map
+of a Rails app. The core finds in them the packages and the hosts of the
 catalog of outside services and databases (`crates/model/catalog/`). A reader only reads files; the Rust reader also runs `cargo metadata`, and
 the Go reader `go list`. No reader builds or runs your code. The core
 turns the facts of the readers into the map data: the parts, their
@@ -404,10 +392,11 @@ not show yet:
 - the engine of a database that only a configuration file names, for
   example `drizzle.config.ts`, `sqlc.yaml` or a Compose file.
 
-The jobs come only from two sources: the crons and the queue consumers
-of a Wrangler file, and the crons of `vercel.json`. A cron of a server,
-a timer in code, a scheduler package and the jobs of other hosts are not
-on the map. A schedule of GitHub Actions is CI, not a job of the app. The first page
+The jobs come only from declared schedules: the crons and the queue
+consumers of a Wrangler file, the crons of `vercel.json`, and the
+schedule files of Solid Queue, sidekiq-cron, sidekiq-scheduler and
+whenever. A cron of a server, a timer in code, another scheduler package
+and the jobs of other hosts are not on the map. A schedule of GitHub Actions is CI, not a job of the app. The first page
 of the map lists what the map did not look for.
 
 For TypeScript and JavaScript, the map shows the apps, their folders and
@@ -424,19 +413,20 @@ code files, and the imports between them. It does not find yet:
 
 For Ruby, the map shows the apps, their folders and `.rb` files, the
 lines of `require`, of constant names and of the associations, the routes
-of `config/routes.rb` and the views of Rails, and the gems of the
-catalog. It does not find yet:
+of `config/routes.rb` and the views of Rails, the jobs of the schedule
+files, the services of the gems and of the addresses, and the import map.
+It does not find yet:
 
 - the routes that a gem adds with a method (`devise_for`), a route whose
   path is not a fixed text, and an inflection rule with a complex regular
   expression. The first page of the map names each one at its line;
-- a link between views: the content of a template is not read, so a view
-  that another controller renders by name is no page of it;
-- the jobs of `config/recurring.yml`, sidekiq-cron and whenever, and the
-  addresses of the HTTP calls of Ruby;
+- the content of a template (`render`, `link_to`), so a view that
+  another controller renders by name is no page of it;
+- the tables and the queries of Active Record;
 - a constant that Ruby finds through an ancestor of a class, or by a
   name in a string (`constantize`, `const_get`). The lines of constant
-  names are approximate, and the first page of the map says so.
+  names are approximate, and the first page of the map says so;
+- Rake tasks, Action Cable channels and mailer previews.
 
 Tests, scripts, configuration files and helpers that only a script uses
 are left out. The card of the app gives their numbers. The map names each
@@ -456,7 +446,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.14+source`). The first release
+with `+source` (for example `0.1.0-alpha.15+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that
