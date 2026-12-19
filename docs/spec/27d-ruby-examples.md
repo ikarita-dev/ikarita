@@ -4,7 +4,7 @@ title: "ikarita spec 27d — the Ruby reader: examples, tests, data, order of wo
 description: "The made-up example repositories of release A of the Ruby reader (a Rails app, a plain gem, a Rails engine in the same repository, a Sinatra app, loose scripts and a Homebrew formula, a Go command line beside a Rails app, descriptions, constants, errors, services), the tests of the same kinds as the other readers, the change of the map data and of the committed map, the order of work, the size and the speed goal. The fourth of five files on the Ruby reader."
 tags: [ikarita, spec, ruby, issue-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-20T00:34:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-20T01:49:01+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-19T12:58:00+09:00" }
 ---
 
@@ -251,7 +251,7 @@ variables with a name that is not a fixed text`).
   nested modules): `ikarita map` in at most 1 second, on the computer of
   the measures of 19a.
 - **Measured in release A**: the binary is 2.6 MB larger (13 889 888 to
-  16 506 416 bytes). The speed test (`tests/commands/ruby_speed.rs`)
+  16 506 416 bytes). The speed test (`tests/speed/ruby.rs`)
   makes 1 000 files of about 5 KB; `ikarita map` of the release build
   takes 0.64 s. The first build took 1.35 s: the walk asked tree-sitter
   for the parent of each node, and tree-sitter finds it from the root.
@@ -271,6 +271,13 @@ variables with a name that is not a fixed text`).
   (debug build). On an idle computer the time does not change (0.69 s
   release, 0.89 s debug). The CI job on macOS Intel runs the tests on
   a slow, busy runner, where the round trips cost most.
+- **The time limit of the debug build** (D495): the speed test has a
+  limit of 30 seconds, and it runs alone, in the test binary of the
+  speed tests (16b, "The speed tests"). On the shared runner of macOS
+  x86-64 it took 32.6 seconds next to the tests of the commands, and
+  passed on the same code 30 minutes before. Alone, `cargo test` of the
+  debug build takes 0.97 s on a computer of 10 cores; next to the tests
+  of the commands, 4.0 s.
 - **The page in release B**: 345 bytes more (170 821 to 171 166 in the
   mode `local`): the word of an association, and a break only after a
   `/` in a route and a place (D444). The example
@@ -284,6 +291,7 @@ variables with a name that is not a fixed text`).
 | D490 | Size and speed |
 | D413 | The example repositories (the plain gem only in testdata) |
 | D318 | Size and speed |
+| D495 | Size and speed |
 
 # Related
 

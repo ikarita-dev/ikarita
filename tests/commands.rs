@@ -8,7 +8,6 @@
 
 mod commands {
     pub mod check;
-    pub mod component_speed;
     pub mod executable;
     pub mod fleet;
     pub mod folder;
@@ -34,7 +33,6 @@ mod commands {
     pub mod readers;
     pub mod repository_edges;
     pub mod root_not_utf8;
-    pub mod ruby_speed;
     pub mod safety;
     pub mod served;
     pub mod share;
