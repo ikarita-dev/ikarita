@@ -4,7 +4,7 @@ title: "ikarita spec 27e — the Ruby reader after release A: routes, views and 
 description: "The draft of the two later Ruby releases: release B reads config/routes.rb into REST entry points on the controller files, lists the views of a controller as its pages and draws the model associations, with one fixed copy of the English inflection rules of Rails; release C reads the declared schedules (Solid Queue recurring.yml, sidekiq-cron, whenever) as jobs, finds services by address in Ruby code, reads config/importmap.rb for the JavaScript reader, and lets a Rails app serve the calls of its own JavaScript. What stays out of all three releases. The fifth of five files on the Ruby reader."
 tags: [ikarita, spec, ruby, issue-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T22:05:46+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T22:16:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-19T12:58:00+09:00" }
 ---
 
@@ -170,11 +170,13 @@ job → code direction and the `runs` fact are those of 21c.
 
 As built:
 
-- The facts are `schedule`, `environment`, `class`, `command` and
-  `schedule-file`, in this order (02a). The word of `schedule` is
-  `schedule` with no `(UTC)` for the three Ruby kinds; it stays
-  `schedule (UTC)` for a Cloudflare cron trigger and a Vercel cron job
-  (21d, D478). The page writes `Class`, `Command` and `Schedule file`.
+- The facts are `local-schedule`, `environment`, `class`, `command` and
+  `schedule-file`, in this order (02a). `local-schedule` has the word
+  `schedule` with no `(UTC)`: the fact `schedule` of a Cloudflare cron
+  trigger and a Vercel cron job keeps `schedule (UTC)` (21d, D478). The
+  core and the view know the difference from the name of the fact,
+  never from the kind (D204). The page writes `Schedule`, `Class`,
+  `Command` and `Schedule file`.
 - A label that two Apps have for the same kind gets `@<folder>` in its
   stable name (as 21c).
 - The YAML reader also reads a one-line flow form (`args: [1, 2]`), a

@@ -277,8 +277,11 @@ pub(crate) fn jobs(
         }
         for task in tasks {
             let place = Place::line(&task.file, task.line);
-            part.facts
-                .extend(task.schedule.iter().map(|s| fact(FactName::Schedule, s)));
+            part.facts.extend(
+                task.schedule
+                    .iter()
+                    .map(|s| fact(FactName::LocalSchedule, s)),
+            );
             part.facts.extend(
                 task.environment
                     .iter()

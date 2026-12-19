@@ -4,7 +4,7 @@ title: "ikarita spec — services, databases and jobs on the card, the pictures 
 description: "What 0.1.0-alpha.7 shows of a service, a database and a job: the exact words of the card and its section of what is not known, the place of the boxes in the folder map, the lines, the committed pages and what changes in the committed map of a repository, the map data format 3 and the snapshot 5, the size of the style and the script, the speed, what the owner asked for that this release does not give with the proposal of the lead, and what waits for 0.1.0-alpha.8. The last of four files on 0.1.0-alpha.7."
 tags: [ikarita, spec, alpha-7]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T22:06:03+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T22:16:00+09:00" }
 ---
 
 This file is the last of four files on `0.1.0-alpha.7`. [21a](/spec/21a-services-databases.md)
@@ -41,13 +41,14 @@ words; 12e, "Facts"):
 | `queue` | `queue` | `queue shop-orders` |
 | `route` | `route` | `route /api/cron/daily` |
 | `vercel-file` | `vercel.json` | `vercel.json apps/web/vercel.json` |
+| `local-schedule` | `schedule` | `schedule every day at 3am` |
 | `class` | `class` | `class RefreshPricesJob` |
 | `command` | `command` | `command runner "Report.daily"` |
 | `schedule-file` | `schedule file` | `schedule file config/recurring.yml` |
 
-The word of `schedule` is `schedule (UTC)` only for a Cloudflare cron
-trigger and a Vercel cron job: a Ruby schedule (27e) runs in the time
-zone of the app, so its word is `schedule` (D478).
+A Ruby schedule (27e) runs in the time zone of the app, so the Ruby
+reader gives the fact `local-schedule`, with the word `schedule` and no
+`(UTC)` (D478).
 
 The value is in the code style, as each fact (12e). The facts `environment`,
 `worker` and `wrangler-file` keep their words (02a).

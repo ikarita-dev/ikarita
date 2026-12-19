@@ -162,15 +162,15 @@ machine_values! {
         ClassName = "class-name",
         DefinedIn = "defined-in",
         ScriptName = "script-name",
-        /// A cron expression of a job (21c).
+        /// A cron expression of a job (21c); a Ruby schedule is local (27e).
         Schedule = "schedule",
+        LocalSchedule = "local-schedule",
         /// A queue that a queue consumer takes messages from (21c).
         Queue = "queue",
         /// The route of a Vercel cron job (21c).
         Route = "route",
-        /// The job class of a Ruby schedule (27e, D418).
+        /// The job class and the command of a Ruby schedule (27e, D418).
         Class = "class",
-        /// The command of a Ruby schedule (27e, D418).
         Command = "command",
         Environment = "environment",
         Producer = "producer",

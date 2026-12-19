@@ -74,8 +74,8 @@ fn each_task_of_recurring_yml_is_one_job_over_its_environments() {
     assert_eq!(
         facts_of(&facts, "recurring-task:cleanup"),
         [
-            (FactName::Schedule, "every day at 3am".to_owned()),
-            (FactName::Schedule, "every day at 4am".to_owned()),
+            (FactName::LocalSchedule, "every day at 3am".to_owned()),
+            (FactName::LocalSchedule, "every day at 4am".to_owned()),
             (FactName::Class, "CleanupJob".to_owned()),
             (FactName::Environment, "development".to_owned()),
             (FactName::Environment, "production".to_owned()),
@@ -129,7 +129,7 @@ fn the_schedule_of_sidekiq_scheduler_and_the_blocks_of_whenever() {
     assert_eq!(
         facts_of(&facts, "sidekiq-cron:Report"),
         [
-            (FactName::Schedule, "1h".to_owned()),
+            (FactName::LocalSchedule, "1h".to_owned()),
             (FactName::Class, "Report".to_owned()),
             (FactName::ScheduleFile, "config/sidekiq.yml".to_owned()),
         ]
@@ -143,7 +143,7 @@ fn the_schedule_of_sidekiq_scheduler_and_the_blocks_of_whenever() {
     assert_eq!(
         facts_of(&facts, day),
         [
-            (FactName::Schedule, "1.day, at: \"4:30 am\"".to_owned()),
+            (FactName::LocalSchedule, "1.day, at: \"4:30 am\"".to_owned()),
             (FactName::Command, "rake \"shop:sweep\"".to_owned()),
             (FactName::Command, "runner \"Report.run\"".to_owned()),
             (FactName::ScheduleFile, "config/schedule.rb".to_owned()),

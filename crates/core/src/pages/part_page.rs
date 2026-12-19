@@ -107,7 +107,7 @@ fn facts(part: &Part, path: &str) -> Vec<String> {
         lines.extend(part.facts.iter().map(|fact| {
             format!(
                 "- {}: {}",
-                super::words::fact_word(part, fact.name),
+                super::words::store_fact_word(fact.name),
                 code_span(&fact.value)
             )
         }));
@@ -130,7 +130,7 @@ fn what_it_does(part: &Part, path: &str, blocks: &mut Blocks) {
                     | FactName::Schema => code_link(path, &ikarita_model::Place::file(&fact.value)),
                     _ => code_span(&fact.value),
                 };
-                format!("- {}: {value}", super::words::fact_word(part, fact.name))
+                format!("- {}: {value}", super::words::store_fact_word(fact.name))
             })
             .collect();
         if lines.is_empty() {

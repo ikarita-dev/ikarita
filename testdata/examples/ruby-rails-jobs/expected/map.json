@@ -191,7 +191,7 @@
       "description": null,
       "facts": [
         {
-          "name": "schedule",
+          "name": "local-schedule",
           "value": "every hour at minute 12"
         },
         {
@@ -229,7 +229,7 @@
       "description": null,
       "facts": [
         {
-          "name": "schedule",
+          "name": "local-schedule",
           "value": "every day at 6am"
         },
         {
@@ -905,7 +905,7 @@
       "description": null,
       "facts": [
         {
-          "name": "schedule",
+          "name": "local-schedule",
           "value": "1.day, at: \"4:30 am\""
         },
         {
