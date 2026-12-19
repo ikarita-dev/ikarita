@@ -272,7 +272,9 @@ fn websites(repo: &Repo<'_>, list: &mut Vec<App>) {
         )
     });
     for folder in folders {
-        let taken = list.iter().any(|app| at_or_below(&app.folder, folder))
+        let taken = list
+            .iter()
+            .any(|app| at_or_below(&app.folder, folder) && !beside_rails(repo, app, folder))
             || found.iter().any(|website| at_or_below(website, folder));
         if taken {
             continue;
@@ -296,6 +298,31 @@ fn websites(repo: &Repo<'_>, list: &mut Vec<App>) {
         folder,
         source: Source::Website,
     }));
+}
+
+/// The folders of a Rails app that hold no website of its own (D433).
+const RAILS_FOLDERS: [&str; 12] = [
+    "app", "bin", "config", "db", "lib", "log", "public", "spec", "storage", "test", "tmp",
+    "vendor",
+];
+
+/// True when the folder of a website is in the folder of a package that
+/// only builds the browser code of a Rails app (D423), and not in a folder
+/// of Rails: the website is an App of its own (D433).
+fn beside_rails(repo: &Repo<'_>, app: &App, folder: &str) -> bool {
+    let rest = if app.folder == "." {
+        folder
+    } else {
+        folder
+            .strip_prefix(app.folder.as_str())
+            .and_then(|rest| rest.strip_prefix('/'))
+            .unwrap_or("")
+    };
+    let first = rest.split('/').next().unwrap_or("");
+    !first.is_empty()
+        && first != "."
+        && !RAILS_FOLDERS.contains(&first)
+        && crate::browser::joins(repo, app)
 }
 
 /// Step 4: a loose code file `index`, `main`, `server` or `app` in the root

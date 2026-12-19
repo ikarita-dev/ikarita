@@ -1,7 +1,7 @@
 //! The join of the hosted Apps (D423), from facts made in the test.
 
 use ikarita_model::{
-    FactKind, Facts, LeftOutReason, PackageFact, PartFact, PartKind, Place, ReaderId, Role,
+    FactKind, Facts, FolderWord, LeftOutReason, PackageFact, PartFact, PartKind, Place, ReaderId, Role,
     UsesFact, UsesTarget,
 };
 
@@ -239,4 +239,26 @@ fn an_app_in_a_folder_below_the_host_goes_under_its_deepest_folder() {
             .own_files
             .contains(&"config/importmap.rb".to_owned())
     );
+}
+
+#[test]
+fn a_moved_folder_takes_the_word_that_the_host_gives_its_folder() {
+    // A service worker in `app/views`, which holds no Ruby file (D431).
+    let mut js = js(true);
+    js.parts.push(child(
+        "js-folder:app/views",
+        &JS_FOLDER,
+        "js-folder:app",
+        "app/views",
+    ));
+    let mut ruby = ruby(true);
+    ruby.folder_words = vec![FolderWord {
+        folder: "app/views".to_owned(),
+        word: "Rails views".to_owned(),
+    }];
+    let mut all = all(ruby, js);
+    join_hosted(&mut all);
+    let views = find(&all, "js-folder:app/views").unwrap();
+    assert_eq!(views.word, "Rails views");
+    assert_eq!(find(&all, "js-folder:tools").unwrap().word, "folder");
 }

@@ -25,12 +25,17 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-7 of 12 parts have no description in the code.
+12 of 17 parts have no description in the code.
 
 The description of a part is its doc comment in the code.
 
+- [website `cli-site`](js-app/cli~2dsite.md) · [`cli-site/index.html`](../../cli-site/index.html)
+- [JavaScript file `app/views/pwa/service-worker.js`](ruby-app/@root/app/views/pwa/service~2dworker~2ejs.md) · [`app/views/pwa/service-worker.js`](../../app/views/pwa/service-worker.js)
+- [JavaScript file `cli-site/app.js`](js-app/cli~2dsite/app~2ejs.md) · [`cli-site/app.js`](../../cli-site/app.js)
 - [browser code `app/javascript`](ruby-app/@root/app/javascript.md) · [`app/javascript/application.js`](../../app/javascript/application.js)
 - [folder `app/javascript/controllers`](ruby-app/@root/app/javascript/controllers.md) · [`app/javascript/controllers/phone_controller.js`](../../app/javascript/controllers/phone_controller.js)
+- [Rails views `app/views`](ruby-app/@root/app/views.md) · [`app/views/pwa/service-worker.js`](../../app/views/pwa/service-worker.js)
+- [folder `app/views/pwa`](ruby-app/@root/app/views/pwa.md) · [`app/views/pwa/service-worker.js`](../../app/views/pwa/service-worker.js)
 - [Ruby file `app/controllers/application_controller.rb`](ruby-app/@root/app/controllers/application_controller~2erb.md) · [`app/controllers/application_controller.rb`](../../app/controllers/application_controller.rb)
 - [Ruby file `app/models/application_record.rb`](ruby-app/@root/app/models/application_record~2erb.md) · [`app/models/application_record.rb`](../../app/models/application_record.rb)
 - [folder `app`](ruby-app/@root/app.md) · [`app/controllers/application_controller.rb`](../../app/controllers/application_controller.rb)
@@ -39,10 +44,11 @@ The description of a part is its doc comment in the code.
 
 ## The top of the repository
 
-The top of the repository has 2 parts and 1 relation.
+The top of the repository has 3 parts and 1 relation.
 
 ```mermaid
 flowchart TB
+  js_app__cli_T2dsite("website cli-site")
   ruby_app___Aroot("Rails app . · website")
   outside_service__service_twilio[/"SMS service Twilio"/]
   ruby_app___Aroot --> outside_service__service_twilio
@@ -52,6 +58,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
+- [website `cli-site`](js-app/cli~2dsite.md) · No description in the code. · uses 0, used by 0
 - [Rails app `.`](ruby-app/@root.md) · website · The phone desk: calls between the support team and the customers. · uses 1, used by 0
 
 ### Row 2

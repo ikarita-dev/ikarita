@@ -4,7 +4,7 @@ title: "ikarita spec 27a — the Ruby reader: files, Apps, words, parser and lim
 description: "How the Ruby reader of issue 8 finds its files and its Apps (a gem, a Rails app, a Rails engine, a Rack app, a Ruby program), gives their word, outputs and tags, which files it reads as data (Gemfile, gemspec, config/application.rb, config.ru, config/database.yml), its parser tree-sitter-ruby, its limits, its speed and its entries. The first of five files on the Ruby reader; accepted by the owner on 2026-12-19."
 tags: [ikarita, spec, ruby, issue-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T13:27:53+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T13:56:30+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-19T12:58:00+09:00" }
 ---
 
@@ -108,7 +108,17 @@ with the folder of a part of the Rails app becomes that part (the folder
 `app`). Its other parts move under the part that took their parent. Its
 files, its tags, its entry points and its pages go to the Rails app, and
 so do its npm packages: `@twilio/voice-sdk` gives the Rails app its line
-to Twilio. The folder `app/javascript` has the word `browser code`.
+to Twilio. The folder `app/javascript` has the word `browser code`. The
+reader also gives the word of each known folder of Rails (27b) in the
+list `folderWords` of its facts; a folder of a joined App that stays
+takes that word, so `app/views` with only a service worker is `Rails
+views` (D431).
+
+A static website beside the folders of Rails (`mobycli-site/` with its
+own `index.html`) is a website App of its own, not a folder of the Rails
+app (19a, D433). A Rails app in the root folder is one row with the
+repository in the tree and one step with it in the path row (12d, 20b,
+D429).
 
 A `package.json` with a script that starts its own program, for example
 `node agent/server.js`, stays its own App beside the Rails app, with its
@@ -278,6 +288,7 @@ the Ruby version or on the case rule of the file system.
 | D402 | The Apps; The word, the outputs and the tags |
 | D423 | The Apps (one box for a Rails app) |
 | D426, D427 | The Apps (the label and the module) |
+| D429, D431, D433 | The Apps (one box for a Rails app) |
 | D406 | The Apps (loose files) |
 | D59, D204, D228, D229, D230 | Rules for the whole reader; The Apps; A file with an error |
 

@@ -376,9 +376,9 @@
       "head": {
         "x": 48.2,
         "y": 148,
-        "width": 264.8,
+        "width": 200,
         "height": 28,
-        "text": "Rails channels channels · 2 inside"
+        "text": "Rails channels · 2 inside"
       },
       "path": [
         {
@@ -414,7 +414,7 @@
           "height": 34
         }
       ],
-      "contains": "M508.2 64C508.2 95 180.6 95 180.6 126L180.6 142L180.6 148",
+      "contains": "M508.2 64C508.2 95 148.2 95 148.2 126L148.2 142L148.2 148",
       "boxes": [
         {
           "part": "ruby-file:app/channels/notes_channel.rb",
@@ -544,9 +544,9 @@
       "head": {
         "x": 59.9,
         "y": 148,
-        "width": 308,
+        "width": 221.6,
         "height": 28,
-        "text": "Rails controllers controllers · 2 inside"
+        "text": "Rails controllers · 2 inside"
       },
       "path": [
         {
@@ -582,7 +582,7 @@
           "height": 34
         }
       ],
-      "contains": "M519.9 64C519.9 95 213.9 95 213.9 126L213.9 142L213.9 148",
+      "contains": "M519.9 64C519.9 95 170.7 95 170.7 126L170.7 142L170.7 148",
       "boxes": [
         {
           "part": "ruby-file:app/controllers/application_controller.rb",
@@ -647,9 +647,9 @@
       "head": {
         "x": 44,
         "y": 256,
-        "width": 236,
+        "width": 185.6,
         "height": 28,
-        "text": "Rails models models · 2 inside"
+        "text": "Rails models · 2 inside"
       },
       "path": [
         {
@@ -685,7 +685,7 @@
           "height": 34
         }
       ],
-      "contains": "M504 64C504 87 394 87 394 110L394 180C394 207 162 207 162 234L162 250L162 256",
+      "contains": "M504 64C504 87 394 87 394 110L394 180C394 207 136.8 207 136.8 234L136.8 250L136.8 256",
       "boxes": [
         {
           "part": "ruby-folder:app/controllers",

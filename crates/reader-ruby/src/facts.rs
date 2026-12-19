@@ -170,14 +170,22 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<F
             }));
         }
     }
-    let hosts = run
+    let rails: Vec<&String> = run
         .apps
         .list
         .iter()
         .zip(&run.words)
         .filter(|(_, words)| is_rails(words.word))
-        .map(|(app, _)| name(&RUBY_APP, &app.folder))
+        .map(|(app, _)| &app.folder)
+        .collect();
+    let hosts = rails
+        .iter()
+        .map(|folder| name(&RUBY_APP, folder))
         .collect::<Result<Vec<_>, _>>()?;
+    let folder_words = rails
+        .iter()
+        .flat_map(|folder| crate::rails::folder_words(folder))
+        .collect();
     list.extend(entries::loose(run.loose.iter()));
     list.extend(
         run.apps
@@ -229,6 +237,7 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<F
         not_owned,
         not_looked_for: list,
         hosts,
+        folder_words,
         ..Facts::default()
     };
     facts.sort();

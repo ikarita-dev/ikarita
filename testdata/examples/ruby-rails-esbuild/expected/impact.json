@@ -3,6 +3,11 @@
     "open": null,
     "selected": [
       {
+        "part": "js-app:cli-site",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "ruby-app:.",
         "boxes": [
           {
@@ -33,6 +38,21 @@
             "mark": "used-by-direct"
           }
         ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:cli-site",
+    "selected": [
+      {
+        "part": "js-app:cli-site",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:cli-site/app.js",
+        "boxes": [],
+        "lines": []
       }
     ]
   },
@@ -238,6 +258,36 @@
     ]
   },
   {
+    "open": "js-folder:app/views",
+    "selected": [
+      {
+        "part": "js-folder:app/views",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:app/views/pwa",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app/views/pwa",
+    "selected": [
+      {
+        "part": "js-file:app/views/pwa/service-worker.js",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:app/views/pwa",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
     "open": "ruby-app:.",
     "selected": [
       {
@@ -308,6 +358,11 @@
             "mark": "uses-direct"
           }
         ]
+      },
+      {
+        "part": "js-folder:app/views",
+        "boxes": [],
+        "lines": []
       },
       {
         "part": "ruby-folder:app",

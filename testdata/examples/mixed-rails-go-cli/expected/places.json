@@ -284,9 +284,9 @@
       "head": {
         "x": 44,
         "y": 148,
-        "width": 236,
+        "width": 185.6,
         "height": 28,
-        "text": "Rails models models · 3 inside"
+        "text": "Rails models · 3 inside"
       },
       "path": [
         {
@@ -322,7 +322,7 @@
           "height": 34
         }
       ],
-      "contains": "M496.2 64C496.2 95 162 95 162 126L162 142L162 148",
+      "contains": "M496.2 64C496.2 95 136.8 95 136.8 126L136.8 142L136.8 148",
       "boxes": [
         {
           "part": "ruby-file:app/models/application_record.rb",
@@ -400,18 +400,18 @@
       "height": 436,
       "rowCount": 4,
       "frame": {
-        "x": 141,
+        "x": 173.4,
         "y": 242,
-        "width": 398.8,
+        "width": 334,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 155,
+        "x": 187.4,
         "y": 256,
-        "width": 264.8,
+        "width": 200,
         "height": 28,
-        "text": "Rails concerns concerns · 1 inside"
+        "text": "Rails concerns · 1 inside"
       },
       "path": [
         {
@@ -485,7 +485,7 @@
           "from": "ruby-file:app/models/order.rb",
           "to": "ruby-file:app/models/concerns/priceable.rb",
           "removed": false,
-          "path": "M340.4 172C340.4 203 436.8 203 436.8 234L436.8 250L436.8 248L436.8 292C436.8 297.5 340.4 297.5 340.4 303",
+          "path": "M340.4 172C340.4 203 404.4 203 404.4 234L404.4 250L404.4 248L404.4 292C404.4 297.5 340.4 297.5 340.4 303",
           "arrow": {
             "x": 340.4,
             "y": 310,

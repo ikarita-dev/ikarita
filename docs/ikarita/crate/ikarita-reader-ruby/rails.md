@@ -23,21 +23,24 @@ None.
 
 ## Uses
 
-None.
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`crates/reader-ruby/src/rails.rs:4`](../../../../crates/reader-ruby/src/rails.rs#L4)
 
 ## Used by
 
-- [module `ikarita-reader-ruby::facts`](facts.md) · approximate · `use` line · [`crates/reader-ruby/src/facts.rs:18`](../../../../crates/reader-ruby/src/facts.rs#L18)
+- [module `ikarita-reader-ruby::facts`](facts.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/facts.rs:18`](../../../../crates/reader-ruby/src/facts.rs#L18)
 - [module `ikarita-reader-ruby::parts`](parts.md) · approximate · path in the code · [`crates/reader-ruby/src/parts.rs:87`](../../../../crates/reader-ruby/src/parts.rs#L87)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_reader_ruby__facts["module facts"]
   crate__ikarita_reader_ruby__parts["module parts"]
   crate__ikarita_reader_ruby__rails["module rails"]:::this
   crate__ikarita_reader_ruby__facts -.-> crate__ikarita_reader_ruby__rails
   crate__ikarita_reader_ruby__parts -.-> crate__ikarita_reader_ruby__rails
+  crate__ikarita_reader_ruby__rails -.-> crate__ikarita_model
   classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
 ```

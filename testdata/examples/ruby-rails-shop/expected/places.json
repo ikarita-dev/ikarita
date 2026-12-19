@@ -454,9 +454,9 @@
       "head": {
         "x": 75,
         "y": 148,
-        "width": 308,
+        "width": 221.6,
         "height": 28,
-        "text": "Rails controllers controllers · 2 inside"
+        "text": "Rails controllers · 2 inside"
       },
       "path": [
         {
@@ -492,7 +492,7 @@
           "height": 34
         }
       ],
-      "contains": "M515.5 64C515.5 95 229 95 229 126L229 142L229 148",
+      "contains": "M515.5 64C515.5 95 185.8 95 185.8 126L185.8 142L185.8 148",
       "boxes": [
         {
           "part": "ruby-file:app/controllers/application_controller.rb",
@@ -601,9 +601,9 @@
       "head": {
         "x": 44,
         "y": 256,
-        "width": 207.2,
+        "width": 171.2,
         "height": 28,
-        "text": "Rails jobs jobs · 2 inside"
+        "text": "Rails jobs · 2 inside"
       },
       "path": [
         {
@@ -639,7 +639,7 @@
           "height": 34
         }
       ],
-      "contains": "M484.5 64C484.5 87 394 87 394 110L394 180C394 207 147.6 207 147.6 234L147.6 250L147.6 256",
+      "contains": "M484.5 64C484.5 87 394 87 394 110L394 180C394 207 129.6 207 129.6 234L129.6 250L129.6 256",
       "boxes": [
         {
           "part": "ruby-folder:app/controllers",
@@ -704,9 +704,9 @@
       "head": {
         "x": 44,
         "y": 256,
-        "width": 236,
+        "width": 185.6,
         "height": 28,
-        "text": "Rails models models · 4 inside"
+        "text": "Rails models · 4 inside"
       },
       "path": [
         {
@@ -742,7 +742,7 @@
           "height": 34
         }
       ],
-      "contains": "M603.5 64C603.5 87 410 87 410 110L410 180C410 207 162 207 162 234L162 250L162 256",
+      "contains": "M603.5 64C603.5 87 410 87 410 110L410 180C410 207 136.8 207 136.8 234L136.8 250L136.8 256",
       "boxes": [
         {
           "part": "ruby-folder:app/controllers",
@@ -875,18 +875,18 @@
       "height": 436,
       "rowCount": 4,
       "frame": {
-        "x": 129.3,
+        "x": 161.7,
         "y": 242,
-        "width": 398.8,
+        "width": 334,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 143.3,
+        "x": 175.7,
         "y": 256,
-        "width": 264.8,
+        "width": 200,
         "height": 28,
-        "text": "Rails concerns concerns · 1 inside"
+        "text": "Rails concerns · 1 inside"
       },
       "path": [
         {
@@ -960,7 +960,7 @@
           "from": "ruby-file:app/models/order.rb",
           "to": "ruby-file:app/models/concerns/priceable.rb",
           "removed": false,
-          "path": "M328.7 172C328.7 203 425.1 203 425.1 234L425.1 250L425.1 248L425.1 292C425.1 297.5 328.7 297.5 328.7 303",
+          "path": "M328.7 172C328.7 203 392.7 203 392.7 234L392.7 250L392.7 248L392.7 292C392.7 297.5 328.7 297.5 328.7 303",
           "arrow": {
             "x": 328.7,
             "y": 310,

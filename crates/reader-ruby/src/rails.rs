@@ -1,6 +1,8 @@
 //! The words of the known folders of Rails (27b, D425) and the base
 //! classes of a Rails app that get no line (27c, D424).
 
+use ikarita_model::FolderWord;
+
 /// The word of each known folder of a Rails app or engine, from its App
 /// folder. The word says the kind of the folder, never what it does: the
 /// reader makes no description from a name (D52).
@@ -29,6 +31,22 @@ pub(crate) fn folder_word(app: &str, folder: &str) -> Option<&'static str> {
         .iter()
         .find(|(path, _)| *path == rest)
         .map(|(_, word)| *word)
+}
+
+/// The word of each known folder of a Rails app or engine in its App
+/// folder, for a folder that another reader gives (D431).
+pub(crate) fn folder_words(app: &str) -> Vec<FolderWord> {
+    FOLDERS
+        .iter()
+        .map(|(path, word)| FolderWord {
+            folder: if app == "." {
+                (*path).to_owned()
+            } else {
+                format!("{app}/{path}")
+            },
+            word: (*word).to_owned(),
+        })
+        .collect()
 }
 
 /// True for a constant name of a base class of the app itself:

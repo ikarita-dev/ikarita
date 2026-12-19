@@ -15,13 +15,18 @@ pub(super) struct PictureTexts<'a> {
 
 impl PictureTexts<'_> {
     /// The boxes of the path row: the repository, then each folder and part
-    /// of the chain.
+    /// of the chain. An App in the root folder that has the name of the
+    /// repository as its label (D427) is one step with the repository
+    /// (D429).
     pub(super) fn path(&self, chain: &[StableName]) -> Vec<PathBox> {
         let mut path = vec![PathBox {
             name: None,
             text: self.repository.to_owned(),
         }];
         for (at, name) in chain.iter().enumerate() {
+            if name.key() == "." && self.label(name) == self.repository {
+                continue;
+            }
             let text = if is_folder(name) {
                 folder_label(chain, at)
             } else {
@@ -37,7 +42,8 @@ impl PictureTexts<'_> {
 
     /// The text of the head: `<repository> · <n> parts` on the first
     /// picture, `<label> · <n> inside` on a folder, `<kind word> <label> ·
-    /// <n> inside` on a part.
+    /// <n> inside` on a part, with no label when the kind word ends with
+    /// it (`Rails models · 3 inside`, D430).
     pub(super) fn head(&self, level: &Level) -> String {
         let count = level.parts.len();
         match (&level.open, level.path.len().checked_sub(1)) {
@@ -51,7 +57,13 @@ impl PictureTexts<'_> {
                     .iter()
                     .find(|part| &part.name == open)
                     .map_or("", |part| part.word.as_str());
-                format!("{word} {} · {count} inside", self.label(open))
+                let label = self.label(open);
+                let last = word.rsplit(' ').next().unwrap_or(word);
+                if last.eq_ignore_ascii_case(label) {
+                    format!("{word} · {count} inside")
+                } else {
+                    format!("{word} {label} · {count} inside")
+                }
             }
             (None, _) => {
                 let parts = if count == 1 { "part" } else { "parts" };

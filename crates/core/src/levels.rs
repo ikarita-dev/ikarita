@@ -254,4 +254,6 @@ pub fn home_open(map: &Map) -> Option<StableName> {
 #[cfg(test)]
 pub(crate) mod folder_tests;
 #[cfg(test)]
+mod root_tests;
+#[cfg(test)]
 mod tests;

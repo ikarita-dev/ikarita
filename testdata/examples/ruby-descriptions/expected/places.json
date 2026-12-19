@@ -260,9 +260,9 @@
       "head": {
         "x": 44,
         "y": 148,
-        "width": 236,
+        "width": 185.6,
         "height": 28,
-        "text": "Rails models models · 7 inside"
+        "text": "Rails models · 7 inside"
       },
       "path": [
         {
@@ -298,7 +298,7 @@
           "height": 34
         }
       ],
-      "contains": "M611.3 64C611.3 95 162 95 162 126L162 142L162 148",
+      "contains": "M611.3 64C611.3 95 136.8 95 136.8 126L136.8 142L136.8 148",
       "boxes": [
         {
           "part": "ruby-file:app/models/divider.rb",

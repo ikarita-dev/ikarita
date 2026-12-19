@@ -6,7 +6,8 @@
 //! a part of the host becomes that part, and each other part moves under
 //! the part that took its parent. Its files, tags, entry points, pages
 //! and facts go to the host, and each fact that names a removed part names
-//! the part that took it. An App with no host stays as it is.
+//! the part that took it. A folder that stays takes the word that the
+//! host gives that folder (D431). An App with no host stays as it is.
 
 use std::collections::{HashMap, HashSet};
 
@@ -153,6 +154,7 @@ fn move_parts(all: &mut [ReaderFacts], pair: &Pair) -> HashMap<StableName, Stabl
             .find(|(found, _)| found == path)
             .map(|(_, name)| name.clone())
     };
+    let words = all[pair.host_reader].facts.folder_words.clone();
     let facts = &mut all[pair.reader].facts;
     let tree = tree_of(facts, &pair.app);
     let mut renamed: HashMap<StableName, StableName> = HashMap::new();
@@ -172,6 +174,14 @@ fn move_parts(all: &mut [ReaderFacts], pair: &Pair) -> HashMap<StableName, Stabl
         }
         if let Some(parent) = part.parent.as_ref().and_then(|parent| renamed.get(parent)) {
             part.parent = Some(parent.clone());
+        }
+        // A known folder of the host has its word, whatever reader gives
+        // the folder (D431).
+        if tree.contains(&part.name)
+            && let Some(own) = folder(&part).map(str::to_owned)
+            && let Some(known) = words.iter().find(|known| known.folder == own)
+        {
+            known.word.clone_into(&mut part.word);
         }
         kept.push(part);
     }

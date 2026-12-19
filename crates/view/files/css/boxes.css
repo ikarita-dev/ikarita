@@ -83,6 +83,9 @@
   letter-spacing: -0.02em;
 }
 .outside .label { font-size: 12.5px; }
+/* A long label has two lines, and the description one (D432). */
+.label.wraps { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; white-space: normal; overflow-wrap: anywhere; }
+.label.wraps + .summary { -webkit-line-clamp: 1; line-clamp: 1; }
 .summary {
   margin-top: 1px;
   overflow: hidden;

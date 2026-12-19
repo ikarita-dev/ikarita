@@ -2,6 +2,40 @@
   "format": 5,
   "parts": [
     {
+      "name": "js-app:cli-site",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "website",
+      "label": "cli-site",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "index.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "cli-site/index.html",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "cli-site/index.html",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "cli-site/index.html"
+      ]
+    },
+    {
       "name": "js-file:app/javascript/application.js",
       "kind": "js-file",
       "role": "inside",
@@ -70,6 +104,52 @@
       ]
     },
     {
+      "name": "js-file:app/views/pwa/service-worker.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "service-worker.js",
+      "parent": "js-folder:app/views/pwa",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/views/pwa/service-worker.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/views/pwa/service-worker.js"
+      ]
+    },
+    {
+      "name": "js-file:cli-site/app.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "app.js",
+      "parent": "js-app:cli-site",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "cli-site/app.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "cli-site/app.js"
+      ]
+    },
+    {
       "name": "js-folder:app/javascript",
       "kind": "js-folder",
       "role": "inside",
@@ -106,6 +186,48 @@
       "pages": [],
       "code": {
         "path": "app/javascript/controllers/phone_controller.js",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/views",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Rails views",
+      "label": "views",
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/views/pwa/service-worker.js",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/views/pwa",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "pwa",
+      "parent": "js-folder:app/views",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/views/pwa/service-worker.js",
         "line": null
       },
       "span": null,

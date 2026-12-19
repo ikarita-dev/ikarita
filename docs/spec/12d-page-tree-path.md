@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the tree and the path"
 description: "Specifies the tree of parts in the aside and the path in the bar: the rows, the folder rows, the order, the indent, the chevron, the looks, the click, the double click, the keys, the mark between the tree and the map, the button Parts, and each item of the path."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T17:43:39+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T13:56:07+09:00" }
 ---
 
 This file specifies the two controls that show the reader where they are
@@ -41,6 +41,8 @@ The rules use the role and the stable name, not the kind (D204):
   file (`crates/mail-links/src/lib.rs` gives `crates/mail-links`), else
   the folder of its root file (a root file at another path, 04a). The map
   data has no folder of the `Cargo.toml`, so this is the rule.
+- A Rails app: the folder above `config` of its root file
+  `config/application.rb` (D429).
 - Another part inside an app, today a module, has no folder: it is under the
   row of its parent.
 - A data store, an outside service and a job have no folder: each is it under the row of the repository.
@@ -50,9 +52,10 @@ The rules use the role and the stable name, not the kind (D204):
 - The first row is the repository: its name, 600, with an icon of 14 ×
   14 px with a 2 px border `--text`. It has no chevron. It is the row of
   level 1.
-- **The part of the root folder.** When exactly one crate or Go module of
-  level 1 has its folder in the root folder of the repository, it has no
-  row of its own: it is one row with the repository (D167).
+- **The part of the root folder.** When exactly one crate, Go module or
+  other App of level 1 has its folder in the root folder of the
+  repository, it has no row of its own: it is one row with the repository
+  (D167, D429).
   - A crate of the root folder with modules: its modules are under a
     **source folder row**, the first folder of the path of its root file
     (`src/` for `src/lib.rs`). This row is the row of that crate: its key
@@ -65,6 +68,9 @@ The rules use the role and the stable name, not the kind (D204):
     directly under the row of the repository.
   - A Go module of the root folder: its Go packages are under the row of
     the repository, in their folders (below).
+  - Another App of the root folder, for example a Rails app: the parts
+    inside it are under the row of the repository, in their folders; only
+    a root file in `src/` gives a source folder row (D429).
   - In these cases, the row of the repository shows the mark of that
     part, and the look of the open part also when that part is open.
   - When two parts of level 1 are in the root folder (a crate and a Go
@@ -244,6 +250,10 @@ There is no "Back" button: the Escape key goes up one level (D94; see
 - When a part is open, the items are: the name of the repository, then
   for each part of the chain from level 1 down to the open part, the sign
   `›` and the part. The last item is the open part.
+- An App with the stable name key `.` whose label is the name of the
+  repository (D427) is one item with the repository (D429): the path is
+  `mobayilo › app`, not `mobayilo › mobayilo › app`. When that App is
+  open, the item of the repository is the item of the open part.
 - An item of the path is a button: a 1 px border `--line-bright`,
   background `--panel`, padding 3 px 8 px, 600 12.5px, `--soft`, one line.
   A part item has the kind word first (600 9.5px, capitals, letter spacing
@@ -274,6 +284,7 @@ There is no "Back" button: the Escape key goes up one level (D94; see
 | D81 | Expanded rows; The mark between the tree and the map; The button "Parts" |
 | D94 | The tree; The mark between the tree and the map; The path |
 | D167 | The tree; The folder of a part; The rows; Expanded rows; A click, a double click and the keys |
+| D429 | The folder of a part; The rows (the part of the root folder); The path |
 | D169 | Expanded rows (only the aside scrolls) |
 | D102 | A click, a double click and the keys |
 | D107 | The rows (no search) |

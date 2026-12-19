@@ -321,18 +321,18 @@
       "height": 480,
       "rowCount": 4,
       "frame": {
-        "x": 81.4,
+        "x": 124.6,
         "y": 134,
-        "width": 442,
+        "width": 355.6,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 95.4,
+        "x": 138.6,
         "y": 148,
-        "width": 308,
+        "width": 221.6,
         "height": 28,
-        "text": "Rails controllers controllers · 1 inside"
+        "text": "Rails controllers · 1 inside"
       },
       "path": [
         {
@@ -519,18 +519,18 @@
       "height": 480,
       "rowCount": 4,
       "frame": {
-        "x": 81.4,
+        "x": 124.6,
         "y": 134,
-        "width": 442,
+        "width": 355.6,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 95.4,
+        "x": 138.6,
         "y": 148,
-        "width": 308,
+        "width": 221.6,
         "height": 28,
-        "text": "Rails controllers controllers · 1 inside"
+        "text": "Rails controllers · 1 inside"
       },
       "path": [
         {

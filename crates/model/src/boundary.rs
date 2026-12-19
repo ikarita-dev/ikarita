@@ -93,6 +93,17 @@ pub struct Facts {
     /// The Apps that take the Apps of `joins` of the other readers at or
     /// below their folder (27a, D423).
     pub hosts: Vec<StableName>,
+    /// The words that an App of `hosts` gives the known folders inside it
+    /// (27b, D431): a folder of a joined App takes the word.
+    pub folder_words: Vec<FolderWord>,
+}
+
+/// The word of a known folder of an App of `hosts` (27b, D431), for
+/// example `Rails views` for `app/views`.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct FolderWord {
+    pub folder: String,
+    pub word: String,
 }
 
 /// One fact `served-folder` (19d): a "uses" with two paths in place of
@@ -262,6 +273,7 @@ impl Facts {
         sort_unique(&mut self.var_addresses);
         sort_unique(&mut self.joins);
         sort_unique(&mut self.hosts);
+        sort_unique(&mut self.folder_words);
     }
 
     /// Checks that each stable name is unique (02d).

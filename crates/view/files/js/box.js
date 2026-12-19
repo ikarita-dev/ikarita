@@ -8,16 +8,20 @@ function markWord(cls) {
   return word;
 }
 
+// A label wider than its box goes onto a second line, and the
+// description then has one line (D432): 7.8 px for each character.
+const LABEL_CHAR = 7.8;
+
 // The text of a box: the kind word and chips, the label, the description
 // or the facts, and the badges.
-function levelText(part, ending) {
+function levelText(part, ending, width) {
   const lines = [
     element('div', 'l1', [
       markWord('mark-word'),
       kindNodes(part),
       outputWords(part).map((word) => element('span', 'chip', word)),
     ]),
-    element('div', 'label', part.label),
+    element('div', part.label.length * LABEL_CHAR > width - 22 ? 'label wraps' : 'label', part.label),
   ];
   if (!isCode(part)) {
     const facts = [];
@@ -98,7 +102,7 @@ function boxGroup(place, part, look) {
   group.appendChild(svgElement('path', { class: 'shape', d: shape.path }));
   if (shape.extra) group.appendChild(svgElement('path', { class: 'shape-extra', d: shape.extra }));
   const ending = look.insideCount > 0 ? insideButton(look.insideCount, look.open) : null;
-  group.appendChild(placedText(place, '', look.outside ? outsideText(part) : levelText(part, ending)));
+  group.appendChild(placedText(place, '', look.outside ? outsideText(part) : levelText(part, ending, w)));
   group.appendChild(svgElement('title', {}, partName(part)));
   return group;
 }

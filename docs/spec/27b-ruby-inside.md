@@ -4,7 +4,7 @@ title: "ikarita spec 27b — the Ruby reader: the parts inside an App and their 
 description: "How the Ruby reader makes the folder and file parts of a gem, a Rails app, a Rails engine, a Rack app and a Ruby program, what it keeps (the autoload folders of Rails, lib, the executables) and what it leaves out (tests, migrations, configuration, scripts, generator templates, Homebrew formulas), where a description comes from (the # comment directly above the class or module that the file is named after; the summary of a gemspec), and the Ruby rule of the description templates, the hook, CI, AGENTS.md and the skill. The second of five files on the Ruby reader."
 tags: [ikarita, spec, ruby, issue-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T13:28:03+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T13:56:30+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-19T12:58:00+09:00" }
 ---
 
@@ -62,7 +62,10 @@ reader makes no description from a name (D52).
 | `app/models/concerns`, `app/controllers/concerns` | `Rails concerns` |
 
 The folder `app/javascript` is a folder of the JavaScript reader with the
-word `browser code` (27a, D423). The other folders keep `folder`.
+word `browser code` (27a, D423). The other folders keep `folder`. A known
+folder has its word whatever reader gives it: the reader gives the words
+in `folderWords` of its facts, and a folder of a joined App takes them
+(D431).
 
 # What the reader keeps
 
@@ -228,7 +231,7 @@ with no rule removed (as D398).
 | D404 | What the reader keeps; What is left out |
 | D405 | Descriptions; The description template; The hook; The skill |
 | D406 | What is left out (packaging) |
-| D425 | Folders and files (the known folders of Rails) |
+| D425, D431 | Folders and files (the known folders of Rails) |
 | D52, D126, D203, D205, D222, D243, D351, D352, D354, D355, D396, D397 | Folders and files; Descriptions; The template |
 
 # Related

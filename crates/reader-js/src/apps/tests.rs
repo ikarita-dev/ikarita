@@ -64,3 +64,33 @@ fn an_app_wins_over_a_crate_in_one_folder_and_a_crate_holds_its_files() {
     assert_eq!(apps.owner(&repo, "src/a.ts"), Owner::App(0));
     assert_eq!(apps.owner(&repo, "crates/a/x.js"), Owner::Crate("crates/a"));
 }
+
+#[test]
+fn a_website_in_the_folder_of_a_package_that_only_builds_is_its_own_app() {
+    // A Rails app whose package only builds `app/javascript` (D423), with a
+    // static website of its own beside the folders of Rails (D433).
+    let repo = repo(&[
+        (
+            "package.json",
+            r#"{ "dependencies": { "@hotwired/stimulus": "3" },
+                "scripts": { "build": "esbuild app/javascript/*.* --outdir=app/assets/builds" } }"#,
+        ),
+        ("app/javascript/application.js", ""),
+        ("cli-site/index.html", r#"<script src="app.js"></script>"#),
+        ("cli-site/app.js", ""),
+        ("public/help/index.html", r#"<script src="help.js"></script>"#),
+        ("public/help/help.js", ""),
+        ("app/assets/demo/index.html", r#"<script src="demo.js"></script>"#),
+        ("app/assets/demo/demo.js", ""),
+    ]);
+    let apps = find(&repo);
+    let found: Vec<(&str, Source)> = apps
+        .list
+        .iter()
+        .map(|app| (app.folder.as_str(), app.source))
+        .collect();
+    assert_eq!(
+        found,
+        [(".", Source::Package), ("cli-site", Source::Website)]
+    );
+}

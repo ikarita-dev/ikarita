@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the reader boundary"
 description: "Specifies what a reader is, what it receives and gives back, its errors, the rules that each reader obeys, the outside commands, and the patterns."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T13:28:53+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T13:56:07+09:00" }
 ---
 
 This file specifies the boundary between the readers and the core: what a
@@ -125,7 +125,9 @@ Facts          { parts: [PartFact], uses: [UsesFact],
                  addresses: [AddressFact], routes: [RouteFact],
                  varAddresses: [VarAddressFact],                      // 0.1.0-alpha.8 (22a)
                  pathCalls: [PathCallFact],                           // 0.1.0-alpha.8 (22c)
-                 joins: [StableName], hosts: [StableName] }           // 0.1.0-alpha.13 (27a, D423)
+                 joins: [StableName], hosts: [StableName],            // 0.1.0-alpha.13 (27a, D423)
+                 folderWords: [FolderWord] }                          // 0.1.0-alpha.13 (27b, D431)
+FolderWord     { folder: Path, word: string }  // the word of a known folder of an App of hosts (27b)
 ServedFact     { fromPath: Path, toPath: Path, place: Place, name: string }  // served-folder (19d)
 WorkerMainFact { file: Path, main: Path, place: Place }  // the main of one scope of a Wrangler file, from the root (07e)
 PartFact       { name, kind, role, form, word, label, parent: StableName | null, outputs: [string],

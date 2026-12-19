@@ -10,14 +10,19 @@ function showPath(node, data, parts, open, actions, flash) {
     node.replaceChildren(element('span', 'path-root', data.repository, { title: 'The top of the repository' }));
     return;
   }
+  // An App in the root folder with the name of the repository is one step
+  // with the repository (D429).
+  const merged = (part) => part.parent === null && part.name.endsWith(':.') && part.label === data.repository;
   const chain = [];
-  for (let part = parts.get(open); part; part = parts.get(part.parent)) chain.unshift(part);
+  for (let part = parts.get(open); part; part = parts.get(part.parent)) if (!merged(part)) chain.unshift(part);
   const item = (content, title, action) => {
     const button = element('button', 'crumb', content, title ? { type: 'button', title } : { type: 'button' });
     button.addEventListener('click', (event) => action(event.detail === 0));
     return button;
   };
-  node.replaceChildren(item(data.repository, 'Go to the top of the repository', (keyboard) => actions.go(null, keyboard)));
+  const top = item(data.repository, 'Go to the top of the repository', (keyboard) => actions.go(null, keyboard));
+  if (chain.length === 0) top.className = flash ? 'crumb current flash' : 'crumb current';
+  node.replaceChildren(top);
   for (const part of chain) {
     const content = [element('span', 'crumb-kind', part.word), ' ', part.label];
     const last = part.name === open;

@@ -263,18 +263,18 @@
       "height": 328,
       "rowCount": 3,
       "frame": {
-        "x": 79.3,
+        "x": 108.1,
         "y": 134,
-        "width": 377.2,
+        "width": 319.6,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 93.3,
+        "x": 122.1,
         "y": 148,
-        "width": 243.2,
+        "width": 185.6,
         "height": 28,
-        "text": "view helpers helpers · 1 inside"
+        "text": "view helpers · 1 inside"
       },
       "path": [
         {
@@ -341,9 +341,9 @@
       "head": {
         "x": 44,
         "y": 256,
-        "width": 236,
+        "width": 185.6,
         "height": 28,
-        "text": "Rails models models · 6 inside"
+        "text": "Rails models · 6 inside"
       },
       "path": [
         {
@@ -379,7 +379,7 @@
           "height": 34
         }
       ],
-      "contains": "M599.6 64C599.6 87 513 87 513 110L513 180C513 207 162 207 162 234L162 250L162 256",
+      "contains": "M599.6 64C599.6 87 307 87 307 110L307 180C307 207 136.8 207 136.8 234L136.8 250L136.8 256",
       "boxes": [
         {
           "part": "ruby-folder:app/services",
@@ -1019,18 +1019,18 @@
       "height": 478,
       "rowCount": 4,
       "frame": {
-        "x": 79,
+        "x": 104.2,
         "y": 134,
-        "width": 370,
+        "width": 319.6,
         "height": 342,
         "heightNow": 342
       },
       "head": {
-        "x": 93,
+        "x": 118.2,
         "y": 148,
-        "width": 236,
+        "width": 185.6,
         "height": 28,
-        "text": "Rails models models · 2 inside"
+        "text": "Rails models · 2 inside"
       },
       "path": [
         {

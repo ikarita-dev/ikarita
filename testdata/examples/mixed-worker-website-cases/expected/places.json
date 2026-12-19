@@ -429,18 +429,18 @@
       "height": 480,
       "rowCount": 4,
       "frame": {
-        "x": 109.4,
+        "x": 130.8,
         "y": 134,
-        "width": 326.8,
+        "width": 284,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 123.4,
+        "x": 144.8,
         "y": 148,
-        "width": 192.8,
+        "width": 142.4,
         "height": 28,
-        "text": "Worker worker · 1 inside"
+        "text": "Worker · 1 inside"
       },
       "path": [
         {
@@ -468,7 +468,7 @@
           "height": 34
         }
       ],
-      "contains": "M471.2 64C471.2 95 219.8 95 219.8 126L219.8 142L219.8 148",
+      "contains": "M471.2 64C471.2 95 216 95 216 126L216 142L216 148",
       "boxes": [
         {
           "part": "js-folder:mono/apps/worker/src",

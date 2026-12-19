@@ -22,7 +22,8 @@ x-ikarita-format: "1"
 > a part of the host becomes that part, and each other part moves under
 > the part that took its parent. Its files, tags, entry points, pages
 > and facts go to the host, and each fact that names a removed part names
-> the part that took it. An App with no host stays as it is.
+> the part that took it. A folder that stays takes the word that the
+> host gives that folder (D431). An App with no host stays as it is.
 
 ## Entry points and pages
 
@@ -30,8 +31,8 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/hosted.rs:13`](../../../../crates/core/src/hosted.rs#L13)
-- [module `ikarita-core::run`](run.md) · approximate · `use` line · [`crates/core/src/hosted.rs:15`](../../../../crates/core/src/hosted.rs#L15)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/hosted.rs:14`](../../../../crates/core/src/hosted.rs#L14)
+- [module `ikarita-core::run`](run.md) · approximate · `use` line · [`crates/core/src/hosted.rs:16`](../../../../crates/core/src/hosted.rs#L16)
 
 Indirect: 7 more parts, through the parts above.
 
