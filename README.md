@@ -3,7 +3,7 @@ type: Readme
 title: ikarita
 description: "ikarita: the map of your code. A command-line tool that writes an always-current map of the Rust, Go, TypeScript and JavaScript code of one repository into the repository, and checks in CI that the map is current. Alpha."
 tags: [ikarita, readme]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T02:14:48+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T09:16:41+09:00" }
 ---
 
 # ikarita
@@ -20,42 +20,41 @@ always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.9`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.10`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.8`:
+New since `0.1.0-alpha.9`:
 
-- **ikarita now writes into `AGENTS.md`.** Each `ikarita map` and each
-  commit write a short block of rules for agents into `AGENTS.md` at the
-  root, between `<!-- ikarita:start … -->` and `<!-- ikarita:end -->`.
-  It makes `AGENTS.md` when there is none, and never changes a line
-  outside the block. It also writes the block into `CLAUDE.md`, only when
-  that file exists and does not import `AGENTS.md`. To stop it, run
-  `ikarita map --no-agents` or set `IKARITA_NO_AGENTS=1`. See
-  "Descriptions are part of the work".
-- Each commit prints one line for each part that it changes and that has
-  no description, with the comment form of its language. The commit
-  passes.
-- **CI now fails on a changed part with no description.** `ikarita check`
-  with a base commit fails when the change touches a part that has no
-  description. A part that the change does not touch never counts, so old
-  parts with no description never fail. To make it a warning, set
-  `IKARITA_DESCRIPTIONS` to `warn` as a variable of the GitHub repository,
-  or run `ikarita check --descriptions warn`.
-- The CI job file gives the base commit to `ikarita check`. At the
-  upgrade, a CI job file that you did not change gets the new text. A
-  file that you changed keeps its text and gets only the new line
-  `IKARITA_VERSION`: with no base, the rule of the descriptions does not
-  run, and `ikarita check` says why. To get the rule, add the base by
-  hand (see "The first map sets up the repository").
-- The skill for agents tells an agent to write the description of each
-  part that it changes, and how to repair the failure in CI.
-- The legend of the map ends with the line `Version: ikarita <version>`.
-- Each page of the map holds only the code that it can run, so the pages
-  are smaller.
+- **Description templates.** You now choose how agents write the
+  description at the top of a file. Run `ikarita template` in a
+  terminal: each template shows at the top of a real file of your code,
+  and Save writes `ikarita.toml` at the root. Commit it. An agent or a
+  script runs `ikarita template doc`, `ikarita template plain` or
+  `ikarita template custom --text '<text>'`. A Rust part keeps `//!` and
+  a Go package keeps `// Package <name>`. See "Descriptions are part of
+  the work".
+- **Before a template, nothing fails.** `ikarita map`, the hook and
+  `ikarita check` only count the parts with no description and name
+  `ikarita template`. The block of `AGENTS.md` and the skill tell agents
+  to add no description comments. After a template, each line names the
+  file, agents write the description in the template, and CI fails on a
+  changed part with no description.
+- In a terminal, `ikarita open` and `ikarita template` serve the page
+  from a small server on `127.0.0.1` and wait. Stop it with Ctrl+C. The
+  page can then save your template and show the top of a file. With
+  `--json`, or with no terminal, `open` writes one file as before, so an
+  agent never waits.
+- In TypeScript and JavaScript, the first comment right after the
+  imports can now be the description of the file. This is so when the
+  file has no comment before its code, and an empty line or nothing
+  comes after the comment, or the comment has a tag of a file such as
+  `@file`. A section divider, for example `// ── Clients ──`, is never
+  the description.
+- The last line of `ikarita map` names `.github/workflows/ikarita.yml`
+  also when only its version line changed.
 
 ikarita reads Rust, Go, TypeScript and JavaScript, Wrangler files and
 `vercel.json`, on any host: the catalog has 63 services and database
@@ -79,7 +78,7 @@ ikarita runs on macOS and Linux, on arm64 and x86-64. Windows is not
 supported yet.
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.9
+cargo install ikarita --locked --version 0.1.0-alpha.10
 ```
 
 ikarita needs git 2.31 or later. To read Rust code it also needs `cargo`,
@@ -132,8 +131,8 @@ ikarita skill                   # install the skill again, or in --dir
 Commit `docs/ikarita/` with the code. Do not edit it by hand. In CI, run
 `ikarita check`: it fails when the map is not the map of the code, and,
 after a description template, with the base commit of the change, when
-a part that the change touches has no description. Run `ikarita --help` and `ikarita <command> --help`
-for each option.
+a part that the change touches has no description. Run `ikarita --help`
+and `ikarita <command> --help` for each option.
 
 `ikarita open` writes one page that holds everything in the cache folder
 of the user and opens it in the browser. In a terminal, a small server
@@ -219,8 +218,9 @@ miss and impossible to merge:
   `AGENTS.md` at the root, between `<!-- ikarita:start … -->` and
   `<!-- ikarita:end -->`, and keeps it current: read `docs/ikarita/`
   before you change code, and, after a template, write the description of
-  each file that you change and that has none, in the template. It makes `AGENTS.md` when there is none, and
-  never changes a line outside the block. It writes the block into
+  each file that you change and that has none, in the template. It makes
+  `AGENTS.md` when there is none, and never changes a line outside the
+  block. It writes the block into
   `CLAUDE.md` too, only when that file exists and does not import
   `AGENTS.md` (`@AGENTS.md`). The hook puts the block into the commit
   only when the file has no other change that is not staged. It does
@@ -231,9 +231,9 @@ miss and impossible to merge:
   form of its language:
   `ikarita: no description: src/refunds.rs. Write a //! comment at the top of the file.`
   The commit passes.
-- After a template, `ikarita check` in CI fails on such a part. Only the parts that the
-  change touches count, so a repository with many parts with no
-  description can start at once. To make it a warning, set the variable
+- After a template, `ikarita check` in CI fails on such a part. Only the
+  parts that the change touches count, so a repository with many parts
+  with no description can start at once. To make it a warning, set the variable
   `IKARITA_DESCRIPTIONS` to `warn` in the settings of the GitHub
   repository (Settings, Secrets and variables, Actions, Variables), or run
   `ikarita check --descriptions warn`.
@@ -417,7 +417,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.9+source`). The first release
+with `+source` (for example `0.1.0-alpha.10+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that

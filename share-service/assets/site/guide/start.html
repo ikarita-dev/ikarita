@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.9 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.10 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>Start: the guide of ikarita</title>
@@ -9,8 +9,8 @@
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.9">
-<script src="/site/site.js?v=0.1.0-alpha.9"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.10">
+<script src="/site/site.js?v=0.1.0-alpha.10"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -66,8 +66,8 @@
 <section aria-labelledby="install">
 <h2 id="install"><a href="#install">Install</a></h2>
 <p>ikarita needs git 2.31 or later. To read Rust code it also needs <code>cargo</code>, and to read Go code it needs <code>go</code>. TypeScript and JavaScript need nothing more, not even Node.js.</p>
-<div class="command"><code><span class="nw">cargo install ikarita --locked</span> <span class="nw">--version 0.1.0-alpha.9</span></code><button type="button" class="copy" data-copy="cargo install ikarita --locked --version 0.1.0-alpha.9" hidden>Copy</button></div>
-<p><code>cargo install</code> needs Rust 1.89 or later and a C compiler. You can also download a binary for macOS or Linux from the <a href="https://github.com/ikarita-dev/ikarita/releases/tag/v0.1.0-alpha.9">release v0.1.0-alpha.9</a>.</p>
+<div class="command"><code><span class="nw">cargo install ikarita --locked</span> <span class="nw">--version 0.1.0-alpha.10</span></code><button type="button" class="copy" data-copy="cargo install ikarita --locked --version 0.1.0-alpha.10" hidden>Copy</button></div>
+<p><code>cargo install</code> needs Rust 1.89 or later and a C compiler. You can also download a binary for macOS or Linux from the <a href="https://github.com/ikarita-dev/ikarita/releases/tag/v0.1.0-alpha.10">release v0.1.0-alpha.10</a>.</p>
 <ul class="platforms" aria-label="Platforms">
 <li><span class="platform" role="group" tabindex="0" aria-label="macOS: Supported" aria-describedby="platform-macos">
 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4.5"/><path d="M12.6 3c-1.6 3.4-2.1 6.6-1.6 9.6h1.8c-.1 2.9.3 5.7 1 8.4"/><path d="M8 8.2v1.6M16 8.2v1.6"/><path d="M7.6 15.4c2.7 1.8 6.1 1.8 8.8 0"/></svg>
@@ -85,7 +85,7 @@
 <span class="platform-tip" role="tooltip" id="platform-windows">Windows is not supported yet</span>
 </span></li>
 </ul>
-<p class="g-see">You see: <code>ikarita --version</code> prints <code>ikarita 0.1.0-alpha.9</code>.</p>
+<p class="g-see">You see: <code>ikarita --version</code> prints <code>ikarita 0.1.0-alpha.10</code>.</p>
 </section>
 <section aria-labelledby="map">
 <h2 id="map"><a href="#map">Make the first map</a></h2>
@@ -100,7 +100,7 @@ new       docs/ikarita/README.md
 new       docs/ikarita/crate/shop-admin.md
 …
 Wrote the map in docs/ikarita/: 33 new, 0 changed, 0 deleted, 0 unchanged.
-5 of 29 parts have no description in the code.
+5 of 29 parts have no description. To let agents write them, run: ikarita template
 Commit docs/ikarita/, .github/workflows/ikarita.yml and AGENTS.md with the code.</code></pre>
 <p>The first map does five things:</p>
 <ul class="g-list">
@@ -108,7 +108,7 @@ Commit docs/ikarita/, .github/workflows/ikarita.yml and AGENTS.md with the code.
 <li>Four git hooks. They write the map again at each commit and merge.</li>
 <li>The merge driver <code>ikarita</code>. At a merge, the hook makes the map of the merge.</li>
 <li><code>.github/workflows/ikarita.yml</code>: a CI job that runs <code>ikarita check</code>.</li>
-<li>A block of rules for agents in <code>AGENTS.md</code>: read the map before a change, and write the missing descriptions. It makes <code>AGENTS.md</code> when there is none, and changes no line outside its block. <code>ikarita map <span class="nw">--no-agents</span></code> or <code>IKARITA_NO_AGENTS=1</code> stops it.</li>
+<li>A block of rules for agents in <code>AGENTS.md</code>: read the map before a change, and, after a description template, write the missing descriptions. It makes <code>AGENTS.md</code> when there is none, and changes no line outside its block. <code>ikarita map <span class="nw">--no-agents</span></code> or <code>IKARITA_NO_AGENTS=1</code> stops it.</li>
 </ul>
 </section>
 <section aria-labelledby="commit">

@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.9 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.10 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>Use it with your agent: the guide of ikarita</title>
@@ -9,8 +9,8 @@
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.9">
-<script src="/site/site.js?v=0.1.0-alpha.9"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.10">
+<script src="/site/site.js?v=0.1.0-alpha.10"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -70,7 +70,7 @@
 <p>It writes <code>~/.claude/skills/ikarita/SKILL.md</code> when you have <code>~/.claude</code>, and <code>~/.agents/skills/ikarita/SKILL.md</code> when you have <code>~/.agents</code>, which other agent tools read. It never writes over a skill that ikarita did not write, and it prints where it wrote. After an update of ikarita, the next <code>ikarita map</code> updates the skill. It does nothing in CI, with <code>ikarita map --no-skill</code>, or when <code>IKARITA_NO_SKILL=1</code> is set.</p>
 <p>To install it again, or in the folder of another agent tool, run <code>ikarita skill</code> or <code>ikarita skill --dir &lt;folder&gt;</code>.</p>
 <p>An agent with no skill can still read the map: tell it to start at <code>docs/ikarita/README.md</code>.</p>
-<p>Each <code>ikarita map</code> also writes a short block of rules into <code>AGENTS.md</code> in the repository, which most agent tools read: read the map before a change, and write the description of each changed part that has none. It writes the block into <code>CLAUDE.md</code> too, only when that file exists and does not import <code>AGENTS.md</code>. It never changes a line outside the block. It does nothing in CI, with <code>ikarita map <span class="nw">--no-agents</span></code>, or when <code>IKARITA_NO_AGENTS=1</code> is set.</p>
+<p>Each <code>ikarita map</code> also writes a short block of rules into <code>AGENTS.md</code> in the repository, which most agent tools read: read the map before a change, and, after a description template, write the description of each changed file that has none, in the template. Before a template, the block tells agents to add no description comments. It writes the block into <code>CLAUDE.md</code> too, only when that file exists and does not import <code>AGENTS.md</code>. It never changes a line outside the block. It does nothing in CI, with <code>ikarita map <span class="nw">--no-agents</span></code>, or when <code>IKARITA_NO_AGENTS=1</code> is set.</p>
 </section>
 <section aria-labelledby="before">
 <h2 id="before"><a href="#before">Ask before a change</a></h2>
@@ -87,8 +87,10 @@
 </section>
 <section aria-labelledby="describe">
 <h2 id="describe"><a href="#describe">Ask for the missing descriptions</a></h2>
-<p>The description of a part is its doc comment. An agent can write the missing ones in the code, and you review them as a normal change.</p>
-<div class="command ask"><code>Find the parts with no description in docs/ikarita/README.md. Read their code, and write a doc comment for each one.</code><button type="button" class="copy" data-copy="Find the parts with no description in docs/ikarita/README.md. Read their code, and write a doc comment for each one." hidden>Copy</button></div>
+<p>The description of a part is the comment at the top of its file. First choose how agents write it. In a terminal, run:</p>
+<div class="command"><code>ikarita template</code><button type="button" class="copy" data-copy="ikarita template" hidden>Copy</button></div>
+<p>The map opens on the file that the most parts use. Each template shows at the top of that real file: <code>Doc comment</code> (<code>/** @file … */</code>), <code>Plain comment</code> (<code>//</code> lines) or <code>Custom</code>, your own header with <code>{description}</code>. Save writes <code>ikarita.toml</code>; commit it. A Rust part keeps <code>//!</code> and a Go package keeps <code>// Package &lt;name&gt;</code>. In a TypeScript or JavaScript file, a comment right after the imports also counts, when an empty line comes after it or it has a tag such as <code>@file</code>. Then an agent writes the description of each file that it changes, and you review it as a normal change. To write the missing ones now, ask:</p>
+<div class="command ask"><code>Find the parts with no description in docs/ikarita/README.md. Read their code, and write a description for each one, as ikarita.toml says.</code><button type="button" class="copy" data-copy="Find the parts with no description in docs/ikarita/README.md. Read their code, and write a description for each one, as ikarita.toml says." hidden>Copy</button></div>
 </section>
 <section aria-labelledby="json">
 <h2 id="json"><a href="#json">Give it data</a></h2>
