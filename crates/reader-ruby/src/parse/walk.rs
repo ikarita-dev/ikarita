@@ -4,7 +4,7 @@
 //! `require` line, and the comments that fill a whole line. In a tree
 //! with an error, only the nodes before the first error count (D229).
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeSet, HashMap, HashSet};
 
 use tree_sitter::{Node, Tree};
 
@@ -33,6 +33,7 @@ struct Walk<'s> {
     scopes: Vec<Scope>,
     nestings: HashMap<Vec<String>, u32>,
     seen: HashSet<(String, u32)>,
+    defs: BTreeSet<String>,
 }
 
 /// The facts of a tree.
@@ -50,6 +51,7 @@ pub(super) fn facts_of(tree: &Tree, source: &str) -> RbFile {
         scopes: Vec::new(),
         nestings: HashMap::from([(Vec::new(), 0)]),
         seen: HashSet::new(),
+        defs: BTreeSet::new(),
     };
     let mut cursor = tree.walk();
     // The kinds of the nodes above the cursor: `Node::parent` searches from
@@ -114,6 +116,14 @@ impl<'s> Walk<'s> {
             }
             "call" => self.call(node),
             "comment" => self.comment(node),
+            "method" => {
+                if let Some(def) = super::model::def(node, self.source)
+                    && !self.full()
+                    && self.defs.insert(def.name.clone())
+                {
+                    self.file.defs.push(def);
+                }
+            }
             _ => {}
         }
         true
@@ -168,13 +178,18 @@ impl<'s> Walk<'s> {
         index
     }
 
-    fn reference(&mut self, name: String, node: Node<'_>) {
-        let nesting = self
-            .scopes
+    /// The nesting of a node: the innermost statement whose body holds
+    /// it.
+    fn nesting_of(&self, node: Node<'_>) -> u32 {
+        self.scopes
             .iter()
             .rev()
             .find(|scope| node.start_byte() >= scope.body)
-            .map_or(0, |scope| scope.nesting);
+            .map_or(0, |scope| scope.nesting)
+    }
+
+    fn reference(&mut self, name: String, node: Node<'_>) {
+        let nesting = self.nesting_of(node);
         if self.seen.contains(&(name.clone(), nesting)) {
             return;
         }
@@ -191,7 +206,11 @@ impl<'s> Walk<'s> {
 
     /// True when the file has its most references and requires.
     fn full(&mut self) -> bool {
-        let full = self.file.references.len() + self.file.requires.len() + self.file.env.len()
+        let full = self.file.references.len()
+            + self.file.requires.len()
+            + self.file.env.len()
+            + self.file.associations.len()
+            + self.file.defs.len()
             >= REFERENCES;
         self.file.over |= full;
         full
@@ -208,6 +227,15 @@ impl<'s> Walk<'s> {
             return;
         }
         if node.child_by_field_name("receiver").is_some() {
+            return;
+        }
+        let nesting = self.nesting_of(node);
+        if let Some(found) =
+            super::model::association(name, arguments, self.source, line_of(node), nesting)
+        {
+            if !self.full() {
+                self.file.associations.push(found);
+            }
             return;
         }
         let (kind, at) = match name {

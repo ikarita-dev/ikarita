@@ -245,3 +245,42 @@ fn a_local_address_has_its_port_and_the_variable_whose_default_it_is() {
         ]
     );
 }
+
+#[test]
+fn the_associations_and_the_defs_of_a_model() {
+    let file = code(
+        "module Shop\n  class Order < ApplicationRecord\n    belongs_to :customer\n    has_many :line_items, dependent: :destroy\n    has_one :invoice, class_name: \"Billing::Invoice\"\n    belongs_to :owner, polymorphic: true\n    has_many :tags, through: :taggings\n    has_many :notes, class_name: name\n    def total; end\n    def self.recent; end\n    def total; end\n  end\nend\n",
+    );
+    let found: Vec<(&str, &str, Option<&str>, bool, u32)> = file
+        .associations
+        .iter()
+        .map(|a| {
+            (
+                a.macro_name.as_str(),
+                a.name.as_str(),
+                a.class_name.as_deref(),
+                a.unknown,
+                a.line,
+            )
+        })
+        .collect();
+    assert_eq!(
+        found,
+        [
+            ("belongs_to", "customer", None, false, 3),
+            ("has_many", "line_items", None, false, 4),
+            ("has_one", "invoice", Some("Billing::Invoice"), false, 5),
+            ("belongs_to", "owner", None, true, 6),
+            ("has_many", "tags", None, false, 7),
+            ("has_many", "notes", None, true, 8),
+        ]
+    );
+    let nesting = &file.nestings[file.associations[0].nesting as usize];
+    assert_eq!(nesting, &["Shop::Order".to_owned(), "Shop".to_owned()]);
+    let defs: Vec<(&str, u32)> = file
+        .defs
+        .iter()
+        .map(|d| (d.name.as_str(), d.line))
+        .collect();
+    assert_eq!(defs, [("total", 9)]);
+}

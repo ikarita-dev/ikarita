@@ -8,13 +8,17 @@ use serde::{Deserialize, Serialize};
 use tree_sitter::{Node, Parser, Tree};
 
 mod doc;
+mod dsl;
 mod env;
 mod gemfile;
+mod model;
 mod walk;
 
 pub(crate) use doc::Doc;
+pub(crate) use dsl::{Arg, DslFile};
 pub(crate) use env::{EnvRead, LocalAddress};
 pub(crate) use gemfile::{Gem, Gemfile, Gemspec};
+pub(crate) use model::{Association, Def};
 
 /// The most references and requires of one file that count (27a).
 pub(crate) const REFERENCES: usize = 10_000;
@@ -82,6 +86,10 @@ pub(crate) struct RbFile {
     pub env: Vec<EnvRead>,
     /// The local addresses (27c, D441).
     pub locals: Vec<LocalAddress>,
+    /// The associations of a model (27e, D417).
+    pub associations: Vec<Association>,
+    /// The first line of each `def` name (27e, D415).
+    pub defs: Vec<Def>,
     /// True when the tree has an error: the file is read only in part
     /// (D229).
     pub partial: bool,
@@ -132,6 +140,17 @@ impl RbParser {
                 ..Gemfile::default()
             },
             |tree| gemfile::gemfile(&tree, source),
+        )
+    }
+
+    /// The calls of a file of calls as data (27e).
+    pub(crate) fn dsl(&mut self, source: &str) -> DslFile {
+        self.tree(source).map_or_else(
+            || DslFile {
+                partial: true,
+                ..DslFile::default()
+            },
+            |tree| dsl::dsl_of(&tree, source),
         )
     }
 

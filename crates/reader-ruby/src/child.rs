@@ -13,7 +13,7 @@ use std::path::{Path, PathBuf};
 use ikarita_model::{ParseChannel, ParseServer, ParseStop, ReaderError, Served, time_limit};
 use serde::{Deserialize, Serialize};
 
-use crate::parse::{Gemfile, Gemspec, RbFile, RbParser};
+use crate::parse::{DslFile, Gemfile, Gemspec, RbFile, RbParser};
 use crate::stack::STACK;
 use crate::tokens;
 
@@ -28,6 +28,8 @@ pub(crate) enum Kind {
     Gemspec,
     /// `config/database.yml`: its adapters (27c).
     Database,
+    /// A file of calls as data: the routes and the inflections (27e).
+    Dsl,
 }
 
 /// One request: one file.
@@ -56,6 +58,8 @@ pub(crate) enum Read {
     Gemspec(Box<Gemspec>),
     /// Each distinct `adapter:` of a `config/database.yml`.
     Adapters(Vec<String>),
+    /// The calls of a file of calls as data (27e).
+    Dsl(Box<DslFile>),
 }
 
 /// Why a request has no reply: the error of the reader.
@@ -229,6 +233,7 @@ impl RbServer {
             },
             Kind::Gemfile => Read::Gemfile(Box::new(parser.gemfile(source))),
             Kind::Gemspec => Read::Gemspec(Box::new(parser.gemspec(source))),
+            Kind::Dsl => Read::Dsl(Box::new(parser.dsl(source))),
             Kind::Database => Read::Refused,
         };
         (Ok(read), count)

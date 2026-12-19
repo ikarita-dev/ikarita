@@ -8,13 +8,16 @@ use ikarita_model::{
     Fact, FactKind, FactName, Facts, NotLookedFor, Place, ReaderError, UsesFact, UsesTarget,
 };
 
-use crate::child::RbFiles;
+use crate::associations;
+use crate::child::{Kind, RbFiles, Read};
 use crate::entries::{self, ANCESTORS, IN_CODE, NOT_HELD, OVER_FILES, UNREADABLE, entry};
+use crate::entry_points;
 use crate::index::{Index, roots};
+use crate::inflect::{self, Inflections};
 use crate::keep::{Plan, by_folder};
 use crate::kinds::{RUBY_APP, RUBY_FILE};
 use crate::parts::{name, parts};
-use crate::paths::{folders_below, is_rb};
+use crate::paths::{folders_below, in_folder, is_rb};
 use crate::rails::is_app_base;
 use crate::run::Run;
 use crate::word::{is_gem, is_rails};
@@ -53,6 +56,34 @@ fn uses(lowest: Lowest, fact: FactKind) -> Result<Vec<UsesFact>, ReaderError> {
         .collect()
 }
 
+/// The inflection rules of each App: the defaults, and the calls of
+/// `config/initializers/inflections.rb` of a Rails app (27e).
+fn inflections(
+    repo: &[String],
+    run: &Run,
+    files: &mut RbFiles,
+    list: &mut Vec<NotLookedFor>,
+) -> Result<Vec<Inflections>, ReaderError> {
+    let mut all = Vec::with_capacity(run.apps.list.len());
+    for (at, app) in run.apps.list.iter().enumerate() {
+        let path = in_folder(&app.folder, "config/initializers/inflections.rb");
+        let rails = is_rails(run.words[at].word);
+        if !rails || repo.binary_search(&path).is_err() {
+            all.push(Inflections::default());
+            continue;
+        }
+        match files.read(&path, Kind::Dsl)? {
+            Read::Dsl(file) => {
+                let (rules, entries) = inflect::read(&path, file);
+                list.extend(entries);
+                all.push(rules);
+            }
+            _ => all.push(Inflections::default()),
+        }
+    }
+    Ok(all)
+}
+
 /// The facts of a run.
 pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<Facts, ReaderError> {
     let mut list: Vec<NotLookedFor> = Vec::new();
@@ -88,6 +119,7 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<F
         }
         own.push(index);
     }
+    let rules = inflections(repo, run, files, &mut list)?;
     let mut constants = Lowest::new();
     let mut bases: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
     let mut imports = Lowest::new();
@@ -96,11 +128,19 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<F
         for dep in &run.deps[at] {
             index.extend(&own[dep.to]);
         }
+        let rails = is_rails(run.words[at].word);
         for path in mine {
             list.extend(entries::of_file(path, files.reply(path)));
             let Some(file) = files.code(path) else {
                 continue;
             };
+            if rails && associations::is_model(&run.apps.list[at].folder, path) {
+                for line in associations::lines(file, &index, &rules[at]) {
+                    if kept.contains(line.to) {
+                        add(&mut constants, path, line.to, line.line, Some(&line.name));
+                    }
+                }
+            }
             for reference in &file.references {
                 let nesting = &file.nestings[reference.nesting as usize];
                 if let Some(to) = index.resolve(&reference.name, nesting)
@@ -159,6 +199,14 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<F
         }
     }
     let mut parts = parts(repo, run, &by_app, &roots, files)?;
+    let context = entry_points::Context {
+        repo,
+        run,
+        kept: &kept,
+        own: &own,
+        rules: &rules,
+    };
+    list.extend(entry_points::add(&context, files, &mut parts)?);
     for part in &mut parts {
         let found = part.own_files.first().and_then(|path| bases.get(path));
         if part.kind.as_str() == RUBY_FILE.value

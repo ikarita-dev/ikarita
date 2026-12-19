@@ -32,6 +32,8 @@ None.
 
 - [module `ikarita-reader-ruby::parse::walk`](walk.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/parse/walk.rs:11`](../../../../../crates/reader-ruby/src/parse/walk.rs#L11)
 
+Indirect: 1 more part, through the parts above.
+
 ## Neighbours
 
 ```mermaid
