@@ -3,7 +3,7 @@ type: Readme
 title: ikarita
 description: "ikarita: the map of your code. A command-line tool that writes an always-current map of the Rust, Go, TypeScript and JavaScript code of one repository into the repository, and checks in CI that the map is current. Alpha."
 tags: [ikarita, readme]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T09:16:41+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T09:34:26+09:00" }
 ---
 
 # ikarita
@@ -20,41 +20,36 @@ always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.10`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.11`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.9`:
+New since `0.1.0-alpha.10`, for Rust code:
 
-- **Description templates.** You now choose how agents write the
-  description at the top of a file. Run `ikarita template` in a
-  terminal: each template shows at the top of a real file of your code,
-  and Save writes `ikarita.toml` at the root. Commit it. An agent or a
-  script runs `ikarita template doc`, `ikarita template plain` or
-  `ikarita template custom --text '<text>'`. A Rust part keeps `//!` and
-  a Go package keeps `// Package <name>`. See "Descriptions are part of
-  the work".
-- **Before a template, nothing fails.** `ikarita map`, the hook and
-  `ikarita check` only count the parts with no description and name
-  `ikarita template`. The block of `AGENTS.md` and the skill tell agents
-  to add no description comments. After a template, each line names the
-  file, agents write the description in the template, and CI fails on a
-  changed part with no description.
-- In a terminal, `ikarita open` and `ikarita template` serve the page
-  from a small server on `127.0.0.1` and wait. Stop it with Ctrl+C. The
-  page can then save your template and show the top of a file. With
-  `--json`, or with no terminal, `open` writes one file as before, so an
-  agent never waits.
-- In TypeScript and JavaScript, the first comment right after the
-  imports can now be the description of the file. This is so when the
-  file has no comment before its code, and an empty line or nothing
-  comes after the comment, or the comment has a tag of a file such as
-  `@file`. A section divider, for example `// ── Clients ──`, is never
-  the description.
-- The last line of `ikarita map` names `.github/workflows/ikarita.yml`
-  also when only its version line changed.
+- **A binding name in a Rust constant gives the line to its database.**
+  `const DB_BINDING: &str = "DB";` with `env.d1(DB_BINDING)` now gives
+  the line to the D1 database that the Wrangler file binds to `DB`, as
+  `env.d1("DB")` does. A `static`, a `use` of the constant and a
+  constant of another crate of the repository also count. A re-export
+  does not count; the first page of the map names such a binding name.
+- **A Wrangler file belongs to the Worker that its `main` names.** For
+  example, a root `wrangler.jsonc` with
+  `main = "crates/app-worker/build/index.js"` gives its databases to the
+  crate `app-worker`. A library of another Worker no longer gets a line
+  to them. A Wrangler file with no `main` uses the folder rule as
+  before.
+- **The routes of `worker::Router`.** Each route in one chain from
+  `Router::new` or `Router::with_data` is now an entry point, for
+  example `GET /api/items`. It is on the card of the module of its
+  handler, so the line from a website that calls the route reaches that
+  module. The first page of the map names the routes that are not in
+  one chain.
+- **The programs of a crate with a library.** `src/main.rs` and each
+  file in `src/bin/` is now a part `binary-<name>` inside the crate,
+  with its page `binary-<name>.md`. So `main.rs` gets its lines to the
+  modules of the library of the same crate.
 
 ikarita reads Rust, Go, TypeScript and JavaScript, Wrangler files and
 `vercel.json`, on any host: the catalog has 63 services and database
@@ -78,7 +73,7 @@ ikarita runs on macOS and Linux, on arm64 and x86-64. Windows is not
 supported yet.
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.10
+cargo install ikarita --locked --version 0.1.0-alpha.11
 ```
 
 ikarita needs git 2.31 or later. To read Rust code it also needs `cargo`,
@@ -417,7 +412,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.10+source`). The first release
+with `+source` (for example `0.1.0-alpha.11+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that
