@@ -4,7 +4,7 @@ title: "ikarita spec 27d — the Ruby reader: examples, tests, data, order of wo
 description: "The made-up example repositories of release A of the Ruby reader (a Rails app, a plain gem, a Rails engine in the same repository, a Sinatra app, loose scripts and a Homebrew formula, a Go command line beside a Rails app, descriptions, constants, errors, services), the tests of the same kinds as the other readers, the change of the map data and of the committed map, the order of work, the size and the speed goal. The fourth of five files on the Ruby reader."
 tags: [ikarita, spec, ruby, issue-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T14:39:46+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T21:30:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-19T12:58:00+09:00" }
 ---
 
@@ -256,6 +256,16 @@ variables with a name that is not a fixed text`).
   takes 0.64 s. The first build took 1.35 s: the walk asked tree-sitter
   for the parent of each node, and tree-sitter finds it from the root.
   The walk now keeps the kinds of the parents in a stack.
+- **Measured in release B** (27e): the speed test also makes
+  `config/routes.rb` with a namespace and a resource with a member route
+  for each controller (2 997 routes), two views for each controller and
+  a `belongs_to` in each model. `ikarita map` of the release build takes
+  about 0.86 s on a loaded computer (0.73 s to 1.02 s; the same tree
+  without routes and views: 0.73 s to 0.82 s on the same computer).
+- **The page in release B**: 345 bytes more (170 821 to 171 166 in the
+  mode `local`): the word of an association, and a break only after a
+  `/` in a route and a place (D444). The example
+  `ruby-rails-routes` (made-up names) shows each form of 27e.
 
 # Decisions covered
 
