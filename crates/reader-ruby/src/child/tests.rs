@@ -33,12 +33,12 @@ fn a_minified_or_generated_file_is_marked() {
 #[test]
 fn a_bad_request_or_a_missing_file_gives_an_error() {
     let mut server = RbServer::new("/nonexistent-folder-of-ikarita".into());
-    let served = server.serve(br#"{"path":"a.rb","kind":"Code"}"#);
-    let reply: Result<Read, super::Failure> =
+    let served = server.serve(br#"{"files":[["a.rb","Code"]]}"#);
+    let reply: Result<Vec<Read>, super::Failure> =
         serde_json::from_slice(&served.reply).expect("a reply");
     assert!(matches!(reply, Err(super::Failure::ReadFailed { .. })));
     let served = server.serve(b"not json");
-    let reply: Result<Read, super::Failure> =
+    let reply: Result<Vec<Read>, super::Failure> =
         serde_json::from_slice(&served.reply).expect("a reply");
     assert!(matches!(reply, Err(super::Failure::Internal { .. })));
 }

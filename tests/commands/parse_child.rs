@@ -108,6 +108,44 @@ fn a_go_file_whose_child_stops_is_refused_and_its_package_goes_on() {
 }
 
 #[test]
+fn a_ruby_file_whose_child_stops_in_a_request_of_many_files_costs_only_itself() {
+    // The files of the models go to the child in one request (D490): the
+    // request stops, each of its files is sent alone, and only the bad
+    // file is refused.
+    let repo = TestRepo::new();
+    repo.write(
+        "Gemfile",
+        "source \"https://rubygems.org\"\ngem \"rails\"\n",
+    );
+    repo.write(
+        "config/application.rb",
+        "module Shop\n  class Application < Rails::Application\n  end\nend\n",
+    );
+    for name in ["a", "bad", "c", "d"] {
+        repo.write(
+            &format!("app/models/{name}.rb"),
+            &format!(
+                "# The model {name}.\nclass {} < ApplicationRecord\nend\n",
+                name.to_uppercase()
+            ),
+        );
+    }
+    repo.commit_all();
+    let readme = map_with_test(&repo, r#"abort:"app/models/bad.rb""#);
+    assert_eq!(
+        entry_lines(&readme, REFUSED),
+        ["- [`app/models/bad.rb`](../../app/models/bad.rb)"],
+        "{readme}"
+    );
+    for name in ["a", "c", "d"] {
+        let page = repo.read(&format!(
+            "docs/ikarita/ruby-app/@root/app/models/{name}~2erb.md"
+        ));
+        assert!(page.contains(&format!("The model {name}.")), "{page}");
+    }
+}
+
+#[test]
 fn a_rust_file_over_the_budget_of_paths_has_its_entry() {
     let repo = TestRepo::new();
     repo.write(

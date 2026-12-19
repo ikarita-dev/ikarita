@@ -55,6 +55,10 @@ pub(crate) fn run(repo: &[String], files: &mut RbFiles) -> Result<Run, ReaderErr
             .filter(|(_, code)| code.plan == Plan::Kept)
             .map(|(path, _)| path.clone())
             .collect();
+        // The kept files go to the parse child many in each request, in
+        // the order of the queue (D490); a file that a `require` brings
+        // back is read alone below.
+        files.read_all(&kept, Kind::Code)?;
         let mut queue = kept.clone();
         let mut requires = Vec::new();
         while let Some(path) = queue.pop_first() {

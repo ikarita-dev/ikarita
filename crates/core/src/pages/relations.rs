@@ -2,12 +2,14 @@
 //! items (09c): "Entry points and pages", "Uses", "Used by" and
 //! "Neighbours".
 
+use std::collections::HashMap;
+
 use ikarita_model::{Found, Part, StableName};
 
 use super::mermaid::{Class, NEIGHBOUR_LIMIT, PictureBox, picture, too_many_neighbours};
 use super::readme::count;
-use super::text::{code_link, code_span};
-use super::words::{interface_word, relation_fact_word};
+use super::text::{code_link, code_prefix};
+use super::words::relation_fact_word;
 use super::{Blocks, Pages};
 use crate::levels::LevelLine;
 use crate::neighbours::Neighbour;
@@ -29,41 +31,36 @@ pub(crate) fn entry_points(pages: &Pages, part: &Part, path: &str) -> Vec<String
         owners.extend(inside.iter().copied().filter(|p| pages.has_items(&p.name)));
         at += 1;
     }
-    let mut points: Vec<_> = owners
+    let mut items: Vec<usize> = owners
         .iter()
-        .flat_map(|owner| owner.entry_points.iter().map(move |item| (item, *owner)))
+        .flat_map(|owner| pages.items.of(&owner.name).iter().copied())
         .collect();
-    points.sort_by(|(a, x), (b, y)| a.cmp(b).then_with(|| x.name.cmp(&y.name)));
-    let mut templates: Vec<_> = owners
+    items.sort_unstable();
+    // The link to each part and the start of the code links are the same
+    // for each item of this page.
+    let mut links: HashMap<&StableName, String> = HashMap::new();
+    let prefix = code_prefix(path);
+    let mut lines: Vec<String> = items
         .iter()
-        .flat_map(|owner| owner.pages.iter().map(move |item| (item, *owner)))
-        .collect();
-    templates.sort_by(|(a, x), (b, y)| a.cmp(b).then_with(|| x.name.cmp(&y.name)));
-    let item = |word: &str, label: &str, owner: &Part, place| {
-        let mut line = format!("- {word} {}", code_span(label));
-        if owner.name != part.name {
-            line.push_str(" · ");
-            line.push_str(&pages.part_link(path, owner));
-        }
-        line.push_str(" · ");
-        line.push_str(&code_link(path, place));
-        line
-    };
-    let mut lines: Vec<String> = points
-        .iter()
-        .map(|(point, owner)| {
-            item(
-                interface_word(point.interface),
-                &point.label,
-                owner,
-                &point.place,
-            )
+        .map(|at| {
+            let item = &pages.items.list[*at];
+            let mut line = item.head.clone();
+            if item.owner.name != part.name {
+                line.push_str(" · ");
+                line.push_str(
+                    links
+                        .entry(&item.owner.name)
+                        .or_insert_with(|| pages.part_link(path, item.owner)),
+                );
+            }
+            line.push_str(" · [");
+            line.push_str(&item.text);
+            line.push_str("](");
+            line.push_str(&prefix);
+            line.push_str(&item.target);
+            line.push(')');
+            line
         })
-        .chain(
-            templates
-                .iter()
-                .map(|(page, owner)| item("Page", &page.label, owner, &page.place)),
-        )
         .collect();
     if lines.is_empty() {
         lines.push("None.".to_owned());

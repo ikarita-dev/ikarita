@@ -3,6 +3,7 @@
 //! The core writes no file: it gives each file as a path and bytes.
 
 mod index;
+mod items;
 mod levels;
 mod mermaid;
 mod names;
@@ -20,6 +21,7 @@ use ikarita_model::{Map, NAME, Part, Relation, StableName};
 use crate::levels::{Level, levels};
 use crate::neighbours::{Neighbours, of_level};
 use index::LevelIndex;
+use items::Items;
 use names::PagePaths;
 
 /// The version of the format of the pages, `x-<name>-format` (D113). It
@@ -115,6 +117,8 @@ pub(crate) struct Pages<'a> {
     /// The number of the level of each open part.
     inside: HashMap<StableName, usize>,
     neighbours: HashMap<StableName, Neighbours>,
+    /// The items of "Entry points and pages", made one time.
+    items: Items<'a>,
 }
 
 impl<'a> Pages<'a> {
@@ -178,6 +182,7 @@ impl<'a> Pages<'a> {
             level_of,
             inside,
             neighbours,
+            items: Items::new(map),
         }
     }
 

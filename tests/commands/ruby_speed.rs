@@ -97,4 +97,8 @@ fn a_thousand_ruby_files_have_their_map_in_time() {
     assert_eq!(routes, 333 * 9, "each route is an entry point");
     let views = ran.stdout.matches("\"rails-view\"").count();
     assert_eq!(views, 333 * 2, "each view is a page");
+    // 334 models; the class of the last one names a controller file,
+    // whose constant is `Item2Controller`.
+    let associations = ran.stdout.matches("\"belongs_to :item").count();
+    assert_eq!(associations, 333, "each association is a line");
 }
