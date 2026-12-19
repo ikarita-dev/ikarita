@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T19:03:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T20:21:09+09:00" }
 ---
 
 ## Question
@@ -228,7 +228,15 @@ repository with `.vue`, `.svelte` or `.astro` files changes at the
 upgrade, on purpose. The README says what is new.
 
 The release `0.1.0-alpha.13` (Ruby release A: the Ruby reader, `27a` to
-`27d`, D400 to D413 and D423 to D443) is prepared. It is the second
+`27d`, D400 to D413 and D423 to D443) was followed on 2026-12-19 (run
+50479241103), with the tag on 545a60ec (run 50474590058 of `ci`). The
+job `crates` stopped first, as planned, because crates.io did not have
+`ikarita-reader-ruby`; nothing was published then. The script published
+`ikarita-model` and `ikarita-reader-ruby` by hand from a clean checkout
+of the tag, and the second run of the job published the other eleven
+crates; the owner approved the environment `release` two times. After the
+release, `ikarita-reader-ruby` got its trusted publisher (`ikarita-dev/ikarita`,
+`release.yml`, environment `release`), the same as `ikarita-reader-js`. It is the second
 release with a new crate, `ikarita-reader-ruby`, so it uses the steps of
 "A new crate" of [16b](/spec/16b-tests-release.md): the list of
 `.github/release/publish-new-crates.sh` is
