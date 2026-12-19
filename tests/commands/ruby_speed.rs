@@ -40,7 +40,9 @@ fn ruby_file(n: usize) -> (String, String) {
         _ => (
             format!("Item{n}"),
             format!("item{n}"),
-            format!("    BASE = \"https://api.area{area}.dev\"\n    def fetch = Net::HTTP.get(URI(\"#{{BASE}}/items/{n}\"))\n"),
+            format!(
+                "    BASE = \"https://api.area{area}.dev\"\n    def fetch = Net::HTTP.get(URI(\"#{{BASE}}/items/{n}\"))\n"
+            ),
         ),
     };
     let text = format!(

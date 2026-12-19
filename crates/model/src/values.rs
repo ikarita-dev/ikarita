@@ -170,8 +170,7 @@ machine_values! {
         Route = "route",
         /// The job class of a Ruby schedule (27e, D418).
         Class = "class",
-        /// The command of a Ruby schedule: Solid Queue `command`, a
-        /// whenever `runner`, `rake` or `command` (27e, D418).
+        /// The command of a Ruby schedule (27e, D418).
         Command = "command",
         Environment = "environment",
         Producer = "producer",
