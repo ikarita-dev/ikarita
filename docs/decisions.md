@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T22:38:33+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-20T00:42:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -447,6 +447,7 @@ verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 | D480 | 2026-12-19 | **The browser code that the core joins into a Rails app counts as a website for the calls of 22c,** and the case 3 of the servers takes the word `Rails app`, so a `fetch("/orders")` of a Stimulus controller gets the dashed line to the controller file of the route (22c, 27e, D421). Asked during the build of release C; decided by the lead while the owner slept; the owner has not confirmed it. |
 | D481 | 2026-12-19 | **In Ruby, the default of a parameter (`def list(url = "https://…")`, `url: "https://…"`) is a binding of the address rule;** a constant is a binding of the whole file, a local variable or a parameter only of its method (22a, 27e). Asked during the build of release C; decided by the lead while the owner slept; the owner has not confirmed it. |
 | D482 | 2026-12-19 | **The method of a call breaks a tie of 22c:** when the routes that match a path call have two or more owners, a call with a literal method (`fetch(url, { method: "POST" })`, `axios.post`, or `GET` with no options or no `method`) keeps only the routes of that method and the routes `ANY`; with exactly one owner left, the call gets its line. A method that is not a literal keeps the rule before. Reason: in the real test, `GET /history` and `POST /history` went to two controllers, and the `fetch` with `POST` got no line (22c, 27e). Asked by the lead after the real test of release C; decided by the lead while the owner slept; the owner has not confirmed it. |
+| D490 | 2026-12-20 | **The Ruby reader sends many files in one request to its parse child, as the Go reader does: at most 64 files and at most 250 000 bytes of files together; a larger file is alone.** The count of tokens gives at most 2 tokens for each byte, so a request adds at most 500 000 tokens to the work of a child, as one file at the limit of tokens: the child still ends after its 1 000 000 tokens, and it parses one file at a time. The time limit is 60 seconds for each file in the request. When a request of many files stops its child, the reader sends each file again alone, so a hostile file costs only itself (03e "When a child stops", D163). The map is the same byte for byte; the 1 000 files of the speed test take 20 requests in place of 1 000, and on a busy computer `ikarita map` takes about 37 % less time (27a, 27d). Decided by the lead while the owner slept; the owner has not confirmed it. |
 
 # Notes
 

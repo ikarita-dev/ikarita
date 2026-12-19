@@ -38,7 +38,7 @@ Indirect: 9 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-ruby::child`](child.md) · approximate · path in the code · [`crates/reader-ruby/src/child.rs:217`](../../../../crates/reader-ruby/src/child.rs#L217)
+- [module `ikarita-reader-ruby::child`](child.md) · approximate · path in the code · [`crates/reader-ruby/src/child.rs:136`](../../../../crates/reader-ruby/src/child.rs#L136)
 - [module `ikarita-reader-ruby::facts`](facts.md) · approximate · path in the code · [`crates/reader-ruby/src/facts.rs:288`](../../../../crates/reader-ruby/src/facts.rs#L288)
 
 Indirect: 14 more parts, through the parts above.

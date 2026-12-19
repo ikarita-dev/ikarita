@@ -1,16 +1,16 @@
 //! The parse of the reader in its parse child (27a, "The limits"; 03e;
-//! D163). One request is one file: a code file, a `Gemfile` or a
-//! `.gemspec`. The reply says that a limit refuses the file, that it is
-//! minified, or gives its facts. The reader sends the requests to the
-//! parse child of the runner, or with no child serves them itself, with
-//! the same code. A child that stops on a file loses only that file: it
-//! is refused.
+//! D163, D490). One request holds one or more files: code files, a
+//! `Gemfile`, a `.gemspec`. The reply gives, for each file, that a limit
+//! refuses it, that it is minified, or its facts. The reader sends the
+//! requests to the parse child of the runner, or with no child serves
+//! them itself, with the same code. When a child stops on a request, the
+//! reader sends each of its files alone: a file that stops a child alone
+//! is refused, and costs only itself.
 
-use std::collections::HashMap;
 use std::io::Read as _;
 use std::path::{Path, PathBuf};
 
-use ikarita_model::{ParseChannel, ParseServer, ParseStop, ReaderError, Served, time_limit};
+use ikarita_model::{ParseServer, ReaderError, Served};
 use serde::{Deserialize, Serialize};
 
 use crate::parse::{DslFile, Gemfile, Gemspec, RbFile, RbParser};
@@ -34,11 +34,10 @@ pub(crate) enum Kind {
     Yaml,
 }
 
-/// One request: one file.
+/// One request: its files, in order, each with what it asks for.
 #[derive(Debug, Serialize, Deserialize)]
 struct Request {
-    path: String,
-    kind: Kind,
+    files: Vec<(String, Kind)>,
 }
 
 /// What the parse gives for one file.
@@ -83,102 +82,6 @@ impl From<Failure> for ReaderError {
     }
 }
 
-/// The parse of the files of one run of the reader; each file one time.
-pub(crate) struct RbFiles {
-    channel: Option<Box<dyn ParseChannel>>,
-    here: RbServer,
-    /// The texts of the files of a unit test, in place of the disk.
-    memory: Option<HashMap<String, Vec<u8>>>,
-    done: HashMap<(String, Kind), Read>,
-}
-
-impl RbFiles {
-    pub(crate) fn new(root: PathBuf, channel: Option<Box<dyn ParseChannel>>) -> Self {
-        RbFiles {
-            channel,
-            here: RbServer::new(root),
-            memory: None,
-            done: HashMap::new(),
-        }
-    }
-
-    /// The files of a unit test: the texts in memory, parsed here.
-    #[cfg(test)]
-    pub(crate) fn in_memory(files: &[(&str, &str)]) -> Self {
-        let mut this = RbFiles::new(PathBuf::from("."), None);
-        this.memory = Some(
-            files
-                .iter()
-                .map(|(path, text)| ((*path).to_owned(), text.as_bytes().to_vec()))
-                .collect(),
-        );
-        this
-    }
-
-    /// The facts of one file, parsed once. A child that stops on it
-    /// refuses it (D163).
-    ///
-    /// # Errors
-    ///
-    /// `ReadFailed` when the file cannot be read; `Internal` when a child
-    /// fails.
-    pub(crate) fn read(&mut self, path: &str, kind: Kind) -> Result<&Read, ReaderError> {
-        let key = (path.to_owned(), kind);
-        if !self.done.contains_key(&key) {
-            let read = self.parse(path, kind)?;
-            self.done.insert(key.clone(), read);
-        }
-        Ok(&self.done[&key])
-    }
-
-    /// The facts of a code file that is already parsed.
-    pub(crate) fn code(&self, path: &str) -> Option<&RbFile> {
-        match self.done.get(&(path.to_owned(), Kind::Code)) {
-            Some(Read::Code { file, .. }) => Some(file),
-            _ => None,
-        }
-    }
-
-    /// The reply of a code file that is already parsed.
-    pub(crate) fn reply(&self, path: &str) -> Option<&Read> {
-        self.done.get(&(path.to_owned(), Kind::Code))
-    }
-
-    fn parse(&mut self, path: &str, kind: Kind) -> Result<Read, ReaderError> {
-        if let Some(memory) = &self.memory {
-            let bytes = memory.get(path).cloned().unwrap_or_default();
-            return self.here.content(kind, &bytes).0.map_err(ReaderError::from);
-        }
-        let request = serde_json::to_vec(&Request {
-            path: path.to_owned(),
-            kind,
-        })
-        .map_err(internal)?;
-        let reply = match &mut self.channel {
-            None => self.here.serve(&request).reply,
-            Some(channel) => match channel.ask(&request, time_limit(1)) {
-                Ok(reply) => reply,
-                Err(ParseStop::Stopped) => return Ok(Read::Refused),
-                Err(ParseStop::Failed { message }) => {
-                    return Err(ReaderError::Internal { message });
-                }
-            },
-        };
-        let reply: Result<Read, Failure> = serde_json::from_slice(&reply).map_err(|error| {
-            internal(format!(
-                "the parse child of the Ruby reader gave a reply that is not valid: {error}"
-            ))
-        })?;
-        reply.map_err(ReaderError::from)
-    }
-}
-
-fn internal(error: impl ToString) -> ReaderError {
-    ReaderError::Internal {
-        message: error.to_string(),
-    }
-}
-
 /// The side of the reader in its parse child.
 pub(crate) struct RbServer {
     root: PathBuf,
@@ -188,6 +91,22 @@ pub(crate) struct RbServer {
 impl RbServer {
     pub(crate) fn new(root: PathBuf) -> Self {
         RbServer { root, parser: None }
+    }
+
+    /// The facts of the files of one request, in order, and their tokens;
+    /// the first file that cannot be read ends the request.
+    fn files(&mut self, files: &[(String, Kind)]) -> (Result<Vec<Read>, Failure>, usize) {
+        let mut reads = Vec::with_capacity(files.len());
+        let mut work = 0_usize;
+        for (path, kind) in files {
+            let (read, tokens) = self.file(path, *kind);
+            work = work.saturating_add(tokens);
+            match read {
+                Ok(read) => reads.push(read),
+                Err(failure) => return (Err(failure), work),
+            }
+        }
+        (Ok(reads), work)
     }
 
     /// The facts of one file, and its tokens.
@@ -276,7 +195,7 @@ impl ParseServer for RbServer {
 
     fn serve(&mut self, request: &[u8]) -> Served {
         let (reply, work) = match serde_json::from_slice::<Request>(request) {
-            Ok(request) => self.file(&request.path, request.kind),
+            Ok(request) => self.files(&request.files),
             Err(error) => {
                 let message = format!("a request that is not valid: {error}");
                 (Err(Failure::Internal { message }), 0)
@@ -294,5 +213,15 @@ pub(crate) fn child_server() -> RbServer {
     RbServer::new(Path::new(".").to_owned())
 }
 
+mod batch;
+mod files;
+
+pub(crate) use batch::Bound;
+pub(crate) use files::RbFiles;
+
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+#[path = "child/batch_tests.rs"]
+mod batch_tests;

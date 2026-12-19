@@ -125,4 +125,8 @@ fn a_thousand_ruby_files_have_their_map_in_time() {
         ran.stdout.contains("web-address:area3.dev"),
         "a service calls its web address"
     );
+    // 334 models; the class of the last one names a controller file,
+    // whose constant is `Item2Controller`.
+    let associations = ran.stdout.matches("\"belongs_to :item").count();
+    assert_eq!(associations, 333, "each association is a line");
 }

@@ -38,7 +38,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 19 relations of parts inside · [`crates/reader-ruby/Cargo.toml:11`](../../../crates/reader-ruby/Cargo.toml#L11)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 20 relations of parts inside · [`crates/reader-ruby/Cargo.toml:11`](../../../crates/reader-ruby/Cargo.toml#L11)
 
 ## Used by
 
@@ -82,7 +82,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 4
 
-- [module `ikarita-reader-ruby::child`](ikarita-reader-ruby/child.md) · The parse of the reader in its parse child (27a, "The limits"; 03e; D163). · uses 6, used by 10
+- [module `ikarita-reader-ruby::child`](ikarita-reader-ruby/child.md) · The parse of the reader in its parse child (27a, "The limits"; 03e; D163, D490). · uses 6, used by 10
 - [module `ikarita-reader-ruby::services`](ikarita-reader-ruby/services.md) · The gems of the catalog as services and databases, Active Record and the environment variables (27c, "Gems as services and databases", "Variables"; D408 to D411). · uses 8, used by 2
 
 ### Row 5

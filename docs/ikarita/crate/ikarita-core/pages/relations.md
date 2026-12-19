@@ -24,13 +24,13 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`crates/core/src/pages/relations.rs:5`](../../../../../crates/core/src/pages/relations.rs#L5)
-- [module `ikarita-core::levels`](../levels.md) · approximate · `use` line · [`crates/core/src/pages/relations.rs:12`](../../../../../crates/core/src/pages/relations.rs#L12)
-- [module `ikarita-core::neighbours`](../neighbours.md) · approximate · `use` line · [`crates/core/src/pages/relations.rs:13`](../../../../../crates/core/src/pages/relations.rs#L13)
-- [module `ikarita-core::pages::mermaid`](mermaid.md) · approximate · `use` line, path in the code · [`crates/core/src/pages/relations.rs:7`](../../../../../crates/core/src/pages/relations.rs#L7)
-- [module `ikarita-core::pages::readme`](readme.md) · approximate · `use` line · [`crates/core/src/pages/relations.rs:8`](../../../../../crates/core/src/pages/relations.rs#L8)
-- [module `ikarita-core::pages::text`](text.md) · approximate · `use` line · [`crates/core/src/pages/relations.rs:9`](../../../../../crates/core/src/pages/relations.rs#L9)
-- [module `ikarita-core::pages::words`](words.md) · approximate · `use` line · [`crates/core/src/pages/relations.rs:10`](../../../../../crates/core/src/pages/relations.rs#L10)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`crates/core/src/pages/relations.rs:7`](../../../../../crates/core/src/pages/relations.rs#L7)
+- [module `ikarita-core::levels`](../levels.md) · approximate · `use` line · [`crates/core/src/pages/relations.rs:14`](../../../../../crates/core/src/pages/relations.rs#L14)
+- [module `ikarita-core::neighbours`](../neighbours.md) · approximate · `use` line · [`crates/core/src/pages/relations.rs:15`](../../../../../crates/core/src/pages/relations.rs#L15)
+- [module `ikarita-core::pages::mermaid`](mermaid.md) · approximate · `use` line, path in the code · [`crates/core/src/pages/relations.rs:9`](../../../../../crates/core/src/pages/relations.rs#L9)
+- [module `ikarita-core::pages::readme`](readme.md) · approximate · `use` line · [`crates/core/src/pages/relations.rs:10`](../../../../../crates/core/src/pages/relations.rs#L10)
+- [module `ikarita-core::pages::text`](text.md) · approximate · `use` line · [`crates/core/src/pages/relations.rs:11`](../../../../../crates/core/src/pages/relations.rs#L11)
+- [module `ikarita-core::pages::words`](words.md) · approximate · `use` line · [`crates/core/src/pages/relations.rs:12`](../../../../../crates/core/src/pages/relations.rs#L12)
 
 Indirect: 4 more parts, through the parts above.
 

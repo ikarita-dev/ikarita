@@ -35,7 +35,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-ruby::child`](child.md) · approximate · path in the code · [`crates/reader-ruby/src/child.rs:67`](../../../../crates/reader-ruby/src/child.rs#L67)
+- [module `ikarita-reader-ruby::child`](child.md) · approximate · path in the code · [`crates/reader-ruby/src/child.rs:66`](../../../../crates/reader-ruby/src/child.rs#L66)
 - [module `ikarita-reader-ruby::jobs`](jobs.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/jobs.rs:22`](../../../../crates/reader-ruby/src/jobs.rs#L22)
 
 Indirect: 15 more parts, through the parts above.

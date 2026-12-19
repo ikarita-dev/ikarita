@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-20
+
+- The speed test of 1 000 Ruby files failed on the CI job of macOS Intel after release B (the map took 48 s; the debug guard is 30 s), on the branch `fix/ruby-speed`. Two causes. First, each page of a part made again the text of each entry point and page of the parts inside it: the 2 997 routes and 666 views of the test are on up to six pages each, and the pages took 2.6 times longer in the debug build. The text of each item is now made one time for the map, and each page adds only its links; the pages are the same byte for byte. Second, the Ruby reader sent one request to its parse child for each file, and on a busy runner each round trip waits for a processor. The reader now sends up to 64 files and 250 000 bytes in one request, and a request that stops its child goes again one file at a time (D490). With 14 busy processes on 10 cores, `ikarita map` of the test takes 1.20 s in place of 1.90 s (debug build). The speed test also counts the association lines.
+
 ## 2026-12-19
 
 - After the lead review of Ruby release C, on `feat/ruby-c`: the method of a call breaks a tie of 22c (D482). The JavaScript reader keeps the literal method of each path call; when two or more owners have a matching route, only the routes of that method (or `ANY`) count. In the real test, a `fetch("/history", { method: "POST" })` now gets its line to the controller of `POST /history`.
