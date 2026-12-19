@@ -4,7 +4,7 @@ title: "ikarita spec 27a — the Ruby reader: files, Apps, words, parser and lim
 description: "How the Ruby reader of issue 8 finds its files and its Apps (a gem, a Rails app, a Rails engine, a Rack app, a Ruby program), gives their word, outputs and tags, which files it reads as data (Gemfile, gemspec, config/application.rb, config.ru, config/database.yml), its parser tree-sitter-ruby, its limits, its speed and its entries. The first of five files on the Ruby reader; accepted by the owner on 2026-12-19."
 tags: [ikarita, spec, ruby, issue-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T17:38:28+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-20T00:34:15+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-19T12:58:00+09:00" }
 ---
 
@@ -254,8 +254,20 @@ The limits of 19a apply, with Ruby words:
 | `config/database.yml` | 10 000 000 bytes | not read; the entry of a file that cannot be read |
 | Kept code files of the repository | 20 000, in byte order | the entry `code files over the limit of the map` |
 
-The reader parses in **the parse child** (03e), one request for each file,
-and walks the tree with a cursor, not by recursion. A file that is not
+The reader parses in **the parse child** (03e), and walks the tree with
+a cursor, not by recursion. One request holds up to **64 files** and up
+to **250 000 bytes** of files together; a larger file is alone in its
+request (D490). The kept code files go in their order, so the 1 000
+files of the speed test take 20 requests, not 1 000. The bound keeps the
+rules of the child: the count of tokens gives at most 2 tokens for each
+byte, so one request adds at most 500 000 tokens to the work of a child,
+no more than one file at the limit of tokens; the child still ends after
+the reply in which its work reaches 1 000 000 tokens, and it parses one
+file at a time. The time limit is 60 seconds for each file in the
+request. When a request of many files stops its child, the reader sends
+each of its files again alone: a file that stops a child alone is a file
+that a limit refuses, and the other files give the same facts (D163).
+The facts and the map are the same as with one file in each request. A file that is not
 UTF-8 gives no fact. A path with more `..` than folders has no result.
 
 # The speed

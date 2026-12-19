@@ -11,6 +11,10 @@ fn a_code_span() {
     assert_eq!(code_span(" x"), "`  x `");
     assert_eq!(code_span("a\tb\u{7f}"), "`a\u{fffd}b\u{fffd}`");
     assert_eq!(code_span("::new:: *x* $y$ #12"), "`::new:: *x* $y$ #12`");
+    assert_eq!(code_span("x "), "` x  `");
+    assert_eq!(code_span("   "), "`   `");
+    assert_eq!(code_span("a\nb"), "`a\u{fffd}b`");
+    assert_eq!(code_span("Café é"), "`Café é`");
 }
 
 #[test]
