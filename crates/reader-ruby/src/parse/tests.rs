@@ -218,3 +218,23 @@ fn each_read_of_env_with_a_fixed_name_is_a_variable() {
         ]
     );
 }
+
+#[test]
+fn a_local_address_has_its_port_and_the_variable_whose_default_it_is() {
+    let file = code(
+        "class Planner\n  ENDPOINT = \"http://127.0.0.1:4100\".freeze\n  def url = ENV.fetch(\"PLANNER_URL\", ENDPOINT)\n  def other = \"http://localhost:5000/health\"\n  def far = \"https://example.com:4100\"\n  def direct = ENV.fetch(\"DIRECT_URL\", \"http://localhost:6000\")\nend\n",
+    );
+    let locals: Vec<(u16, &str, Option<&str>, u32)> = file
+        .locals
+        .iter()
+        .map(|local| (local.port, local.address.as_str(), local.variable.as_deref(), local.line))
+        .collect();
+    assert_eq!(
+        locals,
+        [
+            (4100, "http://127.0.0.1:4100", Some("PLANNER_URL"), 2),
+            (5000, "http://localhost:5000/health", None, 4),
+            (6000, "http://localhost:6000", Some("DIRECT_URL"), 6),
+        ]
+    );
+}

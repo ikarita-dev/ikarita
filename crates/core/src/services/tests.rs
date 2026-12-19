@@ -239,3 +239,33 @@ fn the_variables_of_a_service_match_its_prefix_never_repeat_and_are_never_a_bind
         ])
     );
 }
+
+/// One fact for each package and manifest: the declaration with its
+/// version, not the bare use (D438).
+#[test]
+fn a_package_has_one_fact_for_each_manifest() {
+    let mut facts: std::collections::BTreeSet<Fact> = [
+        "stripe in Gemfile",
+        "stripe ~> 12.0 in Gemfile",
+        "pg in Gemfile",
+        "@twilio/voice-sdk ^2.12.2 in package.json",
+        "twilio-ruby in admin/Gemfile",
+    ]
+    .into_iter()
+    .map(|value| Fact {
+        name: FactName::Package,
+        value: value.to_owned(),
+    })
+    .collect();
+    super::without_bare_packages(&mut facts);
+    let values: Vec<&str> = facts.iter().map(|fact| fact.value.as_str()).collect();
+    assert_eq!(
+        values,
+        [
+            "@twilio/voice-sdk ^2.12.2 in package.json",
+            "pg in Gemfile",
+            "stripe ~> 12.0 in Gemfile",
+            "twilio-ruby in admin/Gemfile"
+        ]
+    );
+}

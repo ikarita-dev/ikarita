@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 582,
+      "width": 452,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 522,
+        "width": 391.6,
         "height": 342,
         "heightNow": 342
       },
@@ -17,38 +17,27 @@
         "y": 148,
         "width": 257.6,
         "height": 28,
-        "text": "ruby-rails-node-program · 3 parts"
+        "text": "ruby-rails-node-program · 2 parts"
       },
       "path": [
         {
           "name": null,
           "text": "ruby-rails-node-program",
-          "x": 189.3,
+          "x": 124.1,
           "y": 30,
           "width": 203.4,
           "height": 34
         }
       ],
-      "contains": "M291 64C291 95 172.8 95 172.8 126L172.8 142L172.8 148",
+      "contains": "M225.8 64C225.8 95 172.8 95 172.8 126L172.8 142L172.8 148",
       "boxes": [
-        {
-          "part": "js-app:.",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 70,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        },
         {
           "part": "ruby-app:.",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 308,
+          "x": 123.8,
           "y": 202,
           "width": 204,
           "height": 96
@@ -59,7 +48,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 189,
+          "x": 123.8,
           "y": 352,
           "width": 204,
           "height": 96
@@ -67,12 +56,12 @@
       ],
       "lines": [
         {
-          "from": "js-app:.",
+          "from": "ruby-app:.",
           "to": "service:openai",
           "removed": false,
-          "path": "M172 298C172 321.5 291 321.5 291 345",
+          "path": "M225.8 298L225.8 345",
           "arrow": {
-            "x": 291,
+            "x": 225.8,
             "y": 352,
             "direction": "down"
           }
@@ -81,18 +70,18 @@
     },
     {
       "open": "js-app:.",
-      "width": 502,
+      "width": 586,
       "height": 480,
       "rowCount": 4,
       "frame": {
-        "x": 30,
+        "x": 71.9,
         "y": 134,
         "width": 442,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 44,
+        "x": 85.9,
         "y": 148,
         "width": 308,
         "height": 28,
@@ -102,21 +91,29 @@
         {
           "name": null,
           "text": "ruby-rails-node-program",
-          "x": 41.1,
+          "x": 30,
           "y": 30,
           "width": 203.4,
           "height": 34
         },
         {
+          "name": "ruby-app:.",
+          "text": ".",
+          "x": 267.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
           "name": "js-app:.",
           "text": "trip-planner-agent",
-          "x": 278.5,
+          "x": 373.4,
           "y": 30,
           "width": 182.4,
           "height": 34
         }
       ],
-      "contains": "M369.7 64C369.7 95 198 95 198 126L198 142L198 148",
+      "contains": "M464.6 64C464.6 95 239.9 95 239.9 126L239.9 142L239.9 148",
       "boxes": [
         {
           "part": "js-folder:agent",
@@ -124,7 +121,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 149,
+          "x": 190.9,
           "y": 202,
           "width": 204,
           "height": 96
@@ -135,7 +132,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 165,
+          "x": 206.9,
           "y": 396,
           "width": 172,
           "height": 54
@@ -146,9 +143,9 @@
           "from": "js-folder:agent",
           "to": "service:openai",
           "removed": false,
-          "path": "M251 298L251 318L251 334L251 389",
+          "path": "M292.9 298L292.9 318L292.9 334L292.9 389",
           "arrow": {
-            "x": 251,
+            "x": 292.9,
             "y": 396,
             "direction": "down"
           }
@@ -157,18 +154,18 @@
     },
     {
       "open": "js-folder:agent",
-      "width": 577,
+      "width": 683,
       "height": 480,
       "rowCount": 4,
       "frame": {
-        "x": 128.6,
+        "x": 181.6,
         "y": 134,
         "width": 319.6,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 142.6,
+        "x": 195.6,
         "y": 148,
         "width": 185.6,
         "height": 28,
@@ -184,9 +181,17 @@
           "height": 34
         },
         {
+          "name": "ruby-app:.",
+          "text": ".",
+          "x": 267.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
           "name": "js-app:.",
           "text": "trip-planner-agent",
-          "x": 267.4,
+          "x": 373.4,
           "y": 30,
           "width": 164.4,
           "height": 34
@@ -194,13 +199,13 @@
         {
           "name": "js-folder:agent",
           "text": "agent",
-          "x": 465.8,
+          "x": 571.8,
           "y": 30,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M506.3 64C506.3 95 235.4 95 235.4 126L235.4 142L235.4 148",
+      "contains": "M612.3 64C612.3 95 288.4 95 288.4 126L288.4 142L288.4 148",
       "boxes": [
         {
           "part": "js-file:agent/server.js",
@@ -208,7 +213,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 186.4,
+          "x": 239.4,
           "y": 202,
           "width": 204,
           "height": 96
@@ -219,7 +224,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 202.4,
+          "x": 255.4,
           "y": 396,
           "width": 172,
           "height": 54
@@ -230,9 +235,9 @@
           "from": "js-file:agent/server.js",
           "to": "service:openai",
           "removed": false,
-          "path": "M288.4 298L288.4 318L288.4 334L288.4 389",
+          "path": "M341.4 298L341.4 318L341.4 334L341.4 389",
           "arrow": {
-            "x": 288.4,
+            "x": 341.4,
             "y": 396,
             "direction": "down"
           }
@@ -399,21 +404,21 @@
     {
       "open": "ruby-app:.",
       "width": 373,
-      "height": 328,
-      "rowCount": 3,
+      "height": 630,
+      "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 312.4,
-        "height": 192,
-        "heightNow": 192
+        "height": 342,
+        "heightNow": 342
       },
       "head": {
         "x": 44,
         "y": 148,
         "width": 178.4,
         "height": 28,
-        "text": "Rails app . · 1 inside"
+        "text": "Rails app . · 2 inside"
       },
       "path": [
         {
@@ -445,19 +450,64 @@
           "y": 202,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "js-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 84.2,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:openai",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 100.2,
+          "y": 546,
+          "width": 172,
+          "height": 54
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "js-app:.",
+          "to": "service:openai",
+          "removed": false,
+          "path": "M186.2 448L186.2 468L186.2 484L186.2 539",
+          "arrow": {
+            "x": 186.2,
+            "y": 546,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-folder:app",
+          "to": "js-app:.",
+          "removed": false,
+          "path": "M186.2 298L186.2 345",
+          "arrow": {
+            "x": 186.2,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
     },
     {
       "open": "ruby-folder:app",
-      "width": 582,
-      "height": 478,
-      "rowCount": 4,
+      "width": 820,
+      "height": 630,
+      "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 522,
+        "width": 760,
         "height": 342,
         "heightNow": 342
       },
@@ -466,13 +516,13 @@
         "y": 148,
         "width": 171.2,
         "height": 28,
-        "text": "folder app · 3 inside"
+        "text": "folder app · 4 inside"
       },
       "path": [
         {
           "name": null,
           "text": "ruby-rails-node-program",
-          "x": 83.3,
+          "x": 202.3,
           "y": 30,
           "width": 203.4,
           "height": 34
@@ -480,7 +530,7 @@
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 320.7,
+          "x": 439.7,
           "y": 30,
           "width": 72,
           "height": 34
@@ -488,13 +538,13 @@
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 426.7,
+          "x": 545.7,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M462.7 64C462.7 95 129.6 95 129.6 126L129.6 142L129.6 148",
+      "contains": "M581.7 64C581.7 95 129.6 95 129.6 126L129.6 142L129.6 148",
       "boxes": [
         {
           "part": "js-folder:app/javascript",
@@ -519,15 +569,37 @@
           "height": 96
         },
         {
+          "part": "ruby-folder:app/services",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
           "part": "ruby-folder:app/models",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 189,
+          "x": 308,
           "y": 352,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "js-app:.",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 284.8,
+          "y": 546,
+          "width": 250.4,
+          "height": 54
         }
       ],
       "lines": [
@@ -535,10 +607,21 @@
           "from": "ruby-folder:app/controllers",
           "to": "ruby-folder:app/models",
           "removed": false,
-          "path": "M410 298C410 321.5 291 321.5 291 345",
+          "path": "M410 298L410 345",
           "arrow": {
-            "x": 291,
+            "x": 410,
             "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-folder:app/services",
+          "to": "js-app:.",
+          "removed": false,
+          "path": "M648 298C648 321 550.1 321 550.1 344L550.1 456L550.1 468L550.1 484C550.1 511.5 410 511.5 410 539",
+          "arrow": {
+            "x": 410,
+            "y": 546,
             "direction": "down"
           }
         }
@@ -700,7 +783,7 @@
           "height": 34
         }
       ],
-      "contains": "M523.8 64C523.8 87 402.1 87 402.1 110L402.1 180C402.1 207 144.9 207 144.9 234L144.9 250L144.9 256",
+      "contains": "M523.8 64C523.8 87 414 87 414 110L414 180C414 207 144.9 207 144.9 234L144.9 250L144.9 256",
       "boxes": [
         {
           "part": "ruby-folder:app/controllers",
@@ -708,9 +791,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 213.1,
+          "x": 201.2,
           "y": 118,
-          "width": 172,
+          "width": 195.8,
           "height": 54
         },
         {
@@ -745,6 +828,98 @@
           "arrow": {
             "x": 418.1,
             "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "ruby-folder:app/services",
+      "width": 614,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 136.3,
+        "y": 134,
+        "width": 341.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 150.3,
+        "y": 148,
+        "width": 207.2,
+        "height": 28,
+        "text": "folder services · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-rails-node-program",
+          "x": 30,
+          "y": 30,
+          "width": 203.4,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:.",
+          "text": ".",
+          "x": 267.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app",
+          "text": "app",
+          "x": 373.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app/services",
+          "text": "services",
+          "x": 479.4,
+          "y": 30,
+          "width": 104.4,
+          "height": 34
+        }
+      ],
+      "contains": "M531.6 64C531.6 95 253.9 95 253.9 126L253.9 142L253.9 148",
+      "boxes": [
+        {
+          "part": "ruby-file:app/services/planner_client.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 204.9,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:.",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 181.7,
+          "y": 396,
+          "width": 250.4,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-file:app/services/planner_client.rb",
+          "to": "js-app:.",
+          "removed": false,
+          "path": "M306.9 298L306.9 318L306.9 334L306.9 389",
+          "arrow": {
+            "x": 306.9,
+            "y": 396,
             "direction": "down"
           }
         }

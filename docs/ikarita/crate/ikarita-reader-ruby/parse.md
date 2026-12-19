@@ -82,4 +82,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 2
 
 - [module `ikarita-reader-ruby::parse::doc`](parse/doc.md) · The comments of a Ruby file that can be a description (27b, "The description of a file"; D405): the `#` block directly above a `class` or `module` line, and the first comment of the file. · uses 0, used by 1
-- [module `ikarita-reader-ruby::parse::env`](parse/env.md) · The reads of an environment variable (27c, "Variables"): `ENV["NAME"]`, `ENV.fetch("NAME")` with or without a default or a block, `ENV.key?("NAME")` and `ENV.include?("NAME")`. · uses 0, used by 1
+- [module `ikarita-reader-ruby::parse::env`](parse/env.md) · The reads of an environment variable (27c, "Variables"): `ENV["NAME"]`, `ENV.fetch("NAME")` with or without a default or a block, `ENV.key?("NAME")` and `ENV.include?("NAME")`; and the local addresses (27c, "Local addresses", D441). · uses 0, used by 1

@@ -12,7 +12,7 @@ x-ikarita-format: "1"
 - Kind: Rails app
 - Output: website
 - Code: [`config/application.rb`](../../../config/application.rb)
-- Tags: `importmap-rails`, `rails`, `stimulus-rails`
+- Tags: `rails`, `stimulus-rails`
 - Module: `Notes`
 
 ## What it does

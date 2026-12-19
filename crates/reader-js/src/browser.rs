@@ -141,6 +141,33 @@ pub(crate) fn beside_rails(repo: &Repo<'_>, app: &App, folder: &str) -> bool {
     !first.is_empty() && first != "." && !RAILS_FOLDERS.contains(&first) && joins(repo, app)
 }
 
+/// True for a default error page of a Rails app (D437): `public/404.html`
+/// or `public/406-unsupported-browser.html` in a folder with
+/// `config/application.rb`. Rails makes them; they are no pages of the
+/// app.
+pub(crate) fn rails_error_page(repo: &Repo<'_>, folder: &str, page: &str) -> bool {
+    let rest = if folder == "." {
+        Some(page)
+    } else {
+        page.strip_prefix(folder).and_then(|rest| rest.strip_prefix('/'))
+    };
+    let Some(name) = rest
+        .and_then(|rest| rest.strip_prefix("public/"))
+        .and_then(|rest| rest.strip_suffix(".html"))
+    else {
+        return false;
+    };
+    let (code, words) = name.split_at(name.len().min(3));
+    code.len() == 3
+        && code.bytes().all(|byte| byte.is_ascii_digit())
+        && (words.is_empty()
+            || words.strip_prefix('-').is_some_and(|words| {
+                !words.is_empty()
+                    && words.bytes().all(|byte| byte.is_ascii_lowercase() || byte == b'-')
+            }))
+        && repo.has(&in_folder(folder, "config/application.rb"))
+}
+
 /// The folder of the browser code of a joining App: `app/javascript`.
 pub(crate) fn browser_folder(app: &App) -> String {
     if app.source == Source::Importmap {

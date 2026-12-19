@@ -322,7 +322,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 134,
+          "x": 129.7,
           "y": 546,
           "width": 172,
           "height": 54
@@ -333,7 +333,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 340,
+          "x": 335.7,
           "y": 546,
           "width": 172,
           "height": 54
@@ -344,9 +344,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 546,
+          "x": 541.7,
           "y": 546,
-          "width": 172,
+          "width": 172.4,
           "height": 54
         },
         {
@@ -355,9 +355,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 752,
+          "x": 748.1,
           "y": 546,
-          "width": 172,
+          "width": 180.2,
           "height": 54
         },
         {
@@ -366,9 +366,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 5,
-          "x": 237,
+          "x": 170.1,
           "y": 654,
-          "width": 172,
+          "width": 203.6,
           "height": 54
         },
         {
@@ -377,9 +377,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 5,
-          "x": 443,
+          "x": 407.7,
           "y": 654,
-          "width": 172,
+          "width": 203.6,
           "height": 54
         },
         {
@@ -388,9 +388,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 5,
-          "x": 649,
+          "x": 645.3,
           "y": 654,
-          "width": 172,
+          "width": 242.6,
           "height": 54
         }
       ],
@@ -399,9 +399,9 @@
           "from": "module:reach::age",
           "to": "web-address:agify.io",
           "removed": false,
-          "path": "M410 298L410 344L410 456L410 468L410 484C410 511 529 511 529 538L529 608L529 647",
+          "path": "M410 298L410 344L410 456L410 468L410 484C410 511 524.7 511 524.7 538L524.7 608C524.7 627.5 509.5 627.5 509.5 647",
           "arrow": {
-            "x": 529,
+            "x": 509.5,
             "y": 654,
             "direction": "down"
           }
@@ -410,9 +410,9 @@
           "from": "module:reach::ai",
           "to": "service:openai",
           "removed": false,
-          "path": "M172 298L172 344L172 456L172 468L172 484C172 511.5 220 511.5 220 539",
+          "path": "M172 298L172 344L172 456L172 468L172 484C172 511.5 215.7 511.5 215.7 539",
           "arrow": {
-            "x": 220,
+            "x": 215.7,
             "y": 546,
             "direction": "down"
           }
@@ -421,9 +421,9 @@
           "from": "module:reach::edge",
           "to": "service:slack",
           "removed": false,
-          "path": "M609.2 298C609.2 321 646.4 321 646.4 344L646.4 456L646.4 468L646.4 484C646.4 511.5 426 511.5 426 539",
+          "path": "M609.2 298C609.2 321 646.4 321 646.4 344L646.4 456L646.4 468L646.4 484C646.4 511.5 421.7 511.5 421.7 539",
           "arrow": {
-            "x": 426,
+            "x": 421.7,
             "y": 546,
             "direction": "down"
           }
@@ -432,9 +432,9 @@
           "from": "module:reach::edge",
           "to": "service:telegram",
           "removed": false,
-          "path": "M686.8 298C686.8 321 649.6 321 649.6 344L649.6 456L649.6 468L649.6 484C649.6 511.5 632 511.5 632 539",
+          "path": "M686.8 298C686.8 321 649.6 321 649.6 344L649.6 456L649.6 468L649.6 484C649.6 511.5 627.9 511.5 627.9 539",
           "arrow": {
-            "x": 632,
+            "x": 627.9,
             "y": 546,
             "direction": "down"
           }
@@ -443,9 +443,9 @@
           "from": "module:reach::mail",
           "to": "service:zeptomail",
           "removed": false,
-          "path": "M767 448L767 468L767 484C767 511.5 838 511.5 838 539",
+          "path": "M767 448L767 468L767 484C767 511.5 838.2 511.5 838.2 539",
           "arrow": {
-            "x": 838,
+            "x": 838.2,
             "y": 546,
             "direction": "down"
           }
@@ -454,9 +454,9 @@
           "from": "module:reach::space",
           "to": "web-address:nasa.gov",
           "removed": false,
-          "path": "M291 448L291 468L291 484C291 511 323 511 323 538L323 608L323 647",
+          "path": "M291 448L291 468L291 484C291 511 318.7 511 318.7 538L318.7 608C318.7 627.5 271.9 627.5 271.9 647",
           "arrow": {
-            "x": 323,
+            "x": 271.9,
             "y": 654,
             "direction": "down"
           }
@@ -465,9 +465,9 @@
           "from": "module:reach::zip",
           "to": "web-address:zippopotam.us",
           "removed": false,
-          "path": "M529 448L529 468L529 484C529 511 735 511 735 538L735 608L735 647",
+          "path": "M529 448L529 468L529 484C529 511 731.1 511 731.1 538L731.1 608C731.1 627.5 766.6 627.5 766.6 647",
           "arrow": {
-            "x": 735,
+            "x": 766.6,
             "y": 654,
             "direction": "down"
           }

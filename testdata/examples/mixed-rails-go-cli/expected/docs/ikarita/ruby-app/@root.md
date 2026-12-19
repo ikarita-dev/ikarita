@@ -12,7 +12,7 @@ x-ikarita-format: "1"
 - Kind: Rails app
 - Output: website
 - Code: [`config/application.rb`](../../../config/application.rb)
-- Tags: `jsbundling-rails`, `pg`, `rails`, `sidekiq`, `stimulus-rails`, `turbo-rails`
+- Tags: `rails`, `stimulus-rails`, `turbo-rails`
 - Module: `Shop`
 
 ## What it does

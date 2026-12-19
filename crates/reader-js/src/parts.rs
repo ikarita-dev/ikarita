@@ -212,7 +212,10 @@ pub(crate) fn parts(
         // an HTML file of the pages of Astro is an item of `astro-page`; a
         // file of the static folder has the path that the website serves.
         for page in repo.scripts.keys().filter(|path| is_html(path)) {
-            if apps.owner(repo, page) != Owner::App(at) || !is_page_path(&app.folder, page) {
+            if apps.owner(repo, page) != Owner::App(at)
+                || !is_page_path(&app.folder, page)
+                || crate::browser::rails_error_page(repo, &app.folder, page)
+            {
                 continue;
             }
             if astro_pages

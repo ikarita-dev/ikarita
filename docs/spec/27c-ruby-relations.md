@@ -4,7 +4,7 @@ title: "ikarita spec 27c — the Ruby reader: relations, gems, services, databas
 description: "Which relations the Ruby reader gives: require_relative and require to a file of the repository (exact), a constant name that the naming rule of Zeitwerk and the class and module declarations resolve to a file (approximate), the gems of the repository (exact); and its facts for the catalog join: the gems of a Gemfile and a gemspec, the constants and requires that use them, the database engine of config/database.yml, the names of environment variables, the new ecosystem rubygems and its first catalog rows. The third of five files on the Ruby reader."
 tags: [ikarita, spec, ruby, issue-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T14:36:20+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T17:38:28+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-19T12:58:00+09:00" }
 ---
 
@@ -246,6 +246,27 @@ from the App, because Rails code reads most keys there (D411). Another
 argument gives the entry `environment variables with a name that is not a
 fixed text`. The encrypted credentials are never read; `credentials.dig`
 gives no fact in release A (open point 7).
+
+# Local addresses
+
+A string `http://127.0.0.1:<port>` or `http://localhost:<port>` (with
+any path after the port) in a Ruby file of an App is a `LocalCallFact`
+(03a) with its port, the address, and the variable of the
+`ENV.fetch("NAME", default)` whose default is the string or the constant
+that holds it (`ENDPOINT = "http://127.0.0.1:4100".freeze`). The
+JavaScript reader gives a `ListenFact` for each port of a start script of
+a `package.json`: a script named `start`, `dev` or `serve`, or a name that
+ends with `:start`, `:dev` or `:serve`, with `--port N`, `--port=N`,
+`-p N` or `PORT=N`. The core draws an approximate line from the file to
+the one program on the port, with the fact `address` and the name
+`PLANNER_URL, default http://127.0.0.1:4100`. With no program, or with two
+programs on the port, there is no line (D441). Example:
+`ruby-rails-node-program`.
+
+The box of a service or a database shows only its first package, with no
+version (`package stripe in Gemfile`); the card shows each fact. A
+package has one fact for each manifest: the declaration with its version,
+and no bare fact of a use beside it (D438).
 
 # What the map did not look for
 

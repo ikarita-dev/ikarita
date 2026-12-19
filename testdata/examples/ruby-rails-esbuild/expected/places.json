@@ -315,9 +315,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 281.1,
+          "x": 257.5,
           "y": 118,
-          "width": 172,
+          "width": 219.2,
           "height": 54
         },
         {
@@ -874,7 +874,7 @@
           "height": 34
         }
       ],
-      "contains": "M496.2 64C496.2 87 394 87 394 110L394 180C394 207 136.8 207 136.8 234L136.8 250L136.8 256",
+      "contains": "M496.2 64C496.2 87 405.9 87 405.9 110L405.9 180C405.9 207 136.8 207 136.8 234L136.8 250L136.8 256",
       "boxes": [
         {
           "part": "ruby-folder:app/controllers",
@@ -882,9 +882,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 205,
+          "x": 193.1,
           "y": 118,
-          "width": 172,
+          "width": 195.8,
           "height": 54
         },
         {

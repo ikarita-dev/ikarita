@@ -48,10 +48,6 @@
       "facts": [
         {
           "name": "package",
-          "value": "sidekiq in api/Gemfile"
-        },
-        {
-          "name": "package",
           "value": "sidekiq ~> 7.3 in api/Gemfile"
         }
       ],
@@ -170,9 +166,7 @@
         }
       ],
       "tags": [
-        "pg",
-        "rails",
-        "sidekiq"
+        "rails"
       ],
       "entryPoints": [],
       "pages": [],

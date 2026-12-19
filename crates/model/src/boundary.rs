@@ -11,7 +11,7 @@
 use std::collections::HashMap;
 use std::path::PathBuf;
 
-use crate::address::{AddressFact, PathCallFact, RouteFact, VarAddressFact};
+use crate::address::{AddressFact, ListenFact, LocalCallFact, PathCallFact, RouteFact, VarAddressFact};
 use crate::kind::{Kind, PartKind};
 use crate::map::{EntryPoint, Fact, NotLookedFor, Page, Place, Span, Text};
 use crate::package::{PackageFact, RunsFact, VariableFact, WorkerMainFact};
@@ -96,6 +96,14 @@ pub struct Facts {
     /// The words that an App of `hosts` gives the known folders inside it
     /// (27b, D431): a folder of a joined App takes the word.
     pub folder_words: Vec<FolderWord>,
+    /// The Apps that start a program of their own in the folder of an App
+    /// of another reader (27a, D440): the core makes each one a part
+    /// inside the App of `hosts` with the same folder.
+    pub inside: Vec<StableName>,
+    /// The local addresses of the code and the ports of the programs
+    /// (27c, D441).
+    pub local_calls: Vec<LocalCallFact>,
+    pub listens: Vec<ListenFact>,
 }
 
 /// The word of a known folder of an App of `hosts` (27b, D431), for
@@ -274,6 +282,9 @@ impl Facts {
         sort_unique(&mut self.joins);
         sort_unique(&mut self.hosts);
         sort_unique(&mut self.folder_words);
+        sort_unique(&mut self.inside);
+        sort_unique(&mut self.local_calls);
+        sort_unique(&mut self.listens);
     }
 
     /// Checks that each stable name is unique (02d).

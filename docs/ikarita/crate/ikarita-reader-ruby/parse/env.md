@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-ruby::parse::env"
-description: "The reads of an environment variable (27c, \"Variables\"): `ENV[\"NAME\"]`, `ENV.fetch(\"NAME\")` with or without a default or a block, `ENV.key?(\"NAME\")` and `ENV.include?(\"NAME\")`."
+description: "The reads of an environment variable (27c, \"Variables\"): `ENV[\"NAME\"]`, `ENV.fetch(\"NAME\")` with or without a default or a block, `ENV.key?(\"NAME\")` and `ENV.include?(\"NAME\")`; and the local addresses (27c, \"Local addresses\", D441)."
 x-ikarita-format: "1"
 ---
 
@@ -16,7 +16,8 @@ x-ikarita-format: "1"
 
 > The reads of an environment variable (27c, "Variables"): `ENV["NAME"]`,
 > `ENV.fetch("NAME")` with or without a default or a block,
-> `ENV.key?("NAME")` and `ENV.include?("NAME")`.
+> `ENV.key?("NAME")` and `ENV.include?("NAME")`; and the local addresses
+> (27c, "Local addresses", D441).
 
 ## Entry points and pages
 

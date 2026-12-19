@@ -130,7 +130,6 @@
         }
       ],
       "tags": [
-        "importmap-rails",
         "rails",
         "stimulus-rails"
       ],

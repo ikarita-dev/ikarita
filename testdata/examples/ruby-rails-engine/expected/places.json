@@ -124,9 +124,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 125.4,
+          "x": 125.2,
           "y": 396,
-          "width": 172,
+          "width": 172.4,
           "height": 54
         }
       ],
@@ -181,7 +181,7 @@
           "height": 34
         }
       ],
-      "contains": "M386.3 64C386.3 87 394 87 394 110L394 180C394 207 169.2 207 169.2 234L169.2 250L169.2 256",
+      "contains": "M386.3 64C386.3 87 394.2 87 394.2 110L394.2 180C394.2 207 169.2 207 169.2 234L169.2 250L169.2 256",
       "boxes": [
         {
           "part": "ruby-app:app-host",
@@ -189,9 +189,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 205,
+          "x": 204.8,
           "y": 118,
-          "width": 172,
+          "width": 172.4,
           "height": 54
         },
         {
@@ -295,9 +295,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 135.5,
+          "x": 135.3,
           "y": 396,
-          "width": 172,
+          "width": 172.4,
           "height": 54
         }
       ],
@@ -387,9 +387,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 216.4,
+          "x": 216.2,
           "y": 396,
-          "width": 172,
+          "width": 172.4,
           "height": 54
         }
       ],
@@ -452,7 +452,7 @@
           "height": 34
         }
       ],
-      "contains": "M377 64C377 87 324.5 87 324.5 110L324.5 180C324.5 207 168.5 207 168.5 234L168.5 250L168.5 256",
+      "contains": "M377 64C377 87 324.7 87 324.7 110L324.7 180C324.7 207 168.5 207 168.5 234L168.5 250L168.5 256",
       "boxes": [
         {
           "part": "ruby-app:app-host",
@@ -460,9 +460,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 135.5,
+          "x": 135.3,
           "y": 118,
-          "width": 172,
+          "width": 172.4,
           "height": 54
         },
         {
@@ -585,9 +585,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 216.4,
+          "x": 216.2,
           "y": 396,
-          "width": 172,
+          "width": 172.4,
           "height": 54
         }
       ],
@@ -685,9 +685,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 276.6,
+          "x": 276.4,
           "y": 396,
-          "width": 172,
+          "width": 172.4,
           "height": 54
         }
       ],
@@ -758,7 +758,7 @@
           "height": 34
         }
       ],
-      "contains": "M499.2 64C499.2 87 290.7 87 290.7 110L290.7 180C290.7 207 237.7 207 237.7 234L237.7 250L237.7 256",
+      "contains": "M499.2 64C499.2 87 279 87 279 110L279 180C279 207 237.7 207 237.7 234L237.7 250L237.7 256",
       "boxes": [
         {
           "part": "ruby-app:app-host",
@@ -766,9 +766,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 101.7,
+          "x": 89.6,
           "y": 118,
-          "width": 172,
+          "width": 172.4,
           "height": 54
         },
         {
@@ -777,9 +777,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 307.7,
+          "x": 296,
           "y": 118,
-          "width": 172,
+          "width": 195.8,
           "height": 54
         },
         {
@@ -799,7 +799,7 @@
           "from": "ruby-app:app-host",
           "to": "ruby-folder:gems/accounts/app/services/accounts",
           "removed": false,
-          "path": "M187.7 172C187.7 203 356.7 203 356.7 234L356.7 250L356.7 248L356.7 292C356.7 297.5 251.9 297.5 251.9 303",
+          "path": "M175.8 172C175.8 203 356.7 203 356.7 234L356.7 250L356.7 248L356.7 292C356.7 297.5 251.9 297.5 251.9 303",
           "arrow": {
             "x": 251.9,
             "y": 310,
@@ -810,7 +810,7 @@
           "from": "ruby-folder:gems/accounts/app/controllers",
           "to": "ruby-folder:gems/accounts/app/services/accounts",
           "removed": false,
-          "path": "M393.7 172C393.7 203 359.9 203 359.9 234L359.9 250L359.9 248L359.9 292C359.9 297.5 329.5 297.5 329.5 303",
+          "path": "M393.9 172C393.9 203 359.9 203 359.9 234L359.9 250L359.9 248L359.9 292C359.9 297.5 329.5 297.5 329.5 303",
           "arrow": {
             "x": 329.5,
             "y": 310,
@@ -880,7 +880,7 @@
           "height": 34
         }
       ],
-      "contains": "M619.6 64C619.6 87 556.9 87 556.9 110L556.9 180C556.9 207 297.9 207 297.9 234L297.9 250L297.9 256",
+      "contains": "M619.6 64C619.6 87 569 87 569 110L569 180C569 207 297.9 207 297.9 234L297.9 250L297.9 256",
       "boxes": [
         {
           "part": "ruby-app:app-host",
@@ -888,9 +888,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 161.9,
+          "x": 149.8,
           "y": 118,
-          "width": 172,
+          "width": 172.4,
           "height": 54
         },
         {
@@ -899,9 +899,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 367.9,
+          "x": 356.2,
           "y": 118,
-          "width": 172,
+          "width": 195.8,
           "height": 54
         },
         {
@@ -921,7 +921,7 @@
           "from": "ruby-app:app-host",
           "to": "ruby-file:gems/accounts/app/services/accounts/magic_link.rb",
           "removed": false,
-          "path": "M247.9 172C247.9 203 416.9 203 416.9 234L416.9 250L416.9 248L416.9 292C416.9 297.5 312.1 297.5 312.1 303",
+          "path": "M236 172C236 203 416.9 203 416.9 234L416.9 250L416.9 248L416.9 292C416.9 297.5 312.1 297.5 312.1 303",
           "arrow": {
             "x": 312.1,
             "y": 310,
@@ -932,7 +932,7 @@
           "from": "ruby-folder:gems/accounts/app/controllers",
           "to": "ruby-file:gems/accounts/app/services/accounts/magic_link.rb",
           "removed": false,
-          "path": "M453.9 172C453.9 203 420.1 203 420.1 234L420.1 250L420.1 248L420.1 292C420.1 297.5 389.7 297.5 389.7 303",
+          "path": "M454.1 172C454.1 203 420.1 203 420.1 234L420.1 250L420.1 248L420.1 292C420.1 297.5 389.7 297.5 389.7 303",
           "arrow": {
             "x": 389.7,
             "y": 310,
@@ -1089,7 +1089,7 @@
           "height": 34
         }
       ],
-      "contains": "M499.2 64C499.2 87 388.9 87 388.9 110L388.9 180C388.9 207 237.7 207 237.7 234L237.7 250L237.7 256",
+      "contains": "M499.2 64C499.2 87 405.6 87 405.6 110L405.6 180C405.6 207 237.7 207 237.7 234L237.7 250L237.7 256",
       "boxes": [
         {
           "part": "ruby-file:gems/accounts/lib/accounts.rb",
@@ -1097,9 +1097,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 204.7,
+          "x": 192.8,
           "y": 118,
-          "width": 172,
+          "width": 195.8,
           "height": 54
         },
         {
@@ -1119,7 +1119,7 @@
           "from": "ruby-file:gems/accounts/lib/accounts.rb",
           "to": "ruby-file:gems/accounts/lib/accounts/engine.rb",
           "removed": false,
-          "path": "M258 172C258 203 356.7 203 356.7 234L356.7 250L356.7 248L356.7 292C356.7 297.5 251.9 297.5 251.9 303",
+          "path": "M253.5 172C253.5 203 356.7 203 356.7 234L356.7 250L356.7 248L356.7 292C356.7 297.5 251.9 297.5 251.9 303",
           "arrow": {
             "x": 251.9,
             "y": 310,
@@ -1130,9 +1130,9 @@
           "from": "ruby-file:gems/accounts/lib/accounts/engine.rb",
           "to": "ruby-file:gems/accounts/lib/accounts.rb",
           "removed": false,
-          "path": "M323.4 179C323.4 206.5 359.9 206.5 359.9 234L359.9 250L359.9 248L359.9 292C359.9 301 329.5 301 329.5 310",
+          "path": "M327.9 179C327.9 206.5 359.9 206.5 359.9 234L359.9 250L359.9 248L359.9 292C359.9 301 329.5 301 329.5 310",
           "arrow": {
-            "x": 323.4,
+            "x": 327.9,
             "y": 172,
             "direction": "up"
           }

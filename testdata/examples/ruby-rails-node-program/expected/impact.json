@@ -3,7 +3,7 @@
     "open": null,
     "selected": [
       {
-        "part": "js-app:.",
+        "part": "ruby-app:.",
         "boxes": [
           {
             "part": "service:openai",
@@ -12,28 +12,23 @@
         ],
         "lines": [
           {
-            "from": "js-app:.",
+            "from": "ruby-app:.",
             "to": "service:openai",
             "mark": "uses-direct"
           }
         ]
       },
       {
-        "part": "ruby-app:.",
-        "boxes": [],
-        "lines": []
-      },
-      {
         "part": "service:openai",
         "boxes": [
           {
-            "part": "js-app:.",
+            "part": "ruby-app:.",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "js-app:.",
+            "from": "ruby-app:.",
             "to": "service:openai",
             "mark": "used-by-direct"
           }
@@ -186,14 +181,95 @@
     "open": "ruby-app:.",
     "selected": [
       {
+        "part": "js-app:.",
+        "boxes": [
+          {
+            "part": "ruby-folder:app",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app",
+            "to": "js-app:.",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
         "part": "ruby-app:.",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "ruby-folder:app",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-app:.",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:openai",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "service:openai",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-folder:app",
+            "to": "js-app:.",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:openai",
+        "boxes": [
+          {
+            "part": "js-app:.",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-folder:app",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "service:openai",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app",
+            "to": "js-app:.",
+            "mark": "used-by-indirect"
+          }
+        ]
       }
     ]
   },
@@ -201,14 +277,41 @@
     "open": "ruby-folder:app",
     "selected": [
       {
+        "part": "js-app:.",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/services",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/services",
+            "to": "js-app:.",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
         "part": "js-folder:app/javascript",
         "boxes": [],
         "lines": []
       },
       {
         "part": "ruby-folder:app",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-app:.",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/services",
+            "to": "js-app:.",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "ruby-folder:app/controllers",
@@ -239,6 +342,22 @@
             "from": "ruby-folder:app/controllers",
             "to": "ruby-folder:app/models",
             "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/services",
+        "boxes": [
+          {
+            "part": "js-app:.",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/services",
+            "to": "js-app:.",
+            "mark": "uses-direct"
           }
         ]
       }
@@ -355,6 +474,59 @@
             "from": "ruby-folder:app/controllers",
             "to": "ruby-file:app/models/trip.rb",
             "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app/services",
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [
+          {
+            "part": "ruby-file:app/services/planner_client.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/services/planner_client.rb",
+            "to": "js-app:.",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/services/planner_client.rb",
+        "boxes": [
+          {
+            "part": "js-app:.",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/services/planner_client.rb",
+            "to": "js-app:.",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/services",
+        "boxes": [
+          {
+            "part": "js-app:.",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/services/planner_client.rb",
+            "to": "js-app:.",
+            "mark": "uses-direct"
           }
         ]
       }

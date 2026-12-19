@@ -92,10 +92,13 @@ fn picture(random: &mut Random) -> LevelPicture {
     }
     let head = "h".repeat(5 + random.below(50));
     // Outside boxes as wide as their label (D266), some wider than 172.
-    let mut outside: Vec<(StableName, String)> = boxes
+    let mut outside: Vec<(StableName, String, String)> = boxes
         .iter()
         .filter(|item| item.band.is_outside())
-        .map(|item| (item.part.clone(), "o".repeat(1 + random.below(36))))
+        .map(|item| {
+            let label = "o".repeat(1 + random.below(36));
+            (item.part.clone(), label, "w".repeat(1 + random.below(24)))
+        })
         .collect();
     outside.sort();
     outside.dedup_by(|a, b| a.0 == b.0);

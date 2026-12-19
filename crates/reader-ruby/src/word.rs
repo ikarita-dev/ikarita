@@ -9,8 +9,12 @@ use crate::apps::{Apps, Source};
 use crate::child::{Kind, RbFiles, Read};
 use crate::paths::{at_or_below, file_name, in_folder, is_skipped};
 
-/// The gems whose name is a tag, as written (27a).
-const TAGS: [&str; 33] = [
+/// The gems whose name is a tag, as written (27a, D439): by the rule of
+/// the tags of npm (`05b`, `19a`), a web, interface, sign-in, admin, API,
+/// command-line or storage framework, or an MCP library. The asset tools,
+/// the job libraries and the database drivers are no tag: a database box
+/// shows the engine.
+const TAGS: [&str; 19] = [
     "rails",
     "sinatra",
     "hanami",
@@ -18,10 +22,6 @@ const TAGS: [&str; 33] = [
     "grape",
     "turbo-rails",
     "stimulus-rails",
-    "importmap-rails",
-    "jsbundling-rails",
-    "propshaft",
-    "sprockets",
     "view_component",
     "phlex-rails",
     "devise",
@@ -29,22 +29,25 @@ const TAGS: [&str; 33] = [
     "avo",
     "activeadmin",
     "graphql",
-    "sidekiq",
-    "solid_queue",
-    "good_job",
-    "resque",
-    "whenever",
     "thor",
-    "pg",
-    "mysql2",
-    "trilogy",
-    "sqlite3",
-    "redis",
     "sequel",
     "mongoid",
     "mcp",
     "fast-mcp",
 ];
+
+/// The web frameworks: an App shows only the one of its word.
+const WEB: [&str; 5] = ["rails", "sinatra", "hanami", "roda", "grape"];
+
+/// True when a web framework is the framework of the word of the App.
+fn of_word(word: &str, tag: &str) -> bool {
+    match word {
+        "Rails app" | "Rails engine" => tag == "rails",
+        "Sinatra app" => tag == "sinatra",
+        "Hanami app" => tag == "hanami",
+        _ => true,
+    }
+}
 
 /// The word of an App.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -131,6 +134,7 @@ pub(crate) fn words(
         let tags = names(apps, at, true)
             .into_iter()
             .filter(|name| TAGS.contains(&name.as_str()) && !own.contains(name.as_str()))
+            .filter(|name| !WEB.contains(&name.as_str()) || of_word(word, name))
             .collect();
         all.push(Words {
             word,

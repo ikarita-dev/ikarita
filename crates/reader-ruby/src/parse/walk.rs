@@ -96,6 +96,11 @@ impl<'s> Walk<'s> {
                 {
                     self.file.env.push(read);
                 }
+                if node.kind() == "string"
+                    && let Some(local) = super::env::local(node, self.source)
+                {
+                    self.file.locals.push(local);
+                }
             }
         }
         match node.kind() {
@@ -267,6 +272,7 @@ impl<'s> Walk<'s> {
         }
         let lines: Vec<&str> = self.source.lines().collect();
         self.file.doc = doc::file_comment(&self.comments, &lines);
+        super::env::link(&mut self.file.locals, &self.file.env);
         self.file
     }
 }

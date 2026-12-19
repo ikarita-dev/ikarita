@@ -12,7 +12,7 @@ x-ikarita-format: "1"
 - Kind: Rails app
 - Output: website
 - Code: [`api/config/application.rb`](../../../api/config/application.rb)
-- Tags: `pg`, `rails`, `sidekiq`
+- Tags: `rails`
 - Module: `Api`
 
 ## What it does

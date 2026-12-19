@@ -35,6 +35,31 @@ pub struct PathCallFact {
     pub place: Place,
 }
 
+/// A string of the code with a local address, `http://127.0.0.1:<port>` or
+/// `http://localhost:<port>` (27c, "Local addresses", D441): the core
+/// draws a line to the one program of the repository that listens on the
+/// port.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct LocalCallFact {
+    /// The deepest code part that holds the string.
+    pub from: StableName,
+    pub port: u16,
+    /// The address as the code writes it.
+    pub address: String,
+    /// The environment variable that the code reads with the address as
+    /// its default, else `None`.
+    pub variable: Option<String>,
+    pub place: Place,
+}
+
+/// A program that listens on a port: a start script of its manifest has
+/// `--port N`, `-p N` or `PORT=N` (27c, D441).
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct ListenFact {
+    pub app: StableName,
+    pub port: u16,
+}
+
 /// A host of a route of a Wrangler file (22a, "The hosts of the Wrangler
 /// routes"): an own host of the repository.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]

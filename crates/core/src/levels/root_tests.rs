@@ -89,3 +89,27 @@ fn the_head_does_not_repeat_a_label_that_the_kind_word_ends_with() {
         )
     );
 }
+
+/// Two Apps in the root folder: the Rails app keeps its own step, and its
+/// step shows its kind word, because its label is the name of the
+/// repository (D436).
+#[test]
+fn a_rails_app_beside_another_app_in_the_root_folder_keeps_its_step() {
+    let mut map = rails_root();
+    let mut other = map.parts[0].clone();
+    other.name = ikarita_model::StableName::from_text("crate:.");
+    "shop-tool".clone_into(&mut other.label);
+    "crate".clone_into(&mut other.word);
+    other.code = Place::file("Cargo.toml");
+    map.parts.push(other);
+    map.parts.sort_by(|a, b| a.name.cmp(&b.name));
+    let all = page_levels(&map, None);
+    assert_eq!(
+        texts(&map, &all, Some("go-module:.")).0,
+        ["shop".to_owned(), "Rails app shop".to_owned()]
+    );
+    assert_eq!(
+        texts(&map, &all, Some("go-package:app")).0,
+        ["shop".to_owned(), "Rails app shop".to_owned(), "app".to_owned()]
+    );
+}

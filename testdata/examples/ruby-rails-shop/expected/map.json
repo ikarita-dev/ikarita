@@ -168,10 +168,7 @@
       ],
       "tags": [
         "@hotwired/stimulus",
-        "jsbundling-rails",
-        "pg",
         "rails",
-        "sidekiq",
         "stimulus-rails",
         "turbo-rails"
       ],

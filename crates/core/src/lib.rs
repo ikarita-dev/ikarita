@@ -16,6 +16,7 @@ mod hosted;
 #[cfg(any(test, feature = "reference"))]
 pub mod impact;
 mod join;
+mod local;
 mod levels;
 mod merge;
 mod neighbours;

@@ -114,18 +114,18 @@
     },
     {
       "open": "go-module:.",
-      "width": 644,
+      "width": 700,
       "height": 630,
       "rowCount": 5,
       "frame": {
-        "x": 115.4,
+        "x": 143.1,
         "y": 134,
         "width": 413.2,
         "height": 342,
         "heightNow": 342
       },
       "head": {
-        "x": 129.4,
+        "x": 157.1,
         "y": 148,
         "width": 279.2,
         "height": 28,
@@ -135,7 +135,7 @@
         {
           "name": null,
           "text": "addresses-go",
-          "x": 166.7,
+          "x": 194.4,
           "y": 30,
           "width": 117.6,
           "height": 34
@@ -143,13 +143,13 @@
         {
           "name": "go-module:.",
           "text": "example.com/pay",
-          "x": 318.3,
+          "x": 346,
           "y": 30,
           "width": 159,
           "height": 34
         }
       ],
-      "contains": "M397.8 64C397.8 95 269 95 269 126L269 142L269 148",
+      "contains": "M425.5 64C425.5 95 296.7 95 296.7 126L296.7 142L296.7 148",
       "boxes": [
         {
           "part": "go-package:.",
@@ -157,7 +157,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 220,
+          "x": 247.7,
           "y": 202,
           "width": 204,
           "height": 96
@@ -168,7 +168,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 220,
+          "x": 247.7,
           "y": 352,
           "width": 204,
           "height": 96
@@ -181,7 +181,7 @@
           "row": 4,
           "x": 30,
           "y": 546,
-          "width": 172,
+          "width": 172.4,
           "height": 54
         },
         {
@@ -190,7 +190,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 236,
+          "x": 236.4,
           "y": 546,
           "width": 172,
           "height": 54
@@ -201,9 +201,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 442,
+          "x": 442.4,
           "y": 546,
-          "width": 172,
+          "width": 227,
           "height": 54
         }
       ],
@@ -212,9 +212,9 @@
           "from": "go-package:.",
           "to": "go-package:weather",
           "removed": false,
-          "path": "M373.7 298C373.7 321.5 322 321.5 322 345",
+          "path": "M401.4 298C401.4 321.5 349.7 321.5 349.7 345",
           "arrow": {
-            "x": 322,
+            "x": 349.7,
             "y": 352,
             "direction": "down"
           }
@@ -223,9 +223,9 @@
           "from": "go-package:.",
           "to": "service:postmark",
           "removed": false,
-          "path": "M270.3 298C270.3 321 201.4 321 201.4 344L201.4 456L201.4 468L201.4 484C201.4 511.5 116 511.5 116 539",
+          "path": "M298 298C298 321 229.1 321 229.1 344L229.1 456L229.1 468L229.1 484C229.1 511.5 116.2 511.5 116.2 539",
           "arrow": {
-            "x": 116,
+            "x": 116.2,
             "y": 546,
             "direction": "down"
           }
@@ -234,9 +234,9 @@
           "from": "go-package:.",
           "to": "service:stripe",
           "removed": false,
-          "path": "M322 298C322 321 204.6 321 204.6 344L204.6 456L204.6 468L204.6 484C204.6 511.5 322 511.5 322 539",
+          "path": "M349.7 298C349.7 321 232.3 321 232.3 344L232.3 456L232.3 468L232.3 484C232.3 511.5 322.4 511.5 322.4 539",
           "arrow": {
-            "x": 322,
+            "x": 322.4,
             "y": 546,
             "direction": "down"
           }
@@ -245,9 +245,9 @@
           "from": "go-package:weather",
           "to": "web-address:weather.gov",
           "removed": false,
-          "path": "M322 448L322 468L322 484C322 511.5 528 511.5 528 539",
+          "path": "M349.7 448L349.7 468L349.7 484C349.7 511.5 555.9 511.5 555.9 539",
           "arrow": {
-            "x": 528,
+            "x": 555.9,
             "y": 546,
             "direction": "down"
           }

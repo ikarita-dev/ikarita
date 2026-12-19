@@ -187,7 +187,7 @@ and 2 contains it, and one of these is true:
   builds the browser code of a Rails app (below, D423) does not contain a
   website whose first folder below the package is not a folder of Rails:
   `app`, `bin`, `config`, `db`, `lib`, `log`, `public`, `spec`, `storage`,
-  `test`, `tmp` or `vendor`. So `mobycli-site/index.html` next to `app/`
+  `test`, `tmp` or `vendor`. So `cli-site/index.html` next to `app/`
   is a website App of its own, as it is outside a Rails folder;
   `public/help/index.html` stays a file of the Rails app (example
   `ruby-rails-esbuild`).

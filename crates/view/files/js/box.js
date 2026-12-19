@@ -25,12 +25,7 @@ function levelText(part, ending, width) {
     element('div', part.label.length * LABEL_CHAR > width - 22 ? 'label wraps' : 'label', part.label),
   ];
   if (!isCode(part)) {
-    const facts = [];
-    storeFacts(part).forEach(([word, value], index) => {
-      if (index > 0) facts.push(' · ');
-      facts.push(`${word} `, element('code', null, value));
-    });
-    lines.push(element('div', 'summary', facts));
+    lines.push(element('div', 'summary', boxFacts(part)));
     return lines;
   }
   if (part.description) {
@@ -46,22 +41,34 @@ function levelText(part, ending, width) {
   return lines;
 }
 
-// The room of the kind word of an outside box in px, beside the chip
-// `outside`: a word of n characters is n × 6.2 px wide (monospace).
-const OUTSIDE_ROOM = { outside: 60, job: 67 };
+// The facts on the box of a part that is not code. With a package, only
+// the first package, with no version: `package stripe in Gemfile`; the
+// card shows each fact (D438).
+function boxFacts(part) {
+  const facts = [];
+  const pkg = part.facts.find((fact) => fact.name === 'package');
+  if (pkg) {
+    const at = pkg.value.lastIndexOf(' in ');
+    const name = pkg.value.split(' ')[0];
+    return ['package ', element('code', null, name), at === -1 ? '' : pkg.value.slice(at)];
+  }
+  storeFacts(part).forEach(([word, value], index) => {
+    if (index > 0) facts.push(' · ');
+    facts.push(`${word} `, element('code', null, value));
+  });
+  return facts;
+}
 
-// The text of an outside box: the kind word with the chip `outside`, and
-// the label.
+// The text of an outside box: the kind word on line 1, the label with the
+// chip `outside` on line 2. The box is wide enough for both lines, so no
+// word is cut (D435).
 function outsideText(part) {
-  const kind = kindNodes(part);
-  if (part.word.length * 6.2 > (OUTSIDE_ROOM[part.role] || 91)) kind.at(-1).classList.add('long');
   return [
-    element('div', 'l1', [
-      markWord('mark-word'),
-      kind,
+    element('div', 'l1', [markWord('mark-word'), kindNodes(part)]),
+    element('div', 'l2', [
+      element('span', 'label', part.label),
       element('span', 'chip outside-word', 'outside'),
     ]),
-    element('div', 'label', part.label),
     markWord('stale-word'),
   ];
 }

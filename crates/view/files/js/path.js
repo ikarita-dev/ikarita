@@ -11,8 +11,9 @@ function showPath(node, data, parts, open, actions, flash) {
     return;
   }
   // An App in the root folder with the name of the repository is one step
-  // with the repository (D429).
-  const merged = (part) => part.parent === null && part.name.endsWith(':.') && part.label === data.repository;
+  // with the repository when it is the only App there (D429, D436).
+  const roots = [...parts.values()].filter((part) => part.parent === null && part.name.endsWith(':.')).length;
+  const merged = (part) => roots === 1 && part.parent === null && part.name.endsWith(':.') && part.label === data.repository;
   const chain = [];
   for (let part = parts.get(open); part; part = parts.get(part.parent)) if (!merged(part)) chain.unshift(part);
   const item = (content, title, action) => {

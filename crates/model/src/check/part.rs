@@ -63,7 +63,14 @@ pub(super) fn check_part(
         "{name}: only a code part has outputs"
     );
     if let Some(description) = &part.description {
-        check_description(part, description)?;
+        // A program inside an App of another reader keeps the description
+        // of its manifest (D440).
+        let program = part
+            .parent
+            .as_ref()
+            .and_then(|parent| parts.get(parent))
+            .is_some_and(|parent| parent.role == Role::App && part.kind.as_str().ends_with("-app"));
+        check_description(part, description, program)?;
     }
     // A code part has only the facts of its Ruby code: a base class and
     // the module of a Rails app (D424, D426).
@@ -123,7 +130,11 @@ pub(super) fn check_part(
     Ok(())
 }
 
-fn check_description(part: &Part, description: &Description) -> Result<(), MapProblem> {
+fn check_description(
+    part: &Part,
+    description: &Description,
+    program: bool,
+) -> Result<(), MapProblem> {
     let name = &part.name;
     ensure!(
         part.role.is_code(),
@@ -138,8 +149,8 @@ fn check_description(part: &Part, description: &Description) -> Result<(), MapPr
         "{name}: a description has no text"
     );
     ensure!(
-        part.role == Role::App || description.manifest_description.is_none(),
-        "{name}: only an app has a description in its manifest"
+        part.role == Role::App || program || description.manifest_description.is_none(),
+        "{name}: only an app or a program inside an app has a description in its manifest"
     );
     if let Some(cargo) = &description.manifest_description {
         ensure!(

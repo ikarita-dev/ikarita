@@ -12,7 +12,7 @@ x-ikarita-format: "1"
 - Kind: Rails app
 - Output: website
 - Code: [`config/application.rb`](../../../config/application.rb)
-- Tags: `@hotwired/stimulus`, `jsbundling-rails`, `rails`, `stimulus-rails`
+- Tags: `@hotwired/stimulus`, `rails`, `stimulus-rails`
 - Module: `PhoneDesk`
 
 ## What it does
@@ -23,7 +23,7 @@ Not on the map: 1 test, 1 configuration file.
 
 ## Entry points and pages
 
-None.
+- Page `public/about.html` · [`public/about.html`](../../../public/about.html)
 
 ## Uses
 

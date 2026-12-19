@@ -37,6 +37,14 @@ const OUTSIDE_HEIGHT: f64 = 54.0;
 /// characters, n at most 30 (D266): the text of an outside service has
 /// 17 on each side in its slanted shape, and 2 to spare.
 const OUTSIDE_PAD: f64 = 36.0;
+/// The kind word of an outside box on its own line: 9.5 px capitals with a
+/// little letter spacing, at most 7.6 px for each character in the
+/// browsers, at most 30, after the sign of a service and its gap, 20 px.
+/// The chip `outside` is after the label, with its gap: 74 px (D435).
+const KIND_CHAR: f64 = 7.6;
+const KIND_CHARS: usize = 30;
+const OUTSIDE_SIGN: f64 = 20.0;
+const OUTSIDE_CHIP: f64 = 74.0;
 /// The space between two boxes in one row.
 const GAP_X: f64 = 34.0;
 /// The space between two rows.

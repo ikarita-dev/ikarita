@@ -925,9 +925,9 @@
           "removed": true,
           "changeOnly": true,
           "row": 3,
-          "x": 205,
+          "x": 193.1,
           "y": 396,
-          "width": 172,
+          "width": 195.8,
           "height": 54
         }
       ],
@@ -1008,18 +1008,18 @@
     },
     {
       "open": "dir:crates",
-      "width": 644,
+      "width": 692,
       "height": 780,
       "rowCount": 6,
       "frame": {
-        "x": 61,
+        "x": 84.8,
         "y": 134,
         "width": 522,
         "height": 492,
         "heightNow": 342
       },
       "head": {
-        "x": 75,
+        "x": 98.8,
         "y": 148,
         "width": 149.6,
         "height": 28,
@@ -1029,7 +1029,7 @@
         {
           "name": null,
           "text": "change-cases",
-          "x": 197.9,
+          "x": 221.7,
           "y": 30,
           "width": 117.6,
           "height": 34
@@ -1037,13 +1037,13 @@
         {
           "name": "dir:crates",
           "text": "crates/",
-          "x": 349.5,
+          "x": 373.3,
           "y": 30,
           "width": 96.6,
           "height": 34
         }
       ],
-      "contains": "M397.8 64C397.8 95 149.8 95 149.8 126L149.8 142L149.8 148",
+      "contains": "M421.6 64C421.6 95 173.6 95 173.6 126L173.6 142L173.6 148",
       "boxes": [
         {
           "part": "crate:app",
@@ -1051,7 +1051,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 101,
+          "x": 124.8,
           "y": 202,
           "width": 204,
           "height": 96
@@ -1062,7 +1062,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 339,
+          "x": 362.8,
           "y": 202,
           "width": 204,
           "height": 96
@@ -1073,7 +1073,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 220,
+          "x": 243.8,
           "y": 352,
           "width": 204,
           "height": 96
@@ -1084,7 +1084,7 @@
           "removed": true,
           "changeOnly": true,
           "row": 4,
-          "x": 220,
+          "x": 243.8,
           "y": 502,
           "width": 204,
           "height": 96
@@ -1095,7 +1095,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 5,
-          "x": 236,
+          "x": 259.8,
           "y": 696,
           "width": 172,
           "height": 54
@@ -1106,9 +1106,9 @@
           "removed": true,
           "changeOnly": true,
           "row": 5,
-          "x": 442,
+          "x": 465.8,
           "y": 696,
-          "width": 172,
+          "width": 195.8,
           "height": 54
         }
       ],
@@ -1117,9 +1117,9 @@
           "from": "crate:app",
           "to": "crate:data",
           "removed": false,
-          "path": "M241.8 298C241.8 321.5 322 321.5 322 345",
+          "path": "M265.6 298C265.6 321.5 345.8 321.5 345.8 345",
           "arrow": {
-            "x": 322,
+            "x": 345.8,
             "y": 352,
             "direction": "down"
           }
@@ -1128,9 +1128,9 @@
           "from": "crate:app",
           "to": "d1:app-db",
           "removed": false,
-          "path": "M164.2 298C164.2 321 203 321 203 344L203 456L203 468L203 484L203 494L203 606L203 618L203 634C203 661.5 322 661.5 322 689",
+          "path": "M188 298C188 321 226.8 321 226.8 344L226.8 456L226.8 468L226.8 484L226.8 494L226.8 606L226.8 618L226.8 634C226.8 661.5 345.8 661.5 345.8 689",
           "arrow": {
-            "x": 322,
+            "x": 345.8,
             "y": 696,
             "direction": "down"
           }
@@ -1139,9 +1139,9 @@
           "from": "crate:data",
           "to": "kv:SESSIONS",
           "removed": true,
-          "path": "M283.2 448L283.2 468L283.2 484C283.2 489 441 489 441 494L441 606L441 618L441 634C441 661.5 528 661.5 528 689",
+          "path": "M307 448L307 468L307 484C307 489 464.8 489 464.8 494L464.8 606L464.8 618L464.8 634C464.8 661.5 563.7 661.5 563.7 689",
           "arrow": {
-            "x": 528,
+            "x": 563.7,
             "y": 696,
             "direction": "down"
           }
@@ -1150,9 +1150,9 @@
           "from": "crate:legacy",
           "to": "crate:data",
           "removed": true,
-          "path": "M360.8 455L360.8 468L360.8 484C360.8 493 322 493 322 502",
+          "path": "M384.6 455L384.6 468L384.6 484C384.6 493 345.8 493 345.8 502",
           "arrow": {
-            "x": 360.8,
+            "x": 384.6,
             "y": 448,
             "direction": "up"
           }
@@ -1160,18 +1160,18 @@
       ],
       "now": {
         "open": "dir:crates",
-        "width": 644,
+        "width": 692,
         "height": 630,
         "rowCount": 5,
         "frame": {
-          "x": 61,
+          "x": 84.8,
           "y": 134,
           "width": 522,
           "height": 342,
           "heightNow": 342
         },
         "head": {
-          "x": 75,
+          "x": 98.8,
           "y": 148,
           "width": 149.6,
           "height": 28,
@@ -1181,7 +1181,7 @@
           {
             "name": null,
             "text": "change-cases",
-            "x": 197.9,
+            "x": 221.7,
             "y": 30,
             "width": 117.6,
             "height": 34
@@ -1189,13 +1189,13 @@
           {
             "name": "dir:crates",
             "text": "crates/",
-            "x": 349.5,
+            "x": 373.3,
             "y": 30,
             "width": 96.6,
             "height": 34
           }
         ],
-        "contains": "M397.8 64C397.8 95 149.8 95 149.8 126L149.8 142L149.8 148",
+        "contains": "M421.6 64C421.6 95 173.6 95 173.6 126L173.6 142L173.6 148",
         "boxes": [
           {
             "part": "crate:app",
@@ -1203,7 +1203,7 @@
             "removed": false,
             "changeOnly": false,
             "row": 2,
-            "x": 101,
+            "x": 124.8,
             "y": 202,
             "width": 204,
             "height": 96
@@ -1214,7 +1214,7 @@
             "removed": false,
             "changeOnly": false,
             "row": 2,
-            "x": 339,
+            "x": 362.8,
             "y": 202,
             "width": 204,
             "height": 96
@@ -1225,7 +1225,7 @@
             "removed": false,
             "changeOnly": false,
             "row": 3,
-            "x": 220,
+            "x": 243.8,
             "y": 352,
             "width": 204,
             "height": 96
@@ -1236,7 +1236,7 @@
             "removed": false,
             "changeOnly": false,
             "row": 4,
-            "x": 236,
+            "x": 259.8,
             "y": 546,
             "width": 172,
             "height": 54
@@ -1247,9 +1247,9 @@
             "from": "crate:app",
             "to": "crate:data",
             "removed": false,
-            "path": "M241.8 298C241.8 321.5 322 321.5 322 345",
+            "path": "M265.6 298C265.6 321.5 345.8 321.5 345.8 345",
             "arrow": {
-              "x": 322,
+              "x": 345.8,
               "y": 352,
               "direction": "down"
             }
@@ -1258,9 +1258,9 @@
             "from": "crate:app",
             "to": "d1:app-db",
             "removed": false,
-            "path": "M164.2 298C164.2 321 203 321 203 344L203 456L203 468L203 484C203 511.5 322 511.5 322 539",
+            "path": "M188 298C188 321 226.8 321 226.8 344L226.8 456L226.8 468L226.8 484C226.8 511.5 345.8 511.5 345.8 539",
             "arrow": {
-              "x": 322,
+              "x": 345.8,
               "y": 546,
               "direction": "down"
             }
@@ -1269,9 +1269,9 @@
             "from": "crate:data",
             "to": "kv:SESSIONS",
             "removed": true,
-            "path": "M283.2 448L283.2 468L283.2 484C283.2 489 441 489 441 494L441 606L441 618L441 634C441 661.5 528 661.5 528 689",
+            "path": "M307 448L307 468L307 484C307 489 464.8 489 464.8 494L464.8 606L464.8 618L464.8 634C464.8 661.5 563.7 661.5 563.7 689",
             "arrow": {
-              "x": 528,
+              "x": 563.7,
               "y": 696,
               "direction": "down"
             }
@@ -1280,9 +1280,9 @@
             "from": "crate:legacy",
             "to": "crate:data",
             "removed": true,
-            "path": "M360.8 455L360.8 468L360.8 484C360.8 493 322 493 322 502",
+            "path": "M384.6 455L384.6 468L384.6 484C384.6 493 345.8 493 345.8 502",
             "arrow": {
-              "x": 360.8,
+              "x": 384.6,
               "y": 448,
               "direction": "up"
             }

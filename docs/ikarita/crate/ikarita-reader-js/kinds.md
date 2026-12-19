@@ -29,7 +29,7 @@ None.
 ## Used by
 
 - [module `ikarita-reader-js::calls`](calls.md) · approximate · `use` line · [`crates/reader-js/src/calls.rs:15`](../../../../crates/reader-js/src/calls.rs#L15)
-- [module `ikarita-reader-js::facts`](facts.md) · approximate · `use` line · [`crates/reader-js/src/facts.rs:18`](../../../../crates/reader-js/src/facts.rs#L18)
+- [module `ikarita-reader-js::facts`](facts.md) · approximate · `use` line · [`crates/reader-js/src/facts.rs:19`](../../../../crates/reader-js/src/facts.rs#L19)
 - [module `ikarita-reader-js::packages`](packages.md) · approximate · `use` line · [`crates/reader-js/src/packages.rs:15`](../../../../crates/reader-js/src/packages.rs#L15)
 - [module `ikarita-reader-js::parts`](parts.md) · approximate · `use` line · [`crates/reader-js/src/parts.rs:15`](../../../../crates/reader-js/src/parts.rs#L15)
 - [module `ikarita-reader-js::vercel`](vercel.md) · approximate · `use` line · [`crates/reader-js/src/vercel.rs:15`](../../../../crates/reader-js/src/vercel.rs#L15)

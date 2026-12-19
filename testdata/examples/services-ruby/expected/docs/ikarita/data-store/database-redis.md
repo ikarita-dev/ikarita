@@ -20,7 +20,6 @@ x-ikarita-format: "1"
 
 ## What it does
 
-- Package: `sidekiq in api/Gemfile`
 - Package: `sidekiq ~> 7.3 in api/Gemfile`
 
 ## Not known from the code

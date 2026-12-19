@@ -123,7 +123,7 @@ fn a_rails_app_gives_its_folders_files_and_constant_lines() {
         .find(|known| known.folder == "app/views");
     assert_eq!(views.map(|known| known.word.as_str()), Some("Rails views"));
     assert_eq!(facts.folder_words.len(), 10);
-    assert_eq!(app.tags, ["pg", "rails"]);
+    assert_eq!(app.tags, ["rails"]);
     assert_eq!(
         app.doc_comment.as_ref().map(|t| t.text.as_str()),
         Some("The shop: orders, payments and receipts.")

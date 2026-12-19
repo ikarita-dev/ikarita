@@ -22,7 +22,7 @@ mod stack;
 mod values;
 
 pub use address::{
-    Address, AddressFact, HOST_NOT_FIXED, PathCallFact, RouteFact, VarAddressFact, address_of,
+    Address, AddressFact, HOST_NOT_FIXED, ListenFact, LocalCallFact, PathCallFact, RouteFact, VarAddressFact, address_of,
     is_reserved,
 };
 pub use boundary::{

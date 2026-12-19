@@ -264,12 +264,20 @@
       ],
       "tags": [
         "@hotwired/stimulus",
-        "jsbundling-rails",
         "rails",
         "stimulus-rails"
       ],
       "entryPoints": [],
-      "pages": [],
+      "pages": [
+        {
+          "label": "public/about.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "public/about.html",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "config/application.rb",
         "line": null
@@ -278,7 +286,10 @@
       "files": [
         "Gemfile",
         "config/application.rb",
-        "package.json"
+        "package.json",
+        "public/404.html",
+        "public/406-unsupported-browser.html",
+        "public/about.html"
       ]
     },
     {

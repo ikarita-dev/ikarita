@@ -262,3 +262,27 @@ fn a_moved_folder_takes_the_word_that_the_host_gives_its_folder() {
     assert_eq!(views.word, "Rails views");
     assert_eq!(find(&all, "js-folder:tools").unwrap().word, "folder");
 }
+
+/// A program in the folder of a Rails app is a part inside it, with its
+/// own parts (D440); a program in another folder stays an App.
+#[test]
+fn a_program_in_the_folder_of_a_rails_app_is_a_part_inside_it() {
+    let mut program = js(false);
+    program.inside = vec![name("js-app:.")];
+    let mut facts = all(ruby(true), program);
+    join_hosted(&mut facts);
+    let parent = |name_of: &str| {
+        let part = facts[0].facts.parts.iter().find(|part| part.name == name(name_of));
+        part.and_then(|part| part.parent.clone()).map(|parent| parent.as_str().to_owned())
+    };
+    assert_eq!(parent("js-app:."), Some("ruby-app:.".to_owned()));
+    assert_eq!(parent("js-folder:tools"), Some("js-app:.".to_owned()));
+    assert_eq!(facts[0].facts.parts[0].role, Role::Inside);
+    assert!(facts[0].facts.inside.is_empty());
+    let mut program = js(false);
+    program.inside = vec![name("js-app:.")];
+    program.parts[0].folder = Some(folder("agent"));
+    let mut facts = all(ruby(true), program);
+    join_hosted(&mut facts);
+    assert_eq!(facts[0].facts.parts[0].parent, None);
+}

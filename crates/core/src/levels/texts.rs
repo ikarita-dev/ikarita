@@ -17,18 +17,28 @@ impl PictureTexts<'_> {
     /// The boxes of the path row: the repository, then each folder and part
     /// of the chain. An App in the root folder that has the name of the
     /// repository as its label (D427) is one step with the repository
-    /// (D429).
+    /// when it is the only App there (D429); beside another App in the
+    /// root folder, its step shows its kind word (D436).
     pub(super) fn path(&self, chain: &[StableName]) -> Vec<PathBox> {
         let mut path = vec![PathBox {
             name: None,
             text: self.repository.to_owned(),
         }];
+        let roots = self
+            .map
+            .parts
+            .iter()
+            .filter(|part| part.parent.is_none() && part.name.key() == ".")
+            .count();
         for (at, name) in chain.iter().enumerate() {
-            if name.key() == "." && self.label(name) == self.repository {
+            let named = name.key() == "." && self.label(name) == self.repository;
+            if named && roots == 1 {
                 continue;
             }
             let text = if is_folder(name) {
                 folder_label(chain, at)
+            } else if named {
+                format!("{} {}", self.word(name), self.label(name))
             } else {
                 self.label(name).to_owned()
             };
@@ -72,17 +82,30 @@ impl PictureTexts<'_> {
         }
     }
 
-    /// The label of each outside box, by part.
-    pub(super) fn outside(&self, level: &Level) -> Vec<(StableName, String)> {
-        let mut labels: Vec<(StableName, String)> = level
+    /// The label and the kind word of each outside box, by part.
+    pub(super) fn outside(&self, level: &Level) -> Vec<(StableName, String, String)> {
+        let mut labels: Vec<(StableName, String, String)> = level
             .boxes
             .iter()
             .filter(|item| item.band.is_outside())
-            .map(|item| (item.part.clone(), self.label(&item.part).to_owned()))
+            .map(|item| {
+                (
+                    item.part.clone(),
+                    self.label(&item.part).to_owned(),
+                    self.word(&item.part).to_owned(),
+                )
+            })
             .collect();
         labels.sort();
         labels.dedup_by(|a, b| a.0 == b.0);
         labels
+    }
+
+    fn word<'n>(&'n self, name: &'n StableName) -> &'n str {
+        self.map
+            .parts
+            .binary_search_by(|part| part.name.cmp(name))
+            .map_or("", |at| self.map.parts[at].word.as_str())
     }
 
     fn label<'n>(&'n self, name: &'n StableName) -> &'n str {

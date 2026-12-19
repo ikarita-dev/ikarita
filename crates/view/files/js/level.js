@@ -105,9 +105,13 @@ function placedText(place, cls, content) {
 const PATH_HEIGHT = 34;
 
 // The text of a path box: the repository, the label of a folder with its
-// `/`, or the label of a part (20b, D267).
+// `/`, or the label of a part (20b, D267). An App of the root folder with
+// the name of the repository that has its own step shows its kind word
+// (D436).
 function pathLabel(item, parts, repository) {
-  return item.name === null ? repository : parts.get(item.name).label;
+  if (item.name === null) return repository;
+  const part = parts.get(item.name);
+  return item.name.endsWith(':.') && part.label === repository ? `${part.word} ${part.label}` : part.label;
 }
 
 // The frame, its head and the path boxes with the line "contains" (20b);

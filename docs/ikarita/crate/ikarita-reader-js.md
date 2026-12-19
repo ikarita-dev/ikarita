@@ -59,7 +59,7 @@ flowchart TB
 
 ## Inside
 
-This part has 40 parts inside, 2 related parts outside and 168 relations.
+This part has 41 parts inside, 2 related parts outside and 169 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -68,7 +68,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-reader-js::custom`](ikarita-reader-js/custom.md) · The custom description template (23a, "Custom"; D353): when the file comment of a file matches the template of `<name>.toml`, its description is only the text at the place of `{description}`. · uses 2, used by 0
-- [module `ikarita-reader-js::facts`](ikarita-reader-js/facts.md) · The facts of a run (19a to 19c): the parts, the relations of the imports and of the `package.json` files, the files that are not owned, and what the map did not look for. · uses 17, used by 0
+- [module `ikarita-reader-js::facts`](ikarita-reader-js/facts.md) · The facts of a run (19a to 19c): the parts, the relations of the imports and of the `package.json` files, the files that are not owned, and what the map did not look for. · uses 18, used by 0
 
 ### Row 2
 
@@ -123,11 +123,12 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-reader-js::handlers`](ikarita-reader-js/handlers.md) · The handlers of a JavaScript Worker (21c, "The handlers of a JavaScript Worker"; D282): each method or property `fetch`, `scheduled`, `queue` or `email` of the `export default` of a file, an object literal or a class. · uses 1, used by 1
 - [module `ikarita-reader-js::html`](ikarita-reader-js/html.md) · What the reader takes from an HTML file (19a, "The configuration that the reader reads as data", "Step 3"): the `src` of each `<script>`, and whether the text is a page or the template of a server. · uses 0, used by 1
 - [module `ikarita-reader-js::kinds`](ikarita-reader-js/kinds.md) · The kinds of the parts of the TypeScript and JavaScript reader (19a, 19b; D204, D220): an App, its folders and its code files, and the job of a route of `vercel.json` (21c). · uses 1, used by 5
+- [module `ikarita-reader-js::listen`](ikarita-reader-js/listen.md) · The ports of the programs (27c, "Local addresses", D441): a start script of a `package.json` with `--port N`, `--port=N`, `-p N` or `PORT=N` listens on port N. · uses 0, used by 1
 - [module `ikarita-reader-js::literal`](ikarita-reader-js/literal.md) · The value of an escape sequence of a string of JavaScript, for a module name with a fixed text (19c). · uses 0, used by 2
-- [module `ikarita-reader-js::named`](ikarita-reader-js/named.md) · The names that a file exports at its top (22c, "The methods of a route"): `export function GET`, `export async function GET`, `export const GET = …`, `export const { GET, POST } = …`, `export { handler as GET }`, `export { GET } from "./x"`, and the line of `export default`. · uses 1, used by 1
 
 ### Row 9
 
+- [module `ikarita-reader-js::named`](ikarita-reader-js/named.md) · The names that a file exports at its top (22c, "The methods of a route"): `export function GET`, `export async function GET`, `export const GET = …`, `export const { GET, POST } = …`, `export { handler as GET }`, `export { GET } from "./x"`, and the line of `export default`. · uses 1, used by 1
 - [module `ikarita-reader-js::paths`](ikarita-reader-js/paths.md) · The paths of the repository (19a, "Rules for the whole reader"): the folder and the name of a path, a path from a folder, and the kinds of files by their extension. · uses 0, used by 23
 - [module `ikarita-reader-js::stack`](ikarita-reader-js/stack.md) · The size of the stack on which the reader parses (19a): tree-sitter parses with a stack of its own, and the reader walks a tree with a cursor, not by recursion; the large stack is a margin for the code of the libraries. · uses 0, used by 1
 - [module `ikarita-reader-js::tokens`](ikarita-reader-js/tokens.md) · The count of the tokens of a code file before its parse (19a, "The limits"): a linear scan that never counts fewer than the leaves of the tree of tree-sitter, also with the missing leaves of a recovery from an error, as in the Go reader (05a). · uses 0, used by 1

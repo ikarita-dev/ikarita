@@ -63,6 +63,10 @@ pub(crate) struct Package {
     pub lists: [Vec<Dependency>; 4],
     /// The texts of `scripts`.
     pub scripts: Vec<String>,
+    /// The texts of the scripts that start the program: `start`, `dev`,
+    /// `serve`, or a name that ends with `:start`, `:dev` or `:serve`
+    /// (D441).
+    pub starts: Vec<String>,
     /// True when `exports` or `imports` has more patterns or targets than
     /// the limits: the rest is ignored, and the map names the file (19a).
     pub over_limit: bool,
@@ -128,6 +132,14 @@ impl Package {
                 if let Some(members) = node.members() {
                     self.scripts = members
                         .iter()
+                        .filter_map(|m| text(&m.node).map(str::to_owned))
+                        .collect();
+                    self.starts = members
+                        .iter()
+                        .filter(|m| {
+                            let name = m.key.rsplit(':').next().unwrap_or("");
+                            matches!(name, "start" | "dev" | "serve")
+                        })
                         .filter_map(|m| text(&m.node).map(str::to_owned))
                         .collect();
                 }

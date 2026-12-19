@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the tree and the path"
 description: "Specifies the tree of parts in the aside and the path in the bar: the rows, the folder rows, the order, the indent, the chevron, the looks, the click, the double click, the keys, the mark between the tree and the map, the button Parts, and each item of the path."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T13:56:07+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T17:38:28+09:00" }
 ---
 
 This file specifies the two controls that show the reader where they are
@@ -252,8 +252,11 @@ There is no "Back" button: the Escape key goes up one level (D94; see
   `›` and the part. The last item is the open part.
 - An App with the stable name key `.` whose label is the name of the
   repository (D427) is one item with the repository (D429): the path is
-  `mobayilo › app`, not `mobayilo › mobayilo › app`. When that App is
-  open, the item of the repository is the item of the open part.
+  `shop › app`, not `shop › shop › app`. When that App is
+  open, the item of the repository is the item of the open part. This
+  holds only when that App is the only App with the key `.`; beside
+  another one (a Go module in the root folder), it is an item of its own
+  with its kind word: `shop › Rails app shop › app` (D436).
 - An item of the path is a button: a 1 px border `--line-bright`,
   background `--panel`, padding 3 px 8 px, 600 12.5px, `--soft`, one line.
   A part item has the kind word first (600 9.5px, capitals, letter spacing

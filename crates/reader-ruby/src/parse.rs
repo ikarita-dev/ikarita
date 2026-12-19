@@ -13,7 +13,7 @@ mod gemfile;
 mod walk;
 
 pub(crate) use doc::Doc;
-pub(crate) use env::EnvRead;
+pub(crate) use env::{EnvRead, LocalAddress};
 pub(crate) use gemfile::{Gem, Gemfile, Gemspec};
 
 /// The most references and requires of one file that count (27a).
@@ -80,6 +80,8 @@ pub(crate) struct RbFile {
     pub autoload_ignore: Vec<String>,
     /// The reads of an environment variable (27c, "Variables").
     pub env: Vec<EnvRead>,
+    /// The local addresses (27c, D441).
+    pub locals: Vec<LocalAddress>,
     /// True when the tree has an error: the file is read only in part
     /// (D229).
     pub partial: bool,

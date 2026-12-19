@@ -246,6 +246,7 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<F
         not_looked_for: list,
         packages: services.packages,
         variables: services.variables,
+        local_calls: services.local_calls,
         hosts,
         folder_words,
         ..Facts::default()

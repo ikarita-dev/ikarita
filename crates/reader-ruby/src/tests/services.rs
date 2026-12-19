@@ -140,3 +140,30 @@ fn each_read_of_env_with_a_fixed_name_is_a_variable() {
     };
     assert!(facts.not_looked_for.contains(&entry));
 }
+
+/// The tags of a Rails app: its framework and the gems of its interface,
+/// sign-in, admin, API and command line, as the tags of npm (D439); not
+/// another web framework, the asset tools, the jobs or a database driver
+/// that a database box shows.
+#[test]
+fn the_tags_of_a_rails_app_are_its_main_frameworks() {
+    let facts = read(&[
+        (
+            "Gemfile",
+            "gem \"rails\"\ngem \"sinatra\"\ngem \"propshaft\"\ngem \"importmap-rails\"\ngem \"solid_queue\"\ngem \"pg\"\ngem \"turbo-rails\"\ngem \"devise\"\n",
+        ),
+        (
+            "config/application.rb",
+            "module Shop\n  class Application < Rails::Application\n  end\nend\n",
+        ),
+        (
+            "app/models/application_record.rb",
+            "class ApplicationRecord < ActiveRecord::Base\nend\n",
+        ),
+    ]);
+    let app = facts.parts.iter().find(|part| part.name.as_str() == "ruby-app:.");
+    assert_eq!(
+        app.map(|app| app.tags.clone()),
+        Some(vec!["devise".to_owned(), "rails".to_owned(), "turbo-rails".to_owned()])
+    );
+}

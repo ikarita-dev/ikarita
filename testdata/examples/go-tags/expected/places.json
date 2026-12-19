@@ -229,7 +229,7 @@
           "height": 96
         },
         {
-          "part": "go-package:store",
+          "part": "go-package:web",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -240,7 +240,7 @@
           "height": 96
         },
         {
-          "part": "go-package:web",
+          "part": "go-package:store",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -267,9 +267,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 150,
+          "x": 133,
           "y": 546,
-          "width": 172,
+          "width": 177.6,
           "height": 54
         },
         {
@@ -278,7 +278,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 356,
+          "x": 344.6,
           "y": 546,
           "width": 172,
           "height": 54
@@ -289,9 +289,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 562,
+          "x": 550.6,
           "y": 546,
-          "width": 172,
+          "width": 200.4,
           "height": 54
         },
         {
@@ -300,7 +300,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 768,
+          "x": 785,
           "y": 546,
           "width": 172,
           "height": 54
@@ -311,7 +311,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 974,
+          "x": 991,
           "y": 546,
           "width": 172,
           "height": 54
@@ -322,9 +322,9 @@
           "from": "go-package:store",
           "to": "database:mongodb",
           "removed": false,
-          "path": "M824 298C824 321 529 321 529 344L529 456L529 468L529 484C529 511.5 236 511.5 236 539",
+          "path": "M1062 298C1062 321 767 321 767 344L767 456L767 468L767 484C767 511.5 221.8 511.5 221.8 539",
           "arrow": {
-            "x": 236,
+            "x": 221.8,
             "y": 546,
             "direction": "down"
           }
@@ -333,9 +333,9 @@
           "from": "go-package:store",
           "to": "database:mysql",
           "removed": false,
-          "path": "M855 298C855 321 767 321 767 344L767 456L767 468L767 484C767 511.5 442 511.5 442 539",
+          "path": "M1093 298C1093 321 838.8 321 838.8 344L838.8 456L838.8 468L838.8 484C838.8 511.5 430.6 511.5 430.6 539",
           "arrow": {
-            "x": 442,
+            "x": 430.6,
             "y": 546,
             "direction": "down"
           }
@@ -344,9 +344,9 @@
           "from": "go-package:store",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M886 298C886 321 788.1 321 788.1 344L788.1 456L788.1 468L788.1 484C788.1 511.5 648 511.5 648 539",
+          "path": "M1124 298C1124 321 929.4 321 929.4 344L929.4 456L929.4 468L929.4 484C929.4 511.5 650.8 511.5 650.8 539",
           "arrow": {
-            "x": 648,
+            "x": 650.8,
             "y": 546,
             "direction": "down"
           }
@@ -355,9 +355,9 @@
           "from": "go-package:store",
           "to": "database:redis",
           "removed": false,
-          "path": "M917 298C917 321 872.8 321 872.8 344L872.8 456L872.8 468L872.8 484C872.8 511.5 854 511.5 854 539",
+          "path": "M1155 298C1155 321 1019.9 321 1019.9 344L1019.9 456L1019.9 468L1019.9 484C1019.9 511.5 871 511.5 871 539",
           "arrow": {
-            "x": 854,
+            "x": 871,
             "y": 546,
             "direction": "down"
           }
@@ -366,9 +366,9 @@
           "from": "go-package:store",
           "to": "database:sqlite",
           "removed": false,
-          "path": "M948 298C948 321 957.6 321 957.6 344L957.6 456L957.6 468L957.6 484C957.6 511.5 1060 511.5 1060 539",
+          "path": "M1186 298C1186 321 1104.7 321 1104.7 344L1104.7 456L1104.7 468L1104.7 484C1104.7 511.5 1077 511.5 1077 539",
           "arrow": {
-            "x": 1060,
+            "x": 1077,
             "y": 546,
             "direction": "down"
           }
@@ -377,7 +377,7 @@
           "from": "go-package:web",
           "to": "go-package:helpers",
           "removed": false,
-          "path": "M1124 298C1124 321.5 648 321.5 648 345",
+          "path": "M886 298C886 321.5 648 321.5 648 345",
           "arrow": {
             "x": 648,
             "y": 352,

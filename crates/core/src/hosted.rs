@@ -8,6 +8,7 @@
 //! and facts go to the host, and each fact that names a removed part names
 //! the part that took it. A folder that stays takes the word that the
 //! host gives that folder (D431). An App with no host stays as it is.
+//! An App of `inside` becomes a part of the host with its folder (D440).
 
 use std::collections::{HashMap, HashSet};
 
@@ -53,8 +54,42 @@ pub(crate) fn join_hosted(all: &mut [ReaderFacts]) {
             rename(&mut facts.facts, &renamed);
         }
     }
+    nest_inside(all);
     for facts in all.iter_mut() {
         facts.facts.sort();
+    }
+}
+
+/// Makes each App of `inside` a part of the App of `hosts` of another
+/// reader with the same folder (D440): a program in the folder of a Rails
+/// app is a part of the Rails app, with its own parts.
+fn nest_inside(all: &mut [ReaderFacts]) {
+    let mut hosts: Vec<(usize, StableName, String)> = Vec::new();
+    for (at, facts) in all.iter().enumerate() {
+        for name in &facts.facts.hosts {
+            let part = facts.facts.parts.iter().find(|part| &part.name == name);
+            if let Some(found) = part.and_then(folder) {
+                hosts.push((at, name.clone(), found.to_owned()));
+            }
+        }
+    }
+    for (at, facts) in all.iter_mut().enumerate() {
+        let inside = std::mem::take(&mut facts.facts.inside);
+        for part in facts.facts.parts.iter_mut() {
+            if part.parent.is_some() || !inside.contains(&part.name) {
+                continue;
+            }
+            let own = folder(part).unwrap_or_default().to_owned();
+            if let Some((_, host, _)) = hosts
+                .iter()
+                .find(|(reader, _, found)| *reader != at && *found == own)
+            {
+                part.parent = Some(host.clone());
+                // A part inside an App has the role `inside` (02a); it keeps
+                // its kind and its word.
+                part.role = ikarita_model::Role::Inside;
+            }
+        }
     }
 }
 

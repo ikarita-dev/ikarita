@@ -6,8 +6,8 @@
 use std::collections::{BTreeMap, HashMap};
 
 use ikarita_model::{
-    Ecosystem, NotLookedFor, PackageFact, PartFact, Place, ReaderError, StableName, VariableFact,
-    catalog,
+    Ecosystem, LocalCallFact, NotLookedFor, PackageFact, PartFact, Place, ReaderError, StableName,
+    VariableFact, catalog,
 };
 
 use crate::child::{Kind, RbFiles, Read};
@@ -27,6 +27,8 @@ pub(crate) struct Services {
     pub packages: Vec<PackageFact>,
     pub variables: Vec<VariableFact>,
     pub entries: Vec<NotLookedFor>,
+    /// The local addresses (27c, D441).
+    pub local_calls: Vec<LocalCallFact>,
 }
 
 /// Each distinct `adapter:` of a `config/database.yml` whose value is a
@@ -150,6 +152,13 @@ pub(crate) fn services(
                     item.path = path;
                 }
             }
+            out.local_calls.extend(file.locals.iter().map(|local| LocalCallFact {
+                from: part.name.clone(),
+                port: local.port,
+                address: local.address.clone(),
+                variable: local.variable.clone(),
+                place: Place::line(path, local.line),
+            }));
             for read in &file.env {
                 match &read.name {
                     Some(name) => {

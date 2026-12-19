@@ -4,7 +4,7 @@ title: "ikarita spec 27a — the Ruby reader: files, Apps, words, parser and lim
 description: "How the Ruby reader of issue 8 finds its files and its Apps (a gem, a Rails app, a Rails engine, a Rack app, a Ruby program), gives their word, outputs and tags, which files it reads as data (Gemfile, gemspec, config/application.rb, config.ru, config/database.yml), its parser tree-sitter-ruby, its limits, its speed and its entries. The first of five files on the Ruby reader; accepted by the owner on 2026-12-19."
 tags: [ikarita, spec, ruby, issue-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T13:56:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T17:38:28+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-19T12:58:00+09:00" }
 ---
 
@@ -114,15 +114,21 @@ list `folderWords` of its facts; a folder of a joined App that stays
 takes that word, so `app/views` with only a service worker is `Rails
 views` (D431).
 
-A static website beside the folders of Rails (`mobycli-site/` with its
+A static website beside the folders of Rails (`cli-site/` with its
 own `index.html`) is a website App of its own, not a folder of the Rails
 app (19a, D433). A Rails app in the root folder is one row with the
 repository in the tree and one step with it in the path row (12d, 20b,
 D429).
 
 A `package.json` with a script that starts its own program, for example
-`node agent/server.js`, stays its own App beside the Rails app, with its
-package name. The files of `app/javascript` of importmap are still in the
+`node agent/server.js`, in the folder of the Rails app is a part inside the
+Rails app (D440): it keeps its kind word `Node.js program`, its package
+name, its description and its own services. The JavaScript reader lists
+such an App in `inside` (03a); the core gives it the Rails app as parent
+and the role `inside`. In another folder it stays its own App. The
+default error pages of Rails (`public/404.html`,
+`public/406-unsupported-browser.html`: three digits, then words with `-`)
+are no pages of the app (D437). The files of `app/javascript` of importmap are still in the
 Rails app. A Go module in `cli/` stays a box beside the Rails app (D234).
 Examples: `ruby-rails-esbuild`, `ruby-rails-node-program`,
 `ruby-rails-importmap` (27d).
@@ -194,12 +200,13 @@ The word `gem` says `library`, so the box has no chip (D242).
 
 A tag is the name of a gem of this fixed list, as written, when the App
 names it in any group: `rails`, `sinatra`, `hanami`, `roda`, `grape`,
-`turbo-rails`, `stimulus-rails`, `importmap-rails`, `jsbundling-rails`,
-`propshaft`, `sprockets`, `view_component`, `phlex-rails`, `devise`,
-`omniauth`, `avo`, `activeadmin`, `graphql`, `sidekiq`, `solid_queue`,
-`good_job`, `resque`, `whenever`, `thor`, `pg`, `mysql2`, `trilogy`,
-`sqlite3`, `redis`, `sequel`, `mongoid`, `mcp`, `fast-mcp`. A gem of the
-repository is never a tag (19a).
+`turbo-rails`, `stimulus-rails`, `view_component`, `phlex-rails`,
+`devise`, `omniauth`, `avo`, `activeadmin`, `graphql`, `thor`, `sequel`,
+`mongoid`, `mcp`, `fast-mcp` (D439: the rule of the tags of npm). Of the
+web frameworks, an App shows only the one of its word: a Rails app shows
+`rails`, not `sinatra`. The asset tools, the job libraries and the
+database drivers are no tag: the database box shows the engine. A gem of
+the repository is never a tag (19a).
 
 # The parser
 

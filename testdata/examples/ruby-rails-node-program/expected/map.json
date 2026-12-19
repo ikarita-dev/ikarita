@@ -4,11 +4,11 @@
     {
       "name": "js-app:.",
       "kind": "js-app",
-      "role": "app",
+      "role": "inside",
       "form": "plain",
       "word": "Node.js program",
       "label": "trip-planner-agent",
-      "parent": null,
+      "parent": "ruby-app:.",
       "outputs": [
         "binary"
       ],
@@ -221,7 +221,6 @@
         }
       ],
       "tags": [
-        "importmap-rails",
         "rails",
         "stimulus-rails"
       ],
@@ -352,6 +351,40 @@
       ]
     },
     {
+      "name": "ruby-file:app/services/planner_client.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "planner_client.rb",
+      "parent": "ruby-folder:app/services",
+      "outputs": [],
+      "description": {
+        "summary": "Asks the planning assistant for the stops of a trip.",
+        "docComment": {
+          "text": "Asks the planning assistant for the stops of a trip.",
+          "place": {
+            "path": "app/services/planner_client.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/services/planner_client.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/services/planner_client.rb"
+      ]
+    },
+    {
       "name": "ruby-folder:app",
       "kind": "ruby-folder",
       "role": "inside",
@@ -409,6 +442,27 @@
       "pages": [],
       "code": {
         "path": "app/models/application_record.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/services",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "services",
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/services/planner_client.rb",
         "line": null
       },
       "span": null,
@@ -484,6 +538,21 @@
             "line": 2
           },
           "name": "Trip"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/services/planner_client.rb",
+      "to": "js-app:.",
+      "exact": false,
+      "found": [
+        {
+          "fact": "address",
+          "place": {
+            "path": "app/services/planner_client.rb",
+            "line": 3
+          },
+          "name": "PLANNER_URL, default http://127.0.0.1:4100"
         }
       ]
     }

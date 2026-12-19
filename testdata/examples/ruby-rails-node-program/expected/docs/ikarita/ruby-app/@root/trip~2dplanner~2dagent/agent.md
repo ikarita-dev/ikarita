@@ -5,12 +5,12 @@ description: "No description in the code."
 x-ikarita-format: "1"
 ---
 
-[Map](../../README.md) › [Node.js program `trip-planner-agent`](../@root.md) › folder `agent`
+[Map](../../../README.md) › [Rails app `.`](../../@root.md) › [Node.js program `trip-planner-agent`](../trip~2dplanner~2dagent.md) › folder `agent`
 
 # folder `agent`
 
 - Kind: folder
-- Code: [`agent/server.js`](../../../../agent/server.js)
+- Code: [`agent/server.js`](../../../../../agent/server.js)
 
 ## What it does
 
@@ -22,7 +22,7 @@ None.
 
 ## Uses
 
-- [AI service `OpenAI`](../../outside-service/service-openai.md) · exact · 1 relation of a part inside · [`agent/server.js:2`](../../../../agent/server.js#L2)
+- [AI service `OpenAI`](../../../outside-service/service-openai.md) · exact · 1 relation of a part inside · [`agent/server.js:2`](../../../../../agent/server.js#L2)
 
 ## Used by
 
@@ -32,9 +32,9 @@ None.
 
 ```mermaid
 flowchart TB
-  js_app___Aroot__agent["folder agent"]:::this
+  ruby_app___Aroot__trip_T2dplanner_T2dagent__agent["folder agent"]:::this
   outside_service__service_openai[/"AI service OpenAI"/]:::outside
-  js_app___Aroot__agent --> outside_service__service_openai
+  ruby_app___Aroot__trip_T2dplanner_T2dagent__agent --> outside_service__service_openai
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```
@@ -46,10 +46,10 @@ This part has 1 part inside, 1 related part outside and 1 relation.
 ```mermaid
 flowchart TB
   outside_service__service_openai[/"AI service OpenAI"/]:::outside
-  subgraph js_app___Aroot__agent ["folder agent"]
-    js_app___Aroot__agent__server_T2ejs["JavaScript file server.js"]
+  subgraph ruby_app___Aroot__trip_T2dplanner_T2dagent__agent ["folder agent"]
+    ruby_app___Aroot__trip_T2dplanner_T2dagent__agent__server_T2ejs["JavaScript file server.js"]
   end
-  js_app___Aroot__agent__server_T2ejs --> outside_service__service_openai
+  ruby_app___Aroot__trip_T2dplanner_T2dagent__agent__server_T2ejs --> outside_service__service_openai
   classDef outside stroke-dasharray:4 3
 ```
 

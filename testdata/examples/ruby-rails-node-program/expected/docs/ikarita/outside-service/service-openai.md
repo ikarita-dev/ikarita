@@ -15,9 +15,9 @@ x-ikarita-format: "1"
 
 ## Used for
 
-`trip-planner-agent › agent ›`
+`. › trip-planner-agent › agent ›`
 
-- [JavaScript file `agent/server.js`](../js-app/@root/agent/server~2ejs.md): Answers the questions of a traveller about a trip. Package `@ai-sdk/openai`.
+- [JavaScript file `agent/server.js`](../ruby-app/@root/trip~2dplanner~2dagent/agent/server~2ejs.md): Answers the questions of a traveller about a trip. Package `@ai-sdk/openai`.
 
 ## What it does
 
@@ -36,14 +36,14 @@ None.
 
 ## Used by
 
-- [Node.js program `trip-planner-agent`](../js-app/@root.md) · exact · package `@ai-sdk/openai`, and 1 relation of a part inside · [`package.json:10`](../../../package.json#L10)
+- [Rails app `.`](../ruby-app/@root.md) · exact · 2 relations of parts inside · [`package.json:10`](../../../package.json#L10)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
-  js_app___Aroot("Node.js program trip-planner-agent")
+  ruby_app___Aroot("Rails app . · website")
   outside_service__service_openai[/"AI service OpenAI"/]:::this
-  js_app___Aroot --> outside_service__service_openai
+  ruby_app___Aroot --> outside_service__service_openai
   classDef this stroke-width:3px
 ```
