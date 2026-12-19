@@ -134,6 +134,8 @@ machine_values! {
         Built = "built",
         Types = "types",
         Minified = "minified",
+        /// A Homebrew formula or cask of a Ruby repository (27b, D406).
+        Packaging = "packaging",
         ThirdParty = "third-party",
     }
 }
@@ -184,6 +186,12 @@ machine_values! {
         Variable = "variable",
         /// A variable with a prefix of a service or a database (21a).
         VariableByName = "variable-by-name",
+        /// The base class of a code file that the map gives no line to,
+        /// for example `ApplicationRecord` (27c, D424).
+        BaseClass = "base-class",
+        /// The module of a Rails app in its `config/application.rb` (27a,
+        /// D426).
+        Module = "module",
     }
 }
 
@@ -214,6 +222,9 @@ machine_values! {
         /// (22c), or a Vercel cron reaches a route by a dynamic segment
         /// (D321): approximate.
         Calls = "calls",
+        /// A Ruby file names a constant that the used file owns (27c,
+        /// D403): approximate.
+        Constant = "constant",
     }
 }
 
@@ -223,6 +234,7 @@ machine_values! {
         Npm = "npm",
         Crates = "crates",
         Go = "go",
+        Rubygems = "rubygems",
     }
 }
 
@@ -233,6 +245,7 @@ machine_values! {
         Go = "go",
         Wrangler = "wrangler",
         Js = "js",
+        Ruby = "ruby",
     }
 }
 
@@ -305,6 +318,7 @@ impl FactKind {
                 | FactKind::Runs
                 | FactKind::Address
                 | FactKind::Calls
+                | FactKind::Constant
         )
     }
 

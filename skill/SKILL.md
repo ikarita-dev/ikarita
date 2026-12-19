@@ -20,9 +20,8 @@ and CI runs `{{NAME}} check`. It does not show changes that are not committed.
 3. Read "Used by" on these pages: these parts can break with your change;
    check them after it. "Indirect" counts those that use it through others.
 4. Read "What the map did not look for": two parts with no line can still be
-   related, for example by a call over the network. An `approximate` relation
-   comes from a parse with no type-check; an `exact` one from a Cargo
-   dependency, a Go import or a binding name.
+   related (a call over the network). `approximate`: from a parse with no
+   type-check; `exact`: a Cargo dependency, a Go import or a binding name.
 5. A part that you change says "No description in the code.": see below.
 6. For the data as JSON, run `{{NAME}} map --json --dry-run`.
    The key `data` inside `map` holds the parts and the relations.
@@ -38,9 +37,8 @@ Its first sentence must stand alone (the map box shows only it) and say what
 the part does for the app; for an outside service, what the user gets ("The
 receipt, sent with Resend"). Read the code first. The rule of each language:
 
-- Rust: a `//!` comment at the top of the file (a crate: `src/lib.rs` or
-  `src/main.rs`, or the `description` in `Cargo.toml`); in `mod name { … }`,
-  the `//!` lines go first in its braces.
+- Rust: `//!` lines at the top (a crate: `src/lib.rs`, `src/main.rs` or
+  `description` in `Cargo.toml`); in `mod name { … }`, first in its braces.
 - Go package: a comment directly above `package name`, with no empty line
   between, that starts with `// Package name`, in one file, best `doc.go`.
 - Go module: the comment of the Go package in the folder of `go.mod`. With no
@@ -56,6 +54,8 @@ receipt, sent with Resend"). Read the code first. The rule of each language:
 - Vue, Svelte or Astro: the same comment, at the top of the first `<script>`
   (Astro: the `---` lines at the top; add them if missing). A `.vue` or
   `.svelte` file with no script: `<!-- … -->` on line 1; add no script for it.
+- Ruby: `#` lines directly above the class or module of the file, with no
+  empty line; a Rails app: above `module <App>`; a gem: its gemspec `summary`.
 
 Folders that only group parts (such as `crates/`) and languages that
 `{{NAME}}` does not read yet get no description. With a template, a commit

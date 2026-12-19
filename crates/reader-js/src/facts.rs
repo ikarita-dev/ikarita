@@ -5,8 +5,8 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 use ikarita_model::{
-    FactKind, Facts, LeftOutReason, NotLookedFor, Output, Place, ReaderError, StableName, UsesFact,
-    UsesTarget,
+    FactKind, Facts, LeftOutReason, ListenFact, NotLookedFor, Output, Place, ReaderError,
+    StableName, UsesFact, UsesTarget,
 };
 
 use crate::apps::{Owner, Source};
@@ -94,12 +94,54 @@ pub(crate) fn facts(
             entries: &run.entries[at].first,
             configuration,
             left_out: left_out.into_iter().collect(),
+            joins: crate::browser::joins(repo, app),
         });
     }
     let websites: Vec<bool> = app_facts
         .iter()
         .map(|facts| facts.words.outputs.contains(&Output::Website))
         .collect();
+    let joins = run
+        .apps
+        .list
+        .iter()
+        .zip(&app_facts)
+        .filter(|(_, facts)| facts.joins)
+        .map(|(app, _)| StableName::of_path(&JS_APP, &app.folder).map_err(internal))
+        .collect::<Result<Vec<_>, _>>()?;
+    // A package with a program of its own: a part inside an App of another
+    // reader in the same folder, such as a Rails app (D440).
+    let inside = run
+        .apps
+        .list
+        .iter()
+        .zip(&app_facts)
+        .filter(|(app, facts)| app.source == Source::Package && !facts.joins)
+        .map(|(app, _)| StableName::of_path(&JS_APP, &app.folder).map_err(internal))
+        .collect::<Result<Vec<_>, _>>()?;
+    // The ports of the programs (D441).
+    let mut listens = Vec::new();
+    for app in run
+        .apps
+        .list
+        .iter()
+        .filter(|app| app.source == Source::Package)
+    {
+        let Some(package) = repo.packages.get(app.folder.as_str()) else {
+            continue;
+        };
+        let name = StableName::of_path(&JS_APP, &app.folder).map_err(internal)?;
+        for port in package
+            .starts
+            .iter()
+            .flat_map(|script| crate::listen::ports(script))
+        {
+            listens.push(ListenFact {
+                app: name.clone(),
+                port,
+            });
+        }
+    }
     let (parts, framework_entries) = parts(repo, &run.apps, &kept, &app_facts, &run.reads)?;
     entries.extend(framework_entries);
     let mut uses = Vec::new();
@@ -173,6 +215,9 @@ pub(crate) fn facts(
         runs: Vec::new(),
         addresses: calls.addresses,
         path_calls: calls.path_calls,
+        joins,
+        inside,
+        listens,
         ..Facts::default()
     };
     crate::vercel::add(repo, &run.apps, &mut facts)?;

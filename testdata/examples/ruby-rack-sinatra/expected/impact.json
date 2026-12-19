@@ -1,0 +1,107 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "ruby-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "ruby-app:.",
+    "selected": [
+      {
+        "part": "ruby-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app.rb",
+        "boxes": [
+          {
+            "part": "ruby-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app.rb",
+            "to": "ruby-folder:lib",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:lib",
+        "boxes": [
+          {
+            "part": "ruby-file:app.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app.rb",
+            "to": "ruby-folder:lib",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:lib",
+    "selected": [
+      {
+        "part": "ruby-file:app.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:lib/prices.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app.rb",
+            "to": "ruby-file:lib/prices.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:lib/prices.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app.rb",
+            "to": "ruby-file:lib/prices.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:lib",
+        "boxes": [
+          {
+            "part": "ruby-file:app.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app.rb",
+            "to": "ruby-file:lib/prices.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

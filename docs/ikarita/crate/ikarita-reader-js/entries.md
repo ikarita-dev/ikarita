@@ -27,7 +27,7 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/entries.rs:7`](../../../../crates/reader-js/src/entries.rs#L7)
 - [module `ikarita-reader-js::resolve`](resolve.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/entries.rs:9`](../../../../crates/reader-js/src/entries.rs#L9)
 
-Indirect: 16 more parts, through the parts above.
+Indirect: 17 more parts, through the parts above.
 
 ## Used by
 
@@ -39,7 +39,7 @@ Indirect: 16 more parts, through the parts above.
 - [module `ikarita-reader-js::stays_out`](stays_out.md) · approximate · `use` line · [`crates/reader-js/src/stays_out.rs:9`](../../../../crates/reader-js/src/stays_out.rs#L9)
 - [module `ikarita-reader-js::vercel`](vercel.md) · approximate · `use` line · [`crates/reader-js/src/vercel.rs:14`](../../../../crates/reader-js/src/vercel.rs#L14)
 
-Indirect: 11 more parts, through the parts above.
+Indirect: 12 more parts, through the parts above.
 
 ## Neighbours
 

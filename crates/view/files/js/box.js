@@ -8,24 +8,25 @@ function markWord(cls) {
   return word;
 }
 
+// A label wider than its box goes onto a second line, and the
+// description then has one line (D432): 8.4 px for each character, a
+// little more than the 8.1 px of the font, so a label never gets cut.
+const LABEL_CHAR = 8.4;
+
 // The text of a box: the kind word and chips, the label, the description
 // or the facts, and the badges.
-function levelText(part, ending) {
+function levelText(part, ending, width, readers) {
+  const wraps = part.label.length * LABEL_CHAR > width - 22;
   const lines = [
     element('div', 'l1', [
       markWord('mark-word'),
       kindNodes(part),
       outputWords(part).map((word) => element('span', 'chip', word)),
     ]),
-    element('div', 'label', part.label),
+    element('div', wraps ? 'label wraps' : 'label', part.label),
   ];
   if (!isCode(part)) {
-    const facts = [];
-    storeFacts(part).forEach(([word, value], index) => {
-      if (index > 0) facts.push(' · ');
-      facts.push(`${word} `, element('code', null, value));
-    });
-    lines.push(element('div', 'summary', facts));
+    lines.push(element('div', 'summary', boxFacts(part, width, wraps ? 1 : 2, readers)));
     return lines;
   }
   if (part.description) {
@@ -41,22 +42,31 @@ function levelText(part, ending) {
   return lines;
 }
 
-// The room of the kind word of an outside box in px, beside the chip
-// `outside`: a word of n characters is n × 6.2 px wide (monospace).
-const OUTSIDE_ROOM = { outside: 60, job: 67 };
+// The facts on the box of a part that is not code: one package (D438), or
+// the first fact of a data store, with no word when it does not fit
+// (D442), or each fact. An outside service has 17 px padding on each side.
+function boxFacts(part, width, lines, readers) {
+  const room = width - (part.role === 'outside' ? 34 : 22);
+  const words = packageWords(part, room, lines, readers);
+  if (words) return words;
+  const facts = storeFacts(part);
+  if (part.role === 'data' && facts.length > 0) {
+    const [word, value] = facts[0];
+    return [(word.length + value.length + 2) * 6.6 > room * lines ? '' : `${word} `, element('code', null, value)];
+  }
+  return facts.flatMap(([word, value], index) => [index > 0 ? ' · ' : '', `${word} `, element('code', null, value)]);
+}
 
-// The text of an outside box: the kind word with the chip `outside`, and
-// the label.
+// The text of an outside box: the kind word on line 1, the label with the
+// chip `outside` on line 2. The box is wide enough for both lines, so no
+// word is cut (D435).
 function outsideText(part) {
-  const kind = kindNodes(part);
-  if (part.word.length * 6.2 > (OUTSIDE_ROOM[part.role] || 91)) kind.at(-1).classList.add('long');
   return [
-    element('div', 'l1', [
-      markWord('mark-word'),
-      kind,
+    element('div', 'l1', [markWord('mark-word'), kindNodes(part)]),
+    element('div', 'l2', [
+      element('span', 'label', part.label),
       element('span', 'chip outside-word', 'outside'),
     ]),
-    element('div', 'label', part.label),
     markWord('stale-word'),
   ];
 }
@@ -77,7 +87,8 @@ function insideButton(count, open) {
 }
 
 // One box. `place` is its place; `look` says what it is:
-// { outside, insideCount, open }.
+// { outside, insideCount, open, readers }: `readers` are the readers of
+// the Apps that use the part (D443).
 function boxGroup(place, part, look) {
   const { width: w, height: h } = place;
   const shape = shapeOf(part, w, h);
@@ -98,7 +109,7 @@ function boxGroup(place, part, look) {
   group.appendChild(svgElement('path', { class: 'shape', d: shape.path }));
   if (shape.extra) group.appendChild(svgElement('path', { class: 'shape-extra', d: shape.extra }));
   const ending = look.insideCount > 0 ? insideButton(look.insideCount, look.open) : null;
-  group.appendChild(placedText(place, '', look.outside ? outsideText(part) : levelText(part, ending)));
+  group.appendChild(placedText(place, '', look.outside ? outsideText(part) : levelText(part, ending, w, look.readers)));
   group.appendChild(svgElement('title', {}, partName(part)));
   return group;
 }

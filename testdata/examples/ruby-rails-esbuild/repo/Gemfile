@@ -1,0 +1,7 @@
+source "https://rubygems.org"
+
+gem "rails", "~> 8.0"
+gem "jsbundling-rails"
+gem "cssbundling-rails"
+gem "stimulus-rails"
+gem "twilio-ruby", "~> 7.9"

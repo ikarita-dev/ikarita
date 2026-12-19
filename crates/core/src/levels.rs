@@ -59,9 +59,11 @@ pub struct LevelPicture {
     /// The text of the head of the frame (20b, "The frame and its head");
     /// `None` for a picture with the box of the open part of 08a.
     pub head: Option<String>,
-    /// The label of each outside box, by part (20b, D266): an outside box
-    /// is as wide as its label needs. Empty for a picture with no path row.
-    pub outside: Vec<(StableName, String)>,
+    /// The label and the kind word of each outside box, by part (20b,
+    /// D266, D435): an outside box is as wide as its label needs, and as
+    /// its kind word with the chip `outside`. Empty for a picture with no
+    /// path row.
+    pub outside: Vec<(StableName, String, String)>,
 }
 
 /// One box of the path row: the name of a folder or a part, `None` for the
@@ -253,5 +255,7 @@ pub fn home_open(map: &Map) -> Option<StableName> {
 
 #[cfg(test)]
 pub(crate) mod folder_tests;
+#[cfg(test)]
+mod root_tests;
 #[cfg(test)]
 mod tests;

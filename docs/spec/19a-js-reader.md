@@ -4,7 +4,7 @@ title: "ikarita spec — the TypeScript and JavaScript reader: files, Apps, word
 description: "How the TypeScript and JavaScript reader finds its files and its Apps (packages, plain websites, Worker projects), gives their word, outputs and tags, which configuration it reads as data, its parser, its limits and its speed."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T06:58:31+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T13:56:20+09:00" }
 ---
 
 This file is the first of five files on the TypeScript and JavaScript
@@ -183,6 +183,14 @@ and 2 contains it, and one of these is true:
 - A website can be inside a crate or a Go module. It is an App of its own,
   on level 1 (D31): `public/` of a crate is then a website that the crate
   can serve.
+- **A website beside the folders of Rails** (D433). A package that only
+  builds the browser code of a Rails app (below, D423) does not contain a
+  website whose first folder below the package is not a folder of Rails:
+  `app`, `bin`, `config`, `db`, `lib`, `log`, `public`, `spec`, `storage`,
+  `test`, `tmp` or `vendor`. So `cli-site/index.html` next to `app/`
+  is a website App of its own, as it is outside a Rails folder;
+  `public/help/index.html` stays a file of the Rails app (example
+  `ruby-rails-esbuild`).
 
 A repository with 19 small folders, each with its own `index.html` and
 `script.js`, gives 19 Apps. This is right: they are 19 programs.
@@ -196,6 +204,19 @@ makes that folder an App. The folders that `19b` leaves out do not count.
 
 Each other loose file is no box. The map says so with one entry for each
 folder of the root ("The entries").
+
+## The browser code of a Rails app
+
+Two Apps only build the code of an App of another reader, and the core
+puts them inside it (27a, "One box for a Rails app"; D423): a package
+whose scripts only build and test (for example `esbuild`, `tailwindcss`,
+`bin/rails tailwindcss:build`, `node --test`), with no `main`, `module`,
+`browser`, `exports` or `bin`, no framework, no `index.html`, no Wrangler
+file and no other package that names it; and the folder `app/javascript`
+of a folder with `config/importmap.rb` that has no App. The reader gives
+them in the list `joins` of its facts. The second is an App with the word
+`browser code` and one folder `app/javascript` with that word, which holds
+its files. With no Rails app, each stays an App.
 
 # The word, the outputs and the tags
 
@@ -421,6 +442,7 @@ result, the order of the tables decides.
 | --- | --- |
 | D18, D57, D59 | Rules for the whole reader |
 | D32, D204 | The Apps; The word |
+| D433 | Step 3: plain websites (a website beside the folders of Rails) |
 | D35 | The tags |
 | D36 | The outputs |
 | D46, D209 | The entries; Rules for the whole reader (the component files) |

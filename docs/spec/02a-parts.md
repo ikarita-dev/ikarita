@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the parts"
 description: "Specifies the tree of parts, the roles, the kinds, the labels, the outputs, the tags, the link to the code, the span of a module written inside a file, the facts of a data store, and the rules of sameness."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T00:48:17+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T13:22:46+09:00" }
 ---
 
 This file is the first of five files on the model of ikarita v0. It
@@ -222,7 +222,9 @@ file of its own (D118).
 Fact { name, value }
 ```
 
-Only a part that is not code has facts; a code part has an empty list. The facts of a data store
+Only a part that is not code has facts. A code part has an empty list, with
+one exception: the Ruby reader gives a code file the fact `base-class` and a
+Rails app the fact `module` (D424, D426). The facts of a data store
 describe it (D52). They have these names, in this order. Each value is a string.
 [The Wrangler reader: data stores](/spec/06b-wrangler-stores.md) says when
 each fact is present and how each value is read.

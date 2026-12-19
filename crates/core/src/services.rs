@@ -140,11 +140,37 @@ fn part(item: Found, variables: &[&VariableFact]) -> PartFact {
         read.into_iter()
             .map(|name| fact_of(FactName::Variable, name.to_owned())),
     );
+    without_bare_packages(&mut facts);
     let kind = PartKind::new(kind_of(target.role), target.role, target.word);
     let code = declared.unwrap_or(first).clone();
     let mut part = PartFact::new(name_of(target), &kind, target.name, code);
     part.facts = facts.into_iter().collect();
     part
+}
+
+/// Removes `<name> in <manifest>` of a use when the same manifest
+/// declares the package with its version (`stripe ~> 12.0 in Gemfile`):
+/// one fact for each package and manifest (D438).
+fn without_bare_packages(facts: &mut BTreeSet<Fact>) {
+    let packages: Vec<String> = facts
+        .iter()
+        .filter(|fact| fact.name == FactName::Package)
+        .map(|fact| fact.value.clone())
+        .collect();
+    facts.retain(|fact| {
+        fact.name != FactName::Package
+            || !fact
+                .value
+                .split_once(" in ")
+                .is_some_and(|(name, manifest)| {
+                    !name.contains(' ')
+                        && packages.iter().any(|other| {
+                            other != &fact.value
+                                && other.starts_with(&format!("{name} "))
+                                && other.ends_with(&format!(" in {manifest}"))
+                        })
+                })
+    });
 }
 
 /// `<name> <version> (feature <feature>) in <manifest>` (21a).

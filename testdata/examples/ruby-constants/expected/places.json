@@ -1,0 +1,1222 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 582,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 192.8,
+        "height": 28,
+        "text": "ruby-constants · 3 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-constants",
+          "x": 224.4,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        }
+      ],
+      "contains": "M291 64C291 95 140.4 95 140.4 126L140.4 142L140.4 148",
+      "boxes": [
+        {
+          "part": "ruby-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-app:other",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:stripe",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 189,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-app:.",
+          "to": "service:stripe",
+          "removed": false,
+          "path": "M172 298C172 321.5 291 321.5 291 345",
+          "arrow": {
+            "x": 291,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "ruby-app:.",
+      "width": 373,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 312.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 178.4,
+        "height": 28,
+        "text": "Rails app . · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-constants",
+          "x": 66.6,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:.",
+          "text": ".",
+          "x": 233.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M269.8 64C269.8 95 133.2 95 133.2 126L133.2 142L133.2 148",
+      "boxes": [
+        {
+          "part": "ruby-folder:app",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 84.2,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:stripe",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 100.2,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-folder:app",
+          "to": "service:stripe",
+          "removed": false,
+          "path": "M186.2 298L186.2 318L186.2 334L186.2 389",
+          "arrow": {
+            "x": 186.2,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "ruby-app:other",
+      "width": 402,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 341.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 207.2,
+        "height": 28,
+        "text": "Rails app other · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-constants",
+          "x": 76.5,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:other",
+          "text": "other",
+          "x": 243.7,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M284.2 64C284.2 95 147.6 95 147.6 126L147.6 142L147.6 148",
+      "boxes": [
+        {
+          "part": "ruby-folder:other/app",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 98.6,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "ruby-folder:app",
+      "width": 582,
+      "height": 630,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder app · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-constants",
+          "x": 118.4,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:.",
+          "text": ".",
+          "x": 285.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app",
+          "text": "app",
+          "x": 391.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M427.6 64C427.6 95 129.6 95 129.6 126L129.6 142L129.6 148",
+      "boxes": [
+        {
+          "part": "ruby-folder:app/helpers",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-folder:app/services",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-folder:app/models",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 189,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:stripe",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 205,
+          "y": 546,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-folder:app/services",
+          "to": "ruby-folder:app/models",
+          "removed": false,
+          "path": "M371.2 298C371.2 321.5 291 321.5 291 345",
+          "arrow": {
+            "x": 291,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-folder:app/services",
+          "to": "service:stripe",
+          "removed": false,
+          "path": "M448.8 298C448.8 321 410 321 410 344L410 456L410 468L410 484C410 511.5 291 511.5 291 539",
+          "arrow": {
+            "x": 291,
+            "y": 546,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "ruby-folder:app/helpers",
+      "width": 536,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 108.1,
+        "y": 134,
+        "width": 319.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 122.1,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "view helpers · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-constants",
+          "x": 30,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:.",
+          "text": ".",
+          "x": 197.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app",
+          "text": "app",
+          "x": 303.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app/helpers",
+          "text": "helpers",
+          "x": 409.2,
+          "y": 30,
+          "width": 96.6,
+          "height": 34
+        }
+      ],
+      "contains": "M457.5 64C457.5 95 214.9 95 214.9 126L214.9 142L214.9 148",
+      "boxes": [
+        {
+          "part": "ruby-file:app/helpers/application_helper.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 165.9,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "ruby-folder:app/models",
+      "width": 820,
+      "height": 586,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 242,
+        "width": 760,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 256,
+        "width": 185.6,
+        "height": 28,
+        "text": "Rails models · 6 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-constants",
+          "x": 176,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:.",
+          "text": ".",
+          "x": 343.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app",
+          "text": "app",
+          "x": 449.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app/models",
+          "text": "models",
+          "x": 555.2,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M599.6 64C599.6 87 306.8 87 306.8 110L306.8 180C306.8 207 136.8 207 136.8 234L136.8 250L136.8 256",
+      "boxes": [
+        {
+          "part": "ruby-folder:app/services",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 323.8,
+          "y": 118,
+          "width": 172.4,
+          "height": 54
+        },
+        {
+          "part": "ruby-file:app/models/both.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-file:app/models/child.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-file:app/models/user.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 546,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-file:app/models/foo_bar.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 70,
+          "y": 460,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-file:app/models/foobar.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 308,
+          "y": 460,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-file:app/models/order.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 546,
+          "y": 460,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-file:app/models/both.rb",
+          "to": "ruby-file:app/models/foo_bar.rb",
+          "removed": false,
+          "path": "M133.2 406C133.2 429.5 172 429.5 172 453",
+          "arrow": {
+            "x": 172,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-file:app/models/both.rb",
+          "to": "ruby-file:app/models/foobar.rb",
+          "removed": false,
+          "path": "M210.8 406C210.8 429.5 410 429.5 410 453",
+          "arrow": {
+            "x": 410,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-file:app/models/child.rb",
+          "to": "ruby-file:app/models/order.rb",
+          "removed": false,
+          "path": "M410 406C410 429.5 609.2 429.5 609.2 453",
+          "arrow": {
+            "x": 609.2,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-folder:app/services",
+          "to": "ruby-file:app/models/order.rb",
+          "removed": false,
+          "path": "M410 172C410 203 491 203 491 234L491 250L491 248L491 292C491 297 529 297 529 302L529 414C529 433.5 686.8 433.5 686.8 453",
+          "arrow": {
+            "x": 686.8,
+            "y": 460,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "ruby-folder:app/services",
+      "width": 820,
+      "height": 630,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 207.2,
+        "height": 28,
+        "text": "folder services · 5 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-constants",
+          "x": 168.2,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:.",
+          "text": ".",
+          "x": 335.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app",
+          "text": "app",
+          "x": 441.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app/services",
+          "text": "services",
+          "x": 547.4,
+          "y": 30,
+          "width": 104.4,
+          "height": 34
+        }
+      ],
+      "contains": "M599.6 64C599.6 95 147.6 95 147.6 126L147.6 142L147.6 148",
+      "boxes": [
+        {
+          "part": "ruby-file:app/services/fetcher.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-folder:app/services/billing",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-file:app/services/uses_admin.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-file:app/services/http_client.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 189,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-folder:app/services/admin",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 427,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-folder:app/models",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 221,
+          "y": 546,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "service:stripe",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 427,
+          "y": 546,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-file:app/services/fetcher.rb",
+          "to": "ruby-file:app/services/http_client.rb",
+          "removed": false,
+          "path": "M172 298C172 321.5 291 321.5 291 345",
+          "arrow": {
+            "x": 291,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-file:app/services/uses_admin.rb",
+          "to": "ruby-folder:app/services/admin",
+          "removed": false,
+          "path": "M648 298C648 321.5 529 321.5 529 345",
+          "arrow": {
+            "x": 529,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-folder:app/services/billing",
+          "to": "ruby-folder:app/models",
+          "removed": false,
+          "path": "M371.2 298C371.2 321 408.4 321 408.4 344L408.4 456L408.4 468L408.4 484C408.4 511.5 307 511.5 307 539",
+          "arrow": {
+            "x": 307,
+            "y": 546,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-folder:app/services/billing",
+          "to": "service:stripe",
+          "removed": false,
+          "path": "M448.8 298C448.8 321 411.6 321 411.6 344L411.6 456L411.6 468L411.6 484C411.6 511.5 513 511.5 513 539",
+          "arrow": {
+            "x": 513,
+            "y": 546,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "ruby-folder:app/services/admin",
+      "width": 820,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 242,
+        "width": 760,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 256,
+        "width": 185.6,
+        "height": 28,
+        "text": "folder admin · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-constants",
+          "x": 119.7,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:.",
+          "text": ".",
+          "x": 286.9,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app",
+          "text": "app",
+          "x": 392.9,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app/services",
+          "text": "services",
+          "x": 498.9,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app/services/admin",
+          "text": "admin",
+          "x": 619.3,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M659.8 64C659.8 87 532.7 87 532.7 110L532.7 180C532.7 207 136.8 207 136.8 234L136.8 250L136.8 256",
+      "boxes": [
+        {
+          "part": "ruby-file:app/services/uses_admin.rb",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 304.3,
+          "y": 118,
+          "width": 211.4,
+          "height": 54
+        },
+        {
+          "part": "ruby-file:app/services/admin/a.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-file:app/services/admin/b.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-file:app/services/admin/c.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 546,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-file:app/services/uses_admin.rb",
+          "to": "ruby-file:app/services/admin/a.rb",
+          "removed": false,
+          "path": "M410 172C410 203 246.6 203 246.6 234L246.6 250L246.6 248L246.6 292C246.6 297.5 172 297.5 172 303",
+          "arrow": {
+            "x": 172,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "ruby-folder:app/services/billing",
+      "width": 657,
+      "height": 630,
+      "rowCount": 5,
+      "frame": {
+        "x": 67.1,
+        "y": 134,
+        "width": 522,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 81.1,
+        "y": 148,
+        "width": 200,
+        "height": 28,
+        "text": "folder billing · 4 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-constants",
+          "x": 30,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:.",
+          "text": ".",
+          "x": 197.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app",
+          "text": "app",
+          "x": 303.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app/services",
+          "text": "services",
+          "x": 409.2,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app/services/billing",
+          "text": "billing",
+          "x": 529.6,
+          "y": 30,
+          "width": 96.6,
+          "height": 34
+        }
+      ],
+      "contains": "M577.9 64C577.9 95 181.1 95 181.1 126L181.1 142L181.1 148",
+      "boxes": [
+        {
+          "part": "ruby-file:app/services/billing/caller.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 107.1,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-file:app/services/billing/compact.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 345.1,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-file:app/services/billing/refund.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 107.1,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-file:app/services/billing/order.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 345.1,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:stripe",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 139.1,
+          "y": 546,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "ruby-folder:app/models",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 345.1,
+          "y": 546,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-file:app/services/billing/caller.rb",
+          "to": "ruby-file:app/services/billing/refund.rb",
+          "removed": false,
+          "path": "M209.1 298L209.1 345",
+          "arrow": {
+            "x": 209.1,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-file:app/services/billing/compact.rb",
+          "to": "ruby-folder:app/models",
+          "removed": false,
+          "path": "M447.1 298C447.1 321 328.1 321 328.1 344L328.1 456L328.1 468L328.1 484C328.1 511.5 463.8 511.5 463.8 539",
+          "arrow": {
+            "x": 463.8,
+            "y": 546,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-file:app/services/billing/refund.rb",
+          "to": "ruby-file:app/services/billing/order.rb",
+          "removed": false,
+          "path": "M311.1 400L338.1 400",
+          "arrow": {
+            "x": 345.1,
+            "y": 400,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "ruby-file:app/services/billing/refund.rb",
+          "to": "ruby-folder:app/models",
+          "removed": false,
+          "path": "M170.3 448L170.3 468L170.3 484C170.3 511.5 398.4 511.5 398.4 539",
+          "arrow": {
+            "x": 398.4,
+            "y": 546,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-file:app/services/billing/refund.rb",
+          "to": "service:stripe",
+          "removed": false,
+          "path": "M247.9 448L247.9 468L247.9 484C247.9 511.5 225.1 511.5 225.1 539",
+          "arrow": {
+            "x": 225.1,
+            "y": 546,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "ruby-folder:other/app",
+      "width": 406,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 50,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 64,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder app · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-constants",
+          "x": 30,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:other",
+          "text": "other",
+          "x": 197.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:other/app",
+          "text": "app",
+          "x": 303.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M339.2 64C339.2 95 149.6 95 149.6 126L149.6 142L149.6 148",
+      "boxes": [
+        {
+          "part": "ruby-folder:other/app/models",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 100.6,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "ruby-folder:other/app/models",
+      "width": 528,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 104.2,
+        "y": 134,
+        "width": 319.6,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 118.2,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "Rails models · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-constants",
+          "x": 30,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:other",
+          "text": "other",
+          "x": 197.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:other/app",
+          "text": "app",
+          "x": 303.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:other/app/models",
+          "text": "models",
+          "x": 409.2,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M453.6 64C453.6 95 211 95 211 126L211 142L211 148",
+      "boxes": [
+        {
+          "part": "ruby-file:other/app/models/account.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 162,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-file:other/app/models/user.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 162,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-file:other/app/models/account.rb",
+          "to": "ruby-file:other/app/models/user.rb",
+          "removed": false,
+          "path": "M264 298L264 345",
+          "arrow": {
+            "x": 264,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

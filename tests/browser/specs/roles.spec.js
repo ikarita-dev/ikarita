@@ -79,7 +79,7 @@ for (const ground of ['ink', 'paper']) {
     await goTo(page, canonical({ open: 'ruby-folder:shop/app/models' }, data.homeOpen));
     const cut = await page.locator('#map .box.outside').evaluateAll((all) => all.filter((item) => {
       const chip = item.querySelector('.outside-word').getBoundingClientRect();
-      return chip.right > item.querySelector('.l1').getBoundingClientRect().right + 0.5;
+      return chip.right > item.querySelector('.l2').getBoundingClientRect().right + 0.5;
     }).length);
     expect(cut).toBe(0);
     problems.push(...await watched.all());

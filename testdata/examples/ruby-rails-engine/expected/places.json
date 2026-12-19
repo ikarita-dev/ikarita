@@ -1,0 +1,1144 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 409,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 348.4,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 214.4,
+        "height": 28,
+        "text": "ruby-rails-engine · 2 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-rails-engine",
+          "x": 125.9,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        }
+      ],
+      "contains": "M204.2 64C204.2 95 151.2 95 151.2 126L151.2 142L151.2 148",
+      "boxes": [
+        {
+          "part": "ruby-app:app-host",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 102.2,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-app:gems/accounts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 102.2,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-app:app-host",
+          "to": "ruby-app:gems/accounts",
+          "removed": false,
+          "path": "M204.2 298L204.2 345",
+          "arrow": {
+            "x": 204.2,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "ruby-app:app-host",
+      "width": 423,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 362.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 228.8,
+        "height": 28,
+        "text": "Rails app app-host · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-rails-engine",
+          "x": 63.9,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:app-host",
+          "text": "app-host",
+          "x": 254.5,
+          "y": 30,
+          "width": 104.4,
+          "height": 34
+        }
+      ],
+      "contains": "M306.7 64C306.7 95 158.4 95 158.4 126L158.4 142L158.4 148",
+      "boxes": [
+        {
+          "part": "ruby-folder:app-host/app",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 109.4,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-app:gems/accounts",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 125.2,
+          "y": 396,
+          "width": 172.4,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-folder:app-host/app",
+          "to": "ruby-app:gems/accounts",
+          "removed": false,
+          "path": "M211.4 298L211.4 318L211.4 334L211.4 389",
+          "arrow": {
+            "x": 211.4,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "ruby-app:gems/accounts",
+      "width": 582,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 242,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 256,
+        "width": 250.4,
+        "height": 28,
+        "text": "Rails engine accounts · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-rails-engine",
+          "x": 143.5,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:gems/accounts",
+          "text": "accounts",
+          "x": 334.1,
+          "y": 30,
+          "width": 104.4,
+          "height": 34
+        }
+      ],
+      "contains": "M386.3 64C386.3 87 394.2 87 394.2 110L394.2 180C394.2 207 169.2 207 169.2 234L169.2 250L169.2 256",
+      "boxes": [
+        {
+          "part": "ruby-app:app-host",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 204.8,
+          "y": 118,
+          "width": 172.4,
+          "height": 54
+        },
+        {
+          "part": "ruby-folder:gems/accounts/app",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-folder:gems/accounts/lib",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-app:app-host",
+          "to": "ruby-folder:gems/accounts/app",
+          "removed": false,
+          "path": "M291 172C291 203 311.4 203 311.4 234L311.4 250L311.4 248L311.4 292C311.4 297.5 172 297.5 172 303",
+          "arrow": {
+            "x": 172,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "ruby-folder:app-host/app",
+      "width": 443,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 68.9,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 82.9,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder app · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-rails-engine",
+          "x": 30,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:app-host",
+          "text": "app-host",
+          "x": 220.6,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app-host/app",
+          "text": "app",
+          "x": 341,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M377 64C377 95 168.5 95 168.5 126L168.5 142L168.5 148",
+      "boxes": [
+        {
+          "part": "ruby-folder:app-host/app/controllers",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 119.5,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-app:gems/accounts",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 135.3,
+          "y": 396,
+          "width": 172.4,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-folder:app-host/app/controllers",
+          "to": "ruby-app:gems/accounts",
+          "removed": false,
+          "path": "M221.5 298L221.5 318L221.5 334L221.5 389",
+          "arrow": {
+            "x": 221.5,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "ruby-folder:app-host/app/controllers",
+      "width": 605,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 124.6,
+        "y": 134,
+        "width": 355.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 138.6,
+        "y": 148,
+        "width": 221.6,
+        "height": 28,
+        "text": "Rails controllers · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-rails-engine",
+          "x": 30,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:app-host",
+          "text": "app-host",
+          "x": 220.6,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app-host/app",
+          "text": "app",
+          "x": 341,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app-host/app/controllers",
+          "text": "controllers",
+          "x": 447,
+          "y": 30,
+          "width": 127.8,
+          "height": 34
+        }
+      ],
+      "contains": "M510.9 64C510.9 95 249.4 95 249.4 126L249.4 142L249.4 148",
+      "boxes": [
+        {
+          "part": "ruby-file:app-host/app/controllers/sessions_controller.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 200.4,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-app:gems/accounts",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 216.2,
+          "y": 396,
+          "width": 172.4,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-file:app-host/app/controllers/sessions_controller.rb",
+          "to": "ruby-app:gems/accounts",
+          "removed": false,
+          "path": "M302.4 298L302.4 318L302.4 334L302.4 389",
+          "arrow": {
+            "x": 302.4,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "ruby-folder:gems/accounts/app",
+      "width": 443,
+      "height": 586,
+      "rowCount": 5,
+      "frame": {
+        "x": 68.9,
+        "y": 242,
+        "width": 305.2,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 82.9,
+        "y": 256,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder app · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-rails-engine",
+          "x": 30,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:gems/accounts",
+          "text": "accounts",
+          "x": 220.6,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:gems/accounts/app",
+          "text": "app",
+          "x": 341,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M377 64C377 87 324.7 87 324.7 110L324.7 180C324.7 207 168.5 207 168.5 234L168.5 250L168.5 256",
+      "boxes": [
+        {
+          "part": "ruby-app:app-host",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 135.3,
+          "y": 118,
+          "width": 172.4,
+          "height": 54
+        },
+        {
+          "part": "ruby-folder:gems/accounts/app/controllers",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 119.5,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-folder:gems/accounts/app/services",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 119.5,
+          "y": 460,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-app:app-host",
+          "to": "ruby-folder:gems/accounts/app/services",
+          "removed": false,
+          "path": "M221.5 172C221.5 203 271.1 203 271.1 234L271.1 250L271.1 248L271.1 292C271.1 297 102.5 297 102.5 302L102.5 414C102.5 433.5 182.7 433.5 182.7 453",
+          "arrow": {
+            "x": 182.7,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-folder:gems/accounts/app/controllers",
+          "to": "ruby-folder:gems/accounts/app/services",
+          "removed": false,
+          "path": "M221.5 406C221.5 429.5 260.3 429.5 260.3 453",
+          "arrow": {
+            "x": 260.3,
+            "y": 460,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "ruby-folder:gems/accounts/app/controllers",
+      "width": 605,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 124.6,
+        "y": 134,
+        "width": 355.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 138.6,
+        "y": 148,
+        "width": 221.6,
+        "height": 28,
+        "text": "Rails controllers · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-rails-engine",
+          "x": 30,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:gems/accounts",
+          "text": "accounts",
+          "x": 220.6,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:gems/accounts/app",
+          "text": "app",
+          "x": 341,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:gems/accounts/app/controllers",
+          "text": "controllers",
+          "x": 447,
+          "y": 30,
+          "width": 127.8,
+          "height": 34
+        }
+      ],
+      "contains": "M510.9 64C510.9 95 249.4 95 249.4 126L249.4 142L249.4 148",
+      "boxes": [
+        {
+          "part": "ruby-folder:gems/accounts/app/controllers/accounts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 200.4,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-folder:gems/accounts/app/services",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 216.2,
+          "y": 396,
+          "width": 172.4,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-folder:gems/accounts/app/controllers/accounts",
+          "to": "ruby-folder:gems/accounts/app/services",
+          "removed": false,
+          "path": "M302.4 298L302.4 318L302.4 334L302.4 389",
+          "arrow": {
+            "x": 302.4,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "ruby-folder:gems/accounts/app/controllers/accounts",
+      "width": 726,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 192,
+        "y": 134,
+        "width": 341.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 206,
+        "y": 148,
+        "width": 207.2,
+        "height": 28,
+        "text": "folder accounts · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-rails-engine",
+          "x": 30,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:gems/accounts",
+          "text": "accounts",
+          "x": 220.6,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:gems/accounts/app",
+          "text": "app",
+          "x": 341,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:gems/accounts/app/controllers",
+          "text": "controllers",
+          "x": 447,
+          "y": 30,
+          "width": 109.8,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:gems/accounts/app/controllers/accounts",
+          "text": "accounts",
+          "x": 590.8,
+          "y": 30,
+          "width": 104.4,
+          "height": 34
+        }
+      ],
+      "contains": "M643 64C643 95 309.6 95 309.6 126L309.6 142L309.6 148",
+      "boxes": [
+        {
+          "part": "ruby-file:gems/accounts/app/controllers/accounts/sessions_controller.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 260.6,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-folder:gems/accounts/app/services",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 276.4,
+          "y": 396,
+          "width": 172.4,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-file:gems/accounts/app/controllers/accounts/sessions_controller.rb",
+          "to": "ruby-folder:gems/accounts/app/services",
+          "removed": false,
+          "path": "M362.6 298L362.6 318L362.6 334L362.6 389",
+          "arrow": {
+            "x": 362.6,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "ruby-folder:gems/accounts/app/services",
+      "width": 582,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 120.1,
+        "y": 242,
+        "width": 341.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 134.1,
+        "y": 256,
+        "width": 207.2,
+        "height": 28,
+        "text": "folder services · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-rails-engine",
+          "x": 30,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:gems/accounts",
+          "text": "accounts",
+          "x": 220.6,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:gems/accounts/app",
+          "text": "app",
+          "x": 341,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:gems/accounts/app/services",
+          "text": "services",
+          "x": 447,
+          "y": 30,
+          "width": 104.4,
+          "height": 34
+        }
+      ],
+      "contains": "M499.2 64C499.2 87 279 87 279 110L279 180C279 207 237.7 207 237.7 234L237.7 250L237.7 256",
+      "boxes": [
+        {
+          "part": "ruby-app:app-host",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 89.6,
+          "y": 118,
+          "width": 172.4,
+          "height": 54
+        },
+        {
+          "part": "ruby-folder:gems/accounts/app/controllers",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 296,
+          "y": 118,
+          "width": 195.8,
+          "height": 54
+        },
+        {
+          "part": "ruby-folder:gems/accounts/app/services/accounts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 188.7,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-app:app-host",
+          "to": "ruby-folder:gems/accounts/app/services/accounts",
+          "removed": false,
+          "path": "M175.8 172C175.8 203 356.7 203 356.7 234L356.7 250L356.7 248L356.7 292C356.7 297.5 251.9 297.5 251.9 303",
+          "arrow": {
+            "x": 251.9,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-folder:gems/accounts/app/controllers",
+          "to": "ruby-folder:gems/accounts/app/services/accounts",
+          "removed": false,
+          "path": "M393.9 172C393.9 203 359.9 203 359.9 234L359.9 250L359.9 248L359.9 292C359.9 297.5 329.5 297.5 329.5 303",
+          "arrow": {
+            "x": 329.5,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "ruby-folder:gems/accounts/app/services/accounts",
+      "width": 702,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 180.3,
+        "y": 242,
+        "width": 341.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 194.3,
+        "y": 256,
+        "width": 207.2,
+        "height": 28,
+        "text": "folder accounts · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-rails-engine",
+          "x": 30,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:gems/accounts",
+          "text": "accounts",
+          "x": 220.6,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:gems/accounts/app",
+          "text": "app",
+          "x": 341,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:gems/accounts/app/services",
+          "text": "services",
+          "x": 447,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:gems/accounts/app/services/accounts",
+          "text": "accounts",
+          "x": 567.4,
+          "y": 30,
+          "width": 104.4,
+          "height": 34
+        }
+      ],
+      "contains": "M619.6 64C619.6 87 569 87 569 110L569 180C569 207 297.9 207 297.9 234L297.9 250L297.9 256",
+      "boxes": [
+        {
+          "part": "ruby-app:app-host",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 149.8,
+          "y": 118,
+          "width": 172.4,
+          "height": 54
+        },
+        {
+          "part": "ruby-folder:gems/accounts/app/controllers",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 356.2,
+          "y": 118,
+          "width": 195.8,
+          "height": 54
+        },
+        {
+          "part": "ruby-file:gems/accounts/app/services/accounts/magic_link.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 248.9,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-app:app-host",
+          "to": "ruby-file:gems/accounts/app/services/accounts/magic_link.rb",
+          "removed": false,
+          "path": "M236 172C236 203 416.9 203 416.9 234L416.9 250L416.9 248L416.9 292C416.9 297.5 312.1 297.5 312.1 303",
+          "arrow": {
+            "x": 312.1,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-folder:gems/accounts/app/controllers",
+          "to": "ruby-file:gems/accounts/app/services/accounts/magic_link.rb",
+          "removed": false,
+          "path": "M454.1 172C454.1 203 420.1 203 420.1 234L420.1 250L420.1 248L420.1 292C420.1 297.5 389.7 297.5 389.7 303",
+          "arrow": {
+            "x": 389.7,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "ruby-folder:gems/accounts/lib",
+      "width": 443,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 68.9,
+        "y": 134,
+        "width": 305.2,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 82.9,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder lib · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-rails-engine",
+          "x": 30,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:gems/accounts",
+          "text": "accounts",
+          "x": 220.6,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:gems/accounts/lib",
+          "text": "lib",
+          "x": 341,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M377 64C377 95 168.5 95 168.5 126L168.5 142L168.5 148",
+      "boxes": [
+        {
+          "part": "ruby-file:gems/accounts/lib/accounts.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 119.5,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-folder:gems/accounts/lib/accounts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 119.5,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-file:gems/accounts/lib/accounts.rb",
+          "to": "ruby-folder:gems/accounts/lib/accounts",
+          "removed": false,
+          "path": "M182.7 298L182.7 345",
+          "arrow": {
+            "x": 182.7,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-folder:gems/accounts/lib/accounts",
+          "to": "ruby-file:gems/accounts/lib/accounts.rb",
+          "removed": false,
+          "path": "M260.3 305L260.3 352",
+          "arrow": {
+            "x": 260.3,
+            "y": 298,
+            "direction": "up"
+          }
+        }
+      ]
+    },
+    {
+      "open": "ruby-folder:gems/accounts/lib/accounts",
+      "width": 582,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 120.1,
+        "y": 242,
+        "width": 341.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 134.1,
+        "y": 256,
+        "width": 207.2,
+        "height": 28,
+        "text": "folder accounts · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-rails-engine",
+          "x": 30,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:gems/accounts",
+          "text": "accounts",
+          "x": 220.6,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:gems/accounts/lib",
+          "text": "lib",
+          "x": 341,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:gems/accounts/lib/accounts",
+          "text": "accounts",
+          "x": 447,
+          "y": 30,
+          "width": 104.4,
+          "height": 34
+        }
+      ],
+      "contains": "M499.2 64C499.2 87 405.6 87 405.6 110L405.6 180C405.6 207 237.7 207 237.7 234L237.7 250L237.7 256",
+      "boxes": [
+        {
+          "part": "ruby-file:gems/accounts/lib/accounts.rb",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 192.8,
+          "y": 118,
+          "width": 195.8,
+          "height": 54
+        },
+        {
+          "part": "ruby-file:gems/accounts/lib/accounts/engine.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 188.7,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-file:gems/accounts/lib/accounts.rb",
+          "to": "ruby-file:gems/accounts/lib/accounts/engine.rb",
+          "removed": false,
+          "path": "M253.5 172C253.5 203 356.7 203 356.7 234L356.7 250L356.7 248L356.7 292C356.7 297.5 251.9 297.5 251.9 303",
+          "arrow": {
+            "x": 251.9,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-file:gems/accounts/lib/accounts/engine.rb",
+          "to": "ruby-file:gems/accounts/lib/accounts.rb",
+          "removed": false,
+          "path": "M327.9 179C327.9 206.5 359.9 206.5 359.9 234L359.9 250L359.9 248L359.9 292C359.9 301 329.5 301 329.5 310",
+          "arrow": {
+            "x": 327.9,
+            "y": 172,
+            "direction": "up"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

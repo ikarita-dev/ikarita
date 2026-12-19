@@ -4,7 +4,7 @@ title: "ikarita spec — the folder map: the layout, the lines and the page"
 description: "The layout of each picture of 0.1.0-alpha.6 with the boxes of the path at the top, the frame and its head, the grey line contains, the fit in the window, the routes of the lines and how the tests prove that no line passes behind a box, the folder box, its marks, its card and its row in the tree, the legend, the screen reader and the keyboard, the size of the script, and what waits for a later release. The second of two files on the folder map."
 tags: [ikarita, spec, alpha-6]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T21:53:41+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T17:38:28+09:00" }
 ---
 
 This file is the second of two files on the folder map of `0.1.0-alpha.6`.
@@ -46,7 +46,12 @@ the reader is, and the card of the open part has its content.
 - It is the first row, row 0. Its boxes are, from the left: the
   repository, then each folder and part of the chain from the first
   picture down to the open one (the holder chain of `20a`, then the
-  parents of 07b). On the first picture it has one box.
+  parents of 07b). On the first picture it has one box. An App with the
+  stable name key `.` whose label is the name of the repository (D427) is
+  no box of its own: the box of the repository stands for it (D429), when
+  it is the only App with the key `.`. Beside another one, it has its own
+  box, whose text is its kind word and its label (`Rails app shop`,
+  D436).
 - A **path box** is 34 points high. Its text is one line, 600 13px: the
   name of the repository, the label of a folder with its final `/`
   (`crates/`), as the head, the tree and the path of the bar write it
@@ -76,7 +81,9 @@ the reader is, and the card of the open part has its content.
 - The head is 28 points high. Its text, 600 12px: on the first picture
   `<repository> · <n> parts`; on a folder `<label> · <n> inside`
   (`crates/ · 4 inside`); on an App or a part
-  `<kind word> <label> · <n> inside`. n is the number of boxes of the bands
+  `<kind word> <label> · <n> inside`, with no label when the last word of
+  the kind word is the label in any case (`Rails models · 19 inside`,
+  D430). n is the number of boxes of the bands
   `code` and `store` of the picture (`1 part`). Its width is 20 + 7.2 × n
   points with n the characters of the text, at most 40 (then cut with `…`).
 - The frame has the rules of 08a "The frame and the box of the open part",
@@ -139,7 +146,11 @@ ranks, 140 lines) stays at about 56 %: its ranks set its height, and
 wider rows do not make it lower.
 
 An outside box is as wide as its label needs: 36 + 7.8 × n points for a
-label of n characters, n at most 30, and at least 172 (D266). The 36 is
+label of n characters, n at most 30, and at least 172 (D266). The label
+has the chip `outside` after it on line 2, and the kind word has line 1
+alone (D435): the box is at least 36 + 74 + 7.8 × n points for the label
+with the chip, and 36 + 20 + 7.6 × m points for a kind word of m
+characters after the sign of a service, so that no word is cut. The 36 is
 the text space of an outside service in its slanted shape (17 on each
 side) and 2 to spare. The picture of the page has the labels of its
 outside boxes; the committed map has no places. A folder of a website with 79 or 150 files is a
@@ -361,6 +372,7 @@ so it needs the owner. This is for a later release, not `0.1.0-alpha.6`.
 | --- | --- |
 | D52 | The folder box (no invented description) |
 | D91, D92 | The layout of each picture; The path row |
+| D429, D430 | The path row; The frame and its head |
 | D94 | The path box and the head on the page |
 | D95 | The layout of each picture (changed by D257) |
 | D99 | The folder box; The screen reader and the keyboard |

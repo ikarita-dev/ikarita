@@ -29,7 +29,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line, path in the code · [`crates/model/src/boundary.rs:15`](../../../../crates/model/src/boundary.rs#L15)
+- [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line, path in the code · [`crates/model/src/boundary.rs:17`](../../../../crates/model/src/boundary.rs#L17)
 - [module `ikarita-model::map`](map.md) · approximate · `use` line · [`crates/model/src/map.rs:10`](../../../../crates/model/src/map.rs#L10)
 - [module `ikarita-model::stable_name`](stable_name.md) · approximate · `use` line · [`crates/model/src/stable_name.rs:9`](../../../../crates/model/src/stable_name.rs#L9)
 

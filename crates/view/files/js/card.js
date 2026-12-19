@@ -55,6 +55,8 @@ function aboutSection(part, removed, world) {
       ? element('p', 'agent-will', 'Your agent will add the description, using your template, the next time it changes this file.')
       : world.template.button(part));
   }
+  // A program inside a Rails app has only the text of its manifest (D440).
+  else if (part.role !== 'app' && !text.docComment && text.manifestDescription) content.push(docText(text.manifestDescription.text));
   else if (part.role !== 'app' || part.outputs.length === 0) content.push(text.docComment ? docText(text.docComment.text) : null);
   else {
     const manifest = text.manifestDescription;
@@ -62,6 +64,9 @@ function aboutSection(part, removed, world) {
       if (block) content.push(element('div', 'text-block', [element('div', 'text-from', from), docText(block.text)]));
     }
   }
+  // The base class and the module of Ruby code (D424, D426).
+  const facts = storeFacts(part).map(([word, value]) => element('li', 'fact', [`${word} `, element('code', null, value)]));
+  if (facts.length > 0) content.push(element('ul', 'facts-list', facts));
   const age = text && !removed ? world.ages.get(part.name) : null;
   if (ageWords(age)) {
     const changed = world.view === 'change' && world.change && world.change.part(part.name);

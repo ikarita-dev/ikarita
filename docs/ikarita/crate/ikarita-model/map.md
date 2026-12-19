@@ -33,7 +33,7 @@ Indirect: 1 more part, through the parts above.
 ## Used by
 
 - [module `ikarita-model::address`](address.md) · approximate · `use` line · [`crates/model/src/address.rs:6`](../../../../crates/model/src/address.rs#L6)
-- [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line · [`crates/model/src/boundary.rs:16`](../../../../crates/model/src/boundary.rs#L16)
+- [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line · [`crates/model/src/boundary.rs:18`](../../../../crates/model/src/boundary.rs#L18)
 - [module `ikarita-model::check`](check.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/model/src/check.rs:10`](../../../../crates/model/src/check.rs#L10)
 - [module `ikarita-model::json`](json.md) · approximate · `use` line · [`crates/model/src/json.rs:17`](../../../../crates/model/src/json.rs#L17)
 - [module `ikarita-model::package`](package.md) · approximate · `use` line · [`crates/model/src/package.rs:6`](../../../../crates/model/src/package.rs#L6)

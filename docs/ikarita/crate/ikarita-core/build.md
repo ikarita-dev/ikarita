@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-core::build"
-description: "The map data of one tree from the facts of the readers (07a): the check, the join (07e), the join of the jobs (21c), the address join (22a), the path join (22c), the catalog join (21a), the merge, the descriptions, the files and their hashes, what the map did not look for, and the final sort."
+description: "The map data of one tree from the facts of the readers (07a): the check, the join of the hosted Apps (D423), the join (07e), the join of the jobs (21c), the address join (22a), the path join (22c), the catalog join (21a), the merge, the descriptions, the files and their hashes, what the map did not look for, and the final sort."
 x-ikarita-format: "1"
 ---
 
@@ -15,7 +15,7 @@ x-ikarita-format: "1"
 ## What it does
 
 > The map data of one tree from the facts of the readers (07a): the
-> check, the join (07e), the join of the jobs (21c), the address join
+> check, the join of the hosted Apps (D423), the join (07e), the join of the jobs (21c), the address join
 > (22a), the path join (22c), the catalog join (21a), the merge, the descriptions, the files and their hashes, what
 > the map did not look for, and the final sort.
 
@@ -33,15 +33,17 @@ None.
 - [module `ikarita-core::describe`](describe.md) · approximate · `use` line · [`crates/core/src/build.rs:14`](../../../../crates/core/src/build.rs#L14)
 - [module `ikarita-core::error`](error.md) · approximate · `use` line, path in the code · [`crates/core/src/build.rs:15`](../../../../crates/core/src/build.rs#L15)
 - [module `ikarita-core::files`](files.md) · approximate · `use` line · [`crates/core/src/build.rs:16`](../../../../crates/core/src/build.rs#L16)
-- [module `ikarita-core::join`](join.md) · approximate · `use` line · [`crates/core/src/build.rs:17`](../../../../crates/core/src/build.rs#L17)
-- [module `ikarita-core::merge`](merge.md) · approximate · `use` line · [`crates/core/src/build.rs:18`](../../../../crates/core/src/build.rs#L18)
-- [module `ikarita-core::not_looked_for`](not_looked_for.md) · approximate · `use` line · [`crates/core/src/build.rs:19`](../../../../crates/core/src/build.rs#L19)
-- [module `ikarita-core::not_read`](not_read.md) · approximate · `use` line · [`crates/core/src/build.rs:20`](../../../../crates/core/src/build.rs#L20)
-- [module `ikarita-core::run`](run.md) · approximate · `use` line · [`crates/core/src/build.rs:21`](../../../../crates/core/src/build.rs#L21)
-- [module `ikarita-core::runs`](runs.md) · approximate · `use` line · [`crates/core/src/build.rs:22`](../../../../crates/core/src/build.rs#L22)
-- [module `ikarita-core::served`](served.md) · approximate · `use` line · [`crates/core/src/build.rs:23`](../../../../crates/core/src/build.rs#L23)
-- [module `ikarita-core::services`](services.md) · approximate · `use` line · [`crates/core/src/build.rs:24`](../../../../crates/core/src/build.rs#L24)
-- [module `ikarita-core::source`](source.md) · approximate · `use` line · [`crates/core/src/build.rs:25`](../../../../crates/core/src/build.rs#L25)
+- [module `ikarita-core::hosted`](hosted.md) · approximate · `use` line · [`crates/core/src/build.rs:17`](../../../../crates/core/src/build.rs#L17)
+- [module `ikarita-core::join`](join.md) · approximate · `use` line · [`crates/core/src/build.rs:18`](../../../../crates/core/src/build.rs#L18)
+- [module `ikarita-core::local`](local.md) · approximate · path in the code · [`crates/core/src/build.rs:58`](../../../../crates/core/src/build.rs#L58)
+- [module `ikarita-core::merge`](merge.md) · approximate · `use` line · [`crates/core/src/build.rs:19`](../../../../crates/core/src/build.rs#L19)
+- [module `ikarita-core::not_looked_for`](not_looked_for.md) · approximate · `use` line · [`crates/core/src/build.rs:20`](../../../../crates/core/src/build.rs#L20)
+- [module `ikarita-core::not_read`](not_read.md) · approximate · `use` line · [`crates/core/src/build.rs:21`](../../../../crates/core/src/build.rs#L21)
+- [module `ikarita-core::run`](run.md) · approximate · `use` line · [`crates/core/src/build.rs:22`](../../../../crates/core/src/build.rs#L22)
+- [module `ikarita-core::runs`](runs.md) · approximate · `use` line · [`crates/core/src/build.rs:23`](../../../../crates/core/src/build.rs#L23)
+- [module `ikarita-core::served`](served.md) · approximate · `use` line · [`crates/core/src/build.rs:24`](../../../../crates/core/src/build.rs#L24)
+- [module `ikarita-core::services`](services.md) · approximate · `use` line · [`crates/core/src/build.rs:25`](../../../../crates/core/src/build.rs#L25)
+- [module `ikarita-core::source`](source.md) · approximate · `use` line · [`crates/core/src/build.rs:26`](../../../../crates/core/src/build.rs#L26)
 
 Indirect: 3 more parts, through the parts above.
 

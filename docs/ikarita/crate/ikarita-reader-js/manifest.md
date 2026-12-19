@@ -29,6 +29,7 @@ None.
 
 ## Used by
 
+- [module `ikarita-reader-js::browser`](browser.md) · approximate · `use` line · [`crates/reader-js/src/browser.rs:16`](../../../../crates/reader-js/src/browser.rs#L16)
 - [module `ikarita-reader-js::scan`](scan.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/scan.rs:11`](../../../../crates/reader-js/src/scan.rs#L11)
 - [module `ikarita-reader-js::tsconfig`](tsconfig.md) · approximate · `use` line · [`crates/reader-js/src/tsconfig.rs:12`](../../../../crates/reader-js/src/tsconfig.rs#L12)
 - [module `ikarita-reader-js::vercel`](vercel.md) · approximate · `use` line · [`crates/reader-js/src/vercel.rs:16`](../../../../crates/reader-js/src/vercel.rs#L16)
@@ -39,23 +40,4 @@ Indirect: 15 more parts, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_jsonc("crate ikarita-jsonc · library"):::outside
-  crate__ikarita_reader_js__exports["module exports"]
-  crate__ikarita_reader_js__manifest["module manifest"]:::this
-  crate__ikarita_reader_js__scan["module scan"]
-  crate__ikarita_reader_js__tsconfig["module tsconfig"]
-  crate__ikarita_reader_js__vercel["module vercel"]
-  crate__ikarita_reader_js__word["module word"]
-  crate__ikarita_reader_js__workers["module workers"]
-  crate__ikarita_reader_js__manifest -.-> crate__ikarita_jsonc
-  crate__ikarita_reader_js__manifest -.-> crate__ikarita_reader_js__exports
-  crate__ikarita_reader_js__scan -.-> crate__ikarita_reader_js__manifest
-  crate__ikarita_reader_js__tsconfig -.-> crate__ikarita_reader_js__manifest
-  crate__ikarita_reader_js__vercel -.-> crate__ikarita_reader_js__manifest
-  crate__ikarita_reader_js__word -.-> crate__ikarita_reader_js__manifest
-  crate__ikarita_reader_js__workers -.-> crate__ikarita_reader_js__manifest
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

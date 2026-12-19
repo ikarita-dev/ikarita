@@ -1,0 +1,186 @@
+---
+type: Spec
+title: "ikarita spec 27e — the Ruby reader after release A: routes, views and associations (B); jobs, addresses and the import map (C)"
+description: "The draft of the two later Ruby releases: release B reads config/routes.rb into REST entry points on the controller files, lists the views of a controller as its pages and draws the model associations, with one fixed copy of the English inflection rules of Rails; release C reads the declared schedules (Solid Queue recurring.yml, sidekiq-cron, whenever) as jobs, finds services by address in Ruby code, reads config/importmap.rb for the JavaScript reader, and lets a Rails app serve the calls of its own JavaScript. What stays out of all three releases. The fifth of five files on the Ruby reader."
+tags: [ikarita, spec, ruby, issue-8]
+status: draft
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T11:55:40+09:00" }
+verified: { by: "human:adusingi", at: "2026-12-19T12:58:00+09:00" }
+---
+
+This file is the fifth of five files on the Ruby reader. It needs release
+A (27a to 27d). It is less detailed than 27a to 27d: each release gets
+its own pair of files (as 21a to 21d, 22a to 22d) after the owner accepts
+release A.
+
+# Release B: the entry points of Rails and the associations
+
+## The inflection rules (D414)
+
+Routes and associations name a class by a word: `resources :orders` is
+`OrdersController`, `resource :profile` is `ProfilesController`,
+`has_many :line_items` is `LineItem`. The reader holds one fixed copy of
+the default English rules of Active Support (plural, singular, irregular,
+uncountable) in one file, with a test against the table of Rails. It
+also reads, as data, the literal calls `inflect.irregular "a", "b"`,
+`inflect.uncountable "a"` and `inflect.acronym "A"` in
+`config/initializers/inflections.rb`. A rule with a regular expression is
+not read; the entry `inflection rules that the map cannot read`, at its
+line.
+
+## The routes (D415)
+
+The reader reads `config/routes.rb` of each Rails app and Rails engine,
+and each `config/routes/<name>.rb` that a `draw :name` names, as data.
+
+| Form | Gives |
+| --- | --- |
+| `get`, `post`, `patch`, `put`, `delete` with `"path" => "c#a"`, `"path", to: "c#a"`, or `:action` inside `member`, `collection`, a resource or `controller … do` | one route |
+| `match "path", to: "c#a", via: [ … ]` | one route for each method; `via: :all` gives `ANY` |
+| `root "c#a"`, `root to: "c#a"` | `GET /` |
+| `resources :x` | `index`, `new`, `create`, `show`, `edit`, `update` (`PATCH` and `PUT`), `destroy`, with `only:` and `except:` (a symbol or a list) |
+| `resource :x` | the same without `index` and with no `:id`; the controller is the plural (`ProfilesController`) |
+| `controller:`, `path:`, `param:`, `module:`, `shallow: true`, `on: :member` / `:collection` | as Rails |
+| nested resources | `/orders/:order_id/lines` |
+| `namespace :admin` | the path `/admin` and the controller folder `admin/` |
+| `scope "path"`, `scope path:`, `scope module:`, `controller :x do`, `constraints`, `defaults` | as Rails; a block that adds nothing passes through |
+| `concern :name do … end` and `concerns: [ … ]` | the routes of the concern, where it is used |
+| `if` / `unless` around routes (for example `Rails.env.development?`) | both branches: the map shows the code |
+
+- **The item:** an entry point of the interface `rest`, label
+  `<METHOD> <path>` with the path as Rails writes it (`/orders/:id`; no
+  `(.:format)`), pattern `rails-route` (03c).
+- **The owner** is the controller file
+  `app/controllers/<module>/<name>_controller.rb` of the same App, found
+  with the index of 27c. The **place** is the line of `def <action>` in
+  that file, else the line of its `class`. Reason: a Rails developer opens
+  the action, and a change of the action can break the route (D14).
+- A route whose controller is not a kept file: no item; the entry
+  `routes whose controller is not on the map`, at the line of the route.
+- `to: redirect(…)`, a lambda, a Rack app: no item, no entry.
+- **`mount`** (`mount Accounts::Engine => "/accounts"`, `at:`): one item
+  `ANY /accounts/*` on the engine App when the constant is a Rails engine
+  of the repository; else on the Rails app at the line of `mount`, with
+  pattern `rails-mount`.
+- **A method of a gem** (`devise_for`, `passwordless_for`,
+  `use_doorkeeper`) and each other call that adds routes: no item; the
+  entry `routes that a gem adds with a method`, at its line.
+- The line of 22c from a website to its API works with these routes: a
+  segment `:id` is dynamic (22c already knows `:x`).
+
+## The views as pages (D416)
+
+Each file `app/views/<folder>/<name>.<format>.<handler>` (`.erb`,
+`.haml`, `.slim`, `.jbuilder`, `.builder`) whose folder names a kept
+controller or mailer file (`app/views/orders/` → `orders_controller.rb`;
+`app/views/order_mailer/` → `order_mailer.rb`) is a page of that file:
+label `orders/show.html.erb`, pattern `rails-view`. A partial (`_form`)
+and a layout are no page. A view of no controller is no page. The content
+of a template is not read (no `render`, no link).
+
+## The associations (D417)
+
+In a kept model file, each `belongs_to`, `has_one`, `has_many` and
+`has_and_belongs_to_many` with a symbol gives a constant name:
+`class_name: "X"` when it is a fixed text; else the singular of the
+symbol for `has_many` and `has_and_belongs_to_many`, else the symbol, in
+camel case. The name resolves as a reference of 27c, in the nesting of
+the call. The relation has the fact `constant` (dashed), with
+`found.name` = the call as written up to the symbol
+(`belongs_to :customer`). `polymorphic: true` gives nothing; `through:`
+gives the target of its own name. In the research, these lines add about
+160 model → model lines that no constant gives.
+
+# Release C: jobs, addresses and the import map
+
+## Jobs from declared schedules (D418, D206)
+
+Only a schedule that a configuration file declares is a job (D206). The
+job → code direction and the `runs` fact are those of 21c.
+
+| Source | When | One job for each | Kind and word | Label |
+| --- | --- | --- | --- | --- |
+| `config/recurring.yml` (Solid Queue) | a Rails app | task key, over all environments | `recurring-task`, `recurring task` | the key |
+| `config/schedule.yml` or `config/sidekiq.yml` `:scheduler:` / `:schedule:` | the App names `sidekiq-cron` or `sidekiq-scheduler` | key | `sidekiq-cron`, `Sidekiq cron job` | the key |
+| `config/schedule.rb` (whenever) | the App names `whenever` | `every` block with a literal time | `whenever-job`, `whenever job` | the time as written (`1.day, at: "4:30 am"`) |
+
+- **Facts:** `schedule` (as written; Solid Queue also writes `every
+  hour`), `environment` (`<env>` for each environment that has the key),
+  `class` or `command`, the file. No UTC word: the time zone is the app's.
+- **The relation `runs`** (exact) goes to the owner of the `class` name
+  (27c index); for a `command`, a `runner "X.y"` or a `rake` task, to the
+  App. A class with no owner: the entry `jobs whose code is not on the
+  map` (21c).
+- **The reader of YAML:** `recurring.yml` and `schedule.yml` are block
+  mappings of plain or quoted texts. A small reader of this subset, with
+  the line of each key, is enough; a file with anchors, flow forms or
+  `<%` gives the entry `job files that cannot be read` (as D228). No YAML
+  library (16d).
+- Not a job: a `perform_later` in code (a constant relation already), a
+  queue of `sidekiq.yml` with no schedule, `good_job` cron in Ruby code
+  (the entry `job schedules in code`).
+
+## Services by address (D419)
+
+The address rule of 22a gets the Ruby forms:
+
+| Item | Ruby |
+| --- | --- |
+| Request names | `get`, `post`, `put`, `patch`, `delete`, `head`, `request`, `get_response`, `post_form`, `start` (as `Net::HTTP.start`), `new` of `Net::HTTP::Get`, `Post`, `Put`, `Patch`, `Delete`; `open` of `URI` |
+| A head through a call | `URI("…")`, `URI.parse("…")`, `URI.join("…", …)` give the head of their first argument |
+| An option of a client | the key `url:`, `base_url:`, `base_uri:` of a call (`Faraday.new(url: …)`), and `base_uri "…"` in a class body (HTTParty) |
+| A template | `"#{BASE}/v1/x"`: the head of `BASE` |
+| A binding | a local variable or a constant of the same file, at most 4 names in a chain |
+
+In the research, OpenAI, Anthropic and a mail API are reached only by
+`Net::HTTP` and an address: no gem names them.
+
+## The import map (D420)
+
+The JavaScript reader reads `config/importmap.rb` of a Rails app as data:
+`pin "name", to: "file.js"` and `pin "name"` (the file `name.js`), and
+`pin_all_from "app/javascript/<folder>", under: "<prefix>"`. An import
+of a pinned name then finds its file in `app/javascript/`, exact (19c,
+step 5 comes after `paths`). A pin to an address (`to: "https://…"`) is a
+third-party package. Today each Stimulus import of an import-map app is
+the entry `imports of a name that no package.json declares`.
+
+## The calls of the JavaScript of a Rails app (D421)
+
+A Rails app is a server (22c, "The server of a website") of the
+JavaScript App whose folder is its App folder, so a `fetch("/orders/…")`
+of a Stimulus controller gets the dashed `calls` line to the controller
+file that owns the route.
+
+# What stays out of all three releases
+
+- The content of ERB, HAML and Slim templates (`render`, `link_to`,
+  `turbo_frame_tag`), helpers that views call, callbacks, validations.
+- SQL tables and Active Record queries (D45); `db/schema.rb`.
+- A constant through an ancestor, `const_get`, `constantize`,
+  `method_missing`, `define_method` (27c, the general entry).
+- The encrypted credentials; the own hosts of a Rails app
+  (`config.hosts`), so no line from a command line that calls the app.
+- Rake tasks as `cli` entry points, Action Cable channels, mailer
+  previews, Sorbet and RBS types: later, on request.
+
+# Decisions covered
+
+| Decision | Where in this file |
+| --- | --- |
+| D414 | The inflection rules |
+| D415 | The routes |
+| D416 | The views as pages |
+| D417 | The associations |
+| D418 | Jobs from declared schedules |
+| D419 | Services by address |
+| D420 | The import map |
+| D421 | The calls of the JavaScript of a Rails app |
+| D14, D33, D206, D313 | The routes; Jobs |
+
+# Related
+
+- [The Ruby reader](/spec/27a-ruby-reader.md), [relations](/spec/27c-ruby-relations.md)
+- [The jobs](/spec/21c-jobs.md), [the addresses](/spec/22a-addresses.md)
+- [Pages and routes of frameworks](/spec/22c-website-api-pages.md)
+- [The JavaScript imports](/spec/19c-js-imports.md)

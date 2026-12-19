@@ -11,7 +11,9 @@
 use std::collections::HashMap;
 use std::path::PathBuf;
 
-use crate::address::{AddressFact, PathCallFact, RouteFact, VarAddressFact};
+use crate::address::{
+    AddressFact, ListenFact, LocalCallFact, PathCallFact, RouteFact, VarAddressFact,
+};
 use crate::kind::{Kind, PartKind};
 use crate::map::{EntryPoint, Fact, NotLookedFor, Page, Place, Span, Text};
 use crate::package::{PackageFact, RunsFact, VariableFact, WorkerMainFact};
@@ -86,6 +88,32 @@ pub struct Facts {
     pub routes: Vec<RouteFact>,
     /// The addresses of the variables of a Wrangler file (22a).
     pub var_addresses: Vec<VarAddressFact>,
+    /// The Apps that only build the code of an App of another reader, for
+    /// example the browser code of a Rails app (27a, D423): the core puts
+    /// their parts inside that App.
+    pub joins: Vec<StableName>,
+    /// The Apps that take the Apps of `joins` of the other readers at or
+    /// below their folder (27a, D423).
+    pub hosts: Vec<StableName>,
+    /// The words that an App of `hosts` gives the known folders inside it
+    /// (27b, D431): a folder of a joined App takes the word.
+    pub folder_words: Vec<FolderWord>,
+    /// The Apps that start a program of their own in the folder of an App
+    /// of another reader (27a, D440): the core makes each one a part
+    /// inside the App of `hosts` with the same folder.
+    pub inside: Vec<StableName>,
+    /// The local addresses of the code and the ports of the programs
+    /// (27c, D441).
+    pub local_calls: Vec<LocalCallFact>,
+    pub listens: Vec<ListenFact>,
+}
+
+/// The word of a known folder of an App of `hosts` (27b, D431), for
+/// example `Rails views` for `app/views`.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct FolderWord {
+    pub folder: String,
+    pub word: String,
 }
 
 /// One fact `served-folder` (19d): a "uses" with two paths in place of
@@ -253,6 +281,12 @@ impl Facts {
         sort_unique(&mut self.path_calls);
         sort_unique(&mut self.routes);
         sort_unique(&mut self.var_addresses);
+        sort_unique(&mut self.joins);
+        sort_unique(&mut self.hosts);
+        sort_unique(&mut self.folder_words);
+        sort_unique(&mut self.inside);
+        sort_unique(&mut self.local_calls);
+        sort_unique(&mut self.listens);
     }
 
     /// Checks that each stable name is unique (02d).

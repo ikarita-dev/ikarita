@@ -728,7 +728,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 74.4,
+          "x": 66.4,
           "y": 504,
           "width": 172,
           "height": 54
@@ -739,9 +739,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 280.4,
+          "x": 272.4,
           "y": 504,
-          "width": 172,
+          "width": 188,
           "height": 54
         }
       ],
@@ -750,9 +750,9 @@
           "from": "js-file:src/views/Home.vue",
           "to": "js-folder:src/api",
           "removed": false,
-          "path": "M224.6 406L224.6 426L224.6 442C224.6 469.5 160.4 469.5 160.4 497",
+          "path": "M224.6 406L224.6 426L224.6 442C224.6 469.5 152.4 469.5 152.4 497",
           "arrow": {
-            "x": 160.4,
+            "x": 152.4,
             "y": 504,
             "direction": "down"
           }

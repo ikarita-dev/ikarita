@@ -179,9 +179,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 102,
+          "x": 97.9,
           "y": 546,
-          "width": 172,
+          "width": 180.2,
           "height": 54
         },
         {
@@ -190,7 +190,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 308,
+          "x": 312.1,
           "y": 546,
           "width": 172,
           "height": 54
@@ -234,9 +234,9 @@
           "from": "crate:shop-api",
           "to": "database:sqlite",
           "removed": false,
-          "path": "M191.4 298C191.4 321 292.6 321 292.6 344L292.6 456L292.6 468L292.6 484C292.6 511.5 394 511.5 394 539",
+          "path": "M191.4 298C191.4 321 292.6 321 292.6 344L292.6 456L292.6 468L292.6 484C292.6 511.5 398.1 511.5 398.1 539",
           "arrow": {
-            "x": 394,
+            "x": 398.1,
             "y": 546,
             "direction": "down"
           }

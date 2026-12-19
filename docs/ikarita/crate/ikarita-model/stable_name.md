@@ -31,7 +31,7 @@ None.
 ## Used by
 
 - [module `ikarita-model::address`](address.md) · approximate · `use` line · [`crates/model/src/address.rs:7`](../../../../crates/model/src/address.rs#L7)
-- [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line · [`crates/model/src/boundary.rs:20`](../../../../crates/model/src/boundary.rs#L20)
+- [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line · [`crates/model/src/boundary.rs:22`](../../../../crates/model/src/boundary.rs#L22)
 - [module `ikarita-model::check`](check.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/model/src/check.rs:12`](../../../../crates/model/src/check.rs#L12)
 - [module `ikarita-model::map`](map.md) · approximate · `use` line · [`crates/model/src/map.rs:11`](../../../../crates/model/src/map.rs#L11)
 - [module `ikarita-model::package`](package.md) · approximate · `use` line · [`crates/model/src/package.rs:7`](../../../../crates/model/src/package.rs#L7)

@@ -43,7 +43,8 @@ pub struct PackageRow {
     /// A feature of a crate, or a Prisma provider.
     pub variant: Option<&'static str>,
     /// The name of the library of a crate in the code, when it is not the
-    /// package name with `-` changed to `_`.
+    /// package name with `-` changed to `_`; for a gem, its constant
+    /// (`Aws::S3`, 27c).
     pub lib: Option<&'static str>,
     /// The id of the target, or `None` for a database library that names
     /// no engine by itself.
@@ -206,7 +207,9 @@ impl Catalog {
                 return Err(error(
                     file,
                     line,
-                    format!("the ecosystem {ecosystem:?} is not `npm`, `crates` or `go`"),
+                    format!(
+                        "the ecosystem {ecosystem:?} is not `npm`, `crates`, `go` or `rubygems`"
+                    ),
                 ));
             };
             if package.is_empty() || package.contains(' ') {
@@ -304,6 +307,17 @@ impl Catalog {
         } else {
             with_variant
         }
+    }
+
+    /// The constant or library of each row of an ecosystem that has one,
+    /// with its package, in file order (`("Stripe", "stripe")`, 27c).
+    #[must_use]
+    pub fn libs(&self, ecosystem: Ecosystem) -> Vec<(&'static str, &'static str)> {
+        self.packages
+            .iter()
+            .filter(|row| row.ecosystem == ecosystem)
+            .filter_map(|row| row.lib.map(|lib| (lib, row.package)))
+            .collect()
     }
 
     /// The name of the library of a crate in the code, when the catalog

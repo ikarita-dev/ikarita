@@ -20,10 +20,12 @@ function isFolderPart(part) {
 }
 
 // The folder of an app as names (empty: the root): of its stable name,
-// else above the last `src` of its code, else of its code (04a).
+// else above the last `src` of its code, else above `config` of a Rails
+// app (D429), else of its code (04a).
 function partFolder(part) {
   const folder = folderOf(part.code.path);
   if (isFolderPart(part)) return folder;
+  if (/(^|\/)config\/application\.rb$/.test(part.code.path)) return folder.slice(0, -1);
   const src = folder.lastIndexOf('src');
   return src === -1 ? folder : folder.slice(0, src);
 }
@@ -64,7 +66,7 @@ function treeModel(repository, parts) {
 
   if (root) {
     const file = folderOf(root.code.path);
-    if (file.length > 0 && hasInside(root.name)) {
+    if (file[0] === 'src' && hasInside(root.name)) {
       add(root.name, { part: root, source: true, parent: '', label: `${file[0]}/`, path: file[0], title: `${root.word} ${root.label}: its code is in ${file[0]}/` });
       own(file[0], root.name);
     } else {

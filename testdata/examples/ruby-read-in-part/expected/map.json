@@ -1,0 +1,304 @@
+{
+  "format": 5,
+  "parts": [
+    {
+      "name": "ruby-app:.",
+      "kind": "ruby-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Sinatra app",
+      "label": ".",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "sinatra"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config.ru",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "Gemfile",
+        "config.ru"
+      ]
+    },
+    {
+      "name": "ruby-app:extra",
+      "kind": "ruby-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Ruby program",
+      "label": "extra",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "rails"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "extra/Gemfile",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "extra/Gemfile"
+      ]
+    },
+    {
+      "name": "ruby-file:app.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "app.rb",
+      "parent": "ruby-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:broken.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "broken.rb",
+      "parent": "ruby-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "broken.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "broken.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:extra/main.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "main.rb",
+      "parent": "ruby-app:extra",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "extra/main.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "extra/main.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:latin.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "latin.rb",
+      "parent": "ruby-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "latin.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "latin.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:prices.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "prices.rb",
+      "parent": "ruby-app:.",
+      "outputs": [],
+      "description": {
+        "summary": "The prices.",
+        "docComment": {
+          "text": "The prices.",
+          "place": {
+            "path": "prices.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "prices.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "prices.rb"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "ruby-file:app.rb",
+      "to": "ruby-file:prices.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app.rb",
+            "line": 4
+          },
+          "name": "Prices"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:broken.rb",
+      "to": "ruby-file:prices.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "broken.rb",
+            "line": 2
+          },
+          "name": "Prices"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Gemfiles and gemspecs that cannot be read",
+      "place": {
+        "path": "Gemfile",
+        "line": null
+      }
+    },
+    {
+      "text": "Ruby files that the map reads only in part",
+      "place": {
+        "path": "broken.rb",
+        "line": null
+      }
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "constants that Ruby finds through an ancestor or by a name in a string",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "files too large or too deeply nested to read",
+      "place": {
+        "path": "latin.rb",
+        "line": null
+      }
+    },
+    {
+      "text": "gems that the Gemfile declares in code",
+      "place": {
+        "path": "extra/Gemfile",
+        "line": 2
+      }
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "requires of a file that the repository does not hold",
+      "place": {
+        "path": "app.rb",
+        "line": 1
+      }
+    },
+    {
+      "text": "requires whose path is not a fixed text",
+      "place": {
+        "path": "app.rb",
+        "line": 2
+      }
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

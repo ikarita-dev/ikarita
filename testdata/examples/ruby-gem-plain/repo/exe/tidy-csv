@@ -1,0 +1,6 @@
+#!/usr/bin/env ruby
+# The command tidy-csv.
+
+require "tidy/csv"
+
+Tidy::Csv::Writer.new.write(ARGV[0])

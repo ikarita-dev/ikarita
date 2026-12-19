@@ -1,6 +1,6 @@
 # The packages of the catalog of known packages (21b, D274, D275): each
-# package of npm, crates.io or Go modules that names a target of
-# targets.txt.
+# package of npm, crates.io, Go modules or RubyGems that names a target
+# of targets.txt.
 #
 # One row on each line; the fields are separated by `|`; `-` is an empty
 # field. The rows are sorted by ecosystem, then package, then variant (`-`
@@ -8,8 +8,10 @@
 # (`@sentry`), a package with a subpath (`drizzle-orm/pg-core`) or a Go
 # family of import paths. The variant is a feature of a crate or a Prisma
 # provider. The lib is the name of the library of a crate in the code, when
-# it is not the package name with `-` changed to `_`. The target `-` is a
-# database library that names no engine by itself.
+# it is not the package name with `-` changed to `_`; for a gem, it is the
+# constant that the code names (`Aws::S3`), and each gem has one. The
+# variant of `activerecord` is an adapter of `config/database.yml`. The
+# target `-` is a database library that names no engine by itself.
 #
 # To add a row: find the exact name on its registry, add the line in its
 # place, run `cargo xtask ci`, and give the address of the package in the
@@ -146,6 +148,7 @@ npm         | @stripe/react-stripe-js                         | -             | 
 npm         | @stripe/stripe-js                               | -             | -      | stripe
 npm         | @supabase                                       | -             | -      | supabase
 npm         | @trigger.dev/sdk                                | -             | -      | trigger-dev
+npm         | @twilio/voice-sdk                               | -             | -      | twilio
 npm         | @upstash/qstash                                 | -             | -      | qstash
 npm         | @upstash/redis                                  | -             | -      | redis
 npm         | @vercel/analytics                               | -             | -      | vercel-analytics
@@ -212,3 +215,55 @@ npm         | twilio                                          | -             | 
 npm         | typesense                                       | -             | -      | typesense
 npm         | uploadthing                                     | -             | -      | uploadthing
 npm         | zeptomail                                       | -             | -      | zeptomail
+rubygems    | ably                                            | -             | Ably | ably
+rubygems    | activerecord                                    | mysql2        | ActiveRecord::Base | mysql
+rubygems    | activerecord                                    | postgis       | ActiveRecord::Base | postgresql
+rubygems    | activerecord                                    | postgresql    | ActiveRecord::Base | postgresql
+rubygems    | activerecord                                    | sqlite3       | ActiveRecord::Base | sqlite
+rubygems    | activerecord                                    | sqlserver     | ActiveRecord::Base | sql-server
+rubygems    | activerecord                                    | trilogy       | ActiveRecord::Base | mysql
+rubygems    | activerecord                                    | -             | ActiveRecord::Base | -
+rubygems    | algolia                                         | -             | Algolia | algolia
+rubygems    | anthropic                                       | -             | Anthropic | anthropic
+rubygems    | aws-sdk-s3                                      | -             | Aws::S3 | s3
+rubygems    | aws-sdk-ses                                     | -             | Aws::SES | amazon-ses
+rubygems    | aws-sdk-sesv2                                   | -             | Aws::SESV2 | amazon-ses
+rubygems    | aws-sdk-sqs                                     | -             | Aws::SQS | amazon-sqs
+rubygems    | azure-storage-blob                              | -             | Azure::Storage::Blob | azure-blob-storage
+rubygems    | bugsnag                                         | -             | Bugsnag | bugsnag
+rubygems    | bunny                                           | -             | Bunny | rabbitmq
+rubygems    | cloudinary                                      | -             | Cloudinary | cloudinary
+rubygems    | elasticsearch                                   | -             | Elasticsearch | elasticsearch
+rubygems    | google-cloud-storage                            | -             | Google::Cloud::Storage | google-cloud-storage
+rubygems    | mailgun-ruby                                    | -             | Mailgun | mailgun
+rubygems    | meilisearch                                     | -             | Meilisearch | meilisearch
+rubygems    | mixpanel-ruby                                   | -             | Mixpanel | mixpanel
+rubygems    | mongo                                           | -             | Mongo | mongodb
+rubygems    | mongoid                                         | -             | Mongoid | mongodb
+rubygems    | mysql2                                          | -             | Mysql2 | mysql
+rubygems    | omniauth-facebook                               | -             | OmniAuth::Strategies::Facebook | facebook-sign-in
+rubygems    | omniauth-google-oauth2                          | -             | OmniAuth::Strategies::GoogleOauth2 | google-sign-in
+rubygems    | omniauth-twitter                                | -             | OmniAuth::Strategies::Twitter | x-sign-in
+rubygems    | omniauth-twitter2                               | -             | OmniAuth::Strategies::Twitter2 | x-sign-in
+rubygems    | openai                                          | -             | OpenAI | openai
+rubygems    | pg                                              | -             | PG | postgresql
+rubygems    | posthog-ruby                                    | -             | PostHog | posthog
+rubygems    | postmark                                        | -             | Postmark | postmark
+rubygems    | pusher                                          | -             | Pusher | pusher
+rubygems    | rdkafka                                         | -             | Rdkafka | kafka
+rubygems    | redis                                           | -             | Redis | redis
+rubygems    | resend                                          | -             | Resend | resend
+rubygems    | rollbar                                         | -             | Rollbar | rollbar
+rubygems    | ruby-kafka                                      | -             | Kafka | kafka
+rubygems    | ruby-openai                                     | -             | OpenAI | openai
+rubygems    | sendgrid-ruby                                   | -             | SendGrid | sendgrid
+rubygems    | sentry-rails                                    | -             | Sentry | sentry
+rubygems    | sentry-ruby                                     | -             | Sentry | sentry
+rubygems    | sequel                                          | -             | Sequel | -
+rubygems    | sidekiq                                         | -             | Sidekiq | redis
+rubygems    | sqlite3                                         | -             | SQLite3 | sqlite
+rubygems    | stripe                                          | -             | Stripe | stripe
+rubygems    | trilogy                                         | -             | Trilogy | mysql
+rubygems    | twilio-ruby                                     | -             | Twilio | twilio
+rubygems    | typesense                                       | -             | Typesense | typesense
+rubygems    | vonage                                          | -             | Vonage | vonage

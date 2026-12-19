@@ -8,6 +8,10 @@
 //! block (D382): `above` counts the lines of the list before the place
 //! of the comment. When that place is below the first lines, the list
 //! starts at the line of the start tag, and `from` is its line.
+//!
+//! In a Ruby file it goes directly above the class or module that the
+//! file is named after, else the first one (27b, "The preview"): when that
+//! line is below line 6, the list starts 2 lines above it.
 
 use std::fs;
 use std::io::Read as _;
@@ -38,7 +42,8 @@ pub struct Top {
     /// The line (from 1) of the first line of the list.
     pub from: usize,
     /// For a component file with no script block: `html` (an HTML comment
-    /// on the first line) or `fence` (the `---` lines of Astro).
+    /// on the first line) or `fence` (the `---` lines of Astro); `ruby`
+    /// for a Ruby file.
     pub form: Option<&'static str>,
 }
 
@@ -74,6 +79,14 @@ pub fn top_of_file(root: &Path, path: &str) -> Top {
         Some(ikarita_reader_js::Top::Html) => form = Some("html"),
         Some(ikarita_reader_js::Top::Fence) => form = Some("fence"),
         None => {}
+    }
+    if path.ends_with(".rb") {
+        form = Some("ruby");
+        match ikarita_reader_ruby::top_line(path, &text) {
+            Some(line) if line <= NEAR => above = line as usize - 1,
+            Some(line) => (above, from) = (2, line as usize - 2),
+            None => {}
+        }
     }
     let lines = all
         .iter()
@@ -127,5 +140,25 @@ mod tests {
         assert_eq!(top("a/index.astro", "<p/>\n").form, Some("fence"));
         let code = top("a/b.ts", "import a from \"./a\";\n");
         assert_eq!((code.above, code.from, code.form), (0, 1, None));
+    }
+
+    #[test]
+    fn the_place_of_the_description_of_a_ruby_file() {
+        let near = top(
+            "app/models/order.rb",
+            "# frozen_string_literal: true\n\nclass Order < ApplicationRecord\nend\n",
+        );
+        assert_eq!((near.above, near.from, near.form), (2, 1, Some("ruby")));
+        let far = top(
+            "app/services/billing/refund.rb",
+            "require \"json\"\nrequire \"net/http\"\nrequire \"uri\"\n\nmodule Billing\n  class Helper\n  end\n\n  class Refund\n  end\nend\n",
+        );
+        assert_eq!((far.above, far.from), (2, 7));
+        assert_eq!(far.lines[2], "  class Refund");
+        let script = top("lib/tasks/run.rb", "puts 1\n");
+        assert_eq!(
+            (script.above, script.from, script.form),
+            (0, 1, Some("ruby"))
+        );
     }
 }

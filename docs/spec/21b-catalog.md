@@ -4,7 +4,7 @@ title: "ikarita spec — the catalog of known packages"
 description: "The one reviewed catalog that maps a package of npm, crates.io or Go modules to an outside service or a database engine in 0.1.0-alpha.7: where it lives, its format, the match of a package, the rules of review, its tests, how a contributor adds a row, and the first 58 targets with their exact package names. The second of four files on 0.1.0-alpha.7."
 tags: [ikarita, spec, alpha-7]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T00:57:12+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T14:18:56+09:00" }
 ---
 
 This file is the second of four files on `0.1.0-alpha.7`. [21a](/spec/21a-services-databases.md)
@@ -65,10 +65,10 @@ crates      | sqlx                       | -        | -      | -
 
 | Field | Rule |
 | --- | --- |
-| `ecosystem` | `npm`, `crates` or `go` |
+| `ecosystem` | `npm`, `crates`, `go` or `rubygems` (27c, D408) |
 | `package` | npm: a package name, a scope (`@sentry`) or a package with a subpath (`drizzle-orm/pg-core`); crates: a package name of crates.io; go: a module path or a family of import paths |
-| `variant` | crates: one feature; npm: a Prisma provider for `@prisma/client`; else `-` |
-| `lib` | crates: the name of the library in the code, only when it is not the package name with `-` changed to `_`; else `-` |
+| `variant` | crates: one feature; npm: a Prisma provider for `@prisma/client`; rubygems: an adapter of `config/database.yml` for `activerecord`; else `-` |
+| `lib` | crates: the name of the library in the code, only when it is not the package name with `-` changed to `_`; rubygems: the constant of the gem (`Aws::S3`), on each row; else `-` |
 | `target` | the `id` of a target, or `-`: a package that is a database library but names no engine without a variant (21a, "A dependency that names no engine") |
 
 The rows are sorted by `ecosystem`, then `package`, then `variant` (`-`
@@ -179,6 +179,11 @@ A new language adds its ecosystem to the list of `ecosystem`, its rows,
 and the reader that gives its `PackageFact`s (21a). The core and the page
 do not change.
 
+**Ruby** (`0.1.0-alpha.13`, D408 to D410, D434) added the ecosystem
+`rubygems` with 52 rows (45 gems and 7 rows of `activerecord`) and the
+three targets of sign-in above; the rows are in 27c, "The first rows". The
+test checks that each `rubygems` row has a `lib`.
+
 # The first catalog
 
 The first catalog has **58 targets** (51 outside services and 7 database
@@ -219,6 +224,9 @@ registry. A build worker copies these tables into the two files.
 | `clerk` | Clerk | sign-in service | `CLERK_` | `@clerk` (scope) | | |
 | `auth0` | Auth0 | sign-in service | `AUTH0_` | `auth0`, `@auth0` (scope) | | |
 | `workos` | WorkOS | sign-in service | `WORKOS_` | `@workos-inc` (scope) | | |
+| `google-sign-in` | Google sign-in | sign-in service | `GOOGLE_OAUTH_` | | | |
+| `x-sign-in` | X sign-in | sign-in service | `TWITTER_` `X_CLIENT_` `X_API_` | | | |
+| `facebook-sign-in` | Facebook sign-in | sign-in service | `FACEBOOK_` `FB_` | | | |
 | `supabase` | Supabase | backend service | `SUPABASE_` | `@supabase` (scope) | | |
 | `firebase` | Firebase | backend service | `FIREBASE_` | `firebase`, `firebase-admin` | | `firebase.google.com/go` |
 | `sentry` | Sentry | error tracking | `SENTRY_` | `@sentry` (scope) | `sentry` | `github.com/getsentry/sentry-go` |

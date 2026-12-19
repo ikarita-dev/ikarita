@@ -242,9 +242,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 102,
+          "x": 87.8,
           "y": 396,
-          "width": 172,
+          "width": 200.4,
           "height": 54
         },
         {
@@ -253,7 +253,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 308,
+          "x": 322.2,
           "y": 396,
           "width": 172,
           "height": 54
@@ -264,9 +264,9 @@
           "from": "module:api::billing",
           "to": "service:stripe",
           "removed": false,
-          "path": "M410 298L410 318L410 334C410 361.5 394 361.5 394 389",
+          "path": "M410 298L410 318L410 334C410 361.5 408.2 361.5 408.2 389",
           "arrow": {
-            "x": 394,
+            "x": 408.2,
             "y": 396,
             "direction": "down"
           }
@@ -286,18 +286,18 @@
     },
     {
       "open": "dir:crates",
-      "width": 438,
+      "width": 467,
       "height": 630,
       "rowCount": 5,
       "frame": {
-        "x": 77,
+        "x": 91.2,
         "y": 134,
         "width": 284,
         "height": 342,
         "heightNow": 342
       },
       "head": {
-        "x": 91,
+        "x": 105.2,
         "y": 148,
         "width": 149.6,
         "height": 28,
@@ -307,7 +307,7 @@
         {
           "name": null,
           "text": "services-catalog",
-          "x": 79.3,
+          "x": 93.5,
           "y": 30,
           "width": 148.8,
           "height": 34
@@ -315,13 +315,13 @@
         {
           "name": "dir:crates",
           "text": "crates/",
-          "x": 262.1,
+          "x": 276.3,
           "y": 30,
           "width": 96.6,
           "height": 34
         }
       ],
-      "contains": "M310.4 64C310.4 95 165.8 95 165.8 126L165.8 142L165.8 148",
+      "contains": "M324.6 64C324.6 95 180 95 180 126L180 142L180 148",
       "boxes": [
         {
           "part": "crate:api",
@@ -329,7 +329,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 117,
+          "x": 131.2,
           "y": 202,
           "width": 204,
           "height": 96
@@ -340,7 +340,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 117,
+          "x": 131.2,
           "y": 352,
           "width": 204,
           "height": 96
@@ -353,7 +353,7 @@
           "row": 4,
           "x": 30,
           "y": 546,
-          "width": 172,
+          "width": 200.4,
           "height": 54
         },
         {
@@ -362,7 +362,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 236,
+          "x": 264.4,
           "y": 546,
           "width": 172,
           "height": 54
@@ -373,9 +373,9 @@
           "from": "crate:api",
           "to": "crate:shared",
           "removed": false,
-          "path": "M219 298L219 345",
+          "path": "M233.2 298L233.2 345",
           "arrow": {
-            "x": 219,
+            "x": 233.2,
             "y": 352,
             "direction": "down"
           }
@@ -384,9 +384,9 @@
           "from": "crate:api",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M167.3 298C167.3 321 100 321 100 344L100 456L100 468L100 484C100 511.5 116 511.5 116 539",
+          "path": "M181.5 298C181.5 321 114.2 321 114.2 344L114.2 456L114.2 468L114.2 484C114.2 511.5 130.2 511.5 130.2 539",
           "arrow": {
-            "x": 116,
+            "x": 130.2,
             "y": 546,
             "direction": "down"
           }
@@ -395,9 +395,9 @@
           "from": "crate:api",
           "to": "service:stripe",
           "removed": false,
-          "path": "M270.7 298C270.7 321 338 321 338 344L338 456L338 468L338 484C338 511.5 322 511.5 322 539",
+          "path": "M284.9 298C284.9 321 352.2 321 352.2 344L352.2 456L352.2 468L352.2 484C352.2 511.5 350.4 511.5 350.4 539",
           "arrow": {
-            "x": 322,
+            "x": 350.4,
             "y": 546,
             "direction": "down"
           }
@@ -471,9 +471,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 139.8,
+          "x": 139.6,
           "y": 546,
-          "width": 172,
+          "width": 172.4,
           "height": 54
         }
       ],
@@ -504,18 +504,18 @@
     },
     {
       "open": "js-app:web",
-      "width": 438,
+      "width": 452,
       "height": 480,
       "rowCount": 4,
       "frame": {
-        "x": 44.8,
+        "x": 51.4,
         "y": 134,
         "width": 348.4,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 58.8,
+        "x": 65.4,
         "y": 148,
         "width": 214.4,
         "height": 28,
@@ -525,7 +525,7 @@
         {
           "name": null,
           "text": "services-catalog",
-          "x": 91.6,
+          "x": 98.2,
           "y": 30,
           "width": 148.8,
           "height": 34
@@ -533,13 +533,13 @@
         {
           "name": "js-app:web",
           "text": "web",
-          "x": 274.4,
+          "x": 281,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M310.4 64C310.4 95 166 95 166 126L166 142L166 148",
+      "contains": "M317 64C317 95 172.6 95 172.6 126L172.6 142L172.6 148",
       "boxes": [
         {
           "part": "js-folder:web/src",
@@ -547,7 +547,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 117,
+          "x": 123.6,
           "y": 202,
           "width": 204,
           "height": 96
@@ -560,7 +560,7 @@
           "row": 3,
           "x": 30,
           "y": 396,
-          "width": 172,
+          "width": 185.2,
           "height": 54
         },
         {
@@ -569,7 +569,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 236,
+          "x": 249.2,
           "y": 396,
           "width": 172,
           "height": 54
@@ -580,9 +580,9 @@
           "from": "js-folder:web/src",
           "to": "service:posthog",
           "removed": false,
-          "path": "M180.2 298L180.2 318L180.2 334C180.2 361.5 116 361.5 116 389",
+          "path": "M186.8 298L186.8 318L186.8 334C186.8 361.5 122.6 361.5 122.6 389",
           "arrow": {
-            "x": 116,
+            "x": 122.6,
             "y": 396,
             "direction": "down"
           }
@@ -591,9 +591,9 @@
           "from": "js-folder:web/src",
           "to": "service:stripe",
           "removed": false,
-          "path": "M257.8 298L257.8 318L257.8 334C257.8 361.5 322 361.5 322 389",
+          "path": "M264.4 298L264.4 318L264.4 334C264.4 361.5 335.2 361.5 335.2 389",
           "arrow": {
-            "x": 322,
+            "x": 335.2,
             "y": 396,
             "direction": "down"
           }
@@ -697,9 +697,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 221,
+          "x": 214.4,
           "y": 546,
-          "width": 172,
+          "width": 185.2,
           "height": 54
         },
         {
@@ -708,7 +708,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 427,
+          "x": 433.6,
           "y": 546,
           "width": 172,
           "height": 54
@@ -752,9 +752,9 @@
           "from": "js-file:web/src/main.ts",
           "to": "service:stripe",
           "removed": false,
-          "path": "M429.4 298C429.4 321 529 321 529 344L529 456L529 468L529 484C529 511.5 480.3 511.5 480.3 539",
+          "path": "M429.4 298C429.4 321 529 321 529 344L529 456L529 468L529 484C529 511.5 486.9 511.5 486.9 539",
           "arrow": {
-            "x": 480.3,
+            "x": 486.9,
             "y": 546,
             "direction": "down"
           }
@@ -763,9 +763,9 @@
           "from": "js-file:web/src/pay.ts",
           "to": "service:stripe",
           "removed": false,
-          "path": "M648 448L648 468L648 484C648 511.5 545.7 511.5 545.7 539",
+          "path": "M648 448L648 468L648 484C648 511.5 552.3 511.5 552.3 539",
           "arrow": {
-            "x": 545.7,
+            "x": 552.3,
             "y": 546,
             "direction": "down"
           }

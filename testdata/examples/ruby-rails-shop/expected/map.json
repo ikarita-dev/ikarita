@@ -1,0 +1,1018 @@
+{
+  "format": 5,
+  "parts": [
+    {
+      "name": "database:postgresql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "PostgreSQL database",
+      "label": "PostgreSQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "activerecord in Gemfile"
+        },
+        {
+          "name": "package",
+          "value": "pg ~> 1.5 in Gemfile"
+        },
+        {
+          "name": "schema",
+          "value": "config/database.yml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "Gemfile",
+        "line": 4
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "database:redis",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "Redis database",
+      "label": "Redis",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "sidekiq in Gemfile"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "Gemfile",
+        "line": 11
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-file:app/javascript/controllers/cart_controller.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "cart_controller.js",
+      "parent": "js-folder:app/javascript/controllers",
+      "outputs": [],
+      "description": {
+        "summary": "Adds a product to the cart.",
+        "docComment": {
+          "text": "Adds a product to the cart.",
+          "place": {
+            "path": "app/javascript/controllers/cart_controller.js",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/javascript/controllers/cart_controller.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/javascript/controllers/cart_controller.js"
+      ]
+    },
+    {
+      "name": "js-folder:app/javascript",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "browser code",
+      "label": "javascript",
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/javascript/controllers/cart_controller.js",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/javascript/controllers",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "controllers",
+      "parent": "js-folder:app/javascript",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/javascript/controllers/cart_controller.js",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-app:.",
+      "kind": "ruby-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Rails app",
+      "label": ".",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The shop: orders, payments and receipts for small sellers.",
+        "docComment": {
+          "text": "The shop: orders, payments and receipts for small sellers.",
+          "place": {
+            "path": "config/application.rb",
+            "line": 5
+          },
+          "lastLine": 5
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "module",
+          "value": "Shop"
+        }
+      ],
+      "tags": [
+        "@hotwired/stimulus",
+        "rails",
+        "stimulus-rails",
+        "turbo-rails"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/application.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "Gemfile",
+        "bin/rails",
+        "config.ru",
+        "config/application.rb",
+        "config/database.yml",
+        "config/initializers/stripe.rb",
+        "package.json"
+      ]
+    },
+    {
+      "name": "ruby-file:app/controllers/application_controller.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "application_controller.rb",
+      "parent": "ruby-folder:app/controllers",
+      "outputs": [],
+      "description": {
+        "summary": "The base of each controller of the shop.",
+        "docComment": {
+          "text": "The base of each controller of the shop.",
+          "place": {
+            "path": "app/controllers/application_controller.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/application_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/controllers/application_controller.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/controllers/orders_controller.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "orders_controller.rb",
+      "parent": "ruby-folder:app/controllers",
+      "outputs": [],
+      "description": {
+        "summary": "Shows an order and refunds it.",
+        "docComment": {
+          "text": "Shows an order and refunds it.",
+          "place": {
+            "path": "app/controllers/orders_controller.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/orders_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/controllers/orders_controller.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/jobs/application_job.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "application_job.rb",
+      "parent": "ruby-folder:app/jobs",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/jobs/application_job.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/jobs/application_job.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/jobs/receipt_job.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "receipt_job.rb",
+      "parent": "ruby-folder:app/jobs",
+      "outputs": [],
+      "description": {
+        "summary": "Writes the receipt of an order to the storage.",
+        "docComment": {
+          "text": "Writes the receipt of an order to the storage.",
+          "place": {
+            "path": "app/jobs/receipt_job.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationJob"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/jobs/receipt_job.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/jobs/receipt_job.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/application_record.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "application_record.rb",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/application_record.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/application_record.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/concerns/priceable.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "priceable.rb",
+      "parent": "ruby-folder:app/models/concerns",
+      "outputs": [],
+      "description": {
+        "summary": "Gives a model a total from its lines.",
+        "docComment": {
+          "text": "Gives a model a total from its lines.",
+          "place": {
+            "path": "app/models/concerns/priceable.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/concerns/priceable.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/concerns/priceable.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/customer.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "customer.rb",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationRecord"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/customer.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/customer.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/order.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "order.rb",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": {
+        "summary": "One purchase of a customer: its lines, its total and its state.",
+        "docComment": {
+          "text": "One purchase of a customer: its lines, its total and its state.",
+          "place": {
+            "path": "app/models/order.rb",
+            "line": 3
+          },
+          "lastLine": 3
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationRecord"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/order.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/order.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/services/billing/refund.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "refund.rb",
+      "parent": "ruby-folder:app/services/billing",
+      "outputs": [],
+      "description": {
+        "summary": "Gives the money back through Stripe.",
+        "docComment": {
+          "text": "Gives the money back through Stripe.",
+          "place": {
+            "path": "app/services/billing/refund.rb",
+            "line": 2
+          },
+          "lastLine": 2
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/services/billing/refund.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/services/billing/refund.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:lib/tax_table.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "tax_table.rb",
+      "parent": "ruby-folder:lib",
+      "outputs": [],
+      "description": {
+        "summary": "The tax rate of each country.",
+        "docComment": {
+          "text": "The tax rate of each country.",
+          "place": {
+            "path": "lib/tax_table.rb",
+            "line": 3
+          },
+          "lastLine": 3
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "lib/tax_table.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "lib/tax_table.rb"
+      ]
+    },
+    {
+      "name": "ruby-folder:app",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "parent": "ruby-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/application_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/views/orders/show.html.erb"
+      ]
+    },
+    {
+      "name": "ruby-folder:app/controllers",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Rails controllers",
+      "label": "controllers",
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/application_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/jobs",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Rails jobs",
+      "label": "jobs",
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/jobs/application_job.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/models",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Rails models",
+      "label": "models",
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/application_record.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/models/concerns",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Rails concerns",
+      "label": "concerns",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/concerns/priceable.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/services",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "services",
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/services/billing/refund.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/services/billing",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "billing",
+      "parent": "ruby-folder:app/services",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/services/billing/refund.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:lib",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "lib",
+      "parent": "ruby-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "lib/tax_table.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "lib/tasks/orders.rake"
+      ]
+    },
+    {
+      "name": "service:s3",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "object storage",
+      "label": "S3 storage",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "aws-sdk-s3 in Gemfile"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "Gemfile",
+        "line": 10
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:stripe",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "payment service",
+      "label": "Stripe",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "stripe in Gemfile"
+        },
+        {
+          "name": "variable",
+          "value": "STRIPE_SECRET_KEY"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "Gemfile",
+        "line": 9
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "ruby-app:.",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "Gemfile",
+            "line": 4
+          },
+          "name": "pg"
+        }
+      ]
+    },
+    {
+      "from": "ruby-app:.",
+      "to": "database:redis",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "Gemfile",
+            "line": 11
+          },
+          "name": "sidekiq"
+        }
+      ]
+    },
+    {
+      "from": "ruby-app:.",
+      "to": "service:s3",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "Gemfile",
+            "line": 10
+          },
+          "name": "aws-sdk-s3"
+        }
+      ]
+    },
+    {
+      "from": "ruby-app:.",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "Gemfile",
+            "line": 9
+          },
+          "name": "stripe"
+        },
+        {
+          "fact": "package",
+          "place": {
+            "path": "config/initializers/stripe.rb",
+            "line": 1
+          },
+          "name": "stripe"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/orders_controller.rb",
+      "to": "ruby-file:app/jobs/receipt_job.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/controllers/orders_controller.rb",
+            "line": 9
+          },
+          "name": "ReceiptJob"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/orders_controller.rb",
+      "to": "ruby-file:app/models/order.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/controllers/orders_controller.rb",
+            "line": 4
+          },
+          "name": "Order"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/orders_controller.rb",
+      "to": "ruby-file:app/services/billing/refund.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/controllers/orders_controller.rb",
+            "line": 8
+          },
+          "name": "Billing::Refund"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/jobs/receipt_job.rb",
+      "to": "service:s3",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/jobs/receipt_job.rb",
+            "line": 4
+          },
+          "name": "aws-sdk-s3"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/models/application_record.rb",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/models/application_record.rb",
+            "line": 1
+          },
+          "name": "activerecord"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/models/order.rb",
+      "to": "ruby-file:app/models/concerns/priceable.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/models/order.rb",
+            "line": 5
+          },
+          "name": "Priceable"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/models/order.rb",
+      "to": "ruby-file:lib/tax_table.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/models/order.rb",
+            "line": 10
+          },
+          "name": "TaxTable"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/services/billing/refund.rb",
+      "to": "ruby-file:app/models/order.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/services/billing/refund.rb",
+            "line": 10
+          },
+          "name": "Order"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/services/billing/refund.rb",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/services/billing/refund.rb",
+            "line": 9
+          },
+          "name": "stripe"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "constants that Ruby finds through an ancestor or by a name in a string",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "ruby-app:.",
+      "reason": "tests",
+      "files": 1
+    },
+    {
+      "app": "ruby-app:.",
+      "reason": "scripts",
+      "files": 2
+    },
+    {
+      "app": "ruby-app:.",
+      "reason": "configuration",
+      "files": 2
+    },
+    {
+      "app": "ruby-app:.",
+      "reason": "packaging",
+      "files": 1
+    }
+  ],
+  "notRead": []
+}

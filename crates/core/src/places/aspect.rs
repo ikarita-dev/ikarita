@@ -98,7 +98,7 @@ mod tests {
             head: page.then(|| format!("repo · {count} parts")),
             outside: outside
                 .iter()
-                .map(|name| (StableName::from_text(name), name.to_string()))
+                .map(|name| (StableName::from_text(name), name.to_string(), String::new()))
                 .collect(),
         }
     }
@@ -146,7 +146,7 @@ mod tests {
                 .map(|item| item.width.value())
         };
         assert_eq!(width("crate:x"), Some(172.0));
-        // 36 + 7.8 × 26 characters.
-        assert_eq!(width(long), Some(238.8));
+        // 36 + 74 for the chip `outside` + 7.8 × 26 characters (D435).
+        assert_eq!(width(long), Some(312.8));
     }
 }

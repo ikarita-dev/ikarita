@@ -147,6 +147,7 @@ pub(crate) fn words(repo: &Repo<'_>, app: &App, facts: &Facts<'_>) -> Words {
     let served = facts.served;
     let word = match framework_word(repo, folder, facts.package) {
         Some(word) => word,
+        None if app.source == Source::Importmap => crate::browser::BROWSER_CODE,
         None if facts.worker => "Worker",
         None if has_config(repo, folder, "vite") && (vite_index || served) => "Vite website",
         None if runs_on("vue") && holds(repo, folder, "vue") => "Vue app",

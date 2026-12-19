@@ -32,7 +32,7 @@ None.
 - [module `ikarita-reader-js::manifest`](manifest.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/manifest.rs:7`](../../../../crates/reader-js/src/manifest.rs#L7)
 - [module `ikarita-reader-js::tsconfig`](tsconfig.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/tsconfig.rs:11`](../../../../crates/reader-js/src/tsconfig.rs#L11)
 
-Indirect: 19 more parts, through the parts above.
+Indirect: 20 more parts, through the parts above.
 
 ## Neighbours
 

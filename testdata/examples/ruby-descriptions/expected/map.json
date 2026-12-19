@@ -1,0 +1,691 @@
+{
+  "format": 5,
+  "parts": [
+    {
+      "name": "ruby-app:.",
+      "kind": "ruby-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Rails app",
+      "label": ".",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The notes of the staff.",
+        "docComment": {
+          "text": "The notes of the staff.",
+          "place": {
+            "path": "config/application.rb",
+            "line": 2
+          },
+          "lastLine": 2
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "module",
+          "value": "Notes"
+        }
+      ],
+      "tags": [
+        "rails"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/application.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "Gemfile",
+        "config/application.rb"
+      ]
+    },
+    {
+      "name": "ruby-app:gems/only-description",
+      "kind": "ruby-app",
+      "role": "app",
+      "form": "plain",
+      "word": "gem",
+      "label": "only-description",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "A gem with only a description.",
+        "docComment": null,
+        "manifestDescription": {
+          "text": "A gem with only a description.",
+          "place": {
+            "path": "gems/only-description/only-description.gemspec",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "gems/only-description/only-description.gemspec",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "gems/only-description/only-description.gemspec"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/admin/compact.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "compact.rb",
+      "parent": "ruby-folder:app/models/admin",
+      "outputs": [],
+      "description": {
+        "summary": "The compact form of a class.",
+        "docComment": {
+          "text": "The compact form of a class.",
+          "place": {
+            "path": "app/models/admin/compact.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/admin/compact.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/admin/compact.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/admin/outer.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "outer.rb",
+      "parent": "ruby-folder:app/models/admin",
+      "outputs": [],
+      "description": {
+        "summary": "The tools of the admin.",
+        "docComment": {
+          "text": "The tools of the admin.",
+          "place": {
+            "path": "app/models/admin/outer.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/admin/outer.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/admin/outer.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/admin/report.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "report.rb",
+      "parent": "ruby-folder:app/models/admin",
+      "outputs": [],
+      "description": {
+        "summary": "The report of the admin.",
+        "docComment": {
+          "text": "The report of the admin.",
+          "place": {
+            "path": "app/models/admin/report.rb",
+            "line": 2
+          },
+          "lastLine": 2
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/admin/report.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/admin/report.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/divider.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "divider.rb",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/divider.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/divider.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/gap.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "gap.rb",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/gap.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/gap.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/magic.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "magic.rb",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": {
+        "summary": "A magic comment comes first; this is the description.",
+        "docComment": {
+          "text": "A magic comment comes first; this is the description.",
+          "place": {
+            "path": "app/models/magic.rb",
+            "line": 4
+          },
+          "lastLine": 4
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/magic.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/magic.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/nodoc.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "nodoc.rb",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/nodoc.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/nodoc.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/rubocop.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "rubocop.rb",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/rubocop.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/rubocop.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/yard.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "yard.rb",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": {
+        "summary": "Counts the words.",
+        "docComment": {
+          "text": "Counts the words.",
+          "place": {
+            "path": "app/models/yard.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/yard.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/yard.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/services/billing.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "billing.rb",
+      "parent": "ruby-folder:app/services",
+      "outputs": [],
+      "description": {
+        "summary": "The money of the notes: invoices and refunds.",
+        "docComment": {
+          "text": "The money of the notes: invoices and refunds.",
+          "place": {
+            "path": "app/services/billing.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/services/billing.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/services/billing.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/services/billing/invoice.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "invoice.rb",
+      "parent": "ruby-folder:app/services/billing",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/services/billing/invoice.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/services/billing/invoice.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:gems/only-description/lib/only/description.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "description.rb",
+      "parent": "ruby-folder:gems/only-description/lib/only",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "gems/only-description/lib/only/description.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "gems/only-description/lib/only/description.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:lib/script.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "script.rb",
+      "parent": "ruby-folder:lib",
+      "outputs": [],
+      "description": {
+        "summary": "Exports the notes to a file.",
+        "docComment": {
+          "text": "Exports the notes to a file.",
+          "place": {
+            "path": "lib/script.rb",
+            "line": 2
+          },
+          "lastLine": 2
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "lib/script.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "lib/script.rb"
+      ]
+    },
+    {
+      "name": "ruby-folder:app",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "parent": "ruby-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/admin/compact.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/models",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Rails models",
+      "label": "models",
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/admin/compact.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/models/admin",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "admin",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/admin/compact.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/services",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "services",
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/services/billing.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/services/billing",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "billing",
+      "parent": "ruby-folder:app/services",
+      "outputs": [],
+      "description": {
+        "summary": "The money of the notes: invoices and refunds.",
+        "docComment": {
+          "text": "The money of the notes: invoices and refunds.",
+          "place": {
+            "path": "app/services/billing.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/services/billing/invoice.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:gems/only-description/lib",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "lib",
+      "parent": "ruby-app:gems/only-description",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "gems/only-description/lib/only/description.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:gems/only-description/lib/only",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "only",
+      "parent": "ruby-folder:gems/only-description/lib",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "gems/only-description/lib/only/description.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:lib",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "lib",
+      "parent": "ruby-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "lib/script.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "constants that Ruby finds through an ancestor or by a name in a string",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "ruby-app:.",
+      "reason": "configuration",
+      "files": 1
+    }
+  ],
+  "notRead": []
+}

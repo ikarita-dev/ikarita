@@ -63,6 +63,61 @@ pub fn rule_of(part: &Part, top: Option<Top>) -> String {
         ),
         "js-app" => format!("Write it at the top of its entry file, as {settings} says."),
         "js-file" => format!("Write it at the top of the file, as {settings} says."),
+        // The Ruby lines of D354 (27b): one form for each template.
+        "ruby-file" => "Write a # comment directly above its class or module.".to_owned(),
+        "ruby-folder" => "Write a # comment directly above the module of the file with the name of the folder and .rb.".to_owned(),
+        "ruby-app" => match part.code.path.rsplit('/').next() {
+            Some(name) if name.ends_with(".gemspec") => format!("Write the summary in {name}."),
+            Some("application.rb") => "Write a # comment directly above the module of the app in config/application.rb.".to_owned(),
+            Some("config.ru") => "Write a # comment at the top of config.ru, with an empty line after it.".to_owned(),
+            _ => "Write a # comment directly above the class or module of its entry file.".to_owned(),
+        },
         _ => "Write the doc comment of its language at the top of the file.".to_owned(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use ikarita_model::{Form, Kind, Part, PartKind, Place, Role, StableName};
+    use ikarita_reader_ruby::{RUBY_APP, RUBY_FILE};
+
+    use super::rule_of;
+
+    fn part(kind: &PartKind, path: &str) -> Part {
+        Part {
+            name: StableName::from_text(&format!("{}:x", kind.value)),
+            kind: Kind::from(kind),
+            role: Role::Inside,
+            form: Form::Plain,
+            word: String::new(),
+            label: "x".to_owned(),
+            parent: None,
+            outputs: Vec::new(),
+            description: None,
+            facts: Vec::new(),
+            tags: Vec::new(),
+            entry_points: Vec::new(),
+            pages: Vec::new(),
+            code: Place::file(path),
+            span: None,
+            files: Vec::new(),
+        }
+    }
+
+    #[test]
+    fn the_rules_of_the_ruby_parts() {
+        assert_eq!(
+            rule_of(&part(&RUBY_FILE, "app/models/order.rb"), None),
+            "Write a # comment directly above its class or module."
+        );
+        assert_eq!(
+            rule_of(&part(&RUBY_APP, "gems/auth/auth.gemspec"), None),
+            "Write the summary in auth.gemspec."
+        );
+        assert_eq!(
+            rule_of(&part(&RUBY_APP, "config/application.rb"), None),
+            "Write a # comment directly above the module of the app in config/application.rb."
+        );
+        assert!(rule_of(&part(&RUBY_APP, "config.ru"), None).contains("config.ru"));
     }
 }

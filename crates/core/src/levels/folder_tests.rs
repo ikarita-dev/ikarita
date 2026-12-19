@@ -247,11 +247,11 @@ fn each_outside_box_of_a_page_picture_has_its_label() {
             .filter(|item| item.band.is_outside())
             .map(|item| &item.part)
             .collect();
-        let labelled: Vec<&StableName> = picture.outside.iter().map(|(part, _)| part).collect();
+        let labelled: Vec<&StableName> = picture.outside.iter().map(|(part, _, _)| part).collect();
         let mut sorted = outside.clone();
         sorted.sort();
         assert_eq!(labelled, sorted);
-        for (part, label) in &picture.outside {
+        for (part, label, _) in &picture.outside {
             let found = map.parts.iter().find(|item| &item.name == part);
             assert_eq!(Some(label.as_str()), found.map(|item| item.label.as_str()));
         }

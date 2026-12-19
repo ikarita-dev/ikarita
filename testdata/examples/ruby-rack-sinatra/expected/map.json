@@ -1,0 +1,202 @@
+{
+  "format": 5,
+  "parts": [
+    {
+      "name": "ruby-app:.",
+      "kind": "ruby-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Sinatra app",
+      "label": ".",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The public API of the price list.",
+        "docComment": {
+          "text": "The public API of the price list.",
+          "place": {
+            "path": "config.ru",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "sinatra"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config.ru",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "Gemfile",
+        "config.ru"
+      ]
+    },
+    {
+      "name": "ruby-file:app.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "app.rb",
+      "parent": "ruby-app:.",
+      "outputs": [],
+      "description": {
+        "summary": "The routes of the price list.",
+        "docComment": {
+          "text": "The routes of the price list.",
+          "place": {
+            "path": "app.rb",
+            "line": 4
+          },
+          "lastLine": 4
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:lib/prices.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "prices.rb",
+      "parent": "ruby-folder:lib",
+      "outputs": [],
+      "description": {
+        "summary": "The prices of each product.",
+        "docComment": {
+          "text": "The prices of each product.",
+          "place": {
+            "path": "lib/prices.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "lib/prices.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "lib/prices.rb"
+      ]
+    },
+    {
+      "name": "ruby-folder:lib",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "lib",
+      "parent": "ruby-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "lib/prices.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "ruby-file:app.rb",
+      "to": "ruby-file:lib/prices.rb",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app.rb",
+            "line": 2
+          },
+          "name": null
+        },
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app.rb",
+            "line": 7
+          },
+          "name": "Prices"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "constants that Ruby finds through an ancestor or by a name in a string",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

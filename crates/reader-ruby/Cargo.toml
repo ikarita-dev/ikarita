@@ -1,0 +1,15 @@
+[package]
+name = "ikarita-reader-ruby"
+description = "The Ruby reader: the gems, Rails apps and Rack apps of a repository, their folders and files, and the requires and constants between them."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+ikarita-model = { path = "../model", version = "=0.1.0-alpha.12" }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tree-sitter = "0.26"
+tree-sitter-ruby = "=0.23.1"

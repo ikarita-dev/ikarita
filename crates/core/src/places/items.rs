@@ -7,9 +7,9 @@ use std::collections::HashMap;
 use ikarita_model::StableName;
 
 use super::{
-    BOX_HEIGHT, BOX_WIDTH, HEAD_CHAR, HEAD_CHARS, HEAD_HEIGHT, HEAD_PAD, OUTSIDE_HEIGHT,
-    OUTSIDE_PAD, OUTSIDE_WIDTH, PATH_CHAR, PATH_CHARS, PATH_HEIGHT, PATH_LEAST, PATH_PAD,
-    PATH_SIGN, text_width,
+    BOX_HEIGHT, BOX_WIDTH, HEAD_CHAR, HEAD_CHARS, HEAD_HEIGHT, HEAD_PAD, KIND_CHAR, KIND_CHARS,
+    OUTSIDE_CHIP, OUTSIDE_HEIGHT, OUTSIDE_PAD, OUTSIDE_SIGN, OUTSIDE_WIDTH, PATH_CHAR, PATH_CHARS,
+    PATH_HEIGHT, PATH_LEAST, PATH_PAD, PATH_SIGN, text_width,
 };
 use crate::levels::{Band, LevelPicture, PictureBox};
 
@@ -224,10 +224,14 @@ fn size(picture: &LevelPicture, item: &PictureBox) -> (f64, f64) {
     if item.band.is_outside() {
         let width = picture
             .outside
-            .binary_search_by(|(part, _)| part.cmp(&item.part))
+            .binary_search_by(|(part, _, _)| part.cmp(&item.part))
             .map_or(OUTSIDE_WIDTH, |at| {
-                let text = &picture.outside[at].1;
-                text_width(text, OUTSIDE_PAD, PATH_CHAR, PATH_CHARS).max(OUTSIDE_WIDTH)
+                let (_, label, word) = &picture.outside[at];
+                // The kind word and the chip `outside` are never cut (D435).
+                let kind = text_width(word, OUTSIDE_PAD + OUTSIDE_SIGN, KIND_CHAR, KIND_CHARS);
+                text_width(label, OUTSIDE_PAD + OUTSIDE_CHIP, PATH_CHAR, PATH_CHARS)
+                    .max(kind)
+                    .max(OUTSIDE_WIDTH)
             });
         (width, OUTSIDE_HEIGHT)
     } else {

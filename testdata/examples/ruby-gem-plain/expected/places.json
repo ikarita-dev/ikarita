@@ -1,0 +1,585 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 380,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 319.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "ruby-gem-plain · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-gem-plain",
+          "x": 123.2,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        }
+      ],
+      "contains": "M189.8 64C189.8 95 136.8 95 136.8 126L136.8 142L136.8 148",
+      "boxes": [
+        {
+          "part": "ruby-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 87.8,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "ruby-app:.",
+      "width": 502,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 442,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 308,
+        "height": 28,
+        "text": "command-line program tidy-csv · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-gem-plain",
+          "x": 115.2,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:.",
+          "text": "tidy-csv",
+          "x": 282.4,
+          "y": 30,
+          "width": 104.4,
+          "height": 34
+        }
+      ],
+      "contains": "M334.6 64C334.6 95 198 95 198 126L198 142L198 148",
+      "boxes": [
+        {
+          "part": "ruby-folder:exe",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 149,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-folder:lib",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 149,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-folder:exe",
+          "to": "ruby-folder:lib",
+          "removed": false,
+          "path": "M251 298L251 345",
+          "arrow": {
+            "x": 251,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "ruby-folder:exe",
+      "width": 420,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 57.2,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 71.2,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder exe · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-gem-plain",
+          "x": 30,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:.",
+          "text": "tidy-csv",
+          "x": 197.2,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:exe",
+          "text": "exe",
+          "x": 317.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M353.6 64C353.6 95 156.8 95 156.8 126L156.8 142L156.8 148",
+      "boxes": [
+        {
+          "part": "ruby-file:exe/tidy-csv",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 107.8,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-folder:lib",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 123.8,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-file:exe/tidy-csv",
+          "to": "ruby-folder:lib",
+          "removed": false,
+          "path": "M209.8 298L209.8 318L209.8 334L209.8 389",
+          "arrow": {
+            "x": 209.8,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "ruby-folder:lib",
+      "width": 420,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 57.2,
+        "y": 242,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 71.2,
+        "y": 256,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder lib · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-gem-plain",
+          "x": 30,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:.",
+          "text": "tidy-csv",
+          "x": 197.2,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:lib",
+          "text": "lib",
+          "x": 317.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M353.6 64C353.6 87 312.8 87 312.8 110L312.8 180C312.8 207 156.8 207 156.8 234L156.8 250L156.8 256",
+      "boxes": [
+        {
+          "part": "ruby-folder:exe",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 123.8,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "ruby-folder:lib/tidy",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 107.8,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-folder:exe",
+          "to": "ruby-folder:lib/tidy",
+          "removed": false,
+          "path": "M209.8 172C209.8 203 259.4 203 259.4 234L259.4 250L259.4 248L259.4 292C259.4 297.5 209.8 297.5 209.8 303",
+          "arrow": {
+            "x": 209.8,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "ruby-folder:lib/tidy",
+      "width": 527,
+      "height": 586,
+      "rowCount": 5,
+      "frame": {
+        "x": 107.2,
+        "y": 242,
+        "width": 312.4,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 121.2,
+        "y": 256,
+        "width": 178.4,
+        "height": 28,
+        "text": "folder tidy · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-gem-plain",
+          "x": 30,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:.",
+          "text": "tidy-csv",
+          "x": 197.2,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:lib",
+          "text": "lib",
+          "x": 317.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:lib/tidy",
+          "text": "tidy",
+          "x": 423.6,
+          "y": 30,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M460.2 64C460.2 87 366.4 87 366.4 110L366.4 180C366.4 207 210.4 207 210.4 234L210.4 250L210.4 256",
+      "boxes": [
+        {
+          "part": "ruby-folder:exe",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 177.4,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "ruby-file:lib/tidy/csv.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 161.4,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-folder:lib/tidy/csv",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 161.4,
+          "y": 460,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-file:lib/tidy/csv.rb",
+          "to": "ruby-folder:lib/tidy/csv",
+          "removed": false,
+          "path": "M263.4 406C263.4 429.5 302.2 429.5 302.2 453",
+          "arrow": {
+            "x": 302.2,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-folder:exe",
+          "to": "ruby-file:lib/tidy/csv.rb",
+          "removed": false,
+          "path": "M230.7 172C230.7 203 315 203 315 234L315 250L315 248L315 292C315 297.5 263.4 297.5 263.4 303",
+          "arrow": {
+            "x": 263.4,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-folder:exe",
+          "to": "ruby-folder:lib/tidy/csv",
+          "removed": false,
+          "path": "M296.1 172C296.1 203 318.2 203 318.2 234L318.2 250L318.2 248L318.2 292C318.2 297 144.4 297 144.4 302L144.4 414C144.4 433.5 224.6 433.5 224.6 453",
+          "arrow": {
+            "x": 224.6,
+            "y": 460,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "ruby-folder:lib/tidy/csv",
+      "width": 632,
+      "height": 586,
+      "rowCount": 5,
+      "frame": {
+        "x": 54.8,
+        "y": 242,
+        "width": 522,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 68.8,
+        "y": 256,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder csv · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-gem-plain",
+          "x": 30,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:.",
+          "text": "tidy-csv",
+          "x": 197.2,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:lib",
+          "text": "lib",
+          "x": 317.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:lib/tidy",
+          "text": "tidy",
+          "x": 423.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:lib/tidy/csv",
+          "text": "csv",
+          "x": 529.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M565.6 64C565.6 87 315.8 87 315.8 110L315.8 180C315.8 207 154.4 207 154.4 234L154.4 250L154.4 256",
+      "boxes": [
+        {
+          "part": "ruby-file:lib/tidy/csv.rb",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 126.8,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "ruby-folder:exe",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 332.8,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "ruby-file:lib/tidy/csv/version.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 94.8,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-file:lib/tidy/csv/writer.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 332.8,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-file:lib/tidy/csv/reader.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 213.8,
+          "y": 460,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-file:lib/tidy/csv.rb",
+          "to": "ruby-file:lib/tidy/csv/reader.rb",
+          "removed": false,
+          "path": "M180.1 172C180.1 203 258.6 203 258.6 234L258.6 250L258.6 248L258.6 292C258.6 297 315.8 297 315.8 302L315.8 414C315.8 433.5 277 433.5 277 453",
+          "arrow": {
+            "x": 277,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-file:lib/tidy/csv.rb",
+          "to": "ruby-file:lib/tidy/csv/version.rb",
+          "removed": false,
+          "path": "M245.5 172C245.5 203 255.4 203 255.4 234L255.4 250L255.4 248L255.4 292C255.4 297.5 196.8 297.5 196.8 303",
+          "arrow": {
+            "x": 196.8,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-file:lib/tidy/csv/writer.rb",
+          "to": "ruby-file:lib/tidy/csv/reader.rb",
+          "removed": false,
+          "path": "M434.8 406C434.8 429.5 354.6 429.5 354.6 453",
+          "arrow": {
+            "x": 354.6,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-folder:exe",
+          "to": "ruby-file:lib/tidy/csv/writer.rb",
+          "removed": false,
+          "path": "M418.8 172C418.8 203 430.2 203 430.2 234L430.2 250L430.2 248L430.2 292C430.2 297.5 434.8 297.5 434.8 303",
+          "arrow": {
+            "x": 434.8,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

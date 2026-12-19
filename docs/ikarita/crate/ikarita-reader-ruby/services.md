@@ -1,0 +1,48 @@
+---
+type: Part
+title: "module ikarita-reader-ruby::services"
+description: "The gems of the catalog as services and databases, Active Record and the environment variables (27c, \"Gems as services and databases\", \"Variables\"; D408 to D411)."
+x-ikarita-format: "1"
+---
+
+[Map](../../README.md) › [crate `ikarita-reader-ruby`](../ikarita-reader-ruby.md) › module `ikarita-reader-ruby::services`
+
+# module `ikarita-reader-ruby::services`
+
+- Kind: module
+- Code: [`crates/reader-ruby/src/services.rs`](../../../../crates/reader-ruby/src/services.rs)
+
+## What it does
+
+> The gems of the catalog as services and databases, Active Record and
+> the environment variables (27c, "Gems as services and databases",
+> "Variables"; D408 to D411). The core joins the facts with the catalog
+> (21a).
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-ruby/src/services.rs:9`](../../../../crates/reader-ruby/src/services.rs#L9)
+- [module `ikarita-reader-ruby::child`](child.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/services.rs:13`](../../../../crates/reader-ruby/src/services.rs#L13)
+- [module `ikarita-reader-ruby::entries`](entries.md) · approximate · `use` line · [`crates/reader-ruby/src/services.rs:14`](../../../../crates/reader-ruby/src/services.rs#L14)
+- [module `ikarita-reader-ruby::index`](~69ndex.md) · approximate · `use` line · [`crates/reader-ruby/src/services.rs:15`](../../../../crates/reader-ruby/src/services.rs#L15)
+- [module `ikarita-reader-ruby::parse`](parse.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/services.rs:16`](../../../../crates/reader-ruby/src/services.rs#L16)
+- [module `ikarita-reader-ruby::paths`](paths.md) · approximate · `use` line · [`crates/reader-ruby/src/services.rs:17`](../../../../crates/reader-ruby/src/services.rs#L17)
+- [module `ikarita-reader-ruby::run`](run.md) · approximate · `use` line · [`crates/reader-ruby/src/services.rs:18`](../../../../crates/reader-ruby/src/services.rs#L18)
+- [module `ikarita-reader-ruby::word`](word.md) · approximate · `use` line · [`crates/reader-ruby/src/services.rs:19`](../../../../crates/reader-ruby/src/services.rs#L19)
+
+Indirect: 6 more parts, through the parts above.
+
+## Used by
+
+- [module `ikarita-reader-ruby::child`](child.md) · approximate · path in the code · [`crates/reader-ruby/src/child.rs:208`](../../../../crates/reader-ruby/src/child.rs#L208)
+- [module `ikarita-reader-ruby::facts`](facts.md) · approximate · path in the code · [`crates/reader-ruby/src/facts.rs:240`](../../../../crates/reader-ruby/src/facts.rs#L240)
+
+Indirect: 9 more parts, through the parts above.
+
+## Neighbours
+
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

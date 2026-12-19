@@ -271,9 +271,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 205,
+          "x": 204.8,
           "y": 396,
-          "width": 172,
+          "width": 172.4,
           "height": 54
         }
       ],
@@ -430,7 +430,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 102,
+          "x": 101.8,
           "y": 546,
           "width": 172,
           "height": 54
@@ -441,9 +441,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 308,
+          "x": 307.8,
           "y": 546,
-          "width": 172,
+          "width": 172.4,
           "height": 54
         }
       ],
@@ -463,9 +463,9 @@
           "from": "crate:app",
           "to": "d1:app-db",
           "removed": false,
-          "path": "M133.2 298C133.2 321 172 321 172 344L172 456L172 468L172 484C172 511.5 188 511.5 188 539",
+          "path": "M133.2 298C133.2 321 172 321 172 344L172 456L172 468L172 484C172 511.5 187.8 511.5 187.8 539",
           "arrow": {
-            "x": 188,
+            "x": 187.8,
             "y": 546,
             "direction": "down"
           }

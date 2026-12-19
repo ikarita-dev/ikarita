@@ -16,7 +16,9 @@ use crate::position::Position;
 use crate::proposed::proposed;
 use crate::repository::Repository;
 use crate::settings::Settings;
-use crate::snapshot::{CodeLinks, Commit, Descriptions, Header, Mode, Views, snapshot_json};
+use crate::snapshot::{
+    CodeLinks, Commit, Descriptions, Header, Mode, Views, name_root_apps, snapshot_json,
+};
 
 /// The snapshot of now, before its time and its mode are set.
 pub struct Now<'a> {
@@ -89,6 +91,14 @@ impl<'a> Now<'a> {
         }
         let history_root = repository.root.clone();
         let repository = repository_name(history.common());
+        // The page shows the name of the repository for an App in the root
+        // folder, whose label in the map data is `.` (D427).
+        let mut now = now;
+        name_root_apps(&mut now.map, &repository);
+        let before = before.map(|mut before| {
+            name_root_apps(&mut before.map, &repository);
+            before
+        });
         let views = Views::of(&now, before.as_ref(), &repository);
         // The position, step 4: before the page and before any request.
         position.check(|name| views.knows(&now.map, name))?;

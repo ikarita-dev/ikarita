@@ -97,8 +97,9 @@ fn folder_of(file: &str) -> Vec<&str> {
 
 /// The folder of a part (12d, D167): the folder that its stable name
 /// gives (a Go module, a package of JavaScript), else the folder above the
-/// last `src` of its root file (a crate), else the folder of its root
-/// file. Empty for the root folder.
+/// last `src` of its root file (a crate), else the folder above `config`
+/// for the root file `config/application.rb` (a Rails app, D429), else the
+/// folder of its root file. Empty for the root folder.
 #[must_use]
 pub fn part_folder(part: &Part) -> Vec<&str> {
     let folder = folder_of(&part.code.path);
@@ -106,6 +107,11 @@ pub fn part_folder(part: &Part) -> Vec<&str> {
     let key = part.name.key();
     if key == joined || (folder.is_empty() && key == ".") {
         return folder;
+    }
+    if part.code.path == "config/application.rb"
+        || part.code.path.ends_with("/config/application.rb")
+    {
+        return folder[..folder.len() - 1].to_vec();
     }
     match folder.iter().rposition(|name| *name == "src") {
         Some(src) => folder[..src].to_vec(),

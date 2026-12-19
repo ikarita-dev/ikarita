@@ -1,0 +1,103 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 438,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 377.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 243.2,
+        "height": 28,
+        "text": "ruby-loose-and-formula · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-loose-and-formula",
+          "x": 120.8,
+          "y": 30,
+          "width": 195.6,
+          "height": 34
+        }
+      ],
+      "contains": "M218.6 64C218.6 95 165.6 95 165.6 126L165.6 142L165.6 148",
+      "boxes": [
+        {
+          "part": "go-module:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 116.6,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "go-module:.",
+      "width": 481,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 420.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 286.4,
+        "height": 28,
+        "text": "Go module example.com/tool · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-loose-and-formula",
+          "x": 42,
+          "y": 30,
+          "width": 195.6,
+          "height": 34
+        },
+        {
+          "name": "go-module:.",
+          "text": "example.com/tool",
+          "x": 271.6,
+          "y": 30,
+          "width": 166.8,
+          "height": 34
+        }
+      ],
+      "contains": "M355 64C355 95 187.2 95 187.2 126L187.2 142L187.2 148",
+      "boxes": [
+        {
+          "part": "go-package:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 138.2,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    }
+  ],
+  "compared": null
+}

@@ -101,6 +101,17 @@ fn facts(part: &Part, path: &str) -> Vec<String> {
         let tags: Vec<String> = part.tags.iter().map(|tag| code_span(tag)).collect();
         lines.push(format!("- Tags: {}", tags.join(", ")));
     }
+    // A code part has facts only from the Ruby reader: its base class and
+    // the module of a Rails app (D424, D426).
+    if part.role.is_code() {
+        lines.extend(part.facts.iter().map(|fact| {
+            format!(
+                "- {}: {}",
+                super::words::store_fact_word(fact.name),
+                code_span(&fact.value)
+            )
+        }));
+    }
     lines
 }
 

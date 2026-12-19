@@ -18,6 +18,8 @@ pub(crate) enum Source {
     Worker,
     Website,
     Program,
+    /// The folder `app/javascript` of importmap of Rails (D423).
+    Importmap,
 }
 
 /// One App: its folder and its step.
@@ -43,7 +45,7 @@ pub(crate) struct Apps {
 }
 
 /// The framework files of run sign 4 and of the word (19a).
-const FRAMEWORKS: [&str; 4] = ["next", "nuxt", "astro", "vite"];
+pub(crate) const FRAMEWORKS: [&str; 4] = ["next", "nuxt", "astro", "vite"];
 
 /// True when the folder has a configuration file of the framework, for
 /// example `vite.config.ts`.
@@ -196,6 +198,7 @@ pub(crate) fn find(repo: &Repo<'_>) -> Apps {
             });
         }
     }
+    importmaps(repo, &mut list);
     websites(repo, &mut list);
     programs(repo, &mut list);
     Apps::of(list)
@@ -221,6 +224,37 @@ pub(crate) fn script_files(script: &str, folder: &str) -> Vec<String> {
         .collect()
 }
 
+/// The browser code of importmap (D423): the folder `app/javascript` of
+/// each folder with `config/importmap.rb` and a code file in it that is not
+/// left out, when no App has that folder.
+fn importmaps(repo: &Repo<'_>, list: &mut Vec<App>) {
+    for path in repo.files.iter() {
+        let Some(rails) = path
+            .strip_suffix("config/importmap.rb")
+            .filter(|rest| rest.is_empty() || rest.ends_with('/'))
+        else {
+            continue;
+        };
+        let rails = if rails.is_empty() {
+            "."
+        } else {
+            rails.trim_end_matches('/')
+        };
+        let folder = crate::browser::importmap_folder(rails);
+        let code = repo.files.iter().any(|file| {
+            is_code(file)
+                && at_or_below(&folder, file)
+                && leave::by_path(file, place(&folder, file)).is_none()
+        });
+        if code && clean_folder(&folder, &[]) && !list.iter().any(|app| app.folder == folder) {
+            list.push(App {
+                folder,
+                source: Source::Importmap,
+            });
+        }
+    }
+}
+
 /// Step 3: the folders with an `index.html` that is a website.
 fn websites(repo: &Repo<'_>, list: &mut Vec<App>) {
     let mut found: Vec<String> = Vec::new();
@@ -238,8 +272,9 @@ fn websites(repo: &Repo<'_>, list: &mut Vec<App>) {
         )
     });
     for folder in folders {
-        let taken = list.iter().any(|app| at_or_below(&app.folder, folder))
-            || found.iter().any(|website| at_or_below(website, folder));
+        let taken = list.iter().any(|app| {
+            at_or_below(&app.folder, folder) && !crate::browser::beside_rails(repo, app, folder)
+        }) || found.iter().any(|website| at_or_below(website, folder));
         if taken {
             continue;
         }

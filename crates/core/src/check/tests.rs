@@ -151,6 +151,13 @@ fn a_parent_that_is_not_a_part() {
 }
 
 #[test]
+fn a_join_of_a_part_that_is_not_an_app_with_a_folder() {
+    let message = defect(RUST, |facts| facts.joins = vec![name("module:a::a")]);
+    assert!(message.contains("module:a::a"), "{message}");
+    defect(RUST, |facts| facts.hosts = vec![name("crate:none")]);
+}
+
+#[test]
 fn a_parent_that_cannot_contain_the_part() {
     defect(RUST, |facts| {
         facts.parts[0].parent = Some(name("module:a::a"))
