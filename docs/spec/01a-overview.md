@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the overview"
 description: "Says what ikarita is, what v0 contains and what it does not contain, the rules that apply to each part of the spec, and how to read the spec: the files in reading order and the words must and can."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T12:58:00+09:00" }
 ---
 
 This is the first file of the spec of ikarita v0. A builder reads it
@@ -238,6 +238,11 @@ one of them.
 | [24a](/spec/24a-rust-gaps.md) | Rust gaps (`0.1.0-alpha.11`) | The Wrangler file of a Worker by its `main`, binding names in constants, the routes of `worker::Router`, the binary of a crate with a library |
 | [25a](/spec/25a-component-files.md) | Component files (`0.1.0-alpha.12`) | The block scanner of `.vue`, `.svelte` and `.astro` files, the part, the imports, the aliases of frameworks, the description |
 | [25b](/spec/25b-component-pages.md) | Component files | The words Vue app and Svelte app, the Nuxt pages, what stays out, the data, the examples, the tests, the speed |
+| [27a](/spec/27a-ruby-reader.md) | Ruby reader | the Ruby reader: files, Apps, words, parser and limits |
+| [27b](/spec/27b-ruby-inside.md) | Ruby reader | the Ruby reader: the parts inside an App and their descriptions |
+| [27c](/spec/27c-ruby-relations.md) | Ruby reader | the Ruby reader: relations, gems, services, databases and variables |
+| [27d](/spec/27d-ruby-examples.md) | Ruby reader | the Ruby reader: examples, tests, data, order of work, size and speed |
+| [27e](/spec/27e-ruby-rails-later.md) | Ruby reader | the Ruby reader after release A: routes, views and associations (B); jobs, addresses and the import map (C) |
 
 # Decisions covered
 
