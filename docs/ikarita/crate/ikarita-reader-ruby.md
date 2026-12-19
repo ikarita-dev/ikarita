@@ -35,7 +35,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 11 relations of parts inside · [`crates/reader-ruby/Cargo.toml:11`](../../../crates/reader-ruby/Cargo.toml#L11)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 13 relations of parts inside · [`crates/reader-ruby/Cargo.toml:11`](../../../crates/reader-ruby/Cargo.toml#L11)
 
 ## Used by
 
@@ -55,7 +55,7 @@ flowchart TB
 
 ## Inside
 
-This part has 18 parts inside, 1 related part outside and 62 relations.
+This part has 19 parts inside, 1 related part outside and 72 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -63,33 +63,40 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-reader-ruby::facts`](ikarita-reader-ruby/facts.md) · The facts of a run (27a to 27c): the parts, the relations of the `require` lines, of the constants and of the gems of the repository, the files that are not owned, and what the map did not look for. · uses 11, used by 0
+- [module `ikarita-reader-ruby::facts`](ikarita-reader-ruby/facts.md) · The facts of a run (27a to 27c): the parts, the relations of the `require` lines, of the constants and of the gems of the repository, the files that are not owned, and what the map did not look for. · uses 12, used by 0
 
 ### Row 2
 
+- [module `ikarita-reader-ruby::describe`](ikarita-reader-ruby/describe.md) · Where the description of each part comes from (27b, "Descriptions"; D405): a file from the doc comment of its own declaration, else of its first top-level declaration, else from its first comment; a folder from its namespace file; an App from its gemspec, its `config/application.rb`, its `config.ru` or its entry file. · uses 6, used by 1
 - [module `ikarita-reader-ruby::parts`](ikarita-reader-ruby/parts.md) · The parts of the reader (27a, "The Apps"; 27b, "Folders and files", "Descriptions"): each App, its folders between the App folder and a kept code file, and each kept code file. · uses 10, used by 1
-- [module `ikarita-reader-ruby::run`](ikarita-reader-ruby/run.md) · One run of the reader before its facts: the Apps, their words, the plan of each code file, the parse of the kept files and the files that a `require` brings back (27b). · uses 8, used by 2
 
 ### Row 3
 
-- [module `ikarita-reader-ruby::deps`](ikarita-reader-ruby/deps.md) · The gems of the repository (27c, "The gems of the repository"): an exact `package-dependency` from an App to the App of a gem that its Gemfile names by `path:` or by name, or that its gemspec names. · uses 2, used by 1
-- [module `ikarita-reader-ruby::describe`](ikarita-reader-ruby/describe.md) · Where the description of each part comes from (27b, "Descriptions"; D405): a file from the doc comment of its own declaration, else of its first top-level declaration, else from its first comment; a folder from its namespace file; an App from its gemspec, its `config/application.rb`, its `config.ru` or its entry file. · uses 6, used by 1
-- [module `ikarita-reader-ruby::keep`](ikarita-reader-ruby/keep.md) · What the reader keeps and what it leaves out (27b, "What the reader keeps", "What is left out"; D404, D406): the folders that Rails or the gem loads, and the reason of each left-out file for the quiet line. · uses 4, used by 3
-- [module `ikarita-reader-ruby::require`](ikarita-reader-ruby/require.md) · The file of a `require` line (27c, "require_relative, require and autoload"): `require_relative` from the folder of the file, `require` from the load folders of the App, `load` from the App folder. · uses 4, used by 1
-- [module `ikarita-reader-ruby::word`](ikarita-reader-ruby/word.md) · The word, the outputs and the tags of an App (27a, "The word, the outputs and the tags"; D32, D204, D242). · uses 4, used by 5
+- [module `ikarita-reader-ruby::apps`](ikarita-reader-ruby/apps.md) · The Apps of a repository (27a, "The Apps"; D402): a gem, a Rails app, a Rack app and a Ruby program, found in this order; each step sees only the folders that the steps before did not take. · uses 4, used by 7
+- [module `ikarita-reader-ruby::child`](ikarita-reader-ruby/child.md) · The parse of the reader in its parse child (27a, "The limits"; 03e; D163). · uses 5, used by 8
 
 ### Row 4
 
-- [module `ikarita-reader-ruby::apps`](ikarita-reader-ruby/apps.md) · The Apps of a repository (27a, "The Apps"; D402): a gem, a Rails app, a Rack app and a Ruby program, found in this order; each step sees only the folders that the steps before did not take. · uses 4, used by 7
-- [module `ikarita-reader-ruby::child`](ikarita-reader-ruby/child.md) · The parse of the reader in its parse child (27a, "The limits"; 03e; D163). · uses 4, used by 7
-- [module `ikarita-reader-ruby::entries`](ikarita-reader-ruby/entries.md) · What the Ruby reader did not look for (27a, "The entries of what the map did not look for"; 27c; D46): the texts and their entries. · uses 2, used by 1
-- [module `ikarita-reader-ruby::index`](ikarita-reader-ruby/~69ndex.md) · The constants of an App (27c, "Constants by the naming rule of Zeitwerk"; D403, D407): the name of each kept file from its root, the full name of each `class` and `module`, the owner of a known name, and the file of a reference by the lexical nesting of Ruby. · uses 1, used by 2
+- [module `ikarita-reader-ruby::run`](ikarita-reader-ruby/run.md) · One run of the reader before its facts: the Apps, their words, the plan of each code file, the parse of the kept files and the files that a `require` brings back (27b). · uses 8, used by 3
+- [module `ikarita-reader-ruby::services`](ikarita-reader-ruby/services.md) · The gems of the catalog as services and databases, Active Record and the environment variables (27c, "Gems as services and databases", "Variables"; D408 to D411). · uses 8, used by 2
 
 ### Row 5
 
+- [module `ikarita-reader-ruby::deps`](ikarita-reader-ruby/deps.md) · The gems of the repository (27c, "The gems of the repository"): an exact `package-dependency` from an App to the App of a gem that its Gemfile names by `path:` or by name, or that its gemspec names. · uses 2, used by 1
+- [module `ikarita-reader-ruby::index`](ikarita-reader-ruby/~69ndex.md) · The constants of an App (27c, "Constants by the naming rule of Zeitwerk"; D403, D407): the name of each kept file from its root, the full name of each `class` and `module`, the owner of a known name, and the file of a reference by the lexical nesting of Ruby. · uses 1, used by 3
+- [module `ikarita-reader-ruby::keep`](ikarita-reader-ruby/keep.md) · What the reader keeps and what it leaves out (27b, "What the reader keeps", "What is left out"; D404, D406): the folders that Rails or the gem loads, and the reason of each left-out file for the quiet line. · uses 4, used by 3
+- [module `ikarita-reader-ruby::require`](ikarita-reader-ruby/require.md) · The file of a `require` line (27c, "require_relative, require and autoload"): `require_relative` from the folder of the file, `require` from the load folders of the App, `load` from the App folder. · uses 4, used by 1
+- [module `ikarita-reader-ruby::word`](ikarita-reader-ruby/word.md) · The word, the outputs and the tags of an App (27a, "The word, the outputs and the tags"; D32, D204, D242). · uses 4, used by 6
+
+### Row 6
+
+- [module `ikarita-reader-ruby::entries`](ikarita-reader-ruby/entries.md) · What the Ruby reader did not look for (27a, "The entries of what the map did not look for"; 27c; D46): the texts and their entries. · uses 2, used by 2
 - [module `ikarita-reader-ruby::kinds`](ikarita-reader-ruby/kinds.md) · The kinds of the parts of the Ruby reader (27a, 27b; D204, D402): an App, its folders and its code files. · uses 1, used by 2
-- [module `ikarita-reader-ruby::parse`](ikarita-reader-ruby/parse.md) · The parse of one code file with tree-sitter (27a, "The parser"; 27b, "Descriptions"; 27c, "The references"): its `class` and `module` declarations with their doc comments, its constant references with their nesting, its `require` lines, and its file comment. · uses 0, used by 4
-- [module `ikarita-reader-ruby::paths`](ikarita-reader-ruby/paths.md) · The paths of the repository (27a, "Rules for the whole reader"): the folder and the name of a path, a path from a folder, and the code files. · uses 0, used by 10
+- [module `ikarita-reader-ruby::parse`](ikarita-reader-ruby/parse.md) · The parse of one code file with tree-sitter (27a, "The parser"; 27b, "Descriptions"; 27c, "The references"): its `class` and `module` declarations with their doc comments, its constant references with their nesting, its `require` lines, and its file comment. · uses 0, used by 5
+- [module `ikarita-reader-ruby::paths`](ikarita-reader-ruby/paths.md) · The paths of the repository (27a, "Rules for the whole reader"): the folder and the name of a path, a path from a folder, and the code files. · uses 0, used by 11
 - [module `ikarita-reader-ruby::rails`](ikarita-reader-ruby/rails.md) · The words of the known folders of Rails (27b, D425) and the base classes of a Rails app that get no line (27c, D424). · uses 1, used by 2
 - [module `ikarita-reader-ruby::stack`](ikarita-reader-ruby/stack.md) · The size of the stack on which the reader parses (19a, 27a): tree-sitter parses with a stack of its own, and the reader walks a tree with a cursor, not by recursion; the large stack is a margin for the code of the libraries. · uses 0, used by 1
+
+### Row 7
+
 - [module `ikarita-reader-ruby::tokens`](ikarita-reader-ruby/tokens.md) · The count of the tokens of a code file before its parse (27a, "The limits"; as 19a): a linear scan that never counts fewer than the leaves of the tree of tree-sitter, also with the missing leaves of a recovery from an error, as in the Go reader (05a). · uses 0, used by 1

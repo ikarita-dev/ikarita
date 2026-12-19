@@ -60,17 +60,23 @@ The description of a part is its doc comment in the code.
 
 ## The top of the repository
 
-The top of the repository has 2 parts and 0 relations.
+The top of the repository has 3 parts and 1 relation.
 
 ```mermaid
 flowchart TB
   ruby_app___Aroot("Rails app . · website")
   ruby_app__other("Rails app other · website")
+  outside_service__service_stripe[/"payment service Stripe"/]
+  ruby_app___Aroot --> outside_service__service_stripe
 ```
 
-The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores and the outside services are in the last rows.
 
 ### Row 1
 
-- [Rails app `.`](ruby-app/@root.md) · website · No description in the code. · uses 0, used by 0
+- [Rails app `.`](ruby-app/@root.md) · website · No description in the code. · uses 1, used by 0
 - [Rails app `other`](ruby-app/other.md) · website · No description in the code. · uses 0, used by 0
+
+### Row 2
+
+- [payment service `Stripe`](outside-service/service-stripe.md) · Payment service. · uses 0, used by 1

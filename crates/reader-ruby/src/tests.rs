@@ -281,3 +281,4 @@ fn a_gem_with_a_command_gives_exact_require_lines() {
 }
 
 mod apps;
+mod services;

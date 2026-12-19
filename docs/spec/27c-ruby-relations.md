@@ -4,7 +4,7 @@ title: "ikarita spec 27c — the Ruby reader: relations, gems, services, databas
 description: "Which relations the Ruby reader gives: require_relative and require to a file of the repository (exact), a constant name that the naming rule of Zeitwerk and the class and module declarations resolve to a file (approximate), the gems of the repository (exact); and its facts for the catalog join: the gems of a Gemfile and a gemspec, the constants and requires that use them, the database engine of config/database.yml, the names of environment variables, the new ecosystem rubygems and its first catalog rows. The third of five files on the Ruby reader."
 tags: [ikarita, spec, ruby, issue-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T13:28:20+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T14:18:39+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-19T12:58:00+09:00" }
 ---
 
@@ -192,6 +192,9 @@ The Ruby reader gives `PackageFact`s (21a) with the new ecosystem
   through `ApplicationRecord`.
 - The scan of `config/database.yml` takes each line whose text, after
   spaces, is `adapter:` and a plain word; a value with `<%` is not read.
+- A gem whose row has the target `-` (`sequel`, `activerecord` with no
+  adapter) gives the entry `database packages that do not name their
+  engine` at the place of its fact, as in 21a.
 
 ## The first rows (D410)
 
@@ -226,9 +229,10 @@ Each name is the exact name on rubygems.org, checked on 2026-12-19.
 | `sql-server` | `activerecord` with `sqlserver` |
 | `mongodb` | `mongo` → `Mongo`; `mongoid` → `Mongoid` |
 | `redis` | `redis` → `Redis`; `sidekiq` → `Sidekiq` (open point 6) |
+| `google-sign-in`, `x-sign-in`, `facebook-sign-in` (new, D434) | `omniauth-google-oauth2` → `OmniAuth::Strategies::GoogleOauth2`; `omniauth-twitter` → `OmniAuth::Strategies::Twitter`; `omniauth-twitter2` → `OmniAuth::Strategies::Twitter2`; `omniauth-facebook` → `OmniAuth::Strategies::Facebook` |
 | `-` | `activerecord` with no adapter; `sequel` → `Sequel` |
 
-No row: `omniauth-*` (open point 6), `solid_queue`, `solid_cache`,
+No row: `omniauth` itself, `solid_queue`, `solid_cache`,
 `solid_cable` (they use the database of the app), `httparty`, `faraday`
 (general clients), `devise` (sign-in that the app runs itself, 21b).
 
@@ -262,7 +266,7 @@ gives no fact in release A (open point 7).
 | D407 | The name of a path (the match of a segment) |
 | D408 | Gems as services and databases (`rubygems`, `lib`) |
 | D409 | The engine of Active Record |
-| D410 | The first rows |
+| D410, D434 | The first rows |
 | D411 | Variables |
 | D45, D48, D132, D217, D272–D279 | The facts; Gems as services |
 

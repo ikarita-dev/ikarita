@@ -195,3 +195,26 @@ fn a_gemspec_gives_its_literal_fields() {
     let deps: Vec<&str> = spec.dependencies.iter().map(|g| g.name.as_str()).collect();
     assert_eq!(deps, ["thor"]);
 }
+
+#[test]
+fn each_read_of_env_with_a_fixed_name_is_a_variable() {
+    let file = code(
+        "key = ENV[\"STRIPE_SECRET_KEY\"]\nurl = ENV.fetch(\"REDIS_URL\", \"redis://localhost\")\nENV.fetch(\"A\") { \"b\" }\nok = ENV.key?(\"FEATURE_X\") || ENV.include?('FEATURE_Y')\nother = ENV[name]\nENV[\"SET\"] = \"1\"\nclient.fetch(\"NOT_ENV\")\n",
+    );
+    let reads: Vec<(Option<&str>, u32)> = file
+        .env
+        .iter()
+        .map(|read| (read.name.as_deref(), read.line))
+        .collect();
+    assert_eq!(
+        reads,
+        [
+            (Some("STRIPE_SECRET_KEY"), 1),
+            (Some("REDIS_URL"), 2),
+            (Some("A"), 3),
+            (Some("FEATURE_X"), 4),
+            (Some("FEATURE_Y"), 4),
+            (None, 5),
+        ]
+    );
+}

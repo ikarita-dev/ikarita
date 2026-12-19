@@ -84,7 +84,14 @@ impl<'s> Walk<'s> {
             {
                 return false;
             }
-            _ => {}
+            (Some("left"), Some("assignment" | "operator_assignment")) => {}
+            _ => {
+                if let Some(read) = super::env::read(node, self.source)
+                    && !self.full()
+                {
+                    self.file.env.push(read);
+                }
+            }
         }
         match node.kind() {
             "class" | "module" => self.declaration(node),
@@ -174,7 +181,8 @@ impl<'s> Walk<'s> {
 
     /// True when the file has its most references and requires.
     fn full(&mut self) -> bool {
-        let full = self.file.references.len() + self.file.requires.len() >= REFERENCES;
+        let full = self.file.references.len() + self.file.requires.len() + self.file.env.len()
+            >= REFERENCES;
         self.file.over |= full;
         full
     }

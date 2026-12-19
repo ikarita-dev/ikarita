@@ -37,6 +37,9 @@ cloudinary             | outside | Cloudinary           | media service        |
 clerk                  | outside | Clerk                | sign-in service      | CLERK_
 auth0                  | outside | Auth0                | sign-in service      | AUTH0_
 workos                 | outside | WorkOS               | sign-in service      | WORKOS_
+google-sign-in         | outside | Google sign-in       | sign-in service      | GOOGLE_OAUTH_
+x-sign-in              | outside | X sign-in            | sign-in service      | TWITTER_ X_CLIENT_ X_API_
+facebook-sign-in       | outside | Facebook sign-in     | sign-in service      | FACEBOOK_ FB_
 supabase               | outside | Supabase             | backend service      | SUPABASE_
 firebase               | outside | Firebase             | backend service      | FIREBASE_
 sentry                 | outside | Sentry               | error tracking       | SENTRY_

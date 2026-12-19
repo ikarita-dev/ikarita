@@ -682,9 +682,50 @@
       },
       "span": null,
       "files": []
+    },
+    {
+      "name": "service:stripe",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "payment service",
+      "label": "Stripe",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "stripe in Gemfile"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "Gemfile",
+        "line": 2
+      },
+      "span": null,
+      "files": []
     }
   ],
   "relations": [
+    {
+      "from": "ruby-app:.",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "Gemfile",
+            "line": 2
+          },
+          "name": "stripe"
+        }
+      ]
+    },
     {
       "from": "ruby-file:app/models/both.rb",
       "to": "ruby-file:app/models/foo_bar.rb",
@@ -787,6 +828,21 @@
             "line": 6
           },
           "name": "Order"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/services/billing/refund.rb",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/services/billing/refund.rb",
+            "line": 8
+          },
+          "name": "stripe"
         }
       ]
     },

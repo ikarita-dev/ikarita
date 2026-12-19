@@ -2,6 +2,66 @@
   "format": 5,
   "parts": [
     {
+      "name": "database:postgresql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "PostgreSQL database",
+      "label": "PostgreSQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "activerecord in Gemfile"
+        },
+        {
+          "name": "package",
+          "value": "pg ~> 1.5 in Gemfile"
+        },
+        {
+          "name": "schema",
+          "value": "config/database.yml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "Gemfile",
+        "line": 4
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "database:redis",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "Redis database",
+      "label": "Redis",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "sidekiq in Gemfile"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "Gemfile",
+        "line": 11
+      },
+      "span": null,
+      "files": []
+    },
+    {
       "name": "js-file:app/javascript/controllers/cart_controller.js",
       "kind": "js-file",
       "role": "inside",
@@ -630,9 +690,133 @@
       "files": [
         "lib/tasks/orders.rake"
       ]
+    },
+    {
+      "name": "service:s3",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "object storage",
+      "label": "S3 storage",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "aws-sdk-s3 in Gemfile"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "Gemfile",
+        "line": 10
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:stripe",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "payment service",
+      "label": "Stripe",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "stripe in Gemfile"
+        },
+        {
+          "name": "variable",
+          "value": "STRIPE_SECRET_KEY"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "Gemfile",
+        "line": 9
+      },
+      "span": null,
+      "files": []
     }
   ],
   "relations": [
+    {
+      "from": "ruby-app:.",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "Gemfile",
+            "line": 4
+          },
+          "name": "pg"
+        }
+      ]
+    },
+    {
+      "from": "ruby-app:.",
+      "to": "database:redis",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "Gemfile",
+            "line": 11
+          },
+          "name": "sidekiq"
+        }
+      ]
+    },
+    {
+      "from": "ruby-app:.",
+      "to": "service:s3",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "Gemfile",
+            "line": 10
+          },
+          "name": "aws-sdk-s3"
+        }
+      ]
+    },
+    {
+      "from": "ruby-app:.",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "Gemfile",
+            "line": 9
+          },
+          "name": "stripe"
+        },
+        {
+          "fact": "package",
+          "place": {
+            "path": "config/initializers/stripe.rb",
+            "line": 1
+          },
+          "name": "stripe"
+        }
+      ]
+    },
     {
       "from": "ruby-file:app/controllers/orders_controller.rb",
       "to": "ruby-file:app/jobs/receipt_job.rb",
@@ -679,6 +863,36 @@
       ]
     },
     {
+      "from": "ruby-file:app/jobs/receipt_job.rb",
+      "to": "service:s3",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/jobs/receipt_job.rb",
+            "line": 4
+          },
+          "name": "aws-sdk-s3"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/models/application_record.rb",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/models/application_record.rb",
+            "line": 1
+          },
+          "name": "activerecord"
+        }
+      ]
+    },
+    {
       "from": "ruby-file:app/models/order.rb",
       "to": "ruby-file:app/models/concerns/priceable.rb",
       "exact": false,
@@ -720,6 +934,21 @@
             "line": 10
           },
           "name": "Order"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/services/billing/refund.rb",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/services/billing/refund.rb",
+            "line": 9
+          },
+          "name": "stripe"
         }
       ]
     }

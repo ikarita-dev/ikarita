@@ -23,6 +23,7 @@ None.
 ## Uses
 
 - [Rails models `app/models`](models.md) · approximate · 2 relations of parts inside · [`app/services/billing/compact.rb:3`](../../../../../app/services/billing/compact.rb#L3)
+- [payment service `Stripe`](../../../outside-service/service-stripe.md) · exact · 1 relation of a part inside · [`app/services/billing/refund.rb:8`](../../../../../app/services/billing/refund.rb#L8)
 
 ## Used by
 
@@ -34,17 +35,21 @@ None.
 flowchart TB
   ruby_app___Aroot__app__models["Rails models models"]
   ruby_app___Aroot__app__services["folder services"]:::this
+  outside_service__service_stripe[/"payment service Stripe"/]:::outside
   ruby_app___Aroot__app__services -.-> ruby_app___Aroot__app__models
+  ruby_app___Aroot__app__services --> outside_service__service_stripe
   classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
 ```
 
 ## Inside
 
-This part has 5 parts inside, 1 related part outside and 3 relations.
+This part has 5 parts inside, 2 related parts outside and 4 relations.
 
 ```mermaid
 flowchart TB
   ruby_app___Aroot__app__models["Rails models models"]:::outside
+  outside_service__service_stripe[/"payment service Stripe"/]:::outside
   subgraph ruby_app___Aroot__app__services ["folder services"]
     ruby_app___Aroot__app__services__fetcher_T2erb["Ruby file fetcher.rb"]
     ruby_app___Aroot__app__services__http_Uclient_T2erb["Ruby file http_client.rb"]
@@ -55,6 +60,7 @@ flowchart TB
   ruby_app___Aroot__app__services__fetcher_T2erb -.-> ruby_app___Aroot__app__services__http_Uclient_T2erb
   ruby_app___Aroot__app__services__uses_Uadmin_T2erb -.-> ruby_app___Aroot__app__services__admin
   ruby_app___Aroot__app__services__billing -.-> ruby_app___Aroot__app__models
+  ruby_app___Aroot__app__services__billing --> outside_service__service_stripe
   classDef outside stroke-dasharray:4 3
 ```
 
@@ -64,7 +70,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [Ruby file `app/services/fetcher.rb`](services/fetcher~2erb.md) · No description in the code. · uses 1, used by 0
 - [Ruby file `app/services/uses_admin.rb`](services/uses_admin~2erb.md) · No description in the code. · uses 1, used by 0
-- [folder `app/services/billing`](services/billing.md) · No description in the code. · uses 1, used by 0
+- [folder `app/services/billing`](services/billing.md) · No description in the code. · uses 2, used by 0
 
 ### Row 2
 

@@ -23,6 +23,7 @@ None.
 ## Uses
 
 - [Rails models `app/models`](../models.md) · approximate · 2 relations of parts inside · [`app/services/billing/compact.rb:3`](../../../../../../app/services/billing/compact.rb#L3)
+- [payment service `Stripe`](../../../../outside-service/service-stripe.md) · exact · 1 relation of a part inside · [`app/services/billing/refund.rb:8`](../../../../../../app/services/billing/refund.rb#L8)
 
 ## Used by
 
@@ -34,18 +35,21 @@ None.
 flowchart TB
   ruby_app___Aroot__app__models["Rails models models"]:::outside
   ruby_app___Aroot__app__services__billing["folder billing"]:::this
+  outside_service__service_stripe[/"payment service Stripe"/]:::outside
   ruby_app___Aroot__app__services__billing -.-> ruby_app___Aroot__app__models
+  ruby_app___Aroot__app__services__billing --> outside_service__service_stripe
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```
 
 ## Inside
 
-This part has 4 parts inside, 1 related part outside and 4 relations.
+This part has 4 parts inside, 2 related parts outside and 5 relations.
 
 ```mermaid
 flowchart TB
   ruby_app___Aroot__app__models["Rails models models"]:::outside
+  outside_service__service_stripe[/"payment service Stripe"/]:::outside
   subgraph ruby_app___Aroot__app__services__billing ["folder billing"]
     ruby_app___Aroot__app__services__billing__caller_T2erb["Ruby file caller.rb"]
     ruby_app___Aroot__app__services__billing__compact_T2erb["Ruby file compact.rb"]
@@ -56,6 +60,7 @@ flowchart TB
   ruby_app___Aroot__app__services__billing__compact_T2erb -.-> ruby_app___Aroot__app__models
   ruby_app___Aroot__app__services__billing__refund_T2erb -.-> ruby_app___Aroot__app__services__billing__order_T2erb
   ruby_app___Aroot__app__services__billing__refund_T2erb -.-> ruby_app___Aroot__app__models
+  ruby_app___Aroot__app__services__billing__refund_T2erb --> outside_service__service_stripe
   classDef outside stroke-dasharray:4 3
 ```
 
@@ -69,4 +74,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 2
 
 - [Ruby file `app/services/billing/order.rb`](billing/order~2erb.md) · No description in the code. · uses 0, used by 1
-- [Ruby file `app/services/billing/refund.rb`](billing/refund~2erb.md) · No description in the code. · uses 2, used by 1
+- [Ruby file `app/services/billing/refund.rb`](billing/refund~2erb.md) · No description in the code. · uses 3, used by 1

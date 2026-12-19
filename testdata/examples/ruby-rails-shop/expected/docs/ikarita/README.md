@@ -45,15 +45,33 @@ The description of a part is its doc comment in the code.
 
 ## The top of the repository
 
-The top of the repository has 1 part and 0 relations.
+The top of the repository has 5 parts and 4 relations.
 
 ```mermaid
 flowchart TB
+  data_store__database_postgresql[("PostgreSQL database PostgreSQL")]
+  data_store__database_redis[("Redis database Redis")]
   ruby_app___Aroot("Rails app . · website")
+  outside_service__service_s3[/"object storage S3 storage"/]
+  outside_service__service_stripe[/"payment service Stripe"/]
+  ruby_app___Aroot --> data_store__database_postgresql
+  ruby_app___Aroot --> data_store__database_redis
+  ruby_app___Aroot --> outside_service__service_s3
+  ruby_app___Aroot --> outside_service__service_stripe
 ```
 
-The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores and the outside services are in the last rows.
 
 ### Row 1
 
-- [Rails app `.`](ruby-app/@root.md) · website · The shop: orders, payments and receipts for small sellers. · uses 0, used by 0
+- [Rails app `.`](ruby-app/@root.md) · website · The shop: orders, payments and receipts for small sellers. · uses 4, used by 0
+
+### Row 2
+
+- [PostgreSQL database `PostgreSQL`](data-store/database-postgresql.md) · PostgreSQL database. · uses 0, used by 1
+- [Redis database `Redis`](data-store/database-redis.md) · Redis database. · uses 0, used by 1
+
+### Row 3
+
+- [object storage `S3 storage`](outside-service/service-s3.md) · Object storage. · uses 0, used by 1
+- [payment service `Stripe`](outside-service/service-stripe.md) · Payment service. · uses 0, used by 1

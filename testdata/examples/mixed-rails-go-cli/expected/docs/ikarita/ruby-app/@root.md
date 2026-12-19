@@ -27,7 +27,10 @@ None.
 
 ## Uses
 
-None.
+- [PostgreSQL database `PostgreSQL`](../data-store/database-postgresql.md) · exact · package `pg` · [`Gemfile:4`](../../../Gemfile#L4)
+- [Redis database `Redis`](../data-store/database-redis.md) · exact · package `sidekiq` · [`Gemfile:11`](../../../Gemfile#L11)
+- [object storage `S3 storage`](../outside-service/service-s3.md) · exact · package `aws-sdk-s3` · [`Gemfile:10`](../../../Gemfile#L10)
+- [payment service `Stripe`](../outside-service/service-stripe.md) · exact · package `stripe` · [`Gemfile:9`](../../../Gemfile#L9)
 
 ## Used by
 
@@ -35,7 +38,19 @@ None.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  data_store__database_postgresql[("PostgreSQL database PostgreSQL")]
+  data_store__database_redis[("Redis database Redis")]
+  ruby_app___Aroot("Rails app . · website"):::this
+  outside_service__service_s3[/"object storage S3 storage"/]
+  outside_service__service_stripe[/"payment service Stripe"/]
+  ruby_app___Aroot --> data_store__database_postgresql
+  ruby_app___Aroot --> data_store__database_redis
+  ruby_app___Aroot --> outside_service__service_s3
+  ruby_app___Aroot --> outside_service__service_stripe
+  classDef this stroke-width:3px
+```
 
 ## Inside
 

@@ -27,7 +27,7 @@ None.
 
 ## Uses
 
-None.
+- [payment service `Stripe`](../outside-service/service-stripe.md) · exact · package `stripe`, and 1 relation of a part inside · [`Gemfile:2`](../../../Gemfile#L2)
 
 ## Used by
 
@@ -35,21 +35,30 @@ None.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  ruby_app___Aroot("Rails app . · website"):::this
+  outside_service__service_stripe[/"payment service Stripe"/]
+  ruby_app___Aroot --> outside_service__service_stripe
+  classDef this stroke-width:3px
+```
 
 ## Inside
 
-This part has 1 part inside, 0 related parts outside and 0 relations.
+This part has 1 part inside, 1 related part outside and 1 relation.
 
 ```mermaid
 flowchart TB
+  outside_service__service_stripe[/"payment service Stripe"/]:::outside
   subgraph ruby_app___Aroot ["Rails app . · website"]
     ruby_app___Aroot__app["folder app"]
   end
+  ruby_app___Aroot__app --> outside_service__service_stripe
+  classDef outside stroke-dasharray:4 3
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 
 ### Row 1
 
-- [folder `app`](@root/app.md) · No description in the code. · uses 0, used by 0
+- [folder `app`](@root/app.md) · No description in the code. · uses 1, used by 0

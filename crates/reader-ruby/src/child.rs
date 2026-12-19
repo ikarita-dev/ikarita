@@ -26,6 +26,8 @@ pub(crate) enum Kind {
     Code,
     Gemfile,
     Gemspec,
+    /// `config/database.yml`: its adapters (27c).
+    Database,
 }
 
 /// One request: one file.
@@ -52,6 +54,8 @@ pub(crate) enum Read {
     },
     Gemfile(Box<Gemfile>),
     Gemspec(Box<Gemspec>),
+    /// Each distinct `adapter:` of a `config/database.yml`.
+    Adapters(Vec<String>),
 }
 
 /// Why a request has no reply: the error of the reader.
@@ -200,6 +204,9 @@ impl RbServer {
         let Ok(source) = std::str::from_utf8(bytes) else {
             return (Ok(Read::Refused), 0);
         };
+        if kind == Kind::Database {
+            return (Ok(Read::Adapters(crate::services::adapters(source))), 0);
+        }
         if kind == Kind::Code && is_minified(source) {
             return (Ok(Read::Minified), 0);
         }
@@ -222,6 +229,7 @@ impl RbServer {
             },
             Kind::Gemfile => Read::Gemfile(Box::new(parser.gemfile(source))),
             Kind::Gemspec => Read::Gemspec(Box::new(parser.gemspec(source))),
+            Kind::Database => Read::Refused,
         };
         (Ok(read), count)
     }

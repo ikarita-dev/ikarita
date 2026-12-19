@@ -23,7 +23,7 @@ None.
 
 ## Uses
 
-None.
+- [object storage `S3 storage`](../../../../outside-service/service-s3.md) · exact · package `aws-sdk-s3` · [`app/jobs/receipt_job.rb:4`](../../../../../../app/jobs/receipt_job.rb#L4)
 
 ## Used by
 
@@ -35,6 +35,8 @@ None.
 flowchart TB
   ruby_app___Aroot__app__jobs__receipt_Ujob_T2erb["Ruby file receipt_job.rb"]:::this
   ruby_app___Aroot__app__controllers["Rails controllers controllers"]:::outside
+  outside_service__service_s3[/"object storage S3 storage"/]:::outside
+  ruby_app___Aroot__app__jobs__receipt_Ujob_T2erb --> outside_service__service_s3
   ruby_app___Aroot__app__controllers -.-> ruby_app___Aroot__app__jobs__receipt_Ujob_T2erb
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

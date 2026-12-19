@@ -4,7 +4,7 @@ title: "ikarita spec 27d — the Ruby reader: examples, tests, data, order of wo
 description: "The made-up example repositories of release A of the Ruby reader (a Rails app, a plain gem, a Rails engine in the same repository, a Sinatra app, loose scripts and a Homebrew formula, a Go command line beside a Rails app, descriptions, constants, errors, services), the tests of the same kinds as the other readers, the change of the map data and of the committed map, the order of work, the size and the speed goal. The fourth of five files on the Ruby reader."
 tags: [ikarita, spec, ruby, issue-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T13:28:42+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T14:19:19+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-19T12:58:00+09:00" }
 ---
 
@@ -172,10 +172,17 @@ file that is not UTF-8; a Gemfile with an error after two `gem` lines; an
 `eval_gemfile`; `require File.join(__dir__, "x")`; a `require_relative`
 of a missing file.
 
-**services-ruby.** Two Apps: one with `config/database.yml` with
-`postgresql` and `sqlite3` (two relations), one with no `adapter:` (the
-entry); `require "aws-sdk-s3"` with `require: false`; `sidekiq`;
-`sequel` (target `-`); a gem in `group :test` only.
+**services-ruby.** Two Rails apps. `api/`: `config/database.yml` with
+`postgresql` and `sqlite3` (two relations from `application_record.rb`,
+with the schema), `pg` and `sidekiq` (PostgreSQL and Redis from the App,
+Redis from `receipt_job.rb` by `Sidekiq::Job`), the variable
+`RECEIPT_FROM`. `admin/`: no `config/database.yml` (the entry `database
+packages that do not name their engine` at `application_record.rb`),
+`sequel` (target `-`, the entry at its `gem` line), `require
+"aws-sdk-s3"` with `require: false` (S3 from the App and from
+`export.rb`), `stripe` in `group :test` only (no declared fact, but the
+line from `export.rb`), and `ENV[archive_key]` (the entry `environment
+variables with a name that is not a fixed text`).
 
 # The tests
 

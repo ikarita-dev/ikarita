@@ -22,6 +22,7 @@ None.
 
 ## Uses
 
+- [PostgreSQL database `PostgreSQL`](../../../data-store/database-postgresql.md) · exact · 1 relation of a part inside · [`app/models/application_record.rb:1`](../../../../../app/models/application_record.rb#L1)
 - [folder `lib`](../lib.md) · approximate · 1 relation of a part inside · [`app/models/order.rb:10`](../../../../../app/models/order.rb#L10)
 
 ## Used by
@@ -33,11 +34,13 @@ None.
 
 ```mermaid
 flowchart TB
+  data_store__database_postgresql[("PostgreSQL database PostgreSQL")]:::outside
   ruby_app___Aroot__app__controllers["Rails controllers controllers"]
   ruby_app___Aroot__app__models["Rails models models"]:::this
   ruby_app___Aroot__app__services["folder services"]
   ruby_app___Aroot__lib["folder lib"]:::outside
   ruby_app___Aroot__app__controllers -.-> ruby_app___Aroot__app__models
+  ruby_app___Aroot__app__models --> data_store__database_postgresql
   ruby_app___Aroot__app__models -.-> ruby_app___Aroot__lib
   ruby_app___Aroot__app__services -.-> ruby_app___Aroot__app__models
   classDef this stroke-width:3px
@@ -46,10 +49,11 @@ flowchart TB
 
 ## Inside
 
-This part has 4 parts inside, 3 related parts outside and 4 relations.
+This part has 4 parts inside, 4 related parts outside and 5 relations.
 
 ```mermaid
 flowchart TB
+  data_store__database_postgresql[("PostgreSQL database PostgreSQL")]:::outside
   ruby_app___Aroot__app__controllers["Rails controllers controllers"]:::outside
   ruby_app___Aroot__app__services["folder services"]:::outside
   ruby_app___Aroot__lib["folder lib"]:::outside
@@ -59,6 +63,7 @@ flowchart TB
     ruby_app___Aroot__app__models__order_T2erb["Ruby file order.rb"]
     ruby_app___Aroot__app__models__concerns["Rails concerns concerns"]
   end
+  ruby_app___Aroot__app__models__application_Urecord_T2erb --> data_store__database_postgresql
   ruby_app___Aroot__app__models__order_T2erb -.-> ruby_app___Aroot__app__models__concerns
   ruby_app___Aroot__app__models__order_T2erb -.-> ruby_app___Aroot__lib
   ruby_app___Aroot__app__controllers -.-> ruby_app___Aroot__app__models__order_T2erb
@@ -70,7 +75,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [Ruby file `app/models/application_record.rb`](models/application_record~2erb.md) · No description in the code. · uses 0, used by 0
+- [Ruby file `app/models/application_record.rb`](models/application_record~2erb.md) · No description in the code. · uses 1, used by 0
 - [Ruby file `app/models/customer.rb`](models/customer~2erb.md) · No description in the code. · uses 0, used by 0
 - [Ruby file `app/models/order.rb`](models/order~2erb.md) · One purchase of a customer: its lines, its total and its state. · uses 2, used by 2
 

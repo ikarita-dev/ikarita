@@ -3,21 +3,21 @@
     {
       "open": null,
       "width": 582,
-      "height": 328,
-      "rowCount": 3,
+      "height": 628,
+      "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 522,
-        "height": 192,
-        "heightNow": 192
+        "height": 492,
+        "heightNow": 492
       },
       "head": {
         "x": 44,
         "y": 148,
         "width": 221.6,
         "height": 28,
-        "text": "mixed-rails-go-cli · 2 parts"
+        "text": "mixed-rails-go-cli · 6 parts"
       },
       "path": [
         {
@@ -52,9 +52,98 @@
           "y": 202,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:redis",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:s3",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 70,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:stripe",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 308,
+          "y": 502,
+          "width": 204,
+          "height": 96
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "ruby-app:.",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M351.9 298C351.9 321.5 172 321.5 172 345",
+          "arrow": {
+            "x": 172,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-app:.",
+          "to": "database:redis",
+          "removed": false,
+          "path": "M468.1 298C468.1 321.5 410 321.5 410 345",
+          "arrow": {
+            "x": 410,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-app:.",
+          "to": "service:s3",
+          "removed": false,
+          "path": "M390.6 298C390.6 321 289.4 321 289.4 344L289.4 456C289.4 475.5 172 475.5 172 495",
+          "arrow": {
+            "x": 172,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-app:.",
+          "to": "service:stripe",
+          "removed": false,
+          "path": "M429.4 298C429.4 321 292.6 321 292.6 344L292.6 456C292.6 475.5 410 475.5 410 495",
+          "arrow": {
+            "x": 410,
+            "y": 502,
+            "direction": "down"
+          }
+        }
+      ]
     },
     {
       "open": "go-module:cli",

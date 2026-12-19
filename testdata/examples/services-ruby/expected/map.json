@@ -1,0 +1,710 @@
+{
+  "format": 5,
+  "parts": [
+    {
+      "name": "database:postgresql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "PostgreSQL database",
+      "label": "PostgreSQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "activerecord in api/Gemfile"
+        },
+        {
+          "name": "package",
+          "value": "pg ~> 1.5 in api/Gemfile"
+        },
+        {
+          "name": "schema",
+          "value": "api/config/database.yml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/Gemfile",
+        "line": 4
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "database:redis",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "Redis database",
+      "label": "Redis",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "sidekiq in api/Gemfile"
+        },
+        {
+          "name": "package",
+          "value": "sidekiq ~> 7.3 in api/Gemfile"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/Gemfile",
+        "line": 5
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "database:sqlite",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "SQLite database",
+      "label": "SQLite",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "activerecord in api/Gemfile"
+        },
+        {
+          "name": "schema",
+          "value": "api/config/database.yml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/app/models/application_record.rb",
+        "line": 2
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-app:admin",
+      "kind": "ruby-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Rails app",
+      "label": "admin",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The back office of the shop.",
+        "docComment": {
+          "text": "The back office of the shop.",
+          "place": {
+            "path": "admin/config/application.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "module",
+          "value": "Admin"
+        }
+      ],
+      "tags": [
+        "rails",
+        "sequel"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "admin/config/application.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "admin/Gemfile",
+        "admin/config/application.rb"
+      ]
+    },
+    {
+      "name": "ruby-app:api",
+      "kind": "ruby-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Rails app",
+      "label": "api",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The public API of the orders.",
+        "docComment": {
+          "text": "The public API of the orders.",
+          "place": {
+            "path": "api/config/application.rb",
+            "line": 3
+          },
+          "lastLine": 3
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "module",
+          "value": "Api"
+        }
+      ],
+      "tags": [
+        "pg",
+        "rails",
+        "sidekiq"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/config/application.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "api/Gemfile",
+        "api/config/application.rb",
+        "api/config/database.yml"
+      ]
+    },
+    {
+      "name": "ruby-file:admin/app/models/application_record.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "application_record.rb",
+      "parent": "ruby-folder:admin/app/models",
+      "outputs": [],
+      "description": {
+        "summary": "The base of the models of the back office.",
+        "docComment": {
+          "text": "The base of the models of the back office.",
+          "place": {
+            "path": "admin/app/models/application_record.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "admin/app/models/application_record.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "admin/app/models/application_record.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:admin/app/services/export.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "export.rb",
+      "parent": "ruby-folder:admin/app/services",
+      "outputs": [],
+      "description": {
+        "summary": "Writes the archive of the orders to S3.",
+        "docComment": {
+          "text": "Writes the archive of the orders to S3.",
+          "place": {
+            "path": "admin/app/services/export.rb",
+            "line": 3
+          },
+          "lastLine": 3
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "admin/app/services/export.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "admin/app/services/export.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:api/app/jobs/receipt_job.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "receipt_job.rb",
+      "parent": "ruby-folder:api/app/jobs",
+      "outputs": [],
+      "description": {
+        "summary": "Sends the receipt of an order.",
+        "docComment": {
+          "text": "Sends the receipt of an order.",
+          "place": {
+            "path": "api/app/jobs/receipt_job.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/app/jobs/receipt_job.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "api/app/jobs/receipt_job.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:api/app/models/application_record.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "application_record.rb",
+      "parent": "ruby-folder:api/app/models",
+      "outputs": [],
+      "description": {
+        "summary": "The base of the models of the API.",
+        "docComment": {
+          "text": "The base of the models of the API.",
+          "place": {
+            "path": "api/app/models/application_record.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/app/models/application_record.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "api/app/models/application_record.rb"
+      ]
+    },
+    {
+      "name": "ruby-folder:admin/app",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "parent": "ruby-app:admin",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "admin/app/models/application_record.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:admin/app/models",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Rails models",
+      "label": "models",
+      "parent": "ruby-folder:admin/app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "admin/app/models/application_record.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:admin/app/services",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "services",
+      "parent": "ruby-folder:admin/app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "admin/app/services/export.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:api/app",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "parent": "ruby-app:api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/app/jobs/receipt_job.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:api/app/jobs",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Rails jobs",
+      "label": "jobs",
+      "parent": "ruby-folder:api/app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/app/jobs/receipt_job.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:api/app/models",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Rails models",
+      "label": "models",
+      "parent": "ruby-folder:api/app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/app/models/application_record.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:s3",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "object storage",
+      "label": "S3 storage",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "aws-sdk-s3 in admin/Gemfile"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "admin/Gemfile",
+        "line": 5
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:stripe",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "payment service",
+      "label": "Stripe",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "stripe in admin/Gemfile"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "admin/app/services/export.rb",
+        "line": 8
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "ruby-app:admin",
+      "to": "service:s3",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "admin/Gemfile",
+            "line": 5
+          },
+          "name": "aws-sdk-s3"
+        }
+      ]
+    },
+    {
+      "from": "ruby-app:api",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "api/Gemfile",
+            "line": 4
+          },
+          "name": "pg"
+        }
+      ]
+    },
+    {
+      "from": "ruby-app:api",
+      "to": "database:redis",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "api/Gemfile",
+            "line": 5
+          },
+          "name": "sidekiq"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:admin/app/services/export.rb",
+      "to": "service:s3",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "admin/app/services/export.rb",
+            "line": 1
+          },
+          "name": "aws-sdk-s3"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:admin/app/services/export.rb",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "admin/app/services/export.rb",
+            "line": 8
+          },
+          "name": "stripe"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:api/app/jobs/receipt_job.rb",
+      "to": "database:redis",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "api/app/jobs/receipt_job.rb",
+            "line": 3
+          },
+          "name": "sidekiq"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:api/app/models/application_record.rb",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "api/app/models/application_record.rb",
+            "line": 2
+          },
+          "name": "activerecord"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:api/app/models/application_record.rb",
+      "to": "database:sqlite",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "api/app/models/application_record.rb",
+            "line": 2
+          },
+          "name": "activerecord"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "constants that Ruby finds through an ancestor or by a name in a string",
+      "place": null
+    },
+    {
+      "text": "database packages that do not name their engine",
+      "place": {
+        "path": "admin/Gemfile",
+        "line": 4
+      }
+    },
+    {
+      "text": "database packages that do not name their engine",
+      "place": {
+        "path": "admin/app/models/application_record.rb",
+        "line": 2
+      }
+    },
+    {
+      "text": "database packages that do not name their engine",
+      "place": {
+        "path": "admin/app/services/export.rb",
+        "line": 7
+      }
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "environment variables with a name that is not a fixed text",
+      "place": {
+        "path": "admin/app/services/export.rb",
+        "line": 7
+      }
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "ruby-app:admin",
+      "reason": "configuration",
+      "files": 1
+    },
+    {
+      "app": "ruby-app:api",
+      "reason": "configuration",
+      "files": 1
+    }
+  ],
+  "notRead": []
+}

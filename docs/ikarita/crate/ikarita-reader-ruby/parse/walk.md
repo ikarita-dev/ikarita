@@ -27,6 +27,7 @@ None.
 ## Uses
 
 - [module `ikarita-reader-ruby::parse::doc`](doc.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/parse/walk.rs:11`](../../../../../crates/reader-ruby/src/parse/walk.rs#L11)
+- [module `ikarita-reader-ruby::parse::env`](env.md) · approximate · path in the code · [`crates/reader-ruby/src/parse/walk.rs:89`](../../../../../crates/reader-ruby/src/parse/walk.rs#L89)
 
 ## Used by
 
@@ -37,7 +38,9 @@ None.
 ```mermaid
 flowchart TB
   crate__ikarita_reader_ruby__parse__doc["module doc"]
+  crate__ikarita_reader_ruby__parse__env["module env"]
   crate__ikarita_reader_ruby__parse__walk["module walk"]:::this
   crate__ikarita_reader_ruby__parse__walk -.-> crate__ikarita_reader_ruby__parse__doc
+  crate__ikarita_reader_ruby__parse__walk -.-> crate__ikarita_reader_ruby__parse__env
   classDef this stroke-width:3px
 ```

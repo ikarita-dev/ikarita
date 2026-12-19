@@ -231,11 +231,21 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<F
             not_owned.push(path.clone());
         }
     }
+    let app_names = run
+        .apps
+        .list
+        .iter()
+        .map(|app| name(&RUBY_APP, &app.folder))
+        .collect::<Result<Vec<_>, _>>()?;
+    let services = crate::services::services(repo, run, files, &parts, &own, &app_names)?;
+    list.extend(services.entries);
     let mut facts = Facts {
         parts,
         uses: all,
         not_owned,
         not_looked_for: list,
+        packages: services.packages,
+        variables: services.variables,
         hosts,
         folder_words,
         ..Facts::default()

@@ -510,6 +510,13 @@
       "place": null
     },
     {
+      "text": "database packages that do not name their engine",
+      "place": {
+        "path": "app/models/application_record.rb",
+        "line": 1
+      }
+    },
+    {
       "text": "entry points of frameworks with no pattern",
       "place": null
     },

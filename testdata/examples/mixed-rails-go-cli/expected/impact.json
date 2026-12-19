@@ -3,14 +3,116 @@
     "open": null,
     "selected": [
       {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "ruby-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-app:.",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "database:redis",
+        "boxes": [
+          {
+            "part": "ruby-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-app:.",
+            "to": "database:redis",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
         "part": "go-module:cli",
         "boxes": [],
         "lines": []
       },
       {
         "part": "ruby-app:.",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:s3",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-app:.",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-app:.",
+            "to": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-app:.",
+            "to": "service:s3",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-app:.",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:s3",
+        "boxes": [
+          {
+            "part": "ruby-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-app:.",
+            "to": "service:s3",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "ruby-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-app:.",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   },

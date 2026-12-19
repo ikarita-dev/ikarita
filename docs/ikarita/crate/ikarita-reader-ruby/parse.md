@@ -34,6 +34,7 @@ None.
 - [module `ikarita-reader-ruby::child`](child.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/child.rs:16`](../../../../crates/reader-ruby/src/child.rs#L16)
 - [module `ikarita-reader-ruby::describe`](describe.md) · approximate · `use` line · [`crates/reader-ruby/src/describe.rs:12`](../../../../crates/reader-ruby/src/describe.rs#L12)
 - [module `ikarita-reader-ruby::require`](require.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/require.rs:6`](../../../../crates/reader-ruby/src/require.rs#L6)
+- [module `ikarita-reader-ruby::services`](services.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/services.rs:16`](../../../../crates/reader-ruby/src/services.rs#L16)
 
 Indirect: 7 more parts, through the parts above.
 
@@ -46,25 +47,29 @@ flowchart TB
   crate__ikarita_reader_ruby__describe["module describe"]
   crate__ikarita_reader_ruby__parse["module parse"]:::this
   crate__ikarita_reader_ruby__require["module require"]
+  crate__ikarita_reader_ruby__services["module services"]
   crate__ikarita_reader_ruby__apps -.-> crate__ikarita_reader_ruby__parse
   crate__ikarita_reader_ruby__child -.-> crate__ikarita_reader_ruby__parse
   crate__ikarita_reader_ruby__describe -.-> crate__ikarita_reader_ruby__parse
   crate__ikarita_reader_ruby__require -.-> crate__ikarita_reader_ruby__parse
+  crate__ikarita_reader_ruby__services -.-> crate__ikarita_reader_ruby__parse
   classDef this stroke-width:3px
 ```
 
 ## Inside
 
-This part has 3 parts inside, 0 related parts outside and 1 relation.
+This part has 4 parts inside, 0 related parts outside and 2 relations.
 
 ```mermaid
 flowchart TB
   subgraph crate__ikarita_reader_ruby__parse ["module parse"]
     crate__ikarita_reader_ruby__parse__doc["module doc"]
+    crate__ikarita_reader_ruby__parse__env["module env"]
     crate__ikarita_reader_ruby__parse__gemfile["module gemfile"]
     crate__ikarita_reader_ruby__parse__walk["module walk"]
   end
   crate__ikarita_reader_ruby__parse__walk -.-> crate__ikarita_reader_ruby__parse__doc
+  crate__ikarita_reader_ruby__parse__walk -.-> crate__ikarita_reader_ruby__parse__env
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
@@ -72,8 +77,9 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-reader-ruby::parse::gemfile`](parse/gemfile.md) · The `Gemfile` and the `.gemspec` as data (27a, "The files that the reader reads as data"): only their literal forms, from the tree. · uses 0, used by 0
-- [module `ikarita-reader-ruby::parse::walk`](parse/walk.md) · The walk of the tree of a code file (27c, "The references", "The resolution"; 27b, "Descriptions"): each `class` and `module` with its full name, each constant reference with the nesting around it, each `require` line, and the comments that fill a whole line. · uses 1, used by 0
+- [module `ikarita-reader-ruby::parse::walk`](parse/walk.md) · The walk of the tree of a code file (27c, "The references", "The resolution"; 27b, "Descriptions"): each `class` and `module` with its full name, each constant reference with the nesting around it, each `require` line, and the comments that fill a whole line. · uses 2, used by 0
 
 ### Row 2
 
 - [module `ikarita-reader-ruby::parse::doc`](parse/doc.md) · The comments of a Ruby file that can be a description (27b, "The description of a file"; D405): the `#` block directly above a `class` or `module` line, and the first comment of the file. · uses 0, used by 1
+- [module `ikarita-reader-ruby::parse::env`](parse/env.md) · The reads of an environment variable (27c, "Variables"): `ENV["NAME"]`, `ENV.fetch("NAME")` with or without a default or a block, `ENV.key?("NAME")` and `ENV.include?("NAME")`. · uses 0, used by 1

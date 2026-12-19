@@ -61,13 +61,13 @@ fn the_first_catalog_has_its_counts() {
         .iter()
         .filter(|t| t.role == Role::Data)
         .count();
-    assert_eq!((outside, data), (56, 7));
+    assert_eq!((outside, data), (59, 7));
     let none = catalog
         .packages()
         .iter()
         .filter(|p| p.target.is_none())
         .count();
-    assert_eq!((catalog.packages().len(), none), (197, 4));
+    assert_eq!((catalog.packages().len(), none), (249, 6));
     let never = catalog
         .hosts()
         .iter()
@@ -236,7 +236,7 @@ fn each_form_of_a_field_is_checked() {
     );
     assert_eq!(
         problems(ONE_TARGET, "pip | stripe | - | - | stripe\n"),
-        ["packages.txt line 1: the ecosystem \"pip\" is not `npm`, `crates` or `go`"]
+        ["packages.txt line 1: the ecosystem \"pip\" is not `npm`, `crates`, `go` or `rubygems`"]
     );
 }
 
@@ -280,5 +280,31 @@ fn a_data_target_has_the_word_of_its_name() {
     assert_eq!(
         problems(targets, "npm | sqlite3 | - | - | sqlite\n"),
         ["targets.txt: the word \"MySQL database\" of sqlite is not in the list of 21b"]
+    );
+}
+
+#[test]
+fn a_gem_is_called_by_its_constant() {
+    let catalog = catalog_table();
+    let libs = catalog.libs(Ecosystem::Rubygems);
+    assert!(libs.contains(&("Stripe", "stripe")));
+    assert!(libs.contains(&("Aws::S3", "aws-sdk-s3")));
+    assert!(libs.contains(&("ActiveRecord::Base", "activerecord")));
+    let found = targets_of(
+        catalog,
+        Ecosystem::Rubygems,
+        "activerecord",
+        &["postgresql"],
+    );
+    assert_eq!(found, [Some("postgresql")]);
+    let found = targets_of(catalog, Ecosystem::Rubygems, "activerecord", &[]);
+    assert_eq!(found, [None]);
+    let found = targets_of(catalog, Ecosystem::Rubygems, "sidekiq", &[]);
+    assert_eq!(found, [Some("redis")]);
+    let found = targets_of(catalog, Ecosystem::Rubygems, "omniauth-google-oauth2", &[]);
+    assert_eq!(found, [Some("google-sign-in")]);
+    assert_eq!(
+        problems(ONE_TARGET, "rubygems | stripe | - | - | stripe\n"),
+        ["packages.txt: the row of rubygems stripe has no lib, the constant of the gem"]
     );
 }

@@ -26,7 +26,7 @@ None.
 - [Rails models `app/models`](models.md) · approximate · 1 relation of a part inside · [`app/controllers/orders_controller.rb:4`](../../../../../app/controllers/orders_controller.rb#L4)
 - [folder `app/services`](services.md) · approximate · 1 relation of a part inside · [`app/controllers/orders_controller.rb:8`](../../../../../app/controllers/orders_controller.rb#L8)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Used by
 

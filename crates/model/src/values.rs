@@ -234,6 +234,7 @@ machine_values! {
         Npm = "npm",
         Crates = "crates",
         Go = "go",
+        Rubygems = "rubygems",
     }
 }
 

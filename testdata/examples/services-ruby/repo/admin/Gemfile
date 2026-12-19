@@ -1,0 +1,9 @@
+source "https://rubygems.org"
+
+gem "rails", "~> 8.0"
+gem "sequel"
+gem "aws-sdk-s3", require: false
+
+group :test do
+  gem "stripe"
+end

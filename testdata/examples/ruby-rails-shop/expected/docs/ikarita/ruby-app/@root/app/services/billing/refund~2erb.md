@@ -23,6 +23,7 @@ None.
 ## Uses
 
 - [Rails models `app/models`](../../models.md) · approximate · 1 relation of a part inside · [`app/services/billing/refund.rb:10`](../../../../../../../app/services/billing/refund.rb#L10)
+- [payment service `Stripe`](../../../../../outside-service/service-stripe.md) · exact · package `stripe` · [`app/services/billing/refund.rb:9`](../../../../../../../app/services/billing/refund.rb#L9)
 
 ## Used by
 
@@ -35,7 +36,9 @@ flowchart TB
   ruby_app___Aroot__app__services__billing__refund_T2erb["Ruby file refund.rb"]:::this
   ruby_app___Aroot__app__controllers["Rails controllers controllers"]:::outside
   ruby_app___Aroot__app__models["Rails models models"]:::outside
+  outside_service__service_stripe[/"payment service Stripe"/]:::outside
   ruby_app___Aroot__app__services__billing__refund_T2erb -.-> ruby_app___Aroot__app__models
+  ruby_app___Aroot__app__services__billing__refund_T2erb --> outside_service__service_stripe
   ruby_app___Aroot__app__controllers -.-> ruby_app___Aroot__app__services__billing__refund_T2erb
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

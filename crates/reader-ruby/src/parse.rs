@@ -8,11 +8,13 @@ use serde::{Deserialize, Serialize};
 use tree_sitter::{Node, Parser, Tree};
 
 mod doc;
+mod env;
 mod gemfile;
 mod walk;
 
 pub(crate) use doc::Doc;
-pub(crate) use gemfile::{Gemfile, Gemspec};
+pub(crate) use env::EnvRead;
+pub(crate) use gemfile::{Gem, Gemfile, Gemspec};
 
 /// The most references and requires of one file that count (27a).
 pub(crate) const REFERENCES: usize = 10_000;
@@ -76,6 +78,8 @@ pub(crate) struct RbFile {
     pub doc: Option<Doc>,
     /// The names of `config.autoload_lib(ignore: …)` (27a).
     pub autoload_ignore: Vec<String>,
+    /// The reads of an environment variable (27c, "Variables").
+    pub env: Vec<EnvRead>,
     /// True when the tree has an error: the file is read only in part
     /// (D229).
     pub partial: bool,

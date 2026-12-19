@@ -3,9 +3,111 @@
     "open": null,
     "selected": [
       {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "ruby-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-app:.",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "database:redis",
+        "boxes": [
+          {
+            "part": "ruby-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-app:.",
+            "to": "database:redis",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
         "part": "ruby-app:.",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:s3",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-app:.",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-app:.",
+            "to": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-app:.",
+            "to": "service:s3",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-app:.",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:s3",
+        "boxes": [
+          {
+            "part": "ruby-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-app:.",
+            "to": "service:s3",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "ruby-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-app:.",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   },
@@ -43,22 +145,94 @@
     "open": "ruby-app:.",
     "selected": [
       {
-        "part": "ruby-app:.",
-        "boxes": [],
-        "lines": []
-      },
-      {
-        "part": "ruby-folder:app",
+        "part": "database:postgresql",
         "boxes": [
           {
-            "part": "ruby-folder:lib",
+            "part": "ruby-folder:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-app:.",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:s3",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "ruby-folder:app",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app",
+            "to": "service:s3",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-folder:lib",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:s3",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app",
             "to": "ruby-folder:lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app",
+            "to": "service:s3",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app",
+            "to": "service:stripe",
             "mark": "uses-direct"
           }
         ]
@@ -78,12 +252,83 @@
             "mark": "used-by-direct"
           }
         ]
+      },
+      {
+        "part": "service:s3",
+        "boxes": [
+          {
+            "part": "ruby-folder:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app",
+            "to": "service:s3",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "ruby-folder:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   },
   {
     "open": "ruby-folder:app",
     "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-folder:app/services",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/models",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/services",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/models",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/services",
+            "to": "ruby-folder:app/models",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
       {
         "part": "js-folder:app/javascript",
         "boxes": [],
@@ -93,14 +338,41 @@
         "part": "ruby-folder:app",
         "boxes": [
           {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
             "part": "ruby-folder:lib",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:s3",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
+            "from": "ruby-folder:app/jobs",
+            "to": "service:s3",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/models",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
             "from": "ruby-folder:app/models",
             "to": "ruby-folder:lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/services",
+            "to": "service:stripe",
             "mark": "uses-direct"
           }
         ]
@@ -108,6 +380,10 @@
       {
         "part": "ruby-folder:app/controllers",
         "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
           {
             "part": "ruby-folder:app/jobs",
             "mark": "uses-direct"
@@ -122,6 +398,14 @@
           },
           {
             "part": "ruby-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:s3",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
             "mark": "uses-indirect"
           }
         ],
@@ -142,6 +426,16 @@
             "mark": "uses-direct"
           },
           {
+            "from": "ruby-folder:app/jobs",
+            "to": "service:s3",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-folder:app/models",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
             "from": "ruby-folder:app/models",
             "to": "ruby-folder:lib",
             "mark": "uses-indirect"
@@ -149,6 +443,11 @@
           {
             "from": "ruby-folder:app/services",
             "to": "ruby-folder:app/models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-folder:app/services",
+            "to": "service:stripe",
             "mark": "uses-indirect"
           }
         ]
@@ -159,6 +458,10 @@
           {
             "part": "ruby-folder:app/controllers",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "service:s3",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -166,12 +469,21 @@
             "from": "ruby-folder:app/controllers",
             "to": "ruby-folder:app/jobs",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/jobs",
+            "to": "service:s3",
+            "mark": "uses-direct"
           }
         ]
       },
       {
         "part": "ruby-folder:app/models",
         "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
           {
             "part": "ruby-folder:app/controllers",
             "mark": "used-by-direct"
@@ -198,6 +510,11 @@
           },
           {
             "from": "ruby-folder:app/models",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/models",
             "to": "ruby-folder:lib",
             "mark": "uses-direct"
           },
@@ -212,6 +529,10 @@
         "part": "ruby-folder:app/services",
         "boxes": [
           {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "ruby-folder:app/controllers",
             "mark": "used-by-direct"
           },
@@ -222,6 +543,10 @@
           {
             "part": "ruby-folder:lib",
             "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -232,12 +557,22 @@
           },
           {
             "from": "ruby-folder:app/models",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-folder:app/models",
             "to": "ruby-folder:lib",
             "mark": "uses-indirect"
           },
           {
             "from": "ruby-folder:app/services",
             "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/services",
+            "to": "service:stripe",
             "mark": "uses-direct"
           }
         ]
@@ -278,6 +613,56 @@
             "from": "ruby-folder:app/services",
             "to": "ruby-folder:app/models",
             "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "service:s3",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:app/jobs",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/jobs",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/jobs",
+            "to": "service:s3",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:app/services",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/services",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/services",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
           }
         ]
       }
@@ -423,9 +808,18 @@
           {
             "part": "ruby-folder:app/controllers",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "service:s3",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
+          {
+            "from": "ruby-file:app/jobs/receipt_job.rb",
+            "to": "service:s3",
+            "mark": "uses-direct"
+          },
           {
             "from": "ruby-folder:app/controllers",
             "to": "ruby-file:app/jobs/receipt_job.rb",
@@ -439,9 +833,18 @@
           {
             "part": "ruby-file:app/jobs/receipt_job.rb",
             "mark": "uses-direct"
+          },
+          {
+            "part": "service:s3",
+            "mark": "uses-indirect"
           }
         ],
         "lines": [
+          {
+            "from": "ruby-file:app/jobs/receipt_job.rb",
+            "to": "service:s3",
+            "mark": "uses-indirect"
+          },
           {
             "from": "ruby-folder:app/controllers",
             "to": "ruby-file:app/jobs/receipt_job.rb",
@@ -455,13 +858,47 @@
           {
             "part": "ruby-folder:app/controllers",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "service:s3",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
           {
+            "from": "ruby-file:app/jobs/receipt_job.rb",
+            "to": "service:s3",
+            "mark": "uses-direct"
+          },
+          {
             "from": "ruby-folder:app/controllers",
             "to": "ruby-file:app/jobs/receipt_job.rb",
             "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:s3",
+        "boxes": [
+          {
+            "part": "ruby-file:app/jobs/receipt_job.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/jobs/receipt_job.rb",
+            "to": "service:s3",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-file:app/jobs/receipt_job.rb",
+            "mark": "used-by-indirect"
           }
         ]
       }
@@ -471,9 +908,36 @@
     "open": "ruby-folder:app/models",
     "selected": [
       {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/application_record.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/application_record.rb",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
         "part": "ruby-file:app/models/application_record.rb",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/application_record.rb",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "ruby-file:app/models/customer.rb",
@@ -561,6 +1025,10 @@
         "part": "ruby-folder:app/models",
         "boxes": [
           {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
             "part": "ruby-folder:app/controllers",
             "mark": "used-by-direct"
           },
@@ -574,6 +1042,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "ruby-file:app/models/application_record.rb",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
           {
             "from": "ruby-file:app/models/order.rb",
             "to": "ruby-folder:lib",
@@ -761,6 +1234,10 @@
           {
             "part": "ruby-folder:app/services/billing",
             "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
           }
         ],
         "lines": [
@@ -772,6 +1249,11 @@
           {
             "from": "ruby-folder:app/services/billing",
             "to": "ruby-folder:app/models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-folder:app/services/billing",
+            "to": "service:stripe",
             "mark": "uses-indirect"
           }
         ]
@@ -811,6 +1293,10 @@
           {
             "part": "ruby-folder:app/models",
             "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -822,6 +1308,11 @@
           {
             "from": "ruby-folder:app/services/billing",
             "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/services/billing",
+            "to": "service:stripe",
             "mark": "uses-direct"
           }
         ]
@@ -836,6 +1327,10 @@
           {
             "part": "ruby-folder:app/models",
             "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -848,6 +1343,36 @@
             "from": "ruby-folder:app/services/billing",
             "to": "ruby-folder:app/models",
             "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/services/billing",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:app/services/billing",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/services/billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/services/billing",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
           }
         ]
       }
@@ -866,12 +1391,21 @@
           {
             "part": "ruby-folder:app/models",
             "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "ruby-file:app/services/billing/refund.rb",
             "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/services/billing/refund.rb",
+            "to": "service:stripe",
             "mark": "uses-direct"
           },
           {
@@ -891,12 +1425,21 @@
           {
             "part": "ruby-folder:app/models",
             "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
           }
         ],
         "lines": [
           {
             "from": "ruby-file:app/services/billing/refund.rb",
             "to": "ruby-folder:app/models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/services/billing/refund.rb",
+            "to": "service:stripe",
             "mark": "uses-indirect"
           },
           {
@@ -941,6 +1484,10 @@
           {
             "part": "ruby-folder:app/models",
             "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -950,9 +1497,39 @@
             "mark": "uses-direct"
           },
           {
+            "from": "ruby-file:app/services/billing/refund.rb",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
             "from": "ruby-folder:app/controllers",
             "to": "ruby-file:app/services/billing/refund.rb",
             "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "ruby-file:app/services/billing/refund.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/services/billing/refund.rb",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-file:app/services/billing/refund.rb",
+            "mark": "used-by-indirect"
           }
         ]
       }

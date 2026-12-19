@@ -18,6 +18,8 @@ pub(crate) const ANCESTORS: &str =
     "constants that Ruby finds through an ancestor or by a name in a string";
 pub(crate) const OVER_FILES: &str = "code files over the limit of the map";
 pub(crate) const REFUSED: &str = "files too large or too deeply nested to read";
+pub(crate) const NO_ENGINE: &str = "database packages that do not name their engine";
+pub(crate) const ENV_DYNAMIC: &str = "environment variables with a name that is not a fixed text";
 
 /// Each fixed text of `notLookedFor` that the reader gives (09c): a test
 /// checks that each one is safe as markdown.
@@ -34,6 +36,8 @@ pub fn not_looked_for_texts() -> Vec<String> {
         ANCESTORS,
         OVER_FILES,
         REFUSED,
+        ENV_DYNAMIC,
+        NO_ENGINE,
     ]
     .map(str::to_owned)
     .to_vec()

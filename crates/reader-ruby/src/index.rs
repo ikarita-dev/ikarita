@@ -165,6 +165,13 @@ impl Index {
         }
     }
 
+    /// True when the App itself declares the name or has a file of it: a
+    /// gem with that constant is then not used (27c).
+    pub(crate) fn knows(&self, name: &str) -> bool {
+        let segments: Vec<&str> = name.trim_start_matches("::").split("::").collect();
+        self.names.contains_key(&key(&segments))
+    }
+
     /// The file of a reference in a file, with its nesting (the full
     /// names around it, innermost first), or `None` (27c, "The
     /// resolution").

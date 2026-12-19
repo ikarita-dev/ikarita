@@ -17,6 +17,8 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - calls over the network with no fixed address or path in the code
 - calls through a trait
 - constants that Ruby finds through an ancestor or by a name in a string
+- database packages that do not name their engine
+  - [`app/models/application_record.rb:1`](../../app/models/application_record.rb#L1)
 - entry points of frameworks with no pattern
 - imports of a name that no package.json declares
   - [`app/javascript/application.js:2`](../../app/javascript/application.js#L2)

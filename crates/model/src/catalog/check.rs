@@ -77,6 +77,11 @@ impl Catalog {
             }
             let reaches =
                 |no: &&str| row.package == *no || row.package.starts_with(&format!("{no}/"));
+            if row.ecosystem == Ecosystem::Rubygems && row.lib.is_none() {
+                problems.push(format!(
+                    "packages.txt: the row of {name} has no lib, the constant of the gem"
+                ));
+            }
             if row.ecosystem == Ecosystem::Npm && NO_ROW.iter().any(reaches) {
                 problems.push(format!(
                     "packages.txt: {name} reaches a data store of Cloudflare"

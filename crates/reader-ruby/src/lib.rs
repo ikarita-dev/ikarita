@@ -25,6 +25,7 @@ mod paths;
 mod rails;
 mod require;
 mod run;
+mod services;
 mod stack;
 mod tokens;
 mod word;

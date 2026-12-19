@@ -24,7 +24,7 @@ None.
 
 - [Ruby file `app/services/billing/refund.rb`](refund~2erb.md) · approximate · constant `Billing::Refund::Error` · [`app/services/billing/caller.rb:4`](../../../../../../../app/services/billing/caller.rb#L4)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 

@@ -4,13 +4,40 @@
     "selected": [
       {
         "part": "ruby-app:.",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-app:.",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "ruby-app:other",
         "boxes": [],
         "lines": []
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "ruby-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-app:.",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   },
@@ -19,13 +46,51 @@
     "selected": [
       {
         "part": "ruby-app:.",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "ruby-folder:app",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "ruby-folder:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   },
@@ -49,8 +114,19 @@
     "selected": [
       {
         "part": "ruby-folder:app",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/services",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "ruby-folder:app/helpers",
@@ -79,6 +155,10 @@
           {
             "part": "ruby-folder:app/models",
             "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -86,6 +166,27 @@
             "from": "ruby-folder:app/services",
             "to": "ruby-folder:app/models",
             "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/services",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/services",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/services",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
           }
         ]
       }
@@ -319,12 +420,21 @@
           {
             "part": "ruby-folder:app/models",
             "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "ruby-folder:app/services/billing",
             "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/services/billing",
+            "to": "service:stripe",
             "mark": "uses-direct"
           }
         ]
@@ -351,6 +461,10 @@
           {
             "part": "ruby-folder:app/models",
             "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -358,6 +472,27 @@
             "from": "ruby-folder:app/services/billing",
             "to": "ruby-folder:app/models",
             "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/services/billing",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/services/billing",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/services/billing",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
           }
         ]
       }
@@ -443,6 +578,10 @@
           {
             "part": "ruby-folder:app/models",
             "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
           }
         ],
         "lines": [
@@ -459,6 +598,11 @@
           {
             "from": "ruby-file:app/services/billing/refund.rb",
             "to": "ruby-folder:app/models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/services/billing/refund.rb",
+            "to": "service:stripe",
             "mark": "uses-indirect"
           }
         ]
@@ -518,6 +662,10 @@
           {
             "part": "ruby-folder:app/models",
             "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -534,6 +682,11 @@
           {
             "from": "ruby-file:app/services/billing/refund.rb",
             "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/services/billing/refund.rb",
+            "to": "service:stripe",
             "mark": "uses-direct"
           }
         ]
@@ -578,6 +731,10 @@
           {
             "part": "ruby-folder:app/models",
             "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -590,6 +747,36 @@
             "from": "ruby-file:app/services/billing/refund.rb",
             "to": "ruby-folder:app/models",
             "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/services/billing/refund.rb",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "ruby-file:app/services/billing/caller.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-file:app/services/billing/refund.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/services/billing/caller.rb",
+            "to": "ruby-file:app/services/billing/refund.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/services/billing/refund.rb",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
           }
         ]
       }

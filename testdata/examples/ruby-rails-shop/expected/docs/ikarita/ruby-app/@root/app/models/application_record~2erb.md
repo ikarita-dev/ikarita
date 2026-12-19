@@ -22,7 +22,7 @@ None.
 
 ## Uses
 
-None.
+- [PostgreSQL database `PostgreSQL`](../../../../data-store/database-postgresql.md) · exact · package `activerecord` · [`app/models/application_record.rb:1`](../../../../../../app/models/application_record.rb#L1)
 
 ## Used by
 
@@ -30,4 +30,11 @@ None.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  data_store__database_postgresql[("PostgreSQL database PostgreSQL")]:::outside
+  ruby_app___Aroot__app__models__application_Urecord_T2erb["Ruby file application_record.rb"]:::this
+  ruby_app___Aroot__app__models__application_Urecord_T2erb --> data_store__database_postgresql
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```
