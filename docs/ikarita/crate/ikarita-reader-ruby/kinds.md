@@ -27,7 +27,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-ruby::entry_points`](entry_points.md) · approximate · `use` line · [`crates/reader-ruby/src/entry_points.rs:16`](../../../../crates/reader-ruby/src/entry_points.rs#L16)
+- [module `ikarita-reader-ruby::entry_points`](entry_points.md) · approximate · `use` line · [`crates/reader-ruby/src/entry_points.rs:17`](../../../../crates/reader-ruby/src/entry_points.rs#L17)
 - [module `ikarita-reader-ruby::facts`](facts.md) · approximate · `use` line · [`crates/reader-ruby/src/facts.rs:18`](../../../../crates/reader-ruby/src/facts.rs#L18)
 - [module `ikarita-reader-ruby::parts`](parts.md) · approximate · `use` line · [`crates/reader-ruby/src/parts.rs:15`](../../../../crates/reader-ruby/src/parts.rs#L15)
 

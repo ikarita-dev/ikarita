@@ -1,7 +1,8 @@
 //! The routes and the views of each Rails app and engine on their parts
 //! (27e, "The routes", "The views as pages"; D415, D416). A route is a
-//! `rest` entry point of the controller file of the same App, at the line
-//! of `def <action>`, else of its `class`. A `mount` of an engine of the
+//! `rest` entry point of the controller file of the same App, else of
+//! the one controller file in a Rails engine of the repository (D451), at
+//! the line of `def <action>`, else of its `class`. A `mount` of an engine of the
 //! repository is an entry point of the engine App; another `mount` is an
 //! entry point of the Rails app at its line.
 
@@ -77,6 +78,22 @@ fn action_place(files: &RbFiles, path: &str, action: Option<&str>, class: &str) 
 /// # Errors
 ///
 /// An error of the read of a file.
+/// The controller of a route of the host in a Rails engine of the
+/// repository: the one match of the index of the engines, else none
+/// (D451).
+fn in_engine<'a>(context: &'a Context<'_>, at: usize, class: &str) -> Option<&'a str> {
+    let run = context.run;
+    let mut found = (0..run.apps.list.len()).filter_map(|other| {
+        let is_engine = other != at && run.words[other].word == "Rails engine";
+        let path = context.own[other].exact(class, &[])?;
+        let kept =
+            context.kept.contains(path) && run.plan.get(path).is_some_and(|code| code.app == other);
+        (is_engine && kept).then_some(path)
+    });
+    let one = found.next()?;
+    found.next().is_none().then_some(one)
+}
+
 pub(crate) fn add(
     context: &Context<'_>,
     files: &mut RbFiles,
@@ -143,6 +160,7 @@ pub(crate) fn add(
                 context.own[at]
                     .exact(class, &nesting)
                     .filter(|path| mine(path))
+                    .or_else(|| in_engine(context, at, class))
                     .map(|path| (path.to_owned(), class.clone()))
             });
             let Some((path, class)) = owner else {

@@ -39,7 +39,7 @@ Indirect: 10 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-ruby::entry_points`](entry_points.md) · approximate · `use` line · [`crates/reader-ruby/src/entry_points.rs:18`](../../../../crates/reader-ruby/src/entry_points.rs#L18)
+- [module `ikarita-reader-ruby::entry_points`](entry_points.md) · approximate · `use` line · [`crates/reader-ruby/src/entry_points.rs:19`](../../../../crates/reader-ruby/src/entry_points.rs#L19)
 - [module `ikarita-reader-ruby::facts`](facts.md) · approximate · `use` line · [`crates/reader-ruby/src/facts.rs:19`](../../../../crates/reader-ruby/src/facts.rs#L19)
 
 ## Neighbours

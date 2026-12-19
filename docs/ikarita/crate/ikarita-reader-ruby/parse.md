@@ -34,7 +34,7 @@ None.
 - [module `ikarita-reader-ruby::associations`](associations.md) · approximate · `use` line · [`crates/reader-ruby/src/associations.rs:11`](../../../../crates/reader-ruby/src/associations.rs#L11)
 - [module `ikarita-reader-ruby::child`](child.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/child.rs:16`](../../../../crates/reader-ruby/src/child.rs#L16)
 - [module `ikarita-reader-ruby::describe`](describe.md) · approximate · `use` line · [`crates/reader-ruby/src/describe.rs:12`](../../../../crates/reader-ruby/src/describe.rs#L12)
-- [module `ikarita-reader-ruby::entry_points`](entry_points.md) · approximate · `use` line · [`crates/reader-ruby/src/entry_points.rs:17`](../../../../crates/reader-ruby/src/entry_points.rs#L17)
+- [module `ikarita-reader-ruby::entry_points`](entry_points.md) · approximate · `use` line · [`crates/reader-ruby/src/entry_points.rs:18`](../../../../crates/reader-ruby/src/entry_points.rs#L18)
 - [module `ikarita-reader-ruby::inflect`](inflect.md) · approximate · 1 relation of a part inside · [`crates/reader-ruby/src/inflect/read.rs:11`](../../../../crates/reader-ruby/src/inflect/read.rs#L11)
 - [module `ikarita-reader-ruby::require`](require.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/require.rs:6`](../../../../crates/reader-ruby/src/require.rs#L6)
 - [module `ikarita-reader-ruby::routes`](routes.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/reader-ruby/src/routes.rs:18`](../../../../crates/reader-ruby/src/routes.rs#L18)

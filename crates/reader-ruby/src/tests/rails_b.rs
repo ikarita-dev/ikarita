@@ -231,3 +231,61 @@ fn the_views_are_pages_and_the_associations_are_lines() {
                 && u.name.as_deref() == Some("belongs_to :order"))
     );
 }
+
+/// The app with the routes of `routes`, and the files of `more`.
+fn with(routes: &'static str, more: &[(&'static str, &'static str)]) -> Facts {
+    let mut files: Vec<(&str, &str)> = APP
+        .iter()
+        .map(|&(path, text)| {
+            (
+                path,
+                if path == "web/config/routes.rb" {
+                    routes
+                } else {
+                    text
+                },
+            )
+        })
+        .collect();
+    files.extend_from_slice(more);
+    read(&files)
+}
+
+const HOST_ROUTES: &str =
+    "Rails.application.routes.draw do\n  get \"sign_in\", to: \"accounts/sessions#new\"\nend\n";
+
+#[test]
+fn a_route_of_the_host_finds_the_one_controller_in_an_engine_of_the_repository() {
+    // D451: the one match of the index across the Apps of the repository.
+    let facts = with(HOST_ROUTES, &[]);
+    assert_eq!(
+        points(part(
+            &facts,
+            "ruby-file:gems/accounts/app/controllers/accounts/sessions_controller.rb"
+        )),
+        ["GET /sessions/new @ 3", "GET /sign_in @ 3"]
+    );
+    assert!(entries(&facts, "routes whose controller is not on the map").is_empty());
+    // Two engines with the controller: no item, the entry.
+    let facts = with(
+        HOST_ROUTES,
+        &[
+            (
+                "gems/billing/billing.gemspec",
+                "Gem::Specification.new do |s|\n  s.name = \"billing\"\nend\n",
+            ),
+            (
+                "gems/billing/lib/billing/engine.rb",
+                "module Billing\n  class Engine < ::Rails::Engine\n  end\nend\n",
+            ),
+            (
+                "gems/billing/app/controllers/accounts/sessions_controller.rb",
+                "module Accounts\n  class SessionsController < ActionController::Base\n    def new; end\n  end\nend\n",
+            ),
+        ],
+    );
+    assert_eq!(
+        entries(&facts, "routes whose controller is not on the map"),
+        ["web/config/routes.rb:2"]
+    );
+}
