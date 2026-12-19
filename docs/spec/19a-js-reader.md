@@ -4,7 +4,7 @@ title: "ikarita spec — the TypeScript and JavaScript reader: files, Apps, word
 description: "How the TypeScript and JavaScript reader finds its files and its Apps (packages, plain websites, Worker projects), gives their word, outputs and tags, which configuration it reads as data, its parser, its limits and its speed."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T06:58:31+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T13:28:42+09:00" }
 ---
 
 This file is the first of five files on the TypeScript and JavaScript
@@ -196,6 +196,19 @@ makes that folder an App. The folders that `19b` leaves out do not count.
 
 Each other loose file is no box. The map says so with one entry for each
 folder of the root ("The entries").
+
+## The browser code of a Rails app
+
+Two Apps only build the code of an App of another reader, and the core
+puts them inside it (27a, "One box for a Rails app"; D423): a package
+whose scripts only build and test (for example `esbuild`, `tailwindcss`,
+`bin/rails tailwindcss:build`, `node --test`), with no `main`, `module`,
+`browser`, `exports` or `bin`, no framework, no `index.html`, no Wrangler
+file and no other package that names it; and the folder `app/javascript`
+of a folder with `config/importmap.rb` that has no App. The reader gives
+them in the list `joins` of its facts. The second is an App with the word
+`browser code` and one folder `app/javascript` with that word, which holds
+its files. With no Rails app, each stays an App.
 
 # The word, the outputs and the tags
 

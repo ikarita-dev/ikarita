@@ -1,0 +1,363 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "service:openai",
+        "boxes": [
+          {
+            "part": "js-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "service:openai",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:.",
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:agent",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:agent",
+        "boxes": [
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:agent",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:openai",
+        "boxes": [
+          {
+            "part": "js-folder:agent",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:agent",
+            "to": "service:openai",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:agent",
+    "selected": [
+      {
+        "part": "js-file:agent/server.js",
+        "boxes": [
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:agent/server.js",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:agent",
+        "boxes": [
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:agent/server.js",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:openai",
+        "boxes": [
+          {
+            "part": "js-file:agent/server.js",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:agent/server.js",
+            "to": "service:openai",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app/javascript",
+    "selected": [
+      {
+        "part": "js-file:app/javascript/application.js",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:app/javascript",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:app/javascript/controllers",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app/javascript/controllers",
+    "selected": [
+      {
+        "part": "js-file:app/javascript/controllers/map_controller.js",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:app/javascript/controllers",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "ruby-app:.",
+    "selected": [
+      {
+        "part": "ruby-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app",
+    "selected": [
+      {
+        "part": "js-folder:app/javascript",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app/controllers",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/models",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/models",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app/controllers",
+    "selected": [
+      {
+        "part": "ruby-file:app/controllers/application_controller.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/controllers/trips_controller.rb",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/controllers/trips_controller.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/controllers",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/controllers/trips_controller.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/models",
+        "boxes": [
+          {
+            "part": "ruby-file:app/controllers/trips_controller.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/controllers/trips_controller.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app/models",
+    "selected": [
+      {
+        "part": "ruby-file:app/models/application_record.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/models/trip.rb",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-file:app/models/trip.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/controllers",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/trip.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-file:app/models/trip.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/models",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-file:app/models/trip.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -5,7 +5,7 @@ description: "No description in the code."
 x-ikarita-format: "1"
 ---
 
-[Map](../../../../../README.md) › [Rails app `shop`](../../../../@root.md) › [folder `app`](../../../app.md) › [folder `app/services`](../../services.md) › [folder `app/services/admin`](../admin.md) › Ruby file `app/services/admin/a.rb`
+[Map](../../../../../README.md) › [Rails app `.`](../../../../@root.md) › [folder `app`](../../../app.md) › [folder `app/services`](../../services.md) › [folder `app/services/admin`](../admin.md) › Ruby file `app/services/admin/a.rb`
 
 # Ruby file `app/services/admin/a.rb`
 

@@ -5,7 +5,7 @@ description: "A magic comment comes first; this is the description."
 x-ikarita-format: "1"
 ---
 
-[Map](../../../../README.md) › [Rails app `notes`](../../../@root.md) › [folder `app`](../../app.md) › [folder `app/models`](../models.md) › Ruby file `app/models/magic.rb`
+[Map](../../../../README.md) › [Rails app `.`](../../../@root.md) › [folder `app`](../../app.md) › [Rails models `app/models`](../models.md) › Ruby file `app/models/magic.rb`
 
 # Ruby file `app/models/magic.rb`
 

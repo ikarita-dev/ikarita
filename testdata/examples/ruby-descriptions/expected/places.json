@@ -71,29 +71,29 @@
       "head": {
         "x": 44,
         "y": 148,
-        "width": 207.2,
+        "width": 178.4,
         "height": 28,
-        "text": "Rails app notes · 2 inside"
+        "text": "Rails app . · 2 inside"
       },
       "path": [
         {
           "name": null,
           "text": "ruby-descriptions",
-          "x": 155.2,
+          "x": 159.7,
           "y": 30,
           "width": 156.6,
           "height": 34
         },
         {
           "name": "ruby-app:.",
-          "text": "notes",
-          "x": 345.8,
+          "text": ".",
+          "x": 350.3,
           "y": 30,
-          "width": 81,
+          "width": 72,
           "height": 34
         }
       ],
-      "contains": "M386.3 64C386.3 95 147.6 95 147.6 126L147.6 142L147.6 148",
+      "contains": "M386.3 64C386.3 95 133.2 95 133.2 126L133.2 142L133.2 148",
       "boxes": [
         {
           "part": "ruby-folder:app",
@@ -203,7 +203,7 @@
         },
         {
           "name": "ruby-app:.",
-          "text": "notes",
+          "text": ".",
           "x": 297.3,
           "y": 30,
           "width": 72,
@@ -260,9 +260,9 @@
       "head": {
         "x": 44,
         "y": 148,
-        "width": 192.8,
+        "width": 236,
         "height": 28,
-        "text": "folder models · 7 inside"
+        "text": "Rails models models · 7 inside"
       },
       "path": [
         {
@@ -275,7 +275,7 @@
         },
         {
           "name": "ruby-app:.",
-          "text": "notes",
+          "text": ".",
           "x": 354.9,
           "y": 30,
           "width": 72,
@@ -298,7 +298,7 @@
           "height": 34
         }
       ],
-      "contains": "M611.3 64C611.3 95 140.4 95 140.4 126L140.4 142L140.4 148",
+      "contains": "M611.3 64C611.3 95 162 95 162 126L162 142L162 148",
       "boxes": [
         {
           "part": "ruby-file:app/models/divider.rb",
@@ -410,7 +410,7 @@
         },
         {
           "name": "ruby-app:.",
-          "text": "notes",
+          "text": ".",
           "x": 305.8,
           "y": 30,
           "width": 72,
@@ -509,7 +509,7 @@
         },
         {
           "name": "ruby-app:.",
-          "text": "notes",
+          "text": ".",
           "x": 228.1,
           "y": 30,
           "width": 72,
@@ -589,7 +589,7 @@
         },
         {
           "name": "ruby-app:.",
-          "text": "notes",
+          "text": ".",
           "x": 220.6,
           "y": 30,
           "width": 72,
@@ -796,7 +796,7 @@
         },
         {
           "name": "ruby-app:.",
-          "text": "notes",
+          "text": ".",
           "x": 220.6,
           "y": 30,
           "width": 72,

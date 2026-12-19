@@ -1,15 +1,15 @@
 ---
 type: Part
-title: "folder other/app/models"
+title: "Rails models other/app/models"
 description: "No description in the code."
 x-ikarita-format: "1"
 ---
 
-[Map](../../../README.md) › [Rails app `other`](../../other.md) › [folder `other/app`](../app.md) › folder `other/app/models`
+[Map](../../../README.md) › [Rails app `other`](../../other.md) › [folder `other/app`](../app.md) › Rails models `other/app/models`
 
-# folder `other/app/models`
+# Rails models `other/app/models`
 
-- Kind: folder
+- Kind: Rails models
 - Code: [`other/app/models/account.rb`](../../../../../other/app/models/account.rb)
 
 ## What it does
@@ -38,7 +38,7 @@ This part has 2 parts inside, 0 related parts outside and 1 relation.
 
 ```mermaid
 flowchart TB
-  subgraph ruby_app__other__app__models ["folder models"]
+  subgraph ruby_app__other__app__models ["Rails models models"]
     ruby_app__other__app__models__account_T2erb["Ruby file account.rb"]
     ruby_app__other__app__models__user_T2erb["Ruby file user.rb"]
   end

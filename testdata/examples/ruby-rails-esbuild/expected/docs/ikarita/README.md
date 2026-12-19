@@ -1,0 +1,59 @@
+---
+type: Map
+title: "Map of this repository"
+description: "The map of the architecture of this repository, made from its code by ikarita."
+x-ikarita-format: "1"
+x-ikarita-version: "0.0.0"
+---
+
+# Map of this repository
+
+ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows the parts at the top of the repository.
+
+## What the map did not look for
+
+- SQL tables
+- UTCP entry points
+- calls over the network with no fixed address or path in the code
+- calls through a trait
+- constants that Ruby finds through an ancestor or by a name in a string
+- entry points of frameworks with no pattern
+- outside services and databases that no package of the catalog names
+- services that the code reaches by an address from configuration or a variable
+- tests, examples, benchmarks and build scripts
+- the difference between a read and a write
+
+## Descriptions
+
+7 of 12 parts have no description in the code.
+
+The description of a part is its doc comment in the code.
+
+- [browser code `app/javascript`](ruby-app/@root/app/javascript.md) · [`app/javascript/application.js`](../../app/javascript/application.js)
+- [folder `app/javascript/controllers`](ruby-app/@root/app/javascript/controllers.md) · [`app/javascript/controllers/phone_controller.js`](../../app/javascript/controllers/phone_controller.js)
+- [Ruby file `app/controllers/application_controller.rb`](ruby-app/@root/app/controllers/application_controller~2erb.md) · [`app/controllers/application_controller.rb`](../../app/controllers/application_controller.rb)
+- [Ruby file `app/models/application_record.rb`](ruby-app/@root/app/models/application_record~2erb.md) · [`app/models/application_record.rb`](../../app/models/application_record.rb)
+- [folder `app`](ruby-app/@root/app.md) · [`app/controllers/application_controller.rb`](../../app/controllers/application_controller.rb)
+- [Rails controllers `app/controllers`](ruby-app/@root/app/controllers.md) · [`app/controllers/application_controller.rb`](../../app/controllers/application_controller.rb)
+- [Rails models `app/models`](ruby-app/@root/app/models.md) · [`app/models/application_record.rb`](../../app/models/application_record.rb)
+
+## The top of the repository
+
+The top of the repository has 2 parts and 1 relation.
+
+```mermaid
+flowchart TB
+  ruby_app___Aroot("Rails app . · website")
+  outside_service__service_twilio[/"SMS service Twilio"/]
+  ruby_app___Aroot --> outside_service__service_twilio
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores and the outside services are in the last rows.
+
+### Row 1
+
+- [Rails app `.`](ruby-app/@root.md) · website · The phone desk: calls between the support team and the customers. · uses 1, used by 0
+
+### Row 2
+
+- [SMS service `Twilio`](outside-service/service-twilio.md) · SMS service. · uses 0, used by 1

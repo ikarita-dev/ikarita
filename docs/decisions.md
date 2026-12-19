@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T12:58:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T13:28:20+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -403,10 +403,17 @@ verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 | D419 | 2026-12-19 | **Release C gives the Ruby forms of the address rule of 22a: the request names of `Net::HTTP`, HTTParty and Faraday, `URI(…)` and `URI.parse(…)` as heads, and the options `url:`, `base_url:`, `base_uri`** (`27e`). Proposed by the lead on 2026-12-19; confirmed by the owner on 2026-12-19. |
 | D420 | 2026-12-19 | **Release C lets the JavaScript reader read `config/importmap.rb` as data (`pin`, `pin_all_from … under:`), so the Stimulus imports of an import-map app find their files** (`27e`). Proposed by the lead on 2026-12-19; confirmed by the owner on 2026-12-19. |
 | D421 | 2026-12-19 | **Release C makes a Rails app the server of the JavaScript App in its own folder, so a call to `/orders/…` gets the dashed line of 22c to the controller file** (`27e`). Proposed by the lead on 2026-12-19; confirmed by the owner on 2026-12-19. |
-| D422 | 2026-12-19 | **A Rails app and a JavaScript App in one folder stay two boxes on level 1, as a crate and a package (D234); a Go module in `cli/` is a box beside them** (`27a`; open point 2). Proposed by the lead on 2026-12-19; confirmed by the owner on 2026-12-19. |
+| D422 | 2026-12-19 | **A Rails app and a JavaScript App in one folder stay two boxes on level 1, as a crate and a package (D234); a Go module in `cli/` is a box beside them** (`27a`; open point 2). Proposed by the lead on 2026-12-19; confirmed by the owner on 2026-12-19. | Changed by the owner for Rails on 2026-12-19: see D423.
+| D423 | 2026-12-19 | **One box for a Rails app: all that is in the folder of a Rails app or engine is inside its box, also `app/javascript`. A `package.json` whose scripts only build and test the browser code, and the folder `app/javascript` of importmap, give no App of their own: the core puts their parts, files, tags and npm packages into the Rails app. A `package.json` with its own program stays its own App** (`27a`; changes D422 for Rails). Proposed by the lead on 2026-12-19 after the first pictures; confirmed by the owner on 2026-12-19. |
+| D424 | 2026-12-19 | **No line to a base class of the app: the superclass `ApplicationRecord`, `ApplicationController`, `ApplicationJob`, `ApplicationMailer`, `ApplicationCable::Connection` or `ApplicationCable::Channel` (also in an engine) gives no `constant` line; the file gets the fact `base-class`, and its card says it** (`27c`, `02a`). Proposed by the lead on 2026-12-19 after the first pictures; confirmed by the owner on 2026-12-19. |
+| D425 | 2026-12-19 | **The known folders of Rails have a word of their own in place of `folder`: `Rails models`, `Rails controllers`, `Rails views`, `view helpers`, `Rails jobs`, `Rails mailers`, `Rails channels`, `view components`, `Rails concerns`, and `browser code` for `app/javascript`. It is the word of the kind, never a description (D52)** (`27b`). Proposed by the lead on 2026-12-19 after the first pictures; confirmed by the owner on 2026-12-19. |
+| D426 | 2026-12-19 | **The label of a Rails app is the name of its folder, not its module in snake case; the module goes on its card as the fact `module`** (`27a`). Proposed by the lead on 2026-12-19 after the first pictures; confirmed by the owner on 2026-12-19. |
+| D427 | 2026-12-19 | **An App in the root folder keeps the label `.` in the map data, which never holds the name of the repository (02a, "Sameness"); the page shows the name of the repository in its place. This is also the fix for a Rack or Sinatra app in the root folder** (`27a`). Proposed by the lead on 2026-12-19 after the first pictures; confirmed by the owner on 2026-12-19. |
+| D428 | 2026-12-19 | **The card keeps the word `constant <Name>` for a constant line** (`27c`). Proposed by the lead on 2026-12-19 after the first pictures; confirmed by the owner on 2026-12-19. |
 
 # Notes
 
+- D423–D428 come from the first pictures of four real Rails apps on 2026-12-19: the owner changed D422 for Rails and confirmed the other rows.
 - D400–D422 are the rules of the spec of the Ruby reader (`27a` to `27e`, issue #8). A research worker of the lead measured four real Rails apps and wrote the draft; the owner accepted the nine recommendations of its open points on 2026-12-19, and will adjust them when the first maps of real Rails apps can be seen as pages or pictures. Release A of Ruby is `0.1.0-alpha.13`; the draft of the Nuxt server routes moves to a later release.
 - D376–D387 are the rules of the spec of `0.1.0-alpha.12` (`25a`, `25b`): issue #12, the Vue, Svelte and Astro component files and the Nuxt pages. A research worker of the lead wrote the draft; the lead made the release smaller (small releases): the Nuxt server routes, the new request names and issue #11 wait for a later release.
 - D397 and D398 come from the build of `0.1.0-alpha.12` on 2026-12-19, while the owner slept: the fields of the preview of a component file, and the other departures of the build. The owner has confirmed none of them.

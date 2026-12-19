@@ -111,42 +111,42 @@
     },
     {
       "open": "ruby-app:.",
-      "width": 394,
+      "width": 373,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 334,
+        "width": 312.4,
         "height": 342,
         "heightNow": 342
       },
       "head": {
         "x": 44,
         "y": 148,
-        "width": 200,
+        "width": 178.4,
         "height": 28,
-        "text": "Rails app shop · 2 inside"
+        "text": "Rails app . · 2 inside"
       },
       "path": [
         {
           "name": null,
           "text": "mixed-rails-go-cli",
-          "x": 61.2,
+          "x": 51,
           "y": 30,
           "width": 164.4,
           "height": 34
         },
         {
           "name": "ruby-app:.",
-          "text": "shop",
-          "x": 259.6,
+          "text": ".",
+          "x": 249.4,
           "y": 30,
-          "width": 73.2,
+          "width": 72,
           "height": 34
         }
       ],
-      "contains": "M296.2 64C296.2 95 144 95 144 126L144 142L144 148",
+      "contains": "M285.4 64C285.4 95 133.2 95 133.2 126L133.2 142L133.2 148",
       "boxes": [
         {
           "part": "ruby-folder:app",
@@ -154,7 +154,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 95,
+          "x": 84.2,
           "y": 202,
           "width": 204,
           "height": 96
@@ -165,7 +165,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 95,
+          "x": 84.2,
           "y": 352,
           "width": 204,
           "height": 96
@@ -176,9 +176,9 @@
           "from": "ruby-folder:app",
           "to": "ruby-folder:lib",
           "removed": false,
-          "path": "M197 298L197 345",
+          "path": "M186.2 298L186.2 345",
           "arrow": {
-            "x": 197,
+            "x": 186.2,
             "y": 352,
             "direction": "down"
           }
@@ -215,7 +215,7 @@
         },
         {
           "name": "ruby-app:.",
-          "text": "shop",
+          "text": ".",
           "x": 228.4,
           "y": 30,
           "width": 72,
@@ -284,9 +284,9 @@
       "head": {
         "x": 44,
         "y": 148,
-        "width": 192.8,
+        "width": 236,
         "height": 28,
-        "text": "folder models · 3 inside"
+        "text": "Rails models models · 3 inside"
       },
       "path": [
         {
@@ -299,7 +299,7 @@
         },
         {
           "name": "ruby-app:.",
-          "text": "shop",
+          "text": ".",
           "x": 239.8,
           "y": 30,
           "width": 72,
@@ -322,27 +322,27 @@
           "height": 34
         }
       ],
-      "contains": "M496.2 64C496.2 95 140.4 95 140.4 126L140.4 142L140.4 148",
+      "contains": "M496.2 64C496.2 95 162 95 162 126L162 142L162 148",
       "boxes": [
+        {
+          "part": "ruby-file:app/models/application_record.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
         {
           "part": "ruby-file:app/models/order.rb",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 189,
+          "x": 308,
           "y": 202,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "ruby-file:app/models/application_record.rb",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 70,
-          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -352,7 +352,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 308,
+          "x": 189,
           "y": 352,
           "width": 204,
           "height": 96
@@ -372,22 +372,11 @@
       "lines": [
         {
           "from": "ruby-file:app/models/order.rb",
-          "to": "ruby-file:app/models/application_record.rb",
-          "removed": false,
-          "path": "M239.3 298C239.3 321.5 172 321.5 172 345",
-          "arrow": {
-            "x": 172,
-            "y": 352,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "ruby-file:app/models/order.rb",
           "to": "ruby-folder:app/models/concerns",
           "removed": false,
-          "path": "M342.7 298C342.7 321.5 410 321.5 410 345",
+          "path": "M371.2 298C371.2 321.5 291 321.5 291 345",
           "arrow": {
-            "x": 410,
+            "x": 291,
             "y": 352,
             "direction": "down"
           }
@@ -396,7 +385,7 @@
           "from": "ruby-file:app/models/order.rb",
           "to": "ruby-folder:lib",
           "removed": false,
-          "path": "M291 298L291 344L291 456L291 468L291 484L291 539",
+          "path": "M448.8 298C448.8 321 410 321 410 344L410 456L410 468L410 484C410 511.5 291 511.5 291 539",
           "arrow": {
             "x": 291,
             "y": 546,
@@ -411,18 +400,18 @@
       "height": 436,
       "rowCount": 4,
       "frame": {
-        "x": 169.8,
+        "x": 141,
         "y": 242,
-        "width": 341.2,
+        "width": 398.8,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 183.8,
+        "x": 155,
         "y": 256,
-        "width": 207.2,
+        "width": 264.8,
         "height": 28,
-        "text": "folder concerns · 1 inside"
+        "text": "Rails concerns concerns · 1 inside"
       },
       "path": [
         {
@@ -435,7 +424,7 @@
         },
         {
           "name": "ruby-app:.",
-          "text": "shop",
+          "text": ".",
           "x": 228.4,
           "y": 30,
           "width": 72,
@@ -496,7 +485,7 @@
           "from": "ruby-file:app/models/order.rb",
           "to": "ruby-file:app/models/concerns/priceable.rb",
           "removed": false,
-          "path": "M340.4 172C340.4 203 408 203 408 234L408 250L408 248L408 292C408 297.5 340.4 297.5 340.4 303",
+          "path": "M340.4 172C340.4 203 436.8 203 436.8 234L436.8 250L436.8 248L436.8 292C436.8 297.5 340.4 297.5 340.4 303",
           "arrow": {
             "x": 340.4,
             "y": 310,
@@ -535,7 +524,7 @@
         },
         {
           "name": "ruby-app:.",
-          "text": "shop",
+          "text": ".",
           "x": 228.4,
           "y": 30,
           "width": 72,

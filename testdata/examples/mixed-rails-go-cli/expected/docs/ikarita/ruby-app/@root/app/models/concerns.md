@@ -1,15 +1,15 @@
 ---
 type: Part
-title: "folder app/models/concerns"
+title: "Rails concerns app/models/concerns"
 description: "No description in the code."
 x-ikarita-format: "1"
 ---
 
-[Map](../../../../README.md) › [Rails app `shop`](../../../@root.md) › [folder `app`](../../app.md) › [folder `app/models`](../models.md) › folder `app/models/concerns`
+[Map](../../../../README.md) › [Rails app `.`](../../../@root.md) › [folder `app`](../../app.md) › [Rails models `app/models`](../models.md) › Rails concerns `app/models/concerns`
 
-# folder `app/models/concerns`
+# Rails concerns `app/models/concerns`
 
-- Kind: folder
+- Kind: Rails concerns
 - Code: [`app/models/concerns/priceable.rb`](../../../../../../app/models/concerns/priceable.rb)
 
 ## What it does
@@ -33,7 +33,7 @@ None.
 ```mermaid
 flowchart TB
   ruby_app___Aroot__app__models__order_T2erb["Ruby file order.rb"]
-  ruby_app___Aroot__app__models__concerns["folder concerns"]:::this
+  ruby_app___Aroot__app__models__concerns["Rails concerns concerns"]:::this
   ruby_app___Aroot__app__models__order_T2erb -.-> ruby_app___Aroot__app__models__concerns
   classDef this stroke-width:3px
 ```
@@ -45,7 +45,7 @@ This part has 1 part inside, 1 related part outside and 1 relation.
 ```mermaid
 flowchart TB
   ruby_app___Aroot__app__models__order_T2erb["Ruby file order.rb"]:::outside
-  subgraph ruby_app___Aroot__app__models__concerns ["folder concerns"]
+  subgraph ruby_app___Aroot__app__models__concerns ["Rails concerns concerns"]
     ruby_app___Aroot__app__models__concerns__priceable_T2erb["Ruby file priceable.rb"]
   end
   ruby_app___Aroot__app__models__order_T2erb -.-> ruby_app___Aroot__app__models__concerns__priceable_T2erb

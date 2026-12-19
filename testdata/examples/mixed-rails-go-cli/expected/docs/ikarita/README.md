@@ -34,8 +34,8 @@ The description of a part is its doc comment in the code.
 
 - [Ruby file `app/models/application_record.rb`](ruby-app/@root/app/models/application_record~2erb.md) · [`app/models/application_record.rb`](../../app/models/application_record.rb)
 - [folder `app`](ruby-app/@root/app.md) · [`app/models/application_record.rb`](../../app/models/application_record.rb)
-- [folder `app/models`](ruby-app/@root/app/models.md) · [`app/models/application_record.rb`](../../app/models/application_record.rb)
-- [folder `app/models/concerns`](ruby-app/@root/app/models/concerns.md) · [`app/models/concerns/priceable.rb`](../../app/models/concerns/priceable.rb)
+- [Rails models `app/models`](ruby-app/@root/app/models.md) · [`app/models/application_record.rb`](../../app/models/application_record.rb)
+- [Rails concerns `app/models/concerns`](ruby-app/@root/app/models/concerns.md) · [`app/models/concerns/priceable.rb`](../../app/models/concerns/priceable.rb)
 - [folder `lib`](ruby-app/@root/lib.md) · [`lib/tax_table.rb`](../../lib/tax_table.rb)
 
 ## The top of the repository
@@ -45,7 +45,7 @@ The top of the repository has 2 parts and 0 relations.
 ```mermaid
 flowchart TB
   go_module__cli{{"Go module cli"}}
-  ruby_app___Aroot("Rails app shop · website")
+  ruby_app___Aroot("Rails app . · website")
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
@@ -53,4 +53,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [Go module `cli`](go-module/cli.md) · Package main is the command line of the shop. · uses 0, used by 0
-- [Rails app `shop`](ruby-app/@root.md) · website · The shop: orders, payments and receipts for small sellers. · uses 0, used by 0
+- [Rails app `.`](ruby-app/@root.md) · website · The shop: orders, payments and receipts for small sellers. · uses 0, used by 0

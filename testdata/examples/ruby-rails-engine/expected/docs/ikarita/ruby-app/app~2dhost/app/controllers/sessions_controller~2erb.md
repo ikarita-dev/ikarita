@@ -5,7 +5,7 @@ description: "Signs a person in with a magic link."
 x-ikarita-format: "1"
 ---
 
-[Map](../../../../README.md) › [Rails app `app-host`](../../../app~2dhost.md) › [folder `app-host/app`](../../app.md) › [folder `app-host/app/controllers`](../controllers.md) › Ruby file `app-host/app/controllers/sessions_controller.rb`
+[Map](../../../../README.md) › [Rails app `app-host`](../../../app~2dhost.md) › [folder `app-host/app`](../../app.md) › [Rails controllers `app-host/app/controllers`](../controllers.md) › Ruby file `app-host/app/controllers/sessions_controller.rb`
 
 # Ruby file `app-host/app/controllers/sessions_controller.rb`
 

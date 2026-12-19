@@ -7,7 +7,7 @@
       "role": "app",
       "form": "plain",
       "word": "Rails app",
-      "label": "host",
+      "label": "app-host",
       "parent": null,
       "outputs": [
         "website"
@@ -24,7 +24,12 @@
         },
         "manifestDescription": null
       },
-      "facts": [],
+      "facts": [
+        {
+          "name": "module",
+          "value": "Host"
+        }
+      ],
       "tags": [
         "rails"
       ],
@@ -281,7 +286,7 @@
       "kind": "ruby-folder",
       "role": "inside",
       "form": "plain",
-      "word": "folder",
+      "word": "Rails controllers",
       "label": "controllers",
       "parent": "ruby-folder:app-host/app",
       "outputs": [],
@@ -323,7 +328,7 @@
       "kind": "ruby-folder",
       "role": "inside",
       "form": "plain",
-      "word": "folder",
+      "word": "Rails controllers",
       "label": "controllers",
       "parent": "ruby-folder:gems/accounts/app",
       "outputs": [],

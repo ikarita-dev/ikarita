@@ -7,13 +7,18 @@
       "role": "app",
       "form": "plain",
       "word": "Rails app",
-      "label": "shop",
+      "label": ".",
       "parent": null,
       "outputs": [
         "website"
       ],
       "description": null,
-      "facts": [],
+      "facts": [
+        {
+          "name": "module",
+          "value": "Shop"
+        }
+      ],
       "tags": [
         "rails"
       ],
@@ -41,7 +46,12 @@
         "website"
       ],
       "description": null,
-      "facts": [],
+      "facts": [
+        {
+          "name": "module",
+          "value": "Other"
+        }
+      ],
       "tags": [
         "rails"
       ],
@@ -531,7 +541,7 @@
       "kind": "ruby-folder",
       "role": "inside",
       "form": "plain",
-      "word": "folder",
+      "word": "view helpers",
       "label": "helpers",
       "parent": "ruby-folder:app",
       "outputs": [],
@@ -552,7 +562,7 @@
       "kind": "ruby-folder",
       "role": "inside",
       "form": "plain",
-      "word": "folder",
+      "word": "Rails models",
       "label": "models",
       "parent": "ruby-folder:app",
       "outputs": [],
@@ -657,7 +667,7 @@
       "kind": "ruby-folder",
       "role": "inside",
       "form": "plain",
-      "word": "folder",
+      "word": "Rails models",
       "label": "models",
       "parent": "ruby-folder:other/app",
       "outputs": [],

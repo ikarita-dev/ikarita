@@ -7,7 +7,7 @@
       "role": "app",
       "form": "plain",
       "word": "Rails app",
-      "label": "notes",
+      "label": ".",
       "parent": null,
       "outputs": [
         "website"
@@ -24,7 +24,12 @@
         },
         "manifestDescription": null
       },
-      "facts": [],
+      "facts": [
+        {
+          "name": "module",
+          "value": "Notes"
+        }
+      ],
       "tags": [
         "rails"
       ],
@@ -478,7 +483,7 @@
       "kind": "ruby-folder",
       "role": "inside",
       "form": "plain",
-      "word": "folder",
+      "word": "Rails models",
       "label": "models",
       "parent": "ruby-folder:app",
       "outputs": [],

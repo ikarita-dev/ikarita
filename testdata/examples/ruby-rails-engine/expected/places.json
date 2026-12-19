@@ -70,42 +70,42 @@
     },
     {
       "open": "ruby-app:app-host",
-      "width": 394,
+      "width": 423,
       "height": 480,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 334,
+        "width": 362.8,
         "height": 192,
         "heightNow": 192
       },
       "head": {
         "x": 44,
         "y": 148,
-        "width": 200,
+        "width": 228.8,
         "height": 28,
-        "text": "Rails app host · 1 inside"
+        "text": "Rails app app-host · 1 inside"
       },
       "path": [
         {
           "name": null,
           "text": "ruby-rails-engine",
-          "x": 65.1,
+          "x": 63.9,
           "y": 30,
           "width": 156.6,
           "height": 34
         },
         {
           "name": "ruby-app:app-host",
-          "text": "host",
-          "x": 255.7,
+          "text": "app-host",
+          "x": 254.5,
           "y": 30,
-          "width": 73.2,
+          "width": 104.4,
           "height": 34
         }
       ],
-      "contains": "M292.3 64C292.3 95 144 95 144 126L144 142L144 148",
+      "contains": "M306.7 64C306.7 95 158.4 95 158.4 126L158.4 142L158.4 148",
       "boxes": [
         {
           "part": "ruby-folder:app-host/app",
@@ -113,7 +113,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 95,
+          "x": 109.4,
           "y": 202,
           "width": 204,
           "height": 96
@@ -124,7 +124,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 111,
+          "x": 125.4,
           "y": 396,
           "width": 172,
           "height": 54
@@ -135,9 +135,9 @@
           "from": "ruby-folder:app-host/app",
           "to": "ruby-app:gems/accounts",
           "removed": false,
-          "path": "M197 298L197 318L197 334L197 389",
+          "path": "M211.4 298L211.4 318L211.4 334L211.4 389",
           "arrow": {
-            "x": 197,
+            "x": 211.4,
             "y": 396,
             "direction": "down"
           }
@@ -233,18 +233,18 @@
     },
     {
       "open": "ruby-folder:app-host/app",
-      "width": 429,
+      "width": 443,
       "height": 480,
       "rowCount": 4,
       "frame": {
-        "x": 61.7,
+        "x": 68.9,
         "y": 134,
         "width": 305.2,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 75.7,
+        "x": 82.9,
         "y": 148,
         "width": 171.2,
         "height": 28,
@@ -261,22 +261,22 @@
         },
         {
           "name": "ruby-app:app-host",
-          "text": "host",
+          "text": "app-host",
           "x": 220.6,
           "y": 30,
-          "width": 72,
+          "width": 86.4,
           "height": 34
         },
         {
           "name": "ruby-folder:app-host/app",
           "text": "app",
-          "x": 326.6,
+          "x": 341,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M362.6 64C362.6 95 161.3 95 161.3 126L161.3 142L161.3 148",
+      "contains": "M377 64C377 95 168.5 95 168.5 126L168.5 142L168.5 148",
       "boxes": [
         {
           "part": "ruby-folder:app-host/app/controllers",
@@ -284,7 +284,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 112.3,
+          "x": 119.5,
           "y": 202,
           "width": 204,
           "height": 96
@@ -295,7 +295,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 128.3,
+          "x": 135.5,
           "y": 396,
           "width": 172,
           "height": 54
@@ -306,9 +306,9 @@
           "from": "ruby-folder:app-host/app/controllers",
           "to": "ruby-app:gems/accounts",
           "removed": false,
-          "path": "M214.3 298L214.3 318L214.3 334L214.3 389",
+          "path": "M221.5 298L221.5 318L221.5 334L221.5 389",
           "arrow": {
-            "x": 214.3,
+            "x": 221.5,
             "y": 396,
             "direction": "down"
           }
@@ -317,22 +317,22 @@
     },
     {
       "open": "ruby-folder:app-host/app/controllers",
-      "width": 591,
+      "width": 605,
       "height": 480,
       "rowCount": 4,
       "frame": {
-        "x": 113.8,
+        "x": 81.4,
         "y": 134,
-        "width": 362.8,
+        "width": 442,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 127.8,
+        "x": 95.4,
         "y": 148,
-        "width": 228.8,
+        "width": 308,
         "height": 28,
-        "text": "folder controllers · 1 inside"
+        "text": "Rails controllers controllers · 1 inside"
       },
       "path": [
         {
@@ -345,16 +345,16 @@
         },
         {
           "name": "ruby-app:app-host",
-          "text": "host",
+          "text": "app-host",
           "x": 220.6,
           "y": 30,
-          "width": 72,
+          "width": 86.4,
           "height": 34
         },
         {
           "name": "ruby-folder:app-host/app",
           "text": "app",
-          "x": 326.6,
+          "x": 341,
           "y": 30,
           "width": 72,
           "height": 34
@@ -362,13 +362,13 @@
         {
           "name": "ruby-folder:app-host/app/controllers",
           "text": "controllers",
-          "x": 432.6,
+          "x": 447,
           "y": 30,
           "width": 127.8,
           "height": 34
         }
       ],
-      "contains": "M496.5 64C496.5 95 242.2 95 242.2 126L242.2 142L242.2 148",
+      "contains": "M510.9 64C510.9 95 249.4 95 249.4 126L249.4 142L249.4 148",
       "boxes": [
         {
           "part": "ruby-file:app-host/app/controllers/sessions_controller.rb",
@@ -376,7 +376,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 193.2,
+          "x": 200.4,
           "y": 202,
           "width": 204,
           "height": 96
@@ -387,7 +387,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 209.2,
+          "x": 216.4,
           "y": 396,
           "width": 172,
           "height": 54
@@ -398,9 +398,9 @@
           "from": "ruby-file:app-host/app/controllers/sessions_controller.rb",
           "to": "ruby-app:gems/accounts",
           "removed": false,
-          "path": "M295.2 298L295.2 318L295.2 334L295.2 389",
+          "path": "M302.4 298L302.4 318L302.4 334L302.4 389",
           "arrow": {
-            "x": 295.2,
+            "x": 302.4,
             "y": 396,
             "direction": "down"
           }
@@ -519,18 +519,18 @@
       "height": 480,
       "rowCount": 4,
       "frame": {
-        "x": 121,
+        "x": 81.4,
         "y": 134,
-        "width": 362.8,
+        "width": 442,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 135,
+        "x": 95.4,
         "y": 148,
-        "width": 228.8,
+        "width": 308,
         "height": 28,
-        "text": "folder controllers · 1 inside"
+        "text": "Rails controllers controllers · 1 inside"
       },
       "path": [
         {

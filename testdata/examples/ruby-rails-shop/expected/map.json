@@ -2,34 +2,6 @@
   "format": 5,
   "parts": [
     {
-      "name": "js-app:.",
-      "kind": "js-app",
-      "role": "app",
-      "form": "plain",
-      "word": "Node.js program",
-      "label": "app",
-      "parent": null,
-      "outputs": [
-        "binary"
-      ],
-      "description": null,
-      "facts": [],
-      "tags": [
-        "@hotwired/stimulus"
-      ],
-      "entryPoints": [],
-      "pages": [],
-      "code": {
-        "path": "package.json",
-        "line": null
-      },
-      "span": null,
-      "files": [
-        "bin/rails",
-        "package.json"
-      ]
-    },
-    {
       "name": "js-file:app/javascript/controllers/cart_controller.js",
       "kind": "js-file",
       "role": "inside",
@@ -64,36 +36,13 @@
       ]
     },
     {
-      "name": "js-folder:app",
-      "kind": "js-folder",
-      "role": "inside",
-      "form": "plain",
-      "word": "folder",
-      "label": "app",
-      "parent": "js-app:.",
-      "outputs": [],
-      "description": null,
-      "facts": [],
-      "tags": [],
-      "entryPoints": [],
-      "pages": [],
-      "code": {
-        "path": "app/javascript/controllers/cart_controller.js",
-        "line": null
-      },
-      "span": null,
-      "files": [
-        "app/views/orders/show.html.erb"
-      ]
-    },
-    {
       "name": "js-folder:app/javascript",
       "kind": "js-folder",
       "role": "inside",
       "form": "plain",
-      "word": "folder",
+      "word": "browser code",
       "label": "javascript",
-      "parent": "js-folder:app",
+      "parent": "ruby-folder:app",
       "outputs": [],
       "description": null,
       "facts": [],
@@ -134,7 +83,7 @@
       "role": "app",
       "form": "plain",
       "word": "Rails app",
-      "label": "shop",
+      "label": ".",
       "parent": null,
       "outputs": [
         "website"
@@ -151,8 +100,14 @@
         },
         "manifestDescription": null
       },
-      "facts": [],
+      "facts": [
+        {
+          "name": "module",
+          "value": "Shop"
+        }
+      ],
       "tags": [
+        "@hotwired/stimulus",
         "jsbundling-rails",
         "pg",
         "rails",
@@ -169,10 +124,12 @@
       "span": null,
       "files": [
         "Gemfile",
+        "bin/rails",
         "config.ru",
         "config/application.rb",
         "config/database.yml",
-        "config/initializers/stripe.rb"
+        "config/initializers/stripe.rb",
+        "package.json"
       ]
     },
     {
@@ -230,7 +187,12 @@
         },
         "manifestDescription": null
       },
-      "facts": [],
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationController"
+        }
+      ],
       "tags": [],
       "entryPoints": [],
       "pages": [],
@@ -287,7 +249,12 @@
         },
         "manifestDescription": null
       },
-      "facts": [],
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationJob"
+        }
+      ],
       "tags": [],
       "entryPoints": [],
       "pages": [],
@@ -367,7 +334,12 @@
       "parent": "ruby-folder:app/models",
       "outputs": [],
       "description": null,
-      "facts": [],
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationRecord"
+        }
+      ],
       "tags": [],
       "entryPoints": [],
       "pages": [],
@@ -401,7 +373,12 @@
         },
         "manifestDescription": null
       },
-      "facts": [],
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationRecord"
+        }
+      ],
       "tags": [],
       "entryPoints": [],
       "pages": [],
@@ -501,14 +478,16 @@
         "line": null
       },
       "span": null,
-      "files": []
+      "files": [
+        "app/views/orders/show.html.erb"
+      ]
     },
     {
       "name": "ruby-folder:app/controllers",
       "kind": "ruby-folder",
       "role": "inside",
       "form": "plain",
-      "word": "folder",
+      "word": "Rails controllers",
       "label": "controllers",
       "parent": "ruby-folder:app",
       "outputs": [],
@@ -529,7 +508,7 @@
       "kind": "ruby-folder",
       "role": "inside",
       "form": "plain",
-      "word": "folder",
+      "word": "Rails jobs",
       "label": "jobs",
       "parent": "ruby-folder:app",
       "outputs": [],
@@ -550,7 +529,7 @@
       "kind": "ruby-folder",
       "role": "inside",
       "form": "plain",
-      "word": "folder",
+      "word": "Rails models",
       "label": "models",
       "parent": "ruby-folder:app",
       "outputs": [],
@@ -571,7 +550,7 @@
       "kind": "ruby-folder",
       "role": "inside",
       "form": "plain",
-      "word": "folder",
+      "word": "Rails concerns",
       "label": "concerns",
       "parent": "ruby-folder:app/models",
       "outputs": [],
@@ -656,21 +635,6 @@
   "relations": [
     {
       "from": "ruby-file:app/controllers/orders_controller.rb",
-      "to": "ruby-file:app/controllers/application_controller.rb",
-      "exact": false,
-      "found": [
-        {
-          "fact": "constant",
-          "place": {
-            "path": "app/controllers/orders_controller.rb",
-            "line": 2
-          },
-          "name": "ApplicationController"
-        }
-      ]
-    },
-    {
-      "from": "ruby-file:app/controllers/orders_controller.rb",
       "to": "ruby-file:app/jobs/receipt_job.rb",
       "exact": false,
       "found": [
@@ -711,51 +675,6 @@
             "line": 8
           },
           "name": "Billing::Refund"
-        }
-      ]
-    },
-    {
-      "from": "ruby-file:app/jobs/receipt_job.rb",
-      "to": "ruby-file:app/jobs/application_job.rb",
-      "exact": false,
-      "found": [
-        {
-          "fact": "constant",
-          "place": {
-            "path": "app/jobs/receipt_job.rb",
-            "line": 2
-          },
-          "name": "ApplicationJob"
-        }
-      ]
-    },
-    {
-      "from": "ruby-file:app/models/customer.rb",
-      "to": "ruby-file:app/models/application_record.rb",
-      "exact": false,
-      "found": [
-        {
-          "fact": "constant",
-          "place": {
-            "path": "app/models/customer.rb",
-            "line": 1
-          },
-          "name": "ApplicationRecord"
-        }
-      ]
-    },
-    {
-      "from": "ruby-file:app/models/order.rb",
-      "to": "ruby-file:app/models/application_record.rb",
-      "exact": false,
-      "found": [
-        {
-          "fact": "constant",
-          "place": {
-            "path": "app/models/order.rb",
-            "line": 4
-          },
-          "name": "ApplicationRecord"
         }
       ]
     },

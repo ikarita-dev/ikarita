@@ -30,9 +30,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 The description of a part is its doc comment in the code.
 
 - [folder `app-host/app`](ruby-app/app~2dhost/app.md) · [`app-host/app/controllers/sessions_controller.rb`](../../app-host/app/controllers/sessions_controller.rb)
-- [folder `app-host/app/controllers`](ruby-app/app~2dhost/app/controllers.md) · [`app-host/app/controllers/sessions_controller.rb`](../../app-host/app/controllers/sessions_controller.rb)
+- [Rails controllers `app-host/app/controllers`](ruby-app/app~2dhost/app/controllers.md) · [`app-host/app/controllers/sessions_controller.rb`](../../app-host/app/controllers/sessions_controller.rb)
 - [folder `gems/accounts/app`](ruby-app/gems-accounts/app.md) · [`gems/accounts/app/controllers/accounts/sessions_controller.rb`](../../gems/accounts/app/controllers/accounts/sessions_controller.rb)
-- [folder `gems/accounts/app/controllers`](ruby-app/gems-accounts/app/controllers.md) · [`gems/accounts/app/controllers/accounts/sessions_controller.rb`](../../gems/accounts/app/controllers/accounts/sessions_controller.rb)
+- [Rails controllers `gems/accounts/app/controllers`](ruby-app/gems-accounts/app/controllers.md) · [`gems/accounts/app/controllers/accounts/sessions_controller.rb`](../../gems/accounts/app/controllers/accounts/sessions_controller.rb)
 - [folder `gems/accounts/app/controllers/accounts`](ruby-app/gems-accounts/app/controllers/accounts.md) · [`gems/accounts/app/controllers/accounts/sessions_controller.rb`](../../gems/accounts/app/controllers/accounts/sessions_controller.rb)
 - [folder `gems/accounts/app/services`](ruby-app/gems-accounts/app/services.md) · [`gems/accounts/app/services/accounts/magic_link.rb`](../../gems/accounts/app/services/accounts/magic_link.rb)
 - [folder `gems/accounts/app/services/accounts`](ruby-app/gems-accounts/app/services/accounts.md) · [`gems/accounts/app/services/accounts/magic_link.rb`](../../gems/accounts/app/services/accounts/magic_link.rb)

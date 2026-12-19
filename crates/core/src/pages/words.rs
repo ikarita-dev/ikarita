@@ -124,7 +124,7 @@ pub(crate) fn relation_fact_word(fact: FactKind, name: Option<&str>) -> String {
     }
 }
 
-/// The word of a fact of a part that is not code (21d, "Facts").
+/// The word of a fact of a part (21d, "Facts"; D424, D426).
 pub(crate) const fn store_fact_word(name: FactName) -> &'static str {
     match name {
         FactName::Binding => "Binding",
@@ -148,6 +148,8 @@ pub(crate) const fn store_fact_word(name: FactName) -> &'static str {
         FactName::Consumer => "Consumer",
         FactName::Worker => "Worker",
         FactName::WranglerFile => "Wrangler file",
+        FactName::BaseClass => "Base class",
+        FactName::Module => "Module",
     }
 }
 

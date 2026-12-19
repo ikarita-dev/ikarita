@@ -5,7 +5,7 @@ description: "The sign-in pages of the engine."
 x-ikarita-format: "1"
 ---
 
-[Map](../../../../../README.md) › [Rails engine `gems/accounts`](../../../../gems-accounts.md) › [folder `gems/accounts/app`](../../../app.md) › [folder `gems/accounts/app/controllers`](../../controllers.md) › [folder `gems/accounts/app/controllers/accounts`](../accounts.md) › Ruby file `gems/accounts/app/controllers/accounts/sessions_controller.rb`
+[Map](../../../../../README.md) › [Rails engine `gems/accounts`](../../../../gems-accounts.md) › [folder `gems/accounts/app`](../../../app.md) › [Rails controllers `gems/accounts/app/controllers`](../../controllers.md) › [folder `gems/accounts/app/controllers/accounts`](../accounts.md) › Ruby file `gems/accounts/app/controllers/accounts/sessions_controller.rb`
 
 # Ruby file `gems/accounts/app/controllers/accounts/sessions_controller.rb`
 

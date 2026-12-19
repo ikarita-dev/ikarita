@@ -22,6 +22,7 @@ mod kinds;
 mod parse;
 mod parts;
 mod paths;
+mod rails;
 mod require;
 mod run;
 mod stack;

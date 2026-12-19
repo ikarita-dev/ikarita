@@ -1,6 +1,6 @@
 //! The whole reader on small repositories in memory.
 
-use ikarita_model::{FactKind, Facts, LeftOutReason, UsesTarget};
+use ikarita_model::{Fact, FactName, Facts, LeftOutReason, UsesTarget};
 
 use crate::child::RbFiles;
 
@@ -108,10 +108,15 @@ const SHOP: &[(&str, &str)] = &[
 fn a_rails_app_gives_its_folders_files_and_constant_lines() {
     let facts = read(SHOP);
     let app = part(&facts, "ruby-app:.");
+    assert_eq!((app.label.as_str(), app.word.as_str()), (".", "Rails app"));
     assert_eq!(
-        (app.label.as_str(), app.word.as_str()),
-        ("shop", "Rails app")
+        app.facts,
+        [Fact {
+            name: FactName::Module,
+            value: "Shop".to_owned()
+        }]
     );
+    assert_eq!(facts.hosts, std::slice::from_ref(&app.name));
     assert_eq!(app.tags, ["pg", "rails"]);
     assert_eq!(
         app.doc_comment.as_ref().map(|t| t.text.as_str()),
@@ -154,16 +159,34 @@ fn a_rails_app_gives_its_folders_files_and_constant_lines() {
     assert_eq!(
         relations(&facts),
         [
-            "orders_controller.rb -> application_controller.rb (constant)",
             "orders_controller.rb -> order.rb (constant)",
             "orders_controller.rb -> refund.rb (constant)",
-            "customer.rb -> application_record.rb (constant)",
-            "order.rb -> application_record.rb (constant)",
             "order.rb -> priceable.rb (constant)",
             "order.rb -> tax_table.rb (constant)",
             "refund.rb -> order.rb (constant)",
         ]
     );
+    // No line to the base classes of the app; the card says them (D424).
+    assert_eq!(
+        part(&facts, "ruby-file:app/models/order.rb").facts,
+        [Fact {
+            name: FactName::BaseClass,
+            value: "ApplicationRecord".to_owned()
+        }]
+    );
+    assert!(
+        part(&facts, "ruby-file:app/models/application_record.rb")
+            .facts
+            .is_empty()
+    );
+    // The words of the known folders of Rails (D425).
+    let word = |name: &str| part(&facts, name).word.clone();
+    assert_eq!(word("ruby-folder:app/models"), "Rails models");
+    assert_eq!(word("ruby-folder:app/models/concerns"), "Rails concerns");
+    assert_eq!(word("ruby-folder:app/controllers"), "Rails controllers");
+    assert_eq!(word("ruby-folder:app"), "folder");
+    assert_eq!(word("ruby-folder:app/services"), "folder");
+    assert_eq!(word("ruby-folder:lib"), "folder");
     let refund = facts
         .uses
         .iter()
@@ -251,96 +274,4 @@ fn a_gem_with_a_command_gives_exact_require_lines() {
     );
 }
 
-#[test]
-fn a_host_app_reaches_its_engine_gem() {
-    let facts = read(&[
-        (
-            "app-host/Gemfile",
-            "gem \"rails\"\ngem \"accounts\", path: \"../gems/accounts\"\n",
-        ),
-        (
-            "app-host/config/application.rb",
-            "module Host\n  class Application < Rails::Application\n  end\nend\n",
-        ),
-        (
-            "app-host/app/controllers/home_controller.rb",
-            "class HomeController\n  def x = Accounts::MagicLink.new\nend\n",
-        ),
-        (
-            "gems/accounts/accounts.gemspec",
-            "Gem::Specification.new do |s|\n  s.name = \"accounts\"\nend\n",
-        ),
-        ("gems/accounts/lib/accounts.rb", "module Accounts\nend\n"),
-        (
-            "gems/accounts/lib/accounts/engine.rb",
-            "module Accounts\n  class Engine < ::Rails::Engine\n  end\nend\n",
-        ),
-        (
-            "gems/accounts/app/services/accounts/magic_link.rb",
-            "module Accounts\n  class MagicLink\n  end\nend\n",
-        ),
-        (
-            "gems/accounts/lib/generators/accounts/install/templates/initializer.rb",
-            "x = 1\n",
-        ),
-    ]);
-    assert_eq!(part(&facts, "ruby-app:gems/accounts").word, "Rails engine");
-    assert_eq!(part(&facts, "ruby-app:app-host").word, "Rails app");
-    let found = relations(&facts);
-    assert!(
-        found.contains(&"app-host -> accounts (package-dependency)".to_owned()),
-        "{found:?}"
-    );
-    assert!(found.contains(&"home_controller.rb -> magic_link.rb (constant)".to_owned()));
-    assert_eq!(
-        part(&facts, "ruby-app:gems/accounts").left_out,
-        [(LeftOutReason::Generated, 1)]
-    );
-    let dependency = facts
-        .uses
-        .iter()
-        .find(|u| u.fact == FactKind::PackageDependency)
-        .expect("one");
-    assert_eq!(dependency.place.line, Some(2));
-}
-
-#[test]
-fn a_sinatra_app_and_loose_files() {
-    let facts = read(&[
-        (
-            "api/config.ru",
-            "# The public API of the price list.\n\nrequire_relative \"app\"\nrun PriceApi\n",
-        ),
-        (
-            "api/app.rb",
-            "require \"prices\"\nclass PriceApi < Sinatra::Base\nend\n",
-        ),
-        ("api/lib/prices.rb", "module Prices\nend\n"),
-        ("api/Gemfile", "gem \"sinatra\"\n"),
-        ("scripts/release.rb", "puts 1\n"),
-        ("tools/a/backup.rb", "puts 1\n"),
-        ("tools/b.rb", "puts 1\n"),
-        ("Formula/tool.rb", "class Tool < Formula\nend\n"),
-        ("site/Gemfile", "gem \"jekyll\"\n"),
-    ]);
-    let app = part(&facts, "ruby-app:api");
-    assert_eq!(app.word, "Sinatra app");
-    assert_eq!(
-        app.doc_comment.as_ref().map(|t| t.text.as_str()),
-        Some("The public API of the price list.")
-    );
-    assert!(
-        !facts
-            .parts
-            .iter()
-            .any(|p| p.name.as_str() == "ruby-app:site")
-    );
-    assert_eq!(relations(&facts), ["app.rb -> prices.rb (import)"]);
-    let loose: Vec<&str> = facts
-        .not_looked_for
-        .iter()
-        .filter(|e| e.text == crate::entries::LOOSE)
-        .filter_map(|e| e.place.as_ref().map(|p| p.path.as_str()))
-        .collect();
-    assert_eq!(loose, ["scripts/release.rb", "tools/a/backup.rb"]);
-}
+mod apps;

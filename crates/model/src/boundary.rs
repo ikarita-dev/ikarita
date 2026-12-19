@@ -86,6 +86,13 @@ pub struct Facts {
     pub routes: Vec<RouteFact>,
     /// The addresses of the variables of a Wrangler file (22a).
     pub var_addresses: Vec<VarAddressFact>,
+    /// The Apps that only build the code of an App of another reader, for
+    /// example the browser code of a Rails app (27a, D423): the core puts
+    /// their parts inside that App.
+    pub joins: Vec<StableName>,
+    /// The Apps that take the Apps of `joins` of the other readers at or
+    /// below their folder (27a, D423).
+    pub hosts: Vec<StableName>,
 }
 
 /// One fact `served-folder` (19d): a "uses" with two paths in place of
@@ -253,6 +260,8 @@ impl Facts {
         sort_unique(&mut self.path_calls);
         sort_unique(&mut self.routes);
         sort_unique(&mut self.var_addresses);
+        sort_unique(&mut self.joins);
+        sort_unique(&mut self.hosts);
     }
 
     /// Checks that each stable name is unique (02d).

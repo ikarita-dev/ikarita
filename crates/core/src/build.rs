@@ -1,5 +1,5 @@
 //! The map data of one tree from the facts of the readers (07a): the
-//! check, the join (07e), the join of the jobs (21c), the address join
+//! check, the join of the hosted Apps (D423), the join (07e), the join of the jobs (21c), the address join
 //! (22a), the path join (22c), the catalog join (21a), the merge, the descriptions, the files and their hashes, what
 //! the map did not look for, and the final sort.
 
@@ -14,6 +14,7 @@ use crate::content::{PartContent, contents};
 use crate::describe::description;
 use crate::error::CoreError;
 use crate::files::owned_files;
+use crate::hosted::join_hosted;
 use crate::join::joined_uses;
 use crate::merge::merge;
 use crate::not_looked_for::not_looked_for;
@@ -52,6 +53,8 @@ pub fn build_map(
         facts.facts.sort();
     }
     check_facts(tree, &all)?;
+    // The Apps that only build the code of another App go into it (D423).
+    join_hosted(&mut all);
     let (mut uses, mut joined) = joined_uses(&all, &tree.files);
     let (served, entries, servers) = served_uses(&all, &tree.files);
     uses.extend(served);

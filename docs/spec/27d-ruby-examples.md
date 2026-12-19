@@ -4,7 +4,7 @@ title: "ikarita spec 27d — the Ruby reader: examples, tests, data, order of wo
 description: "The made-up example repositories of release A of the Ruby reader (a Rails app, a plain gem, a Rails engine in the same repository, a Sinatra app, loose scripts and a Homebrew formula, a Go command line beside a Rails app, descriptions, constants, errors, services), the tests of the same kinds as the other readers, the change of the map data and of the committed map, the order of work, the size and the speed goal. The fourth of five files on the Ruby reader."
 tags: [ikarita, spec, ruby, issue-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T11:55:40+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T13:28:42+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-19T12:58:00+09:00" }
 ---
 
@@ -45,21 +45,26 @@ Files:
   `Aws::S3::Client.new`);
 - `lib/tax_table.rb` (`require "json"`; used by `order.rb`);
 - `app/javascript/controllers/cart_controller.js`, `package.json`
-  (`"name": "app"`, `@hotwired/stimulus`, devDeps `esbuild`);
+  (`"name": "app"`, a script `esbuild app/javascript/*.* …`,
+  `@hotwired/stimulus`, devDeps `esbuild`): no App of its own, its parts
+  are in the Rails app (D423);
 - `app/views/orders/show.html.erb`, `lib/tasks/orders.rake`,
   `db/migrate/20260101000000_create_orders.rb`, `db/schema.rb` (`# This
   file is auto-generated …`), `test/models/order_test.rb`, `bin/rails`,
   `HomebrewFormula/shop.rb`.
 
-Expected: `ruby-app:.` with the label `shop`, the word `Rails app`, the
+Expected: `ruby-app:.` with the label `.` (the page shows the name of the
+repository, D427) and the fact `module` `Shop`, the word `Rails app`, the
 output `website`, tags `pg`, `rails`, `sidekiq`, `stimulus-rails`,
 `turbo-rails`, `jsbundling-rails`, and the description of
 `config/application.rb`; the folders `app`, `app/models`,
 `app/models/concerns`, `app/controllers`, `app/services`,
 `app/services/billing`, `app/jobs`, `lib` and the 9 file parts; the
 dashed `constant` lines `orders_controller.rb` → `order.rb`,
-`refund.rb`, `receipt_job.rb`; `order.rb` → `application_record.rb`,
-`priceable.rb`, `tax_table.rb`; `refund.rb` → `order.rb`; none from
+`refund.rb`, `receipt_job.rb`; `order.rb` → `priceable.rb`,
+`tax_table.rb`; none to a base class of the app, but the fact
+`base-class` on `order.rb`, `customer.rb`, `orders_controller.rb` and
+`receipt_job.rb` (D424); `refund.rb` → `order.rb`; none from
 `belongs_to` (release B); the services Stripe (declared from the App,
 used from `refund.rb`), S3 storage (used from `receipt_job.rb`), Redis
 (declared `sidekiq`), the database PostgreSQL (declared `pg`; used from
@@ -111,6 +116,33 @@ list.` · (empty) · `require_relative "app"` · `run PriceApi`), `app.rb`
 counted; one entry `Ruby files outside a Gemfile, a gemspec and a Rack
 app` for `scripts/` and one for `tools/`; `Ruby` is not in `Languages
 that the map cannot read`.
+
+**ruby-rails-esbuild** (D423). A Rails app in the root folder with
+`package.json` (`"name": "app"`; scripts `esbuild app/javascript/*.* …`,
+`bin/rails tailwindcss:build`, `node --test …`; `@hotwired/stimulus`,
+`@twilio/voice-sdk`), `app/javascript/application.js` and
+`app/javascript/controllers/phone_controller.js` (imports
+`@twilio/voice-sdk`), a model and a controller. Expected: one App
+`ruby-app:.`; no `js-app`; `js-folder:app/javascript` with the word
+`browser code` inside `ruby-folder:app`; the tag `@hotwired/stimulus` and
+`package.json` on the Rails app; the line `package` from the Rails app and
+from `phone_controller.js` to Twilio; the words `Rails models` and
+`Rails controllers`.
+
+**ruby-rails-node-program** (D423). A Rails app with
+`config/importmap.rb` and `app/javascript/`, beside a `package.json`
+`trip-planner-agent` with the script `node agent/server.js` and
+`@ai-sdk/openai`. Expected: the JavaScript App `trip-planner-agent` with
+the folder `agent` and its line to OpenAI; `app/javascript` with the word
+`browser code` inside the Rails app.
+
+**ruby-rails-importmap** (D423, D424). A Rails app with
+`config/importmap.rb` and `app/javascript/` and no `package.json`, and
+`app/channels/` with `ApplicationCable::Connection`,
+`ApplicationCable::Channel` and `NotesChannel < ApplicationCable::Channel`.
+Expected: `app/javascript` with the word `browser code` inside the Rails
+app; no line from `notes_channel.rb` to `channel.rb`, and the fact
+`base-class` `ApplicationCable::Channel` on it; the word `Rails channels`.
 
 **mixed-rails-go-cli.** `ruby-rails-shop` in small, plus `cli/go.mod`
 and `cli/main.go`. Expected: `ruby-app:.` and the Go module `cli` both on

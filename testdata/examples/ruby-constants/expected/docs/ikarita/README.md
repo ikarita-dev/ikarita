@@ -29,7 +29,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 The description of a part is its doc comment in the code.
 
-- [Rails app `shop`](ruby-app/@root.md) · [`config/application.rb`](../../config/application.rb)
+- [Rails app `.`](ruby-app/@root.md) · [`config/application.rb`](../../config/application.rb)
 - [Rails app `other`](ruby-app/other.md) · [`other/config/application.rb`](../../other/config/application.rb)
 - [Ruby file `app/models/both.rb`](ruby-app/@root/app/models/both~2erb.md) · [`app/models/both.rb`](../../app/models/both.rb)
 - [Ruby file `app/models/child.rb`](ruby-app/@root/app/models/child~2erb.md) · [`app/models/child.rb`](../../app/models/child.rb)
@@ -50,13 +50,13 @@ The description of a part is its doc comment in the code.
 - [Ruby file `other/app/models/account.rb`](ruby-app/other/app/models/account~2erb.md) · [`other/app/models/account.rb`](../../other/app/models/account.rb)
 - [Ruby file `other/app/models/user.rb`](ruby-app/other/app/models/user~2erb.md) · [`other/app/models/user.rb`](../../other/app/models/user.rb)
 - [folder `app`](ruby-app/@root/app.md) · [`app/helpers/application_helper.rb`](../../app/helpers/application_helper.rb)
-- [folder `app/helpers`](ruby-app/@root/app/helpers.md) · [`app/helpers/application_helper.rb`](../../app/helpers/application_helper.rb)
-- [folder `app/models`](ruby-app/@root/app/models.md) · [`app/models/both.rb`](../../app/models/both.rb)
+- [view helpers `app/helpers`](ruby-app/@root/app/helpers.md) · [`app/helpers/application_helper.rb`](../../app/helpers/application_helper.rb)
+- [Rails models `app/models`](ruby-app/@root/app/models.md) · [`app/models/both.rb`](../../app/models/both.rb)
 - [folder `app/services`](ruby-app/@root/app/services.md) · [`app/services/admin/a.rb`](../../app/services/admin/a.rb)
 - [folder `app/services/admin`](ruby-app/@root/app/services/admin.md) · [`app/services/admin/a.rb`](../../app/services/admin/a.rb)
 - [folder `app/services/billing`](ruby-app/@root/app/services/billing.md) · [`app/services/billing/caller.rb`](../../app/services/billing/caller.rb)
 - [folder `other/app`](ruby-app/other/app.md) · [`other/app/models/account.rb`](../../other/app/models/account.rb)
-- [folder `other/app/models`](ruby-app/other/app/models.md) · [`other/app/models/account.rb`](../../other/app/models/account.rb)
+- [Rails models `other/app/models`](ruby-app/other/app/models.md) · [`other/app/models/account.rb`](../../other/app/models/account.rb)
 
 ## The top of the repository
 
@@ -64,7 +64,7 @@ The top of the repository has 2 parts and 0 relations.
 
 ```mermaid
 flowchart TB
-  ruby_app___Aroot("Rails app shop · website")
+  ruby_app___Aroot("Rails app . · website")
   ruby_app__other("Rails app other · website")
 ```
 
@@ -72,5 +72,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [Rails app `shop`](ruby-app/@root.md) · website · No description in the code. · uses 0, used by 0
+- [Rails app `.`](ruby-app/@root.md) · website · No description in the code. · uses 0, used by 0
 - [Rails app `other`](ruby-app/other.md) · website · No description in the code. · uses 0, used by 0

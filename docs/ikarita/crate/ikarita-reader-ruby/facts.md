@@ -24,16 +24,17 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/facts.rs:7`](../../../../crates/reader-ruby/src/facts.rs#L7)
-- [module `ikarita-reader-ruby::child`](child.md) · approximate · `use` line · [`crates/reader-ruby/src/facts.rs:9`](../../../../crates/reader-ruby/src/facts.rs#L9)
-- [module `ikarita-reader-ruby::entries`](entries.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/facts.rs:10`](../../../../crates/reader-ruby/src/facts.rs#L10)
-- [module `ikarita-reader-ruby::index`](~69ndex.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/facts.rs:11`](../../../../crates/reader-ruby/src/facts.rs#L11)
-- [module `ikarita-reader-ruby::keep`](keep.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/facts.rs:12`](../../../../crates/reader-ruby/src/facts.rs#L12)
-- [module `ikarita-reader-ruby::kinds`](kinds.md) · approximate · `use` line · [`crates/reader-ruby/src/facts.rs:13`](../../../../crates/reader-ruby/src/facts.rs#L13)
-- [module `ikarita-reader-ruby::parts`](parts.md) · approximate · `use` line · [`crates/reader-ruby/src/facts.rs:14`](../../../../crates/reader-ruby/src/facts.rs#L14)
-- [module `ikarita-reader-ruby::paths`](paths.md) · approximate · `use` line · [`crates/reader-ruby/src/facts.rs:15`](../../../../crates/reader-ruby/src/facts.rs#L15)
-- [module `ikarita-reader-ruby::run`](run.md) · approximate · `use` line · [`crates/reader-ruby/src/facts.rs:16`](../../../../crates/reader-ruby/src/facts.rs#L16)
-- [module `ikarita-reader-ruby::word`](word.md) · approximate · `use` line · [`crates/reader-ruby/src/facts.rs:17`](../../../../crates/reader-ruby/src/facts.rs#L17)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/facts.rs:8`](../../../../crates/reader-ruby/src/facts.rs#L8)
+- [module `ikarita-reader-ruby::child`](child.md) · approximate · `use` line · [`crates/reader-ruby/src/facts.rs:11`](../../../../crates/reader-ruby/src/facts.rs#L11)
+- [module `ikarita-reader-ruby::entries`](entries.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/facts.rs:12`](../../../../crates/reader-ruby/src/facts.rs#L12)
+- [module `ikarita-reader-ruby::index`](~69ndex.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/facts.rs:13`](../../../../crates/reader-ruby/src/facts.rs#L13)
+- [module `ikarita-reader-ruby::keep`](keep.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/facts.rs:14`](../../../../crates/reader-ruby/src/facts.rs#L14)
+- [module `ikarita-reader-ruby::kinds`](kinds.md) · approximate · `use` line · [`crates/reader-ruby/src/facts.rs:15`](../../../../crates/reader-ruby/src/facts.rs#L15)
+- [module `ikarita-reader-ruby::parts`](parts.md) · approximate · `use` line · [`crates/reader-ruby/src/facts.rs:16`](../../../../crates/reader-ruby/src/facts.rs#L16)
+- [module `ikarita-reader-ruby::paths`](paths.md) · approximate · `use` line · [`crates/reader-ruby/src/facts.rs:17`](../../../../crates/reader-ruby/src/facts.rs#L17)
+- [module `ikarita-reader-ruby::rails`](rails.md) · approximate · `use` line · [`crates/reader-ruby/src/facts.rs:18`](../../../../crates/reader-ruby/src/facts.rs#L18)
+- [module `ikarita-reader-ruby::run`](run.md) · approximate · `use` line · [`crates/reader-ruby/src/facts.rs:19`](../../../../crates/reader-ruby/src/facts.rs#L19)
+- [module `ikarita-reader-ruby::word`](word.md) · approximate · `use` line · [`crates/reader-ruby/src/facts.rs:20`](../../../../crates/reader-ruby/src/facts.rs#L20)
 
 Indirect: 7 more parts, through the parts above.
 

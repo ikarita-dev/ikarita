@@ -4,7 +4,7 @@ title: "ikarita spec 27a — the Ruby reader: files, Apps, words, parser and lim
 description: "How the Ruby reader of issue 8 finds its files and its Apps (a gem, a Rails app, a Rails engine, a Rack app, a Ruby program), gives their word, outputs and tags, which files it reads as data (Gemfile, gemspec, config/application.rb, config.ru, config/database.yml), its parser tree-sitter-ruby, its limits, its speed and its entries. The first of five files on the Ruby reader; accepted by the owner on 2026-12-19."
 tags: [ikarita, spec, ruby, issue-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T11:55:40+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T13:27:53+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-19T12:58:00+09:00" }
 ---
 
@@ -87,20 +87,43 @@ folder; a folder has at most one Ruby App. A code file belongs to the
 Ruby App with the deepest App folder that contains it. A `.rb` file is
 never part of a crate, a Go module or a JavaScript App.
 
-**Another reader in the same folder** (D422). A Rails app often has a
-`package.json` in its root for `app/javascript`, and a command line in
-Go in `cli/`. Each reader keeps its own App, as for a crate and a package
-in one folder (D234, `mixed-same-folder`): the Rails app and the
-JavaScript App are two boxes on level 1; `cli/` is a Go module beside
-them. Open point 2 asks the owner whether the JavaScript of a Rails app
-should be one box with it.
+**One box for a Rails app** (D423; it changes D422 for Rails). All that
+is in the folder of a Rails app or a Rails engine is inside its box, also
+`app/javascript`. The JavaScript reader still reads those files, but two
+of its Apps only build the code of the Rails app:
+
+- a `package.json` whose scripts only build and test, for example
+  `esbuild app/javascript/*.*`, `tailwindcss …` or
+  `bin/rails tailwindcss:build`, with no `main`, `module`, `browser`,
+  `exports` or `bin`, no framework, no `index.html`, no Wrangler file and
+  no other package that names it;
+- the folder `app/javascript` of a folder with `config/importmap.rb`, with
+  no package. It is one folder with the word `browser code`.
+
+The reader gives the Rails apps and engines in the list `hosts` of its
+facts, and the JavaScript reader gives these two Apps in the list `joins`.
+The core puts each App of `joins` into the App of `hosts` of another
+reader with the deepest folder at or above its folder. A folder of it
+with the folder of a part of the Rails app becomes that part (the folder
+`app`). Its other parts move under the part that took their parent. Its
+files, its tags, its entry points and its pages go to the Rails app, and
+so do its npm packages: `@twilio/voice-sdk` gives the Rails app its line
+to Twilio. The folder `app/javascript` has the word `browser code`.
+
+A `package.json` with a script that starts its own program, for example
+`node agent/server.js`, stays its own App beside the Rails app, with its
+package name. The files of `app/javascript` of importmap are still in the
+Rails app. A Go module in `cli/` stays a box beside the Rails app (D234).
+Examples: `ruby-rails-esbuild`, `ruby-rails-node-program`,
+`ruby-rails-importmap` (27d).
 
 | Field | Value |
 | --- | --- |
 | kind | `ruby-app` |
 | role | `app` |
 | stable name | `ruby-app:<App folder>`, for example `ruby-app:.`, `ruby-app:gems/auth` |
-| label | the `name` of the gemspec; else the module of `config/application.rb` in snake case (`Shop` gives `shop`); else the App folder; `.` for the root folder, as in 19a. So a Rails app in the root folder is `shop`, not `.` |
+| label | the `name` of the gemspec; else the name of the App folder (`web/shop` gives `shop`); `.` for the root folder, as in 19a. The map data never holds the name of the repository (02a, "Sameness"), so the page shows the name of the repository for the label `.` of an App (D426, D427) |
+| `facts` | a Rails app: `module`, the module of `config/application.rb` as Ruby writes it (`Shop`), on its card (D426) |
 | parent | none |
 | `code` | the gemspec; else `config/application.rb`; else `config.ru`; else the `Gemfile`; line null |
 | `folder` | the App folder |
@@ -253,6 +276,8 @@ the Ruby version or on the case rule of the file system.
 | D400 | The release split |
 | D401 | The parser |
 | D402 | The Apps; The word, the outputs and the tags |
+| D423 | The Apps (one box for a Rails app) |
+| D426, D427 | The Apps (the label and the module) |
 | D406 | The Apps (loose files) |
 | D59, D204, D228, D229, D230 | Rules for the whole reader; The Apps; A file with an error |
 

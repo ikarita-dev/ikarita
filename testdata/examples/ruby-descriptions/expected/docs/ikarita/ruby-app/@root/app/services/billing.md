@@ -5,7 +5,7 @@ description: "The money of the notes: invoices and refunds."
 x-ikarita-format: "1"
 ---
 
-[Map](../../../../README.md) › [Rails app `notes`](../../../@root.md) › [folder `app`](../../app.md) › [folder `app/services`](../services.md) › folder `app/services/billing`
+[Map](../../../../README.md) › [Rails app `.`](../../../@root.md) › [folder `app`](../../app.md) › [folder `app/services`](../services.md) › folder `app/services/billing`
 
 # folder `app/services/billing`
 

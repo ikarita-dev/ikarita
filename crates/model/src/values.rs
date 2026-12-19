@@ -186,6 +186,12 @@ machine_values! {
         Variable = "variable",
         /// A variable with a prefix of a service or a database (21a).
         VariableByName = "variable-by-name",
+        /// The base class of a code file that the map gives no line to,
+        /// for example `ApplicationRecord` (27c, D424).
+        BaseClass = "base-class",
+        /// The module of a Rails app in its `config/application.rb` (27a,
+        /// D426).
+        Module = "module",
     }
 }
 

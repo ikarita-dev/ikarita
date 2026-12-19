@@ -1,0 +1,12 @@
+{
+  "name": "trip-planner-agent",
+  "private": true,
+  "description": "The planning assistant that runs beside the Rails app.",
+  "scripts": {
+    "agent:start": "node agent/server.js",
+    "agent:test": "node --test test/javascript/*.test.mjs"
+  },
+  "dependencies": {
+    "@ai-sdk/openai": "4.0.0"
+  }
+}

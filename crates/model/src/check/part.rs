@@ -7,7 +7,7 @@ use super::{MapProblem, check_place, containers, strictly_sorted};
 use crate::map::{Description, Part, Span, Text};
 use crate::path::is_relative_path;
 use crate::stable_name::StableName;
-use crate::values::{Form, Role};
+use crate::values::{FactName, Form, Role};
 
 pub(super) fn check_part(
     part: &Part,
@@ -65,9 +65,15 @@ pub(super) fn check_part(
     if let Some(description) = &part.description {
         check_description(part, description)?;
     }
+    // A code part has only the facts of its Ruby code: a base class and
+    // the module of a Rails app (D424, D426).
     ensure!(
-        !code || part.facts.is_empty(),
-        "{name}: a code part has facts"
+        !code
+            || part
+                .facts
+                .iter()
+                .all(|fact| matches!(fact.name, FactName::BaseClass | FactName::Module)),
+        "{name}: a code part has a fact other than base-class and module"
     );
     ensure!(
         strictly_sorted(&part.facts),

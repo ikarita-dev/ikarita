@@ -13,6 +13,7 @@ x-ikarita-format: "1"
 - Output: website
 - Code: [`app-host/config/application.rb`](../../../app-host/config/application.rb)
 - Tags: `rails`
+- Module: `Host`
 
 ## What it does
 

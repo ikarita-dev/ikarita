@@ -4,7 +4,9 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use ikarita_model::{FactKind, Facts, NotLookedFor, Place, ReaderError, UsesFact, UsesTarget};
+use ikarita_model::{
+    Fact, FactKind, FactName, Facts, NotLookedFor, Place, ReaderError, UsesFact, UsesTarget,
+};
 
 use crate::child::RbFiles;
 use crate::entries::{self, ANCESTORS, IN_CODE, NOT_HELD, OVER_FILES, UNREADABLE, entry};
@@ -13,6 +15,7 @@ use crate::keep::{Plan, by_folder};
 use crate::kinds::{RUBY_APP, RUBY_FILE};
 use crate::parts::{name, parts};
 use crate::paths::{folders_below, is_rb};
+use crate::rails::is_app_base;
 use crate::run::Run;
 use crate::word::{is_gem, is_rails};
 
@@ -86,6 +89,7 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<F
         own.push(index);
     }
     let mut constants = Lowest::new();
+    let mut bases: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
     let mut imports = Lowest::new();
     for (at, mine) in by_app.iter().enumerate() {
         let mut index = own[at].clone();
@@ -102,6 +106,20 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<F
                 if let Some(to) = index.resolve(&reference.name, nesting)
                     && kept.contains(to)
                 {
+                    // The base class of the app itself gets no line, only
+                    // a fact on the card (D424).
+                    let base = is_app_base(&reference.name)
+                        && file.decls.iter().any(|decl| {
+                            decl.line == reference.line
+                                && decl.superclass.as_deref() == Some(reference.name.as_str())
+                        });
+                    if base {
+                        bases
+                            .entry((*path).to_owned())
+                            .or_default()
+                            .insert(reference.name.clone());
+                        continue;
+                    }
                     add(
                         &mut constants,
                         path,
@@ -140,7 +158,26 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<F
             });
         }
     }
-    let parts = parts(repo, run, &by_app, &roots, files)?;
+    let mut parts = parts(repo, run, &by_app, &roots, files)?;
+    for part in &mut parts {
+        let found = part.own_files.first().and_then(|path| bases.get(path));
+        if part.kind.as_str() == RUBY_FILE.value
+            && let Some(names) = found
+        {
+            part.facts.extend(names.iter().map(|value| Fact {
+                name: FactName::BaseClass,
+                value: value.clone(),
+            }));
+        }
+    }
+    let hosts = run
+        .apps
+        .list
+        .iter()
+        .zip(&run.words)
+        .filter(|(_, words)| is_rails(words.word))
+        .map(|(app, _)| name(&RUBY_APP, &app.folder))
+        .collect::<Result<Vec<_>, _>>()?;
     list.extend(entries::loose(run.loose.iter()));
     list.extend(
         run.apps
@@ -191,6 +228,7 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<F
         uses: all,
         not_owned,
         not_looked_for: list,
+        hosts,
         ..Facts::default()
     };
     facts.sort();

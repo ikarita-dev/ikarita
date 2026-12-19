@@ -1,15 +1,15 @@
 ---
 type: Part
-title: "folder app/models"
+title: "Rails models app/models"
 description: "No description in the code."
 x-ikarita-format: "1"
 ---
 
-[Map](../../../README.md) › [Rails app `shop`](../../@root.md) › [folder `app`](../app.md) › folder `app/models`
+[Map](../../../README.md) › [Rails app `.`](../../@root.md) › [folder `app`](../app.md) › Rails models `app/models`
 
-# folder `app/models`
+# Rails models `app/models`
 
-- Kind: folder
+- Kind: Rails models
 - Code: [`app/models/both.rb`](../../../../../app/models/both.rb)
 
 ## What it does
@@ -32,7 +32,7 @@ None.
 
 ```mermaid
 flowchart TB
-  ruby_app___Aroot__app__models["folder models"]:::this
+  ruby_app___Aroot__app__models["Rails models models"]:::this
   ruby_app___Aroot__app__services["folder services"]
   ruby_app___Aroot__app__services -.-> ruby_app___Aroot__app__models
   classDef this stroke-width:3px
@@ -45,7 +45,7 @@ This part has 6 parts inside, 1 related part outside and 4 relations.
 ```mermaid
 flowchart TB
   ruby_app___Aroot__app__services["folder services"]:::outside
-  subgraph ruby_app___Aroot__app__models ["folder models"]
+  subgraph ruby_app___Aroot__app__models ["Rails models models"]
     ruby_app___Aroot__app__models__both_T2erb["Ruby file both.rb"]
     ruby_app___Aroot__app__models__child_T2erb["Ruby file child.rb"]
     ruby_app___Aroot__app__models__foo_Ubar_T2erb["Ruby file foo_bar.rb"]

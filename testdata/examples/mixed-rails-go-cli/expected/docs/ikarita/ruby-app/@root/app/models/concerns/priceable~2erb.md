@@ -5,7 +5,7 @@ description: "Gives a model a total from its lines."
 x-ikarita-format: "1"
 ---
 
-[Map](../../../../../README.md) › [Rails app `shop`](../../../../@root.md) › [folder `app`](../../../app.md) › [folder `app/models`](../../models.md) › [folder `app/models/concerns`](../concerns.md) › Ruby file `app/models/concerns/priceable.rb`
+[Map](../../../../../README.md) › [Rails app `.`](../../../../@root.md) › [folder `app`](../../../app.md) › [Rails models `app/models`](../../models.md) › [Rails concerns `app/models/concerns`](../concerns.md) › Ruby file `app/models/concerns/priceable.rb`
 
 # Ruby file `app/models/concerns/priceable.rb`
 

@@ -1,0 +1,64 @@
+---
+type: Part
+title: "Rails app ."
+description: "The phone desk: calls between the support team and the customers."
+x-ikarita-format: "1"
+---
+
+[Map](../README.md) › Rails app `.`
+
+# Rails app `.`
+
+- Kind: Rails app
+- Output: website
+- Code: [`config/application.rb`](../../../config/application.rb)
+- Tags: `@hotwired/stimulus`, `jsbundling-rails`, `rails`, `stimulus-rails`
+- Module: `PhoneDesk`
+
+## What it does
+
+> The phone desk: calls between the support team and the customers.
+
+Not on the map: 1 test, 1 configuration file.
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [SMS service `Twilio`](../outside-service/service-twilio.md) · exact · package `@twilio/voice-sdk`, and 1 relation of a part inside · [`package.json:11`](../../../package.json#L11)
+
+## Used by
+
+None.
+
+## Neighbours
+
+```mermaid
+flowchart TB
+  ruby_app___Aroot("Rails app . · website"):::this
+  outside_service__service_twilio[/"SMS service Twilio"/]
+  ruby_app___Aroot --> outside_service__service_twilio
+  classDef this stroke-width:3px
+```
+
+## Inside
+
+This part has 1 part inside, 1 related part outside and 1 relation.
+
+```mermaid
+flowchart TB
+  outside_service__service_twilio[/"SMS service Twilio"/]:::outside
+  subgraph ruby_app___Aroot ["Rails app . · website"]
+    ruby_app___Aroot__app["folder app"]
+  end
+  ruby_app___Aroot__app --> outside_service__service_twilio
+  classDef outside stroke-dasharray:4 3
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [folder `app`](@root/app.md) · No description in the code. · uses 1, used by 0

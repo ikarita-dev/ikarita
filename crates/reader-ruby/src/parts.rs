@@ -5,13 +5,12 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use ikarita_model::{
-    Folder, LeftOutReason, PartFact, PartKind, Place, ReaderError, StableName, Text,
+    Fact, FactName, Folder, LeftOutReason, PartFact, PartKind, Place, ReaderError, StableName, Text,
 };
 
 use crate::apps::{App, Source};
 use crate::child::{Kind, RbFiles, Read};
 use crate::describe::{self, entry_files, of_file};
-use crate::index::underscore;
 use crate::keep::Plan;
 use crate::kinds::{RUBY_APP, RUBY_FILE, RUBY_FOLDER};
 use crate::paths::{at_or_below, file_name, folder_of, folders_below, in_folder};
@@ -47,6 +46,7 @@ pub(crate) fn parts(
     let mut parts = Vec::new();
     for (at, app) in run.apps.list.iter().enumerate() {
         let app_name = name(&RUBY_APP, &app.folder)?;
+        let rails = crate::word::is_rails(run.words[at].word);
         let mine = &kept[at];
         let set: BTreeSet<&str> = mine.iter().copied().collect();
         let description = |path: &str, files: &RbFiles| -> Option<Text> {
@@ -83,6 +83,12 @@ pub(crate) fn parts(
             );
             part.parent = Some(parent_of(path));
             part.folder = Some(folder(path)?);
+            if let Some(word) = rails
+                .then(|| crate::rails::folder_word(&app.folder, path))
+                .flatten()
+            {
+                word.clone_into(&mut part.word);
+            }
             let namespace = format!("{path}.rb");
             if set.contains(namespace.as_str()) {
                 part.doc_comment = description(&namespace, files);
@@ -126,10 +132,12 @@ fn app_part(
     let app: &App = &run.apps.list[at];
     let spec = run.apps.gemspec(at);
     let module = app.application.as_ref().and_then(|a| a.module.as_deref());
+    // A gem has its name; another App the name of its folder. In the root
+    // folder that is `.`: the map data never holds the name of the
+    // repository (02a, "Sameness"), and the page shows it (D426, D427).
     let label = spec
         .and_then(|spec| spec.name.clone())
-        .or_else(|| module.map(|m| underscore(m.rsplit("::").next().unwrap_or(m))))
-        .unwrap_or_else(|| app.folder.clone());
+        .unwrap_or_else(|| file_name(&app.folder).to_owned());
     let code = app
         .gemspec
         .clone()
@@ -143,6 +151,13 @@ fn app_part(
     part.outputs.clone_from(&words.outputs);
     part.tags.clone_from(&words.tags);
     part.folder = Some(folder(&app.folder)?);
+    // The module of the app goes on its card (D426).
+    if let (Source::Rails, Some(module)) = (app.source, module) {
+        part.facts.push(Fact {
+            name: FactName::Module,
+            value: module.to_owned(),
+        });
+    }
     let config = in_folder(&app.folder, "config");
     let mut own: BTreeSet<String> = OWN
         .iter()

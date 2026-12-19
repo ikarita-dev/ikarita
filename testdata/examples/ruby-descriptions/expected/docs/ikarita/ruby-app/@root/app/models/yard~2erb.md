@@ -5,7 +5,7 @@ description: "Counts the words."
 x-ikarita-format: "1"
 ---
 
-[Map](../../../../README.md) › [Rails app `notes`](../../../@root.md) › [folder `app`](../../app.md) › [folder `app/models`](../models.md) › Ruby file `app/models/yard.rb`
+[Map](../../../../README.md) › [Rails app `.`](../../../@root.md) › [folder `app`](../../app.md) › [Rails models `app/models`](../models.md) › Ruby file `app/models/yard.rb`
 
 # Ruby file `app/models/yard.rb`
 

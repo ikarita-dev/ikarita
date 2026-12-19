@@ -5,7 +5,7 @@ description: "The helpers of the views."
 x-ikarita-format: "1"
 ---
 
-[Map](../../../../README.md) › [Rails app `shop`](../../../@root.md) › [folder `app`](../../app.md) › [folder `app/helpers`](../helpers.md) › Ruby file `app/helpers/application_helper.rb`
+[Map](../../../../README.md) › [Rails app `.`](../../../@root.md) › [folder `app`](../../app.md) › [view helpers `app/helpers`](../helpers.md) › Ruby file `app/helpers/application_helper.rb`
 
 # Ruby file `app/helpers/application_helper.rb`
 

@@ -1,15 +1,15 @@
 ---
 type: Part
-title: "folder app/models"
+title: "Rails models app/models"
 description: "No description in the code."
 x-ikarita-format: "1"
 ---
 
-[Map](../../../README.md) › [Rails app `notes`](../../@root.md) › [folder `app`](../app.md) › folder `app/models`
+[Map](../../../README.md) › [Rails app `.`](../../@root.md) › [folder `app`](../app.md) › Rails models `app/models`
 
-# folder `app/models`
+# Rails models `app/models`
 
-- Kind: folder
+- Kind: Rails models
 - Code: [`app/models/admin/compact.rb`](../../../../../app/models/admin/compact.rb)
 
 ## What it does

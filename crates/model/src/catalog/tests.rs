@@ -67,7 +67,7 @@ fn the_first_catalog_has_its_counts() {
         .iter()
         .filter(|p| p.target.is_none())
         .count();
-    assert_eq!((catalog.packages().len(), none), (196, 4));
+    assert_eq!((catalog.packages().len(), none), (197, 4));
     let never = catalog
         .hosts()
         .iter()

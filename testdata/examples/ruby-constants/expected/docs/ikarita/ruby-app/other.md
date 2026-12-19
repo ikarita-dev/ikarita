@@ -13,6 +13,7 @@ x-ikarita-format: "1"
 - Output: website
 - Code: [`other/config/application.rb`](../../../other/config/application.rb)
 - Tags: `rails`
+- Module: `Other`
 
 ## What it does
 

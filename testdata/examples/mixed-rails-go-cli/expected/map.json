@@ -77,7 +77,7 @@
       "role": "app",
       "form": "plain",
       "word": "Rails app",
-      "label": "shop",
+      "label": ".",
       "parent": null,
       "outputs": [
         "website"
@@ -94,7 +94,12 @@
         },
         "manifestDescription": null
       },
-      "facts": [],
+      "facts": [
+        {
+          "name": "module",
+          "value": "Shop"
+        }
+      ],
       "tags": [
         "jsbundling-rails",
         "pg",
@@ -194,7 +199,12 @@
         },
         "manifestDescription": null
       },
-      "facts": [],
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationRecord"
+        }
+      ],
       "tags": [],
       "entryPoints": [],
       "pages": [],
@@ -267,7 +277,7 @@
       "kind": "ruby-folder",
       "role": "inside",
       "form": "plain",
-      "word": "folder",
+      "word": "Rails models",
       "label": "models",
       "parent": "ruby-folder:app",
       "outputs": [],
@@ -288,7 +298,7 @@
       "kind": "ruby-folder",
       "role": "inside",
       "form": "plain",
-      "word": "folder",
+      "word": "Rails concerns",
       "label": "concerns",
       "parent": "ruby-folder:app/models",
       "outputs": [],
@@ -327,21 +337,6 @@
     }
   ],
   "relations": [
-    {
-      "from": "ruby-file:app/models/order.rb",
-      "to": "ruby-file:app/models/application_record.rb",
-      "exact": false,
-      "found": [
-        {
-          "fact": "constant",
-          "place": {
-            "path": "app/models/order.rb",
-            "line": 4
-          },
-          "name": "ApplicationRecord"
-        }
-      ]
-    },
     {
       "from": "ruby-file:app/models/order.rb",
       "to": "ruby-file:app/models/concerns/priceable.rb",

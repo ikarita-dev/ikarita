@@ -4,7 +4,7 @@ title: "ikarita spec 27c — the Ruby reader: relations, gems, services, databas
 description: "Which relations the Ruby reader gives: require_relative and require to a file of the repository (exact), a constant name that the naming rule of Zeitwerk and the class and module declarations resolve to a file (approximate), the gems of the repository (exact); and its facts for the catalog join: the gems of a Gemfile and a gemspec, the constants and requires that use them, the database engine of config/database.yml, the names of environment variables, the new ecosystem rubygems and its first catalog rows. The third of five files on the Ruby reader."
 tags: [ikarita, spec, ruby, issue-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T11:55:40+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T13:28:20+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-19T12:58:00+09:00" }
 ---
 
@@ -119,6 +119,20 @@ its full name, as in Ruby.
    `Billing::Refund::Error` gives the owner of `Billing::Refund`.
 4. When the owner is F, nothing. Else the relation F → owner, fact
    `constant`, with `found.name` = the reference as written.
+
+5. **No line to a base class of the app** (D424). When the reference is
+   the superclass of a `class` statement of F and its last name is
+   `Application` followed by a capital letter (`ApplicationRecord`,
+   `ApplicationController`, `ApplicationJob`, `ApplicationMailer`, also
+   `Accounts::ApplicationController` of an engine), or it is
+   `ApplicationCable::Connection` or `ApplicationCable::Channel`, step 4
+   gives no relation. Almost every model, controller and job has this
+   line, so it hides the other lines. The file gets the fact
+   `base-class` with the reference as written, and its card says
+   `base class ApplicationRecord`. Each other constant line stays, also a
+   superclass that is not a base class of the app.
+
+The relation word on the card stays `constant <Name>` (D428).
 
 Example (made up), in `app/services/billing/refund.rb`:
 `module Billing` / `class Refund` / `def call; Order.find(id); Receipt.new; end`.
@@ -244,6 +258,7 @@ gives no fact in release A (open point 7).
 | Decision | Where in this file |
 | --- | --- |
 | D403 | Constants by the naming rule of Zeitwerk; Why approximate |
+| D424, D428 | The resolution (step 5; the word of the line) |
 | D407 | The name of a path (the match of a segment) |
 | D408 | Gems as services and databases (`rubygems`, `lib`) |
 | D409 | The engine of Active Record |

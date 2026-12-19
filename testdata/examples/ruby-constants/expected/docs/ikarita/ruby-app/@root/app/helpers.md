@@ -1,15 +1,15 @@
 ---
 type: Part
-title: "folder app/helpers"
+title: "view helpers app/helpers"
 description: "No description in the code."
 x-ikarita-format: "1"
 ---
 
-[Map](../../../README.md) › [Rails app `shop`](../../@root.md) › [folder `app`](../app.md) › folder `app/helpers`
+[Map](../../../README.md) › [Rails app `.`](../../@root.md) › [folder `app`](../app.md) › view helpers `app/helpers`
 
-# folder `app/helpers`
+# view helpers `app/helpers`
 
-- Kind: folder
+- Kind: view helpers
 - Code: [`app/helpers/application_helper.rb`](../../../../../app/helpers/application_helper.rb)
 
 ## What it does
@@ -38,7 +38,7 @@ This part has 1 part inside, 0 related parts outside and 0 relations.
 
 ```mermaid
 flowchart TB
-  subgraph ruby_app___Aroot__app__helpers ["folder helpers"]
+  subgraph ruby_app___Aroot__app__helpers ["view helpers helpers"]
     ruby_app___Aroot__app__helpers__application_Uhelper_T2erb["Ruby file application_helper.rb"]
   end
 ```

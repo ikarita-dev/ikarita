@@ -58,42 +58,42 @@
     },
     {
       "open": "ruby-app:.",
-      "width": 394,
+      "width": 373,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 334,
+        "width": 312.4,
         "height": 192,
         "heightNow": 192
       },
       "head": {
         "x": 44,
         "y": 148,
-        "width": 200,
+        "width": 178.4,
         "height": 28,
-        "text": "Rails app shop · 1 inside"
+        "text": "Rails app . · 1 inside"
       },
       "path": [
         {
           "name": null,
           "text": "ruby-constants",
-          "x": 76.8,
+          "x": 66.6,
           "y": 30,
           "width": 133.2,
           "height": 34
         },
         {
           "name": "ruby-app:.",
-          "text": "shop",
-          "x": 244,
+          "text": ".",
+          "x": 233.8,
           "y": 30,
-          "width": 73.2,
+          "width": 72,
           "height": 34
         }
       ],
-      "contains": "M280.6 64C280.6 95 144 95 144 126L144 142L144 148",
+      "contains": "M269.8 64C269.8 95 133.2 95 133.2 126L133.2 142L133.2 148",
       "boxes": [
         {
           "part": "ruby-folder:app",
@@ -101,7 +101,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 95,
+          "x": 84.2,
           "y": 202,
           "width": 204,
           "height": 96
@@ -192,7 +192,7 @@
         },
         {
           "name": "ruby-app:.",
-          "text": "shop",
+          "text": ".",
           "x": 285.6,
           "y": 30,
           "width": 72,
@@ -263,18 +263,18 @@
       "height": 328,
       "rowCount": 3,
       "frame": {
-        "x": 100.9,
+        "x": 79.3,
         "y": 134,
-        "width": 334,
+        "width": 377.2,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 114.9,
+        "x": 93.3,
         "y": 148,
-        "width": 200,
+        "width": 243.2,
         "height": 28,
-        "text": "folder helpers · 1 inside"
+        "text": "view helpers helpers · 1 inside"
       },
       "path": [
         {
@@ -287,7 +287,7 @@
         },
         {
           "name": "ruby-app:.",
-          "text": "shop",
+          "text": ".",
           "x": 197.2,
           "y": 30,
           "width": 72,
@@ -341,9 +341,9 @@
       "head": {
         "x": 44,
         "y": 256,
-        "width": 192.8,
+        "width": 236,
         "height": 28,
-        "text": "folder models · 6 inside"
+        "text": "Rails models models · 6 inside"
       },
       "path": [
         {
@@ -356,7 +356,7 @@
         },
         {
           "name": "ruby-app:.",
-          "text": "shop",
+          "text": ".",
           "x": 343.2,
           "y": 30,
           "width": 72,
@@ -379,7 +379,7 @@
           "height": 34
         }
       ],
-      "contains": "M599.6 64C599.6 87 307 87 307 110L307 180C307 207 140.4 207 140.4 234L140.4 250L140.4 256",
+      "contains": "M599.6 64C599.6 87 513 87 513 110L513 180C513 207 162 207 162 234L162 250L162 256",
       "boxes": [
         {
           "part": "ruby-folder:app/services",
@@ -536,7 +536,7 @@
         },
         {
           "name": "ruby-app:.",
-          "text": "shop",
+          "text": ".",
           "x": 335.4,
           "y": 30,
           "width": 72,
@@ -694,7 +694,7 @@
         },
         {
           "name": "ruby-app:.",
-          "text": "shop",
+          "text": ".",
           "x": 286.9,
           "y": 30,
           "width": 72,
@@ -816,7 +816,7 @@
         },
         {
           "name": "ruby-app:.",
-          "text": "shop",
+          "text": ".",
           "x": 197.2,
           "y": 30,
           "width": 72,
@@ -1019,18 +1019,18 @@
       "height": 478,
       "rowCount": 4,
       "frame": {
-        "x": 100.6,
+        "x": 79,
         "y": 134,
-        "width": 326.8,
+        "width": 370,
         "height": 342,
         "heightNow": 342
       },
       "head": {
-        "x": 114.6,
+        "x": 93,
         "y": 148,
-        "width": 192.8,
+        "width": 236,
         "height": 28,
-        "text": "folder models · 2 inside"
+        "text": "Rails models models · 2 inside"
       },
       "path": [
         {

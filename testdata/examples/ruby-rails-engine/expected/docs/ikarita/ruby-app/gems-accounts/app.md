@@ -47,7 +47,7 @@ This part has 2 parts inside, 1 related part outside and 2 relations.
 flowchart TB
   ruby_app__app_T2dhost("Rails app app-host · website"):::outside
   subgraph ruby_app__gems_accounts__app ["folder app"]
-    ruby_app__gems_accounts__app__controllers["folder controllers"]
+    ruby_app__gems_accounts__app__controllers["Rails controllers controllers"]
     ruby_app__gems_accounts__app__services["folder services"]
   end
   ruby_app__app_T2dhost -.-> ruby_app__gems_accounts__app__services
@@ -59,7 +59,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [folder `gems/accounts/app/controllers`](app/controllers.md) · No description in the code. · uses 1, used by 0
+- [Rails controllers `gems/accounts/app/controllers`](app/controllers.md) · No description in the code. · uses 1, used by 0
 
 ### Row 2
 

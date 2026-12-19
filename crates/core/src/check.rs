@@ -189,6 +189,18 @@ fn check_reader_facts(
     for fact in &facts.mains {
         paths.place(&fact.place, &|| format!("the main of {}", fact.file))?;
     }
+    for app in facts.joins.iter().chain(&facts.hosts) {
+        let folder = parts
+            .get(app)
+            .filter(|part| part.role == Role::App)
+            .and_then(|part| part.folder.as_ref());
+        if folder.is_none() {
+            return Err(defect(
+                reader,
+                format!("a join of the App {app}, which is not an App with a folder"),
+            ));
+        }
+    }
     for fact in &facts.runs {
         if !parts
             .get(&fact.job)

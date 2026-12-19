@@ -27,14 +27,14 @@ None.
 ## Used by
 
 - [Rails app `app-host`](../../app~2dhost.md) · approximate · 1 relation of a part inside · [`app-host/app/controllers/sessions_controller.rb:4`](../../../../../app-host/app/controllers/sessions_controller.rb#L4)
-- [folder `gems/accounts/app/controllers`](controllers.md) · approximate · 1 relation of a part inside · [`gems/accounts/app/controllers/accounts/sessions_controller.rb:5`](../../../../../gems/accounts/app/controllers/accounts/sessions_controller.rb#L5)
+- [Rails controllers `gems/accounts/app/controllers`](controllers.md) · approximate · 1 relation of a part inside · [`gems/accounts/app/controllers/accounts/sessions_controller.rb:5`](../../../../../gems/accounts/app/controllers/accounts/sessions_controller.rb#L5)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
   ruby_app__app_T2dhost("Rails app app-host · website"):::outside
-  ruby_app__gems_accounts__app__controllers["folder controllers"]
+  ruby_app__gems_accounts__app__controllers["Rails controllers controllers"]
   ruby_app__gems_accounts__app__services["folder services"]:::this
   ruby_app__app_T2dhost -.-> ruby_app__gems_accounts__app__services
   ruby_app__gems_accounts__app__controllers -.-> ruby_app__gems_accounts__app__services
@@ -49,7 +49,7 @@ This part has 1 part inside, 2 related parts outside and 2 relations.
 ```mermaid
 flowchart TB
   ruby_app__app_T2dhost("Rails app app-host · website"):::outside
-  ruby_app__gems_accounts__app__controllers["folder controllers"]:::outside
+  ruby_app__gems_accounts__app__controllers["Rails controllers controllers"]:::outside
   subgraph ruby_app__gems_accounts__app__services ["folder services"]
     ruby_app__gems_accounts__app__services__accounts["folder accounts"]
   end

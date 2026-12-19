@@ -60,6 +60,7 @@ const FACT_WORDS = {
   'variable-by-name': 'variable with its name',
   schedule: 'schedule (UTC)',
   'vercel-file': 'vercel.json',
+  'base-class': 'base class',
 };
 
 // What the code does not prove, for each role that is not code (21d,
@@ -122,7 +123,7 @@ function badgeWords(part) {
   return words;
 }
 
-// The facts of a part that is not code, each as a word and a value.
+// The facts of a part, each as a word and a value.
 function storeFacts(part) {
   return part.facts.map((fact) => [FACT_WORDS[fact.name] || fact.name, fact.value]);
 }

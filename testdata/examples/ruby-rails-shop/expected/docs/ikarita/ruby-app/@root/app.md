@@ -5,7 +5,7 @@ description: "No description in the code."
 x-ikarita-format: "1"
 ---
 
-[Map](../../README.md) › [Rails app `shop`](../@root.md) › folder `app`
+[Map](../../README.md) › [Rails app `.`](../@root.md) › folder `app`
 
 # folder `app`
 
@@ -40,15 +40,16 @@ flowchart TB
 
 ## Inside
 
-This part has 4 parts inside, 1 related part outside and 5 relations.
+This part has 5 parts inside, 1 related part outside and 5 relations.
 
 ```mermaid
 flowchart TB
   ruby_app___Aroot__lib["folder lib"]:::outside
   subgraph ruby_app___Aroot__app ["folder app"]
-    ruby_app___Aroot__app__controllers["folder controllers"]
-    ruby_app___Aroot__app__jobs["folder jobs"]
-    ruby_app___Aroot__app__models["folder models"]
+    ruby_app___Aroot__app__javascript["browser code javascript"]
+    ruby_app___Aroot__app__controllers["Rails controllers controllers"]
+    ruby_app___Aroot__app__jobs["Rails jobs jobs"]
+    ruby_app___Aroot__app__models["Rails models models"]
     ruby_app___Aroot__app__services["folder services"]
   end
   ruby_app___Aroot__app__controllers -.-> ruby_app___Aroot__app__jobs
@@ -63,10 +64,11 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [folder `app/controllers`](app/controllers.md) · No description in the code. · uses 3, used by 0
+- [browser code `app/javascript`](app/javascript.md) · No description in the code. · uses 0, used by 0
+- [Rails controllers `app/controllers`](app/controllers.md) · No description in the code. · uses 3, used by 0
 
 ### Row 2
 
-- [folder `app/jobs`](app/jobs.md) · No description in the code. · uses 0, used by 1
-- [folder `app/models`](app/models.md) · No description in the code. · uses 1, used by 2
+- [Rails jobs `app/jobs`](app/jobs.md) · No description in the code. · uses 0, used by 1
+- [Rails models `app/models`](app/models.md) · No description in the code. · uses 1, used by 2
 - [folder `app/services`](app/services.md) · No description in the code. · uses 1, used by 1

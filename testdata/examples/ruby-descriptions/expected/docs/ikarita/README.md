@@ -36,7 +36,7 @@ The description of a part is its doc comment in the code.
 - [Ruby file `app/services/billing/invoice.rb`](ruby-app/@root/app/services/billing/invoice~2erb.md) · [`app/services/billing/invoice.rb`](../../app/services/billing/invoice.rb)
 - [Ruby file `gems/only-description/lib/only/description.rb`](ruby-app/gems-only~2ddescription/lib/only/description~2erb.md) · [`gems/only-description/lib/only/description.rb`](../../gems/only-description/lib/only/description.rb)
 - [folder `app`](ruby-app/@root/app.md) · [`app/models/admin/compact.rb`](../../app/models/admin/compact.rb)
-- [folder `app/models`](ruby-app/@root/app/models.md) · [`app/models/admin/compact.rb`](../../app/models/admin/compact.rb)
+- [Rails models `app/models`](ruby-app/@root/app/models.md) · [`app/models/admin/compact.rb`](../../app/models/admin/compact.rb)
 - [folder `app/models/admin`](ruby-app/@root/app/models/admin.md) · [`app/models/admin/compact.rb`](../../app/models/admin/compact.rb)
 - [folder `app/services`](ruby-app/@root/app/services.md) · [`app/services/billing.rb`](../../app/services/billing.rb)
 - [folder `gems/only-description/lib`](ruby-app/gems-only~2ddescription/lib.md) · [`gems/only-description/lib/only/description.rb`](../../gems/only-description/lib/only/description.rb)
@@ -49,7 +49,7 @@ The top of the repository has 2 parts and 0 relations.
 
 ```mermaid
 flowchart TB
-  ruby_app___Aroot("Rails app notes · website")
+  ruby_app___Aroot("Rails app . · website")
   ruby_app__gems_only_T2ddescription("gem gems/only-description · library")
 ```
 
@@ -57,5 +57,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [Rails app `notes`](ruby-app/@root.md) · website · The notes of the staff. · uses 0, used by 0
+- [Rails app `.`](ruby-app/@root.md) · website · The notes of the staff. · uses 0, used by 0
 - [gem `gems/only-description`](ruby-app/gems-only~2ddescription.md) · library · A gem with only a description. · uses 0, used by 0

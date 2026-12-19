@@ -1,15 +1,15 @@
 ---
 type: Part
-title: "folder gems/accounts/app/controllers"
+title: "Rails controllers gems/accounts/app/controllers"
 description: "No description in the code."
 x-ikarita-format: "1"
 ---
 
-[Map](../../../README.md) › [Rails engine `gems/accounts`](../../gems-accounts.md) › [folder `gems/accounts/app`](../app.md) › folder `gems/accounts/app/controllers`
+[Map](../../../README.md) › [Rails engine `gems/accounts`](../../gems-accounts.md) › [folder `gems/accounts/app`](../app.md) › Rails controllers `gems/accounts/app/controllers`
 
-# folder `gems/accounts/app/controllers`
+# Rails controllers `gems/accounts/app/controllers`
 
-- Kind: folder
+- Kind: Rails controllers
 - Code: [`gems/accounts/app/controllers/accounts/sessions_controller.rb`](../../../../../gems/accounts/app/controllers/accounts/sessions_controller.rb)
 
 ## What it does
@@ -32,7 +32,7 @@ None.
 
 ```mermaid
 flowchart TB
-  ruby_app__gems_accounts__app__controllers["folder controllers"]:::this
+  ruby_app__gems_accounts__app__controllers["Rails controllers controllers"]:::this
   ruby_app__gems_accounts__app__services["folder services"]
   ruby_app__gems_accounts__app__controllers -.-> ruby_app__gems_accounts__app__services
   classDef this stroke-width:3px
@@ -45,7 +45,7 @@ This part has 1 part inside, 1 related part outside and 1 relation.
 ```mermaid
 flowchart TB
   ruby_app__gems_accounts__app__services["folder services"]:::outside
-  subgraph ruby_app__gems_accounts__app__controllers ["folder controllers"]
+  subgraph ruby_app__gems_accounts__app__controllers ["Rails controllers controllers"]
     ruby_app__gems_accounts__app__controllers__accounts["folder accounts"]
   end
   ruby_app__gems_accounts__app__controllers__accounts -.-> ruby_app__gems_accounts__app__services

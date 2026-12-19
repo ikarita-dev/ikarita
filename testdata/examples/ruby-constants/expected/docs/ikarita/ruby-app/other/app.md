@@ -39,7 +39,7 @@ This part has 1 part inside, 0 related parts outside and 0 relations.
 ```mermaid
 flowchart TB
   subgraph ruby_app__other__app ["folder app"]
-    ruby_app__other__app__models["folder models"]
+    ruby_app__other__app__models["Rails models models"]
   end
 ```
 
@@ -47,4 +47,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [folder `other/app/models`](app/models.md) · No description in the code. · uses 0, used by 0
+- [Rails models `other/app/models`](app/models.md) · No description in the code. · uses 0, used by 0

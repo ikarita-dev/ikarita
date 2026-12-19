@@ -1,18 +1,19 @@
 ---
 type: Part
-title: "Rails app notes"
+title: "Rails app ."
 description: "The notes of the staff."
 x-ikarita-format: "1"
 ---
 
-[Map](../README.md) › Rails app `notes`
+[Map](../README.md) › Rails app `.`
 
-# Rails app `notes`
+# Rails app `.`
 
 - Kind: Rails app
 - Output: website
 - Code: [`config/application.rb`](../../../config/application.rb)
 - Tags: `rails`
+- Module: `Notes`
 
 ## What it does
 
@@ -42,7 +43,7 @@ This part has 2 parts inside, 0 related parts outside and 0 relations.
 
 ```mermaid
 flowchart TB
-  subgraph ruby_app___Aroot ["Rails app notes · website"]
+  subgraph ruby_app___Aroot ["Rails app . · website"]
     ruby_app___Aroot__app["folder app"]
     ruby_app___Aroot__lib["folder lib"]
   end

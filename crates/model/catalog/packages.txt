@@ -146,6 +146,7 @@ npm         | @stripe/react-stripe-js                         | -             | 
 npm         | @stripe/stripe-js                               | -             | -      | stripe
 npm         | @supabase                                       | -             | -      | supabase
 npm         | @trigger.dev/sdk                                | -             | -      | trigger-dev
+npm         | @twilio/voice-sdk                               | -             | -      | twilio
 npm         | @upstash/qstash                                 | -             | -      | qstash
 npm         | @upstash/redis                                  | -             | -      | redis
 npm         | @vercel/analytics                               | -             | -      | vercel-analytics

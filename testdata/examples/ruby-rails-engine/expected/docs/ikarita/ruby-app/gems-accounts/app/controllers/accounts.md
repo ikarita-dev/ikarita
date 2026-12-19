@@ -5,7 +5,7 @@ description: "No description in the code."
 x-ikarita-format: "1"
 ---
 
-[Map](../../../../README.md) › [Rails engine `gems/accounts`](../../../gems-accounts.md) › [folder `gems/accounts/app`](../../app.md) › [folder `gems/accounts/app/controllers`](../controllers.md) › folder `gems/accounts/app/controllers/accounts`
+[Map](../../../../README.md) › [Rails engine `gems/accounts`](../../../gems-accounts.md) › [folder `gems/accounts/app`](../../app.md) › [Rails controllers `gems/accounts/app/controllers`](../controllers.md) › folder `gems/accounts/app/controllers/accounts`
 
 # folder `gems/accounts/app/controllers/accounts`
 

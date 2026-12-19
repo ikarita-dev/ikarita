@@ -5,7 +5,7 @@ description: "No description in the code."
 x-ikarita-format: "1"
 ---
 
-[Map](../../../../README.md) › [Rails app `shop`](../../../@root.md) › [folder `app`](../../app.md) › [folder `app/services`](../services.md) › folder `app/services/billing`
+[Map](../../../../README.md) › [Rails app `.`](../../../@root.md) › [folder `app`](../../app.md) › [folder `app/services`](../services.md) › folder `app/services/billing`
 
 # folder `app/services/billing`
 
@@ -22,7 +22,7 @@ None.
 
 ## Uses
 
-- [folder `app/models`](../models.md) · approximate · 2 relations of parts inside · [`app/services/billing/compact.rb:3`](../../../../../../app/services/billing/compact.rb#L3)
+- [Rails models `app/models`](../models.md) · approximate · 2 relations of parts inside · [`app/services/billing/compact.rb:3`](../../../../../../app/services/billing/compact.rb#L3)
 
 ## Used by
 
@@ -32,7 +32,7 @@ None.
 
 ```mermaid
 flowchart TB
-  ruby_app___Aroot__app__models["folder models"]:::outside
+  ruby_app___Aroot__app__models["Rails models models"]:::outside
   ruby_app___Aroot__app__services__billing["folder billing"]:::this
   ruby_app___Aroot__app__services__billing -.-> ruby_app___Aroot__app__models
   classDef this stroke-width:3px
@@ -45,7 +45,7 @@ This part has 4 parts inside, 1 related part outside and 4 relations.
 
 ```mermaid
 flowchart TB
-  ruby_app___Aroot__app__models["folder models"]:::outside
+  ruby_app___Aroot__app__models["Rails models models"]:::outside
   subgraph ruby_app___Aroot__app__services__billing ["folder billing"]
     ruby_app___Aroot__app__services__billing__caller_T2erb["Ruby file caller.rb"]
     ruby_app___Aroot__app__services__billing__compact_T2erb["Ruby file compact.rb"]

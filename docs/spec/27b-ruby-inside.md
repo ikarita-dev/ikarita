@@ -4,7 +4,7 @@ title: "ikarita spec 27b — the Ruby reader: the parts inside an App and their 
 description: "How the Ruby reader makes the folder and file parts of a gem, a Rails app, a Rails engine, a Rack app and a Ruby program, what it keeps (the autoload folders of Rails, lib, the executables) and what it leaves out (tests, migrations, configuration, scripts, generator templates, Homebrew formulas), where a description comes from (the # comment directly above the class or module that the file is named after; the summary of a gemspec), and the Ruby rule of the description templates, the hook, CI, AGENTS.md and the skill. The second of five files on the Ruby reader."
 tags: [ikarita, spec, ruby, issue-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T11:55:40+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T13:28:03+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-19T12:58:00+09:00" }
 ---
 
@@ -21,7 +21,7 @@ App folder and a kept file is a part (D205, D222).
 | --- | --- | --- |
 | kind | `ruby-folder` | `ruby-file` |
 | role | `inside` | `inside` |
-| word | `folder` | `Ruby file` |
+| word | `folder`, or the word of a known folder of Rails (below) | `Ruby file` |
 | stable name | `ruby-folder:<path>` | `ruby-file:<path>` |
 | label | the name of the folder | the name of the file, with `.rb` |
 | parent | the folder that contains it, else the App | the same |
@@ -43,6 +43,26 @@ holds only folders, with one click (D243).
   files of the deepest folder part that contains them (02b). They are no
   boxes. Views become pages in release B (27e).
 - A folder of a nested App (a gem in `gems/auth`) belongs to that App.
+
+**The known folders of Rails** (D425). In a Rails app and a Rails engine,
+these folders have a word of their own in place of `folder`, from the App
+folder. The word says the kind of the folder, never what it does: the
+reader makes no description from a name (D52).
+
+| Folder | Word |
+| --- | --- |
+| `app/models` | `Rails models` |
+| `app/controllers` | `Rails controllers` |
+| `app/views` | `Rails views` |
+| `app/helpers` | `view helpers` |
+| `app/jobs` | `Rails jobs` |
+| `app/mailers` | `Rails mailers` |
+| `app/channels` | `Rails channels` |
+| `app/components` | `view components` |
+| `app/models/concerns`, `app/controllers/concerns` | `Rails concerns` |
+
+The folder `app/javascript` is a folder of the JavaScript reader with the
+word `browser code` (27a, D423). The other folders keep `folder`.
 
 # What the reader keeps
 
@@ -208,6 +228,7 @@ with no rule removed (as D398).
 | D404 | What the reader keeps; What is left out |
 | D405 | Descriptions; The description template; The hook; The skill |
 | D406 | What is left out (packaging) |
+| D425 | Folders and files (the known folders of Rails) |
 | D52, D126, D203, D205, D222, D243, D351, D352, D354, D355, D396, D397 | Folders and files; Descriptions; The template |
 
 # Related

@@ -62,6 +62,9 @@ function aboutSection(part, removed, world) {
       if (block) content.push(element('div', 'text-block', [element('div', 'text-from', from), docText(block.text)]));
     }
   }
+  // The base class and the module of Ruby code (D424, D426).
+  const facts = storeFacts(part).map(([word, value]) => element('li', 'fact', [`${word} `, element('code', null, value)]));
+  if (facts.length > 0) content.push(element('ul', 'facts-list', facts));
   const age = text && !removed ? world.ages.get(part.name) : null;
   if (ageWords(age)) {
     const changed = world.view === 'change' && world.change && world.change.part(part.name);

@@ -5,7 +5,7 @@ description: "No description in the code."
 x-ikarita-format: "1"
 ---
 
-[Map](../../README.md) › [Rails app `notes`](../@root.md) › folder `app`
+[Map](../../README.md) › [Rails app `.`](../@root.md) › folder `app`
 
 # folder `app`
 
@@ -39,7 +39,7 @@ This part has 2 parts inside, 0 related parts outside and 0 relations.
 ```mermaid
 flowchart TB
   subgraph ruby_app___Aroot__app ["folder app"]
-    ruby_app___Aroot__app__models["folder models"]
+    ruby_app___Aroot__app__models["Rails models models"]
     ruby_app___Aroot__app__services["folder services"]
   end
 ```
@@ -48,5 +48,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [folder `app/models`](app/models.md) · No description in the code. · uses 0, used by 0
+- [Rails models `app/models`](app/models.md) · No description in the code. · uses 0, used by 0
 - [folder `app/services`](app/services.md) · No description in the code. · uses 0, used by 0

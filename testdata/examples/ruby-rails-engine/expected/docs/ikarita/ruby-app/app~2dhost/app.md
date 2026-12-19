@@ -47,7 +47,7 @@ This part has 1 part inside, 1 related part outside and 1 relation.
 flowchart TB
   ruby_app__gems_accounts("Rails engine gems/accounts · library"):::outside
   subgraph ruby_app__app_T2dhost__app ["folder app"]
-    ruby_app__app_T2dhost__app__controllers["folder controllers"]
+    ruby_app__app_T2dhost__app__controllers["Rails controllers controllers"]
   end
   ruby_app__app_T2dhost__app__controllers -.-> ruby_app__gems_accounts
   classDef outside stroke-dasharray:4 3
@@ -57,4 +57,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [folder `app-host/app/controllers`](app/controllers.md) · No description in the code. · uses 1, used by 0
+- [Rails controllers `app-host/app/controllers`](app/controllers.md) · No description in the code. · uses 1, used by 0

@@ -94,12 +94,21 @@ pub(crate) fn facts(
             entries: &run.entries[at].first,
             configuration,
             left_out: left_out.into_iter().collect(),
+            joins: crate::browser::joins(repo, app),
         });
     }
     let websites: Vec<bool> = app_facts
         .iter()
         .map(|facts| facts.words.outputs.contains(&Output::Website))
         .collect();
+    let joins = run
+        .apps
+        .list
+        .iter()
+        .zip(&app_facts)
+        .filter(|(_, facts)| facts.joins)
+        .map(|(app, _)| StableName::of_path(&JS_APP, &app.folder).map_err(internal))
+        .collect::<Result<Vec<_>, _>>()?;
     let (parts, framework_entries) = parts(repo, &run.apps, &kept, &app_facts, &run.reads)?;
     entries.extend(framework_entries);
     let mut uses = Vec::new();
@@ -173,6 +182,7 @@ pub(crate) fn facts(
         runs: Vec::new(),
         addresses: calls.addresses,
         path_calls: calls.path_calls,
+        joins,
         ..Facts::default()
     };
     crate::vercel::add(repo, &run.apps, &mut facts)?;

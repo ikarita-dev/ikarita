@@ -70,7 +70,9 @@ fn each_list_has_the_machine_values_of_the_spec_in_its_order() {
             "package",
             "schema",
             "variable",
-            "variable-by-name"
+            "variable-by-name",
+            "base-class",
+            "module"
         ]
     );
     assert_eq!(

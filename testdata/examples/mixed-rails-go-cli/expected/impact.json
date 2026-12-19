@@ -129,27 +129,12 @@
     "selected": [
       {
         "part": "ruby-file:app/models/application_record.rb",
-        "boxes": [
-          {
-            "part": "ruby-file:app/models/order.rb",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "ruby-file:app/models/order.rb",
-            "to": "ruby-file:app/models/application_record.rb",
-            "mark": "used-by-direct"
-          }
-        ]
+        "boxes": [],
+        "lines": []
       },
       {
         "part": "ruby-file:app/models/order.rb",
         "boxes": [
-          {
-            "part": "ruby-file:app/models/application_record.rb",
-            "mark": "uses-direct"
-          },
           {
             "part": "ruby-folder:app/models/concerns",
             "mark": "uses-direct"
@@ -160,11 +145,6 @@
           }
         ],
         "lines": [
-          {
-            "from": "ruby-file:app/models/order.rb",
-            "to": "ruby-file:app/models/application_record.rb",
-            "mark": "uses-direct"
-          },
           {
             "from": "ruby-file:app/models/order.rb",
             "to": "ruby-folder:app/models/concerns",

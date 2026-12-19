@@ -8,7 +8,8 @@ use ikarita_model::{
     Folder, Listed, NotLookedFor, Page, PartFact, Place, ReaderError, StableName, Text,
 };
 
-use crate::apps::{Apps, Owner};
+use crate::apps::{Apps, Owner, Source};
+use crate::browser::{BROWSER_CODE, browser_folder};
 use crate::child::Read;
 use crate::doc::FileDoc;
 use crate::kinds::{JS_APP, JS_FILE, JS_FOLDER};
@@ -41,6 +42,8 @@ pub(crate) struct AppFacts<'a> {
     pub configuration: Vec<String>,
     /// The number of its left-out files for each reason (19b).
     pub left_out: Vec<(ikarita_model::LeftOutReason, u32)>,
+    /// It only builds the code of an App of another reader (D423).
+    pub joins: bool,
 }
 
 /// The stable name of a part of a path, or an internal error.
@@ -89,6 +92,12 @@ pub(crate) fn parts(
     for (at, app) in apps.list.iter().enumerate() {
         let app_name = name(&JS_APP, &app.folder)?;
         let mut folders: BTreeMap<String, StableName> = BTreeMap::new();
+        // The browser code of importmap is one folder in the App of Rails
+        // (D423): the folder of the App holds its files.
+        if app.source == Source::Importmap {
+            folders.insert(app.folder.clone(), name(&JS_FOLDER, &app.folder)?);
+        }
+        let browser = facts[at].joins.then(|| browser_folder(app));
         for path in &files[at] {
             let mut current = app.folder.clone();
             for piece in folders_below(&app.folder, path) {
@@ -127,6 +136,9 @@ pub(crate) fn parts(
                 Place::file(code.as_deref().unwrap_or(folder)),
             );
             part.parent = Some(parent_of(folder));
+            if browser.as_deref() == Some(folder.as_str()) {
+                BROWSER_CODE.clone_into(&mut part.word);
+            }
             // In an App folder with a crate or a Go module, the files that
             // are not code stay with the crate or the module (19e,
             // `mixed-same-folder`; D126): the folders claim none.
@@ -153,6 +165,15 @@ pub(crate) fn parts(
             parts.push(part);
         }
         let mut part = app_part(repo, app_name.clone(), &app.folder, &facts[at], kept, reads)?;
+        // The browser code of importmap has its code in the list of pins.
+        if app.source == Source::Importmap {
+            let rails = app
+                .folder
+                .strip_suffix("app/javascript")
+                .map_or(".", |rest| rest.trim_end_matches('/'));
+            let rails = if rails.is_empty() { "." } else { rails };
+            part.code = Place::file(&in_folder(rails, "config/importmap.rb"));
+        }
         let word = facts[at].words.word;
         // The pages and routes of a framework (22c), on the part of their
         // file, else on its deepest folder part, else on the App.

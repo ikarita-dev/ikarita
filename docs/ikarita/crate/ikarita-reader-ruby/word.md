@@ -32,12 +32,11 @@ Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-ruby::facts`](facts.md) · approximate · `use` line · [`crates/reader-ruby/src/facts.rs:17`](../../../../crates/reader-ruby/src/facts.rs#L17)
+- [module `ikarita-reader-ruby::facts`](facts.md) · approximate · `use` line · [`crates/reader-ruby/src/facts.rs:20`](../../../../crates/reader-ruby/src/facts.rs#L20)
 - [module `ikarita-reader-ruby::keep`](keep.md) · approximate · `use` line · [`crates/reader-ruby/src/keep.rs:11`](../../../../crates/reader-ruby/src/keep.rs#L11)
+- [module `ikarita-reader-ruby::parts`](parts.md) · approximate · path in the code · [`crates/reader-ruby/src/parts.rs:49`](../../../../crates/reader-ruby/src/parts.rs#L49)
 - [module `ikarita-reader-ruby::require`](require.md) · approximate · `use` line · [`crates/reader-ruby/src/require.rs:8`](../../../../crates/reader-ruby/src/require.rs#L8)
 - [module `ikarita-reader-ruby::run`](run.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/run.rs:17`](../../../../crates/reader-ruby/src/run.rs#L17)
-
-Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 
@@ -48,12 +47,14 @@ flowchart TB
   crate__ikarita_reader_ruby__child["module child"]
   crate__ikarita_reader_ruby__facts["module facts"]
   crate__ikarita_reader_ruby__keep["module keep"]
+  crate__ikarita_reader_ruby__parts["module parts"]
   crate__ikarita_reader_ruby__paths["module paths"]
   crate__ikarita_reader_ruby__require["module require"]
   crate__ikarita_reader_ruby__run["module run"]
   crate__ikarita_reader_ruby__word["module word"]:::this
   crate__ikarita_reader_ruby__facts -.-> crate__ikarita_reader_ruby__word
   crate__ikarita_reader_ruby__keep -.-> crate__ikarita_reader_ruby__word
+  crate__ikarita_reader_ruby__parts -.-> crate__ikarita_reader_ruby__word
   crate__ikarita_reader_ruby__require -.-> crate__ikarita_reader_ruby__word
   crate__ikarita_reader_ruby__run -.-> crate__ikarita_reader_ruby__word
   crate__ikarita_reader_ruby__word -.-> crate__ikarita_model

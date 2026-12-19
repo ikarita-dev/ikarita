@@ -5,7 +5,7 @@ description: "Exports the notes to a file."
 x-ikarita-format: "1"
 ---
 
-[Map](../../../README.md) › [Rails app `notes`](../../@root.md) › [folder `lib`](../lib.md) › Ruby file `lib/script.rb`
+[Map](../../../README.md) › [Rails app `.`](../../@root.md) › [folder `lib`](../lib.md) › Ruby file `lib/script.rb`
 
 # Ruby file `lib/script.rb`
 

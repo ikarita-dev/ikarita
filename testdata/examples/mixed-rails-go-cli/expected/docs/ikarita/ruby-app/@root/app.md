@@ -5,7 +5,7 @@ description: "No description in the code."
 x-ikarita-format: "1"
 ---
 
-[Map](../../README.md) › [Rails app `shop`](../@root.md) › folder `app`
+[Map](../../README.md) › [Rails app `.`](../@root.md) › folder `app`
 
 # folder `app`
 
@@ -46,7 +46,7 @@ This part has 1 part inside, 1 related part outside and 1 relation.
 flowchart TB
   ruby_app___Aroot__lib["folder lib"]:::outside
   subgraph ruby_app___Aroot__app ["folder app"]
-    ruby_app___Aroot__app__models["folder models"]
+    ruby_app___Aroot__app__models["Rails models models"]
   end
   ruby_app___Aroot__app__models -.-> ruby_app___Aroot__lib
   classDef outside stroke-dasharray:4 3
@@ -56,4 +56,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [folder `app/models`](app/models.md) · No description in the code. · uses 1, used by 0
+- [Rails models `app/models`](app/models.md) · No description in the code. · uses 1, used by 0

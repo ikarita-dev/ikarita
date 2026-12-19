@@ -5,7 +5,7 @@ description: "The compact form of a class."
 x-ikarita-format: "1"
 ---
 
-[Map](../../../../../README.md) › [Rails app `notes`](../../../../@root.md) › [folder `app`](../../../app.md) › [folder `app/models`](../../models.md) › [folder `app/models/admin`](../admin.md) › Ruby file `app/models/admin/compact.rb`
+[Map](../../../../../README.md) › [Rails app `.`](../../../../@root.md) › [folder `app`](../../../app.md) › [Rails models `app/models`](../../models.md) › [folder `app/models/admin`](../admin.md) › Ruby file `app/models/admin/compact.rb`
 
 # Ruby file `app/models/admin/compact.rb`
 

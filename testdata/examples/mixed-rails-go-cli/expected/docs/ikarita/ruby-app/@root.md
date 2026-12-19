@@ -1,18 +1,19 @@
 ---
 type: Part
-title: "Rails app shop"
+title: "Rails app ."
 description: "The shop: orders, payments and receipts for small sellers."
 x-ikarita-format: "1"
 ---
 
-[Map](../README.md) › Rails app `shop`
+[Map](../README.md) › Rails app `.`
 
-# Rails app `shop`
+# Rails app `.`
 
 - Kind: Rails app
 - Output: website
 - Code: [`config/application.rb`](../../../config/application.rb)
 - Tags: `jsbundling-rails`, `pg`, `rails`, `sidekiq`, `stimulus-rails`, `turbo-rails`
+- Module: `Shop`
 
 ## What it does
 
@@ -42,7 +43,7 @@ This part has 2 parts inside, 0 related parts outside and 1 relation.
 
 ```mermaid
 flowchart TB
-  subgraph ruby_app___Aroot ["Rails app shop · website"]
+  subgraph ruby_app___Aroot ["Rails app . · website"]
     ruby_app___Aroot__app["folder app"]
     ruby_app___Aroot__lib["folder lib"]
   end

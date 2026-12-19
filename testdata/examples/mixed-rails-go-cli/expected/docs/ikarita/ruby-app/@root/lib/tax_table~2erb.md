@@ -5,7 +5,7 @@ description: "The tax rate of each country."
 x-ikarita-format: "1"
 ---
 
-[Map](../../../README.md) › [Rails app `shop`](../../@root.md) › [folder `lib`](../lib.md) › Ruby file `lib/tax_table.rb`
+[Map](../../../README.md) › [Rails app `.`](../../@root.md) › [folder `lib`](../lib.md) › Ruby file `lib/tax_table.rb`
 
 # Ruby file `lib/tax_table.rb`
 
