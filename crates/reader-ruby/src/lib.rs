@@ -1,22 +1,28 @@
-//! The Ruby reader (27a to 27d; D400 to D413).
+//! The Ruby reader (27a to 27e; D400 to D417).
 //!
 //! It finds the Apps of a repository (gems, Rails apps and engines, Rack
 //! apps and Ruby programs) from `Gemfile`, `.gemspec`,
 //! `config/application.rb` and `config.ru`, parses each code file with
 //! tree-sitter in the parse child, and gives the Apps, their folders and
 //! their kept files with the relations between them: `require` lines
-//! (exact) and constant names by the naming rule of Rails (dashed). It
+//! (exact) and constant names by the naming rule of Rails (dashed). The
+//! routes of a Rails app are entry points of its controller files, its
+//! views are their pages, and the associations of its models are
+//! constant lines (27e, release B). It
 //! runs no code of the repository, installs nothing and uses no network.
 
 #![forbid(unsafe_code)]
 
 mod apps;
+mod associations;
 mod child;
 mod deps;
 mod describe;
 mod entries;
+mod entry_points;
 mod facts;
 mod index;
+mod inflect;
 mod keep;
 mod kinds;
 mod parse;
@@ -24,11 +30,13 @@ mod parts;
 mod paths;
 mod rails;
 mod require;
+mod routes;
 mod run;
 mod services;
 mod stack;
 mod tokens;
 mod top;
+mod views;
 mod word;
 
 pub use entries::not_looked_for_texts;

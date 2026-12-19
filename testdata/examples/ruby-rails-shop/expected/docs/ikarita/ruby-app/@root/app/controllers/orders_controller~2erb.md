@@ -19,7 +19,7 @@ x-ikarita-format: "1"
 
 ## Entry points and pages
 
-None.
+- Page `orders/show.html.erb` · [`app/views/orders/show.html.erb`](../../../../../../app/views/orders/show.html.erb)
 
 ## Uses
 

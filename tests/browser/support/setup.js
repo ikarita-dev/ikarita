@@ -119,6 +119,9 @@ module.exports = async function setup() {
   // A Rails app that uses a service through a gem and an npm package (D442).
   pages.railsServices = out(scratch, 'rails-services.html');
   ScratchRepo.ofExample(scratch, 'rails-services', 'ruby-rails-esbuild').run(['open', '--out', pages.railsServices]);
+  // The routes, the views and the associations of a Rails app (27e).
+  pages.railsRoutes = out(scratch, 'rails-routes.html');
+  ScratchRepo.ofExample(scratch, 'rails-routes', 'ruby-rails-routes').run(['open', '--out', pages.railsRoutes]);
   pages.jobs = out(scratch, 'jobs.html');
   ScratchRepo.ofExample(scratch, 'jobs', 'jobs-wrangler').run(['open', '--out', pages.jobs]);
 

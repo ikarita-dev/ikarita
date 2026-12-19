@@ -1,0 +1,1935 @@
+{
+  "format": 5,
+  "parts": [
+    {
+      "name": "database:redis",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "Redis database",
+      "label": "Redis",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "sidekiq in Gemfile"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "Gemfile",
+        "line": 5
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-app:.",
+      "kind": "ruby-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Rails app",
+      "label": ".",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The clinic: patients, appointments and the notes of the staff.",
+        "docComment": {
+          "text": "The clinic: patients, appointments and the notes of the staff.",
+          "place": {
+            "path": "config/application.rb",
+            "line": 3
+          },
+          "lastLine": 3
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "module",
+          "value": "Clinic"
+        }
+      ],
+      "tags": [
+        "devise",
+        "rails"
+      ],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /jobs/*",
+          "pattern": "rails-mount",
+          "place": {
+            "path": "config/routes.rb",
+            "line": 37
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "config/application.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "Gemfile",
+        "config/application.rb",
+        "config/initializers/inflections.rb",
+        "config/routes.rb",
+        "config/routes/api.rb"
+      ]
+    },
+    {
+      "name": "ruby-app:engines/reports",
+      "kind": "ruby-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Rails engine",
+      "label": "reports",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "The monthly reports of the clinic.",
+        "docComment": null,
+        "manifestDescription": {
+          "text": "The monthly reports of the clinic.",
+          "place": {
+            "path": "engines/reports/reports.gemspec",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [
+        "rails"
+      ],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /reports/*",
+          "pattern": "rails-mount",
+          "place": {
+            "path": "engines/reports/lib/reports/engine.rb",
+            "line": 2
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "engines/reports/reports.gemspec",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "engines/reports/config/routes.rb",
+        "engines/reports/reports.gemspec"
+      ]
+    },
+    {
+      "name": "ruby-file:app/controllers/admin/dashboard_controller.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "dashboard_controller.rb",
+      "parent": "ruby-folder:app/controllers/admin",
+      "outputs": [],
+      "description": {
+        "summary": "Shows the numbers of the clinic to an administrator.",
+        "docComment": {
+          "text": "Shows the numbers of the clinic to an administrator.",
+          "place": {
+            "path": "app/controllers/admin/dashboard_controller.rb",
+            "line": 2
+          },
+          "lastLine": 2
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /admin",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/admin/dashboard_controller.rb",
+            "line": 4
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/admin/dashboard_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/controllers/admin/dashboard_controller.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/controllers/admin/patients_controller.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "patients_controller.rb",
+      "parent": "ruby-folder:app/controllers/admin",
+      "outputs": [],
+      "description": {
+        "summary": "Lists all patients for an administrator.",
+        "docComment": {
+          "text": "Lists all patients for an administrator.",
+          "place": {
+            "path": "app/controllers/admin/patients_controller.rb",
+            "line": 2
+          },
+          "lastLine": 2
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /admin/people",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/admin/patients_controller.rb",
+            "line": 4
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/admin/patients_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/controllers/admin/patients_controller.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/controllers/api/v1/visits_controller.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "visits_controller.rb",
+      "parent": "ruby-folder:app/controllers/api/v1",
+      "outputs": [],
+      "description": {
+        "summary": "Gives the visits as JSON to the mobile app.",
+        "docComment": {
+          "text": "Gives the visits as JSON to the mobile app.",
+          "place": {
+            "path": "app/controllers/api/v1/visits_controller.rb",
+            "line": 3
+          },
+          "lastLine": 3
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /api/v1/visits",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/api/v1/visits_controller.rb",
+            "line": 5
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /api/v1/visits/:id",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/api/v1/visits_controller.rb",
+            "line": 7
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/api/v1/visits_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/controllers/api/v1/visits_controller.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/controllers/application_controller.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "application_controller.rb",
+      "parent": "ruby-folder:app/controllers",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/application_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/controllers/application_controller.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/controllers/appointments_controller.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "appointments_controller.rb",
+      "parent": "ruby-folder:app/controllers",
+      "outputs": [],
+      "description": {
+        "summary": "Books and confirms the appointments of a patient.",
+        "docComment": {
+          "text": "Books and confirms the appointments of a patient.",
+          "place": {
+            "path": "app/controllers/appointments_controller.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /patients/:patient_id/appointments",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/appointments_controller.rb",
+            "line": 3
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /patients/:patient_id/appointments/:id",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/appointments_controller.rb",
+            "line": 5
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /patients/:patient_id/appointments/calendar",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/appointments_controller.rb",
+            "line": 13
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /patients/:patient_id/appointments",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/appointments_controller.rb",
+            "line": 7
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /patients/:patient_id/appointments/:id/confirm",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/appointments_controller.rb",
+            "line": 11
+          }
+        }
+      ],
+      "pages": [
+        {
+          "label": "appointments/index.json.jbuilder",
+          "pattern": "rails-view",
+          "place": {
+            "path": "app/views/appointments/index.json.jbuilder",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/controllers/appointments_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/controllers/appointments_controller.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/controllers/comments_controller.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "comments_controller.rb",
+      "parent": "ruby-folder:app/controllers",
+      "outputs": [],
+      "description": {
+        "summary": "Keeps the comments on a member of the staff.",
+        "docComment": {
+          "text": "Keeps the comments on a member of the staff.",
+          "place": {
+            "path": "app/controllers/comments_controller.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /staff/:staff_id/comments",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/comments_controller.rb",
+            "line": 3
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /staff/:staff_id/comments",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/comments_controller.rb",
+            "line": 5
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/comments_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/controllers/comments_controller.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/controllers/notes_controller.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "notes_controller.rb",
+      "parent": "ruby-folder:app/controllers",
+      "outputs": [],
+      "description": {
+        "summary": "Keeps the notes that the staff write about a patient.",
+        "docComment": {
+          "text": "Keeps the notes that the staff write about a patient.",
+          "place": {
+            "path": "app/controllers/notes_controller.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "DELETE /notes/:id",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/notes_controller.rb",
+            "line": 7
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /notes/:id",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/notes_controller.rb",
+            "line": 5
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /patients/:patient_id/notes",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/notes_controller.rb",
+            "line": 3
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/notes_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/controllers/notes_controller.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/controllers/pages_controller.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "pages_controller.rb",
+      "parent": "ruby-folder:app/controllers",
+      "outputs": [],
+      "description": {
+        "summary": "Shows the public pages of the clinic.",
+        "docComment": {
+          "text": "Shows the public pages of the clinic.",
+          "place": {
+            "path": "app/controllers/pages_controller.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/pages_controller.rb",
+            "line": 3
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /about",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/pages_controller.rb",
+            "line": 5
+          }
+        }
+      ],
+      "pages": [
+        {
+          "label": "pages/about.html.erb",
+          "pattern": "rails-view",
+          "place": {
+            "path": "app/views/pages/about.html.erb",
+            "line": null
+          }
+        },
+        {
+          "label": "pages/home.html.erb",
+          "pattern": "rails-view",
+          "place": {
+            "path": "app/views/pages/home.html.erb",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/controllers/pages_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/controllers/pages_controller.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/controllers/patients_controller.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "patients_controller.rb",
+      "parent": "ruby-folder:app/controllers",
+      "outputs": [],
+      "description": {
+        "summary": "Lists, shows and changes the patients.",
+        "docComment": {
+          "text": "Lists, shows and changes the patients.",
+          "place": {
+            "path": "app/controllers/patients_controller.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "DELETE /patients/:id",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/patients_controller.rb",
+            "line": 19
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /patients",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/patients_controller.rb",
+            "line": 3
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /patients/:id",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/patients_controller.rb",
+            "line": 7
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /patients/:id/edit",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/patients_controller.rb",
+            "line": 15
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /patients/new",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/patients_controller.rb",
+            "line": 11
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "PATCH /patients/:id",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/patients_controller.rb",
+            "line": 17
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /patients",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/patients_controller.rb",
+            "line": 13
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "PUT /patients/:id",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/patients_controller.rb",
+            "line": 17
+          }
+        }
+      ],
+      "pages": [
+        {
+          "label": "patients/edit.html.erb",
+          "pattern": "rails-view",
+          "place": {
+            "path": "app/views/patients/edit.html.erb",
+            "line": null
+          }
+        },
+        {
+          "label": "patients/index.html.erb",
+          "pattern": "rails-view",
+          "place": {
+            "path": "app/views/patients/index.html.erb",
+            "line": null
+          }
+        },
+        {
+          "label": "patients/show.html.erb",
+          "pattern": "rails-view",
+          "place": {
+            "path": "app/views/patients/show.html.erb",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/controllers/patients_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/controllers/patients_controller.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/controllers/payments_controller.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "payments_controller.rb",
+      "parent": "ruby-folder:app/controllers",
+      "outputs": [],
+      "description": {
+        "summary": "Receives the events of the payment service.",
+        "docComment": {
+          "text": "Receives the events of the payment service.",
+          "place": {
+            "path": "app/controllers/payments_controller.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "POST /webhooks/payments",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/payments_controller.rb",
+            "line": 3
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "PUT /webhooks/payments",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/payments_controller.rb",
+            "line": 3
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/payments_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/controllers/payments_controller.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/controllers/staff_controller.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "staff_controller.rb",
+      "parent": "ruby-folder:app/controllers",
+      "outputs": [],
+      "description": {
+        "summary": "Shows the staff and the profile of the person who signed in.",
+        "docComment": {
+          "text": "Shows the staff and the profile of the person who signed in.",
+          "place": {
+            "path": "app/controllers/staff_controller.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /profile",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/staff_controller.rb",
+            "line": 5
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /staff",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/staff_controller.rb",
+            "line": 3
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "PATCH /profile",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/staff_controller.rb",
+            "line": 7
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "PUT /profile",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/staff_controller.rb",
+            "line": 7
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/staff_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/controllers/staff_controller.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/mailers/application_mailer.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "application_mailer.rb",
+      "parent": "ruby-folder:app/mailers",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/mailers/application_mailer.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/mailers/application_mailer.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/mailers/appointment_mailer.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "appointment_mailer.rb",
+      "parent": "ruby-folder:app/mailers",
+      "outputs": [],
+      "description": {
+        "summary": "Sends the reminder of an appointment.",
+        "docComment": {
+          "text": "Sends the reminder of an appointment.",
+          "place": {
+            "path": "app/mailers/appointment_mailer.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationMailer"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "appointment_mailer/reminder.text.erb",
+          "pattern": "rails-view",
+          "place": {
+            "path": "app/views/appointment_mailer/reminder.text.erb",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/mailers/appointment_mailer.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/mailers/appointment_mailer.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/application_record.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "application_record.rb",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/application_record.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/application_record.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/appointment.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "appointment.rb",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": {
+        "summary": "One visit of a patient at a time with a member of the staff.",
+        "docComment": {
+          "text": "One visit of a patient at a time with a member of the staff.",
+          "place": {
+            "path": "app/models/appointment.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationRecord"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/appointment.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/appointment.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/appointment_reminder_preference.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "appointment_reminder_preference.rb",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": {
+        "summary": "When and how a patient wants a reminder of an appointment.",
+        "docComment": {
+          "text": "When and how a patient wants a reminder of an appointment.",
+          "place": {
+            "path": "app/models/appointment_reminder_preference.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationRecord"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/appointment_reminder_preference.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/appointment_reminder_preference.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/billing/invoice.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "invoice.rb",
+      "parent": "ruby-folder:app/models/billing",
+      "outputs": [],
+      "description": {
+        "summary": "The bill of one appointment.",
+        "docComment": {
+          "text": "The bill of one appointment.",
+          "place": {
+            "path": "app/models/billing/invoice.rb",
+            "line": 2
+          },
+          "lastLine": 2
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationRecord"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/billing/invoice.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/billing/invoice.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/note.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "note.rb",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": {
+        "summary": "A text that a member of the staff writes.",
+        "docComment": {
+          "text": "A text that a member of the staff writes.",
+          "place": {
+            "path": "app/models/note.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationRecord"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/note.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/note.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/patient.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "patient.rb",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": {
+        "summary": "A person who visits the clinic.",
+        "docComment": {
+          "text": "A person who visits the clinic.",
+          "place": {
+            "path": "app/models/patient.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationRecord"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/patient.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/patient.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/staff_member.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "staff_member.rb",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": {
+        "summary": "A doctor or a nurse of the clinic.",
+        "docComment": {
+          "text": "A doctor or a nurse of the clinic.",
+          "place": {
+            "path": "app/models/staff_member.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationRecord"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/staff_member.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/staff_member.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:engines/reports/app/controllers/reports/summaries_controller.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "summaries_controller.rb",
+      "parent": "ruby-folder:engines/reports/app/controllers/reports",
+      "outputs": [],
+      "description": {
+        "summary": "Shows the summary of each month.",
+        "docComment": {
+          "text": "Shows the summary of each month.",
+          "place": {
+            "path": "engines/reports/app/controllers/reports/summaries_controller.rb",
+            "line": 2
+          },
+          "lastLine": 2
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /summaries",
+          "pattern": "rails-route",
+          "place": {
+            "path": "engines/reports/app/controllers/reports/summaries_controller.rb",
+            "line": 4
+          }
+        }
+      ],
+      "pages": [
+        {
+          "label": "reports/summaries/index.html.erb",
+          "pattern": "rails-view",
+          "place": {
+            "path": "engines/reports/app/views/reports/summaries/index.html.erb",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "engines/reports/app/controllers/reports/summaries_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "engines/reports/app/controllers/reports/summaries_controller.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:engines/reports/lib/reports.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "reports.rb",
+      "parent": "ruby-folder:engines/reports/lib",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "engines/reports/lib/reports.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "engines/reports/lib/reports.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:engines/reports/lib/reports/engine.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "engine.rb",
+      "parent": "ruby-folder:engines/reports/lib/reports",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "engines/reports/lib/reports/engine.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "engines/reports/lib/reports/engine.rb"
+      ]
+    },
+    {
+      "name": "ruby-folder:app",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "parent": "ruby-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/admin/dashboard_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/views/appointment_mailer/reminder.text.erb",
+        "app/views/appointments/index.json.jbuilder",
+        "app/views/layouts/application.html.erb",
+        "app/views/pages/about.html.erb",
+        "app/views/pages/home.html.erb",
+        "app/views/patients/_form.html.erb",
+        "app/views/patients/edit.html.erb",
+        "app/views/patients/index.html.erb",
+        "app/views/patients/show.html.erb",
+        "app/views/shared/_footer.html.erb"
+      ]
+    },
+    {
+      "name": "ruby-folder:app/controllers",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Rails controllers",
+      "label": "controllers",
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/admin/dashboard_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/controllers/admin",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "admin",
+      "parent": "ruby-folder:app/controllers",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/admin/dashboard_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/controllers/api",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "api",
+      "parent": "ruby-folder:app/controllers",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/api/v1/visits_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/controllers/api/v1",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "v1",
+      "parent": "ruby-folder:app/controllers/api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/api/v1/visits_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/mailers",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Rails mailers",
+      "label": "mailers",
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/mailers/application_mailer.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/models",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Rails models",
+      "label": "models",
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/application_record.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/models/billing",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "billing",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/billing/invoice.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:engines/reports/app",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "parent": "ruby-app:engines/reports",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "engines/reports/app/controllers/reports/summaries_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "engines/reports/app/views/reports/summaries/index.html.erb"
+      ]
+    },
+    {
+      "name": "ruby-folder:engines/reports/app/controllers",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Rails controllers",
+      "label": "controllers",
+      "parent": "ruby-folder:engines/reports/app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "engines/reports/app/controllers/reports/summaries_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:engines/reports/app/controllers/reports",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "reports",
+      "parent": "ruby-folder:engines/reports/app/controllers",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "engines/reports/app/controllers/reports/summaries_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:engines/reports/lib",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "lib",
+      "parent": "ruby-app:engines/reports",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "engines/reports/lib/reports.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:engines/reports/lib/reports",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "reports",
+      "parent": "ruby-folder:engines/reports/lib",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "engines/reports/lib/reports/engine.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "ruby-app:.",
+      "to": "database:redis",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "Gemfile",
+            "line": 5
+          },
+          "name": "sidekiq"
+        },
+        {
+          "fact": "package",
+          "place": {
+            "path": "config/routes.rb",
+            "line": 37
+          },
+          "name": "sidekiq"
+        }
+      ]
+    },
+    {
+      "from": "ruby-app:.",
+      "to": "ruby-app:engines/reports",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package-dependency",
+          "place": {
+            "path": "Gemfile",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/appointments_controller.rb",
+      "to": "ruby-file:app/mailers/appointment_mailer.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/controllers/appointments_controller.rb",
+            "line": 8
+          },
+          "name": "AppointmentMailer"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/appointments_controller.rb",
+      "to": "ruby-file:app/models/appointment.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/controllers/appointments_controller.rb",
+            "line": 8
+          },
+          "name": "Appointment"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/patients_controller.rb",
+      "to": "ruby-file:app/models/patient.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/controllers/patients_controller.rb",
+            "line": 4
+          },
+          "name": "Patient"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/models/appointment.rb",
+      "to": "ruby-file:app/models/billing/invoice.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/models/appointment.rb",
+            "line": 5
+          },
+          "name": "has_one :invoice"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/models/appointment.rb",
+      "to": "ruby-file:app/models/patient.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/models/appointment.rb",
+            "line": 3
+          },
+          "name": "belongs_to :patient"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/models/appointment.rb",
+      "to": "ruby-file:app/models/staff_member.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/models/appointment.rb",
+            "line": 4
+          },
+          "name": "belongs_to :doctor"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/models/appointment_reminder_preference.rb",
+      "to": "ruby-file:app/models/appointment.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/models/appointment_reminder_preference.rb",
+            "line": 3
+          },
+          "name": "belongs_to :appointment"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/models/billing/invoice.rb",
+      "to": "ruby-file:app/models/appointment.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/models/billing/invoice.rb",
+            "line": 4
+          },
+          "name": "belongs_to :appointment"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/models/note.rb",
+      "to": "ruby-file:app/models/patient.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/models/note.rb",
+            "line": 4
+          },
+          "name": "belongs_to :patient"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/models/patient.rb",
+      "to": "ruby-file:app/models/appointment.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/models/patient.rb",
+            "line": 3
+          },
+          "name": "has_many :appointments"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/models/patient.rb",
+      "to": "ruby-file:app/models/note.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/models/patient.rb",
+            "line": 4
+          },
+          "name": "has_many :notes"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/models/staff_member.rb",
+      "to": "ruby-file:app/models/appointment.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/models/staff_member.rb",
+            "line": 3
+          },
+          "name": "has_many :appointments"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:engines/reports/lib/reports.rb",
+      "to": "ruby-file:engines/reports/lib/reports/engine.rb",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "engines/reports/lib/reports.rb",
+            "line": 1
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:engines/reports/lib/reports/engine.rb",
+      "to": "ruby-file:engines/reports/lib/reports.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "engines/reports/lib/reports/engine.rb",
+            "line": 3
+          },
+          "name": "Reports"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "constants that Ruby finds through an ancestor or by a name in a string",
+      "place": null
+    },
+    {
+      "text": "database packages that do not name their engine",
+      "place": {
+        "path": "app/models/application_record.rb",
+        "line": 1
+      }
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "inflection rules that the map cannot read",
+      "place": {
+        "path": "config/initializers/inflections.rb",
+        "line": 4
+      }
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "routes that a gem adds with a method",
+      "place": {
+        "path": "config/routes.rb",
+        "line": 2
+      }
+    },
+    {
+      "text": "routes whose controller is not on the map",
+      "place": {
+        "path": "config/routes.rb",
+        "line": 5
+      }
+    },
+    {
+      "text": "routes whose path is not a fixed text",
+      "place": {
+        "path": "config/routes.rb",
+        "line": 32
+      }
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "ruby-app:.",
+      "reason": "configuration",
+      "files": 4
+    },
+    {
+      "app": "ruby-app:engines/reports",
+      "reason": "configuration",
+      "files": 1
+    }
+  ],
+  "notRead": []
+}

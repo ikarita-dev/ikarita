@@ -252,7 +252,16 @@
       ],
       "tags": [],
       "entryPoints": [],
-      "pages": [],
+      "pages": [
+        {
+          "label": "orders/show.html.erb",
+          "pattern": "rails-view",
+          "place": {
+            "path": "app/views/orders/show.html.erb",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "app/controllers/orders_controller.rb",
         "line": null
@@ -890,6 +899,21 @@
       ]
     },
     {
+      "from": "ruby-file:app/models/customer.rb",
+      "to": "ruby-file:app/models/order.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/models/customer.rb",
+            "line": 2
+          },
+          "name": "has_many :orders"
+        }
+      ]
+    },
+    {
       "from": "ruby-file:app/models/order.rb",
       "to": "ruby-file:app/models/concerns/priceable.rb",
       "exact": false,
@@ -901,6 +925,21 @@
             "line": 5
           },
           "name": "Priceable"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/models/order.rb",
+      "to": "ruby-file:app/models/customer.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/models/order.rb",
+            "line": 7
+          },
+          "name": "belongs_to :customer"
         }
       ]
     },

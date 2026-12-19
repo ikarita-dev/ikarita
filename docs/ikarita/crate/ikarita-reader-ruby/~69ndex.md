@@ -29,27 +29,15 @@ None.
 
 ## Used by
 
+- [module `ikarita-reader-ruby::associations`](associations.md) · approximate · `use` line · [`crates/reader-ruby/src/associations.rs:9`](../../../../crates/reader-ruby/src/associations.rs#L9)
 - [module `ikarita-reader-ruby::describe`](describe.md) · approximate · `use` line · [`crates/reader-ruby/src/describe.rs:11`](../../../../crates/reader-ruby/src/describe.rs#L11)
-- [module `ikarita-reader-ruby::facts`](facts.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/facts.rs:13`](../../../../crates/reader-ruby/src/facts.rs#L13)
+- [module `ikarita-reader-ruby::entry_points`](entry_points.md) · approximate · `use` line · [`crates/reader-ruby/src/entry_points.rs:15`](../../../../crates/reader-ruby/src/entry_points.rs#L15)
+- [module `ikarita-reader-ruby::facts`](facts.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/facts.rs:15`](../../../../crates/reader-ruby/src/facts.rs#L15)
 - [module `ikarita-reader-ruby::services`](services.md) · approximate · `use` line · [`crates/reader-ruby/src/services.rs:15`](../../../../crates/reader-ruby/src/services.rs#L15)
 - [module `ikarita-reader-ruby::top`](top.md) · approximate · `use` line · [`crates/reader-ruby/src/top.rs:6`](../../../../crates/reader-ruby/src/top.rs#L6)
 
-Indirect: 9 more parts, through the parts above.
+Indirect: 11 more parts, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_reader_ruby__describe["module describe"]
-  crate__ikarita_reader_ruby__facts["module facts"]
-  crate__ikarita_reader_ruby___T69ndex["module index"]:::this
-  crate__ikarita_reader_ruby__paths["module paths"]
-  crate__ikarita_reader_ruby__services["module services"]
-  crate__ikarita_reader_ruby__top["module top"]
-  crate__ikarita_reader_ruby__describe -.-> crate__ikarita_reader_ruby___T69ndex
-  crate__ikarita_reader_ruby__facts -.-> crate__ikarita_reader_ruby___T69ndex
-  crate__ikarita_reader_ruby___T69ndex -.-> crate__ikarita_reader_ruby__paths
-  crate__ikarita_reader_ruby__services -.-> crate__ikarita_reader_ruby___T69ndex
-  crate__ikarita_reader_ruby__top -.-> crate__ikarita_reader_ruby___T69ndex
-  classDef this stroke-width:3px
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

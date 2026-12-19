@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the map of a level"
 description: "Specifies how the page draws one level from its places: the SVG structure, the box of a part line by line, the shape of each role, the box of the open part and the frame, the outside box, the line and its arrow head, the pointer and the click, and the fit, the size and the move of the picture."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T13:56:20+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T21:38:08+09:00" }
 ---
 
 This file specifies how the interactive page draws one level. The page
@@ -73,7 +73,7 @@ the box: each line has its rule for a long text.
 | Line | Content | Look | Long text |
 | --- | --- | --- | --- |
 | 1 | the word of the mark when the box has one ([The views](/spec/12c-page-views.md)), the kind word, then one chip for each output that the kind word does not say (D242) | 14 px high; gap 6 px. The kind word: 600 9.5px, capitals, letter spacing 0.03em, `--quiet` (`--soft` on a box with a mark). An output chip: 600 10px, line height 12px, padding 0 5px, 1 px border `--line-bright`, `--soft`, not in capitals | cut at the end of the box; on a box with a mark, the kind word and a chip show only when they fit whole |
-| 2 | the label | 600 13.5px, line height 1.4, letter spacing −0.02em, margin 1 px at the top | one line; a label whose characters × 8.4 px are more than the room of the box (its width − 22) has two lines, cut with `…` at the end of the second, and the description then has one line (D432) |
+| 2 | the label | 600 13.5px, line height 1.4, letter spacing −0.02em, margin 1 px at the top | one line; a label whose characters × 8.4 px are more than the room of the box (its width − 22) has two lines, and the description then has one line (D432). A line breaks only after `_`, `-`, `/` or a space, or before the last `.`; the first line takes as many pieces as fit; a line that still does not fit ends with `…` (D450) |
 | 3 | the description (a code part) or the facts (a data store) | 11px, line height 1.3, `--soft`, margin 1 px at the top | two lines at most, cut with `…` at the end of the second; a word longer than a line breaks |
 | 4 | the badges, then the count of the parts inside | at the bottom of the box, 17 px high; only for a code part | the badges are cut at the right; the count is never cut |
 
@@ -498,7 +498,7 @@ browser asks for reduced motion, the picture jumps, as in
 | --- | --- |
 | D29, D98, D204, D215, D216 | The shape of each role; The sign of a role |
 | D33, D111 | The text of a box of the level (badges) |
-| D432 | The text of a box of the level (a long label) |
+| D432, D450 | The text of a box of the level (a long label) |
 | D38 | The SVG |
 | D48 | The line |
 | D52, D117 | The text of a box of the level |

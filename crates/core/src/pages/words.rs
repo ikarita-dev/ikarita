@@ -117,6 +117,9 @@ pub(crate) fn relation_fact_word(fact: FactKind, name: Option<&str>) -> String {
                 _ => "runs",
             };
             match name {
+                // 27e, D444: an association says only its call
+                // (`has_many :line_items`); a constant name has no space.
+                Some(name) if fact == FactKind::Constant && name.contains(' ') => code_span(name),
                 Some(name) => format!("{word} {}", code_span(name)),
                 None => word.to_owned(),
             }

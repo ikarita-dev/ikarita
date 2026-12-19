@@ -277,3 +277,18 @@ fn the_page_of_a_data_store_says_what_uses_it_for() {
     assert!(page.find("## Used for").unwrap() < page.find("## What it does").unwrap());
     assert!(!file(&files, "crate/a.md").contains("## Used for"));
 }
+
+#[test]
+fn an_association_says_its_call_and_a_constant_its_word() {
+    use super::words::relation_fact_word;
+    // 27e, D444: the call of an association, not `constant`; D428 for a
+    // constant name.
+    assert_eq!(
+        relation_fact_word(FactKind::Constant, Some("has_many :line_items")),
+        "`has_many :line_items`"
+    );
+    assert_eq!(
+        relation_fact_word(FactKind::Constant, Some("Billing::Refund")),
+        "constant `Billing::Refund`"
+    );
+}

@@ -27,20 +27,25 @@ None.
 ## Uses
 
 - [module `ikarita-reader-ruby::parse::doc`](doc.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/parse/walk.rs:11`](../../../../../crates/reader-ruby/src/parse/walk.rs#L11)
-- [module `ikarita-reader-ruby::parse::env`](env.md) · approximate · path in the code · [`crates/reader-ruby/src/parse/walk.rs:94`](../../../../../crates/reader-ruby/src/parse/walk.rs#L94)
+- [module `ikarita-reader-ruby::parse::env`](env.md) · approximate · path in the code · [`crates/reader-ruby/src/parse/walk.rs:96`](../../../../../crates/reader-ruby/src/parse/walk.rs#L96)
+- [module `ikarita-reader-ruby::parse::model`](model.md) · approximate · path in the code · [`crates/reader-ruby/src/parse/walk.rs:120`](../../../../../crates/reader-ruby/src/parse/walk.rs#L120)
 
 ## Used by
 
-None.
+- [module `ikarita-reader-ruby::parse::dsl`](dsl.md) · approximate · `use` line · [`crates/reader-ruby/src/parse/dsl.rs:12`](../../../../../crates/reader-ruby/src/parse/dsl.rs#L12)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
   crate__ikarita_reader_ruby__parse__doc["module doc"]
+  crate__ikarita_reader_ruby__parse__dsl["module dsl"]
   crate__ikarita_reader_ruby__parse__env["module env"]
+  crate__ikarita_reader_ruby__parse__model["module model"]
   crate__ikarita_reader_ruby__parse__walk["module walk"]:::this
+  crate__ikarita_reader_ruby__parse__dsl -.-> crate__ikarita_reader_ruby__parse__walk
   crate__ikarita_reader_ruby__parse__walk -.-> crate__ikarita_reader_ruby__parse__doc
   crate__ikarita_reader_ruby__parse__walk -.-> crate__ikarita_reader_ruby__parse__env
+  crate__ikarita_reader_ruby__parse__walk -.-> crate__ikarita_reader_ruby__parse__model
   classDef this stroke-width:3px
 ```

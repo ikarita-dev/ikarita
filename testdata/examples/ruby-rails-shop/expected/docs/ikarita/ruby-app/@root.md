@@ -23,7 +23,7 @@ Not on the map: 1 test, 2 scripts, 2 configuration files, 1 packaging file.
 
 ## Entry points and pages
 
-None.
+- Page `orders/show.html.erb` · [Ruby file `app/controllers/orders_controller.rb`](@root/app/controllers/orders_controller~2erb.md) · [`app/views/orders/show.html.erb`](../../../app/views/orders/show.html.erb)
 
 ## Uses
 

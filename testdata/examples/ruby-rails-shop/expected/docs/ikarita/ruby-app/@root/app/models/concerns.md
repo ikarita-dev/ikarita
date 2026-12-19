@@ -28,7 +28,7 @@ None.
 
 - [Ruby file `app/models/order.rb`](order~2erb.md) · approximate · 1 relation of a part inside · [`app/models/order.rb:5`](../../../../../../app/models/order.rb#L5)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 

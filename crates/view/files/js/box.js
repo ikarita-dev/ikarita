@@ -13,6 +13,16 @@ function markWord(cls) {
 // so a label never gets cut.
 const LABEL_CHAR = 8.4;
 
+// The two lines of a long label: a break only after `_`, `-`, `/` or a
+// space, or before the last `.`; a line that is still too long ends with
+// `…` (D450).
+function labelLines(label, room) {
+  const pieces = label.split(/(?<=[_\-/ ])|(?=\.[^.]*$)/);
+  let one = pieces.shift();
+  while (pieces.length > 0 && (one + pieces[0]).length * LABEL_CHAR <= room) one += pieces.shift();
+  return [one, pieces.join('')].map((line) => element('span', null, line));
+}
+
 // The kind word and chips, the label, the description or the facts, and
 // the badges.
 function levelText(part, ending, width, readers) {
@@ -23,7 +33,7 @@ function levelText(part, ending, width, readers) {
       kindNodes(part),
       outputWords(part).map((word) => element('span', 'chip', word)),
     ]),
-    element('div', wraps ? 'label wraps' : 'label', part.label),
+    wraps ? element('div', 'label wraps', labelLines(part.label, width - 22)) : element('div', 'label', part.label),
   ];
   if (!isCode(part)) {
     lines.push(element('div', 'summary', boxFacts(part, width, wraps ? 1 : 2, readers)));

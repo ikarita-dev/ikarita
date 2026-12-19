@@ -1,0 +1,200 @@
+//! A Ruby file of calls as data (27e, "The routes", "The inflection
+//! rules"): `config/routes.rb`, `config/routes/<name>.rb` and
+//! `config/initializers/inflections.rb`. The parse child gives each call
+//! of a statement with its literal arguments and the call whose block
+//! holds it; the reader gives them their meaning. No code runs. Both
+//! branches of an `if` and the block of a loop are walked: the map shows
+//! the code. The list is flat, so a deep file needs no deep reply.
+
+use serde::{Deserialize, Serialize};
+use tree_sitter::{Node, Tree};
+
+use super::walk::constant_path;
+use super::{first_error, fixed_text, line_of, text};
+
+/// The most calls of one file (as `Budget::ITEMS` of 03c).
+pub(crate) const CALLS: usize = 20_000;
+/// The deepest list or pair of an argument that the parse reads.
+const DEPTH: usize = 4;
+/// The longest text of a receiver that the parse keeps.
+const RECEIVER: usize = 200;
+
+/// One literal argument of a call.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub(crate) enum Arg {
+    /// `:orders`, `%i[a b]` items.
+    Sym(String),
+    /// A string with no interpolation.
+    Str(String),
+    /// `[…]`, `%w[…]`, `%i[…]`.
+    List(Vec<Arg>),
+    /// `key: value`, `:key => value`, `"path" => "c#a"`.
+    Pair(Box<Arg>, Box<Arg>),
+    Bool(bool),
+    /// A constant path (`Accounts::Engine`).
+    Const(String),
+    /// Each other value: a call, a lambda, an interpolation, a hash.
+    Other,
+}
+
+/// One call of a statement.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub(crate) struct DslCall {
+    /// The receiver as written (`Rails.application.routes`), cut.
+    pub receiver: Option<String>,
+    pub method: String,
+    pub args: Vec<Arg>,
+    pub line: u32,
+    /// True when the call has a block.
+    pub block: bool,
+    /// The index of the call whose block holds this call.
+    pub parent: Option<u32>,
+}
+
+/// The calls of one file.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub(crate) struct DslFile {
+    pub calls: Vec<DslCall>,
+    /// True when the tree has an error: only the calls before it count.
+    pub partial: bool,
+    /// True when the file has more calls than `CALLS`.
+    pub over: bool,
+}
+
+/// The nodes whose statements are walked as if they were outside them.
+fn is_through(kind: &str) -> bool {
+    matches!(
+        kind,
+        "program"
+            | "body_statement"
+            | "block_body"
+            | "if"
+            | "unless"
+            | "elsif"
+            | "else"
+            | "then"
+            | "begin"
+            | "parenthesized_statements"
+            | "if_modifier"
+            | "unless_modifier"
+    )
+}
+
+/// The calls of a tree.
+pub(super) fn dsl_of(tree: &Tree, source: &str) -> DslFile {
+    let limit = first_error(tree).unwrap_or(usize::MAX);
+    let mut file = DslFile {
+        partial: limit != usize::MAX,
+        ..DslFile::default()
+    };
+    // The nodes to walk, the last one first, with the call that holds
+    // them.
+    let mut stack: Vec<(Node<'_>, Option<u32>)> = vec![(tree.root_node(), None)];
+    while let Some((node, parent)) = stack.pop() {
+        if node.start_byte() >= limit {
+            continue;
+        }
+        let mut children: Vec<(Node<'_>, Option<u32>)> = Vec::new();
+        if node.kind() == "call" {
+            let Some(method) = node.child_by_field_name("method") else {
+                continue;
+            };
+            if file.calls.len() >= CALLS {
+                file.over = true;
+                break;
+            }
+            let block = node.child_by_field_name("block");
+            let index = u32::try_from(file.calls.len()).unwrap_or(u32::MAX);
+            file.calls.push(DslCall {
+                receiver: node.child_by_field_name("receiver").map(|receiver| {
+                    let written = text(receiver, source);
+                    let mut end = written.len().min(RECEIVER);
+                    while !written.is_char_boundary(end) {
+                        end -= 1;
+                    }
+                    written[..end].to_owned()
+                }),
+                method: text(method, source).to_owned(),
+                args: node
+                    .child_by_field_name("arguments")
+                    .map(|list| arguments(list, source))
+                    .unwrap_or_default(),
+                line: line_of(node),
+                block: block.is_some(),
+                parent,
+            });
+            if let Some(body) = block.and_then(|block| block.child_by_field_name("body")) {
+                children.push((body, Some(index)));
+            }
+        } else if is_through(node.kind()) {
+            let mut cursor = node.walk();
+            for (at, child) in node.named_children(&mut cursor).enumerate() {
+                let condition = node
+                    .field_name_for_named_child(u32::try_from(at).unwrap_or(u32::MAX))
+                    == Some("condition");
+                if !condition {
+                    children.push((child, parent));
+                }
+            }
+        }
+        stack.extend(children.into_iter().rev());
+    }
+    file
+}
+
+/// The arguments of an argument list.
+fn arguments(list: Node<'_>, source: &str) -> Vec<Arg> {
+    let mut cursor = list.walk();
+    list.named_children(&mut cursor)
+        .filter(|node| node.kind() != "comment")
+        .map(|node| arg(node, source, 0))
+        .collect()
+}
+
+/// One argument.
+fn arg(node: Node<'_>, source: &str, depth: usize) -> Arg {
+    if depth > DEPTH {
+        return Arg::Other;
+    }
+    match node.kind() {
+        "simple_symbol" => Arg::Sym(text(node, source).trim_start_matches(':').to_owned()),
+        "hash_key_symbol" | "bare_symbol" => Arg::Sym(text(node, source).to_owned()),
+        "delimited_symbol" => {
+            let inner = text(node, source);
+            let plain = inner.len() > 3 && !inner.contains("#{");
+            if plain {
+                Arg::Sym(inner[2..inner.len() - 1].to_owned())
+            } else {
+                Arg::Other
+            }
+        }
+        "string" | "bare_string" => fixed_text(node, source).map_or(Arg::Other, Arg::Str),
+        "true" => Arg::Bool(true),
+        "false" => Arg::Bool(false),
+        "constant" | "scope_resolution" => {
+            constant_path(node, source).map_or(Arg::Other, Arg::Const)
+        }
+        "array" | "string_array" | "symbol_array" => {
+            let mut cursor = node.walk();
+            Arg::List(
+                node.named_children(&mut cursor)
+                    .map(|item| arg(item, source, depth + 1))
+                    .collect(),
+            )
+        }
+        "pair" => match (
+            node.child_by_field_name("key"),
+            node.child_by_field_name("value"),
+        ) {
+            (Some(key), Some(value)) => Arg::Pair(
+                Box::new(arg(key, source, depth + 1)),
+                Box::new(arg(value, source, depth + 1)),
+            ),
+            _ => Arg::Other,
+        },
+        _ => Arg::Other,
+    }
+}
+
+#[cfg(test)]
+mod tests;

@@ -172,6 +172,23 @@ impl Index {
         self.names.contains_key(&key(&segments))
     }
 
+    /// The file of a full name, tried first inside each name of the
+    /// nesting (innermost first) and then at the top, with no shorter
+    /// name: `Admin::OrdersController` gives its own file or `None`
+    /// (27e, the controller of a route).
+    pub(crate) fn exact(&self, name: &str, nesting: &[String]) -> Option<&str> {
+        let segments: Vec<&str> = name.trim_start_matches("::").split("::").collect();
+        nesting
+            .iter()
+            .map(|outer| {
+                let mut full: Vec<&str> = outer.split("::").collect();
+                full.extend_from_slice(&segments);
+                full
+            })
+            .chain(std::iter::once(segments.clone()))
+            .find_map(|full| self.owner(&full))
+    }
+
     /// The file of a reference in a file, with its nesting (the full
     /// names around it, innermost first), or `None` (27c, "The
     /// resolution").

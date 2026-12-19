@@ -168,6 +168,8 @@ fn a_rails_app_gives_its_folders_files_and_constant_lines() {
             "orders_controller.rb -> order.rb (constant)",
             "orders_controller.rb -> refund.rb (constant)",
             "order.rb -> priceable.rb (constant)",
+            // `belongs_to :customer` (27e, D417).
+            "order.rb -> customer.rb (constant)",
             "order.rb -> tax_table.rb (constant)",
             "refund.rb -> order.rb (constant)",
         ]
@@ -281,4 +283,5 @@ fn a_gem_with_a_command_gives_exact_require_lines() {
 }
 
 mod apps;
+mod rails_b;
 mod services;

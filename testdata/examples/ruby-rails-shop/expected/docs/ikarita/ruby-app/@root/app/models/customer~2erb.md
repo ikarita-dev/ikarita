@@ -23,12 +23,23 @@ None.
 
 ## Uses
 
-None.
+- [Ruby file `app/models/order.rb`](order~2erb.md) · approximate · `has_many :orders` · [`app/models/customer.rb:2`](../../../../../../app/models/customer.rb#L2)
+
+Indirect: 2 more parts, through the parts above.
 
 ## Used by
 
-None.
+- [Ruby file `app/models/order.rb`](order~2erb.md) · approximate · `belongs_to :customer` · [`app/models/order.rb:7`](../../../../../../app/models/order.rb#L7)
+
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  ruby_app___Aroot__app__models__customer_T2erb["Ruby file customer.rb"]:::this
+  ruby_app___Aroot__app__models__order_T2erb["Ruby file order.rb"]
+  ruby_app___Aroot__app__models__customer_T2erb -.-> ruby_app___Aroot__app__models__order_T2erb
+  ruby_app___Aroot__app__models__order_T2erb -.-> ruby_app___Aroot__app__models__customer_T2erb
+  classDef this stroke-width:3px
+```

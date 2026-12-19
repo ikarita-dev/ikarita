@@ -23,6 +23,11 @@ function element(tag, className, content, attributes) {
   return filled(node, attributes, content);
 }
 
+// A path or a route that breaks only after a `/` (D444).
+function breakable(text) {
+  return text.split(/(?<=\/)/).map((piece) => [piece, element('wbr')]);
+}
+
 function svgElement(tag, attributes, content) {
   return filled(document.createElementNS(SVG_NAMESPACE, tag), attributes, content);
 }

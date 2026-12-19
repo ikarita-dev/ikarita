@@ -20,6 +20,10 @@ pub(crate) const OVER_FILES: &str = "code files over the limit of the map";
 pub(crate) const REFUSED: &str = "files too large or too deeply nested to read";
 pub(crate) const NO_ENGINE: &str = "database packages that do not name their engine";
 pub(crate) const ENV_DYNAMIC: &str = "environment variables with a name that is not a fixed text";
+pub(crate) const INFLECTIONS: &str = "inflection rules that the map cannot read";
+pub(crate) const NOT_ON_MAP: &str = "routes whose controller is not on the map";
+pub(crate) const GEM_ROUTES: &str = "routes that a gem adds with a method";
+pub(crate) const PATH_NOT_FIXED: &str = "routes whose path is not a fixed text";
 
 /// Each fixed text of `notLookedFor` that the reader gives (09c): a test
 /// checks that each one is safe as markdown.
@@ -38,9 +42,15 @@ pub fn not_looked_for_texts() -> Vec<String> {
         REFUSED,
         ENV_DYNAMIC,
         NO_ENGINE,
+        INFLECTIONS,
+        NOT_ON_MAP,
+        GEM_ROUTES,
+        PATH_NOT_FIXED,
     ]
     .map(str::to_owned)
-    .to_vec()
+    .into_iter()
+    .chain([ikarita_model::over_the_limit(crate::routes::ROUTE)])
+    .collect()
 }
 
 /// One entry.

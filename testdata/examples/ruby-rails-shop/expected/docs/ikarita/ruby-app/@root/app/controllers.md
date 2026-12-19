@@ -18,7 +18,7 @@ No description in the code.
 
 ## Entry points and pages
 
-None.
+- Page `orders/show.html.erb` · [Ruby file `app/controllers/orders_controller.rb`](controllers/orders_controller~2erb.md) · [`app/views/orders/show.html.erb`](../../../../../app/views/orders/show.html.erb)
 
 ## Uses
 

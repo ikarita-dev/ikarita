@@ -1,0 +1,1274 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "database:redis",
+        "boxes": [
+          {
+            "part": "ruby-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-app:.",
+            "to": "database:redis",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-app:.",
+        "boxes": [
+          {
+            "part": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-app:engines/reports",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-app:.",
+            "to": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-app:.",
+            "to": "ruby-app:engines/reports",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-app:engines/reports",
+        "boxes": [
+          {
+            "part": "ruby-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-app:.",
+            "to": "ruby-app:engines/reports",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-app:.",
+    "selected": [
+      {
+        "part": "ruby-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "ruby-app:engines/reports",
+    "selected": [
+      {
+        "part": "ruby-app:engines/reports",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:engines/reports/app",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:engines/reports/lib",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app",
+    "selected": [
+      {
+        "part": "ruby-folder:app",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app/controllers",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/mailers",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/mailers",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/mailers",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/mailers",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/models",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/models",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app/controllers",
+    "selected": [
+      {
+        "part": "ruby-file:app/controllers/application_controller.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/controllers/appointments_controller.rb",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/mailers",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/controllers/appointments_controller.rb",
+            "to": "ruby-folder:app/mailers",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/appointments_controller.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/controllers/comments_controller.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/controllers/notes_controller.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/controllers/pages_controller.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/controllers/patients_controller.rb",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/controllers/patients_controller.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/controllers/payments_controller.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/controllers/staff_controller.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app/controllers",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/mailers",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/controllers/appointments_controller.rb",
+            "to": "ruby-folder:app/mailers",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/appointments_controller.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/patients_controller.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/controllers/admin",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app/controllers/api",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app/mailers",
+        "boxes": [
+          {
+            "part": "ruby-file:app/controllers/appointments_controller.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/controllers/appointments_controller.rb",
+            "to": "ruby-folder:app/mailers",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/models",
+        "boxes": [
+          {
+            "part": "ruby-file:app/controllers/appointments_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:app/controllers/patients_controller.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/controllers/appointments_controller.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/patients_controller.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app/controllers/admin",
+    "selected": [
+      {
+        "part": "ruby-file:app/controllers/admin/dashboard_controller.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/controllers/admin/patients_controller.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app/controllers/admin",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app/controllers/api",
+    "selected": [
+      {
+        "part": "ruby-folder:app/controllers/api",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app/controllers/api/v1",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app/controllers/api/v1",
+    "selected": [
+      {
+        "part": "ruby-file:app/controllers/api/v1/visits_controller.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app/controllers/api/v1",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app/mailers",
+    "selected": [
+      {
+        "part": "ruby-file:app/mailers/application_mailer.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/mailers/appointment_mailer.rb",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-file:app/mailers/appointment_mailer.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/controllers",
+        "boxes": [
+          {
+            "part": "ruby-file:app/mailers/appointment_mailer.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-file:app/mailers/appointment_mailer.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/mailers",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-file:app/mailers/appointment_mailer.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app/models",
+    "selected": [
+      {
+        "part": "ruby-file:app/models/application_record.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/models/appointment.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/appointment_reminder_preference.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:app/models/note.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-file:app/models/patient.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:app/models/staff_member.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-folder:app/models/billing",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/appointment.rb",
+            "to": "ruby-file:app/models/patient.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/models/appointment.rb",
+            "to": "ruby-file:app/models/staff_member.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/models/appointment.rb",
+            "to": "ruby-folder:app/models/billing",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/models/appointment_reminder_preference.rb",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/models/note.rb",
+            "to": "ruby-file:app/models/patient.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/patient.rb",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/models/patient.rb",
+            "to": "ruby-file:app/models/note.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/staff_member.rb",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-file:app/models/patient.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/models/billing",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/models/appointment_reminder_preference.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/appointment.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/models/note.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-file:app/models/patient.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-file:app/models/staff_member.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-folder:app/models/billing",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/appointment.rb",
+            "to": "ruby-file:app/models/patient.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/appointment.rb",
+            "to": "ruby-file:app/models/staff_member.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/appointment.rb",
+            "to": "ruby-folder:app/models/billing",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/appointment_reminder_preference.rb",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/models/note.rb",
+            "to": "ruby-file:app/models/patient.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/patient.rb",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/patient.rb",
+            "to": "ruby-file:app/models/note.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/staff_member.rb",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-folder:app/models/billing",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/models/note.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/appointment.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-file:app/models/appointment_reminder_preference.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-file:app/models/patient.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:app/models/staff_member.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:app/models/billing",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/appointment.rb",
+            "to": "ruby-file:app/models/patient.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/appointment.rb",
+            "to": "ruby-file:app/models/staff_member.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/appointment.rb",
+            "to": "ruby-folder:app/models/billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/appointment_reminder_preference.rb",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/note.rb",
+            "to": "ruby-file:app/models/patient.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/models/patient.rb",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/patient.rb",
+            "to": "ruby-file:app/models/note.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/models/staff_member.rb",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-file:app/models/patient.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/models/billing",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/models/patient.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/appointment.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:app/models/appointment_reminder_preference.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-file:app/models/note.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:app/models/staff_member.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-folder:app/models/billing",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/appointment.rb",
+            "to": "ruby-file:app/models/patient.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/models/appointment.rb",
+            "to": "ruby-file:app/models/staff_member.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/appointment.rb",
+            "to": "ruby-folder:app/models/billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/appointment_reminder_preference.rb",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/note.rb",
+            "to": "ruby-file:app/models/patient.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/models/patient.rb",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/models/patient.rb",
+            "to": "ruby-file:app/models/note.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/models/staff_member.rb",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-file:app/models/patient.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/models/billing",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/models/staff_member.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/appointment.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:app/models/appointment_reminder_preference.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-file:app/models/note.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-file:app/models/patient.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:app/models/billing",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/appointment.rb",
+            "to": "ruby-file:app/models/patient.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/appointment.rb",
+            "to": "ruby-file:app/models/staff_member.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/models/appointment.rb",
+            "to": "ruby-folder:app/models/billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/appointment_reminder_preference.rb",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/note.rb",
+            "to": "ruby-file:app/models/patient.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/patient.rb",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/patient.rb",
+            "to": "ruby-file:app/models/note.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/staff_member.rb",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-file:app/models/patient.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/models/billing",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/controllers",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/appointment.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/models/note.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-file:app/models/patient.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/models/staff_member.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-folder:app/models/billing",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/appointment.rb",
+            "to": "ruby-file:app/models/patient.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/appointment.rb",
+            "to": "ruby-file:app/models/staff_member.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/appointment.rb",
+            "to": "ruby-folder:app/models/billing",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/note.rb",
+            "to": "ruby-file:app/models/patient.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/patient.rb",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/patient.rb",
+            "to": "ruby-file:app/models/note.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/staff_member.rb",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-file:app/models/patient.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/models/billing",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/models",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-file:app/models/patient.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/models/billing",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/appointment.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:app/models/appointment_reminder_preference.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-file:app/models/note.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-file:app/models/patient.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-file:app/models/staff_member.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/appointment.rb",
+            "to": "ruby-file:app/models/patient.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/appointment.rb",
+            "to": "ruby-file:app/models/staff_member.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/appointment.rb",
+            "to": "ruby-folder:app/models/billing",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/models/appointment_reminder_preference.rb",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/note.rb",
+            "to": "ruby-file:app/models/patient.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/patient.rb",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/patient.rb",
+            "to": "ruby-file:app/models/note.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/staff_member.rb",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-file:app/models/patient.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/models/billing",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app/models/billing",
+    "selected": [
+      {
+        "part": "ruby-file:app/models/appointment.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/billing/invoice.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/appointment.rb",
+            "to": "ruby-file:app/models/billing/invoice.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/models/billing/invoice.rb",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/models/billing/invoice.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/appointment.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/appointment.rb",
+            "to": "ruby-file:app/models/billing/invoice.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/models/billing/invoice.rb",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/models/billing",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/appointment.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/appointment.rb",
+            "to": "ruby-file:app/models/billing/invoice.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/models/billing/invoice.rb",
+            "to": "ruby-file:app/models/appointment.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:engines/reports/app",
+    "selected": [
+      {
+        "part": "ruby-folder:engines/reports/app",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:engines/reports/app/controllers",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:engines/reports/app/controllers",
+    "selected": [
+      {
+        "part": "ruby-folder:engines/reports/app/controllers",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:engines/reports/app/controllers/reports",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:engines/reports/app/controllers/reports",
+    "selected": [
+      {
+        "part": "ruby-file:engines/reports/app/controllers/reports/summaries_controller.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:engines/reports/app/controllers/reports",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:engines/reports/lib",
+    "selected": [
+      {
+        "part": "ruby-file:engines/reports/lib/reports.rb",
+        "boxes": [
+          {
+            "part": "ruby-folder:engines/reports/lib/reports",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:engines/reports/lib/reports.rb",
+            "to": "ruby-folder:engines/reports/lib/reports",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:engines/reports/lib/reports",
+            "to": "ruby-file:engines/reports/lib/reports.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:engines/reports/lib",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:engines/reports/lib/reports",
+        "boxes": [
+          {
+            "part": "ruby-file:engines/reports/lib/reports.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:engines/reports/lib/reports.rb",
+            "to": "ruby-folder:engines/reports/lib/reports",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:engines/reports/lib/reports",
+            "to": "ruby-file:engines/reports/lib/reports.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:engines/reports/lib/reports",
+    "selected": [
+      {
+        "part": "ruby-file:engines/reports/lib/reports.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:engines/reports/lib/reports/engine.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:engines/reports/lib/reports.rb",
+            "to": "ruby-file:engines/reports/lib/reports/engine.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:engines/reports/lib/reports/engine.rb",
+            "to": "ruby-file:engines/reports/lib/reports.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:engines/reports/lib/reports/engine.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:engines/reports/lib/reports.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:engines/reports/lib/reports.rb",
+            "to": "ruby-file:engines/reports/lib/reports/engine.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:engines/reports/lib/reports/engine.rb",
+            "to": "ruby-file:engines/reports/lib/reports.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:engines/reports/lib/reports",
+        "boxes": [
+          {
+            "part": "ruby-file:engines/reports/lib/reports.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:engines/reports/lib/reports.rb",
+            "to": "ruby-file:engines/reports/lib/reports/engine.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:engines/reports/lib/reports/engine.rb",
+            "to": "ruby-file:engines/reports/lib/reports.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the patterns"
 description: "Specifies what a pattern is, what it receives and gives back, when a reader runs it, the identifiers of the patterns of v0, and how a contributor adds a pattern."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T01:10:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T21:30:00+09:00" }
 ---
 
 This file specifies the boundary of a pattern: what a pattern receives,
@@ -100,6 +100,16 @@ word of the App, and their unit is one App:
 
 The patterns of one framework share one example repository
 (`js-pattern-next`, `js-pattern-astro`, `js-pattern-sveltekit`).
+
+From Ruby release B ([27e](/spec/27e-ruby-rails-later.md), D415, D416)
+the reader `ruby` has three patterns of a Rails app or engine. Their unit
+is one App; they share the example `ruby-rails-routes`:
+
+| Identifier | Reader | Gives | App word |
+| --- | --- | --- | --- |
+| `rails-route` | `ruby` | `rest` | `Rails app`, `Rails engine` (`config/routes.rb`) |
+| `rails-mount` | `ruby` | `rest` | `Rails app` (a `mount` of an engine or a Rack app) |
+| `rails-view` | `ruby` | `page` | `Rails app`, `Rails engine` (`app/views/`) |
 
 UTCP has no pattern in v0, and the map says so (D106). The reader files
 give the exact rules of each pattern:
