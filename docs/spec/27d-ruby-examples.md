@@ -4,7 +4,7 @@ title: "ikarita spec 27d — the Ruby reader: examples, tests, data, order of wo
 description: "The made-up example repositories of release A of the Ruby reader (a Rails app, a plain gem, a Rails engine in the same repository, a Sinatra app, loose scripts and a Homebrew formula, a Go command line beside a Rails app, descriptions, constants, errors, services), the tests of the same kinds as the other readers, the change of the map data and of the committed map, the order of work, the size and the speed goal. The fourth of five files on the Ruby reader."
 tags: [ikarita, spec, ruby, issue-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-20T01:49:01+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-20T09:19:42+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-19T12:58:00+09:00" }
 ---
 
@@ -272,7 +272,7 @@ variables with a name that is not a fixed text`).
   release, 0.89 s debug). The CI job on macOS Intel runs the tests on
   a slow, busy runner, where the round trips cost most.
 - **The time limit of the debug build** (D495): the speed test has a
-  limit of 30 seconds, and it runs alone, in the test binary of the
+  limit of 15 seconds (D496), and it runs alone, in the test binary of the
   speed tests (16b, "The speed tests"). On the shared runner of macOS
   x86-64 it took 32.6 seconds next to the tests of the commands, and
   passed on the same code 30 minutes before. Alone, `cargo test` of the
