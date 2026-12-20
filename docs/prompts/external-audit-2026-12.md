@@ -3,7 +3,7 @@ type: Prompt
 title: "Prompt of the external audit of ikarita up to 0.1.0-alpha.15"
 description: "One prompt for one autonomous agent session with one CTO: phase 1 audits security and performance and fixes what it proves; phase 2 audits the design and the output against the goal of ikarita and makes a prototype for each proposed improvement. The owner reads only the final report."
 tags: [ikarita, audit, prompt]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-20T16:07:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-20T16:08:21+09:00" }
 ---
 
 # Prompt of the external audit (December 2026)
@@ -42,6 +42,30 @@ committed map in `docs/ikarita/`, and an interactive page
   checks, try the result.
 - **Phase 1, then phase 2.** Start phase 2 only when each item of phase 1
   is done or written as not done with its reason.
+
+### Small sub-phases, committed as the work progresses
+
+- **Split each phase into small sub-phases** before you start it, as
+  listed below (1a to 1f, 2a to 2f). Split a sub-phase again when one
+  worker cannot finish it in about two hours. Write the list in the
+  progress file, with the state of each item: not started, running,
+  done, or not done with its reason.
+- **One worker, one small item, one branch.** Give each worker one item
+  with a narrow brief: one area to audit, one finding to fix, one app to
+  test, or one prototype.
+- **Workers commit and push as they progress,** not only at the end:
+  after each step that works (for example the failing test, then the fix,
+  then the docs), with a clear message. Each commit leaves the branch in
+  a state where the checks pass, except a commit that only adds the
+  failing test of a finding, which says so in its message. Push the
+  branch after each commit, so that a stop loses at most one step.
+- **Notes are work too.** A worker that audits or tests (and changes no
+  code) commits its notes, measurements and results as it goes, on the
+  branch `audit/2026-12-reports`, in a file for its item under
+  `docs/audit/2026-12-notes/`. Private details never go there (see the
+  private test repositories).
+- **After each item,** review it, update the progress file, commit and
+  push it, then start the next item.
 
 ### Usage limits: resume by yourself
 
@@ -144,6 +168,19 @@ branch from `development`.
 Audit the full application up to `0.1.0-alpha.15` for **security** and
 **performance**. Then fix each finding that you can prove, with tests.
 
+### Sub-phases
+
+- **1a.** Read and plan: the threat model, the list of areas and the
+  baseline measurements of speed, memory and page sizes.
+- **1b.** Audit of the readers, the parse child and the paths.
+- **1c.** Audit of git (hooks, merge driver, commands), the page and the
+  local server.
+- **1d.** Audit of the share, the share service and the supply chain.
+- **1e.** Performance: measurements on large public repositories and on
+  the page.
+- **1f.** The fixes, one item for each finding, then the report of
+  phase 1.
+
 ### Areas to cover (split them between workers)
 
 **Security.** The main threat is a hostile repository: ikarita reads code
@@ -238,6 +275,12 @@ the app calls, what breaks when a part changes.
 You change no product code in phase 2.
 
 ### Method
+
+The sub-phases are: **2a** choose the test apps and make their maps;
+**2b** the junior test, one item for each app; **2c** the check, one
+item for each app; **2d** the causes and the proposed improvements;
+**2e** the prototypes, one item for each improvement; **2f** the report
+of phase 2.
 
 1. **Choose test apps.** At least eight public open-source apps, one or
    more for each supported stack (Rust, Go, TypeScript with Next.js,
