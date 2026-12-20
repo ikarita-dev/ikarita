@@ -167,7 +167,7 @@ fn the_interactive_page_has_a_part_of_each_role() {
         assert!(snapshot.contains(&format!("\"role\":\"{role}\"")), "{role}");
     }
     assert!(!snapshot.contains("\"kind\""), "the page gets no kind");
-    let page = ikarita_view::local_page("0.0.0", &snapshot, None);
+    let page = ikarita_view::local_page("0.0.0", &snapshot, None, None);
     if let Some(file) = std::env::var_os("IKARITA_ROLES_PAGE") {
         fs::write(file, page).expect("the page");
     }

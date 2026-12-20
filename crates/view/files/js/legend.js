@@ -68,6 +68,13 @@ function roleEntries(data) {
 // the version of the share (D345).
 const VERSION_LINE = 'Version: {{NAME}} {{VERSION}}';
 
+// The version of an older committed map: a `<meta>` of the pages of
+// `open` only, never in a share (D497).
+function olderMap() {
+  const meta = document.querySelector('meta[name="{{NAME}}-map-older"]');
+  return meta && meta.content;
+}
+
 // For the view and the picture (20b).
 function showLegend(node, data, view, places) {
   const has = (test) => places.boxes.some(test);
@@ -82,5 +89,6 @@ function showLegend(node, data, view, places) {
       classes === 'stale' || classes === 'none' ? 'word-entry' : null,
       [sample(classes), element('span', 'words', withCode(words))]))),
     element('p', 'legend-version', VERSION_LINE),
+    olderMap() ? element('p', 'legend-older', withCode(`The map files in \`docs/{{NAME}}/\` were made by {{NAME}} ${olderMap()}. Run \`{{NAME}} map\` or commit to update them.`)) : '',
   );
 }

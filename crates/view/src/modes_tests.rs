@@ -99,9 +99,9 @@ fn each_page_holds_the_code_of_its_button_share() {
     // The button `Share` of a local page, and the copy of the other pages.
     let send = "'Delete link'";
     let copy = "' Each person who can open this page opens it at this position.'";
-    let local = local_page(VERSION, "{}", Some(SERVICE));
+    let local = local_page(VERSION, "{}", Some(SERVICE), None);
     assert!(local.contains(send) && !local.contains(copy));
-    let file = local_page(VERSION, "{}", None);
+    let file = local_page(VERSION, "{}", None, None);
     assert!(file.contains(copy) && !file.contains(send));
     assert!(!file.contains("function unlock(") && !file.contains("function throughStream("));
     let shared = script(VERSION, Mode::Shared);
@@ -132,8 +132,8 @@ fn inline_code(page: &str) -> usize {
 /// service counts its files `ground.js`, `view.css` and `view.js`.
 #[test]
 fn the_style_and_the_script_of_each_delivery_are_at_most_180_000_bytes() {
-    let local = inline_code(&local_page(VERSION, "{}", Some(SERVICE)));
-    let file = inline_code(&local_page(VERSION, "{}", None));
+    let local = inline_code(&local_page(VERSION, "{}", Some(SERVICE), None));
+    let file = inline_code(&local_page(VERSION, "{}", None, None));
     let [_, ground, style, view] = service::files(VERSION);
     let shared = ground.1.len() + style.1.len() + view.1.len();
     println!("style and script: local {local}, file {file}, shared {shared} bytes");
