@@ -203,9 +203,18 @@ pub fn data_block(snapshot: &str) -> String {
 /// in the snapshot (14a, rule 6). The page of `open --out` has none. So a
 /// page with a service has the script of the mode `local`, and a page
 /// without one the script of the mode `file` (D335).
+///
+/// `older` is the version of the committed map when it is older than the
+/// tool: a `<meta>` names it for the last line of the legend (D497). It is
+/// never in the snapshot, so a share never shows it.
 #[must_use]
-pub fn local_page(version: &str, snapshot: &str, service: Option<&str>) -> String {
-    page(version, snapshot, service, None).0
+pub fn local_page(
+    version: &str,
+    snapshot: &str,
+    service: Option<&str>,
+    older: Option<&str>,
+) -> String {
+    page(version, snapshot, service, None, older).0
 }
 
 /// The page that the local server sends (23b, D347): the page of the mode
@@ -213,19 +222,28 @@ pub fn local_page(version: &str, snapshot: &str, service: Option<&str>) -> Strin
 /// (`connect-src 'self'`), with the key of the server in a `<meta>` (D348).
 /// Gives the page and its content policy, which the server also sends as
 /// a header. `key` is hexadecimal.
+/// `older` is as for `local_page`.
 #[must_use]
-pub fn served_page(version: &str, snapshot: &str, service: &str, key: &str) -> (String, String) {
+pub fn served_page(
+    version: &str,
+    snapshot: &str,
+    service: &str,
+    key: &str,
+    older: Option<&str>,
+) -> (String, String) {
     debug_assert!(key.bytes().all(|b| b.is_ascii_hexdigit()));
-    page(version, snapshot, Some(service), Some(key))
+    page(version, snapshot, Some(service), Some(key), older)
 }
 
 /// The page and its policy: with a service, the mode `local`; with a key,
-/// the page of the local server.
+/// the page of the local server; with `older`, the `<meta>` of an older
+/// committed map.
 fn page(
     version: &str,
     snapshot: &str,
     service: Option<&str>,
     key: Option<&str>,
+    older: Option<&str>,
 ) -> (String, String) {
     debug_assert!(service.is_none_or(|text| {
         text.bytes()
@@ -258,6 +276,15 @@ fn page(
     if let Some(service) = service {
         head.push_str(&format!(
             "\n<meta name=\"{NAME}-share-service\" content=\"{service}\">"
+        ));
+    }
+    // A version of SemVer 2.0 holds no character that HTML reads (11c).
+    if let Some(older) = older.filter(|text| {
+        text.bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b".+-".contains(&b))
+    }) {
+        head.push_str(&format!(
+            "\n<meta name=\"{NAME}-map-older\" content=\"{older}\">"
         ));
     }
     if let Some(key) = key {

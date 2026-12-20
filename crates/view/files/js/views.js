@@ -18,5 +18,10 @@ function makeLegendButton(panel, draw) {
     button.setAttribute('aria-expanded', panel.hidden ? 'false' : 'true');
     draw();
   }, { 'aria-controls': panel.id, 'aria-expanded': 'false' });
+  // A small mark when the committed map is older (D497).
+  if (olderMap()) {
+    button.classList.add('older');
+    button.title = 'The map files in docs/{{NAME}}/ are older than {{NAME}} {{VERSION}}';
+  }
   return button;
 }

@@ -4,7 +4,7 @@
 // card of their part, and the impact view says what can break.
 
 const { test, expect } = require('@playwright/test');
-const { pages, snapshot, watch, open, goTo } = require('../support/page');
+const { pages, secrets, snapshot, watch, open, goTo } = require('../support/page');
 const { NAME } = require('../support/repo');
 const { VERSION } = require('../support/service');
 
@@ -55,6 +55,56 @@ test('the last line of the legend names the tool and the version of the view (D3
       await expect(page.locator('#legend .legend-version')).toBeVisible();
     }
     expect(await watched.all()).toEqual([]);
+  }
+});
+
+test('a page of an older committed map says so under the version line, and marks the button (D497)', async ({ page }) => {
+  const older = secrets().olderMap;
+  const line = `The map files in docs/${NAME}/ were made by ${NAME} ${older}. Run ${NAME} map, or commit, to update them.`;
+  for (const file of [pages().olderMapLocal, pages().olderMap]) {
+    const watched = await watch(page, file);
+    await open(page, file, '');
+    const button = page.locator('#facts .legend-button');
+    await expect(button).toHaveClass(/\bolder\b/);
+    await expect(button).toHaveAttribute('title', `The map files in docs/${NAME}/ are older than ${NAME} ${VERSION}`);
+    await expect(button).toHaveAccessibleName('Legend');
+    // The dot is in the colour of `not updated`, on a ring of the ground.
+    const dot = await button.evaluate((node) => {
+      const after = getComputedStyle(node, '::after');
+      return [after.content, after.width, after.backgroundColor, after.borderTopColor];
+    });
+    const earth = await page.evaluate(() => {
+      const probe = document.createElement('span');
+      probe.style.color = 'var(--earth)';
+      document.body.append(probe);
+      const colour = getComputedStyle(probe).color;
+      probe.remove();
+      return colour;
+    });
+    expect(dot.slice(0, 3)).toEqual(['""', '8px', earth]);
+    await button.click();
+    for (const view of ['structure', 'change', 'impact']) {
+      await goTo(page, `view=${view}`);
+      await expect(page.locator('#legend .legend-version')).toHaveText(`Version: ${NAME} ${VERSION}`);
+      await expect(page.locator('#legend > :last-child')).toHaveText(line);
+      await expect(page.locator('#legend .legend-older')).toBeVisible();
+      await expect(page.locator('#legend .legend-older code')).toHaveText([`docs/${NAME}/`, `${NAME} map`]);
+      expect(await page.locator('#legend .legend-older').evaluate((node) => getComputedStyle(node).color)).toBe(earth);
+    }
+    expect(await watched.all()).toEqual([]);
+  }
+});
+
+test('a page of a map of this version, or of no map, has no such line and no mark (D497)', async ({ page }) => {
+  for (const file of [pages().shopLocal, pages().shop]) {
+    await open(page, file, '');
+    const button = page.locator('#facts .legend-button');
+    await expect(button).not.toHaveClass(/\bolder\b/);
+    expect(await button.getAttribute('title')).toBeNull();
+    expect(await button.evaluate((node) => getComputedStyle(node, '::after').content)).toBe('none');
+    await button.click();
+    await expect(page.locator('#legend .legend-older')).toHaveCount(0);
+    await expect(page.locator('#legend')).not.toContainText('was made by');
   }
 });
 

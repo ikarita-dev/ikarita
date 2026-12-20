@@ -126,3 +126,42 @@ fn open_with_json_or_no_terminal_writes_one_file() {
         ran.stdout.contains("\"mode\": \"local\"") || ran.stdout.contains("\"mode\":\"local\"")
     );
 }
+
+#[test]
+fn the_served_page_of_an_older_map_names_its_version_and_the_note_is_printed() {
+    let repo = TestRepo::with_example("js-imports");
+    assert_eq!(repo.run(&["map"]).code, Some(0));
+    let readme = repo.read("docs/ikarita/README.md").replace(
+        &format!("x-ikarita-version: \"{}\"", env!("CARGO_PKG_VERSION")),
+        "x-ikarita-version: \"0.0.1\"",
+    );
+    repo.write("docs/ikarita/README.md", &readme);
+    repo.commit_all();
+    let mut child = repo
+        .command(&["open"])
+        .env("IKARITA_TEST_TERMINAL", "1")
+        .env("CI", "true")
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .expect("the binary starts");
+    let mut first = String::new();
+    BufReader::new(child.stdout.take().expect("stdout"))
+        .read_line(&mut first)
+        .expect("a line");
+    let port = first.trim_end().rsplit(':').next().expect("a port");
+    let port = port.trim_end_matches('/');
+    let page = ask(
+        port,
+        &format!("GET / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n"),
+    );
+    assert!(page.contains("<meta name=\"ikarita-map-older\" content=\"0.0.1\">"));
+    let mut stderr = child.stderr.take().expect("stderr");
+    assert_eq!(stop(child), Some(0));
+    let mut errors = String::new();
+    stderr.read_to_string(&mut errors).expect("stderr");
+    assert!(
+        errors.contains("ikarita: the map was made by ikarita 0.0.1, and this is ikarita "),
+        "{errors}"
+    );
+}

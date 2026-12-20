@@ -18,6 +18,14 @@ use crate::sharing::address::Address;
 use crate::sharing::client::Client;
 use crate::snapshot::Mode;
 
+/// What the served page shows besides the snapshot.
+pub struct Page<'a> {
+    /// `template`: the page opens on the template view (D358).
+    pub template_view: bool,
+    /// The version of an older committed map, for the legend (D497).
+    pub older: Option<&'a str>,
+}
+
 /// Serves the page until a signal stops the tool; gives an error only
 /// when the server cannot start.
 ///
@@ -29,14 +37,16 @@ pub fn serve_page(
     repository: &Repository,
     now: &Now,
     service: &Address,
-    template_view: bool,
+    options: &Page,
 ) -> Result<i32, ErrorMessage> {
+    let template_view = options.template_view;
     let (listener, port) =
         bind(FIRST_PORT..=LAST_PORT).map_err(|error| server_failed(&error.to_string()))?;
     let key = new_key().map_err(|error| server_failed(&error.to_string()))?;
     let header = now.header(time::now(), Mode::Local, true);
     let snapshot = now.json(&header);
-    let (page, policy) = ikarita_view::served_page(run.version, &snapshot, &service.text(), &key);
+    let (page, policy) =
+        ikarita_view::served_page(run.version, &snapshot, &service.text(), &key, options.older);
     if let Err(reason) = now.history.record_look() {
         run.output.warning(look_not_recorded(&reason));
     }

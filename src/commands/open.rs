@@ -9,11 +9,11 @@ mod served;
 
 use std::path::PathBuf;
 
-use super::Run;
 use super::now::Now;
+use super::{Run, older_map};
 use crate::errors::ErrorMessage;
 use crate::history::time;
-use crate::messages::{bad_service, look_not_recorded};
+use crate::messages::{bad_service, look_not_recorded, map_older};
 use crate::position::Position;
 use crate::repository::Repository;
 use crate::setup::{Report, repair};
@@ -76,8 +76,18 @@ pub fn open(run: &mut Run, options: &Options) -> Result<i32, ErrorMessage> {
     // 3. to 6. The map of now, the compared point, its map, the change,
     // the ages, and the position, step 4.
     let now = Now::make(run, &repository, &position, options.since)?;
+    // The note `map-older` of `check`; the page names the version of the
+    // committed map in its legend (D497).
+    let older = older_map(&repository, run);
+    if let Some(map) = &older {
+        run.output.note(map_older(map, run.version));
+    }
     if let (true, Some(service)) = (options.serve, &service) {
-        return served::serve_page(run, &repository, &now, service, options.template_view);
+        let page = served::Page {
+            template_view: options.template_view,
+            older: older.as_deref(),
+        };
+        return served::serve_page(run, &repository, &now, service, &page);
     }
     // 7. The snapshot.
     let mode = match target {
@@ -87,7 +97,8 @@ pub fn open(run: &mut Run, options: &Options) -> Result<i32, ErrorMessage> {
     let header = now.header(time::now(), mode, false);
     let snapshot = now.json(&header);
     let service = service.map(|address| address.text());
-    let page = ikarita_view::local_page(run.version, &snapshot, service.as_deref());
+    let page =
+        ikarita_view::local_page(run.version, &snapshot, service.as_deref(), older.as_deref());
     // 8. The page; 9. the look and the browser.
     let (path, browser, look_recorded) = match &target {
         Target::Pages(pages) => {

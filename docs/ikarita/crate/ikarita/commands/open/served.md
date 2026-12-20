@@ -25,7 +25,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-view`](../../../ikarita-view.md) · approximate · path in the code, and 1 relation of a part inside · [`src/commands/open/served.rs:39`](../../../../../../src/commands/open/served.rs#L39)
+- [crate `ikarita-view`](../../../ikarita-view.md) · approximate · path in the code, and 1 relation of a part inside · [`src/commands/open/served.rs:49`](../../../../../../src/commands/open/served.rs#L49)
 - [module `ikarita::commands::now`](../now.md) · approximate · `use` line · [`src/commands/open/served.rs:10`](../../../../../../src/commands/open/served.rs#L10)
 - [module `ikarita::commands::open::browser`](browser.md) · approximate · `use` line · [`src/commands/open/served.rs:8`](../../../../../../src/commands/open/served.rs#L8)
 - [module `ikarita::errors`](../../errors.md) · approximate · `use` line · [`src/commands/open/served.rs:11`](../../../../../../src/commands/open/served.rs#L11)
@@ -34,7 +34,7 @@ None.
 - [module `ikarita::repository`](../../repository.md) · approximate · `use` line · [`src/commands/open/served.rs:14`](../../../../../../src/commands/open/served.rs#L14)
 - [module `ikarita::serve`](../../serve.md) · approximate · `use` line, and 1 relation of a part inside · [`src/commands/open/served.rs:16`](../../../../../../src/commands/open/served.rs#L16)
 - [module `ikarita::sharing`](../../sharing.md) · approximate · 2 relations of parts inside · [`src/commands/open/served.rs:17`](../../../../../../src/commands/open/served.rs#L17)
-- [module `ikarita::shown`](../../shown.md) · approximate · path in the code · [`src/commands/open/served.rs:62`](../../../../../../src/commands/open/served.rs#L62)
+- [module `ikarita::shown`](../../shown.md) · approximate · path in the code · [`src/commands/open/served.rs:72`](../../../../../../src/commands/open/served.rs#L72)
 - [module `ikarita::snapshot`](../../snapshot.md) · approximate · `use` line, path in the code · [`src/commands/open/served.rs:19`](../../../../../../src/commands/open/served.rs#L19)
 
 Indirect: 2 more parts, through the parts above.

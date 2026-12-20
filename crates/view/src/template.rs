@@ -42,9 +42,16 @@ mod tests {
         println!("the template view: {bytes} bytes");
         assert!(bytes <= LIMIT, "the template view has {bytes} bytes");
         let pages = [
-            local_page("0.1.0", "{}", Some("https://share.example")),
-            local_page("0.1.0", "{}", None),
-            served_page("0.1.0", "{}", "https://share.example", &"0".repeat(64)).0,
+            local_page("0.1.0", "{}", Some("https://share.example"), None),
+            local_page("0.1.0", "{}", None, None),
+            served_page(
+                "0.1.0",
+                "{}",
+                "https://share.example",
+                &"0".repeat(64),
+                None,
+            )
+            .0,
         ];
         let shared: String = service::files("0.1.0").map(|(_, text)| text).concat();
         for text in pages.iter().chain([&shared]) {
@@ -58,7 +65,13 @@ mod tests {
 
     #[test]
     fn only_the_served_page_loads_the_template_view() {
-        let (page, policy) = served_page("0.1.0", "{}", "https://share.example", &"0".repeat(64));
+        let (page, policy) = served_page(
+            "0.1.0",
+            "{}",
+            "https://share.example",
+            &"0".repeat(64),
+            None,
+        );
         assert!(page.contains("<link rel=\"stylesheet\" href=\"/template.css\">"));
         assert!(page.contains("<script src=\"/template.js\"></script>\n<script>"));
         assert!(policy.contains("script-src 'self' 'sha256-"));
@@ -66,7 +79,7 @@ mod tests {
         assert!(policy.contains("connect-src 'self';"));
         assert!(policy.starts_with("default-src 'none'; img-src data:;"));
         assert!(page.contains("<link rel=\"icon\" href=\"data:,\">"));
-        let local = local_page("0.1.0", "{}", Some("https://share.example"));
+        let local = local_page("0.1.0", "{}", Some("https://share.example"), None);
         assert!(!local.contains("/template.js") && !local.contains("'self'"));
     }
 }

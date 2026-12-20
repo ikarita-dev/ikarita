@@ -87,6 +87,17 @@ async function expectMessage(page, message) {
 
 const minute = (text) => `${text.slice(0, 10)} ${text.slice(11, 16)} UTC`;
 
+test('a share of a page of an older committed map has no line about it and no mark (D497)', async ({ page }) => {
+  const problems = await watch(page);
+  await openMap(page, link('map-older'));
+  const button = page.locator('#facts .legend-button');
+  await expect(button).not.toHaveClass(/\bolder\b/);
+  await button.click();
+  await expect(page.locator('#legend > :last-child')).toHaveText(`Version: ${NAME} ${VERSION}`);
+  await expect(page.locator('#legend .legend-older')).toHaveCount(0);
+  expect(await problems()).toEqual([]);
+});
+
 test('a link opens at its position, with the line of a shared page', async ({ page }) => {
   const problems = await watch(page);
   const snapshot = JSON.parse(fs.readFileSync(share('fleet').plain, 'utf8'));

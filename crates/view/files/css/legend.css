@@ -51,6 +51,22 @@
   color: var(--quiet);
 }
 
+/* Under it, when the committed map is older: a line and a dot on
+   `Legend` in the colour of `not updated` (D497). */
+.legend-older { margin: 6px 0 0; font-size: 12px; color: var(--earth); }
+.facts .legend-button.older { position: relative; }
+.legend-button.older::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  background: var(--earth);
+}
+
 /* The samples of the legend. */
 .sample { display: inline-block; margin-top: 2px; }
 .sample.box { width: 26px; height: 16px; border: 2px solid var(--mk, var(--box-line)); background: var(--mk-wash, var(--box)); }

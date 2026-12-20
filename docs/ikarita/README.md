@@ -20,7 +20,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - SQL tables
 - UTCP entry points
 - addresses whose host is not a fixed text
-  - [`src/commands/open/served.rs:44`](../../src/commands/open/served.rs#L44)
+  - [`src/commands/open/served.rs:54`](../../src/commands/open/served.rs#L54)
   - [`src/serve/routes.rs:128`](../../src/serve/routes.rs#L128)
   - [`src/sharing/address.rs:16`](../../src/sharing/address.rs#L16)
 - calls over the network with no fixed address or path in the code

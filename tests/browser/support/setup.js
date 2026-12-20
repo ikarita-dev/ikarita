@@ -8,7 +8,7 @@ const net = require('node:net');
 const os = require('node:os');
 const path = require('node:path');
 const { NAME, BINARY, ScratchRepo } = require('./repo');
-const { lockWithTool, lockPlain } = require('./lock');
+const { lockWithTool, lockPlain, plainOfPage } = require('./lock');
 const { startService, stop, olderVersions } = require('./service');
 const { hostileSnapshot } = require('./hostile');
 const { folderPages } = require('./folders');
@@ -25,6 +25,9 @@ const GITHUB_REMOTE = 'git@github.com:example-org/example-shop.git';
 // An untracked file that the map does not name (14a, "What a snapshot
 // must never hold", 7): its name must never be in a page.
 const UNTRACKED = 'hr/salary-of-a-person.xlsx';
+
+// The version of the committed map of the pages of an older map (D497).
+const OLDER_MAP = '0.1.0-alpha.13';
 
 // The position of the page with a start position (12f, "Home and the
 // start").
@@ -101,6 +104,19 @@ module.exports = async function setup() {
   const local = ScratchRepo.withComparedPoint(scratch, 'local', 'example-shop');
   pages.shopLocal = localPage(local, ['open'], out(scratch, 'shop-local.html'));
 
+  // A committed map that an older release made (D497): a release build
+  // gives the pages of `open` its version, for the legend.
+  const olderMap = ScratchRepo.ofExample(scratch, 'older-map', 'example-shop');
+  olderMap.env[`${NAME.toUpperCase()}_TEST_RELEASE_BUILD`] = '1';
+  olderMap.run(['map']);
+  const readme = path.join(olderMap.root, 'docs', NAME, 'README.md');
+  const key = new RegExp(`x-${NAME}-version: "[^"]*"`);
+  fs.writeFileSync(readme, fs.readFileSync(readme, 'utf8').replace(key, `x-${NAME}-version: "${OLDER_MAP}"`));
+  olderMap.commitAll();
+  pages.olderMap = out(scratch, 'older-map.html');
+  olderMap.run(['open', '--out', pages.olderMap]);
+  pages.olderMapLocal = localPage(olderMap, ['open'], out(scratch, 'older-map-local.html'));
+
   // Files with a syntax error: limits of the map at a place in the code,
   // each on the card of its part (12e, "Not looked for here"; D186).
   pages.limits = out(scratch, 'limits.html');
@@ -146,11 +162,13 @@ module.exports = async function setup() {
     'older-seven': lockPlain(snapshotSeven(), scratch, 'older-seven'),
     'older-seven-binary': lockPlain(snapshotSevenBinary(), scratch, 'older-seven-binary'),
     'older-seven-five': lockPlain(snapshotSevenFormatFive(), scratch, 'older-seven-five'),
+    'map-older': lockPlain(plainOfPage(pages.olderMap), scratch, 'map-older'),
     unknown: lockPlain(`${JSON.stringify({ ...JSON.parse(fleetPlain), snapshot: 99 })}\n`, scratch, 'unknown'),
   };
   const service = await startService(path.join(scratch, 'service'), locks, {
     fleet: { lock: 'fleet', version: 'this', days: 30 },
     hostile: { lock: 'hostile', version: 'this', days: 30 },
+    'map-older': { lock: 'map-older', version: 'this', days: 30 },
     unknown: { lock: 'unknown', version: 'this', days: 30 },
     ...Object.fromEntries(olderVersions().map((version) => [`older-${version}`, { lock: olderForm(version), version, days: 30 }])),
     'expired-chromium': { lock: 'fleet', version: 'this', days: 1 },
@@ -183,6 +201,7 @@ module.exports = async function setup() {
     remote: SECRET_REMOTE,
     untracked: UNTRACKED,
     start: START,
+    olderMap: OLDER_MAP,
   });
   return async () => {
     await stop(service.child);

@@ -24,12 +24,12 @@ fn service_meta() -> String {
 
 /// The page of `open --out`: no share service.
 fn page() -> String {
-    local_page("0.1.0", SNAPSHOT, None)
+    local_page("0.1.0", SNAPSHOT, None, None)
 }
 
 /// The page of the mode `local`, with its share service.
 fn local() -> String {
-    local_page("0.1.0", SNAPSHOT, Some(SERVICE))
+    local_page("0.1.0", SNAPSHOT, Some(SERVICE), None)
 }
 
 /// The directives of the policy of the page, by name.
@@ -175,7 +175,25 @@ fn a_page_of_the_mode_local_may_connect_only_to_its_share_service() {
     let data = &page[page.find("-data\">").expect("the data block")..];
     assert!(!data.contains("127.0.0.1"));
     // The page of `open --out` has neither.
-    let out = super::local_page("0.1.0", SNAPSHOT, None);
+    let out = super::local_page("0.1.0", SNAPSHOT, None, None);
     assert!(!out.contains("connect-src"));
     assert!(!out.contains(&service_meta()));
+}
+
+#[test]
+fn an_older_committed_map_has_its_meta_and_the_policy_does_not_change() {
+    let meta = format!("<meta name=\"{NAME}-map-older\" content=\"");
+    for service in [None, Some(SERVICE)] {
+        let plain = local_page("0.1.0", SNAPSHOT, service, None);
+        let older = local_page("0.1.0", SNAPSHOT, service, Some("0.0.1-alpha.2+source"));
+        assert!(!plain.contains(&meta));
+        assert!(older.contains(&format!("{meta}0.0.1-alpha.2+source\">")));
+        assert!(older.find(&meta) < older.find("<script"));
+        assert_eq!(directives(&plain), directives(&older));
+        // A text that is not a version never goes into the page (D497).
+        let bad = local_page("0.1.0", SNAPSHOT, service, Some("1\"><script>"));
+        assert!(!bad.contains(&meta));
+    }
+    let (served, _) = super::served_page("0.1.0", "{}", SERVICE, "00", Some("0.0.1"));
+    assert!(served.contains(&format!("{meta}0.0.1\">")));
 }

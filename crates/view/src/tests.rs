@@ -64,7 +64,7 @@ fn page() -> String {
     let snapshot = format!(
         "{{\n  \"snapshot\": 1,\n  \"label\": \"</script><script>alert(1)</script> {{{{NAME}}}}\",\n  \"format\": {FORMAT}\n}}\n"
     );
-    local_page("0.1.0", &snapshot, None)
+    local_page("0.1.0", &snapshot, None, None)
 }
 
 #[test]
@@ -103,7 +103,7 @@ fn the_page_holds_everything_and_uses_no_network() {
     let shared_fetch = "await fetch(`${SHARES_ROUTE}${id}`";
     let send_fetch = "await fetch(url, {";
     assert!(!page.contains("connect-src"));
-    let local = local_page("0.1.0", "{}", Some("https://share.example"));
+    let local = local_page("0.1.0", "{}", Some("https://share.example"), None);
     assert_eq!(local.matches("fetch(").count(), 1);
     assert!(local.contains(send_fetch) && !local.contains(shared_fetch));
     let shared = script("0.1.0", Mode::Shared);

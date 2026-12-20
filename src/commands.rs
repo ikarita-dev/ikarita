@@ -24,11 +24,11 @@ use ikarita_model::{Map, Reader, RunError, Tree};
 use serde::Serialize;
 
 use crate::errors::ErrorMessage;
-use crate::folder::{FolderFile, Kind, answerable_by_git, prefix};
+use crate::folder::{FolderFile, Kind, answerable_by_git, listed, prefix};
 use crate::messages::{internal, map_folder_ignored, of_git, tool_older, version_unreadable};
 use crate::output::Output;
 use crate::repository::Repository;
-use crate::version::stamp::Stop;
+use crate::version::stamp::{Stop, stamp};
 use crate::version::{MapVersion, readme_version};
 
 /// What a command gets from the run of the tool.
@@ -205,6 +205,19 @@ pub fn readme_version_of_tree(root: &Path, listed: &[FolderFile]) -> Option<MapV
         .iter()
         .find(|file| file.path == readme && file.kind == Kind::Own)?;
     readme_version(&String::from_utf8_lossy(&fs::read(root.join(readme)).ok()?))
+}
+
+/// The version of the committed map when a run of this build raises it:
+/// the note `map-older` of `check` and of `open` (11c, D497). A build
+/// from source keeps an older version, so for it the map is not older; a
+/// newer or unreadable version gives none here (`check` stops on it).
+#[must_use]
+pub fn older_map(repository: &Repository, run: &Run) -> Option<String> {
+    let listed = listed(&repository.root, &repository.paths);
+    let version = readme_version_of_tree(&repository.root, &listed);
+    stamp(version.as_ref(), run.version, run.release)
+        .ok()?
+        .raised
 }
 
 /// The counts of the parts: all parts, the code parts, and the code parts
