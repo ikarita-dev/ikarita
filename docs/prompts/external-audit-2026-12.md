@@ -3,7 +3,7 @@ type: Prompt
 title: "Prompt of the external audit of ikarita up to 0.1.0-alpha.15"
 description: "One prompt for one autonomous agent session with one CTO: phase 1 audits security and performance and fixes what it proves; phase 2 audits the design and the output against the goal of ikarita and makes a prototype for each proposed improvement. The owner reads only the final report."
 tags: [ikarita, audit, prompt]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-20T15:46:07+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-20T16:03:38+09:00" }
 ---
 
 # Prompt of the external audit (December 2026)
@@ -95,6 +95,18 @@ branch from `development`.
   issue or a pull request: no personal name, no local path, no e-mail, no
   name or code of a private project, no token. Repositories that you
   clone for tests stay outside this repository and are never committed.
+- **Private test repositories.** The message that starts the session can
+  name private repositories of the owner. Use them in both phases, as
+  well as the public apps, to check that your work helps on real
+  projects: map them, run the junior test on them, and try each fix and
+  each prototype on them. They are private:
+  - Clone them outside this repository. Never push to them, never open a
+    pull request or an issue in them, never change them.
+  - Never write their names, their addresses, their code, their file
+    names, their maps or pictures of them in any file, commit, pull
+    request or issue of ikarita. In public text, call them "private app
+    A (TypeScript)", "private app B (Ruby)" and so on.
+  - Their details go only in the private file of section 3.
 - **Commits.** Never add an agent name or a co-author line. The git hooks
   of the repository run `ikarita` and update `docs/ikarita/` at each
   commit: build the branch first (`cargo build -p ikarita`) and put its
