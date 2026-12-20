@@ -3,7 +3,7 @@ type: Readme
 title: ikarita
 description: "ikarita: the map of your code. A CLI tool that writes an always-current map of the Rust, Go, TypeScript, JavaScript and Ruby code of one repository into the repository, and checks in CI that the map is current. Alpha."
 tags: [ikarita, readme]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-20T22:56:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-21T01:24:51+09:00" }
 ---
 
 # ikarita
@@ -20,46 +20,33 @@ always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.15`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.16`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.14`, for Rails (the last of three releases for
-Ruby):
+New since `0.1.0-alpha.15`:
 
-- **Jobs from declared schedules.** Each task of `config/recurring.yml`
-  (Solid Queue), each key of a schedule of sidekiq-cron or
-  sidekiq-scheduler, and each time of the `every` blocks of whenever
-  (`config/schedule.rb`) is a job box. Its card shows its schedule as
-  written, its environments, its class or its command, and its file.
-  The schedule has no `(UTC)`: it runs in the time zone of the app. A
-  line goes from the job to the file of its class. A job whose class is
-  not on the map, a schedule in code (for example `good_job` or an
-  `every` with a variable), and a schedule file that the map cannot read
-  are named on the first page of the map.
-- **Services by an address in Ruby code.** A call of `Net::HTTP`,
-  `URI.open`, Faraday or HTTParty to a fixed address gives a line to the
-  service of its host, also when no gem names the service. The address
-  can be in a constant, a local variable, the default of a parameter or
-  `ENV.fetch("NAME", "https://…")`. The map never reads the value of a
-  variable.
-- **The import map of a Rails app.** The JavaScript reader reads
-  `config/importmap.rb`. A `pin` or a `pin_all_from` to a file in
-  `app/javascript/` makes the import of that name an exact line between
-  the browser files, for example from `application.js` to each Stimulus
-  controller. A pinned package that the catalog knows goes to its
-  service, with the version of its comment.
-- **The browser code calls its own Rails app.** A `fetch("/orders")` in
-  the browser code of a Rails app gives a dashed line to the controller
-  file of that route. When two controllers have the same path, the
-  method of the call (`POST`, `axios.post`) chooses the route.
+- **`ikarita open` says when the committed map is old.** When an older
+  ikarita made the map files in `docs/ikarita/`, `open` prints the note
+  `map-older`, the same note as `ikarita check`. The legend of the page
+  has one more line that names the version of the map files, and the
+  button `Legend` has a small dot. `open` does not write the map: run
+  `ikarita map` or commit to update it. A shared page never shows the
+  line or the dot.
+- **A grid of dots on the map.** Each page of a map (the page of `open`,
+  a page of `open --out`, a shared page and the live map of the site)
+  has a grid of dots behind the picture. The dots move with the picture,
+  so you see where you are when you move or zoom. The frame of a group
+  is a soft panel with round corners, and the dots show through it.
+- **A new look for the site.** `https://ikarita.dev` has a white ground
+  and a flat look. The terminal windows stay dark. The live map of the
+  home page keeps its dark ground.
 
-The first `ikarita map` after the update changes the committed map of a
-Rails app, on purpose: it gets the job boxes, the lines of its import
-map and of its calls, and the services that its Ruby code reaches by an
-address. The map data keeps format 5. Commit the new map.
+The map data keeps format 5. The first `ikarita map` after the update
+changes only the version: in the committed map, in the block of
+`AGENTS.md` and in the CI job file. Commit them.
 
 ikarita reads Rust, Go, TypeScript, JavaScript and Ruby, Wrangler files
 and `vercel.json`, on any host: the catalog has 66 services and database
@@ -85,7 +72,7 @@ ikarita runs on macOS and Linux, on arm64 and x86-64. Windows is not
 supported yet.
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.15
+cargo install ikarita --locked --version 0.1.0-alpha.16
 ```
 
 ikarita needs git 2.31 or later. To read Rust code it also needs `cargo`,
@@ -454,7 +441,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.15+source`). The first release
+with `+source` (for example `0.1.0-alpha.16+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that
