@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the map of a level"
 description: "Specifies how the page draws one level from its places: the SVG structure, the box of a part line by line, the shape of each role, the box of the open part and the frame, the outside box, the line and its arrow head, the pointer and the click, and the fit, the size and the move of the picture."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T21:38:08+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-21T01:06:23+09:00" }
 ---
 
 This file specifies how the interactive page draws one level. The page
@@ -196,7 +196,10 @@ the same size, shape and text (D95), with two differences:
   the view shows. It has no border and is not a button.
 - Its group holds the frame first: a rectangle at the `x`, `y` and
   `width` of `frame`, with no fill and a 1 point border `--line-bright`,
-  that takes no pointer. Its height is `frame.heightNow` in the structure
+  that takes no pointer. **From D499** the frame is a soft panel: its
+  fill is `--frame-fill`, a light colour with a low alpha that lets the
+  dots of the stage show through, and its corners are round with a radius
+  of 14 points (the attribute `rx`). Its height is `frame.heightNow` in the structure
   view and in the impact view, and `frame.height` in the change view
   ([The places: boxes and rows](/spec/08a-places-rows.md)).
 - When the box of the open part is under the pointer or has the focus,
@@ -393,6 +396,28 @@ past the right side of the frame. So the head is never cut at the left
 side of the stage, after a move of the page or of the reader. Only the
 `transform` of the head changes, at each change of the `viewBox`.
 
+## The dot grid
+
+The stage has a grid of dots that moves with the picture (D499), so
+that a move or a size of the reader is easy to see on an empty part of
+the stage.
+
+- The picture has one dot each 20 points in x and in y, from the point
+  0, 0 of the picture.
+- The step of the dots on the screen is 20 × k px. When it is less than
+  12 px, the page doubles it until it is 12 px or more; when it is more
+  than 48 px, the page halves it until it is 48 px or less. So the dots
+  never become a grey haze when the picture is small, and never become
+  far apart when it is large.
+- The offset of the dots is (−x × k) mod step and (−y × k) mod step, with
+  x and y of the `viewBox`.
+- The page sets the step and the offset as the CSS custom properties
+  `--dot-step`, `--dot-x` and `--dot-y` of the stage, at each change of
+  the `viewBox`: the fit, a size, a move, a new size of the stage and
+  each step of the motion between two views. The stage draws the dots
+  with one `radial-gradient` background; the dots are no element of the
+  SVG.
+
 After the reader moved or sized the picture, the page does not fit when
 the card opens, closes, or shows another part on the same level: k
 stays, and the parts do not move (D96), except for the move of "Showing a
@@ -512,6 +537,7 @@ browser asks for reduced motion, the picture jumps, as in
 | D332 | The size and the move |
 | D171, D191, D271, D326, D331 | The fit |
 | D292 | The motion between two views |
+| D499 | The box of the open part and the frame (the soft panel); The dot grid |
 
 # Related
 

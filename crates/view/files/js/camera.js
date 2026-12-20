@@ -5,6 +5,18 @@ const SMALLEST = 0.25;
 const LARGEST = 3;
 const LARGEST_FIT = 1.5;
 
+// The dot grid of the stage moves with the picture: one dot each 20
+// points, a step of 12 to 48 px on the screen, so that the dots never
+// become a haze (D499).
+function placeDots(stage, x, y, k) {
+  let step = 20 * k;
+  while (step < 12) step *= 2;
+  while (step > 48) step /= 2;
+  stage.style.setProperty('--dot-step', `${step}px`);
+  stage.style.setProperty('--dot-x', `${(-x * k) % step}px`);
+  stage.style.setProperty('--dot-y', `${(-y * k) % step}px`);
+}
+
 // `room()`: the room of the small card at the right of the stage, or 0.
 function makeCamera(stage, svg, percent, room) {
   const camera = { k: 1, x: 0, y: 0, width: 0, height: 0 };
@@ -26,6 +38,7 @@ function makeCamera(stage, svg, percent, room) {
     if (cw === 0 || ch === 0) return;
     top = stage.getBoundingClientRect().top;
     svg.setAttribute('viewBox', `${camera.x} ${camera.y} ${cw / camera.k} ${ch / camera.k}`);
+    placeDots(stage, camera.x, camera.y, camera.k);
     percent.textContent = `${Math.round(camera.k * 100)}%`;
     // The head of the frame stays at the left side of the stage (D331).
     const head = svg.querySelector('.frame-head');

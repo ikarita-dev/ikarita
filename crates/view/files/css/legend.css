@@ -93,7 +93,7 @@
   text-align: center;
   color: var(--mk);
 }
-.sample.frame { position: relative; width: 26px; height: 18px; border: 1px solid var(--line-bright); }
+.sample.frame { position: relative; width: 26px; height: 18px; border: 1px solid var(--line-bright); border-radius: 5px; background: var(--frame-fill); }
 .sample.frame::before {
   content: "";
   position: absolute;

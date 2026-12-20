@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T15:14:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-21T01:06:23+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -50,6 +50,8 @@ other colour value is in the style or in the script. `color-mix` is
 | `--earth` | `#ff9e64` | `#934a16` | "no description in the code", "description not updated" |
 | `--section-2` | `#bb9af7` | `#7a3fbf` | (source of `--affected`) |
 | `--section-4` | `#ff77c6` | `#b02a6b` | (source of `--uses`) |
+| `--dot` | `rgba(192, 202, 245, 0.16)` | `rgba(31, 47, 102, 0.20)` | the dots of the stage (D499) |
+| `--frame-fill` | `rgba(255, 255, 255, 0.025)` | `rgba(255, 255, 255, 0.55)` | the fill of the frame, a soft panel (D499) |
 | `--box` | `var(--panel)` | `color-mix(--bg, #fff 55%)` | the fill of a box |
 | `--box-out` | `var(--panel-2)` | `color-mix(--bg, --text 5%)` | the fill of an outside box |
 | `--box-line` | `var(--faint)` | `var(--faint)` | the border of a box at rest |
@@ -426,6 +428,7 @@ the test waits 110 ms after each change.
 | D337 | The size and the speed (style rules with the same body) |
 | D338 | The size and the speed (the page limit counts the data and the HTML); The automatic check of the page (the size) |
 | D339 | The size and the speed (each run is a new page load; the CPU 4 times slower) |
+| D499 | The colour tokens (`--dot`, `--frame-fill`) |
 
 # Related
 

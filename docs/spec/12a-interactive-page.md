@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the file and its areas"
 description: "Specifies what the interactive page is as a file, its three modes, the data inside it, its three areas, each control of the bar, the note under the bar, the line of facts, the controls for the size of the picture, the exact sizes and a narrow window."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T15:20:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-21T01:06:23+09:00" }
 ---
 
 This file is the first of seven files on the interactive page. It
@@ -187,8 +187,11 @@ content (D103). The page is one column of these, from the top:
   [The tree and the path](/spec/12d-page-tree-path.md)).
 - When the reader hides the tree, the aside is not shown and the stage
   takes the full width.
-- The stage: background `--bg`, no scroll bars. It holds, from the bottom
-  layer to the top: the picture (the SVG, full size of the stage), the
+- The stage: background `--bg` with a grid of dots, no scroll bars
+  (D499). Each dot is a circle of the colour `--dot`, 1.1 px in radius
+  with a soft edge to 1.5 px. The dots move with the picture: see
+  [The map of a level](/spec/12b-page-map.md), "The dot grid". It holds,
+  from the bottom layer to the top: the picture (the SVG, full size of the stage), the
   title of the level, the line of facts, the size controls, the card, the
   legend panel. The large card covers each of these.
 - `html` and `body` are 100 % high. In a window of 1040 px or wider, the
@@ -325,7 +328,8 @@ at least 40 px wide, centred, `--quiet`. The group has the label
 `Size of the picture`. The tooltips: `−`: `Smaller`; `+`: `Larger`;
 `Fit`: `Show the complete picture` (D147). The percentage is
 round(scale × 100) and `%`. The rules of the size and of the move are in
-[The map of a level](/spec/12b-page-map.md).
+[The map of a level](/spec/12b-page-map.md). The dots of the stage follow
+each size and each move (D499).
 
 # A narrow window
 
@@ -366,6 +370,7 @@ speed of the page are in [The tests](/spec/12g-page-grounds-tests.md).
 | D192 | What the page is (the network after a click); The order of the file; The three modes; The bar (`Share`) |
 | D185 | The line of facts (the button `Legend`) |
 | D187 | The note |
+| D499 | The three areas (the dots of the stage); The size of the picture |
 
 # Related
 

@@ -4,7 +4,7 @@ title: "ikarita spec — the folder map: the layout, the lines and the page"
 description: "The layout of each picture of 0.1.0-alpha.6 with the boxes of the path at the top, the frame and its head, the grey line contains, the fit in the window, the routes of the lines and how the tests prove that no line passes behind a box, the folder box, its marks, its card and its row in the tree, the legend, the screen reader and the keyboard, the size of the script, and what waits for a later release. The second of two files on the folder map."
 tags: [ikarita, spec, alpha-6]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T17:38:28+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-21T01:06:23+09:00" }
 ---
 
 This file is the second of two files on the folder map of `0.1.0-alpha.6`.
@@ -89,6 +89,8 @@ the reader is, and the card of the open part has its content.
 - The frame has the rules of 08a "The frame and the box of the open part",
   with the head in place of that box; its least width is
   14 + the width of the head + 80 + 40.
+- The frame is a soft panel with round corners of 14 points and the fill
+  `--frame-fill`; the dots of the stage show through it (D499, 12b).
 - The output of the places has `head { x, y, width, height, text }` in
   place of `openPart`, and `path: [{ name, x, y, width }]`; `name` is null
   for the repository.
@@ -381,6 +383,7 @@ so it needs the owner. This is for a later release, not `0.1.0-alpha.6`.
 | D210 to D212 | The layout; The fit; The lines |
 | D244 | The fit in the window |
 | D255, D257 to D259 | The folder box; The layout; The lines; What waits |
+| D499 | The frame and its head (the soft panel) |
 
 # Related
 

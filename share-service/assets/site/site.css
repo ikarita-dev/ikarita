@@ -1,7 +1,7 @@
-/* The site of ikarita (D180): the fonts, the colours and the spacing
-   scale. One dark look; the colours of the map stay in the map. The
-   fonts are files of this origin, with their licence texts next to them
-   (OFL-1.1, D181). */
+/* The site of ikarita (D180, D499): the fonts, the colours and the
+   spacing scale. A white ground and a flat look; the terminal windows stay
+   dark, and the colours of the map stay in the map. The fonts are files
+   of this origin, with their licence texts next to them (OFL-1.1, D181). */
 
 @font-face {
   font-family: "DM Sans";
@@ -22,27 +22,44 @@
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Inconsolata", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  --bg: oklch(12.9% 0.042 264.695);
-  --chrome: oklch(16.5% 0.042 265);
-  --panel: oklch(20.8% 0.042 265.755);
-  --panel-3: oklch(24% 0.042 265);
-  --line: oklch(27.9% 0.041 260.031);
-  --line-bright: oklch(37.2% 0.044 257.287);
+  --bg: #ffffff;
+  --chrome: #f7f8fa;
+  --panel: #f4f5f7;
+  --panel-3: #eceef2;
+  --line: #e4e7ec;
+  --line-bright: #cfd4dc;
+  --text: #0f172a;
+  --strong: #0b1020;
+  --soft: #334155;
+  --muted: #64748b;
+  --accent: #00b37a;
+  /* Green text and links: the contrast of AA on white. */
+  --accent-strong: #007a52;
+  /* The hover of a green button: a lighter green, with the dark text. */
+  --accent-hover: #00c486;
+  --accent-wash: rgba(0, 179, 122, 0.1);
+  --on-accent: #04140d;
+  --code-bg: #eef0f3;
+  --placeholder: #a15c00;
+
+  /* A terminal window: a dark ground on the white page. */
   --term: #01030c;
-  --text: #ffffff;
-  --strong: #ffffff;
-  --soft: oklch(86.9% 0.022 252.894);
-  --muted: oklch(70.4% 0.04 256.788);
-  --accent: #00c486;
-  --accent-strong: #2ee0a4;
-  --accent-wash: rgba(0, 196, 134, 0.14);
-  --on-accent: oklch(12.9% 0.042 264.695);
-  --code-bg: oklch(20.8% 0.042 265.755);
-  --placeholder: #ffd38a;
+  --term-edge: #0b1020;
+  --term-line: oklch(27.9% 0.041 260.031);
+  --term-line-bright: oklch(37.2% 0.044 257.287);
+  --term-text: #ffffff;
+  --term-soft: oklch(86.9% 0.022 252.894);
+  --term-muted: oklch(70.4% 0.04 256.788);
+  --term-accent: #00c486;
+  --term-accent-strong: #2ee0a4;
+  --term-placeholder: #ffd38a;
+
+  /* The ground of the live map, as the map sets it (D97). */
+  --map-ground: #1a1b26;
 
   /* One spacing scale: inside a block, between blocks, between sections. */
   --s-1: 8px;
@@ -53,6 +70,23 @@
   --gap: clamp(40px, 5vw, 80px);
   --wrap: 1200px;
   --pad: clamp(20px, 4vw, 48px);
+}
+
+/* The terminal windows (the home page, the output in the guide) keep the
+   dark colours: each colour of the site inside them is the colour of a
+   terminal. */
+.term, .g-out {
+  --line: var(--term-line);
+  --line-bright: var(--term-line-bright);
+  --text: var(--term-text);
+  --strong: var(--term-text);
+  --soft: var(--term-soft);
+  --muted: var(--term-muted);
+  --accent: var(--term-accent);
+  --accent-strong: var(--term-accent-strong);
+  --placeholder: var(--term-placeholder);
+  color-scheme: dark;
+  color: var(--text);
 }
 
 @media (max-width: 560px) {
@@ -258,12 +292,12 @@ button { font: inherit; color: inherit; }
   text-decoration: none;
   cursor: pointer;
 }
-.btn:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
+.btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 .btn-quiet { background: transparent; border-color: var(--line-bright); color: var(--strong); }
 .btn-quiet:hover { background: var(--panel); border-color: var(--muted); }
 .bar .btn { min-height: 40px; padding: 0 18px; font-size: 15px; }
 
-.arrow { flex: none; color: var(--accent); font-size: 20px; line-height: 1; transition: transform 0.12s; }
+.arrow { flex: none; color: var(--accent-strong); font-size: 20px; line-height: 1; transition: transform 0.12s; }
 
 /* The footer: its columns sit on the grid of the home page. */
 .foot { border-top: 1px solid var(--line); }
@@ -324,10 +358,9 @@ button { font: inherit; color: inherit; }
 /* The terminal window. */
 .term {
   position: relative;
-  border: 1px solid var(--line-bright);
+  border: 1px solid var(--term-edge);
   border-radius: 16px;
   background: var(--term);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4), 0 40px 120px -20px rgba(0, 196, 134, 0.25);
 }
 .term-top {
   display: flex;
@@ -369,22 +402,20 @@ button { font: inherit; color: inherit; }
   border: 1px solid var(--line-bright);
   border-radius: 10px;
   background: var(--panel);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 2px 6px rgba(0, 0, 0, 0.35);
   color: var(--soft);
   font-size: 16px;
   font-weight: 550;
   line-height: 1.25;
   text-wrap: balance;
   cursor: pointer;
-  transition: background-color 0.12s, border-color 0.12s, transform 0.12s;
+  transition: background-color 0.12s, border-color 0.12s;
 }
-.tabs [role="tab"]:hover { background: var(--panel-3); border-color: var(--muted); color: var(--strong); transform: translateY(-1px); }
+.tabs [role="tab"]:hover { background: var(--panel-3); border-color: var(--muted); color: var(--strong); }
 .tabs [role="tab"][aria-selected="true"] {
-  background: linear-gradient(var(--accent-wash), var(--accent-wash)), var(--panel-3);
+  background: color-mix(in oklab, var(--accent) 10%, var(--bg));
   border-color: var(--accent);
   color: var(--strong);
   box-shadow: inset 0 -3px 0 var(--accent), 0 0 0 1px var(--accent);
-  transform: none;
 }
 .tabs [role="tab"]:focus-visible { outline: 2px solid var(--strong); outline-offset: 3px; }
 
@@ -397,8 +428,7 @@ button { font: inherit; color: inherit; }
   overflow: hidden;
   border: 1px solid var(--line-bright);
   border-radius: 14px;
-  background: #1a1b26;
-  box-shadow: 0 30px 90px -30px rgba(0, 196, 134, 0.22);
+  background: var(--map-ground);
 }
 .frame iframe { display: block; width: 100%; height: 600px; border: 0; }
 .caption { margin-top: var(--s-2); color: var(--muted); font-size: 15px; }
@@ -484,7 +514,6 @@ button { font: inherit; color: inherit; }
   border: 1px solid var(--line-bright);
   border-radius: 14px;
   background: var(--chrome);
-  box-shadow: 0 30px 90px -30px rgba(0, 196, 134, 0.22);
 }
 .browser-top {
   display: flex;
@@ -498,8 +527,9 @@ button { font: inherit; color: inherit; }
   margin-left: 12px;
   padding: 5px 14px;
   overflow: hidden;
+  border: 1px solid var(--line);
   border-radius: 999px;
-  background: var(--panel);
+  background: var(--bg);
   font-family: var(--mono);
   font-size: 13.5px;
   white-space: nowrap;
@@ -632,7 +662,7 @@ button { font: inherit; color: inherit; }
 .g-pages a::before { content: counter(page); min-width: 1ch; color: var(--muted); font-family: var(--mono); font-size: 13px; }
 .g-pages a:hover { color: var(--strong); border-left-color: var(--muted); }
 .g-pages a[aria-current="page"] { border-left-color: var(--accent); background: var(--accent-wash); color: var(--strong); font-weight: 600; }
-.g-pages a[aria-current="page"]::before { color: var(--accent); }
+.g-pages a[aria-current="page"]::before { color: var(--accent-strong); }
 
 .g-menu-small { display: none; }
 
@@ -654,7 +684,7 @@ button { font: inherit; color: inherit; }
   margin: var(--s-2) 0 0;
   padding: 16px 18px;
   overflow-x: auto;
-  border: 1px solid var(--line);
+  border: 1px solid var(--term-edge);
   border-radius: 10px;
   background: var(--term);
   color: var(--soft);
@@ -703,7 +733,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 860px) {
   .g-layout { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); padding-top: 24px; }
   .g-menu { display: none; }
-  .g-menu-small { display: block; border: 1px solid var(--line-bright); border-radius: 12px; background: var(--chrome); }
+  .g-menu-small { display: block; border: 1px solid var(--line-bright); border-radius: 12px; background: var(--bg); }
   .g-menu-small summary { display: flex; gap: 10px; align-items: center; min-height: 52px; padding: 0 16px; color: var(--strong); font-weight: 650; list-style: none; cursor: pointer; }
   .g-menu-small summary::-webkit-details-marker { display: none; }
   .g-menu-small summary span { color: var(--muted); font-weight: 500; }
