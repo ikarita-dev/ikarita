@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-21
+
+- The site `https://ikarita.dev/` has a white ground and a flat look (D499), on the branch `feat/white-site`. The owner chose it from a prototype on the branch `proto/site-style`. The colours are in `share-service/site/css/tokens.css`: a white ground, light panels, dark text, and a darker green (`#007a52`) for a text or a link, so that each text has the contrast of AA. No glow, no gradient, no drop shadow and no lift of a tab. The terminal windows of the home page and of the guide stay dark, with the old colours on the window only. The live map of the home page stays on ink (D97), and its frame stays dark. The address bar of the browser in the section "Share" is white with a border. `<meta name="color-scheme">` is `light`. The link preview `preview.png` shows the new top of the home page; no other picture changed. This replaces "one dark ground" of D180.
+
 ## 2026-12-20
 
 - The owner decided that ikarita is a CLI tool, not a framework (D498). The brief no longer says "a living framework or skill". The README, the crate (its description, its home page, its keywords and the category `command-line-utilities`), the home page of the site and the page of the repository on GitHub (its description and its link to `https://ikarita.dev`) call it a CLI tool.

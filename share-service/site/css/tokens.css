@@ -1,7 +1,7 @@
-/* The site of {{NAME}} (D180): the fonts, the colours and the spacing
-   scale. One dark look; the colours of the map stay in the map. The
-   fonts are files of this origin, with their licence texts next to them
-   (OFL-1.1, D181). */
+/* The site of {{NAME}} (D180, D499): the fonts, the colours and the
+   spacing scale. A white ground and a flat look; the terminal windows stay
+   dark, and the colours of the map stay in the map. The fonts are files
+   of this origin, with their licence texts next to them (OFL-1.1, D181). */
 
 @font-face {
   font-family: "DM Sans";
@@ -22,27 +22,44 @@
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Inconsolata", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  --bg: oklch(12.9% 0.042 264.695);
-  --chrome: oklch(16.5% 0.042 265);
-  --panel: oklch(20.8% 0.042 265.755);
-  --panel-3: oklch(24% 0.042 265);
-  --line: oklch(27.9% 0.041 260.031);
-  --line-bright: oklch(37.2% 0.044 257.287);
+  --bg: #ffffff;
+  --chrome: #f7f8fa;
+  --panel: #f4f5f7;
+  --panel-3: #eceef2;
+  --line: #e4e7ec;
+  --line-bright: #cfd4dc;
+  --text: #0f172a;
+  --strong: #0b1020;
+  --soft: #334155;
+  --muted: #64748b;
+  --accent: #00b37a;
+  /* Green text and links: the contrast of AA on white. */
+  --accent-strong: #007a52;
+  /* The hover of a green button: a lighter green, with the dark text. */
+  --accent-hover: #00c486;
+  --accent-wash: rgba(0, 179, 122, 0.1);
+  --on-accent: #04140d;
+  --code-bg: #eef0f3;
+  --placeholder: #a15c00;
+
+  /* A terminal window: a dark ground on the white page. */
   --term: #01030c;
-  --text: #ffffff;
-  --strong: #ffffff;
-  --soft: oklch(86.9% 0.022 252.894);
-  --muted: oklch(70.4% 0.04 256.788);
-  --accent: #00c486;
-  --accent-strong: #2ee0a4;
-  --accent-wash: rgba(0, 196, 134, 0.14);
-  --on-accent: oklch(12.9% 0.042 264.695);
-  --code-bg: oklch(20.8% 0.042 265.755);
-  --placeholder: #ffd38a;
+  --term-edge: #0b1020;
+  --term-line: oklch(27.9% 0.041 260.031);
+  --term-line-bright: oklch(37.2% 0.044 257.287);
+  --term-text: #ffffff;
+  --term-soft: oklch(86.9% 0.022 252.894);
+  --term-muted: oklch(70.4% 0.04 256.788);
+  --term-accent: #00c486;
+  --term-accent-strong: #2ee0a4;
+  --term-placeholder: #ffd38a;
+
+  /* The ground of the live map, as the map sets it (D97). */
+  --map-ground: #1a1b26;
 
   /* One spacing scale: inside a block, between blocks, between sections. */
   --s-1: 8px;
@@ -53,6 +70,23 @@
   --gap: clamp(40px, 5vw, 80px);
   --wrap: 1200px;
   --pad: clamp(20px, 4vw, 48px);
+}
+
+/* The terminal windows (the home page, the output in the guide) keep the
+   dark colours: each colour of the site inside them is the colour of a
+   terminal. */
+.term, .g-out {
+  --line: var(--term-line);
+  --line-bright: var(--term-line-bright);
+  --text: var(--term-text);
+  --strong: var(--term-text);
+  --soft: var(--term-soft);
+  --muted: var(--term-muted);
+  --accent: var(--term-accent);
+  --accent-strong: var(--term-accent-strong);
+  --placeholder: var(--term-placeholder);
+  color-scheme: dark;
+  color: var(--text);
 }
 
 @media (max-width: 560px) {

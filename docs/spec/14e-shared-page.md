@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the shared page"
 description: "Specifies what the browser does when it opens a shared link, each message, the line of a shared page, Share position in a shared page, the safety rules of the view and the headers, and the site of the share service: its pages, its guide and its live map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T18:52:33+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-21T00:54:32+09:00" }
 ---
 
 This file specifies the shared page: what the browser does from a shared
@@ -201,9 +201,11 @@ the page of `open --out` do not hold that file (D335).
 
 # The pages of the service
 
-The site of the service (D180) has its own look: one dark ground, the
+The site of the service (D180) has its own look: a white ground and a
+flat look with no glow and no gradient (D499), the
 fonts DM Sans and Inconsolata as files of the same origin (D181), a bar
-with the name and the links, and a footer. D98, D103 and D107 apply to the
+with the name and the links, and a footer. The terminal windows stay
+dark; the live map keeps the grounds of a map (D97). D98, D103 and D107 apply to the
 pages of a map only. Each page fits a window from 360 px with no sideways
 scroll, and works without JavaScript, except the tabs of the live map and
 the `Copy` buttons, which show only with the script.

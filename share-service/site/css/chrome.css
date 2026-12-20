@@ -47,12 +47,12 @@
   text-decoration: none;
   cursor: pointer;
 }
-.btn:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
+.btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 .btn-quiet { background: transparent; border-color: var(--line-bright); color: var(--strong); }
 .btn-quiet:hover { background: var(--panel); border-color: var(--muted); }
 .bar .btn { min-height: 40px; padding: 0 18px; font-size: 15px; }
 
-.arrow { flex: none; color: var(--accent); font-size: 20px; line-height: 1; transition: transform 0.12s; }
+.arrow { flex: none; color: var(--accent-strong); font-size: 20px; line-height: 1; transition: transform 0.12s; }
 
 /* The footer: its columns sit on the grid of the home page. */
 .foot { border-top: 1px solid var(--line); }
