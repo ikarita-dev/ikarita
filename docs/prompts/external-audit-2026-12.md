@@ -3,7 +3,7 @@ type: Prompt
 title: "Prompt of the external audit of ikarita up to 0.1.0-alpha.15"
 description: "One prompt for one autonomous agent session with one CTO: phase 1 audits security and performance and fixes what it proves; phase 2 audits the design and the output against the goal of ikarita and makes a prototype for each proposed improvement. The owner reads only the final report."
 tags: [ikarita, audit, prompt]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-20T16:03:38+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-20T16:07:15+09:00" }
 ---
 
 # Prompt of the external audit (December 2026)
@@ -25,9 +25,16 @@ committed map in `docs/ikarita/`, and an interactive page
 
 - **You do all the work without the owner.** The owner gave you this
   prompt and is not available. Do not ask questions and do not wait for
-  an answer. When a choice is the owner's (for example a change of a
-  confirmed decision), write it in the final report as a question and
-  continue with the other work.
+  an answer.
+- **When a decision is needed, take your recommendation.** Do not stop
+  and do not leave the item open: choose the option that you recommend,
+  use it, and continue. Write each such decision in the final report
+  (section 3): the decision, the options, the one you took and why, and
+  how to undo it. A decision that adds or changes a rule also gets a new
+  row in `docs/decisions.md` that says "proposed by the audit; the owner
+  has not confirmed it". Your recommendation never overrides the rules
+  that you must not break (below): no merge, no release, the privacy of
+  the owner and the private report of a vulnerability.
 - **You write no product code.** You plan, you start workers, you review
   their work and you report. Workers (model **GPT 6.2 Sol**) write all
   code, each on its own branch, each with a narrow, written brief. You
@@ -69,8 +76,11 @@ is used up, or an error 429) can stop you or a worker.
 2. `docs/brief.md`: the problem and the four questions.
 3. `docs/handoff.md`: the state at the last pause and the open items.
 4. `docs/decisions.md`: each decision that the owner confirmed. A
-   decision is not a bug. If you think that a decision is wrong, write a
-   proposal with your reasons in the final report; do not change it.
+   decision is not a bug. If you think that a confirmed decision is
+   wrong, take your recommendation as above: use it in a pull request or
+   a prototype, say in its title that it changes D<number>, and write it
+   in the final report. Never edit the row of a confirmed decision; add a
+   new row.
 5. `docs/spec/01a-overview.md` and the specs that each area needs.
 6. `docs/audit/`: the earlier audits. Do not report again a finding that
    is already fixed or accepted there.
@@ -269,9 +279,9 @@ a question of look uses `UI.md`, a question of logic uses `LOGIC.md`).
 
 From `docs/handoff.md`: the content folder and the static files are not
 on the map yet; with the card open, a wide picture can put a box under
-the card (D331, the owner has an open choice); a long list of entry
-points on the card of a Rails app; dense model folders; no phone layout
-of the map. Measure them with the junior test, and propose a design for
+the card (D331: the choice is open, so take your recommendation); a long
+list of entry points on the card of a Rails app; dense model folders; no
+phone layout of the map. Measure them with the junior test, and propose a design for
 them.
 
 ### The report of phase 2
@@ -299,7 +309,8 @@ When both phases are done:
      one line on what it fixes and its risk;
    - the private findings: only their number and severity;
    - the prototypes, in the order that you recommend, each with its link;
-   - the questions that only the owner can answer;
+   - the decisions that you took for the owner, each with its options,
+     the one you took and why, and how to undo it;
    - what was not done, and why;
    - the stops for a usage limit, and when the work resumed.
 3. Put the details of each private finding (proof, cause, fix) in one
