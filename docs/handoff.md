@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the pause of 2026-12-20"
 description: "Where the work on ikarita stopped before the holidays, what is on development and not released, the first design item when the work resumes, the open questions and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-20T10:07:40+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-21T01:26:17+09:00" }
 ---
 
 # Handoff — the pause of 2026-12-20
@@ -29,7 +29,8 @@ and the newest entries of the [log](/log.md).
 
 ## 2. On `development`, not released
 
-A next release (`0.1.0-alpha.16`) would carry:
+The release `0.1.0-alpha.16` is prepared on the branch
+`release/0.1.0-alpha.16`; nothing is published. It carries:
 
 - **D497:** `open` says when the committed map in `docs/ikarita/` was made
   by an older ikarita: the note `map-older` in the terminal (the same note
@@ -39,8 +40,11 @@ A next release (`0.1.0-alpha.16`) would carry:
 - **D495, D496:** the speed tests (no change for users).
 - The confirmation of the decisions of the night of 2026-12-19
   (D444 to D451, D460, D470 to D482, D490, D495).
+- **D499:** `https://ikarita.dev` has a white ground and a flat look; the
+  stage of each page of a map has a grid of dots, and the group frames
+  are soft panels.
 
-The owner decides when to release it. The release follows
+The owner approves the merge and the tag. The release follows
 [ticket 21](/build/tickets/21-release.md); no new crate.
 
 ## 3. First design item: each piece that makes the app
