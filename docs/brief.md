@@ -4,7 +4,7 @@ title: ikarita brief
 description: The problem ikarita solves, the four questions it answers, and the constraints the owner has fixed. Confirmed by the owner as correct on 2026-12-11.
 x-ikarita-status: confirmed
 tags: [ikarita, brief, architecture, visualization]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T09:54:28+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-20T22:56:54+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -43,8 +43,12 @@ A graphic view of a codebase that answers four questions:
   still.
 - **No manual setup.** ikarita finds the structure of a repository itself.
   Nobody describes the architecture by hand for each repository.
-- **It keeps improving.** ikarita is a living framework or skill. It gets
-  better over time as people rely on it more and read code less.
+- **A CLI tool.** ikarita is a command-line tool: one binary that reads the
+  code and writes the map, with a small skill that tells an agent how to
+  use it, and a check in CI. It is not a framework: the code of an app
+  does not depend on it, and the app works the same without it (D498).
+- **It keeps improving.** ikarita gets better over time as people rely on
+  it more and read code less.
 - **Generic.** Not built for one project. It must work on any repository.
 - **Rust and Go first, other languages later.** The owner builds in Rust and
   Go. The design must allow other languages to be added later.

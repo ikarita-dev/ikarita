@@ -3,9 +3,9 @@
 **ikarita: the map of your code.** "Ikarita" is the Kinyarwanda word for
 "map".
 
-Agents write code faster than a person can read it. ikarita reads the
-Rust, Go, TypeScript, JavaScript and Ruby code of one repository and writes a
-map of its architecture into the repository, in `docs/ikarita/`: one
+Agents write code faster than a person can read it. ikarita is a CLI tool.
+It reads the Rust, Go, TypeScript, JavaScript and Ruby code of one repository
+and writes a map of its architecture into the repository, in `docs/ikarita/`: one
 markdown page for each part, with its description, its files and its
 relations to the other parts. The map is made from the code, so it is
 always current. CI checks that the committed map is the map of the code.

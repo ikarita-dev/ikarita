@@ -40,7 +40,7 @@ None.
 
 ## Used by
 
-- [crate `ikarita`](ikarita.md) · exact · Cargo dependency · [`Cargo.toml:59`](../../../Cargo.toml#L59)
+- [crate `ikarita`](ikarita.md) · exact · Cargo dependency · [`Cargo.toml:62`](../../../Cargo.toml#L62)
 
 ## Neighbours
 
