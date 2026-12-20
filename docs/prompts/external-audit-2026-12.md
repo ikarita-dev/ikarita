@@ -3,12 +3,13 @@ type: Prompt
 title: "Prompts of the external audit of ikarita up to 0.1.0-alpha.15"
 description: "Two prompts for two separate agent sessions: session 1 audits security and performance and fixes what it finds; session 2 audits the design and the output against the goal of ikarita and makes a prototype for each proposed improvement."
 tags: [ikarita, audit, prompt]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-20T15:12:02+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-20T15:15:17+09:00" }
 ---
 
 # Prompts of the external audit (December 2026)
 
-Two prompts for two separate sessions. Give each session only its own
+Two prompts for two separate sessions. In each session, the CTO is
+GPT 6.3 Astra and the workers are GPT 6.2 Sol. Give each session only its own
 prompt. The two sessions can run at the same time: session 1 changes
 product code through pull requests; session 2 changes no product code and
 works only on prototype branches.
@@ -26,9 +27,9 @@ always-current map of its architecture: the committed map in
 `docs/ikarita/`, and an interactive page (`ikarita open`) that can be
 shared through the service at `https://ikarita.dev`.
 
-**Act as the CTO of this work.** You plan, you start workers, you review
+**You are GPT 6.3 Astra. Act as the CTO of this work.** You plan, you start workers, you review
 their work and you report. You write no product code yourself: workers
-(model **GPT 6.3 sol**) write all code, each on its own branch, each with
+(model **GPT 6.2 Sol**) write all code, each on its own branch, each with
 a narrow, written brief. You check each result yourself before you accept
 it: read the diff, run the checks, try the result.
 
