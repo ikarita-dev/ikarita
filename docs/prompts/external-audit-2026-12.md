@@ -1,9 +1,9 @@
 ---
 type: Prompt
-title: "Prompt of the external audit of ikarita up to 0.1.0-alpha.15"
+title: "Prompt of the external audit of ikarita up to 0.1.0-alpha.16"
 description: "One prompt for one autonomous agent session with one CTO: phase 1 audits security and performance and fixes what it proves; phase 2 audits the design and the output against the goal of ikarita and makes a prototype for each proposed improvement. The owner reads only the final report."
 tags: [ikarita, audit, prompt]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-20T16:08:21+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-21T02:15:45+09:00" }
 ---
 
 # Prompt of the external audit (December 2026)
@@ -113,9 +113,9 @@ is used up, or an error 429) can stop you or a worker.
 
 ### The version to audit
 
-The branch `development`. It holds the release `0.1.0-alpha.15` (tag
-`v0.1.0-alpha.15`) and a few changes after it (D495 to D497). Start each
-branch from `development`.
+The branch `development`. It holds the release `0.1.0-alpha.16` (tag
+`v0.1.0-alpha.16`), with D495 to D499. Start each branch from
+`development`.
 
 ### Rules that you must not break
 
@@ -165,7 +165,7 @@ branch from `development`.
 
 ## 1. Phase 1: security and performance
 
-Audit the full application up to `0.1.0-alpha.15` for **security** and
+Audit the full application up to `0.1.0-alpha.16` for **security** and
 **performance**. Then fix each finding that you can prove, with tests.
 
 ### Sub-phases
