@@ -9,6 +9,8 @@
 .box:hover .shape-extra, .box.lit .shape-extra, .box:focus-visible .shape-extra { stroke: var(--soft); }
 .box.selected .shape, .box.selected .shape-extra { stroke: var(--text); stroke-width: 2.4; }
 .frame, .contains { fill: none; stroke: var(--line-bright); stroke-width: 1; pointer-events: none; }
+/* The frame is a soft panel: the dots show through it (D499). */
+.frame { fill: var(--frame-fill); }
 .frame-head { pointer-events: none; }
 .frame-head .text { display: block; padding: 6px 6px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; font-weight: 600; color: var(--soft); }
 .frame-head .quiet { color: var(--quiet); }

@@ -92,6 +92,8 @@ function motionSteps(svg, before) {
       if (set !== null && svg.getAttribute('viewBox') !== set) return;
       set = p < 1 ? a.map((n, i) => between(n, b[i], e)).join(' ') : view;
       svg.setAttribute('viewBox', set);
+      const [x, y, w] = numbersOf(set);
+      placeDots(svg.parentNode, x, y, svg.clientWidth / w);
     });
   }
   return steps;

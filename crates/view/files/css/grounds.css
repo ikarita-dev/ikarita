@@ -23,6 +23,8 @@
   --earth: #ff9e64;
   --section-2: #bb9af7;
   --section-4: #ff77c6;
+  --dot: rgba(192, 202, 245, 0.16);
+  --frame-fill: rgba(255, 255, 255, 0.025);
   --box: var(--panel);
   --box-out: var(--panel-2);
   --box-line: var(--faint);
@@ -64,6 +66,8 @@
   --earth: #934a16;
   --section-2: #7a3fbf;
   --section-4: #b02a6b;
+  --dot: rgba(31, 47, 102, 0.20);
+  --frame-fill: rgba(255, 255, 255, 0.55);
   --box: color-mix(in srgb, var(--bg), #fff 55%);
   --box-out: color-mix(in srgb, var(--bg), var(--text) 5%);
   --chrome: color-mix(in srgb, var(--bg), var(--text) 3%);
