@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the pause of 2026-12-20"
 description: "Where the work on ikarita stopped before the holidays, what is on development and not released, the first design item when the work resumes, the open questions and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-21T01:26:17+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-21T02:10:07+09:00" }
 ---
 
 # Handoff — the pause of 2026-12-20
@@ -29,8 +29,9 @@ and the newest entries of the [log](/log.md).
 
 ## 2. On `development`, not released
 
-The release `0.1.0-alpha.16` is prepared on the branch
-`release/0.1.0-alpha.16`; nothing is published. It carries:
+Nothing. The release `0.1.0-alpha.16` is published (2026-12-21, run
+50653384769): the site, the thirteen crates and the GitHub Release. It
+carries:
 
 - **D497:** `open` says when the committed map in `docs/ikarita/` was made
   by an older ikarita: the note `map-older` in the terminal (the same note
@@ -44,8 +45,10 @@ The release `0.1.0-alpha.16` is prepared on the branch
   stage of each page of a map has a grid of dots, and the group frames
   are soft panels.
 
-The owner approves the merge and the tag. The release follows
-[ticket 21](/build/tickets/21-release.md); no new crate.
+Open after the release: the owner checks the site in production, then
+the branch `proto/site-style` is deleted. Issue #20 (the dot background
+in the app) waits for the end of the holidays. The browser setup has a
+flaky start of `wrangler dev` (see the log of 2026-12-21).
 
 ## 3. First design item: each piece that makes the app
 
