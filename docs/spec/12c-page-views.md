@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the views and the marks"
 description: "Specifies the three views of the interactive page, each mark with its colour on ink and on paper, its sign, its word and its border, the marks on boxes, on lines and in the tree, the summary of the change view, the impact view and its sentence, the legend panel and the legend of each view, and the rule of contrast."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T16:11:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-20T09:47:39+09:00" }
 ---
 
 This file specifies what each view of the interactive page shows, and how
@@ -238,6 +238,20 @@ the border. The version is the version of the view that runs: the
 version of the tool in the pages of `open` and of `open --out`, and the
 version of the share in a shared map, because the service serves the
 view of that version (D84).
+
+**From `0.1.0-alpha.16`**, in the pages of `open` and of `open --out`
+only, when the committed map is older than the tool (`map-older`,
+[Freshness: the CI job](/spec/11c-freshness-ci.md)), one more line
+follows: `The map files in docs/ikarita/ were made by ikarita <version>.
+Run ikarita map, or commit, to update them.` (`docs/ikarita/` and
+`ikarita map` in the code style). It names the files, not the page: the
+installed tool made the page. It is 12px, in `--earth`, the colour of
+`not updated`, 6 px under the line `Version:`. The button `Legend` then
+has a dot: 8 px, `--earth`, a 2 px ring of `--bg`, 4 px over its top-right
+corner, and the title `The map files in docs/ikarita/ are older than ikarita
+<version>`; its name stays `Legend`. The page gets the version of the map
+from a `<meta name="ikarita-map-older">`, not from the snapshot, so a
+shared page never shows the line or the dot (D497).
 
 A change of the view or of the level draws the panel again and keeps it
 open. Escape, the button `Legend` and a large card close it.

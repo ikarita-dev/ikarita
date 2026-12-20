@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: open, skill, share and hook"
 description: "Specifies the steps, the options, the text output and the help text of ikarita open and ikarita skill, and gives the reference of share, unshare and hook."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T16:13:03+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-20T09:47:39+09:00" }
 ---
 
 This file is the third of five files on the commands. It gives the steps,
@@ -52,6 +52,18 @@ are not committed, as one file, and opens it in the browser (D61, D89).
 9. Without `--out`: record the look (`13a`), then open the browser.
 10. Print the result, and the note of `15` when the installed skill is for
     a different version of the tool.
+
+After step 4, when the committed map is older than the tool (the rule of
+`check`: only a release build, [Freshness: the CI job](/spec/11c-freshness-ci.md),
+"The builds"), `open` prints the note `map-older` of `10d`, also with
+`--json` (in `warnings`) and before it serves the page. The page of step 8
+and the served page name the version of that map in a
+`<meta name="ikarita-map-older">`, for a line of the legend
+([The views](/spec/12c-page-views.md), "The legend panel"; D497). The
+page is the map of now; the old map is the committed map that agents and
+CI read. `open` never writes the map: the hook of the next commit or
+`ikarita map` updates it, so the owner chooses when the version of the map
+goes up (a raise stops an older tool of a teammate with `tool-older`).
 
 `open` uses no network. It never writes in the repository. Its page in
 the mode `local` uses the network only after a click on `Share`, and only
@@ -482,6 +494,7 @@ The last paragraph is the undo of [Freshness: replacing a commit](/spec/11e-fres
 | D192 | ikarita open (step 1, step 8, `--out`, `--service`, the help); ikarita share (the help names the text after `#`) |
 | D188, D189, D190 | ikarita hooks |
 | D340, D341 | ikarita hook (`pre-commit`) |
+| D497 | ikarita open (the note `map-older` and the `<meta>` of an older committed map) |
 
 # Related
 

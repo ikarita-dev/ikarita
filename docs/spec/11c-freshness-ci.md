@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the CI job, the versions and the tests"
 description: "Specifies the CI job file for GitHub Actions, the versions of a map and the rule that a map never goes back to an older tool, a release build and a build from source, the local files of the tool in a clone, and the tests of freshness."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T16:13:27+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-20T09:47:39+09:00" }
 ---
 
 This file specifies the CI job file that the first map writes (D68, D70),
@@ -164,6 +164,7 @@ file for other hosts is after v0 (D107).
 | `map` | Writes nothing; exit 2; `tool-older` | Writes the map | Writes the map with its version; changes the line `IKARITA_VERSION` of the CI job file; `version-raised` |
 | `hook` | The failure line of `tool-older` (`11a`); the commit passes | Makes the map | As `map` (the file of the working folder), and also changes the same line in the CI job file of the index of the commit (below), so that the commit and its CI job agree |
 | `check` | Exit 2; `tool-older` | Compares the pages | Exit 1; `map-older` |
+| `open` | Writes the page; no message | Writes the page | Writes the page; the note `map-older`, and the legend of the page says it (D497) |
 
 **The CI job file in the index (the hook).** `.github/workflows/ikarita.yml`,
 `AGENTS.md` and `CLAUDE.md` (D340, `11a`) are the only paths outside
@@ -228,7 +229,7 @@ The version that a run gives the map (`map`, the hook, and the pages that
 | Map | Release build | Build from source |
 | --- | --- | --- |
 | no map, or no key | the version of the tool | the version of the tool without its build part, then `+source` (for example `0.1.0-alpha.2+source`) |
-| older than the tool | the version of the tool; `version-raised` (the table of versions) | the version of the map as written, no change to the CI job file; `map` prints `version-kept`, the hook prints nothing; `check` compares the pages with that version and does not print `map-older` |
+| older than the tool | the version of the tool; `version-raised` (the table of versions) | the version of the map as written, no change to the CI job file; `map` prints `version-kept`, the hook prints nothing; `check` compares the pages with that version and does not print `map-older`; nor does `open` |
 | same order as the tool | the version of the tool | the version of the map as written |
 | newer than the tool, or unreadable | `tool-older`, `version-unreadable` | the same |
 
@@ -407,6 +408,7 @@ repositories that the tests make in a temporary folder:
 | D161 | The builds |
 | D340 | The CI job file in the index (the hook) |
 | D342, D343 | The CI job file (the base, the mode, the older text) |
+| D497 | The versions (`open`); The builds |
 
 # Related
 
