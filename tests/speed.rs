@@ -27,8 +27,9 @@ mod speed {
 
 /// The time limit of one map in the debug build, on any runner. It only
 /// finds work that grows much faster than the files; the goal of 1 second
-/// (D318) is measured with the release build (19a, "The speed").
-const LIMIT: Duration = Duration::from_secs(30);
+/// (D318) is measured with the release build (19a, "The speed"). The
+/// slowest runner (macOS x86-64) takes at most 6.5 s (D496).
+const LIMIT: Duration = Duration::from_secs(15);
 
 /// The lock of the speed tests: a test holds it from the first file that
 /// it writes to its last check, so no other speed test runs at that time.
