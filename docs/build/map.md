@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-20T01:13:06+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-21T01:26:17+09:00" }
 ---
 
 ## Destination
@@ -104,9 +104,11 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
   D413 and D423 to D443): it is built, and its release is prepared, with
   the new crate `ikarita-reader-ruby`; it is released.
   `0.1.0-alpha.14` is Ruby release B (`27e`, D414 to D417 and D444 to
-  D451): it is built and tagged. `0.1.0-alpha.15` is Ruby release C
-  (`27e`, D418 to D421 and D470 to D482): it is built, and its release is
-  prepared, with no new crate.
+  D451): it is released. `0.1.0-alpha.15` is Ruby release C (`27e`,
+  D418 to D421 and D470 to D482): it is released, with no new crate.
+  `0.1.0-alpha.16` is the note of an older committed map in `open`
+  (D497) and the grid of dots of the map and the new look of the site
+  (D499): it is built, and its release is prepared, with no new crate.
 
 ## Decisions so far
 

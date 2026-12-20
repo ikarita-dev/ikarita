@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-20T02:33:07+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-21T01:26:17+09:00" }
 ---
 
 ## Question
@@ -305,6 +305,24 @@ of `0.1.0-alpha.14` the live map of `0.1.0-alpha.13`
 `made`), and it opens with the view of its version. The committed map
 of a Rails app with schedule files, an import map, calls by address or
 calls of its browser code changes at the upgrade, on purpose. The README
+says what is new.
+
+The release `0.1.0-alpha.16` (`open` says when the committed map is
+older than the tool, D497; the grid of dots on the stage of each page of
+a map, the soft group frames, and the white ground and flat look of the
+site, D499; the speed tests, D495 and D496, with no change for users) is
+prepared, and nothing is published. The branch starts from the merge of
+`feat/white-site` into `development`. It adds no crate: the list of
+`.github/release/publish-new-crates.sh` is empty (its dry run says
+"nothing to publish"), and the thirteen crates are the thirteen of
+`0.1.0-alpha.15`, so the job `crates` publishes the thirteen with
+Trusted Publishing. `cargo xtask view --check 0.1.0-alpha.16` passes;
+the views of `0.1.0-alpha.2` to `0.1.0-alpha.15` do not change. The map
+data keeps format 5 and the snapshot 7: the test of the older shares
+gives a share of `0.1.0-alpha.15` the live map of `0.1.0-alpha.13`
+(`snapshot-7-format-5.json`; the one of `0.1.0-alpha.15` differs only in
+`made`), and it opens with the view of its version. The committed map
+of a repository changes only in its version at the upgrade. The README
 says what is new.
 
 **What is built.** `.github/workflows/release.yml`, as
