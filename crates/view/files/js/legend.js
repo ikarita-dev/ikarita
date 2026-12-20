@@ -89,6 +89,6 @@ function showLegend(node, data, view, places) {
       classes === 'stale' || classes === 'none' ? 'word-entry' : null,
       [sample(classes), element('span', 'words', withCode(words))]))),
     element('p', 'legend-version', VERSION_LINE),
-    olderMap() ? element('p', 'legend-older', withCode(`The map files in \`docs/{{NAME}}/\` were made by {{NAME}} ${olderMap()}. Run \`{{NAME}} map\`, or commit, to update them.`)) : '',
+    olderMap() ? element('p', 'legend-older', withCode(`The map files in \`docs/{{NAME}}/\` were made by {{NAME}} ${olderMap()}. Run \`{{NAME}} map\` or commit to update them.`)) : '',
   );
 }

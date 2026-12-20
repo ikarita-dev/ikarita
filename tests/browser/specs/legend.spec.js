@@ -60,7 +60,7 @@ test('the last line of the legend names the tool and the version of the view (D3
 
 test('a page of an older committed map says so under the version line, and marks the button (D497)', async ({ page }) => {
   const older = secrets().olderMap;
-  const line = `The map files in docs/${NAME}/ were made by ${NAME} ${older}. Run ${NAME} map, or commit, to update them.`;
+  const line = `The map files in docs/${NAME}/ were made by ${NAME} ${older}. Run ${NAME} map or commit to update them.`;
   for (const file of [pages().olderMapLocal, pages().olderMap]) {
     const watched = await watch(page, file);
     await open(page, file, '');

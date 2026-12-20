@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the views and the marks"
 description: "Specifies the three views of the interactive page, each mark with its colour on ink and on paper, its sign, its word and its border, the marks on boxes, on lines and in the tree, the summary of the change view, the impact view and its sentence, the legend panel and the legend of each view, and the rule of contrast."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-20T09:47:39+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-20T10:03:16+09:00" }
 ---
 
 This file specifies what each view of the interactive page shows, and how
@@ -243,7 +243,7 @@ view of that version (D84).
 only, when the committed map is older than the tool (`map-older`,
 [Freshness: the CI job](/spec/11c-freshness-ci.md)), one more line
 follows: `The map files in docs/ikarita/ were made by ikarita <version>.
-Run ikarita map, or commit, to update them.` (`docs/ikarita/` and
+Run ikarita map or commit to update them.` (`docs/ikarita/` and
 `ikarita map` in the code style). It names the files, not the page: the
 installed tool made the page. It is 12px, in `--earth`, the colour of
 `not updated`, 6 px under the line `Version:`. The button `Legend` then
