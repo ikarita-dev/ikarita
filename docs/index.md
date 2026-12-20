@@ -14,6 +14,7 @@ repository names the published version.
 
 ## Start here
 
+* [Handoff — the pause of 2026-12-20](/handoff.md) - Where the work stopped before the holidays: the state, what is on development and not released, the first design item (each piece that makes the app) and the open questions. Read it first when the work resumes.
 * [Brief](/brief.md) - The problem, the four questions ikarita answers, and the constraints. The shared understanding between the owner and the agent.
 * [Decisions](/decisions.md) - The decisions the owner confirmed, with dates.
 * [Glossary](/glossary.md) - The words ikarita uses for the things on its map.
