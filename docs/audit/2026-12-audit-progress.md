@@ -59,7 +59,16 @@ The [first browser job](https://github.com/ikarita-dev/ikarita/actions/runs/5065
 confirms the start failure in the handoff. The service setup still
 releases a port before Wrangler can bind it. Include this in 1f.
 
-Next, measure the speed tests, initial and repeat map writes, memory
-and the page on 11 public apps and the three private apps. Compare
-the two checks of page size. Run the timing groups in sequence.
+The full baseline `cargo xtask ci` passed. The test harnesses reported
+1,761 passes and five ignored tests. `ikarita check` passed for 454 files.
+
+| Item of 1e | State | Evidence or next step |
+| --- | --- | --- |
+| Size | Done | [Rust and browser checks](2026-12-notes/1e-size.md) in `1dda7ae9`. Fix F1 in 1f. |
+| CLI | Running | Verified the 140 results for 11 public apps and three private apps. Write the note. |
+| Speed | Running | All five debug tests passed. Next, measure complete writes with the release build. |
+| Inputs | Running | Prepare the isolated page copies. |
+| Page | Not started | Measure time and memory on those pages. |
+
+Keep the timing groups separate. Check the browser setup race as F2 in 1f.
 No stop for a usage limit.
