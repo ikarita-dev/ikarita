@@ -17,8 +17,8 @@ phases. Each fix and each prototype starts from the base.
 | Step | State | Item and evidence |
 | --- | --- | --- |
 | 1a | Done | [Plan](2026-12-notes/1a-control-plan.md), [CLI](2026-12-notes/1a-cli.md) and [page](2026-12-notes/1a-page.md). |
-| 1b | Running | Check the reader, parse child and path controls. |
-| 1c | Not started | Check git, the page and the local server. |
+| 1b | Done | [Reader, child and path checks](2026-12-notes/1b-readers.md) in `a0ac1282`. |
+| 1c | Running | Check git, the page and the local server. |
 | 1d | Not started | Check sharing, the service, dependencies and workflows. |
 | 1e | Not started | Measure the CLI, page time and memory on real apps. |
 | 1f | Not started | Verify each finding, fix it where possible and report. |
@@ -41,6 +41,8 @@ The review of 1a covered commits `545c207e`, `0dc6b6d7` and `14129e27`.
 The self-map check passed for 454 files. All three browser engines
 started. The page size tests passed without a change to a limit.
 
-Next, check the existing reader, parse child and path tests. Compare
-the results with the plan. Then check git and the local page.
+The reader and command checks had no failure. The note identifies
+the conditional returns and the three manual tests that did not run.
+Next, check the git and page controls, the local server and the browser
+suite. Compare the two checks of the page size in 1e.
 No stop for a usage limit.
