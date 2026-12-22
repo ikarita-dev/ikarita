@@ -65,10 +65,11 @@ The full baseline `cargo xtask ci` passed. The test harnesses reported
 | Item of 1e | State | Evidence or next step |
 | --- | --- | --- |
 | Size | Done | [Rust and browser checks](2026-12-notes/1e-size.md) in `1dda7ae9`. Fix F1 in 1f. |
-| CLI | Running | Verified the 140 results for 11 public apps and three private apps. Write the note. |
-| Speed | Running | All five debug tests passed. Next, measure complete writes with the release build. |
-| Inputs | Running | Prepare the isolated page copies. |
-| Page | Not started | Measure time and memory on those pages. |
+| CLI | Done | [140 commands on 14 apps](2026-12-notes/1e-cli.md) in `31e0894a`. Each repeat preserved bytes and file times. |
+| Speed | Done | [Five debug tests and 50 release maps](2026-12-notes/1e-speed.md) in `4bd9bb64`. |
+| Inputs | Done | [14 clean comparisons](2026-12-notes/1e-inputs.md) in `d84c116c`. |
+| Page | Running | Measure the start and the level with the most boxes and lines of each app. |
+| Ruby | Not started | Check the local result above one second with a second sample. |
 
-Keep the timing groups separate. Check the browser setup race as F2 in 1f.
+Keep the timing groups separate. Test the browser setup race as F2 in 1f.
 No stop for a usage limit.
