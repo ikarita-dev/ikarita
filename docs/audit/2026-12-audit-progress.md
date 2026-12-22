@@ -19,8 +19,8 @@ phases. Each fix and each prototype starts from the base.
 | 1a | Done | [Plan](2026-12-notes/1a-control-plan.md), [CLI](2026-12-notes/1a-cli.md) and [page](2026-12-notes/1a-page.md). |
 | 1b | Done | [Reader, child and path checks](2026-12-notes/1b-readers.md) in `a0ac1282`. |
 | 1c | Done | [Git](2026-12-notes/1c-git.md) in `8d05494f` and [page and local server](2026-12-notes/1c-page.md) in `2413ebc5`. |
-| 1d | Running | Check sharing, the service, dependencies and workflows. |
-| 1e | Not started | Measure the CLI, page time and memory on real apps. |
+| 1d | Done | [Share and service](2026-12-notes/1d-share.md) in `2fa4b2e5`, [dependencies and release](2026-12-notes/1d-supply.md) in `439f447b`. |
+| 1e | Running | Measure the CLI, page time and memory on real apps. |
 | 1f | Not started | Verify each finding, fix it where possible and report. |
 | 2a | Not started | Select public apps and make maps of all the apps. |
 | 2b | Not started | Ask one reader for each map to answer nine questions. |
@@ -49,7 +49,17 @@ to the test PATH and the early returns. The browser run had 617 passes
 and eight specified skips. The three speed tests of the page ran in
 Chromium. All five CLI speed tests with git 2.31.8 passed.
 
-Next, check the local share service, the share commands, the
-dependencies and the release controls. Compare the two checks of the
-page size in 1e.
+All 71 share and service tests passed. The dependency check passed
+with five warnings about duplicate versions. The nine action pins
+matched their tags. Actionlint 1.7.9 with ShellCheck 0.11.0 passed on
+both workflows. ShellCheck passed on the release scripts. The local
+package step verified all 13 published crates.
+
+The [first browser job](https://github.com/ikarita-dev/ikarita/actions/runs/50651205142/job/156292941251)
+confirms the start failure in the handoff. The service setup still
+releases a port before Wrangler can bind it. Include this in 1f.
+
+Next, measure the speed tests, initial and repeat map writes, memory
+and the page on 11 public apps and the three private apps. Compare
+the two checks of page size. Run the timing groups in sequence.
 No stop for a usage limit.
