@@ -16,8 +16,8 @@ phases. Each fix and each prototype starts from the base.
 
 | Step | State | Item and evidence |
 | --- | --- | --- |
-| 1a | Running | Read the rules, define the scope and measure the baseline. |
-| 1b | Not started | Check the reader, parse child and path controls. |
+| 1a | Done | [Plan](2026-12-notes/1a-control-plan.md), [CLI](2026-12-notes/1a-cli.md) and [page](2026-12-notes/1a-page.md). |
+| 1b | Running | Check the reader, parse child and path controls. |
 | 1c | Not started | Check git, the page and the local server. |
 | 1d | Not started | Check sharing, the service, dependencies and workflows. |
 | 1e | Not started | Measure the CLI, page time and memory on real apps. |
@@ -37,5 +37,10 @@ All map writes use disposable copies. The security work covers documented
 controls and defensive checks. It excludes new vulnerability searches,
 attack proofs and tests against live services.
 
-Next, record the tool and page limits and the first measurements.
+The review of 1a covered commits `545c207e`, `0dc6b6d7` and `14129e27`.
+The self-map check passed for 454 files. All three browser engines
+started. The page size tests passed without a change to a limit.
+
+Next, check the existing reader, parse child and path tests. Compare
+the results with the plan. Then check git and the local page.
 No stop for a usage limit.
