@@ -18,8 +18,8 @@ phases. Each fix and each prototype starts from the base.
 | --- | --- | --- |
 | 1a | Done | [Plan](2026-12-notes/1a-control-plan.md), [CLI](2026-12-notes/1a-cli.md) and [page](2026-12-notes/1a-page.md). |
 | 1b | Done | [Reader, child and path checks](2026-12-notes/1b-readers.md) in `a0ac1282`. |
-| 1c | Running | Check git, the page and the local server. |
-| 1d | Not started | Check sharing, the service, dependencies and workflows. |
+| 1c | Done | [Git](2026-12-notes/1c-git.md) in `8d05494f` and [page and local server](2026-12-notes/1c-page.md) in `2413ebc5`. |
+| 1d | Running | Check sharing, the service, dependencies and workflows. |
 | 1e | Not started | Measure the CLI, page time and memory on real apps. |
 | 1f | Not started | Verify each finding, fix it where possible and report. |
 | 2a | Not started | Select public apps and make maps of all the apps. |
@@ -43,6 +43,13 @@ started. The page size tests passed without a change to a limit.
 
 The reader and command checks had no failure. The note identifies
 the conditional returns and the three manual tests that did not run.
-Next, check the git and page controls, the local server and the browser
-suite. Compare the two checks of the page size in 1e.
+
+The git checks ran on 2.56.1 and 2.31.8. The note records the changes
+to the test PATH and the early returns. The browser run had 617 passes
+and eight specified skips. The three speed tests of the page ran in
+Chromium. All five CLI speed tests with git 2.31.8 passed.
+
+Next, check the local share service, the share commands, the
+dependencies and the release controls. Compare the two checks of the
+page size in 1e.
 No stop for a usage limit.
