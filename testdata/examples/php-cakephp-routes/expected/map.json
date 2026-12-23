@@ -64,7 +64,17 @@
       "description": null,
       "facts": [],
       "tags": [],
-      "entryPoints": [],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "sort",
+          "pattern": "cakephp-command",
+          "place": {
+            "path": "plugins/Seeds/src/Command/SortCommand.php",
+            "line": 8
+          }
+        }
+      ],
       "pages": [],
       "code": {
         "path": "plugins/Seeds/src/Command/SortCommand.php",
@@ -180,7 +190,17 @@
       "description": null,
       "facts": [],
       "tags": [],
-      "entryPoints": [],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "count_harvests",
+          "pattern": "cakephp-command",
+          "place": {
+            "path": "src/Command/CountHarvestsCommand.php",
+            "line": 8
+          }
+        }
+      ],
       "pages": [],
       "code": {
         "path": "src/Command/CountHarvestsCommand.php",
@@ -203,7 +223,17 @@
       "description": null,
       "facts": [],
       "tags": [],
-      "entryPoints": [],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "season:open",
+          "pattern": "cakephp-command",
+          "place": {
+            "path": "src/Command/SeasonCommand.php",
+            "line": 8
+          }
+        }
+      ],
       "pages": [],
       "code": {
         "path": "src/Command/SeasonCommand.php",
@@ -226,7 +256,17 @@
       "description": null,
       "facts": [],
       "tags": [],
-      "entryPoints": [],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "…",
+          "pattern": "cakephp-command",
+          "place": {
+            "path": "src/Command/SecretCommand.php",
+            "line": 8
+          }
+        }
+      ],
       "pages": [],
       "code": {
         "path": "src/Command/SecretCommand.php",
@@ -261,7 +301,17 @@
       },
       "facts": [],
       "tags": [],
-      "entryPoints": [],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "garden water",
+          "pattern": "cakephp-command",
+          "place": {
+            "path": "src/Command/WaterCommand.php",
+            "line": 11
+          }
+        }
+      ],
       "pages": [],
       "code": {
         "path": "src/Command/WaterCommand.php",
@@ -934,11 +984,7 @@
   ],
   "notLookedFor": [
     {
-      "text": "PHP code in configuration files, route files and templates",
-      "place": null
-    },
-    {
-      "text": "PHP routes, views and commands",
+      "text": "PHP code in configuration files",
       "place": null
     },
     {
@@ -968,6 +1014,13 @@
     {
       "text": "classes and functions that a service container, a facade, a hook or a name in a string gives",
       "place": null
+    },
+    {
+      "text": "commands with a name that is not a fixed text",
+      "place": {
+        "path": "src/Command/SecretCommand.php",
+        "line": 8
+      }
     },
     {
       "text": "entry points of frameworks with no pattern",
@@ -1005,6 +1058,10 @@
     },
     {
       "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the content of Blade, Twig and PHP templates",
       "place": null
     },
     {

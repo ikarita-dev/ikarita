@@ -12,8 +12,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## What the map did not look for
 
-- PHP code in configuration files, route files and templates
-- PHP routes, views and commands
+- PHP code in configuration files
 - PHP schedules, addresses and content folders
 - SQL tables
 - UTCP entry points
@@ -33,6 +32,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - services that the code reaches by an address from configuration or a variable
 - static and content folders of Go and Rust code
 - tests, examples, benchmarks and build scripts
+- the content of Blade, Twig and PHP templates
 - the difference between a read and a write
 - views with a name that is not a fixed text
   - [`src/Controller/BookController.php:36`](../../src/Controller/BookController.php#L36)

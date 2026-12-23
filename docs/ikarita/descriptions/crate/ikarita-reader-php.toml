@@ -28,6 +28,13 @@ at = 2026-12-24T00:29:58+09:00
 commit = "92004a06055310e6f76255b33d4013d5595b4b4e"
 code = "sha256:31366ec8466a49c7"
 
+["module:ikarita-reader-php::commands"]
+text = "Finds the commands of a PHP app and their names: a signature of Laravel, an attribute of Symfony, or a command class of CakePHP."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:52:57+09:00
+commit = "0a6dede48989bf25c5dfe671fd5254dabe271c94"
+code = "sha256:03c877c510527d8b"
+
 ["module:ikarita-reader-php::comments"]
 text = "Finds the comments of a PHP file for the hash of its code; attributes, HTML and the annotations that a tool reads stay code."
 by = "claude-code/claude-opus-5-6"
@@ -66,9 +73,9 @@ code = "sha256:c0a8e0c197571e83"
 ["module:ikarita-reader-php::entry_points"]
 text = "Puts the routes of a PHP app on the files that answer them, at the line of the method."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T07:50:39+09:00
-commit = "e0f4249c2b4faa6106b1b2379843898bcc5c0db1"
-code = "sha256:848ba1706d2e9498"
+at = 2026-12-24T07:52:52+09:00
+commit = "0a6dede48989bf25c5dfe671fd5254dabe271c94"
+code = "sha256:20775c60db4a3471"
 
 ["module:ikarita-reader-php::facts"]
 text = "Puts together what the PHP reader gives to the map: the parts, the files that no part owns, and what the map did not look for."

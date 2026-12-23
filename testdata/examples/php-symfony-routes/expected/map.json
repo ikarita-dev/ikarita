@@ -95,7 +95,17 @@
       "description": null,
       "facts": [],
       "tags": [],
-      "entryPoints": [],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "app:count",
+          "pattern": "symfony-command",
+          "place": {
+            "path": "src/Command/CountCommand.php",
+            "line": 7
+          }
+        }
+      ],
       "pages": [],
       "code": {
         "path": "src/Command/CountCommand.php",
@@ -118,7 +128,17 @@
       "description": null,
       "facts": [],
       "tags": [],
-      "entryPoints": [],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "loan:close",
+          "pattern": "symfony-command",
+          "place": {
+            "path": "src/Command/LoanCommands.php",
+            "line": 10
+          }
+        }
+      ],
       "pages": [],
       "code": {
         "path": "src/Command/LoanCommands.php",
@@ -141,7 +161,17 @@
       "description": null,
       "facts": [],
       "tags": [],
-      "entryPoints": [],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "app:remind",
+          "pattern": "symfony-command",
+          "place": {
+            "path": "src/Command/RemindCommand.php",
+            "line": 10
+          }
+        }
+      ],
       "pages": [],
       "code": {
         "path": "src/Command/RemindCommand.php",
@@ -641,11 +671,7 @@
   ],
   "notLookedFor": [
     {
-      "text": "PHP code in configuration files, route files and templates",
-      "place": null
-    },
-    {
-      "text": "PHP routes, views and commands",
+      "text": "PHP code in configuration files",
       "place": null
     },
     {
@@ -719,6 +745,10 @@
     },
     {
       "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the content of Blade, Twig and PHP templates",
       "place": null
     },
     {

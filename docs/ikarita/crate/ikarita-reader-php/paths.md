@@ -30,6 +30,7 @@ None.
 
 - [module `ikarita-reader-php::apps`](apps.md) · approximate · `use` line · [`crates/reader-php/src/apps.rs:8`](../../../../crates/reader-php/src/apps.rs#L8)
 - [module `ikarita-reader-php::cake`](cake.md) · approximate · `use` line · [`crates/reader-php/src/cake.rs:3`](../../../../crates/reader-php/src/cake.rs#L3)
+- [module `ikarita-reader-php::commands`](commands.md) · approximate · `use` line · [`crates/reader-php/src/commands.rs:5`](../../../../crates/reader-php/src/commands.rs#L5)
 - [module `ikarita-reader-php::composer`](composer.md) · approximate · `use` line · [`crates/reader-php/src/composer.rs:3`](../../../../crates/reader-php/src/composer.rs#L3)
 - [module `ikarita-reader-php::describe`](describe.md) · approximate · `use` line · [`crates/reader-php/src/describe.rs:5`](../../../../crates/reader-php/src/describe.rs#L5)
 - [module `ikarita-reader-php::engine`](engine.md) · approximate · `use` line · [`crates/reader-php/src/engine.rs:6`](../../../../crates/reader-php/src/engine.rs#L6)

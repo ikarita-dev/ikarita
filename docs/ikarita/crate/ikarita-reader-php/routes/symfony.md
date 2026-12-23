@@ -34,7 +34,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-php::entry_points`](../entry_points.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/entry_points.rs:13`](../../../../../crates/reader-php/src/entry_points.rs#L13)
+- [module `ikarita-reader-php::entry_points`](../entry_points.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/entry_points.rs:15`](../../../../../crates/reader-php/src/entry_points.rs#L15)
 
 ## Neighbours
 

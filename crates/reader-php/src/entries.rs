@@ -12,7 +12,8 @@ pub(crate) const DYNAMIC: &str = "requires whose path is not a fixed text";
 pub(crate) const NOT_HELD: &str = "requires of a file that the repository does not hold";
 pub(crate) const CONTAINER: &str =
     "classes and functions that a service container, a facade, a hook or a name in a string gives";
-pub(crate) const DATA: &str = "PHP code in configuration files, route files and templates";
+pub(crate) const DATA: &str = "PHP code in configuration files";
+pub(crate) const TEMPLATES: &str = "the content of Blade, Twig and PHP templates";
 pub(crate) const NO_ENGINE: &str = "database packages that do not name their engine";
 pub(crate) const ENV_DYNAMIC: &str = "environment variables with a name that is not a fixed text";
 pub(crate) const DEFAULT_ENGINE: &str = "the database engine that the environment chooses: the map shows the default of the configuration";
@@ -26,10 +27,7 @@ pub(crate) const UNREADABLE_ROUTES: &str = "route files that cannot be read";
 pub(crate) const COMMENT_ROUTES: &str = "routes in comments";
 pub(crate) const VIEW_NOT_FIXED: &str = "views with a name that is not a fixed text";
 pub(crate) const COMMAND_NOT_FIXED: &str = "commands with a name that is not a fixed text";
-pub(crate) const LATER: [&str; 2] = [
-    "PHP routes, views and commands",
-    "PHP schedules, addresses and content folders",
-];
+pub(crate) const LATER: [&str; 1] = ["PHP schedules, addresses and content folders"];
 
 /// Each fixed text of `notLookedFor` that the reader gives (09c): a test
 /// checks that each one is safe as markdown.
@@ -44,6 +42,7 @@ pub fn not_looked_for_texts() -> Vec<String> {
         NOT_HELD,
         CONTAINER,
         DATA,
+        TEMPLATES,
         NO_ENGINE,
         ENV_DYNAMIC,
         DEFAULT_ENGINE,

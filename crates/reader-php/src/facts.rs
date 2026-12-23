@@ -3,7 +3,7 @@ use std::collections::BTreeSet;
 use ikarita_model::{Fact, FactName, Facts, Place, ReaderError};
 
 use crate::child::PhpFiles;
-use crate::entries::{self, CONTAINER, DATA, LATER, OVER_FILES, UNREADABLE, entry};
+use crate::entries::{self, CONTAINER, DATA, LATER, OVER_FILES, TEMPLATES, UNREADABLE, entry};
 use crate::entry_points;
 use crate::keep::{Plan, by_folder, is_built};
 use crate::kinds::{PHP_APP, PHP_FILE};
@@ -56,7 +56,7 @@ pub(crate) fn facts(
             .map(|path| entry(UNREADABLE, Some(Place::file(path)))),
     );
     if !run.apps.list.is_empty() {
-        list.extend([CONTAINER, DATA].map(|text| entry(text, None)));
+        list.extend([CONTAINER, DATA, TEMPLATES].map(|text| entry(text, None)));
         list.extend(LATER.map(|text| entry(text, None)));
     }
     // The App whose box takes the JavaScript of its folder (31a, D556).

@@ -18,7 +18,7 @@ No description yet.
 
 ## Entry points and pages
 
-None.
+- CLI `sort` · [PHP file `plugins/Seeds/src/Command/SortCommand.php`](+c+ommand/+s+ort+c+ommand~2ephp.md) · [`plugins/Seeds/src/Command/SortCommand.php:8`](../../../../../../../plugins/Seeds/src/Command/SortCommand.php#L8)
 
 ## Uses
 

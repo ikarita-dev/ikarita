@@ -3,6 +3,7 @@
 mod apps;
 mod cake;
 mod child;
+mod commands;
 mod comments;
 mod composer;
 mod describe;

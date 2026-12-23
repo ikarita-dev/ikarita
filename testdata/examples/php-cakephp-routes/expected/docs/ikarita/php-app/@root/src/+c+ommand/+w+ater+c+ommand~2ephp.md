@@ -18,7 +18,7 @@ x-ikarita-format: "1"
 
 ## Entry points and pages
 
-None.
+- CLI `garden water` · [`src/Command/WaterCommand.php:11`](../../../../../../src/Command/WaterCommand.php#L11)
 
 ## Uses
 

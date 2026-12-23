@@ -18,7 +18,7 @@ No description yet.
 
 ## Entry points and pages
 
-None.
+- CLI `season:open` · [`src/Command/SeasonCommand.php:8`](../../../../../../src/Command/SeasonCommand.php#L8)
 
 ## Uses
 

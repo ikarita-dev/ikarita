@@ -18,7 +18,9 @@ No description yet.
 
 ## Entry points and pages
 
-None.
+- CLI `app:count` · [PHP file `src/Command/CountCommand.php`](+c+ommand/+c+ount+c+ommand~2ephp.md) · [`src/Command/CountCommand.php:7`](../../../../../src/Command/CountCommand.php#L7)
+- CLI `app:remind` · [PHP file `src/Command/RemindCommand.php`](+c+ommand/+r+emind+c+ommand~2ephp.md) · [`src/Command/RemindCommand.php:10`](../../../../../src/Command/RemindCommand.php#L10)
+- CLI `loan:close` · [PHP file `src/Command/LoanCommands.php`](+c+ommand/+l+oan+c+ommands~2ephp.md) · [`src/Command/LoanCommands.php:10`](../../../../../src/Command/LoanCommands.php#L10)
 
 ## Uses
 

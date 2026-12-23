@@ -18,7 +18,7 @@ No description yet.
 
 ## Entry points and pages
 
-None.
+- CLI `…` · [`src/Command/SecretCommand.php:8`](../../../../../../src/Command/SecretCommand.php#L8)
 
 ## Uses
 

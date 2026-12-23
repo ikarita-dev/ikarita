@@ -18,7 +18,10 @@ No description yet.
 
 ## Entry points and pages
 
-None.
+- CLI `count_harvests` · [PHP file `src/Command/CountHarvestsCommand.php`](+c+ommand/+c+ount+h+arvests+c+ommand~2ephp.md) · [`src/Command/CountHarvestsCommand.php:8`](../../../../../src/Command/CountHarvestsCommand.php#L8)
+- CLI `garden water` · [PHP file `src/Command/WaterCommand.php`](+c+ommand/+w+ater+c+ommand~2ephp.md) · [`src/Command/WaterCommand.php:11`](../../../../../src/Command/WaterCommand.php#L11)
+- CLI `season:open` · [PHP file `src/Command/SeasonCommand.php`](+c+ommand/+s+eason+c+ommand~2ephp.md) · [`src/Command/SeasonCommand.php:8`](../../../../../src/Command/SeasonCommand.php#L8)
+- CLI `…` · [PHP file `src/Command/SecretCommand.php`](+c+ommand/+s+ecret+c+ommand~2ephp.md) · [`src/Command/SecretCommand.php:8`](../../../../../src/Command/SecretCommand.php#L8)
 
 ## Uses
 

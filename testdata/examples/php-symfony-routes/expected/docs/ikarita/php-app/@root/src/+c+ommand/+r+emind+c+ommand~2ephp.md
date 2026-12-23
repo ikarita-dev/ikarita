@@ -18,7 +18,7 @@ No description yet.
 
 ## Entry points and pages
 
-None.
+- CLI `app:remind` · [`src/Command/RemindCommand.php:10`](../../../../../../src/Command/RemindCommand.php#L10)
 
 ## Uses
 

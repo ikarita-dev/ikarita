@@ -19,6 +19,7 @@ No description yet.
 ## Entry points and pages
 
 - REST `ANY /seeds/packets` · [PHP file `plugins/Seeds/src/Controller/PacketsController.php`](+s+eeds/src/+c+ontroller/+p+ackets+c+ontroller~2ephp.md) · [`plugins/Seeds/src/Controller/PacketsController.php:10`](../../../../../plugins/Seeds/src/Controller/PacketsController.php#L10)
+- CLI `sort` · [PHP file `plugins/Seeds/src/Command/SortCommand.php`](+s+eeds/src/+c+ommand/+s+ort+c+ommand~2ephp.md) · [`plugins/Seeds/src/Command/SortCommand.php:8`](../../../../../plugins/Seeds/src/Command/SortCommand.php#L8)
 - Page `Packets/index.php` · [PHP file `plugins/Seeds/src/Controller/PacketsController.php`](+s+eeds/src/+c+ontroller/+p+ackets+c+ontroller~2ephp.md) · [`plugins/Seeds/templates/Packets/index.php`](../../../../../plugins/Seeds/templates/Packets/index.php)
 
 ## Uses

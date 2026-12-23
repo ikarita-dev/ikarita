@@ -18,7 +18,7 @@ No description yet.
 
 ## Entry points and pages
 
-None.
+- CLI `app:count` · [`src/Command/CountCommand.php:7`](../../../../../../src/Command/CountCommand.php#L7)
 
 ## Uses
 

@@ -18,7 +18,8 @@ No description yet.
 
 ## Entry points and pages
 
-None.
+- CLI `orders:close` · [PHP file `app/Console/Commands/CloseOrders.php`](+c+onsole/+c+ommands/+c+lose+o+rders~2ephp.md) · [`app/Console/Commands/CloseOrders.php:11`](../../../../../app/Console/Commands/CloseOrders.php#L11)
+- CLI `oven:heat` · [PHP file `app/Console/Commands/HeatOven.php`](+c+onsole/+c+ommands/+h+eat+o+ven~2ephp.md) · [`app/Console/Commands/HeatOven.php:9`](../../../../../app/Console/Commands/HeatOven.php#L9)
 
 ## Uses
 

@@ -438,11 +438,7 @@
   ],
   "notLookedFor": [
     {
-      "text": "PHP code in configuration files, route files and templates",
-      "place": null
-    },
-    {
-      "text": "PHP routes, views and commands",
+      "text": "PHP code in configuration files",
       "place": null
     },
     {
@@ -495,6 +491,10 @@
     },
     {
       "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the content of Blade, Twig and PHP templates",
       "place": null
     },
     {

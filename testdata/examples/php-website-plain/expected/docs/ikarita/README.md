@@ -14,8 +14,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 - Go code that build constraints exclude for linux/amd64
 - Go imports that a replace directive sends to a different module
-- PHP code in configuration files, route files and templates
-- PHP routes, views and commands
+- PHP code in configuration files
 - PHP schedules, addresses and content folders
 - SQL tables
 - UTCP entry points
@@ -30,6 +29,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - services that the code reaches by an address from configuration or a variable
 - static and content folders of Go and Rust code
 - tests, examples, benchmarks and build scripts
+- the content of Blade, Twig and PHP templates
 - the difference between a read and a write
 
 ## Descriptions

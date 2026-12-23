@@ -12,8 +12,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## What the map did not look for
 
-- PHP code in configuration files, route files and templates
-- PHP routes, views and commands
+- PHP code in configuration files
 - PHP schedules, addresses and content folders
 - SQL tables
 - UTCP entry points
@@ -21,6 +20,8 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - calls over the network with no fixed address or path in the code
 - calls through a trait
 - classes and functions that a service container, a facade, a hook or a name in a string gives
+- commands with a name that is not a fixed text
+  - [`src/Command/SecretCommand.php:8`](../../src/Command/SecretCommand.php#L8)
 - entry points of frameworks with no pattern
 - outside services and databases that no package of the catalog names
 - pages that show a content folder through more than 6 steps, or with no line of the map
@@ -31,6 +32,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - services that the code reaches by an address from configuration or a variable
 - static and content folders of Go and Rust code
 - tests, examples, benchmarks and build scripts
+- the content of Blade, Twig and PHP templates
 - the difference between a read and a write
 - views with a name that is not a fixed text
   - [`src/Controller/PagesController.php:10`](../../src/Controller/PagesController.php#L10)

@@ -18,7 +18,7 @@ x-ikarita-format: "1"
 
 ## Entry points and pages
 
-None.
+- CLI `orders:close` · [`app/Console/Commands/CloseOrders.php:11`](../../../../../../../app/Console/Commands/CloseOrders.php#L11)
 
 ## Uses
 

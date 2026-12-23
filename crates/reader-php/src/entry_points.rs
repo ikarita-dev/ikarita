@@ -5,10 +5,12 @@ use ikarita_model::{EntryPoint, Interface, NotLookedFor, Page, PartFact, Place, 
 use crate::apps::Source;
 use crate::cake::is_cake;
 use crate::child::PhpFiles;
-use crate::entries::{NOT_ON_MAP, entry};
+use crate::commands;
+use crate::entries::{COMMAND_NOT_FIXED, NOT_ON_MAP, entry};
 use crate::index::{Declared, Index};
 use crate::kinds::{PHP_APP, PHP_FILE};
 use crate::lines::{declared, packages};
+use crate::parse::{Decl, HOLE};
 use crate::parts::name;
 use crate::routes::{Drawn, Target, cake, laravel, symfony};
 use crate::run::Run;
@@ -46,6 +48,36 @@ impl<'r> Classes<'r> {
     }
 }
 
+/// The most base classes above a class that count.
+const BASES: usize = 16;
+
+impl Classes<'_> {
+    /// True when a base class of the repository gives the name of a command
+    /// of CakePHP.
+    fn gives_name(&self, files: &PhpFiles, at: usize, decl: &Decl) -> bool {
+        let mut base = decl.extends.first().cloned();
+        for _ in 0..BASES {
+            let Some(class) = base else { return false };
+            let file = self.file(at, &class);
+            let Some(file) = file.and_then(|path| files.code(&path)) else {
+                return false;
+            };
+            let Some(found) = file.decls.iter().find(|decl| decl.name == class) else {
+                return false;
+            };
+            if found
+                .methods
+                .iter()
+                .any(|method| method.name == "defaultName")
+            {
+                return true;
+            }
+            base = found.extends.first().cloned();
+        }
+        false
+    }
+}
+
 /// Adds each item one time to its part.
 struct Items<'p> {
     parts: &'p mut [PartFact],
@@ -60,6 +92,19 @@ impl Items<'_> {
         {
             self.parts[at].pages.push(page);
         }
+    }
+
+    /// A command; `…` for a name that is not a fixed text.
+    fn command(&mut self, part: &str, name: Option<String>, pattern: &str, place: Place) {
+        self.entry_point(
+            part,
+            EntryPoint {
+                interface: Interface::Cli,
+                label: name.unwrap_or_else(|| HOLE.to_string()),
+                pattern: pattern.to_owned(),
+                place,
+            },
+        );
     }
 
     fn entry_point(&mut self, part: &str, point: EntryPoint) {
@@ -169,6 +214,15 @@ pub(crate) fn add(
             for page in drawn.views.iter().filter_map(|view| views.of_name(view)) {
                 items.page(app_name.as_str(), page);
             }
+            let pattern = commands::pattern(kind);
+            for (text, place) in &drawn.commands {
+                let label = commands::name(text);
+                if label.is_none() {
+                    list.insert(entry(COMMAND_NOT_FIXED, Some(place.clone())));
+                }
+                items.command(app_name.as_str(), label, pattern, place.clone());
+            }
+            let added = commands::added(kept[at].iter().filter_map(|path| files.code(path)));
             for path in &kept[at] {
                 let Some(file) = files.code(path) else {
                     continue;
@@ -178,6 +232,19 @@ pub(crate) fn add(
                 let part = name(&PHP_FILE, path)?;
                 for page in pages {
                     items.page(part.as_str(), page);
+                }
+                for decl in &file.decls {
+                    let base = |decl: &Decl| classes.gives_name(files, at, decl);
+                    for command in commands::of_class(kind, path, decl, &added, base) {
+                        let place = match command.method.as_deref() {
+                            Some(method) => place_of(files, path, &decl.name, Some(method)),
+                            None => Place::line(path, decl.line),
+                        };
+                        if command.name.is_none() {
+                            list.insert(entry(COMMAND_NOT_FIXED, Some(place.clone())));
+                        }
+                        items.command(part.as_str(), command.name, pattern, place);
+                    }
                 }
             }
         }

@@ -18,7 +18,7 @@ No description yet.
 
 ## Entry points and pages
 
-None.
+- CLI `count_harvests` · [`src/Command/CountHarvestsCommand.php:8`](../../../../../../src/Command/CountHarvestsCommand.php#L8)
 
 ## Uses
 

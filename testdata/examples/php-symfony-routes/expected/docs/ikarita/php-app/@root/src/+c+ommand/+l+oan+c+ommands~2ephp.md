@@ -18,7 +18,7 @@ No description yet.
 
 ## Entry points and pages
 
-None.
+- CLI `loan:close` · [`src/Command/LoanCommands.php:10`](../../../../../../src/Command/LoanCommands.php#L10)
 
 ## Uses
 

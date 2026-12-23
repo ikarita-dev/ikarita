@@ -18,7 +18,7 @@ No description yet.
 
 ## Entry points and pages
 
-None.
+- CLI `oven:heat` · [`app/Console/Commands/HeatOven.php:9`](../../../../../../../app/Console/Commands/HeatOven.php#L9)
 
 ## Uses
 
