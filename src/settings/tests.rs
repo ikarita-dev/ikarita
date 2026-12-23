@@ -31,9 +31,9 @@ fn a_bad_value_is_settings_bad_with_its_line() {
         Settings::parse("# One.\n\n[descriptions]\ntemplate = \"jsdoc\"\n").expect_err("bad");
     assert_eq!(error.code, "settings-bad");
     assert!(
-        error
-            .message
-            .starts_with("ikarita.toml:4: template must be doc, plain or custom, not 'jsdoc'"),
+        error.message.starts_with(
+            "ikarita.toml:4: template must be doc, plain, custom or file, not 'jsdoc'"
+        ),
         "{}",
         error.message
     );

@@ -67,6 +67,10 @@ fn expected_change(name: &str) -> Value {
                 }
             }
         }
+        // The page has the key only for a part with an entry (D548).
+        if part["description"].is_object() && part["description"]["descriptionFile"].is_null() {
+            remove(&mut part["description"], &["descriptionFile"]);
+        }
         for key in ["entryPoints", "pages"] {
             for item in part[key].as_array_mut().expect("a list") {
                 remove(item, &["pattern"]);

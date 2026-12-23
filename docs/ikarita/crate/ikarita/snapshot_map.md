@@ -33,9 +33,10 @@ None.
 ## Used by
 
 - [module `ikarita::change_json`](change_json.md) · approximate · `use` line, path in the code · [`src/change_json.rs:13`](../../../../src/change_json.rs#L13)
+- [module `ikarita::serve`](serve.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:19`](../../../../src/serve/describe.rs#L19)
 - [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:18`](../../../../src/snapshot.rs#L18)
 
-Indirect: 13 more parts, through the parts above.
+Indirect: 17 more parts, through the parts above.
 
 ## Neighbours
 
@@ -43,9 +44,11 @@ Indirect: 13 more parts, through the parts above.
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita__change_Ujson["module change_json"]
+  crate__ikarita__serve["module serve"]
   crate__ikarita__snapshot["module snapshot"]
   crate__ikarita__snapshot_Umap["module snapshot_map"]:::this
   crate__ikarita__change_Ujson -.-> crate__ikarita__snapshot_Umap
+  crate__ikarita__serve -.-> crate__ikarita__snapshot_Umap
   crate__ikarita__snapshot -.-> crate__ikarita__snapshot_Umap
   crate__ikarita__snapshot_Umap -.-> crate__ikarita_model
   classDef this stroke-width:3px

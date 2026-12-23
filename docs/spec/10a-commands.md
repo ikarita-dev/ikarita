@@ -274,6 +274,7 @@ Commands:
   check              Fail when docs/ikarita/ is not the map of the code
   open [position]    Open the interactive map in the browser
   template [name]    Choose the form of the descriptions that agents write
+  describe <part>    Write the description of a part in the description file
   share [position]   Send a locked snapshot to a share service; print a link
   unshare <link>     Delete a shared link now
   skill              Install the skill that tells an agent how to use ikarita
@@ -294,6 +295,7 @@ Examples:
   ikarita check                    in CI: fail when the map is old
   ikarita open 'view=change'       see what changed since your last look
   ikarita template                 choose the description template
+  ikarita describe src/pay.ts 'Pays an order.'write what a part does
   ikarita share --days 7           make a link that stops after 7 days
 ```
 

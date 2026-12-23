@@ -9,8 +9,8 @@
 use serde::Serialize;
 
 use ikarita_model::{
-    Description, EntryPoint, Fact, Form, Interface, LeftOut, Map, NotLookedFor, NotRead, Output,
-    Page, Part, Place, Relation, Role, StableName, Text,
+    Description, EntryPoint, EntryText, Fact, Form, Interface, LeftOut, Map, NotLookedFor, NotRead,
+    Output, Page, Part, Place, Relation, Role, StableName, Text,
 };
 
 /// `Map` without the keys that the page never reads.
@@ -85,18 +85,26 @@ impl<'a> PartData<'a> {
     }
 }
 
+/// The description of a part as the page gets it.
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
-struct DescriptionData<'a> {
+pub struct DescriptionData<'a> {
     summary: &'a str,
+    /// Only for a part with an entry, so that the data of a map with no
+    /// description file does not grow (D548).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    description_file: Option<&'a EntryText>,
     doc_comment: Option<TextData<'a>>,
     manifest_description: Option<ManifestData<'a>>,
 }
 
 impl<'a> DescriptionData<'a> {
-    fn of(description: &'a Description) -> Self {
+    /// The form of a description in a snapshot.
+    #[must_use]
+    pub fn of(description: &'a Description) -> Self {
         DescriptionData {
             summary: &description.summary,
+            description_file: description.description_file.as_ref(),
             doc_comment: description.doc_comment.as_ref().map(TextData::of),
             manifest_description: description
                 .manifest_description

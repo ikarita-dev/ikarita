@@ -35,7 +35,7 @@ None.
 - [module `ikarita::output`](../output.md) · approximate · 1 relation of a part inside · [`src/commands/open/result.rs:10`](../../../../../src/commands/open/result.rs#L10)
 - [module `ikarita::position`](../position.md) · approximate · `use` line, path in the code · [`src/commands/open.rs:17`](../../../../../src/commands/open.rs#L17)
 - [module `ikarita::repository`](../repository.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/commands/open.rs:18`](../../../../../src/commands/open.rs#L18)
-- [module `ikarita::serve`](../serve.md) · approximate · 2 relations of parts inside · [`src/commands/open/served.rs:16`](../../../../../src/commands/open/served.rs#L16)
+- [module `ikarita::serve`](../serve.md) · approximate · 3 relations of parts inside · [`src/commands/open/served.rs:17`](../../../../../src/commands/open/served.rs#L17)
 - [module `ikarita::setup`](../setup.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/commands/open.rs:19`](../../../../../src/commands/open.rs#L19)
 - [module `ikarita::sharing`](../sharing.md) · approximate · 3 relations of parts inside · [`src/commands/open.rs:20`](../../../../../src/commands/open.rs#L20)
 - [module `ikarita::shown`](../shown.md) · approximate · 2 relations of parts inside · [`src/commands/open/result.rs:11`](../../../../../src/commands/open/result.rs#L11)
@@ -43,14 +43,14 @@ None.
 - [module `ikarita::snapshot`](../snapshot.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands/open.rs:21`](../../../../../src/commands/open.rs#L21)
 - [module `ikarita::write`](../write.md) · approximate · 1 relation of a part inside · [`src/commands/open/page_file.rs:19`](../../../../../src/commands/open/page_file.rs#L19)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::cli`](../cli.md) · approximate · `use` line · [`src/cli.rs:14`](../../../../../src/cli.rs#L14)
+- [module `ikarita::cli`](../cli.md) · approximate · `use` line · [`src/cli.rs:15`](../../../../../src/cli.rs#L15)
 - [module `ikarita::commands::template`](template.md) · approximate · `use` line · [`src/commands/template.rs:9`](../../../../../src/commands/template.rs#L9)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

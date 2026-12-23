@@ -9,6 +9,7 @@ use std::cmp::Ordering;
 
 use ikarita_model::NAME;
 
+use crate::settings::Template;
 use crate::version::Version;
 
 /// The start of the first marker line, before the version.
@@ -25,11 +26,25 @@ fn end_line() -> String {
 /// rule of the descriptions follows the state of `<name>.toml` (D355):
 /// before a template, agents add no description comments and name
 /// `<name> template` to the person; after it, they write the description
-/// of each file that they change, in the template.
+/// of each file that they change, in the template, or with `<name>
+/// describe` when the descriptions are in the description file (D520).
 #[must_use]
-pub fn block(version: &str, templated: bool) -> String {
-    let rule = if templated {
-        format!(
+pub fn block(version: &str, template: Option<Template>) -> String {
+    let rule = match template {
+        Some(Template::File) => format!(
+            "2. When a part that you change has no description, or its description
+   no longer says what it does, run
+   `{NAME} describe <path> \"<what it does>\" --by <your tool/model>`
+   in the same change. The first sentence says what the part does for the
+   app. Never add description comments to code files.
+3. Never edit `docs/{NAME}/` by hand.
+
+Each commit prints the changed parts with no description, and
+`{NAME} check` in CI fails on them. {NAME} writes this block and keeps it
+current: do not edit it.
+"
+        ),
+        Some(_) => format!(
             "2. When a file that you change has no description (\"No description
    in the code.\"), write its description at the top of the file, in the
    template of `{NAME}.toml`, in the same change. In a .vue, .svelte or
@@ -44,9 +59,8 @@ Each commit prints the changed parts with no description, and
 `{NAME} check` in CI fails on them. {NAME} writes this block and keeps it
 current: do not edit it.
 "
-        )
-    } else {
-        format!(
+        ),
+        None => format!(
             "2. Do not add description comments that nobody asked for: this
    repository has no description template yet. When the person asks
    about the missing descriptions, tell them to run `{NAME} template`.
@@ -55,7 +69,7 @@ current: do not edit it.
 
 {NAME} writes this block and keeps it current: do not edit it.
 "
-        )
+        ),
     };
     format!(
         "{start} {version} -->
@@ -128,8 +142,8 @@ fn version_of(line: &str) -> Option<Version> {
 /// No file (`None`) gives the block alone. The block takes the line ends
 /// of the file (`\r\n` when the file has one).
 #[must_use]
-pub fn merged(text: Option<&str>, version: &str, templated: bool) -> Merged {
-    let mut new = block(version, templated);
+pub fn merged(text: Option<&str>, version: &str, template: Option<Template>) -> Merged {
+    let mut new = block(version, template);
     let Some(text) = text else {
         return Merged::Changed(new);
     };

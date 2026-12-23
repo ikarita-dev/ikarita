@@ -9,6 +9,7 @@ use crate::messages::{
     cannot_go_with, needs_share_argument, needs_value, option_two_times, too_many,
     too_many_positions, unknown_command, unknown_option,
 };
+pub use describe::{Act, Describe};
 use ikarita_model::NAME;
 use ikarita_share::api::is_id;
 use words::{options, too_many_targets, unknown_template, valued};
@@ -40,13 +41,16 @@ pub enum Command {
         service: Option<String>,
         json: bool,
     },
-    /// `template [doc | plain | custom --text <text>] [--json]` (23a,
+    /// `template [doc | plain | file | custom --text <text>] [--json]` (23a,
     /// D358): the name of the template is checked here.
     Template {
         name: Option<String>,
         text: Option<String>,
         json: bool,
     },
+    /// `describe <part> <text> [--by <actor>]`, `describe <part>
+    /// --remove`, or `describe --stale | --import | --prune` (29b).
+    Describe(Describe),
     /// `share [position] [--days <n>] [--service <address>] [--since
     /// <revision>] [--json]`, or `share --list [--json]` (10c, 14c). The
     /// values of `--days` and `--service` are checked by the command.
@@ -81,6 +85,7 @@ pub enum Topic {
     Check,
     Open,
     Template,
+    Describe,
     Share,
     Unshare,
     Skill,
@@ -166,6 +171,7 @@ fn command(topic: Topic, name: &str, rest: &[String]) -> Result<Parsed, ErrorMes
     let mut end = false;
     // The one position of `open` (10a, "The position text").
     let mut position: Option<String> = None;
+    let mut second: Option<String> = None;
     let mut words = rest.iter().peekable();
     while let Some(word) = words.next() {
         if !end && word == "--" {
@@ -212,9 +218,17 @@ fn command(topic: Topic, name: &str, rest: &[String]) -> Result<Parsed, ErrorMes
             seen.push(option);
             continue;
         }
+        // `describe` takes a part, then a text.
+        if topic == Topic::Describe && position.is_some() {
+            if second.is_some() {
+                return Err(describe::too_many(word));
+            }
+            second = Some(word.clone());
+            continue;
+        }
         if matches!(
             topic,
-            Topic::Open | Topic::Share | Topic::Unshare | Topic::Template
+            Topic::Describe | Topic::Open | Topic::Share | Topic::Unshare | Topic::Template
         ) {
             if position.is_some() {
                 return Err(if topic == Topic::Unshare {
@@ -285,7 +299,7 @@ fn command(topic: Topic, name: &str, rest: &[String]) -> Result<Parsed, ErrorMes
         Topic::Template => {
             let text = value("--text");
             match position.as_deref() {
-                None | Some("doc" | "plain" | "custom") => {}
+                None | Some("doc" | "plain" | "custom" | "file") => {}
                 Some(other) => return Err(unknown_template(other)),
             }
             if text.is_some() && position.as_deref() != Some("custom") {
@@ -304,6 +318,10 @@ fn command(topic: Topic, name: &str, rest: &[String]) -> Result<Parsed, ErrorMes
                 json: has("--json"),
             }
         }
+        Topic::Describe => Command::Describe(describe::describe(
+            &seen,
+            (position, second, value("--by")),
+        )?),
         Topic::Unshare => Command::Unshare {
             target: position.ok_or_else(needs_share_argument)?,
             json: has("--json"),
@@ -325,6 +343,7 @@ fn command(topic: Topic, name: &str, rest: &[String]) -> Result<Parsed, ErrorMes
     }))
 }
 
+mod describe;
 #[cfg(test)]
 mod tests;
 mod words;

@@ -124,7 +124,8 @@ pub fn check_descriptions(
                 Some(commit) => {
                     let change = Change::new(git, root, Some(commit.clone()), Side::Working)
                         .map_err(|error| of_git(&error))?;
-                    result.missing = missing(map, &change).map_err(|error| of_git(&error))?;
+                    result.missing =
+                        missing(map, &change, template).map_err(|error| of_git(&error))?;
                     result.base = Some(commit);
                     result.checked = true;
                     return Ok(result);

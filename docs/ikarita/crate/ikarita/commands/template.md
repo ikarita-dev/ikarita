@@ -32,13 +32,13 @@ None.
 - [module `ikarita::repository`](../repository.md) · approximate · `use` line, path in the code · [`src/commands/template.rs:13`](../../../../../src/commands/template.rs#L13)
 - [module `ikarita::settings`](../settings.md) · approximate · `use` line, path in the code · [`src/commands/template.rs:14`](../../../../../src/commands/template.rs#L14)
 
-Indirect: 15 more parts, through the parts above.
+Indirect: 16 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::cli`](../cli.md) · approximate · `use` line · [`src/cli.rs:16`](../../../../../src/cli.rs#L16)
+- [module `ikarita::cli`](../cli.md) · approximate · `use` line · [`src/cli.rs:17`](../../../../../src/cli.rs#L17)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

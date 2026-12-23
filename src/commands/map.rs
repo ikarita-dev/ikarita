@@ -10,10 +10,11 @@ use serde::Serialize;
 
 use super::first_map::{first_setup, job_setup, raise, resolve_conflicts, skill_setup};
 use super::{
-    Run, SetupAction, file_line, map_now, part_counts, readme_path, readme_version_of_tree,
-    stopped, warn_when_ignored,
+    Run, SetupAction, file_line, part_counts, readme_path, readme_version_of_tree, stopped,
+    warn_when_ignored,
 };
 use crate::compare::{Action, plan};
+use crate::description_file::keep;
 use crate::errors::ErrorMessage;
 use crate::folder::{listed, on_disk};
 use crate::messages::{
@@ -84,12 +85,16 @@ pub fn map(
     let stamp = stamp(map_version.as_ref(), run.version, run.release)
         .map_err(|stop| stopped(stop, run.version))?;
     let (mut setup, mut hooks) = repair(&repository, run.env, run.output, !dry_run, Report::Short);
-    let (made, files) = map_now(&repository, run, &stamp.version)?;
+    // The entries of the description files follow their parts (29a).
+    let tree = (&repository.tree(), Side::Working);
+    let kept = keep(run, &repository, tree, &stamp.version)?;
     let first = std::fs::symlink_metadata(root.join(readme_path())).is_err();
     let folder = map_folder();
     let disk = on_disk(root).map_err(|error| write_failed(&folder, &error))?;
     let gitlinks = repository.gitlinks_in_docs()?;
-    let plan = plan(root, &files, &listed, &disk, &gitlinks)
+    let files = &kept.files;
+    let made = &kept.made;
+    let plan = plan(root, files, &listed, &disk, &gitlinks)
         .map_err(|blocked| map_folder_blocked(&blocked))?;
     for path in &plan.foreign {
         run.output.warning(foreign_file(path));
@@ -97,11 +102,12 @@ pub fn map(
     for (alias, path) in &plan.aliases {
         run.output.warning(map_file_case(alias, path));
     }
-    warn_when_ignored(&repository, &files, run.output);
+    warn_when_ignored(&repository, files, run.output);
     let mut job_written = false;
     let mut resolved = false;
     let mut agents = Vec::new();
     if !dry_run {
+        kept.write(&repository)?;
         write(root, &plan)?;
         if let Some(old) = &stamp.raised {
             // The CI job file is written also when only its version line
@@ -138,12 +144,12 @@ pub fn map(
         job_written |= written && !dry_run;
     }
     if !dry_run {
-        resolved = resolve_conflicts(&repository, &files, run.output)?;
+        resolved = resolve_conflicts(&repository, files, run.output)?;
         // The block of AGENTS.md (D340).
         agents = crate::agents::blocks_at_map(
             root,
             run.env,
-            (run.version, settings.template.is_some()),
+            (run.version, settings.template),
             no_agents,
             run.output,
         );

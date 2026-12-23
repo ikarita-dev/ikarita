@@ -7,8 +7,10 @@ use std::sync::Mutex;
 
 use serde_json::{Value, json};
 
+use super::describe::{BODY as DESCRIPTION_BODY, Editor, files_of};
 use super::http::{Answer, Request};
 use super::top::top_of_file;
+use crate::description_file::Homes;
 use crate::settings::{self, Template};
 use crate::sharing::client::{self, Failure};
 use crate::snapshot::Descriptions;
@@ -35,8 +37,14 @@ pub enum Call<'a> {
 /// The function that makes a call of the share service.
 pub type Forward = Box<dyn Fn(Call) -> Result<client::Answer, Failure> + Send + Sync>;
 
+/// The page made again from the description files of now, with the value
+/// `descriptions` of its data; `None` when it cannot be made: then the old
+/// page stays.
+pub type Remake<'a> =
+    Box<dyn Fn(&Descriptions) -> Option<(String, Descriptions)> + Send + Sync + 'a>;
+
 /// What the server serves.
-pub struct Site {
+pub struct Site<'a> {
     pub port: u16,
     /// The key of the page: 64 hexadecimal digits.
     pub key: String,
@@ -54,6 +62,11 @@ pub struct Site {
     /// paths that `GET /top/` reads.
     pub files: HashMap<String, String>,
     pub forward: Forward,
+    /// Save and Commit of a description (29c).
+    pub editor: Editor,
+    /// The map of the page, for the names of its parts.
+    pub map: ikarita_model::Map,
+    pub remake: Remake<'a>,
 }
 
 /// The most bytes of the body of a request to the path.
@@ -61,6 +74,7 @@ pub struct Site {
 pub fn body_limit(method: &str, path: &str) -> usize {
     match (method, path) {
         ("POST", "/template") => TEMPLATE_BODY,
+        ("POST", "/description" | "/commit") => DESCRIPTION_BODY,
         ("POST", "/share") => SHARE_BODY,
         _ => 0,
     }
@@ -77,14 +91,14 @@ fn same(a: &str, b: &str) -> bool {
 }
 
 /// The JSON error of an answer.
-fn error(status: u16, code: &str, message: &str) -> Answer {
+pub(super) fn error(status: u16, code: &str, message: &str) -> Answer {
     Answer::json(
         status,
         &json!({ "error": { "code": code, "message": message } }),
     )
 }
 
-impl Site {
+impl Site<'_> {
     /// The answer to one request.
     #[must_use]
     pub fn answer(&self, request: &Request) -> Answer {
@@ -96,6 +110,7 @@ impl Site {
             return Answer::empty(405);
         }
         if request.method == "GET" && (request.path == "/" || request.path.starts_with("/?")) {
+            self.refresh();
             return Answer {
                 status: 200,
                 kind: "text/html; charset=utf-8",
@@ -136,11 +151,45 @@ impl Site {
         match (request.method.as_str(), path) {
             ("GET", _) if path.starts_with("/top/") => self.top(&path["/top/".len()..]),
             ("POST", "/template") => self.template(&request.body),
+            ("POST", "/description") => {
+                let (answer, saved) = self.editor.save(&request.body, |part| self.file_of(part));
+                if saved {
+                    self.refresh();
+                }
+                answer
+            }
+            ("POST", "/commit") => self
+                .editor
+                .commit(&request.body, &self.map, |part| self.file_of(part)),
             ("POST", "/share") => self.share_post(request),
             ("DELETE", _) if path.starts_with("/share/") => {
                 self.share_delete(&path["/share/".len()..], request)
             }
             _ => Answer::empty(404),
+        }
+    }
+
+    /// The description file of a part of the page: the only paths that
+    /// Save and Commit write.
+    fn file_of(&self, part: &str) -> Option<String> {
+        Homes::of(&self.map).file(part).map(str::to_owned)
+    }
+
+    /// Makes the page again when a description file of the disk is not the
+    /// one of the page, so a reload shows the text of an agent or of a Save
+    /// (29c, "Save").
+    fn refresh(&self) {
+        let mut words = lock(&self.descriptions);
+        if words
+            .files
+            .as_ref()
+            .is_none_or(|files| *files == files_of(&self.root, &self.map))
+        {
+            return;
+        }
+        if let Some((page, new)) = (self.remake)(&words) {
+            *lock(&self.page) = page;
+            *words = new;
         }
     }
 
@@ -165,7 +214,11 @@ impl Site {
         let template = value["template"].as_str().and_then(Template::of);
         let custom = value["custom"].as_str();
         let Some(template) = template else {
-            return error(400, "usage", "The template must be doc, plain or custom.");
+            return error(
+                400,
+                "usage",
+                "The template must be doc, plain, custom or file.",
+            );
         };
         let custom = if template == Template::Custom {
             custom

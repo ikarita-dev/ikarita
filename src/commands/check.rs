@@ -14,6 +14,7 @@ use super::{
     warn_when_ignored,
 };
 use crate::compare::{Group, case_aliases, groups};
+use crate::description_file::{EntryFiles, warn_orphans};
 use crate::errors::ErrorMessage;
 use crate::folder::{Kind, listed};
 use crate::messages::{map_file_case, map_older};
@@ -93,6 +94,11 @@ pub fn check(
         different.push(readme.clone());
     }
     let (made, files) = map_now(&repository, run, &stamp.version)?;
+    let (all, notes) = EntryFiles::load(root, &repository.paths)?;
+    for note in notes {
+        run.output.note(note);
+    }
+    warn_orphans(&all, &made, run.output);
     warn_when_ignored(&repository, &files, run.output);
     let map_paths: Vec<String> = files
         .iter()
@@ -105,7 +111,7 @@ pub fn check(
     // deletes it, so `check` reports it as `extra`.
     let no_map = !listed
         .iter()
-        .any(|file| file.path == readme || file.kind != Kind::Foreign);
+        .any(|file| file.path == readme || matches!(file.kind, Kind::Own | Kind::Temporary));
     let (found, same) = if no_map {
         let all = files
             .iter()

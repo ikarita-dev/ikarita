@@ -305,7 +305,8 @@ pages of parts that no longer exist. Commit docs/ikarita/ with the code.
 Never edit docs/ikarita/ by hand.
 
 Each map keeps the block of ikarita in AGENTS.md current (the rules for
-agents), and names each changed part with no description in the code.
+agents), and names each changed part with no description. An entry of a
+description file follows its part when git renames the file.
 
 The first map of a repository also installs the git hooks of ikarita,
 writes .github/workflows/ikarita.yml and, when ~/.claude or ~/.agents is
@@ -514,8 +515,8 @@ Usage: ikarita check [--base <commit>] [--descriptions <fail|warn>] [--json]
 
 Makes the map of the working folder in memory and compares it with the
 files in docs/ikarita/, byte for byte. With a base commit, it also fails
-when a part that changed since that commit has no description in the
-code; the parts that did not change do not count. Writes nothing. Run it
+when a part that changed since that commit has no description; the parts
+that did not change do not count. Writes nothing. Run it
 in CI at each push and each pull request: the CI job file of ikarita
 gives the base.
 

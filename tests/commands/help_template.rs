@@ -23,3 +23,16 @@ fn the_help_of_template_is_the_text_of_the_spec() {
         assert_eq!(help_of(&repo, args), template_help(), "{args:?}");
     }
 }
+
+#[test]
+fn the_help_of_describe_is_the_text_of_the_spec() {
+    let help = spec_block(
+        "10c-commands-open-skill.md",
+        Some("# ikarita describe"),
+        "Its help:",
+    );
+    let repo = TestRepo::with_example("rust-one-crate");
+    for args in [&["describe", "--help"][..], &["help", "describe"]] {
+        assert_eq!(help_of(&repo, args), help, "{args:?}");
+    }
+}

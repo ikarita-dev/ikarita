@@ -40,9 +40,9 @@ None.
 
 ## Used by
 
-- [module `ikarita::serve::routes`](routes.md) · approximate · `use` line · [`src/serve/routes.rs:11`](../../../../../src/serve/routes.rs#L11)
+- [module `ikarita::serve::routes`](routes.md) · approximate · `use` line · [`src/serve/routes.rs:12`](../../../../../src/serve/routes.rs#L12)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

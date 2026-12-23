@@ -4,10 +4,10 @@
 
 use std::path::Path;
 
-use ikarita_core::{MapFile, map_folder};
-use ikarita_model::{Map, Tree};
+use ikarita_core::{CoreMap, MapFile, map_folder};
+use ikarita_model::Map;
 
-use crate::commands::{Run, map_of_tree};
+use crate::commands::Run;
 use crate::compare::{Action, plan};
 use crate::errors::ErrorMessage;
 use crate::folder::{listed, on_disk};
@@ -19,21 +19,18 @@ use crate::write::write;
 /// the map.
 pub type Written = (Vec<MapFile>, Vec<(String, Action)>, Map);
 
-/// Makes the map of the tree with the version `stamp` (11c, "The
-/// builds"), writes its map files into the map folder, and gives the map
-/// files, the action of each file and the map.
+/// Writes the map files of a map that the hook made into the map folder,
+/// and gives the map files, the action of each file and the map.
 ///
 /// # Errors
 ///
-/// The error of `map` in the same case: a reader error, a blocked folder,
-/// a write that fails, or a git error.
+/// The error of `map` in the same case: a blocked folder, a write that
+/// fails, or a git error.
 pub fn map_into_folder(
     run: &mut Run,
     repository: &Repository,
-    tree: &Tree,
-    stamp: &str,
+    (made, files): (CoreMap, Vec<MapFile>),
 ) -> Result<Written, ErrorMessage> {
-    let (made, files) = map_of_tree(tree, run, stamp)?;
     let root: &Path = &repository.root;
     let folder = map_folder();
     let index_paths = repository

@@ -21,8 +21,8 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - UTCP entry points
 - a static folder that a configuration of the framework moves
 - addresses whose host is not a fixed text
-  - [`src/commands/open/served.rs:54`](../../src/commands/open/served.rs#L54)
-  - [`src/serve/routes.rs:128`](../../src/serve/routes.rs#L128)
+  - [`src/commands/open/served.rs:78`](../../src/commands/open/served.rs#L78)
+  - [`src/serve/routes.rs:143`](../../src/serve/routes.rs#L143)
   - [`src/sharing/address.rs:16`](../../src/sharing/address.rs#L16)
 - calls over the network with no fixed address or path in the code
 - calls through a trait
@@ -50,7 +50,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-0 of 466 parts have no description in the code.
+0 of 478 parts have no description in the code.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 

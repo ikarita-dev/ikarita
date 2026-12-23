@@ -12,11 +12,12 @@ use crate::errors::ErrorMessage;
 use crate::history::time;
 use crate::messages::{look_not_recorded, served_lines, server_failed};
 use crate::repository::Repository;
+use crate::serve::describe::{Editor, files_of};
 use crate::serve::routes::{Call, Site};
 use crate::serve::{FIRST_PORT, LAST_PORT, bind, new_key, serve};
 use crate::sharing::address::Address;
 use crate::sharing::client::Client;
-use crate::snapshot::Mode;
+use crate::snapshot::{Descriptions, Mode};
 
 /// What the served page shows besides the snapshot.
 pub struct Page<'a> {
@@ -40,13 +41,36 @@ pub fn serve_page(
     options: &Page,
 ) -> Result<i32, ErrorMessage> {
     let template_view = options.template_view;
+    let run_env = run.env;
     let (listener, port) =
         bind(FIRST_PORT..=LAST_PORT).map_err(|error| server_failed(&error.to_string()))?;
     let key = new_key().map_err(|error| server_failed(&error.to_string()))?;
-    let header = now.header(time::now(), Mode::Local, true);
+    let mut header = now.header(time::now(), Mode::Local, true);
+    header.descriptions.files = Some(files_of(&repository.root, now.map()));
     let snapshot = now.json(&header);
-    let (page, policy) =
-        ikarita_view::served_page(run.version, &snapshot, &service.text(), &key, options.older);
+    let page_of = |snapshot: &str| {
+        ikarita_view::served_page(run.version, snapshot, &service.text(), &key, options.older)
+    };
+    let (page, policy) = page_of(&snapshot);
+    let made = header.made;
+    let again = {
+        let (version, service) = (run.version, service.text());
+        let (key, older) = (key.clone(), options.older);
+        move |words: &Descriptions| {
+            let paths = Repository::open(&repository.root, run_env)
+                .ok()?
+                .tree()
+                .files;
+            let mut header = now.header(made, Mode::Local, true);
+            header.descriptions = Descriptions {
+                files: Some(files_of(&repository.root, now.map())),
+                ..words.clone()
+            };
+            let snapshot = now.json_again(&header, &repository.root, &paths)?;
+            let page = ikarita_view::served_page(version, &snapshot, &service, &key, older).0;
+            Some((page, header.descriptions))
+        }
+    };
     if let Err(reason) = now.history.record_look() {
         run.output.warning(look_not_recorded(&reason));
     }
@@ -59,7 +83,7 @@ pub fn serve_page(
         port,
         key,
         page: std::sync::Mutex::new(page),
-        descriptions: std::sync::Mutex::new(now.descriptions.clone()),
+        descriptions: std::sync::Mutex::new(header.descriptions.clone()),
         policy,
         view: (
             ikarita_view::template::script(run.version),
@@ -68,6 +92,12 @@ pub fn serve_page(
         root: repository.root.clone(),
         files: now.part_files(),
         forward: forward(service.clone(), run.version.to_owned(), run.env.to_vec()),
+        editor: Editor {
+            root: repository.root.clone(),
+            env: run.env.to_vec(),
+        },
+        map: now.map().clone(),
+        remake: Box::new(again),
     };
     let repository_name = crate::shown::shown(&now.repository);
     serve(&listener, &site, || {

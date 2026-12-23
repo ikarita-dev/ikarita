@@ -347,6 +347,17 @@ always exits 0 (D73; [Freshness: the hooks](/spec/11a-freshness-hooks.md)).
 | `out-in-map-folder` | error | `--out` is inside `docs/ikarita/` | `ikarita: --out cannot write in docs/ikarita/: ikarita owns this folder. Choose a file outside it.` |
 | `look-not-recorded` | warning | the look cannot be recorded (`13a`) | `ikarita: could not record this look (<reason>). The next open compares as if this look did not happen.` (the text of `13a`) |
 | `server-failed` | error (`open`, `template`) | the local server cannot start (23b, D393) | `ikarita: the local server of the page could not start: <reason>. Write the page as a file with: ikarita open --json` |
+| `descriptions-bad` | error (each command that reads the map) | a description file of 29a cannot be read or breaks a rule | `ikarita: <file>:<line>: <reason>. Repair the file, then run the command again.` |
+| `descriptions-key-unknown` | warning | an entry has a key that this version does not know; it stays | `ikarita: <file>:<line>: this version of ikarita does not know the key '<key>'. It stays as it is.` |
+| `description-orphan` | warning (`map`, `check`, the hook) | an entry is no part of the map | `ikarita: <file> describes <stable name>, which is no part of the map. Run: ikarita describe --prune` |
+| `description-moved` | warning (`map`, the hook) | an entry followed its part | `ikarita: the description of <stable name> is now the description of <stable name>.` |
+| `description-removed` | warning (`map`, the hook) | an entry went with its part | `ikarita: removed the description of <stable name>: the part is gone.` |
+| `describe-unknown-part` | error (`describe`) | the text names no part | `ikarita: '<text>' is no part of the map. Give the path of its file from the root of the repository, or its stable name from its page in docs/ikarita/.` |
+| `describe-ambiguous` | error (`describe`) | a path of two parts or more | `ikarita: '<text>' is the path of <n> parts. Give one of these stable names:`, then each name on its line |
+| `describe-bad-text` | error (`describe`) | the text breaks a rule of 29a | `ikarita: the text cannot be a description. <rule>` |
+| `describe-by-missing` | error (`describe`) | no `--by` with no terminal | `ikarita: the description needs the name of its writer. Add --by <tool>/<model>, for example --by claude-code/claude-opus-5-5.` |
+| `describe-bad-by` | error (`describe`) | the value of `--by` breaks a rule | `ikarita: --by <rule>. Use <tool>/<model> or human:<name>.` |
+| `describe-import-skipped` | warning (`describe --import`) | a doc comment cannot be an entry | `ikarita: did not import the doc comment of <stable name>: <rule>` |
 | `usage` | error (`template`) | the text of `--text` breaks a rule of a custom template (D393) | `ikarita: the text of --text is not a custom template: <rule of 23a, with no full stop>. Run "ikarita template --help".` |
 | `compared-map-failed` | warning | the map of the compared point cannot be made (`13a`) | `ikarita: no change to show: the map of <short> could not be made. <message of the error, without "ikarita: ">` |
 

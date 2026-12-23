@@ -26,11 +26,15 @@ None.
 
 - [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line · [`src/folder.rs:9`](../../../../src/folder.rs#L9)
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/folder.rs:10`](../../../../src/folder.rs#L10)
+- [module `ikarita::description_file`](description_file.md) · approximate · path in the code · [`src/folder.rs:141`](../../../../src/folder.rs#L141)
+
+Indirect: 36 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands.rs:27`](../../../../src/commands.rs#L27)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands.rs:29`](../../../../src/commands.rs#L29)
 - [module `ikarita::compare`](compare.md) · approximate · `use` line, path in the code · [`src/compare.rs:11`](../../../../src/compare.rs#L11)
+- [module `ikarita::description_file`](description_file.md) · approximate · `use` line, path in the code · [`src/description_file.rs:20`](../../../../src/description_file.rs#L20)
 - [module `ikarita::hook`](hook.md) · approximate · 1 relation of a part inside · [`src/hook/folder.rs:13`](../../../../src/hook/folder.rs#L13)
 - [module `ikarita::merge_driver`](merge_driver.md) · approximate · `use` line · [`src/merge_driver.rs:16`](../../../../src/merge_driver.rs#L16)
 - [module `ikarita::setup`](setup.md) · approximate · `use` line · [`src/setup.rs:28`](../../../../src/setup.rs#L28)

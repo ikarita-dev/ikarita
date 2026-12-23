@@ -226,7 +226,7 @@ nothing blocks. After a template, each line names the file.
 | `ikarita map` | `224 of 290 parts have no description. To let agents write them, run: ikarita template` | `224 of 290 parts have no description in the code.` (the line of alpha.9) |
 | hook, commit passes | `ikarita: 1 changed part has no description. To let agents write it, run: ikarita template` | `ikarita: no description: src/orders/reminders.ts. Write it at the top of the file, as ikarita.toml says.` |
 | `ikarita check` in CI | `warning: 1 changed part has no description. To let agents write it, run: ikarita template` (exit 0) | `error: no description: src/orders/reminders.ts. Write it at the top of the file, as ikarita.toml says.` (exit 1) |
-| `ikarita open` in a terminal | `Opened the map of shop in the browser: http://127.0.0.1:4317/` and `The page can save your description template in ikarita.toml. Stop with Ctrl+C.` | the same |
+| `ikarita open` in a terminal | `Opened the map of shop in the browser: http://127.0.0.1:4317/` and `The page can save the descriptions that you edit. Stop with Ctrl+C.` | the same |
 
 - Each line before a template is shorter than 100 columns. It does not
   start with `ikarita: no description:`, so an agent does not act on it.

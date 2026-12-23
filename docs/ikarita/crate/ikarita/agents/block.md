@@ -28,7 +28,8 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/agents/block.rs:10`](../../../../../src/agents/block.rs#L10)
-- [module `ikarita::version`](../version.md) · approximate · `use` line, path in the code · [`src/agents/block.rs:12`](../../../../../src/agents/block.rs#L12)
+- [module `ikarita::settings`](../settings.md) · approximate · `use` line, path in the code · [`src/agents/block.rs:12`](../../../../../src/agents/block.rs#L12)
+- [module `ikarita::version`](../version.md) · approximate · `use` line, path in the code · [`src/agents/block.rs:13`](../../../../../src/agents/block.rs#L13)
 
 ## Used by
 
@@ -40,8 +41,10 @@ None.
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita__agents__block["module block"]:::this
+  crate__ikarita__settings["module settings"]:::outside
   crate__ikarita__version["module version"]:::outside
   crate__ikarita__agents__block -.-> crate__ikarita_model
+  crate__ikarita__agents__block -.-> crate__ikarita__settings
   crate__ikarita__agents__block -.-> crate__ikarita__version
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

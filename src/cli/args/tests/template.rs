@@ -40,7 +40,7 @@ fn the_options_of_template() {
 fn the_usage_errors_of_template() {
     assert_eq!(
         usage(&["template", "jsdoc"]).0,
-        "'jsdoc' is not a description template: use doc, plain or custom. Run \"ikarita template --help\"."
+        "'jsdoc' is not a description template: use doc, plain, custom or file. Run \"ikarita template --help\"."
     );
     assert!(usage(&["template", "custom"]).0.contains("--text"));
     assert!(

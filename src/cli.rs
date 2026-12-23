@@ -11,6 +11,7 @@ use std::path::PathBuf;
 
 use ikarita_model::NAME;
 
+use crate::commands::describe::describe;
 use crate::commands::open::{Options, open};
 use crate::commands::share::{self, list, share};
 use crate::commands::template::template;
@@ -128,6 +129,9 @@ pub fn run(context: Context) -> i32 {
                     let serve = terminal && !json && name.is_none();
                     let options = (name.as_deref(), text.as_deref());
                     (template(&mut run, options, serve, json), json)
+                }
+                Command::Describe(options) => {
+                    (describe(&mut run, &options, terminal), options.json)
                 }
                 Command::Share {
                     list: true, json, ..

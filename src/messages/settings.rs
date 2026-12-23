@@ -89,10 +89,7 @@ pub fn served_lines(repository: &str, address: &str, template: bool, opened: boo
     let second = if template {
         "Stop with Ctrl+C.".to_owned()
     } else {
-        format!(
-            "The page can save your description template in {}. Stop with Ctrl+C.",
-            settings_file()
-        )
+        "The page can save the descriptions that you edit. Stop with Ctrl+C.".to_owned()
     };
     format!("{first}\n{second}\n")
 }

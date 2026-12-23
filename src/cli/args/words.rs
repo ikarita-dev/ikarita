@@ -11,6 +11,14 @@ pub(super) fn options(topic: Topic) -> &'static [&'static str] {
     match topic {
         Topic::Map => &["--dry-run", "--no-skill", "--no-agents", "--json"],
         Topic::Check | Topic::Open | Topic::Template | Topic::Unshare | Topic::Hooks => &["--json"],
+        Topic::Describe => &[
+            "--remove",
+            "--stale",
+            "--import",
+            "--prune",
+            "--dry-run",
+            "--json",
+        ],
         Topic::Share => &["--list", "--json"],
         Topic::Skill => &["--print", "--json"],
         Topic::Tool | Topic::Hook => &[],
@@ -34,6 +42,7 @@ pub(super) fn valued(topic: Topic) -> &'static [(&'static str, &'static str)] {
             ("--since", "HEAD~1"),
         ],
         Topic::Check => &[("--base", "HEAD~1"), ("--descriptions", "warn")],
+        Topic::Describe => &[("--by", "claude-code/claude-opus-5-5")],
         Topic::Template => &[("--text", "'// {description}'")],
         Topic::Map | Topic::Tool | Topic::Hook | Topic::Hooks | Topic::Unshare => &[],
     }
@@ -43,7 +52,7 @@ pub(super) fn valued(topic: Topic) -> &'static [(&'static str, &'static str)] {
 pub(super) fn unknown_template(word: &str) -> ErrorMessage {
     ErrorMessage::new(
         "usage",
-        &format!("'{word}' is not a description template: use doc, plain or custom"),
+        &format!("'{word}' is not a description template: use doc, plain, custom or file"),
         &format!("Run \"{NAME} template --help\"."),
         Vec::new(),
     )

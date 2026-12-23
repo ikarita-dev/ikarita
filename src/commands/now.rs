@@ -4,9 +4,13 @@
 //! and the values of the top level. So `share` sends what `open` shows at
 //! that moment.
 
+use std::path::Path;
+
 use ikarita_core::CoreMap;
+use ikarita_model::Map;
 
 use super::{Run, map_now};
+use crate::description_file::EntryFiles;
 use crate::errors::ErrorMessage;
 use crate::history::{Compared, DescriptionAge};
 use crate::history::{ComparedPoint, History};
@@ -38,6 +42,8 @@ pub struct Now<'a> {
     pub descriptions: Descriptions,
     map: CoreMap,
     views: Views,
+    /// The map of the compared point, for the page that is made again.
+    before: Option<CoreMap>,
 }
 
 impl<'a> Now<'a> {
@@ -118,6 +124,7 @@ impl<'a> Now<'a> {
             template: settings.template,
             custom: settings.custom,
             proposed: proposed(&now.map, &history_root),
+            files: None,
         };
         Ok(Now {
             descriptions,
@@ -132,6 +139,7 @@ impl<'a> Now<'a> {
             history,
             map: now,
             views,
+            before,
         })
     }
 
@@ -165,6 +173,24 @@ impl<'a> Now<'a> {
             .filter(|part| !part.code.path.is_empty() && !part.code.path.ends_with('/'))
             .map(|part| (part.name.as_str().to_owned(), part.code.path.clone()))
             .collect()
+    }
+
+    /// The map of now.
+    #[must_use]
+    pub fn map(&self) -> &Map {
+        &self.map.map
+    }
+
+    /// The bytes of the snapshot after the description files changed
+    /// (29c, "Save"): the same map of the code with the entries of now, so
+    /// a reload keeps the compared point. `None` when a file is bad.
+    #[must_use]
+    pub fn json_again(&self, header: &Header, root: &Path, paths: &[String]) -> Option<String> {
+        let (all, _) = EntryFiles::load(root, paths).ok()?;
+        let mut now = self.map.clone();
+        all.put_into(&mut now, root).ok()?;
+        let views = Views::of(&now, self.before.as_ref(), &self.repository);
+        Some(snapshot_json(header, &now.map, &views))
     }
 
     /// The bytes of the snapshot with this header (14a, "The encoding").

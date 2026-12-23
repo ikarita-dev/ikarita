@@ -17,10 +17,9 @@ use crate::levels_json::LevelData;
 use crate::places_json::SnapshotPlaces;
 use crate::snapshot_map::MapData;
 
-/// The version of the snapshot document (14a): 8 since the content folders
-/// and the static folders, with the changed files of a folder part (28a,
-/// D507, D543).
-pub const SNAPSHOT: u32 = 8;
+/// The version of the snapshot document (14a): 9 since the description
+/// files, with the text, the writer and the date of an entry (29a, D548).
+pub const SNAPSHOT: u32 = 9;
 
 /// The mode of a page (12a, "The three modes").
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -140,7 +139,11 @@ pub struct Header<'a> {
     pub served: bool,
 }
 
-/// `{ template, custom, proposed }` (23a): the description template of
+/// The path and the revision of each description file, by the stable name
+/// of its App; the empty name is the file of the parts with no App (29c).
+pub type DescriptionFiles = std::collections::BTreeMap<String, [String; 2]>;
+
+/// `{ template, custom, proposed }` (23a), and `files` in a served page: the description template of
 /// `<name>.toml` (`null` before a template), the text of a custom
 /// template, and the proposed part of the template view (D351).
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize)]
@@ -148,6 +151,8 @@ pub struct Descriptions {
     pub template: Option<crate::settings::Template>,
     pub custom: Option<String>,
     pub proposed: Option<StableName>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub files: Option<DescriptionFiles>,
 }
 
 #[derive(Serialize)]

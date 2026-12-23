@@ -5,8 +5,10 @@
 use std::io::Read as _;
 use std::path::Path;
 
-use ikarita_model::Part;
+use ikarita_model::{Map, NAME, Part};
 use ikarita_reader_js::{Top, top_of};
+
+use crate::description_file::argument_of;
 
 /// The most bytes of a component file that the rule reads: the limit of
 /// the reader (19a).
@@ -76,12 +78,34 @@ pub fn rule_of(part: &Part, top: Option<Top>) -> String {
     }
 }
 
+/// The rule of a part when the descriptions are in the description file
+/// (29b, D519): the command that writes its entry, with the path of the
+/// part, or its stable name when the path is not only its own.
+#[must_use]
+pub fn file_rule(map: &Map, part: &Part) -> String {
+    format!(
+        "Run: {NAME} describe {} \"<what it does>\" --by <you>",
+        shell_word(argument_of(map, part))
+    )
+}
+
+/// A word of a command as a shell reads it: in single quotes unless each
+/// character is safe.
+fn shell_word(text: &str) -> String {
+    let safe = |c: char| c.is_ascii_alphanumeric() || "_-./:@+,%=".contains(c);
+    if !text.is_empty() && !text.starts_with('-') && text.chars().all(safe) {
+        text.to_owned()
+    } else {
+        format!("'{}'", text.replace('\'', "'\\''"))
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use ikarita_model::{Form, Kind, Part, PartKind, Place, Role, StableName};
     use ikarita_reader_ruby::{RUBY_APP, RUBY_FILE};
 
-    use super::rule_of;
+    use super::{rule_of, shell_word};
 
     fn part(kind: &PartKind, path: &str) -> Part {
         Part {
@@ -102,6 +126,14 @@ mod tests {
             span: None,
             files: Vec::new(),
         }
+    }
+
+    #[test]
+    fn a_path_is_one_word_of_the_command() {
+        assert_eq!(shell_word("src/a-b.ts"), "src/a-b.ts");
+        assert_eq!(shell_word("app/[id]/page.tsx"), "'app/[id]/page.tsx'");
+        assert_eq!(shell_word("$(x) y"), "'$(x) y'");
+        assert_eq!(shell_word("it's"), "'it'\\''s'");
     }
 
     #[test]

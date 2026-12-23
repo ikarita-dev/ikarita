@@ -1,6 +1,6 @@
 //! The settings file `<name>.toml` at the root of git (23a, D346): the
 //! first settings file of the tool. Its one table `[descriptions]` holds
-//! the description template (`doc`, `plain` or `custom`) and, for
+//! the description template (`doc`, `plain`, `custom` or `file`) and, for
 //! `custom`, the text of the template (D353). The tool never needs the
 //! file; it reads it with the lines of its values, and writes only the
 //! keys of `[descriptions]`, so each other line and comment stays.
@@ -28,13 +28,14 @@ pub use custom::custom_rule;
 /// The keys of `[descriptions]` that this version knows.
 const KEYS: [&str; 2] = ["template", "custom"];
 
-/// A description template (D352).
+/// A description template (D352), or the description file (29b, D518).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Template {
     Doc,
     Plain,
     Custom,
+    File,
 }
 
 impl Template {
@@ -45,6 +46,7 @@ impl Template {
             "doc" => Some(Template::Doc),
             "plain" => Some(Template::Plain),
             "custom" => Some(Template::Custom),
+            "file" => Some(Template::File),
             _ => None,
         }
     }
@@ -56,16 +58,19 @@ impl Template {
             Template::Doc => "doc",
             Template::Plain => "plain",
             Template::Custom => "custom",
+            Template::File => "file",
         }
     }
 
-    /// Its name for a person: `Doc comment`, `Plain comment`, `Custom`.
+    /// Its name for a person: `Doc comment`, `Plain comment`, `Custom`,
+    /// `Description file`.
     #[must_use]
     pub fn title(self) -> &'static str {
         match self {
             Template::Doc => "Doc comment",
             Template::Plain => "Plain comment",
             Template::Custom => "Custom",
+            Template::File => "Description file",
         }
     }
 }
@@ -152,7 +157,7 @@ impl Settings {
         let template = Template::of(&name).ok_or_else(|| {
             settings_bad(
                 at,
-                &format!("template must be doc, plain or custom, not '{name}'"),
+                &format!("template must be doc, plain, custom or file, not '{name}'"),
             )
         })?;
         if template != Template::Custom {

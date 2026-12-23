@@ -111,17 +111,17 @@ fn each_usage_error() {
     let cases: &[(&[&str], &str, bool)] = &[
         (
             &["mapp"],
-            "unknown command 'mapp'. The commands are map, check, open, template, share, unshare, skill and hooks. Run \"ikarita --help\".",
+            "unknown command 'mapp'. The commands are map, check, open, template, describe, share, unshare, skill and hooks. Run \"ikarita --help\".",
             false,
         ),
         (
             &["--json"],
-            "unknown command '--json'. The commands are map, check, open, template, share, unshare, skill and hooks. Run \"ikarita --help\".",
+            "unknown command '--json'. The commands are map, check, open, template, describe, share, unshare, skill and hooks. Run \"ikarita --help\".",
             true,
         ),
         (
             &["help", "nothing"],
-            "unknown command 'nothing'. The commands are map, check, open, template, share, unshare, skill and hooks. Run \"ikarita --help\".",
+            "unknown command 'nothing'. The commands are map, check, open, template, describe, share, unshare, skill and hooks. Run \"ikarita --help\".",
             false,
         ),
         (

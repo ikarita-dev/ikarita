@@ -27,13 +27,13 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/proposed.rs:12`](../../../../src/proposed.rs#L12)
 - [module `ikarita::descriptions`](descriptions.md) · approximate · `use` line · [`src/proposed.rs:14`](../../../../src/proposed.rs#L14)
 
-Indirect: 36 more parts, through the parts above.
+Indirect: 37 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · 1 relation of a part inside · [`src/commands/now.rs:16`](../../../../src/commands/now.rs#L16)
+- [module `ikarita::commands`](commands.md) · approximate · 1 relation of a part inside · [`src/commands/now.rs:20`](../../../../src/commands/now.rs#L20)
 
-Indirect: 12 more parts, through the parts above.
+Indirect: 17 more parts, through the parts above.
 
 ## Neighbours
 

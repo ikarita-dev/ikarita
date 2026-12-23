@@ -12,12 +12,15 @@ use crate::errors::ErrorMessage;
 use crate::version::stamp::{from_source, without_build};
 use crate::version::{KeyLine, Version};
 
+pub mod describe_words;
+mod description_file;
 mod descriptions;
 mod open;
 mod settings;
 mod share;
 mod skill;
 mod usage;
+pub use description_file::*;
 pub use descriptions::*;
 pub use open::{bad_position, no_cache_folder, out_in_map_folder, out_is_folder};
 pub use settings::*;

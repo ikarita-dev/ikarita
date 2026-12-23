@@ -30,53 +30,37 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 1 relation of a part inside · [`src/agents.rs:17`](../../../../src/agents.rs#L17)
 - [module `ikarita::messages`](messages.md) · approximate · `use` line · [`src/agents.rs:22`](../../../../src/agents.rs#L22)
 - [module `ikarita::output`](output.md) · approximate · `use` line · [`src/agents.rs:24`](../../../../src/agents.rs#L24)
-- [module `ikarita::setup`](setup.md) · approximate · `use` line, and 1 relation of a part inside · [`src/agents.rs:25`](../../../../src/agents.rs#L25)
-- [module `ikarita::version`](version.md) · approximate · 1 relation of a part inside · [`src/agents/block.rs:12`](../../../../src/agents/block.rs#L12)
+- [module `ikarita::settings`](settings.md) · approximate · `use` line, and 1 relation of a part inside · [`src/agents.rs:25`](../../../../src/agents.rs#L25)
+- [module `ikarita::setup`](setup.md) · approximate · `use` line, and 1 relation of a part inside · [`src/agents.rs:26`](../../../../src/agents.rs#L26)
+- [module `ikarita::version`](version.md) · approximate · 1 relation of a part inside · [`src/agents/block.rs:13`](../../../../src/agents/block.rs#L13)
 
 Indirect: 33 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:143`](../../../../src/commands/map.rs#L143)
+- [module `ikarita::commands`](commands.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:149`](../../../../src/commands/map.rs#L149)
 - [module `ikarita::hook`](hook.md) · approximate · 1 relation of a part inside · [`src/hook/agents.rs:11`](../../../../src/hook/agents.rs#L11)
 
-Indirect: 11 more parts, through the parts above.
+Indirect: 16 more parts, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_model("crate ikarita-model · library"):::outside
-  crate__ikarita__agents["module agents"]:::this
-  crate__ikarita__commands["module commands"]
-  crate__ikarita__hook["module hook"]
-  crate__ikarita__messages["module messages"]
-  crate__ikarita__output["module output"]
-  crate__ikarita__setup["module setup"]
-  crate__ikarita__version["module version"]
-  crate__ikarita__agents -.-> crate__ikarita_model
-  crate__ikarita__agents -.-> crate__ikarita__messages
-  crate__ikarita__agents -.-> crate__ikarita__output
-  crate__ikarita__agents -.-> crate__ikarita__setup
-  crate__ikarita__agents -.-> crate__ikarita__version
-  crate__ikarita__commands -.-> crate__ikarita__agents
-  crate__ikarita__hook -.-> crate__ikarita__agents
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.
 
 ## Inside
 
-This part has 1 part inside, 2 related parts outside and 2 relations.
+This part has 1 part inside, 3 related parts outside and 3 relations.
 
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita__settings["module settings"]:::outside
   crate__ikarita__version["module version"]:::outside
   subgraph crate__ikarita__agents ["module agents"]
     crate__ikarita__agents__block["module block"]
   end
   crate__ikarita__agents__block -.-> crate__ikarita_model
+  crate__ikarita__agents__block -.-> crate__ikarita__settings
   crate__ikarita__agents__block -.-> crate__ikarita__version
   classDef outside stroke-dasharray:4 3
 ```
@@ -85,4 +69,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita::agents::block`](agents/block.md) · The text of the block and its place in a file (D340). · uses 2, used by 0
+- [module `ikarita::agents::block`](agents/block.md) · The text of the block and its place in a file (D340). · uses 3, used by 0

@@ -26,7 +26,8 @@ None.
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/descriptions/rules.rs:8`](../../../../../src/descriptions/rules.rs#L8)
 - [crate `ikarita-reader-js`](../../ikarita-reader-js.md) · approximate · `use` line, path in the code · [`src/descriptions/rules.rs:9`](../../../../../src/descriptions/rules.rs#L9)
-- [module `ikarita::messages`](../messages.md) · approximate · path in the code · [`src/descriptions/rules.rs:37`](../../../../../src/descriptions/rules.rs#L37)
+- [module `ikarita::description_file`](../description_file.md) · approximate · `use` line · [`src/descriptions/rules.rs:11`](../../../../../src/descriptions/rules.rs#L11)
+- [module `ikarita::messages`](../messages.md) · approximate · path in the code · [`src/descriptions/rules.rs:39`](../../../../../src/descriptions/rules.rs#L39)
 
 ## Used by
 
@@ -38,10 +39,12 @@ None.
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_reader_js("crate ikarita-reader-js · library"):::outside
+  crate__ikarita__description_Ufile["module description_file"]:::outside
   crate__ikarita__descriptions__rules["module rules"]:::this
   crate__ikarita__messages["module messages"]:::outside
   crate__ikarita__descriptions__rules -.-> crate__ikarita_model
   crate__ikarita__descriptions__rules -.-> crate__ikarita_reader_js
+  crate__ikarita__descriptions__rules -.-> crate__ikarita__description_Ufile
   crate__ikarita__descriptions__rules -.-> crate__ikarita__messages
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

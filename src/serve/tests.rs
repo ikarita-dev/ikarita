@@ -32,7 +32,8 @@ fn folder(name: &str) -> PathBuf {
     root
 }
 
-fn site(root: PathBuf) -> Site {
+/// The site of a map with no part and no repository.
+fn site(root: PathBuf) -> Site<'static> {
     Site {
         port: 4400,
         key: KEY.to_owned(),
@@ -42,6 +43,19 @@ fn site(root: PathBuf) -> Site {
         descriptions: std::sync::Mutex::new(crate::snapshot::Descriptions::default()),
         policy: "default-src 'none'; connect-src 'self'".to_owned(),
         view: ("// script".to_owned(), "/* style */".to_owned()),
+        editor: super::describe::Editor {
+            root: root.clone(),
+            env: Vec::new(),
+        },
+        map: ikarita_model::Map {
+            format: ikarita_model::FORMAT,
+            parts: Vec::new(),
+            relations: Vec::new(),
+            not_looked_for: Vec::new(),
+            left_out: Vec::new(),
+            not_read: Vec::new(),
+        },
+        remake: Box::new(|_| None),
         root,
         files: HashMap::from([("js-file:lib/a.ts".to_owned(), "lib/a.ts".to_owned())]),
         forward: Box::new(|call| {
@@ -112,6 +126,8 @@ fn each_call_but_the_page_needs_the_key() {
         for (method, path) in [
             ("GET", "/top/js-file:lib%2Fa.ts"),
             ("POST", "/template"),
+            ("POST", "/description"),
+            ("POST", "/commit"),
             ("POST", "/share"),
         ] {
             let answer = site.answer(&request(method, path, &headers, b"{}"));

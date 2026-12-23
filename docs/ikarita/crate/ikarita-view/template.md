@@ -30,7 +30,7 @@ None.
 
 ## Used by
 
-- [crate `ikarita`](../ikarita.md) · approximate · 2 relations of parts inside · [`src/commands/open/served.rs:65`](../../../../src/commands/open/served.rs#L65)
+- [crate `ikarita`](../ikarita.md) · approximate · 2 relations of parts inside · [`src/commands/open/served.rs:89`](../../../../src/commands/open/served.rs#L89)
 
 ## Neighbours
 

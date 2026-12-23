@@ -23,19 +23,23 @@ None.
 
 ## Uses
 
-- [crate `ikarita-share`](../../ikarita-share.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:225`](../../../../../src/serve/routes.rs#L225)
-- [crate `ikarita-view`](../../ikarita-view.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:108`](../../../../../src/serve/routes.rs#L108)
-- [module `ikarita::serve::http`](http.md) · approximate · `use` line, path in the code · [`src/serve/routes.rs:10`](../../../../../src/serve/routes.rs#L10)
-- [module `ikarita::serve::top`](top.md) · approximate · `use` line · [`src/serve/routes.rs:11`](../../../../../src/serve/routes.rs#L11)
-- [module `ikarita::settings`](../settings.md) · approximate · `use` line, path in the code · [`src/serve/routes.rs:12`](../../../../../src/serve/routes.rs#L12)
-- [module `ikarita::sharing`](../sharing.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:13`](../../../../../src/serve/routes.rs#L13)
-- [module `ikarita::snapshot`](../snapshot.md) · approximate · `use` line · [`src/serve/routes.rs:14`](../../../../../src/serve/routes.rs#L14)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · path in the code · [`src/serve/routes.rs:68`](../../../../../src/serve/routes.rs#L68)
+- [crate `ikarita-share`](../../ikarita-share.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:278`](../../../../../src/serve/routes.rs#L278)
+- [crate `ikarita-view`](../../ikarita-view.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:123`](../../../../../src/serve/routes.rs#L123)
+- [module `ikarita::description_file`](../description_file.md) · approximate · `use` line, path in the code · [`src/serve/routes.rs:13`](../../../../../src/serve/routes.rs#L13)
+- [module `ikarita::serve::describe`](describe.md) · approximate · `use` line · [`src/serve/routes.rs:10`](../../../../../src/serve/routes.rs#L10)
+- [module `ikarita::serve::http`](http.md) · approximate · `use` line, path in the code · [`src/serve/routes.rs:11`](../../../../../src/serve/routes.rs#L11)
+- [module `ikarita::serve::top`](top.md) · approximate · `use` line · [`src/serve/routes.rs:12`](../../../../../src/serve/routes.rs#L12)
+- [module `ikarita::settings`](../settings.md) · approximate · `use` line, path in the code · [`src/serve/routes.rs:14`](../../../../../src/serve/routes.rs#L14)
+- [module `ikarita::sharing`](../sharing.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:15`](../../../../../src/serve/routes.rs#L15)
+- [module `ikarita::snapshot`](../snapshot.md) · approximate · `use` line · [`src/serve/routes.rs:16`](../../../../../src/serve/routes.rs#L16)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 9 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](../commands.md) · approximate · 1 relation of a part inside · [`src/commands/open/served.rs:15`](../../../../../src/commands/open/served.rs#L15)
+- [module `ikarita::commands`](../commands.md) · approximate · 1 relation of a part inside · [`src/commands/open/served.rs:16`](../../../../../src/commands/open/served.rs#L16)
+- [module `ikarita::serve::describe`](describe.md) · approximate · `use` line · [`src/serve/describe.rs:12`](../../../../../src/serve/describe.rs#L12)
 
 ## Neighbours
 

@@ -29,25 +29,16 @@ None.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · 6 relations of parts inside · [`src/commands/hooks.rs:20`](../../../../src/commands/hooks.rs#L20)
+- [module `ikarita::commands`](commands.md) · approximate · 7 relations of parts inside · [`src/commands/describe.rs:21`](../../../../src/commands/describe.rs#L21)
+- [module `ikarita::description_file`](description_file.md) · approximate · path in the code · [`src/description_file.rs:66`](../../../../src/description_file.rs#L66)
 - [module `ikarita::descriptions`](descriptions.md) · approximate · `use` line · [`src/descriptions.rs:29`](../../../../src/descriptions.rs#L29)
 - [module `ikarita::errors`](errors.md) · approximate · `use` line · [`src/errors.rs:8`](../../../../src/errors.rs#L8)
+- [module `ikarita::messages`](messages.md) · approximate · 1 relation of a part inside · [`src/messages/describe_words.rs:5`](../../../../src/messages/describe_words.rs#L5)
 - [module `ikarita::output`](output.md) · approximate · `use` line · [`src/output.rs:14`](../../../../src/output.rs#L14)
+- [module `ikarita::serve`](serve.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:17`](../../../../src/serve/describe.rs#L17)
 
 Indirect: 17 more parts, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita__commands["module commands"]
-  crate__ikarita__descriptions["module descriptions"]
-  crate__ikarita__errors["module errors"]
-  crate__ikarita__output["module output"]
-  crate__ikarita__shown["module shown"]:::this
-  crate__ikarita__commands -.-> crate__ikarita__shown
-  crate__ikarita__descriptions -.-> crate__ikarita__shown
-  crate__ikarita__errors -.-> crate__ikarita__shown
-  crate__ikarita__output -.-> crate__ikarita__shown
-  classDef this stroke-width:3px
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

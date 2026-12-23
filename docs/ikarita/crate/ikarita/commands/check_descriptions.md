@@ -41,7 +41,7 @@ None.
 
 - [module `ikarita::commands::check`](check.md) · approximate · `use` line, path in the code · [`src/commands/check.rs:11`](../../../../../src/commands/check.rs#L11)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 

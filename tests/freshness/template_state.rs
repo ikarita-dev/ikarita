@@ -234,7 +234,7 @@ fn a_bad_settings_file_stops_map_and_check() {
     assert_eq!(ran.code, Some(2), "{ran:?}");
     assert!(
         ran.stderr.starts_with(
-            "ikarita: ikarita.toml:2: template must be doc, plain or custom, not 'jsdoc'."
+            "ikarita: ikarita.toml:2: template must be doc, plain, custom or file, not 'jsdoc'."
         ),
         "{}",
         ran.stderr

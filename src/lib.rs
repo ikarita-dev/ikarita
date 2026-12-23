@@ -10,6 +10,7 @@ pub mod change_json;
 pub mod cli;
 pub mod commands;
 pub mod compare;
+pub mod description_file;
 pub mod descriptions;
 pub mod errors;
 pub mod folder;
