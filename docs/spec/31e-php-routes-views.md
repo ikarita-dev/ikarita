@@ -4,12 +4,15 @@ title: "ikarita spec 31e — the PHP reader, release B: routes, views and comman
 description: "How release B of the PHP reader reads the routes of Laravel (routes/*.php), Symfony (the attribute Route, routes.yaml, routes.php) and CakePHP (config/routes.php with its fallbacks) into REST entry points on the controller files, lists the Blade, Twig and CakePHP templates and the Inertia pages that a controller renders as its pages, and lists the commands of the three frameworks as CLI entry points; with the forms that give nothing and their entries. The fifth of seven files on the PHP reader; the owner accepted the plan on 2026-12-23."
 tags: [ikarita, spec, php, issue-9]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T03:05:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T08:02:54+09:00" }
 ---
 
 This file is the fifth of seven files on the PHP reader (release B,
 `0.1.0-alpha.21`). It
-needs release A (31a to 31d). It answers "what can a user reach, and which
+needs release A (31a to 31d). **Built** on the branch `feat/php-b`
+(2026-12-24), as this file says. The code is in `crates/reader-php/src/`
+(`routes/`, `views.rs`, `commands.rs`, `entry_points.rs`, `parse/eval.rs`,
+`parse/script.rs`, `parse/members.rs`, `parse/annotation.rs`). It answers "what can a user reach, and which
 code answers it?".
 
 # The rule for each route
@@ -31,8 +34,11 @@ its part, not a box (D576).
   and where its code is.
 - A route whose controller is not a kept file: no item, and the entry
   `routes whose controller is not on the map` (27e).
-- A route whose path is not a fixed text: no item, and the entry `routes
-  whose path is not a fixed text` (27e).
+- **A part of the path that is not a fixed text shows as `…`** (D650):
+  `Route::get(config('shop.path') . '/map')` gives `GET /…/map`. The entry
+  `routes whose path is not a fixed text` (27e) names its line. The path is
+  never wrong, and the person sees that the route exists. The same for a
+  method: `… /orders`.
 - A redirect gives no item and no entry.
 - An `if` around routes: both branches count.
 - The limit is the `Budget` of 03c for each App.
@@ -48,7 +54,11 @@ line to each controller.
 `bootstrap/app.php` (Laravel 11 and later), the calls `group(base_path(
 'routes/x.php'))` there and in `app/Providers/RouteServiceProvider.php`
 (before Laravel 11), and each `require __DIR__.'/x.php'` of a route file.
-With none of these, `routes/web.php` and `routes/api.php`. The routes of
+With none of these, `routes/web.php` and `routes/api.php`. As built (D651):
+each `*ServiceProvider.php` counts, also with `loadRoutesFrom` in a package
+of the repository; `routes/ai.php` counts with `laravel/mcp`; `health:` of
+`withRouting` is a route of the App. A file of `routes/` that no code loads
+gives the entry `route files that no code loads by a fixed path`. The routes of
 the `api` file get the prefix `/api`, or the text of `apiPrefix`.
 
 | Form | Gives |
@@ -63,16 +73,17 @@ the `api` file get the prefix `/api`, or the text of `apiPrefix`.
 | `prefix`, `controller`, `namespace` with `->group(function …)`, nested; `middleware`, `name`, `domain`, `where` | the first three change the route; the others pass through |
 | `Route::view('/about', 'about')`, `Route::inertia` | `GET /about` of the App, and the view as its page |
 | `Route::fallback(X)` | `GET /*` of its target |
+| `Route::prefix('x')->get(…)` with no group | the prefix goes before the one of the group, as Laravel does; before a `resource` it does nothing |
+| `Volt::route`, `Route::livewire` | `GET` of the App |
 
 The parameter of a resource is the singular of its last word
 (`photos` → `{photo}`), with `-` as `_`. The reader uses the inflection
 rules of 27e (D414, D586). A singular that the copy does not know changes
 only the text in the braces, never the owner.
 
-**Not read:** the routes that a package adds with a method (`Auth::routes`,
-`Mcp::web`, Folio, Filament, Nova): the entry `routes that a package adds
-with a method`, at its line, or with no place for a package that needs no
-line. In two public Laravel apps, 1 184 of 1 188 targets of a verb route
+**Not read:** the routes that a package adds (`Auth::routes`,
+`Mcp::web`, Folio): the entry `routes that a package adds`, at its line. A
+package that needs no line in the code (Filament, Nova) has no entry. In two public Laravel apps, 1 184 of 1 188 targets of a verb route
 are the list form `[X::class, 'y']`.
 
 # Symfony
@@ -85,16 +96,23 @@ are the list form `[X::class, 'y']`.
 | `config/routes.yaml` and each `.yaml` file in `config/routes/`: an item with `path` and `controller` (`App\C::m`), `methods` | one route |
 | the same, an item with `resource` and `prefix` | the prefix of the attribute routes in that folder. `routing.controllers` is each controller |
 | `config/routes.php` with `Routes::config([…])` or `$routes->add('n', '/p')->controller([X::class, 'm'])` | one route |
-| `template:` in place of `controller:` | `GET` of the App, and the template as its page |
+| `template:` in place of `controller:` | a route of the App, and the template as its page |
 
 - The attribute is the class `Symfony\Component\Routing\Attribute\Route`
   (before Symfony 6.4, `Annotation\Route`), found by its full name.
   Symfony reads only the first class of a file, and so does the reader.
 - An item below `when@dev` counts, as both branches of an `if`.
-- A comment `@Route("/x")` (before PHP 8) is not read: the entry `routes
-  in comments`, at the first of each file.
-- `#[ApiResource]` of API Platform and the routes of a bundle: the entry
-  `routes that a package adds with a method`.
+- **A comment `@Route("/x", methods={"GET"})`** directly above a method or a
+  class (before PHP 8) counts as the attribute, with `@Method`,
+  `@Template` and `@Rest\Get` (D655). A comment with no method below it
+  gives none.
+- `#[ApiResource]` of API Platform, a `resource` of a bundle and one that
+  is the name of a service: the entry `routes that a package adds`. Below
+  `when@dev` it gives no entry.
+- **The prefix** (D652) comes from the `resource` that loads the folder of
+  the controller. A controller that no `resource` names starts with `…`.
+- `configureRoutes` of `src/Kernel.php` and `app/config/routing.yml`
+  (before Symfony 4) count too. An abstract class gives no route.
 
 # CakePHP
 
@@ -119,6 +137,12 @@ item: `ANY /orders` for `index`, `ANY /order-items/view-all/*` for
 none: a name that starts with `_`, `initialize`, `beforeFilter`,
 `beforeRender`, `beforeRedirect` and `afterFilter`. A base controller (31c)
 gives none.
+
+As built (D653): `{controller}` and `{action}` in a `connect` do the same
+as the fallbacks. The names follow the route class of the scope
+(`DashedRoute`, `InflectedRoute`, else as the class writes them). `routes()`
+of the plugin class counts, as the `config/routes.php` of a plugin at any
+depth of `plugins/`.
 
 # Views (D578)
 
@@ -157,7 +181,12 @@ name of the command.
 | --- | --- |
 | Laravel | the first word of `$signature` or of `#[Signature('orders:close {id}')]`; `Artisan::command('x', function …)` in `routes/console.php`: the owner is the App |
 | Symfony | `#[AsCommand(name: 'app:close')]`, on a class or a method; `$defaultName` |
-| CakePHP | `defaultName()` with a fixed text; else the class name without `Command`, with `_` (`CloseOrdersCommand` → `close_orders`) |
+| CakePHP | the name of `$commands->add('x', X::class)`; else `defaultName()` with a fixed text; else the class name without `Command`, with `_` (`CloseOrdersCommand` → `close_orders`) |
+
+A name that is not a fixed text shows as `…`, with the entry `commands with
+a name that is not a fixed text` (D654). For CakePHP this is also the case
+when a base class of the app has `defaultName()`. `setName('x')` of an old
+Symfony command and `protected $name` of Laravel count too.
 
 A description of the command (`$description`, `#[Description]`) is not the
 description of the part: it is a text for the terminal (D562 stays).
@@ -188,14 +217,17 @@ Each slice ends with a commit and with passing tests.
   list as a value (`methods: [GET, HEAD]`).
 - **Examples:** `php-laravel-routes`, `php-symfony-routes` and
   `php-cakephp-routes` show each form of the tables above.
+- **The proof on real apps** (2026-12-24), with lists that the projects
+  publish: BookStack (its API page) 87 of 87 routes, wallabag (its API
+  page) 30 of 30, Passbolt (its OpenAPI file) 37 of 37, one of them as
+  `/comments/{model}/{id}`. A scan of all their route files with regular
+  expressions gave the same routes as the map: Monica 1 179, BookStack 350,
+  wallabag 164, the demo of Symfony 19, Passbolt 345. No route was missing
+  and no path was wrong.
 - **Tests:** each row; the parameter of a resource; a prefix in a prefix;
   a controller in a plugin and in a package of the repository; the
-  fallbacks with a base controller; a route file with an error. The worker
-  compares the routes of one public app of each framework with the list
-  that the framework prints (`artisan route:list`, `debug:router`,
-  `bin/cake routes`) and reports the difference. The test runs the
-  framework in a folder outside the repository; the reader never does.
-- **The speed:** the test of 31d also gets 3 000 routes and 2 000 views.
+  fallbacks with a base controller; a route file with an error.
+- **The speed:** the test of 31d also has 2 997 routes and 666 views.
 
 # Related
 

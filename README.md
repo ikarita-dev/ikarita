@@ -361,7 +361,8 @@ folders and files, their `require` and constant names, the routes and
 views of Rails, the associations of the models and the jobs of their
 schedule files), PHP (the Laravel, Symfony and CakePHP apps, the Composer
 packages and the plain PHP websites, their folders and files, their class
-names and `require`) and Wrangler
+names and `require`, and the routes, views and commands of the three
+frameworks) and Wrangler
 (the data stores of the Workers, the websites that they serve, and
 their crons and queue consumers). The TypeScript and JavaScript reader
 also reads the crons of `vercel.json`. The Rust, Go, and TypeScript and
@@ -525,12 +526,18 @@ PHP websites. It shows their folders and `.php` files, a line for each
 class name that Composer can load, the names that CakePHP finds by its
 convention, `require` of a fixed path, the services of the packages, and
 the static folder. The JavaScript that the app builds is inside its box.
+The card of a controller of Laravel, Symfony or CakePHP lists its routes
+and its views, and the card of a command its name. A part of a route that
+the code gives only when it runs shows as `…`.
 ikarita runs no PHP code and never opens `.env`. When only
 `.env.example` or the configuration names the database engine, the card
 says that it is a default. It does not find yet:
 
-- the routes, the views and the commands of PHP, the schedules, the
-  services by address and the content folders: later releases;
+- the schedules, the services by address and the content folders of PHP: a
+  later release;
+- the routes that a package adds (`Auth::routes()`, Filament, API
+  Platform, a Symfony bundle) and the routes of another framework, for
+  example Slim. The first page of the map names each place that it found;
 - the content of a Blade, Twig or CakePHP template;
 - a class that a service container, a facade, a hook or a name in a
   string gives, so the hooks of WordPress and Drupal and the XML
