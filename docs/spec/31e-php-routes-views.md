@@ -4,7 +4,7 @@ title: "ikarita spec 31e — the PHP reader, release B: routes, views and comman
 description: "How release B of the PHP reader reads the routes of Laravel (routes/*.php), Symfony (the attribute Route, routes.yaml, routes.php) and CakePHP (config/routes.php with its fallbacks) into REST entry points on the controller files, lists the Blade, Twig and CakePHP templates and the Inertia pages that a controller renders as its pages, and lists the commands of the three frameworks as CLI entry points; with the forms that give nothing and their entries. The fifth of seven files on the PHP reader; the owner accepted the plan on 2026-12-23."
 tags: [ikarita, spec, php, issue-9]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:29:34+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T03:05:00+09:00" }
 ---
 
 This file is the fifth of seven files on the PHP reader (release B,
@@ -161,6 +161,21 @@ name of the command.
 
 A description of the command (`$description`, `#[Description]`) is not the
 description of the part: it is a text for the terminal (D562 stays).
+
+# The order of work
+
+Each slice ends with a commit and with passing tests.
+
+| # | Slice | Its proof |
+| --- | --- | --- |
+| 1 | **The shared code** (D586). The inflection rules and the YAML subset move from the Ruby reader to `ikarita-jsonc`; the subset learns a one-line list and a one-line mapping as values | Each example of Ruby is as before |
+| 2 | **The parse.** The calls of a route file with their chains, closures, arrays and paths; the methods, the attributes, the views and the command names of a kept file | The unit tests of each form |
+| 3 | **The routes of Laravel** | `php-laravel-routes` |
+| 4 | **The routes of Symfony** | `php-symfony-routes` |
+| 5 | **The routes of CakePHP,** with the fallbacks | `php-cakephp-routes` |
+| 6 | **The views** of the three frameworks and of Inertia | the same three examples |
+| 7 | **The commands** | the same three examples |
+| 8 | **The end.** The speed test, the real apps with a count of found, missing and wrong routes, the pictures 20 and later, the README, the guide, `llms.txt`, 31g and the rows of the other specs | All tests, also the browser suite in three engines |
 
 # What release B adds to the lists
 
