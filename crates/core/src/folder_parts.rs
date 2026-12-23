@@ -273,4 +273,6 @@ fn files_value(files: &[String]) -> String {
 }
 
 #[cfg(test)]
+mod change_tests;
+#[cfg(test)]
 mod tests;

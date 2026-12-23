@@ -46,3 +46,20 @@ Indirect: 8 more parts, through the parts above.
 ## Neighbours
 
 This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.
+
+## Inside
+
+This part has 1 part inside, 0 related parts outside and 0 relations.
+
+```mermaid
+flowchart TB
+  subgraph crate__ikarita_model__values ["module values"]
+    crate__ikarita_model__values__fact_Ukind["module fact_kind"]
+  end
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita-model::values::fact_kind`](values/fact_kind.md) · The rules of the facts of a relation (02b): which are exact, which have a name, and which are a dependency of a manifest. · uses 0, used by 0

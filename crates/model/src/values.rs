@@ -305,60 +305,7 @@ impl Role {
     }
 }
 
-impl FactKind {
-    /// True when the fact gives an exact relation (02b, D48).
-    #[must_use]
-    pub const fn is_exact(self) -> bool {
-        matches!(
-            self,
-            FactKind::CargoDependency
-                | FactKind::GoImport
-                | FactKind::PackageDependency
-                | FactKind::Import
-                | FactKind::Binding
-                | FactKind::ServedFolder
-                | FactKind::Package
-                | FactKind::Consumes
-                | FactKind::Runs
-        )
-    }
-
-    /// True when an item of `found` of the fact has a name: the binding
-    /// name, the served folder, the package, the queue or the handler.
-    #[must_use]
-    pub const fn has_name(self) -> bool {
-        matches!(
-            self,
-            FactKind::Binding
-                | FactKind::ServedFolder
-                | FactKind::ServedFolderAbove
-                | FactKind::Package
-                | FactKind::Consumes
-                | FactKind::Runs
-                | FactKind::Address
-                | FactKind::Calls
-                | FactKind::Constant
-                | FactKind::ReadsFolder
-        )
-    }
-
-    /// True when the fact says that a Worker serves a folder (19d): its
-    /// `found` has the folder as its name.
-    #[must_use]
-    pub const fn is_served(self) -> bool {
-        matches!(self, FactKind::ServedFolder | FactKind::ServedFolderAbove)
-    }
-
-    /// True when the fact is a dependency in a manifest: the code of the
-    /// used app runs in the app that names it (07e, D136).
-    #[must_use]
-    pub const fn is_dependency(self) -> bool {
-        matches!(
-            self,
-            FactKind::CargoDependency | FactKind::PackageDependency
-        )
-    }
-}
+mod fact_kind;
 
 #[cfg(test)]
 mod tests;

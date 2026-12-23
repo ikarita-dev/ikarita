@@ -212,4 +212,6 @@ fn check_relation(
 }
 
 #[cfg(test)]
+mod folder_tests;
+#[cfg(test)]
 mod tests;

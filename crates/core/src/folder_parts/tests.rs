@@ -1,5 +1,5 @@
 //! The folder parts of 28a, from facts made in the test: the folder of a
-//! path, the one part of two readers, the files, the facts and the change.
+//! path, the one part of two readers, the files and the facts.
 
 use ikarita_model::{
     FOLDER_NOT_FIXED, Fact, FactKind, FactName, Facts, Page, Part, PartFact, PartKind, Place,
@@ -7,7 +7,6 @@ use ikarita_model::{
 };
 
 use crate::build::{CoreMap, build_map};
-use crate::change::{PartChangeKind, change};
 use crate::run::ReaderFacts;
 use crate::tests::kinds::{CRATE, MODULE};
 use crate::tests::{MemoryFiles, folder, name, part, strings, tree};
@@ -49,7 +48,7 @@ fn static_folder(path: &str, parent: &str, file: &str) -> PartFact {
     part
 }
 
-fn read(path: &str, open: bool) -> ReadFact {
+pub(super) fn read(path: &str, open: bool) -> ReadFact {
     ReadFact {
         from: name("module:a"),
         path: path.to_owned(),
@@ -96,7 +95,7 @@ fn made(files: &[&str], all: Vec<(ReaderId, Facts)>) -> CoreMap {
     build_map(&tree(files), all, &bytes).expect("a map")
 }
 
-fn js(reads: Vec<ReadFact>) -> CoreMap {
+pub(super) fn js(reads: Vec<ReadFact>) -> CoreMap {
     made(&APP_FILES, vec![(ReaderId::Js, website(reads))])
 }
 
@@ -332,49 +331,4 @@ fn a_served_static_folder_keeps_the_line_of_a_worker_of_another_app() {
     let line = &made.map.relations[0];
     assert_eq!(line.to.as_str(), "static-folder:app/public");
     assert_eq!(line.found[0].fact, FactKind::ServedFolder);
-}
-
-#[test]
-fn a_changed_lesson_changes_only_the_content_folder() {
-    let before = js(vec![read("content", false)]);
-    let mut now = before.clone();
-    for content in &mut now.contents {
-        if content.part.as_str() == "content-folder:content" {
-            content.files[0].sha256 = "other".to_owned();
-            content.files.remove(2);
-        }
-    }
-    let data = change(&now, &before);
-    assert_eq!(data.parts.len(), 1);
-    let item = &data.parts[0];
-    assert_eq!(item.part.as_str(), "content-folder:content");
-    assert_eq!(item.change, Some(PartChangeKind::Changed));
-    assert_eq!(item.files, ["content/lessons/one.mdx", "content/readme.MD"]);
-    // The part that reads it, and on level 1 its App.
-    let affected: Vec<&str> = data
-        .levels
-        .iter()
-        .flat_map(|level| &level.boxes)
-        .filter(|item| item.mark.as_str() == "may-be-affected")
-        .map(|item| item.part.as_str())
-        .collect();
-    assert!(affected.contains(&"module:a"), "{affected:?}");
-}
-
-#[test]
-fn a_new_page_that_shows_the_folder_changes_its_card_with_no_changed_file() {
-    let before = js(vec![read("content", false)]);
-    let mut now = before.clone();
-    for part in &mut now.map.parts {
-        if part.name.as_str() == "content-folder:content" {
-            part.facts.push(Fact {
-                name: FactName::ShownAt,
-                value: "/learn".to_owned(),
-            });
-        }
-    }
-    // The card shows a different text (D139).
-    let data = change(&now, &before);
-    assert_eq!(data.parts[0].change, Some(PartChangeKind::Changed));
-    assert_eq!(data.parts[0].files, [""; 0]);
 }
