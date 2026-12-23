@@ -334,7 +334,17 @@
       "description": null,
       "facts": [],
       "tags": [],
-      "entryPoints": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /legacy",
+          "pattern": "symfony-route",
+          "place": {
+            "path": "src/Controller/LegacyController.php",
+            "line": 14
+          }
+        }
+      ],
       "pages": [],
       "code": {
         "path": "src/Controller/LegacyController.php",
@@ -713,13 +723,6 @@
     {
       "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
       "place": null
-    },
-    {
-      "text": "routes in comments",
-      "place": {
-        "path": "src/Controller/LegacyController.php",
-        "line": 11
-      }
     },
     {
       "text": "routes that a package adds",

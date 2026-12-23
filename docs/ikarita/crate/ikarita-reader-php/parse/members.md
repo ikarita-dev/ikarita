@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Takes from a PHP class its methods, its attributes, the views that it names and the texts that name a command.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit b2d7cb5.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4319349.
 
 ## Entry points and pages
 
@@ -32,17 +32,20 @@ Indirect: 1 more part, through the parts above.
 
 ## Used by
 
+- [module `ikarita-reader-php::parse::annotation`](annotation.md) · approximate · `use` line · [`crates/reader-php/src/parse/annotation.rs:1`](../../../../../crates/reader-php/src/parse/annotation.rs#L1)
 - [module `ikarita-reader-php::parse::walk`](walk.md) · approximate · `use` line · [`crates/reader-php/src/parse/walk.rs:9`](../../../../../crates/reader-php/src/parse/walk.rs#L9)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  crate__ikarita_reader_php__parse__annotation["module annotation"]
   crate__ikarita_reader_php__parse__eval["module eval"]
   crate__ikarita_reader_php__parse__members["module members"]:::this
   crate__ikarita_reader_php__parse__names["module names"]
   crate__ikarita_reader_php__parse__value["module value"]
   crate__ikarita_reader_php__parse__walk["module walk"]
+  crate__ikarita_reader_php__parse__annotation -.-> crate__ikarita_reader_php__parse__members
   crate__ikarita_reader_php__parse__members -.-> crate__ikarita_reader_php__parse__eval
   crate__ikarita_reader_php__parse__members -.-> crate__ikarita_reader_php__parse__names
   crate__ikarita_reader_php__parse__members -.-> crate__ikarita_reader_php__parse__value

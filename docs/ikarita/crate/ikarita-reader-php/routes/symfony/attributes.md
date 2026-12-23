@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Reads the Route attributes of the controllers of a Symfony app, with the prefix of the class and of the configuration.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit b2d7cb5.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4319349.
 
 ## Entry points and pages
 

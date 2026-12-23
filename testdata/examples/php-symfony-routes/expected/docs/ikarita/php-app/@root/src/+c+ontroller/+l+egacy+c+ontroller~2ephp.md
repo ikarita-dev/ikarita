@@ -18,7 +18,7 @@ No description yet.
 
 ## Entry points and pages
 
-None.
+- REST `ANY /legacy` · [`src/Controller/LegacyController.php:14`](../../../../../../src/Controller/LegacyController.php#L14)
 
 ## Uses
 

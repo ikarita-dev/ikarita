@@ -2,7 +2,7 @@ use ikarita_model::Place;
 
 use super::config::paths;
 use super::{Symfony, Target, below, methods};
-use crate::entries::{COMMENT_ROUTES, PACKAGE_ROUTES};
+use crate::entries::PACKAGE_ROUTES;
 use crate::parse::{Attribute, HOLE, REST_BUNDLE, Value, argument};
 use crate::paths::at_or_below;
 
@@ -44,10 +44,6 @@ impl Symfony<'_> {
     pub(super) fn attributes(&mut self, mine: &[&str]) {
         let mut package = false;
         for path in mine {
-            let comment = self.files.code(path).and_then(|file| file.comment_route);
-            if let Some(line) = comment {
-                self.entry(COMMENT_ROUTES, Place::line(path, line));
-            }
             let Some(file) = self.files.code(path) else {
                 continue;
             };

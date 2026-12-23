@@ -19,6 +19,7 @@ No description yet.
 ## Entry points and pages
 
 - REST `ANY /` · [PHP file `src/Controller/HomeController.php`](src/+c+ontroller/+h+ome+c+ontroller~2ephp.md) · [`src/Controller/HomeController.php:12`](../../../../src/Controller/HomeController.php#L12)
+- REST `ANY /legacy` · [PHP file `src/Controller/LegacyController.php`](src/+c+ontroller/+l+egacy+c+ontroller~2ephp.md) · [`src/Controller/LegacyController.php:14`](../../../../src/Controller/LegacyController.php#L14)
 - REST `DELETE /books/{id}/loan` · [PHP file `src/Controller/BookController.php`](src/+c+ontroller/+b+ook+c+ontroller~2ephp.md) · [`src/Controller/BookController.php:32`](../../../../src/Controller/BookController.php#L32)
 - REST `GET /books` · [PHP file `src/Controller/BookController.php`](src/+c+ontroller/+b+ook+c+ontroller~2ephp.md) · [`src/Controller/BookController.php:20`](../../../../src/Controller/BookController.php#L20)
 - REST `GET /books/page/{page}` · [PHP file `src/Controller/BookController.php`](src/+c+ontroller/+b+ook+c+ontroller~2ephp.md) · [`src/Controller/BookController.php:20`](../../../../src/Controller/BookController.php#L20)

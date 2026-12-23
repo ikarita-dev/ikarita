@@ -1,6 +1,7 @@
 use serde::{Deserialize, Serialize};
 use tree_sitter::{Node, Parser, Tree};
 
+mod annotation;
 mod convention;
 mod doc;
 mod env;
@@ -98,8 +99,6 @@ pub(crate) struct PhpFile {
     pub views: Vec<ViewCall>,
     /// The words and the classes of `$commands->add('x', X::class)`.
     pub added: Vec<(String, String)>,
-    /// The line of the first comment with `@Route(`.
-    pub comment_route: Option<u32>,
     /// The first line of a `require` whose path is not a fixed text.
     pub dynamic: Option<u32>,
     /// The first PHPDoc block of the file before any code (31b, step 3).

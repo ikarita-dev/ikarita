@@ -1,6 +1,7 @@
 //! 31d, "Size and speed" (D318): a Laravel app of 1 000 PHP files of about
 //! 5 KB (models, services and controllers that name each other, with and
-//! without a `use`) has its map in the time of the tests of D318. The goal
+//! without a `use`) has its map in the time of the tests of D318. Since
+//! release B (31e) each controller has 9 routes and 2 views. The goal
 //! (at most 1 second for the release build) is measured on the computer of
 //! the measures of 19a.
 
@@ -33,13 +34,40 @@ fn php_file(n: usize) -> (String, String) {
     } else {
         ("", "")
     };
+    // The first two methods of a controller show its views.
+    let shown = if n % 3 == 2 {
+        format!(
+            "    public function index()\n    {{\n        return view('item{n}.index');\n    }}\n\n    public function show()\n    {{\n        return view('item{n}.show');\n    }}\n\n"
+        )
+    } else {
+        String::new()
+    };
     let text = format!(
-        "<?php\n\nnamespace {};\n\nuse {}\\Item{next};\n{import}\n/**\n * The item {n} of the area.\n */\nfinal class Item{n}{base}\n{{\n    public function next(Item{near} $near): Item{next}\n    {{\n        return new Item{next}($near);\n    }}\n\n{methods}}}\n",
+        "<?php\n\nnamespace {};\n\nuse {}\\Item{next};\n{import}\n/**\n * The item {n} of the area.\n */\nfinal class Item{n}{base}\n{{\n    public function next(Item{near} $near): Item{next}\n    {{\n        return new Item{next}($near);\n    }}\n\n{shown}{methods}}}\n",
         space(n),
         space(next)
     );
     let path = format!("app/{}/Item{n}.php", space(n)[4..].replace('\\', "/"));
     (path, text)
+}
+
+/// The routes of the controllers: a resource and one more route for each,
+/// in the group of its area.
+fn routes() -> String {
+    let mut text = String::from("<?php\n\nuse Illuminate\\Support\\Facades\\Route;\n\n");
+    for area in 0..20 {
+        text.push_str(&format!(
+            "Route::prefix('area{area}')->group(function () {{\n"
+        ));
+        for n in (0..1_000).filter(|n| n % 3 == 2 && n % 20 == area) {
+            let class = format!("\\App\\Http\\Controllers\\Area{area}\\Item{n}::class");
+            text.push_str(&format!(
+                "    Route::resource('item{n}', {class});\n    Route::get('item{n}/{{item}}/step', [{class}, 'step1']);\n"
+            ));
+        }
+        text.push_str("});\n");
+    }
+    text
 }
 
 #[test]
@@ -58,7 +86,14 @@ fn a_thousand_php_files_have_their_map_in_time() {
     for n in 0..1_000 {
         let (path, text) = php_file(n);
         repo.write(&path, &text);
+        if n % 3 == 2 {
+            for view in ["index", "show"] {
+                let view = format!("resources/views/item{n}/{view}.blade.php");
+                repo.write(&view, "<h1>Item</h1>\n");
+            }
+        }
     }
+    repo.write("routes/web.php", &routes());
     repo.commit_all();
     let ran = map_in_time(&repo, "php");
     let count = |word: &str| ran.stdout.matches(word).count();
@@ -69,5 +104,8 @@ fn a_thousand_php_files_have_their_map_in_time() {
     );
     // Each file names the next one; 980 files name one of their namespace.
     assert_eq!(count("\"class-name\""), 1_000 + 980);
+    // 333 controllers with 8 routes of `Route::resource` and one more.
+    assert_eq!(count("\"laravel-route\""), 333 * 9, "each route");
+    assert_eq!(count("\"laravel-view\""), 333 * 2, "each view");
     assert!(ran.stdout.contains("database:mysql"), "the models use it");
 }

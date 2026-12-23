@@ -28,7 +28,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-php::parse::walk`](walk.md) · approximate · path in the code · [`crates/reader-php/src/parse/walk.rs:92`](../../../../../crates/reader-php/src/parse/walk.rs#L92)
+- [module `ikarita-reader-php::parse::walk`](walk.md) · approximate · path in the code · [`crates/reader-php/src/parse/walk.rs:95`](../../../../../crates/reader-php/src/parse/walk.rs#L95)
 
 ## Neighbours
 

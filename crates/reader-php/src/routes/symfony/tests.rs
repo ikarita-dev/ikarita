@@ -64,7 +64,7 @@ fn the_attributes_of_a_controller() {
         "{USE}#[Route('/hook', methods: 'POST')]\nclass Hook {{ public function __invoke() {{}} }}\n"
     );
     let not = "<?php\nnamespace App\\Controller;\nuse Other\\Route;\n#[Route('/no')]\nclass Not { function __invoke() {} }\n";
-    let old = "<?php\nnamespace App\\Controller;\nclass Old {\n/** @Route(\"/old\") */\nfunction a() {} }\n";
+    let old = "<?php\nnamespace App\\Controller;\nuse Symfony\\Component\\Routing\\Annotation\\Route;\n/** @Route(\"/old\") */\nclass Old {\n/** @Route(\"/x\", methods={\"GET\"}) */\nfunction a() {}\n/** @Route(\"/gone\") */\n\n/** Another. */\nfunction b() {} }\n";
     let drawn = app(&[
         ("src/Controller/Hook.php", &one),
         ("src/Controller/Not.php", not),
@@ -75,6 +75,7 @@ fn the_attributes_of_a_controller() {
         lines(&drawn),
         [
             "POST /hook App\\Controller\\Hook",
+            "GET /old/x App\\Controller\\Old::a",
             "GET /orders/ App\\Controller\\OrderController::index",
             "GET /orders/{id}/{page?} App\\Controller\\OrderController::show",
             "POST /orders/{id}/{page?} App\\Controller\\OrderController::show",
@@ -83,10 +84,7 @@ fn the_attributes_of_a_controller() {
             "GET /orders/neuf App\\Controller\\OrderController::add",
         ]
     );
-    assert_eq!(
-        entries(&drawn),
-        [("routes in comments", "src/Controller/Old.php:4".to_owned())]
-    );
+    assert!(drawn.entries.is_empty());
 }
 
 fn class(space: &str, path: &str) -> String {

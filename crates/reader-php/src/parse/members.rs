@@ -97,7 +97,7 @@ impl Seen<'_, '_> {
     }
 
     /// True when the node is directly in a class with a name.
-    fn in_class(&self) -> bool {
+    pub(super) fn in_class(&self) -> bool {
         self.above
             .iter()
             .rev()

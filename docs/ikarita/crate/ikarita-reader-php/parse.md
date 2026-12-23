@@ -50,7 +50,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 12 parts inside, 0 related parts outside and 19 relations.
+This part has 13 parts inside, 0 related parts outside and 23 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -59,23 +59,27 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-reader-php::parse::script`](parse/script.md) · Reads the calls of a file of routes, commands or providers in the order of the code; nothing runs. · uses 4, used by 0
-- [module `ikarita-reader-php::parse::walk`](parse/walk.md) · Walks the syntax tree of a PHP file and collects the names, calls, require lines and comments that become lines and descriptions on the map. · uses 9, used by 0
+- [module `ikarita-reader-php::parse::walk`](parse/walk.md) · Walks the syntax tree of a PHP file and collects the names, calls, require lines and comments that become lines and descriptions on the map. · uses 10, used by 0
 
 ### Row 2
 
-- [module `ikarita-reader-php::parse::eval`](parse/eval.md) · Gives the value of a PHP expression from its tree, with the constants and the properties that the class of the file declares. · uses 3, used by 3
-- [module `ikarita-reader-php::parse::members`](parse/members.md) · Takes from a PHP class its methods, its attributes, the views that it names and the texts that name a command. · uses 3, used by 1
+- [module `ikarita-reader-php::parse::annotation`](parse/annotation.md) · Reads the routes that a doc comment of a PHP method or class holds, from before the attributes of PHP 8. · uses 3, used by 1
 
 ### Row 3
+
+- [module `ikarita-reader-php::parse::eval`](parse/eval.md) · Gives the value of a PHP expression from its tree, with the constants and the properties that the class of the file declares. · uses 3, used by 3
+- [module `ikarita-reader-php::parse::members`](parse/members.md) · Takes from a PHP class its methods, its attributes, the views that it names and the texts that name a command. · uses 3, used by 2
+
+### Row 4
 
 - [module `ikarita-reader-php::parse::convention`](parse/convention.md) · Finds the words in PHP code that CakePHP resolves by its convention: tables, associations, components and behaviors. · uses 0, used by 1
 - [module `ikarita-reader-php::parse::doc`](parse/doc.md) · Decides if a PHPDoc block is a description, and gives its text: a block with only tags, a licence or the name of the class is none. · uses 0, used by 1
 - [module `ikarita-reader-php::parse::env`](parse/env.md) · Finds the reads of environment variables in PHP code, and the engine in a PDO address. · uses 0, used by 1
 - [module `ikarita-reader-php::parse::errors`](parse/errors.md) · Says how much of a PHP file with a syntax error the map can still trust. · uses 0, used by 2
-- [module `ikarita-reader-php::parse::names`](parse/names.md) · Gives each class and function name of a PHP file its full name, by the namespace and the use lines, as PHP does. · uses 0, used by 4
+- [module `ikarita-reader-php::parse::names`](parse/names.md) · Gives each class and function name of a PHP file its full name, by the namespace and the use lines, as PHP does. · uses 0, used by 5
 - [module `ikarita-reader-php::parse::path`](parse/path.md) · Reads the path of a require line when its text is fixed, also with __DIR__, dirname and a constant of the file. · uses 0, used by 2
 
-### Row 4
+### Row 5
 
 - [module `ikarita-reader-php::parse::settings`](parse/settings.md) · Reads the settings of a PHP configuration file that returns an array. · uses 0, used by 1
-- [module `ikarita-reader-php::parse::value`](parse/value.md) · The value of a PHP expression as data: a text with a mark for each part that is not fixed, a class, a list, a closure, or a chain of calls. · uses 0, used by 3
+- [module `ikarita-reader-php::parse::value`](parse/value.md) · The value of a PHP expression as data: a text with a mark for each part that is not fixed, a class, a list, a closure, or a chain of calls. · uses 0, used by 4

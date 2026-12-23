@@ -28,6 +28,7 @@ None.
 
 ## Used by
 
+- [module `ikarita-reader-php::parse::annotation`](annotation.md) · approximate · `use` line · [`crates/reader-php/src/parse/annotation.rs:2`](../../../../../crates/reader-php/src/parse/annotation.rs#L2)
 - [module `ikarita-reader-php::parse::eval`](eval.md) · approximate · `use` line · [`crates/reader-php/src/parse/eval.rs:5`](../../../../../crates/reader-php/src/parse/eval.rs#L5)
 - [module `ikarita-reader-php::parse::members`](members.md) · approximate · `use` line · [`crates/reader-php/src/parse/members.rs:5`](../../../../../crates/reader-php/src/parse/members.rs#L5)
 - [module `ikarita-reader-php::parse::script`](script.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parse/script.rs:6`](../../../../../crates/reader-php/src/parse/script.rs#L6)
@@ -37,11 +38,13 @@ None.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_reader_php__parse__annotation["module annotation"]
   crate__ikarita_reader_php__parse__eval["module eval"]
   crate__ikarita_reader_php__parse__members["module members"]
   crate__ikarita_reader_php__parse__names["module names"]:::this
   crate__ikarita_reader_php__parse__script["module script"]
   crate__ikarita_reader_php__parse__walk["module walk"]
+  crate__ikarita_reader_php__parse__annotation -.-> crate__ikarita_reader_php__parse__names
   crate__ikarita_reader_php__parse__eval -.-> crate__ikarita_reader_php__parse__names
   crate__ikarita_reader_php__parse__members -.-> crate__ikarita_reader_php__parse__names
   crate__ikarita_reader_php__parse__script -.-> crate__ikarita_reader_php__parse__names

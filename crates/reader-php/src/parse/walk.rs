@@ -45,6 +45,8 @@ struct Walk<'s, 't> {
     spots: Vec<Spot>,
     by_name: HashMap<String, usize>,
     called: HashSet<Vec<String>>,
+    /// True when a comment can hold a route.
+    annotated: bool,
 }
 
 /// The facts of a tree. The walk uses a cursor, not recursion, and keeps
@@ -65,6 +67,7 @@ pub(super) fn facts_of(tree: &Tree, source: &str) -> PhpFile {
         spots: Vec::new(),
         by_name: HashMap::new(),
         called: HashSet::new(),
+        annotated: source.contains("Route(") || source.contains("@Rest\\"),
     };
     let mut cursor = tree.walk();
     let mut above: Vec<Node<'_>> = Vec::new();
@@ -100,21 +103,18 @@ impl<'t> Walk<'_, 't> {
             members: &self.members,
             above,
         };
+        let seen_in_class = seen.in_class();
         seen.take(node, &mut self.file);
         match node.kind() {
             "name" | "qualified_name" | "relative_name" => {
                 self.name(node, field, above);
                 return false;
             }
-            "comment" => {
-                if text(node, self.source).contains("@Route(") {
-                    self.file.comment_route.get_or_insert(line_of(node));
-                }
-                self.comments.push(Comment {
-                    range: node.byte_range(),
-                    row: node.start_position().row,
-                });
-            }
+            "comment" => self.comments.push(Comment {
+                range: node.byte_range(),
+                row: node.start_position().row,
+            }),
+            "method_declaration" if self.annotated && seen_in_class => self.annotations(node, true),
             "namespace_definition" => {
                 let name = node.child_by_field_name("name");
                 self.names

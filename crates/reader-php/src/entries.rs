@@ -24,7 +24,6 @@ pub(crate) const PATH_NOT_FIXED: &str = "routes whose path is not a fixed text";
 pub(crate) const PACKAGE_ROUTES: &str = "routes that a package adds";
 pub(crate) const NOT_LOADED: &str = "route files that no code loads by a fixed path";
 pub(crate) const UNREADABLE_ROUTES: &str = "route files that cannot be read";
-pub(crate) const COMMENT_ROUTES: &str = "routes in comments";
 pub(crate) const VIEW_NOT_FIXED: &str = "views with a name that is not a fixed text";
 pub(crate) const COMMAND_NOT_FIXED: &str = "commands with a name that is not a fixed text";
 pub(crate) const LATER: [&str; 1] = ["PHP schedules, addresses and content folders"];
@@ -53,7 +52,6 @@ pub fn not_looked_for_texts() -> Vec<String> {
         PACKAGE_ROUTES,
         NOT_LOADED,
         UNREADABLE_ROUTES,
-        COMMENT_ROUTES,
         VIEW_NOT_FIXED,
         COMMAND_NOT_FIXED,
     ]

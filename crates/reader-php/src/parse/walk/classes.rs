@@ -1,6 +1,6 @@
 use tree_sitter::Node;
 
-use super::super::{Decl, line_of, text};
+use super::super::{Decl, annotation, line_of, text};
 use super::{Spot, Walk};
 
 impl Walk<'_, '_> {
@@ -35,5 +35,28 @@ impl Walk<'_, '_> {
             start: node.start_byte(),
             name: name.start_byte(),
         });
+        if self.annotated {
+            self.annotations(node, false);
+        }
+    }
+
+    /// The routes of the doc comment above a class or a method.
+    pub(super) fn annotations(&mut self, node: Node<'_>, method: bool) {
+        let Some(name) = node.child_by_field_name("name") else {
+            return;
+        };
+        let spot = Spot {
+            start: node.start_byte(),
+            name: name.start_byte(),
+        };
+        let Some(comment) = self.above(&spot) else {
+            return;
+        };
+        let line = u32::try_from(comment.row + 1).unwrap_or(u32::MAX);
+        let method = method.then(|| text(name, self.source));
+        let found = annotation::routes(self.block(comment), line, method, &self.names);
+        if let Some(decl) = self.file.decls.last_mut() {
+            decl.attributes.extend(found);
+        }
     }
 }

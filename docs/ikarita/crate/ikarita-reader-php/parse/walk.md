@@ -24,9 +24,10 @@ None.
 
 ## Uses
 
+- [module `ikarita-reader-php::parse::annotation`](annotation.md) · approximate · 1 relation of a part inside · [`crates/reader-php/src/parse/walk/classes.rs:3`](../../../../../crates/reader-php/src/parse/walk/classes.rs#L3)
 - [module `ikarita-reader-php::parse::convention`](convention.md) · approximate · `use` line · [`crates/reader-php/src/parse/walk.rs:6`](../../../../../crates/reader-php/src/parse/walk.rs#L6)
 - [module `ikarita-reader-php::parse::doc`](doc.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-php/src/parse/walk.rs:13`](../../../../../crates/reader-php/src/parse/walk.rs#L13)
-- [module `ikarita-reader-php::parse::env`](env.md) · approximate · path in the code · [`crates/reader-php/src/parse/walk.rs:92`](../../../../../crates/reader-php/src/parse/walk.rs#L92)
+- [module `ikarita-reader-php::parse::env`](env.md) · approximate · path in the code · [`crates/reader-php/src/parse/walk.rs:95`](../../../../../crates/reader-php/src/parse/walk.rs#L95)
 - [module `ikarita-reader-php::parse::errors`](errors.md) · approximate · `use` line · [`crates/reader-php/src/parse/walk.rs:7`](../../../../../crates/reader-php/src/parse/walk.rs#L7)
 - [module `ikarita-reader-php::parse::eval`](eval.md) · approximate · `use` line · [`crates/reader-php/src/parse/walk.rs:8`](../../../../../crates/reader-php/src/parse/walk.rs#L8)
 - [module `ikarita-reader-php::parse::members`](members.md) · approximate · `use` line · [`crates/reader-php/src/parse/walk.rs:9`](../../../../../crates/reader-php/src/parse/walk.rs#L9)
@@ -46,10 +47,11 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 3 parts inside, 2 related parts outside and 2 relations.
+This part has 3 parts inside, 3 related parts outside and 3 relations.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_reader_php__parse__annotation["module annotation"]:::outside
   crate__ikarita_reader_php__parse__doc["module doc"]:::outside
   crate__ikarita_reader_php__parse__names["module names"]:::outside
   subgraph crate__ikarita_reader_php__parse__walk ["module walk"]
@@ -58,6 +60,7 @@ flowchart TB
     crate__ikarita_reader_php__parse__walk__imports["module imports"]
   end
   crate__ikarita_reader_php__parse__walk__blocks -.-> crate__ikarita_reader_php__parse__doc
+  crate__ikarita_reader_php__parse__walk__classes -.-> crate__ikarita_reader_php__parse__annotation
   crate__ikarita_reader_php__parse__walk__imports -.-> crate__ikarita_reader_php__parse__names
   classDef outside stroke-dasharray:4 3
 ```
@@ -67,5 +70,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-reader-php::parse::walk::blocks`](walk/blocks.md) · Finds the PHPDoc block that belongs to a class, or to a file with no class. · uses 1, used by 0
-- [module `ikarita-reader-php::parse::walk::classes`](walk/classes.md) · Takes the declaration of a PHP class, interface, trait or enum with the classes that it extends. · uses 0, used by 0
+- [module `ikarita-reader-php::parse::walk::classes`](walk/classes.md) · Takes the declaration of a PHP class, interface, trait or enum with the classes that it extends. · uses 1, used by 0
 - [module `ikarita-reader-php::parse::walk::imports`](walk/imports.md) · Reads the use lines of a PHP file, also the grouped ones, into the import tables. · uses 1, used by 0

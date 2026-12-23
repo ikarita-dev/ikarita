@@ -126,6 +126,13 @@ at = 2026-12-24T01:22:20+09:00
 commit = "f30c41becb7eddf96f54658f1e235e3ad79271db"
 code = "sha256:6203fc4613be764c"
 
+["module:ikarita-reader-php::parse::annotation"]
+text = "Reads the routes that a doc comment of a PHP method or class holds, from before the attributes of PHP 8."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:56:46+09:00
+commit = "4319349043245c32d509200b435e2e7aa61683ce"
+code = "sha256:a6b22a1f01961c25"
+
 ["module:ikarita-reader-php::parse::convention"]
 text = "Finds the words in PHP code that CakePHP resolves by its convention: tables, associations, components and behaviors."
 by = "claude-code/claude-opus-5-6"
@@ -178,9 +185,9 @@ code = "sha256:d1b3aa1799a44153"
 ["module:ikarita-reader-php::parse::members"]
 text = "Takes from a PHP class its methods, its attributes, the views that it names and the texts that name a command."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T07:45:37+09:00
-commit = "b2d7cb5d79d66db5bde17fced64e007827bc4784"
-code = "sha256:01b83ee5b6603e26"
+at = 2026-12-24T07:56:38+09:00
+commit = "4319349043245c32d509200b435e2e7aa61683ce"
+code = "sha256:88c525c60d1b28e2"
 
 ["module:ikarita-reader-php::parse::names"]
 text = "Gives each class and function name of a PHP file its full name, by the namespace and the use lines, as PHP does."
@@ -234,9 +241,9 @@ code = "sha256:af84a240de1aae36"
 ["module:ikarita-reader-php::parse::walk::classes"]
 text = "Takes the declaration of a PHP class, interface, trait or enum with the classes that it extends."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T07:41:58+09:00
-commit = "5cf977140fc683184f58d3266e8aea2eb9d126bd"
-code = "sha256:89c715c1286043dd"
+at = 2026-12-24T07:56:39+09:00
+commit = "4319349043245c32d509200b435e2e7aa61683ce"
+code = "sha256:c2bc949ef54cf083"
 
 ["module:ikarita-reader-php::parse::walk::imports"]
 text = "Reads the use lines of a PHP file, also the grouped ones, into the import tables."
@@ -339,9 +346,9 @@ code = "sha256:9c54a9af2ebc09a7"
 ["module:ikarita-reader-php::routes::symfony::attributes"]
 text = "Reads the Route attributes of the controllers of a Symfony app, with the prefix of the class and of the configuration."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T07:45:43+09:00
-commit = "b2d7cb5d79d66db5bde17fced64e007827bc4784"
-code = "sha256:6f09d508bf1e3ff9"
+at = 2026-12-24T07:56:42+09:00
+commit = "4319349043245c32d509200b435e2e7aa61683ce"
+code = "sha256:040c702777dc6b2c"
 
 ["module:ikarita-reader-php::routes::symfony::config"]
 text = "Reads one route file of Symfony, in YAML or in PHP: each route, and each resource with its prefix."
