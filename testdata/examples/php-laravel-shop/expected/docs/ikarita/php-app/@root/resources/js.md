@@ -1,15 +1,15 @@
 ---
 type: Part
-title: "folder resources/js"
+title: "browser code resources/js"
 description: "No description yet."
 x-ikarita-format: "1"
 ---
 
-[Map](../../../README.md) › [Node.js program `.`](../../@root.md) › [folder `resources`](../resources.md) › folder `resources/js`
+[Map](../../../README.md) › [Laravel app `shop`](../../@root.md) › [folder `resources`](../resources.md) › browser code `resources/js`
 
-# folder `resources/js`
+# browser code `resources/js`
 
-- Kind: folder
+- Kind: browser code
 - Code: [`resources/js/app.js`](../../../../../resources/js/app.js)
 
 ## What it does
@@ -38,11 +38,11 @@ This part has 2 parts inside, 0 related parts outside and 1 relation.
 
 ```mermaid
 flowchart TB
-  subgraph js_app___Aroot__resources__js ["folder js"]
-    js_app___Aroot__resources__js__app_T2ejs["JavaScript file app.js"]
-    js_app___Aroot__resources__js__cart_T2ejs["JavaScript file cart.js"]
+  subgraph php_app___Aroot__resources__js ["browser code js"]
+    php_app___Aroot__resources__js__app_T2ejs["JavaScript file app.js"]
+    php_app___Aroot__resources__js__cart_T2ejs["JavaScript file cart.js"]
   end
-  js_app___Aroot__resources__js__app_T2ejs --> js_app___Aroot__resources__js__cart_T2ejs
+  php_app___Aroot__resources__js__app_T2ejs --> php_app___Aroot__resources__js__cart_T2ejs
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.

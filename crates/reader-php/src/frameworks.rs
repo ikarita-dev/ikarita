@@ -47,16 +47,20 @@ const CAKE: [(&str, &str); 12] = [
     ("plugins", "CakePHP plugins"),
 ];
 
-/// The word of a known folder of an App, or `None`.
-pub(crate) fn folder_word(app: &App, folder: &str) -> Option<&'static str> {
-    let list: &[(&str, &str)] = match app.source {
+fn known(app: &App) -> &'static [(&'static str, &'static str)] {
+    match app.source {
         Source::Laravel => &LARAVEL,
         Source::Symfony => &SYMFONY,
         Source::Cake => &CAKE,
-        Source::Package | Source::Plain => return None,
-    };
+        Source::Package | Source::Plain => &[],
+    }
+}
+
+/// The word of a known folder of an App, or `None`.
+pub(crate) fn folder_word(app: &App, folder: &str) -> Option<&'static str> {
     let inside = below(&app.folder, folder);
-    list.iter()
+    known(app)
+        .iter()
         .find(|(known, _)| *known == inside)
         .map(|(_, word)| *word)
 }

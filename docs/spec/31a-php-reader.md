@@ -155,25 +155,37 @@ label and no description:
 
 # One box for the app and its JavaScript
 
-All that is in the folder of an App of steps 1 to 3 is inside its box
-(D556; the rule of D423 for Rails). The reader gives these Apps in
-`hosts`; the JavaScript reader gives in `joins` each App that only builds
-the code of its host; the core puts it inside. D423 needs three changes in
-the JavaScript reader (`browser.rs`):
+All that is in the folder of an App of steps 1 to 3, or of a PHP website, is
+inside its box (D556, D604; the rule of D423 for Rails). The PHP reader
+gives these Apps in `hosts`; the JavaScript reader gives in `joins` each App
+that only builds the code of its host; the core puts it inside. The
+JavaScript reader finds the host by its files (`host.rs`): a
+`composer.json` beside `artisan`, `bin/console`, `bin/cake.php` or another
+sign of step 1 to 3, an `index.php` in the folder or in its served folder,
+or `config/application.rb` of Rails.
 
-- **The build commands** get `vite`, `vp`, `mix` and `encore`. Today
-  `vite build`, the script of each new Laravel app, counts as a program of
-  its own, so the map would show two boxes. The other conditions stay (no
-  `index.html`, no `main` or `bin`, no framework, no other package that
-  names it), so a website with its own `index.html` stays its own App.
-- **The folder with the word `browser code`** is `resources/js` for a
-  package that names `laravel-vite-plugin` or `laravel-mix`, and `assets`
-  for a package that names `@symfony/webpack-encore`, or for a folder with
-  `importmap.php` and no package (Symfony AssetMapper, as
-  `config/importmap.rb` of Rails). Else `app/javascript`, as today.
-- An App of `joins` with no host stays as today. So this changes no
-  repository without PHP or Rails. A Rails app that builds with Vite now
-  also gets one box.
+- **In or below the folder of a host**, `vite`, `vp`, `mix`, `encore` and
+  `webpack-cli` are build commands, and a `vite.config.js` is no sign of a
+  website. This also holds for Rails with Vite. With no host nothing
+  changes.
+- **In the folder of a PHP app itself**, a `package.json` joins unless it
+  has a sign of its own (D604): an `index.html`, a `main`, `exports` or
+  `bin`, a framework such as Next.js, a Wrangler file, another package that
+  names it, or a script that starts a code file (`node chat/server.js`). A
+  script in `build/` or with the name of a build tool
+  (`node dev/build/esbuild.mjs`) starts nothing. A package with only
+  `devDependencies` is an App too, as in each new Laravel app.
+- **The folder with the word `browser code`** of a PHP app is the first of
+  `resources/js`, `resources/ts`, `resources/assets/js`, `assets` and
+  `webroot/js`.
+- **An `importmap.php` with no package** (Symfony AssetMapper) gives the
+  folder `assets`, as `config/importmap.rb` of Rails gives
+  `app/javascript`.
+- **A page in the served folder of a PHP app is no website of its own**
+  (D605): `public/libs/picker/index.html` belongs to a copied library. A
+  website in another folder (`site/index.html`) stays an App.
+- The static folder takes the place of `js-folder:public` (28a), so the
+  code files in it are inside the static folder.
 
 Vue, React and Svelte files of an Inertia app are thus in the box of the
 Laravel app, with the lines between them (19c, 25a). A package that starts

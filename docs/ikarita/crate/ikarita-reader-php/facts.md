@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Puts together what the PHP reader gives to the map: the parts, the files that no part owns, and what the map did not look for.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit c9f513f.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 131ce34.
 
 ## Entry points and pages
 

@@ -46,14 +46,190 @@
       "lines": []
     },
     {
+      "open": "js-folder:api/assets",
+      "width": 438,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 33.8,
+        "y": 134,
+        "width": 370,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 47.8,
+        "y": 148,
+        "width": 236,
+        "height": 28,
+        "text": "browser code assets · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-symfony-desk",
+          "x": 30,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "php-app:api",
+          "text": "desk",
+          "x": 212.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:api/assets",
+          "text": "assets",
+          "x": 318.8,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M363.2 64C363.2 95 165.8 95 165.8 126L165.8 142L165.8 148",
+      "boxes": [
+        {
+          "part": "js-file:api/assets/app.js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 116.8,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:api/assets/controllers",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 116.8,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:api/assets/app.js",
+          "to": "js-folder:api/assets/controllers",
+          "removed": false,
+          "path": "M218.8 298L218.8 345",
+          "arrow": {
+            "x": 218.8,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:api/assets/controllers",
+      "width": 583,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 109.9,
+        "y": 242,
+        "width": 362.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 123.9,
+        "y": 256,
+        "width": 228.8,
+        "height": 28,
+        "text": "folder controllers · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-symfony-desk",
+          "x": 30,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "php-app:api",
+          "text": "desk",
+          "x": 212.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:api/assets",
+          "text": "assets",
+          "x": 318.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:api/assets/controllers",
+          "text": "controllers",
+          "x": 424.8,
+          "y": 30,
+          "width": 127.8,
+          "height": 34
+        }
+      ],
+      "contains": "M488.7 64C488.7 87 394.3 87 394.3 110L394.3 180C394.3 207 238.3 207 238.3 234L238.3 250L238.3 256",
+      "boxes": [
+        {
+          "part": "js-file:api/assets/app.js",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 205.3,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "js-file:api/assets/controllers/menu_controller.js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 189.3,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:api/assets/app.js",
+          "to": "js-file:api/assets/controllers/menu_controller.js",
+          "removed": false,
+          "path": "M291.3 172C291.3 203 369.7 203 369.7 234L369.7 250L369.7 248L369.7 292C369.7 297.5 291.3 297.5 291.3 303",
+          "arrow": {
+            "x": 291.3,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
       "open": "php-app:api",
-      "width": 409,
+      "width": 582,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 348.4,
+        "width": 522,
         "height": 192,
         "heightNow": 192
       },
@@ -62,13 +238,13 @@
         "y": 148,
         "width": 214.4,
         "height": 28,
-        "text": "Symfony app desk · 1 inside"
+        "text": "Symfony app desk · 2 inside"
       },
       "path": [
         {
           "name": null,
           "text": "php-symfony-desk",
-          "x": 76.2,
+          "x": 163,
           "y": 30,
           "width": 148.8,
           "height": 34
@@ -76,21 +252,32 @@
         {
           "name": "php-app:api",
           "text": "desk",
-          "x": 259,
+          "x": 345.8,
           "y": 30,
           "width": 73.2,
           "height": 34
         }
       ],
-      "contains": "M295.6 64C295.6 95 151.2 95 151.2 126L151.2 142L151.2 148",
+      "contains": "M382.4 64C382.4 95 151.2 95 151.2 126L151.2 142L151.2 148",
       "boxes": [
+        {
+          "part": "js-folder:api/assets",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
         {
           "part": "php-folder:api/src",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 102.2,
+          "x": 308,
           "y": 202,
           "width": 204,
           "height": 96

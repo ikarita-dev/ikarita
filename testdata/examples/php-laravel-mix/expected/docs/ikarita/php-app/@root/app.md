@@ -1,23 +1,20 @@
 ---
 type: Part
-title: "Node.js program ."
+title: "folder app"
 description: "No description yet."
 x-ikarita-format: "1"
 ---
 
-[Map](../README.md) › Node.js program `.`
+[Map](../../README.md) › [Laravel app `bookings`](../@root.md) › folder `app`
 
-# Node.js program `.`
+# folder `app`
 
-- Kind: Node.js program
-- Code: [`package.json`](../../../package.json)
-- Tags: `vite`
+- Kind: folder
+- Code: [`app/Models/Room.php`](../../../../app/Models/Room.php)
 
 ## What it does
 
 No description yet.
-
-Not on the map: 1 configuration file.
 
 ## Entry points and pages
 
@@ -41,8 +38,8 @@ This part has 1 part inside, 0 related parts outside and 0 relations.
 
 ```mermaid
 flowchart TB
-  subgraph js_app___Aroot ["Node.js program ."]
-    js_app___Aroot__resources["folder resources"]
+  subgraph php_app___Aroot__app ["folder app"]
+    php_app___Aroot__app___Pm_Podels["Eloquent models Models"]
   end
 ```
 
@@ -50,4 +47,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [folder `resources`](@root/resources.md) · No description yet. · uses 0, used by 0
+- [Eloquent models `app/Models`](app/+m+odels.md) · No description yet. · uses 0, used by 0

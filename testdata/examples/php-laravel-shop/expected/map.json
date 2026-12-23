@@ -2,34 +2,6 @@
   "format": 8,
   "parts": [
     {
-      "name": "js-app:.",
-      "kind": "js-app",
-      "role": "app",
-      "form": "plain",
-      "word": "Node.js program",
-      "label": ".",
-      "parent": null,
-      "outputs": [
-        "binary"
-      ],
-      "description": null,
-      "facts": [],
-      "tags": [
-        "vite"
-      ],
-      "entryPoints": [],
-      "pages": [],
-      "code": {
-        "path": "package.json",
-        "line": null
-      },
-      "span": null,
-      "files": [
-        "package.json",
-        "vite.config.js"
-      ]
-    },
-    {
       "name": "js-file:resources/js/app.js",
       "kind": "js-file",
       "role": "inside",
@@ -82,7 +54,7 @@
       "form": "plain",
       "word": "folder",
       "label": "resources",
-      "parent": "js-app:.",
+      "parent": "php-app:.",
       "outputs": [],
       "description": null,
       "facts": [],
@@ -103,7 +75,7 @@
       "kind": "js-folder",
       "role": "inside",
       "form": "plain",
-      "word": "folder",
+      "word": "browser code",
       "label": "js",
       "parent": "js-folder:resources",
       "outputs": [],
@@ -145,7 +117,8 @@
       },
       "facts": [],
       "tags": [
-        "laravel/framework"
+        "laravel/framework",
+        "vite"
       ],
       "entryPoints": [],
       "pages": [],
@@ -160,7 +133,9 @@
         "composer.json",
         "config/database.php",
         "config/services.php",
-        "routes/web.php"
+        "package.json",
+        "routes/web.php",
+        "vite.config.js"
       ]
     },
     {
@@ -1238,11 +1213,6 @@
   ],
   "leftOut": [
     {
-      "app": "js-app:.",
-      "reason": "configuration",
-      "files": 1
-    },
-    {
       "app": "php-app:.",
       "reason": "tests",
       "files": 1
@@ -1255,7 +1225,7 @@
     {
       "app": "php-app:.",
       "reason": "configuration",
-      "files": 5
+      "files": 6
     }
   ],
   "notRead": []

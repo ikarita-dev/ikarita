@@ -1,0 +1,759 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 582,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 200,
+        "height": 28,
+        "text": "php-laravel-mix · 2 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-mix",
+          "x": 220.5,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        }
+      ],
+      "contains": "M291 64C291 95 144 95 144 126L144 142L144 148",
+      "boxes": [
+        {
+          "part": "js-app:chat",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-app:chat",
+      "width": 438,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 377.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 243.2,
+        "height": 28,
+        "text": "Node.js program chat · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-mix",
+          "x": 94.5,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "js-app:chat",
+          "text": "chat",
+          "x": 269.5,
+          "y": 30,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M306.1 64C306.1 95 165.6 95 165.6 126L165.6 142L165.6 148",
+      "boxes": [
+        {
+          "part": "js-file:chat/server.js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 116.6,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-folder:public/js",
+      "width": 534,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 117.7,
+        "y": 134,
+        "width": 298,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 131.7,
+        "y": 148,
+        "width": 164,
+        "height": 28,
+        "text": "folder js · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-mix",
+          "x": 30,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "bookings",
+          "x": 205,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "static-folder:public",
+          "text": "public",
+          "x": 325.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:public/js",
+          "text": "js",
+          "x": 431.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M467.4 64C467.4 95 213.7 95 213.7 126L213.7 142L213.7 148",
+      "boxes": [
+        {
+          "part": "js-file:public/js/menu.js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 164.7,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-folder:public/libs",
+      "width": 535,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 111.1,
+        "y": 134,
+        "width": 312.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 125.1,
+        "y": 148,
+        "width": 178.4,
+        "height": 28,
+        "text": "folder libs · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-mix",
+          "x": 30,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "bookings",
+          "x": 205,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "static-folder:public",
+          "text": "public",
+          "x": 325.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:public/libs",
+          "text": "libs",
+          "x": 431.4,
+          "y": 30,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M468 64C468 95 214.3 95 214.3 126L214.3 142L214.3 148",
+      "boxes": [
+        {
+          "part": "js-folder:public/libs/picker",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 165.3,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-folder:public/libs/picker",
+      "width": 657,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 164.7,
+        "y": 134,
+        "width": 326.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 178.7,
+        "y": 148,
+        "width": 192.8,
+        "height": 28,
+        "text": "folder picker · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-mix",
+          "x": 30,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "bookings",
+          "x": 205,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "static-folder:public",
+          "text": "public",
+          "x": 325.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:public/libs",
+          "text": "libs",
+          "x": 431.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:public/libs/picker",
+          "text": "picker",
+          "x": 537.4,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M581.8 64C581.8 95 275.1 95 275.1 126L275.1 142L275.1 148",
+      "boxes": [
+        {
+          "part": "js-file:public/libs/picker/picker.js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 226.1,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-folder:resources",
+      "width": 468,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 59.6,
+        "y": 134,
+        "width": 348.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 73.6,
+        "y": 148,
+        "width": 214.4,
+        "height": 28,
+        "text": "folder resources · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-mix",
+          "x": 30,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "bookings",
+          "x": 205,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-folder:resources",
+          "text": "resources",
+          "x": 325.4,
+          "y": 30,
+          "width": 112.2,
+          "height": 34
+        }
+      ],
+      "contains": "M381.5 64C381.5 95 180.8 95 180.8 126L180.8 142L180.8 148",
+      "boxes": [
+        {
+          "part": "js-folder:resources/js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 131.8,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-folder:resources/js",
+      "width": 556,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 107.2,
+        "y": 134,
+        "width": 341.2,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 121.2,
+        "y": 148,
+        "width": 207.2,
+        "height": 28,
+        "text": "browser code js · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-mix",
+          "x": 30,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "bookings",
+          "x": 205,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-folder:resources",
+          "text": "resources",
+          "x": 325.4,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "js-folder:resources/js",
+          "text": "js",
+          "x": 453.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M489.6 64C489.6 95 224.8 95 224.8 126L224.8 142L224.8 148",
+      "boxes": [
+        {
+          "part": "js-file:resources/js/app.js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 175.8,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:resources/js/calendar.js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 175.8,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:resources/js/app.js",
+          "to": "js-file:resources/js/calendar.js",
+          "removed": false,
+          "path": "M277.8 298L277.8 345",
+          "arrow": {
+            "x": 277.8,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-app:.",
+      "width": 820,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 243.2,
+        "height": 28,
+        "text": "Laravel app bookings · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-mix",
+          "x": 270.3,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "bookings",
+          "x": 445.3,
+          "y": 30,
+          "width": 104.4,
+          "height": 34
+        }
+      ],
+      "contains": "M497.5 64C497.5 95 165.6 95 165.6 126L165.6 142L165.6 148",
+      "boxes": [
+        {
+          "part": "js-folder:resources",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:app",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "static-folder:public",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:app",
+      "width": 428,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 61.1,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 75.1,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder app · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-mix",
+          "x": 30,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "bookings",
+          "x": 205,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app",
+          "text": "app",
+          "x": 325.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M361.4 64C361.4 95 160.7 95 160.7 126L160.7 142L160.7 148",
+      "boxes": [
+        {
+          "part": "php-folder:app/Models",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 111.7,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:app/Models",
+      "width": 551,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 104.5,
+        "y": 134,
+        "width": 341.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 118.5,
+        "y": 148,
+        "width": 207.2,
+        "height": 28,
+        "text": "Eloquent models · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-mix",
+          "x": 30,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "bookings",
+          "x": 205,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app",
+          "text": "app",
+          "x": 325.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app/Models",
+          "text": "Models",
+          "x": 431.4,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M475.8 64C475.8 95 222.1 95 222.1 126L222.1 142L222.1 148",
+      "boxes": [
+        {
+          "part": "php-file:app/Models/Room.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 173.1,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "static-folder:public",
+      "width": 582,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 243.2,
+        "height": 28,
+        "text": "static folder public · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-mix",
+          "x": 98.9,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "bookings",
+          "x": 273.9,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "static-folder:public",
+          "text": "public",
+          "x": 394.3,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M438.7 64C438.7 95 165.6 95 165.6 126L165.6 142L165.6 148",
+      "boxes": [
+        {
+          "part": "js-folder:public/js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:public/libs",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    }
+  ],
+  "compared": null
+}

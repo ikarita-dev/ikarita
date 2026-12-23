@@ -31,15 +31,14 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-22 of 32 parts have no description.
+21 of 31 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
-- [Node.js program `.`](js-app/@root.md) · [`package.json`](../../package.json)
-- [JavaScript file `resources/js/app.js`](js-app/@root/resources/js/app~2ejs.md) · [`resources/js/app.js`](../../resources/js/app.js)
-- [JavaScript file `resources/js/cart.js`](js-app/@root/resources/js/cart~2ejs.md) · [`resources/js/cart.js`](../../resources/js/cart.js)
-- [folder `resources`](js-app/@root/resources.md) · [`resources/js/app.js`](../../resources/js/app.js)
-- [folder `resources/js`](js-app/@root/resources/js.md) · [`resources/js/app.js`](../../resources/js/app.js)
+- [JavaScript file `resources/js/app.js`](php-app/@root/resources/js/app~2ejs.md) · [`resources/js/app.js`](../../resources/js/app.js)
+- [JavaScript file `resources/js/cart.js`](php-app/@root/resources/js/cart~2ejs.md) · [`resources/js/cart.js`](../../resources/js/cart.js)
+- [folder `resources`](php-app/@root/resources.md) · [`resources/js/app.js`](../../resources/js/app.js)
+- [browser code `resources/js`](php-app/@root/resources/js.md) · [`resources/js/app.js`](../../resources/js/app.js)
 - [PHP file `app/Http/Controllers/Controller.php`](php-app/@root/app/+h+ttp/+c+ontrollers/+c+ontroller~2ephp.md) · [`app/Http/Controllers/Controller.php`](../../app/Http/Controllers/Controller.php)
 - [PHP file `app/Listeners/SendReceipt.php`](php-app/@root/app/+l+isteners/+s+end+r+eceipt~2ephp.md) · [`app/Listeners/SendReceipt.php`](../../app/Listeners/SendReceipt.php)
 - [PHP file `app/Models/Customer.php`](php-app/@root/app/+m+odels/+c+ustomer~2ephp.md) · [`app/Models/Customer.php`](../../app/Models/Customer.php)
@@ -60,11 +59,10 @@ The description of a part is its entry in `docs/ikarita/descriptions/`, else its
 
 ## The top of the repository
 
-The top of the repository has 2 parts and 0 relations.
+The top of the repository has 1 part and 0 relations.
 
 ```mermaid
 flowchart TB
-  js_app___Aroot("Node.js program .")
   php_app___Aroot("Laravel app shop · website")
 ```
 
@@ -72,5 +70,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [Node.js program `.`](js-app/@root.md) · No description yet. · uses 0, used by 0
 - [Laravel app `shop`](php-app/@root.md) · website · Orders and receipts for small sellers. · uses 0, used by 0

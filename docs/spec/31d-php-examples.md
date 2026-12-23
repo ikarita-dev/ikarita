@@ -98,6 +98,13 @@ and `require __DIR__ . '/../lib/db.php'`, `lib/db.php` with a class and
 beside it. Expected: `PHP website`; the solid and dashed lines; the static
 folder with `index.php` inside it.
 
+**php-laravel-mix.** An older Laravel app with Laravel Mix: a `package.json`
+with only `devDependencies`, `webpack.mix.js`, `resources/js`, a code file
+and a copied library with its own `index.html` in `public/`, and a Node.js
+program in `chat/`. Expected: one box for the app, one for the program, and
+no website for the library. **ruby-rails-vite.** A Rails app that builds
+with Vite. Expected: one box.
+
 **php-descriptions**, **php-class-names**, **php-read-in-part.** One case
 for each step of 31b (the attributes, only tags, `Class Order`, `Orders
 Model`, a licence block, `//`, `{@inheritdoc}`, two classes, no class) and

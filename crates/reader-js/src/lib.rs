@@ -27,6 +27,7 @@ mod exports;
 mod facts;
 mod framework;
 mod handlers;
+mod host;
 mod html;
 mod importmap;
 mod keep;

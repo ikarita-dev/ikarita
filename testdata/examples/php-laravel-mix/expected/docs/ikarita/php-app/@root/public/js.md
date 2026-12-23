@@ -1,16 +1,16 @@
 ---
 type: Part
-title: "folder resources"
+title: "folder public/js"
 description: "No description yet."
 x-ikarita-format: "1"
 ---
 
-[Map](../../README.md) › [Node.js program `.`](../@root.md) › folder `resources`
+[Map](../../../README.md) › [Laravel app `bookings`](../../@root.md) › [static folder `public`](../public.md) › folder `public/js`
 
-# folder `resources`
+# folder `public/js`
 
 - Kind: folder
-- Code: [`resources/js/app.js`](../../../../resources/js/app.js)
+- Code: [`public/js/menu.js`](../../../../../public/js/menu.js)
 
 ## What it does
 
@@ -38,8 +38,8 @@ This part has 1 part inside, 0 related parts outside and 0 relations.
 
 ```mermaid
 flowchart TB
-  subgraph js_app___Aroot__resources ["folder resources"]
-    js_app___Aroot__resources__js["folder js"]
+  subgraph php_app___Aroot__public__js ["folder js"]
+    php_app___Aroot__public__js__menu_T2ejs["JavaScript file menu.js"]
   end
 ```
 
@@ -47,4 +47,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [folder `resources/js`](resources/js.md) · No description yet. · uses 0, used by 0
+- [JavaScript file `public/js/menu.js`](js/menu~2ejs.md) · No description yet. · uses 0, used by 0

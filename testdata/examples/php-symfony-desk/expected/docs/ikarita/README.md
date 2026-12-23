@@ -12,8 +12,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## What the map did not look for
 
-- JavaScript and TypeScript files outside a package and a website
-  - [`api/assets/app.js`](../../api/assets/app.js)
 - PHP code in configuration files, route files and templates
 - PHP routes, views and commands
 - PHP schedules, addresses and content folders
@@ -33,10 +31,14 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-8 of 14 parts have no description.
+12 of 18 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
+- [JavaScript file `api/assets/app.js`](php-app/api/assets/app~2ejs.md) · [`api/assets/app.js`](../../api/assets/app.js)
+- [JavaScript file `api/assets/controllers/menu_controller.js`](php-app/api/assets/controllers/menu_controller~2ejs.md) · [`api/assets/controllers/menu_controller.js`](../../api/assets/controllers/menu_controller.js)
+- [browser code `api/assets`](php-app/api/assets.md) · [`api/assets/app.js`](../../api/assets/app.js)
+- [folder `api/assets/controllers`](php-app/api/assets/controllers.md) · [`api/assets/controllers/menu_controller.js`](../../api/assets/controllers/menu_controller.js)
 - [PHP file `api/src/Kernel.php`](php-app/api/src/+k+ernel~2ephp.md) · [`api/src/Kernel.php`](../../api/src/Kernel.php)
 - [PHP file `api/src/Repository/TicketRepository.php`](php-app/api/src/+r+epository/+t+icket+r+epository~2ephp.md) · [`api/src/Repository/TicketRepository.php`](../../api/src/Repository/TicketRepository.php)
 - [folder `api/src`](php-app/api/src.md) · [`api/src/Controller/TicketController.php`](../../api/src/Controller/TicketController.php)

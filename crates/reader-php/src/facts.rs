@@ -5,9 +5,9 @@ use ikarita_model::{Fact, FactName, Facts, Place, ReaderError};
 use crate::child::PhpFiles;
 use crate::entries::{self, CONTAINER, DATA, LATER, OVER_FILES, UNREADABLE, entry};
 use crate::keep::{Plan, by_folder, is_built};
-use crate::kinds::PHP_FILE;
+use crate::kinds::{PHP_APP, PHP_FILE};
 use crate::lines::lines;
-use crate::parts::parts;
+use crate::parts::{name, parts};
 use crate::paths::{folders_below, is_php};
 use crate::run::Run;
 
@@ -52,6 +52,14 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &PhpFiles) -> Result<Fact
         list.extend([CONTAINER, DATA].map(|text| entry(text, None)));
         list.extend(LATER.map(|text| entry(text, None)));
     }
+    // The App whose box takes the JavaScript of its folder (31a, D556).
+    let hosts = run
+        .apps
+        .list
+        .iter()
+        .filter(|app| app.source.is_framework() || app.index.is_some())
+        .map(|app| name(&PHP_APP, &app.folder))
+        .collect::<Result<Vec<_>, _>>()?;
     let own_files: BTreeSet<&String> = parts.iter().flat_map(|part| &part.own_files).collect();
     let not_owned = repo
         .iter()
@@ -60,6 +68,7 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &PhpFiles) -> Result<Fact
         .collect();
     let mut facts = Facts {
         parts,
+        hosts,
         uses: lines.uses,
         not_owned,
         not_looked_for: list,

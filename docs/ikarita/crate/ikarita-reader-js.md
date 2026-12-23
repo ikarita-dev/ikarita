@@ -59,7 +59,7 @@ flowchart TB
 
 ## Inside
 
-This part has 43 parts inside, 2 related parts outside and 187 relations.
+This part has 44 parts inside, 2 related parts outside and 191 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -72,31 +72,32 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
+- [module `ikarita-reader-js::alias`](ikarita-reader-js/alias.md) · The fixed aliases of frameworks (25a, "The aliases of frameworks"; D381). · uses 5, used by 1
 - [module `ikarita-reader-js::calls`](ikarita-reader-js/calls.md) · The address facts and the path calls of the kept files (22a, 22c): one fact for each file, host and `request` (or variable), and one for each file and path, with the lowest line; the path calls only in an App with the output `website`. · uses 7, used by 1
 - [module `ikarita-reader-js::loose`](ikarita-reader-js/loose.md) · The loose code files and the files of the Apps that no part owns (19a, 19b). · uses 7, used by 1
 - [module `ikarita-reader-js::packages`](ikarita-reader-js/packages.md) · The packages of the catalog that the Apps declare and the files import, and the environment variables that the files read (21a): the facts that the core joins with the catalog. · uses 12, used by 1
+- [module `ikarita-reader-js::parts`](ikarita-reader-js/parts.md) · The parts of the reader (19a, "The Apps"; 19b, "Folders and files", "Descriptions"): one App, its folders between the App folder and a kept code file, and each kept code file. · uses 12, used by 2
 - [module `ikarita-reader-js::reads`](ikarita-reader-js/reads.md) · The paths that the kept files read, from the root of the repository (28a, "How a reader finds a content folder"): the core finds the folder of each one. · uses 10, used by 1
+- [module `ikarita-reader-js::run`](ikarita-reader-js/run.md) · One run of the reader before its facts: the Apps, the parse of their code files, the imports between the files and the files that each App keeps. · uses 9, used by 6
 - [module `ikarita-reader-js::stays_out`](ikarita-reader-js/stays_out.md) · What the map says about the parts of component files that the reader does not read (25b, "What stays out"; D385). · uses 7, used by 1
 
 ### Row 3
 
-- [module `ikarita-reader-js::alias`](ikarita-reader-js/alias.md) · The fixed aliases of frameworks (25a, "The aliases of frameworks"; D381). · uses 5, used by 1
+- [module `ikarita-reader-js::apps`](ikarita-reader-js/apps.md) · The Apps (19a, "The Apps"; D221): packages, Worker projects with no `package.json`, plain websites and programs with no `package.json`, in four steps. · uses 5, used by 15
 - [module `ikarita-reader-js::entry`](ikarita-reader-js/entry.md) · The entry files of an App (19b, "An import brings a file back" and "Descriptions"): the files that run it, which are always kept, and the first of them that gives the description of the App. · uses 3, used by 1
 - [module `ikarita-reader-js::keep`](ikarita-reader-js/keep.md) · Which code files an App keeps (19b, "What is left out", "An import brings a file back", "One-time helpers"; D223): the reasons by the path and by the text, the files that an import of kept code brings back, and the one-time helpers that only a script reaches. · uses 6, used by 1
-- [module `ikarita-reader-js::parts`](ikarita-reader-js/parts.md) · The parts of the reader (19a, "The Apps"; 19b, "Folders and files", "Descriptions"): one App, its folders between the App folder and a kept code file, and each kept code file. · uses 12, used by 2
-- [module `ikarita-reader-js::run`](ikarita-reader-js/run.md) · One run of the reader before its facts: the Apps, the parse of their code files, the imports between the files and the files that each App keeps. · uses 9, used by 6
 - [module `ikarita-reader-js::word`](ikarita-reader-js/word.md) · The word, the outputs and the tags of an App (19a, "The word, the outputs and the tags"; D227): only from `package.json`, the Wrangler files and the names of files. · uses 6, used by 3
 
 ### Row 4
 
-- [module `ikarita-reader-js::apps`](ikarita-reader-js/apps.md) · The Apps (19a, "The Apps"; D221): packages, Worker projects with no `package.json`, plain websites and programs with no `package.json`, in four steps. · uses 4, used by 15
-- [module `ikarita-reader-js::browser`](ikarita-reader-js/browser.md) · The browser code of an App of another reader (27a, "One box for a Rails app"; D423). · uses 4, used by 4
+- [module `ikarita-reader-js::browser`](ikarita-reader-js/browser.md) · The browser code of an App of another reader (27a, "One box for a Rails app"; D423). · uses 5, used by 4
+- [module `ikarita-reader-js::host`](ikarita-reader-js/host.md) · Finds the Rails or PHP app whose box takes the JavaScript of its folder, and says which folders belong to that app. · uses 2, used by 2
 - [module `ikarita-reader-js::nuxt`](ikarita-reader-js/nuxt.md) · The source folder of a Nuxt app (25b, "The source folder"; D384). · uses 2, used by 2
 
 ### Row 5
 
 - [module `ikarita-reader-js::framework`](ikarita-reader-js/framework.md) · The pages and the routes of frameworks (22c, "The pages and routes of frameworks"): Next.js (the app router and the pages router), Astro, SvelteKit and Nuxt (25b, D384) list their pages and route handlers by the names of their files, with the route path as label (D312, D313). · uses 5, used by 1
-- [module `ikarita-reader-js::scan`](ikarita-reader-js/scan.md) · What the reader takes from the list of files before a parse (19a): the files and folders of the tree, each `package.json`, the folders of a crate or a Go module, the Wrangler files and the scripts that each HTML file loads. · uses 8, used by 17
+- [module `ikarita-reader-js::scan`](ikarita-reader-js/scan.md) · What the reader takes from the list of files before a parse (19a): the files and folders of the tree, each `package.json`, the folders of a crate or a Go module, the Wrangler files and the scripts that each HTML file loads. · uses 8, used by 18
 - [module `ikarita-reader-js::vercel`](ikarita-reader-js/vercel.md) · The crons of `vercel.json` (21c, "The crons of `vercel.json`"): one job for each distinct route of a file, with its schedules, and the relation `runs` from the job to the App of the folder of the file. · uses 8, used by 2
 
 ### Row 6
@@ -132,5 +133,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 9
 
-- [module `ikarita-reader-js::paths`](ikarita-reader-js/paths.md) · The paths of the repository (19a, "Rules for the whole reader"): the folder and the name of a path, a path from a folder, and the kinds of files by their extension. · uses 0, used by 25
+- [module `ikarita-reader-js::paths`](ikarita-reader-js/paths.md) · The paths of the repository (19a, "Rules for the whole reader"): the folder and the name of a path, a path from a folder, and the kinds of files by their extension. · uses 0, used by 26
 - [module `ikarita-reader-js::stack`](ikarita-reader-js/stack.md) · The size of the stack on which the reader parses (19a): tree-sitter parses with a stack of its own, and the reader walks a tree with a cursor, not by recursion; the large stack is a margin for the code of the libraries. · uses 0, used by 1

@@ -29,14 +29,14 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-js::apps`](apps.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/apps.rs:8`](../../../../crates/reader-js/src/apps.rs#L8)
+- [module `ikarita-reader-js::apps`](apps.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/apps.rs:9`](../../../../crates/reader-js/src/apps.rs#L9)
 - [module `ikarita-reader-js::framework`](framework.md) · approximate · path in the code · [`crates/reader-js/src/framework.rs:123`](../../../../crates/reader-js/src/framework.rs#L123)
 - [module `ikarita-reader-js::keep`](keep.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/keep.rs:12`](../../../../crates/reader-js/src/keep.rs#L12)
 - [module `ikarita-reader-js::loose`](loose.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/loose.rs:10`](../../../../crates/reader-js/src/loose.rs#L10)
-- [module `ikarita-reader-js::parts`](parts.md) · approximate · path in the code · [`crates/reader-js/src/parts.rs:279`](../../../../crates/reader-js/src/parts.rs#L279)
+- [module `ikarita-reader-js::parts`](parts.md) · approximate · path in the code · [`crates/reader-js/src/parts.rs:276`](../../../../crates/reader-js/src/parts.rs#L276)
 - [module `ikarita-reader-js::reads`](reads.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/reads.rs:11`](../../../../crates/reader-js/src/reads.rs#L11)
 
-Indirect: 15 more parts, through the parts above.
+Indirect: 16 more parts, through the parts above.
 
 ## Neighbours
 

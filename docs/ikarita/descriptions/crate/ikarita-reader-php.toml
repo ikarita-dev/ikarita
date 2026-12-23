@@ -59,16 +59,16 @@ code = "sha256:fe5fd4e29dca4bc2"
 ["module:ikarita-reader-php::facts"]
 text = "Puts together what the PHP reader gives to the map: the parts, the files that no part owns, and what the map did not look for."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T00:48:14+09:00
-commit = "c9f513f818614a3760b5bc8c7725e253091f7f63"
-code = "sha256:49c39b0a0e291fed"
+at = 2026-12-24T01:13:40+09:00
+commit = "131ce34ed6162433aa70c1027e2017ac4406e933"
+code = "sha256:f35662fa55d25354"
 
 ["module:ikarita-reader-php::frameworks"]
 text = "The known folders of Laravel, Symfony and CakePHP with the word that a developer of the framework uses."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T00:39:24+09:00
-commit = "f1bf27a492110c599ed6bf427e1c420b7b2d0c4b"
-code = "sha256:3fd44ba6aa46fcbf"
+at = 2026-12-24T01:13:38+09:00
+commit = "131ce34ed6162433aa70c1027e2017ac4406e933"
+code = "sha256:646590a06ded46c5"
 
 ["module:ikarita-reader-php::index"]
 text = "Finds the file of a PHP class or function by its name, in the order in which Composer looks."

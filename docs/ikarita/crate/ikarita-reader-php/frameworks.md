@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > The known folders of Laravel, Symfony and CakePHP with the word that a developer of the framework uses.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit f1bf27a.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 131ce34.
 
 ## Entry points and pages
 

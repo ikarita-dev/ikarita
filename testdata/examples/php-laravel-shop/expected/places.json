@@ -2,106 +2,42 @@
   "now": [
     {
       "open": null,
-      "width": 582,
+      "width": 394,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 522,
+        "width": 334,
         "height": 192,
         "heightNow": 192
       },
       "head": {
         "x": 44,
         "y": 148,
-        "width": 207.2,
+        "width": 200,
         "height": 28,
-        "text": "php-laravel-shop · 2 parts"
+        "text": "php-laravel-shop · 1 part"
       },
       "path": [
         {
           "name": null,
           "text": "php-laravel-shop",
-          "x": 216.6,
+          "x": 122.6,
           "y": 30,
           "width": 148.8,
           "height": 34
         }
       ],
-      "contains": "M291 64C291 95 147.6 95 147.6 126L147.6 142L147.6 148",
+      "contains": "M197 64C197 95 144 95 144 126L144 142L144 148",
       "boxes": [
-        {
-          "part": "js-app:.",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 70,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        },
         {
           "part": "php-app:.",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 308,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        }
-      ],
-      "lines": []
-    },
-    {
-      "open": "js-app:.",
-      "width": 416,
-      "height": 328,
-      "rowCount": 3,
-      "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 355.6,
-        "height": 192,
-        "heightNow": 192
-      },
-      "head": {
-        "x": 44,
-        "y": 148,
-        "width": 221.6,
-        "height": 28,
-        "text": "Node.js program . · 1 inside"
-      },
-      "path": [
-        {
-          "name": null,
-          "text": "php-laravel-shop",
-          "x": 80.4,
-          "y": 30,
-          "width": 148.8,
-          "height": 34
-        },
-        {
-          "name": "js-app:.",
-          "text": ".",
-          "x": 263.2,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        }
-      ],
-      "contains": "M299.2 64C299.2 95 154.8 95 154.8 126L154.8 142L154.8 148",
-      "boxes": [
-        {
-          "part": "js-folder:resources",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 105.8,
+          "x": 95,
           "y": 202,
           "width": 204,
           "height": 96
@@ -138,8 +74,8 @@
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": ".",
+          "name": "php-app:.",
+          "text": "shop",
           "x": 212.8,
           "y": 30,
           "width": 72,
@@ -176,18 +112,18 @@
       "height": 478,
       "rowCount": 4,
       "frame": {
-        "x": 125.5,
+        "x": 103.9,
         "y": 134,
-        "width": 298,
+        "width": 341.2,
         "height": 342,
         "heightNow": 342
       },
       "head": {
-        "x": 139.5,
+        "x": 117.9,
         "y": 148,
-        "width": 164,
+        "width": 207.2,
         "height": 28,
-        "text": "folder js · 2 inside"
+        "text": "browser code js · 2 inside"
       },
       "path": [
         {
@@ -199,8 +135,8 @@
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": ".",
+          "name": "php-app:.",
+          "text": "shop",
           "x": 212.8,
           "y": 30,
           "width": 72,
@@ -264,13 +200,13 @@
     },
     {
       "open": "php-app:.",
-      "width": 582,
+      "width": 820,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 522,
+        "width": 760,
         "height": 192,
         "heightNow": 192
       },
@@ -279,13 +215,13 @@
         "y": 148,
         "width": 214.4,
         "height": 28,
-        "text": "Laravel app shop · 2 inside"
+        "text": "Laravel app shop · 3 inside"
       },
       "path": [
         {
           "name": null,
           "text": "php-laravel-shop",
-          "x": 163,
+          "x": 282,
           "y": 30,
           "width": 148.8,
           "height": 34
@@ -293,16 +229,16 @@
         {
           "name": "php-app:.",
           "text": "shop",
-          "x": 345.8,
+          "x": 464.8,
           "y": 30,
           "width": 73.2,
           "height": 34
         }
       ],
-      "contains": "M382.4 64C382.4 95 151.2 95 151.2 126L151.2 142L151.2 148",
+      "contains": "M501.4 64C501.4 95 151.2 95 151.2 126L151.2 142L151.2 148",
       "boxes": [
         {
-          "part": "php-folder:app",
+          "part": "js-folder:resources",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -313,12 +249,23 @@
           "height": 96
         },
         {
-          "part": "static-folder:public",
+          "part": "php-folder:app",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
           "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "static-folder:public",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
           "y": 202,
           "width": 204,
           "height": 96

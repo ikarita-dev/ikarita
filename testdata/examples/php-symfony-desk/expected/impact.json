@@ -10,8 +10,108 @@
     ]
   },
   {
+    "open": "js-folder:api/assets",
+    "selected": [
+      {
+        "part": "js-file:api/assets/app.js",
+        "boxes": [
+          {
+            "part": "js-folder:api/assets/controllers",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:api/assets/app.js",
+            "to": "js-folder:api/assets/controllers",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:api/assets",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:api/assets/controllers",
+        "boxes": [
+          {
+            "part": "js-file:api/assets/app.js",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:api/assets/app.js",
+            "to": "js-folder:api/assets/controllers",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:api/assets/controllers",
+    "selected": [
+      {
+        "part": "js-file:api/assets/app.js",
+        "boxes": [
+          {
+            "part": "js-file:api/assets/controllers/menu_controller.js",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:api/assets/app.js",
+            "to": "js-file:api/assets/controllers/menu_controller.js",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:api/assets/controllers/menu_controller.js",
+        "boxes": [
+          {
+            "part": "js-file:api/assets/app.js",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:api/assets/app.js",
+            "to": "js-file:api/assets/controllers/menu_controller.js",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:api/assets/controllers",
+        "boxes": [
+          {
+            "part": "js-file:api/assets/app.js",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:api/assets/app.js",
+            "to": "js-file:api/assets/controllers/menu_controller.js",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "open": "php-app:api",
     "selected": [
+      {
+        "part": "js-folder:api/assets",
+        "boxes": [],
+        "lines": []
+      },
       {
         "part": "php-app:api",
         "boxes": [],

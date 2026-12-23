@@ -2,6 +2,94 @@
   "format": 8,
   "parts": [
     {
+      "name": "js-file:api/assets/app.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "app.js",
+      "parent": "js-folder:api/assets",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/assets/app.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "api/assets/app.js"
+      ]
+    },
+    {
+      "name": "js-file:api/assets/controllers/menu_controller.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "menu_controller.js",
+      "parent": "js-folder:api/assets/controllers",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/assets/controllers/menu_controller.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "api/assets/controllers/menu_controller.js"
+      ]
+    },
+    {
+      "name": "js-folder:api/assets",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "browser code",
+      "label": "assets",
+      "parent": "php-app:api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/assets/app.js",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:api/assets/controllers",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "controllers",
+      "parent": "js-folder:api/assets",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/assets/controllers/menu_controller.js",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
       "name": "php-app:api",
       "kind": "php-app",
       "role": "app",
@@ -39,8 +127,6 @@
       },
       "span": null,
       "files": [
-        "api/assets/app.js",
-        "api/assets/controllers/menu_controller.js",
         "api/bin/console",
         "api/composer.json",
         "api/config/bundles.php",
@@ -400,6 +486,21 @@
   ],
   "relations": [
     {
+      "from": "js-file:api/assets/app.js",
+      "to": "js-file:api/assets/controllers/menu_controller.js",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "api/assets/app.js",
+            "line": 1
+          },
+          "name": null
+        }
+      ]
+    },
+    {
       "from": "php-file:api/src/Controller/TicketController.php",
       "to": "php-file:api/src/Message/CloseTicket.php",
       "exact": true,
@@ -506,13 +607,6 @@
     }
   ],
   "notLookedFor": [
-    {
-      "text": "JavaScript and TypeScript files outside a package and a website",
-      "place": {
-        "path": "api/assets/app.js",
-        "line": null
-      }
-    },
     {
       "text": "PHP code in configuration files, route files and templates",
       "place": null

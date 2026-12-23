@@ -3,27 +3,7 @@
     "open": null,
     "selected": [
       {
-        "part": "js-app:.",
-        "boxes": [],
-        "lines": []
-      },
-      {
         "part": "php-app:.",
-        "boxes": [],
-        "lines": []
-      }
-    ]
-  },
-  {
-    "open": "js-app:.",
-    "selected": [
-      {
-        "part": "js-app:.",
-        "boxes": [],
-        "lines": []
-      },
-      {
-        "part": "js-folder:resources",
         "boxes": [],
         "lines": []
       }
@@ -89,6 +69,11 @@
   {
     "open": "php-app:.",
     "selected": [
+      {
+        "part": "js-folder:resources",
+        "boxes": [],
+        "lines": []
+      },
       {
         "part": "php-app:.",
         "boxes": [],

@@ -31,12 +31,13 @@ None.
 ## Used by
 
 - [module `ikarita-reader-js::alias`](alias.md) · approximate · `use` line · [`crates/reader-js/src/alias.rs:9`](../../../../crates/reader-js/src/alias.rs#L9)
-- [module `ikarita-reader-js::apps`](apps.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/apps.rs:10`](../../../../crates/reader-js/src/apps.rs#L10)
-- [module `ikarita-reader-js::browser`](browser.md) · approximate · `use` line · [`crates/reader-js/src/browser.rs:17`](../../../../crates/reader-js/src/browser.rs#L17)
+- [module `ikarita-reader-js::apps`](apps.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/apps.rs:11`](../../../../crates/reader-js/src/apps.rs#L11)
+- [module `ikarita-reader-js::browser`](browser.md) · approximate · `use` line · [`crates/reader-js/src/browser.rs:25`](../../../../crates/reader-js/src/browser.rs#L25)
 - [module `ikarita-reader-js::component`](component.md) · approximate · path in the code · [`crates/reader-js/src/component.rs:28`](../../../../crates/reader-js/src/component.rs#L28)
 - [module `ikarita-reader-js::entry`](entry.md) · approximate · `use` line · [`crates/reader-js/src/entry.rs:6`](../../../../crates/reader-js/src/entry.rs#L6)
 - [module `ikarita-reader-js::facts`](facts.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/facts.rs:20`](../../../../crates/reader-js/src/facts.rs#L20)
 - [module `ikarita-reader-js::framework`](framework.md) · approximate · `use` line · [`crates/reader-js/src/framework.rs:12`](../../../../crates/reader-js/src/framework.rs#L12)
+- [module `ikarita-reader-js::host`](host.md) · approximate · `use` line · [`crates/reader-js/src/host.rs:1`](../../../../crates/reader-js/src/host.rs#L1)
 - [module `ikarita-reader-js::importmap`](importmap.md) · approximate · `use` line · [`crates/reader-js/src/importmap.rs:9`](../../../../crates/reader-js/src/importmap.rs#L9)
 - [module `ikarita-reader-js::keep`](keep.md) · approximate · `use` line · [`crates/reader-js/src/keep.rs:13`](../../../../crates/reader-js/src/keep.rs#L13)
 - [module `ikarita-reader-js::leave`](leave.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/leave.rs:7`](../../../../crates/reader-js/src/leave.rs#L7)

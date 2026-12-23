@@ -34,15 +34,16 @@ None.
 - [module `ikarita-reader-js::vercel`](vercel.md) · approximate · path in the code · [`crates/reader-js/src/scan.rs:38`](../../../../crates/reader-js/src/scan.rs#L38)
 - [module `ikarita-reader-js::workers`](workers.md) · approximate · `use` line · [`crates/reader-js/src/scan.rs:13`](../../../../crates/reader-js/src/scan.rs#L13)
 
-Indirect: 12 more parts, through the parts above.
+Indirect: 13 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-js::alias`](alias.md) · approximate · `use` line · [`crates/reader-js/src/alias.rs:10`](../../../../crates/reader-js/src/alias.rs#L10)
-- [module `ikarita-reader-js::apps`](apps.md) · approximate · `use` line · [`crates/reader-js/src/apps.rs:12`](../../../../crates/reader-js/src/apps.rs#L12)
-- [module `ikarita-reader-js::browser`](browser.md) · approximate · `use` line · [`crates/reader-js/src/browser.rs:18`](../../../../crates/reader-js/src/browser.rs#L18)
+- [module `ikarita-reader-js::apps`](apps.md) · approximate · `use` line · [`crates/reader-js/src/apps.rs:13`](../../../../crates/reader-js/src/apps.rs#L13)
+- [module `ikarita-reader-js::browser`](browser.md) · approximate · `use` line · [`crates/reader-js/src/browser.rs:26`](../../../../crates/reader-js/src/browser.rs#L26)
 - [module `ikarita-reader-js::calls`](calls.md) · approximate · `use` line · [`crates/reader-js/src/calls.rs:17`](../../../../crates/reader-js/src/calls.rs#L17)
 - [module `ikarita-reader-js::facts`](facts.md) · approximate · `use` line · [`crates/reader-js/src/facts.rs:23`](../../../../crates/reader-js/src/facts.rs#L23)
+- [module `ikarita-reader-js::host`](host.md) · approximate · `use` line · [`crates/reader-js/src/host.rs:2`](../../../../crates/reader-js/src/host.rs#L2)
 - [module `ikarita-reader-js::keep`](keep.md) · approximate · `use` line · [`crates/reader-js/src/keep.rs:14`](../../../../crates/reader-js/src/keep.rs#L14)
 - [module `ikarita-reader-js::loose`](loose.md) · approximate · `use` line · [`crates/reader-js/src/loose.rs:13`](../../../../crates/reader-js/src/loose.rs#L13)
 - [module `ikarita-reader-js::nuxt`](nuxt.md) · approximate · `use` line · [`crates/reader-js/src/nuxt.rs:7`](../../../../crates/reader-js/src/nuxt.rs#L7)

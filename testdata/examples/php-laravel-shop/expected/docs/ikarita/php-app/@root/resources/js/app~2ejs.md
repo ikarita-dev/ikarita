@@ -5,7 +5,7 @@ description: "No description yet."
 x-ikarita-format: "1"
 ---
 
-[Map](../../../../README.md) › [Node.js program `.`](../../../@root.md) › [folder `resources`](../../resources.md) › [folder `resources/js`](../js.md) › JavaScript file `resources/js/app.js`
+[Map](../../../../README.md) › [Laravel app `shop`](../../../@root.md) › [folder `resources`](../../resources.md) › [browser code `resources/js`](../js.md) › JavaScript file `resources/js/app.js`
 
 # JavaScript file `resources/js/app.js`
 
@@ -32,8 +32,8 @@ None.
 
 ```mermaid
 flowchart TB
-  js_app___Aroot__resources__js__app_T2ejs["JavaScript file app.js"]:::this
-  js_app___Aroot__resources__js__cart_T2ejs["JavaScript file cart.js"]
-  js_app___Aroot__resources__js__app_T2ejs --> js_app___Aroot__resources__js__cart_T2ejs
+  php_app___Aroot__resources__js__app_T2ejs["JavaScript file app.js"]:::this
+  php_app___Aroot__resources__js__cart_T2ejs["JavaScript file cart.js"]
+  php_app___Aroot__resources__js__app_T2ejs --> php_app___Aroot__resources__js__cart_T2ejs
   classDef this stroke-width:3px
 ```

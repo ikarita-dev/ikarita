@@ -38,11 +38,12 @@ None.
 
 ## Inside
 
-This part has 1 part inside, 0 related parts outside and 0 relations.
+This part has 2 parts inside, 0 related parts outside and 0 relations.
 
 ```mermaid
 flowchart TB
   subgraph php_app__api ["Symfony app api · website"]
+    php_app__api__assets["browser code assets"]
     php_app__api__src["folder src"]
   end
 ```
@@ -51,4 +52,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
+- [browser code `api/assets`](api/assets.md) · No description yet. · uses 0, used by 0
 - [folder `api/src`](api/src.md) · No description yet. · uses 0, used by 0
