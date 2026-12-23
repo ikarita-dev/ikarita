@@ -27,9 +27,7 @@ pub(crate) fn lines_by_open(levels: &[Level]) -> LinesByOpen {
         .collect()
 }
 
-/// The data stores of the two maps, by stable name. A content folder is
-/// none: the code only reads it, so a change of the code does not touch it
-/// (28a, D546).
+/// The data stores of the two maps, by stable name.
 pub(crate) struct Stores<'a>(HashSet<&'a StableName>);
 
 impl<'a> Stores<'a> {
@@ -38,7 +36,7 @@ impl<'a> Stores<'a> {
             now.parts
                 .iter()
                 .chain(&before.parts)
-                .filter(|part| part.role == Role::Data && !part.is_folder_part())
+                .filter(|part| part.role == Role::Data)
                 .map(|part| &part.name)
                 .collect(),
         )

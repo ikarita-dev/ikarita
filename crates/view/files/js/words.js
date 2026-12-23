@@ -106,8 +106,7 @@ function isCode(part) {
   return part.role === 'app' || part.role === 'inside';
 }
 
-// A content folder or a static folder: its facts take the place of a
-// description (28a, D503).
+// A folder of files: its facts take the place of a description (D503).
 function hasFiles(part) {
   return part.facts.some((fact) => fact.name === 'files');
 }
@@ -137,7 +136,7 @@ function storeFacts(part) {
 }
 
 // How a line was found (12e): each word of `found` of `direct` (14a, or
-// null) once, then the parts inside; `reads`: the folders that these read.
+// null) once, then the parts inside, with what these read.
 function foundWords(line, direct, reads = []) {
   const words = [];
   for (const item of [...(direct ? direct.found : []), ...reads]) {

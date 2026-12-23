@@ -14,9 +14,9 @@ function showFacts(node, level, buttons, notRead, parts) {
   }
   let earth = null;
   // The same count as the head and as `N parts`: each box of the frame,
-  // a folder and a data store too (D269), but no folder of files (D503).
+  // a folder and a data store too (D269), not a folder of files (D503).
   if (facts.noDescription > 0) {
-    const folders = level.data.parts.filter((name) => parts.has(name) && hasFiles(parts.get(name))).length;
+    const folders = level.data.parts.filter((name) => hasFiles(parts.get(name))).length;
     earth = `${facts.noDescription} of ${plural(facts.parts - folders, 'part', 'parts')} ${facts.noDescription === 1 ? 'has' : 'have'} no description in the code`;
   }
   // The languages that no reader reads, on the first picture (D209).

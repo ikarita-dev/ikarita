@@ -4,7 +4,7 @@
 
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
-use ikarita_model::{Description, Fact, FactName, Part, StableName};
+use ikarita_model::{Description, Part, StableName};
 
 use super::{ItemChange, NewOrRemoved, PartChange, PartChangeKind};
 use crate::build::CoreMap;
@@ -137,15 +137,6 @@ fn changed_files(old: Option<&PartContent>, new: Option<&PartContent>) -> Vec<St
     paths.into_iter().cloned().collect()
 }
 
-/// The facts of a part that 07c compares. `shown-at` comes from the
-/// relations of other parts: a new page does not change the folder (D545).
-fn own_facts(part: &Part) -> Vec<&Fact> {
-    part.facts
-        .iter()
-        .filter(|fact| fact.name != FactName::ShownAt)
-        .collect()
-}
-
 /// The texts of a description that 07c compares.
 fn texts(description: Option<&Description>) -> (Option<&str>, Option<&str>) {
     description.map_or((None, None), |description| {
@@ -169,7 +160,7 @@ fn same_fields(old: &Part, new: &Part) -> bool {
         && old.label == new.label
         && old.outputs == new.outputs
         && old.tags == new.tags
-        && own_facts(old) == own_facts(new)
+        && old.facts == new.facts
         && texts(old.description.as_ref()) == texts(new.description.as_ref())
         && points(old) == points(new)
         && pages(old) == pages(new)
