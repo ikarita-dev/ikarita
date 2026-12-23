@@ -30,17 +30,17 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, and 23 relations of parts inside · [`Cargo.toml:65`](../../../Cargo.toml#L65)
-- [crate `ikarita-exec`](ikarita-exec.md) · exact · Cargo dependency, path in the code, and 8 relations of parts inside · [`Cargo.toml:66`](../../../Cargo.toml#L66)
-- [crate `ikarita-git`](ikarita-git.md) · exact · Cargo dependency, and 18 relations of parts inside · [`Cargo.toml:67`](../../../Cargo.toml#L67)
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 71 relations of parts inside · [`Cargo.toml:59`](../../../Cargo.toml#L59)
-- [crate `ikarita-reader-go`](ikarita-reader-go.md) · exact · Cargo dependency, and 1 relation of a part inside · [`Cargo.toml:61`](../../../Cargo.toml#L61)
-- [crate `ikarita-reader-js`](ikarita-reader-js.md) · exact · Cargo dependency, and 6 relations of parts inside · [`Cargo.toml:63`](../../../Cargo.toml#L63)
-- [crate `ikarita-reader-ruby`](ikarita-reader-ruby.md) · exact · Cargo dependency, and 1 relation of a part inside · [`Cargo.toml:64`](../../../Cargo.toml#L64)
-- [crate `ikarita-reader-rust`](ikarita-reader-rust.md) · exact · Cargo dependency · [`Cargo.toml:60`](../../../Cargo.toml#L60)
-- [crate `ikarita-reader-wrangler`](ikarita-reader-wrangler.md) · exact · Cargo dependency · [`Cargo.toml:62`](../../../Cargo.toml#L62)
-- [crate `ikarita-share`](ikarita-share.md) · exact · Cargo dependency, and 11 relations of parts inside · [`Cargo.toml:70`](../../../Cargo.toml#L70)
-- [crate `ikarita-view`](ikarita-view.md) · exact · Cargo dependency, and 4 relations of parts inside · [`Cargo.toml:68`](../../../Cargo.toml#L68)
+- [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, and 23 relations of parts inside · [`Cargo.toml:81`](../../../Cargo.toml#L81)
+- [crate `ikarita-exec`](ikarita-exec.md) · exact · Cargo dependency, path in the code, and 8 relations of parts inside · [`Cargo.toml:82`](../../../Cargo.toml#L82)
+- [crate `ikarita-git`](ikarita-git.md) · exact · Cargo dependency, and 18 relations of parts inside · [`Cargo.toml:83`](../../../Cargo.toml#L83)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 71 relations of parts inside · [`Cargo.toml:75`](../../../Cargo.toml#L75)
+- [crate `ikarita-reader-go`](ikarita-reader-go.md) · exact · Cargo dependency, and 1 relation of a part inside · [`Cargo.toml:77`](../../../Cargo.toml#L77)
+- [crate `ikarita-reader-js`](ikarita-reader-js.md) · exact · Cargo dependency, and 6 relations of parts inside · [`Cargo.toml:79`](../../../Cargo.toml#L79)
+- [crate `ikarita-reader-ruby`](ikarita-reader-ruby.md) · exact · Cargo dependency, and 1 relation of a part inside · [`Cargo.toml:80`](../../../Cargo.toml#L80)
+- [crate `ikarita-reader-rust`](ikarita-reader-rust.md) · exact · Cargo dependency · [`Cargo.toml:76`](../../../Cargo.toml#L76)
+- [crate `ikarita-reader-wrangler`](ikarita-reader-wrangler.md) · exact · Cargo dependency · [`Cargo.toml:78`](../../../Cargo.toml#L78)
+- [crate `ikarita-share`](ikarita-share.md) · exact · Cargo dependency, and 11 relations of parts inside · [`Cargo.toml:86`](../../../Cargo.toml#L86)
+- [crate `ikarita-view`](ikarita-view.md) · exact · Cargo dependency, and 4 relations of parts inside · [`Cargo.toml:84`](../../../Cargo.toml#L84)
 
 Indirect: 1 more part, through the parts above.
 

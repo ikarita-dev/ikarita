@@ -4,7 +4,7 @@ title: "ikarita spec 30a — the smooth start: the install script, cargo binstal
 description: "How a person or a coding agent goes from nothing to a map with no Rust toolchain and no guess: the order of the ways to install, the install script at https://ikarita.dev/install.sh (its choices, its checks, its messages and its variables), the metadata of cargo binstall, the page https://ikarita.dev/llms.txt for agents, the section of the skill that says how to show the map to a person, the prompt for an agent on the site, the platforms covered and not covered, and the tests."
 tags: [ikarita, spec, install, site, skill]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T16:05:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T16:12:00+09:00" }
 ---
 
 This file specifies the smooth start: a person, or a coding agent for a
@@ -182,13 +182,23 @@ pkg-url = "{ repo }/releases/download/v{ version }/{ name }-{ version }-{ target
 pkg-fmt = "tgz"
 bin-dir = "{ bin }{ binary-ext }"
 disabled-strategies = ["quick-install"]
+
+[package.metadata.binstall.overrides.x86_64-unknown-linux-gnu]
+pkg-url = "{ repo }/releases/download/v{ version }/{ name }-{ version }-x86_64-unknown-linux-musl{ archive-suffix }"
+
+[package.metadata.binstall.overrides.aarch64-unknown-linux-gnu]
+pkg-url = "{ repo }/releases/download/v{ version }/{ name }-{ version }-aarch64-unknown-linux-musl{ archive-suffix }"
 ```
 
 - The binary is at the top level of the archive, so `bin-dir` is the
   name of the binary.
-- On a Linux with glibc, cargo-binstall first asks for the target
-  `x86_64-unknown-linux-gnu` (or `aarch64-…`), which has no archive, and
-  then takes the `musl` target.
+- A Linux with glibc (the targets `x86_64-unknown-linux-gnu` and
+  `aarch64-unknown-linux-gnu`) gets the static `musl` archive by the two
+  overrides; it does not depend on a fallback of cargo-binstall.
+- Tested with cargo-binstall 1.31.0, `--manifest-path` on this checkout
+  and the archives of `0.1.0-alpha.16`: each of the four targets and the
+  two `gnu` targets downloads the right archive at the first address, and
+  the binary runs.
 - `quick-install` is off: it takes binaries that a third party built.
   When no archive fits, cargo-binstall falls back to a build from source,
   as `cargo install`.
