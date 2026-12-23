@@ -49,18 +49,21 @@ test('/install.sh and /llms.txt are text, with the version of the site', async (
   expect(llms).toContain('share --days 7 --json');
 });
 
-// The prompt for an agent (D538): the same text on the home page and in
-// the guide, which names the page for agents and forbids `map`.
+// The prompt for an agent (D538, D551): the same text on the home page and
+// in the guide, shown as it is copied. It names the page for agents and the
+// two commands to run, and says why not to run `map`.
 test('the prompt for an agent is the same on the home page and in the guide', async ({ page }) => {
   const prompts = [];
   for (const path of ['/', '/guide/use-it-with-your-agent']) {
     await page.goto(at(path));
     await expect(page.locator('.agent-ask'), path).toHaveCount(1);
     prompts.push(await page.locator('.agent-ask .copy').getAttribute('data-copy'));
+    await expect(page.locator('.agent-ask code'), path).toHaveText(prompts.at(-1));
   }
   expect(prompts[0]).toBe(prompts[1]);
   expect(prompts[0]).toMatch(/^Read https:\/\/[a-z]+\.dev\/llms\.txt\. /);
-  expect(prompts[0]).toMatch(/Do not run `[a-z]+ map` and do not change the repositories\.$/);
+  expect(prompts[0]).toMatch(/run `[a-z]+ open` to show me the map, and `[a-z]+ share` to give me a link I can copy\./);
+  expect(prompts[0]).toMatch(/Do not run `[a-z]+ map`: it writes the map into the repository\.$/);
   await expect(page.locator('#prompt')).toBeVisible();
 });
 
