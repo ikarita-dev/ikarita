@@ -7,6 +7,7 @@ mod build;
 mod calls;
 mod change;
 mod check;
+mod code_text;
 mod content;
 mod describe;
 mod entries;
@@ -41,9 +42,10 @@ pub use change::{
     BoxMark, Change, Counts, FolderChange, ItemChange, LevelChange, LineChange, Mark, NewOrRemoved,
     PartChange, PartChangeKind, change, page_change,
 };
+pub use code_text::{CommentReader, NoComments};
 pub use content::{FileHash, PartContent};
 pub use entries::{
-    DESCRIPTIONS, Entry, MOST_BYTES, code_hash, entry_files, entry_text, put_entries, revision,
+    DESCRIPTIONS, Entry, MOST_BYTES, code_hashes, entry_files, entry_text, put_entries, revision,
 };
 pub use error::CoreError;
 pub use levels::{

@@ -163,7 +163,8 @@ impl Editor {
         }
         let by = person(repository.git(), &repository.root);
         let when = Moment::now(repository.git(), &repository.root)?;
-        working.put(part, text, (&by, &when))?;
+        let code = working.hashes(&[part])?.remove(0);
+        working.put(part, text, code, (&by, &when));
         // The map takes time: look again just before the write.
         if revision_of(&self.root, file) != base {
             return Ok(self.changed(&repository, name));

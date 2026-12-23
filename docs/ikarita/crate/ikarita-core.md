@@ -27,11 +27,11 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, and 49 relations of parts inside · [`crates/core/Cargo.toml:11`](../../../crates/core/Cargo.toml#L11)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, and 50 relations of parts inside · [`crates/core/Cargo.toml:11`](../../../crates/core/Cargo.toml#L11)
 
 ## Used by
 
-- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 30 relations of parts inside · [`Cargo.toml:81`](../../../Cargo.toml#L81)
+- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 31 relations of parts inside · [`Cargo.toml:81`](../../../Cargo.toml#L81)
 
 ## Neighbours
 
@@ -47,7 +47,7 @@ flowchart TB
 
 ## Inside
 
-This part has 30 parts inside, 2 related parts outside and 109 relations.
+This part has 31 parts inside, 2 related parts outside and 111 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -56,7 +56,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-core::change`](ikarita-core/change.md) · The change between the compared map and now (07c, D44, D50, D51, D53, D99): the change of each part, of its entry points and pages, the marks and lines of each level, and the counts. · uses 4, used by 0
-- [module `ikarita-core::entries`](ikarita-core/entries.md) · The entries of the description files in the map (29a, D513 to D517): puts the text of each entry before the texts of the code, computes the hash of the code of a part, and names the file of each part. · uses 8, used by 0
+- [module `ikarita-core::entries`](ikarita-core/entries.md) · The entries of the description files in the map (29a, D513 to D517): puts the text of each entry before the texts of the code, computes the hash of the code of a part, and names the file of each part. · uses 9, used by 0
 - [module `ikarita-core::impact`](ikarita-core/impact.md) · The reference walk of the impact view (07d, D47, D49, D140). · uses 3, used by 0
 
 ### Row 2
@@ -95,14 +95,15 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 7
 
+- [module `ikarita-core::code_text`](ikarita-core/code_text.md) · The text of the code of a file for its hash (29a, "The hash of the code"; D595): the text without its comments, without the empty lines and without the spaces at the end of a line. · uses 1, used by 1
 - [module `ikarita-core::error`](ikarita-core/error.md) · The errors that stop the core (03a, 07a). · uses 1, used by 5
 - [module `ikarita-core::hash`](ikarita-core/hash.md) · The hashes of the content of a part (07a, D34, D44): the lines of a file, the hash of a file, the oid of a Git LFS pointer and the hash of a span. · uses 0, used by 3
 - [module `ikarita-core::levels`](ikarita-core/levels.md) · The levels of the map (07b, D31, D41, D50): the parts of each level, its boxes and lines, the picture that the places need (08a), its counts, and where the page starts. · uses 1, used by 6
 - [module `ikarita-core::merge`](ikarita-core/merge.md) · The merge of the relations (07a, "The merge of the relations"; 02b, D48): drop, group, `found`, `exact` and the order. · uses 1, used by 8
 - [module `ikarita-core::not_read`](ikarita-core/not_read.md) · The languages that no reader reads (D209, D230): the core counts the files of the tree by their extension, with a fixed table, and leaves out the files in a skipped path (03a). · uses 1, used by 1
-- [module `ikarita-core::sentence`](ikarita-core/sentence.md) · The first sentence of the text of a doc comment (02b, "The first sentence"). · uses 0, used by 2
 
 ### Row 8
 
+- [module `ikarita-core::sentence`](ikarita-core/sentence.md) · The first sentence of the text of a doc comment (02b, "The first sentence"). · uses 0, used by 2
 - [module `ikarita-core::shown_at`](ikarita-core/shown_at.md) · Where the website shows a content folder (28a, "Where the content is shown"; D508): the pages and the REST routes that the relations of the map reach from the parts that read the folder. · uses 1, used by 1
 - [module `ikarita-core::source`](ikarita-core/source.md) · The bytes of the files of a tree. · uses 0, used by 3

@@ -33,7 +33,7 @@ None.
 
 - [module `ikarita::cli`](cli.md) · approximate · `use` line, and 3 relations of parts inside · [`src/cli.rs:18`](../../../../src/cli.rs#L18)
 - [module `ikarita::commands`](commands.md) · approximate · `use` line, path in the code, and 14 relations of parts inside · [`src/commands.rs:27`](../../../../src/commands.rs#L27)
-- [module `ikarita::description_file`](description_file.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`src/description_file.rs:19`](../../../../src/description_file.rs#L19)
+- [module `ikarita::description_file`](description_file.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`src/description_file.rs:20`](../../../../src/description_file.rs#L20)
 - [module `ikarita::history`](history.md) · approximate · `use` line, and 2 relations of parts inside · [`src/history.rs:34`](../../../../src/history.rs#L34)
 - [module `ikarita::hook`](hook.md) · approximate · 4 relations of parts inside · [`src/hook/events.rs:22`](../../../../src/hook/events.rs#L22)
 - [module `ikarita::messages`](messages.md) · approximate · `use` line, path in the code, and 9 relations of parts inside · [`src/messages.rs:11`](../../../../src/messages.rs#L11)

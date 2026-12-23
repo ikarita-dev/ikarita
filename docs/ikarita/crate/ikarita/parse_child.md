@@ -29,12 +29,16 @@ None.
 
 - [crate `ikarita-exec`](../ikarita-exec.md) · approximate · `use` line, path in the code · [`src/parse_child.rs:13`](../../../../src/parse_child.rs#L13)
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`src/parse_child.rs:14`](../../../../src/parse_child.rs#L14)
-- [module `ikarita::readers`](readers.md) · approximate · path in the code · [`src/parse_child.rs:47`](../../../../src/parse_child.rs#L47)
+- [module `ikarita::comment_reader`](comment_reader.md) · approximate · `use` line · [`src/parse_child.rs:16`](../../../../src/parse_child.rs#L16)
+- [module `ikarita::readers`](readers.md) · approximate · path in the code · [`src/parse_child.rs:49`](../../../../src/parse_child.rs#L49)
+
+Indirect: 1 more part, through the parts above.
 
 ## Used by
 
 - [binary `src/main.rs`](binary-ikarita.md) · approximate · path in the code · [`src/main.rs:14`](../../../../src/main.rs#L14)
 - [module `ikarita::commands`](commands.md) · approximate · path in the code · [`src/commands.rs:124`](../../../../src/commands.rs#L124)
+- [module `ikarita::comment_reader`](comment_reader.md) · approximate · path in the code · [`src/comment_reader.rs:57`](../../../../src/comment_reader.rs#L57)
 
 Indirect: 15 more parts, through the parts above.
 
@@ -46,12 +50,15 @@ flowchart TB
   crate__ikarita_exec("crate ikarita-exec · library"):::outside
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita__commands["module commands"]
+  crate__ikarita__comment_Ureader["module comment_reader"]
   crate__ikarita__parse_Uchild["module parse_child"]:::this
   crate__ikarita__readers["module readers"]
   crate__ikarita__binary_ikarita -.-> crate__ikarita__parse_Uchild
   crate__ikarita__commands -.-> crate__ikarita__parse_Uchild
+  crate__ikarita__comment_Ureader -.-> crate__ikarita__parse_Uchild
   crate__ikarita__parse_Uchild -.-> crate__ikarita_exec
   crate__ikarita__parse_Uchild -.-> crate__ikarita_model
+  crate__ikarita__parse_Uchild -.-> crate__ikarita__comment_Ureader
   crate__ikarita__parse_Uchild -.-> crate__ikarita__readers
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

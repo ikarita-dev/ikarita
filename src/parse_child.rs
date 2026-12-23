@@ -13,6 +13,8 @@ use std::sync::OnceLock;
 use ikarita_exec::{CHILD_ARGUMENT, ChildProgram};
 use ikarita_model::ReaderId;
 
+use crate::comment_reader::WithComments;
+
 /// The program of the parse children, once the binary turned it on.
 static PROGRAM: OnceLock<ChildProgram> = OnceLock::new();
 
@@ -47,7 +49,10 @@ pub fn serve_when_child(args: &[OsString], version: &str, test: Option<&str>) ->
     let server = crate::readers::readers()
         .into_iter()
         .find(|item| Some(item.id()) == id)
-        .and_then(|item| item.parse_server());
+        .and_then(|reader| {
+            let inner = reader.parse_server()?;
+            Some(Box::new(WithComments { reader, inner }))
+        });
     let Some(server) = server else {
         return Some(2);
     };

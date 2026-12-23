@@ -98,7 +98,8 @@ pub fn describe(run: &mut Run, options: &Describe, terminal: bool) -> Result<i32
                 None => person(repository.git(), &repository.root),
             };
             let when = Moment::now(repository.git(), &repository.root)?;
-            let changed = working.put(part, &text, (&by, &when))?;
+            let code = working.hashes(&[part])?.remove(0);
+            let changed = working.put(part, &text, code, (&by, &when));
             let items = if changed {
                 items_of(&working, &homes, &[part])
             } else {
@@ -138,17 +139,18 @@ pub fn describe(run: &mut Run, options: &Describe, terminal: bool) -> Result<i32
             (items, line)
         }
         (Act::Stale | Act::Write | Act::Remove, _) => {
-            let mut stale = Vec::new();
-            for part in &map.parts {
-                let Some((_, old)) = working.all.entry(part.name.as_str(), &homes) else {
-                    continue;
-                };
-                if let Some(code) = &old.entry.code
-                    && *code != working.hash(part)?
-                {
-                    stale.push(part);
-                }
-            }
+            let old = |part: &Part| {
+                let (_, entry) = working.all.entry(part.name.as_str(), &homes)?;
+                entry.entry.code.clone()
+            };
+            let written: Vec<&Part> = map.parts.iter().filter(|p| old(p).is_some()).collect();
+            let now = working.hashes(&written)?;
+            let stale: Vec<&Part> = written
+                .into_iter()
+                .zip(now)
+                .filter(|(part, now)| old(part).as_ref() != Some(now))
+                .map(|(part, _)| part)
+                .collect();
             let items = items_of(&working, &homes, &stale);
             let line = describe_words::stale(items.len());
             (items, line)
@@ -255,7 +257,9 @@ fn import(
     let ages = history.ages(&comments, &history.uncommitted()?);
     let now = Moment::now(repository.git(), &repository.root)?;
     let mut done = Vec::new();
-    for part in &comments.parts {
+    // The code with its comment has the hash of the code without it.
+    let hashes = working.hashes(&comments.parts.iter().collect::<Vec<_>>())?;
+    for (part, code) in comments.parts.iter().zip(hashes) {
         let Some(comment) = part
             .description
             .as_ref()
@@ -282,7 +286,7 @@ fn import(
             },
             None => now.clone(),
         };
-        working.put(part, &text, ("unknown", &when))?;
+        working.put(part, &text, code, ("unknown", &when));
         done.push(part);
     }
     let items = items_of(working, homes, &done);

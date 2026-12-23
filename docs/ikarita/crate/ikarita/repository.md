@@ -33,7 +33,7 @@ Indirect: 5 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita::commands`](commands.md) · approximate · `use` line, and 10 relations of parts inside · [`src/commands.rs:31`](../../../../src/commands.rs#L31)
-- [module `ikarita::description_file`](description_file.md) · approximate · 2 relations of parts inside · [`src/description_file/edit.rs:16`](../../../../src/description_file/edit.rs#L16)
+- [module `ikarita::description_file`](description_file.md) · approximate · 2 relations of parts inside · [`src/description_file/edit.rs:17`](../../../../src/description_file/edit.rs#L17)
 - [module `ikarita::descriptions`](descriptions.md) · approximate · `use` line · [`src/descriptions.rs:25`](../../../../src/descriptions.rs#L25)
 - [module `ikarita::history`](history.md) · approximate · `use` line · [`src/history.rs:36`](../../../../src/history.rs#L36)
 - [module `ikarita::hook`](hook.md) · approximate · 5 relations of parts inside · [`src/hook/agents.rs:14`](../../../../src/hook/agents.rs#L14)

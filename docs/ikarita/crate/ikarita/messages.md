@@ -41,7 +41,7 @@ Indirect: 1 more part, through the parts above.
 - [module `ikarita::cli`](cli.md) · approximate · 2 relations of parts inside · [`src/cli/args.rs:9`](../../../../src/cli/args.rs#L9)
 - [module `ikarita::commands`](commands.md) · approximate · `use` line, and 15 relations of parts inside · [`src/commands.rs:29`](../../../../src/commands.rs#L29)
 - [module `ikarita::compare`](compare.md) · approximate · `use` line, path in the code · [`src/compare.rs:12`](../../../../src/compare.rs#L12)
-- [module `ikarita::description_file`](description_file.md) · approximate · `use` line, and 3 relations of parts inside · [`src/description_file.rs:21`](../../../../src/description_file.rs#L21)
+- [module `ikarita::description_file`](description_file.md) · approximate · `use` line, and 3 relations of parts inside · [`src/description_file.rs:22`](../../../../src/description_file.rs#L22)
 - [module `ikarita::descriptions`](descriptions.md) · approximate · `use` line · [`src/descriptions.rs:23`](../../../../src/descriptions.rs#L23)
 - [module `ikarita::history`](history.md) · approximate · `use` line, path in the code, and 4 relations of parts inside · [`src/history.rs:35`](../../../../src/history.rs#L35)
 - [module `ikarita::hook`](hook.md) · approximate · `use` line, and 5 relations of parts inside · [`src/hook.rs:17`](../../../../src/hook.rs#L17)

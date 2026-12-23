@@ -9,6 +9,7 @@ pub mod agents;
 pub mod change_json;
 pub mod cli;
 pub mod commands;
+pub mod comment_reader;
 pub mod compare;
 pub mod description_file;
 pub mod descriptions;

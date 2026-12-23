@@ -18,6 +18,7 @@ mod freshness {
     pub mod agents;
     pub mod check_hooks;
     pub mod check_limits;
+    pub mod comments;
     pub mod describe;
     pub mod description_file;
     pub mod descriptions;

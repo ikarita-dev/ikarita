@@ -70,9 +70,19 @@ impl<'a> Lines<'a> {
         &self.bytes[start..end]
     }
 
+    /// The bytes of the lines from the first to the last.
+    pub(crate) fn range(&self, (first, last): LineRange) -> std::ops::Range<usize> {
+        let last = last.min(self.count());
+        if first == 0 || first > last {
+            return 0..0;
+        }
+        let end = self.starts.get(last as usize).copied();
+        self.starts[first as usize - 1]..end.unwrap_or(self.bytes.len())
+    }
+
     /// The SHA-256 of the lines of `range` that are in no range of
     /// `marked`, which is sorted with no overlap (see `merge_ranges`).
-    pub(crate) fn hash_except(&self, range: LineRange, marked: &[LineRange]) -> String {
+    fn hash_except(&self, range: LineRange, marked: &[LineRange]) -> String {
         let (first, last) = range;
         let mut hasher = Sha256::new();
         let mut next = first;

@@ -45,12 +45,12 @@ None.
 - [module `ikarita::repository`](repository.md) · approximate · `use` line · [`src/history.rs:36`](../../../../src/history.rs#L36)
 - [module `ikarita::snapshot`](snapshot.md) · approximate · 1 relation of a part inside · [`src/history/links.rs:17`](../../../../src/history/links.rs#L17)
 
-Indirect: 29 more parts, through the parts above.
+Indirect: 30 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita::commands`](commands.md) · approximate · 9 relations of parts inside · [`src/commands/describe.rs:14`](../../../../src/commands/describe.rs#L14)
-- [module `ikarita::description_file`](description_file.md) · approximate · 2 relations of parts inside · [`src/description_file/edit.rs:14`](../../../../src/description_file/edit.rs#L14)
+- [module `ikarita::description_file`](description_file.md) · approximate · 2 relations of parts inside · [`src/description_file/edit.rs:15`](../../../../src/description_file/edit.rs#L15)
 - [module `ikarita::descriptions`](descriptions.md) · approximate · 1 relation of a part inside · [`src/descriptions.rs:22`](../../../../src/descriptions.rs#L22)
 - [module `ikarita::sharing`](sharing.md) · approximate · 2 relations of parts inside · [`src/sharing/answer.rs:9`](../../../../src/sharing/answer.rs#L9)
 - [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line, and 1 relation of a part inside · [`src/snapshot.rs:15`](../../../../src/snapshot.rs#L15)

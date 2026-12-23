@@ -17,6 +17,7 @@ mod apps;
 mod browser;
 mod calls;
 mod child;
+mod comments;
 mod component;
 mod doc;
 mod entries;
@@ -101,6 +102,15 @@ impl Reader for JsReader {
 
     fn parse_server(&self) -> Option<Box<dyn ParseServer>> {
         Some(Box::new(child::child_server()))
+    }
+
+    fn finds_comments(&self, path: &str) -> bool {
+        paths::is_code(path) || paths::is_component(path)
+    }
+
+    fn comments(&self, path: &str, text: &str) -> Option<ikarita_model::Comments> {
+        self.finds_comments(path)
+            .then(|| comments::comments(path, text))?
     }
 
     fn read(&self, tree: &Tree, run: &dyn CommandRunner) -> Result<Facts, ReaderError> {

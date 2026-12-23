@@ -26,11 +26,12 @@ None.
 - [crate `ikarita-git`](../../ikarita-git.md) · approximate · `use` line · [`src/description_file/edit.rs:7`](../../../../../src/description_file/edit.rs#L7)
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/description_file/edit.rs:8`](../../../../../src/description_file/edit.rs#L8)
 - [module `ikarita::commands`](../commands.md) · approximate · `use` line · [`src/description_file/edit.rs:12`](../../../../../src/description_file/edit.rs#L12)
+- [module `ikarita::comment_reader`](../comment_reader.md) · approximate · `use` line, path in the code · [`src/description_file/edit.rs:13`](../../../../../src/description_file/edit.rs#L13)
 - [module `ikarita::description_file::format`](format.md) · approximate · `use` line · [`src/description_file/edit.rs:10`](../../../../../src/description_file/edit.rs#L10)
-- [module `ikarita::errors`](../errors.md) · approximate · `use` line, path in the code · [`src/description_file/edit.rs:13`](../../../../../src/description_file/edit.rs#L13)
-- [module `ikarita::history`](../history.md) · approximate · 1 relation of a part inside · [`src/description_file/edit.rs:14`](../../../../../src/description_file/edit.rs#L14)
-- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/description_file/edit.rs:15`](../../../../../src/description_file/edit.rs#L15)
-- [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/description_file/edit.rs:16`](../../../../../src/description_file/edit.rs#L16)
+- [module `ikarita::errors`](../errors.md) · approximate · `use` line, path in the code · [`src/description_file/edit.rs:14`](../../../../../src/description_file/edit.rs#L14)
+- [module `ikarita::history`](../history.md) · approximate · 1 relation of a part inside · [`src/description_file/edit.rs:15`](../../../../../src/description_file/edit.rs#L15)
+- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/description_file/edit.rs:16`](../../../../../src/description_file/edit.rs#L16)
+- [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/description_file/edit.rs:17`](../../../../../src/description_file/edit.rs#L17)
 
 Indirect: 2 more parts, through the parts above.
 

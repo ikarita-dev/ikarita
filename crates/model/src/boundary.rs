@@ -14,6 +14,7 @@ use std::path::PathBuf;
 use crate::address::{
     AddressFact, ListenFact, LocalCallFact, PathCallFact, RouteFact, VarAddressFact,
 };
+use crate::comments::Comments;
 use crate::description::Text;
 use crate::folder_part::ReadFact;
 use crate::kind::{Kind, PartKind};
@@ -50,6 +51,18 @@ pub trait Reader: Send + Sync {
     /// the tool starts itself as a child and serves the requests of the
     /// reader with it. `None` for a reader that parses no file.
     fn parse_server(&self) -> Option<Box<dyn ParseServer>> {
+        None
+    }
+
+    /// True for a file whose comments the reader can find (29a, D595).
+    fn finds_comments(&self, _path: &str) -> bool {
+        false
+    }
+
+    /// The comments of a text of `unix_text`, from its parse; `None` for a
+    /// file that does not parse or that passes a limit of the reader: its
+    /// hash is then the hash of its bytes.
+    fn comments(&self, _path: &str, _text: &str) -> Option<Comments> {
         None
     }
 }

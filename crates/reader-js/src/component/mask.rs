@@ -24,6 +24,9 @@ pub(crate) struct Masked {
     /// The HTML comment that is the first thing in the file, as a file
     /// comment.
     pub html_doc: Option<FileDoc>,
+    /// The content of each script block that is read, in the order of the
+    /// file.
+    pub blocks: Vec<std::ops::Range<usize>>,
 }
 
 impl Masked {
@@ -79,10 +82,12 @@ pub(crate) fn mask(flavor: Flavor, text: &str) -> Masked {
     let mut grammars: Vec<Grammar> = Vec::new();
     let mut unread = None;
     let mut open = false;
+    let mut blocks = Vec::new();
     for block in &found.blocks {
         match grammar_of(flavor, block) {
             Some(grammar) => {
                 grammars.push(grammar);
+                blocks.push(block.content.clone());
                 bytes[block.content.clone()]
                     .copy_from_slice(&text.as_bytes()[block.content.clone()]);
                 open |= block.open;
@@ -110,6 +115,7 @@ pub(crate) fn mask(flavor: Flavor, text: &str) -> Masked {
             .map(|(src, at)| (src, line_at(text, at)))
             .collect(),
         html_doc: html_doc(text),
+        blocks,
     }
 }
 

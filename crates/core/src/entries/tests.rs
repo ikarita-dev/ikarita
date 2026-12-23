@@ -6,9 +6,10 @@ use std::io;
 
 use ikarita_model::{Fact, FactName, Map, Place, Span};
 
-use super::{Entry, code_hash, entry_files, entry_text, put_entries};
+use super::{Entry, code_hashes, entry_files, entry_text, put_entries};
 use crate::build::CoreMap;
 use crate::change;
+use crate::code_text::NoComments;
 use crate::pages::map_files;
 use crate::source::FileBytes;
 use crate::tests::maps::{MapMaker, described};
@@ -63,7 +64,9 @@ fn hash(map: &Map, part: &str, files: &Files) -> String {
         .iter()
         .find(|item| item.name.as_str() == part)
         .expect("a part");
-    code_hash(map, part, files).expect("a hash")
+    code_hashes(map, &[part], files, &NoComments)
+        .expect("a hash")
+        .remove(0)
 }
 
 const X: &[u8] = b"//! X.\nfn x() {}\nmod in {\n}\n";
@@ -152,7 +155,7 @@ fn core(map: Map) -> CoreMap {
 fn with(entries: &[(&str, Entry)]) -> CoreMap {
     let mut made = core(small());
     let list: BTreeMap<&str, &Entry> = entries.iter().map(|(name, e)| (*name, e)).collect();
-    put_entries(&mut made, &list, &files(&[("x.rs", X)])).expect("the entries");
+    put_entries(&mut made, &list, &files(&[("x.rs", X)]), &NoComments).expect("the entries");
     made
 }
 
@@ -199,7 +202,7 @@ fn the_entry_comes_first_and_each_text_has_its_source() {
     );
     // With no entry again, the map is the map of the code.
     let mut again = made.clone();
-    put_entries(&mut again, &BTreeMap::new(), &files(&[])).expect("no entry");
+    put_entries(&mut again, &BTreeMap::new(), &files(&[]), &NoComments).expect("no entry");
     assert_eq!(again.map, small());
 }
 

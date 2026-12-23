@@ -1,11 +1,11 @@
 //! The entries of the description files in the map (29a, D513 to D517): puts the text of each entry before the texts of the code, computes the hash of the code of a part, and names the file of each part.
 
-use std::collections::BTreeMap;
-use std::io;
+use std::collections::{BTreeMap, BTreeSet};
 
-use ikarita_model::{Description, EntryText, Map, Part, Role, StableName};
+use ikarita_model::{Comments, Description, EntryText, Map, Part, Role, StableName, unix_bytes};
 
 use crate::build::CoreMap;
+use crate::code_text::{CommentReader, code_text};
 use crate::describe::{code_description, uniform_text};
 use crate::error::CoreError;
 use crate::hash::{Lines, lfs_oid, sha256_hex};
@@ -74,13 +74,15 @@ pub fn put_entries(
     core: &mut CoreMap,
     entries: &BTreeMap<&str, &Entry>,
     files: &dyn FileBytes,
+    comments: &dyn CommentReader,
 ) -> Result<(), CoreError> {
-    let mut inside: BTreeMap<&StableName, Vec<&StableName>> = BTreeMap::new();
-    for part in &core.map.parts {
-        if let Some(parent) = &part.parent {
-            inside.entry(parent).or_default().push(&part.name);
-        }
-    }
+    let described = core.map.parts.iter().filter(|part| {
+        entries
+            .get(part.name.as_str())
+            .is_some_and(|entry| entry.code.is_some())
+    });
+    let code = Code::read(described, files, comments)?;
+    let inside = parts_inside(&core.map);
     let mut made = Vec::with_capacity(core.map.parts.len());
     for part in &core.map.parts {
         let (doc, manifest) = part.description.as_ref().map_or((None, None), |old| {
@@ -92,9 +94,9 @@ pub fn put_entries(
             continue;
         };
         let code_changed = match &entry.code {
-            Some(code) => {
+            Some(hash) => {
                 let inside = inside.get(&part.name).map_or(&[][..], Vec::as_slice);
-                *code != hash_of(part, inside, files)?
+                *hash != hash_of(part, inside, &code)
             }
             None => false,
         };
@@ -126,52 +128,105 @@ pub fn put_entries(
     })
 }
 
-/// The hash of the code of a part (29a, "The hash of the code"; D515,
-/// D549): `sha256:` and 16 hexadecimal digits of the hash of a list of
-/// lines: its files, the lines of its span, the parts directly inside it
-/// and its facts.
+/// The hash of the code of each of the parts, in their order (29a, "The
+/// hash of the code"; D515, D549, D595): `sha256:` and 16 hexadecimal
+/// digits of the hash of a list of lines: the files of the part, the lines
+/// of its span, the parts directly inside it and its facts.
 ///
 /// # Errors
 ///
 /// `ReadFailed` for a file that cannot be read.
-pub fn code_hash(map: &Map, part: &Part, files: &dyn FileBytes) -> Result<String, CoreError> {
-    let inside: Vec<&StableName> = map
-        .parts
+pub fn code_hashes(
+    map: &Map,
+    parts: &[&Part],
+    files: &dyn FileBytes,
+    comments: &dyn CommentReader,
+) -> Result<Vec<String>, CoreError> {
+    let inside = parts_inside(map);
+    let code = Code::read(parts.iter().copied(), files, comments)?;
+    Ok(parts
         .iter()
-        .filter(|item| item.parent.as_ref() == Some(&part.name))
-        .map(|item| &item.name)
-        .collect();
-    hash_of(part, &inside, files)
+        .map(|part| {
+            let inside = inside.get(&part.name).map_or(&[][..], Vec::as_slice);
+            hash_of(part, inside, &code)
+        })
+        .collect())
+}
+
+/// The parts directly inside each part, in the order of their names.
+fn parts_inside(map: &Map) -> BTreeMap<&StableName, Vec<&StableName>> {
+    let mut inside: BTreeMap<&StableName, Vec<&StableName>> = BTreeMap::new();
+    for part in &map.parts {
+        if let Some(parent) = &part.parent {
+            inside.entry(parent).or_default().push(&part.name);
+        }
+    }
+    inside
+}
+
+/// The files of some parts, with their comments.
+struct Code(BTreeMap<String, (Vec<u8>, Option<Comments>)>);
+
+impl Code {
+    fn read<'m>(
+        parts: impl Iterator<Item = &'m Part>,
+        files: &dyn FileBytes,
+        comments: &dyn CommentReader,
+    ) -> Result<Code, CoreError> {
+        let paths: BTreeSet<&String> = parts
+            .flat_map(|part| part.files.iter().chain(part.span.as_ref().map(|s| &s.path)))
+            .collect();
+        let paths: Vec<String> = paths.into_iter().cloned().collect();
+        let found = comments.comments(&paths);
+        let mut all = BTreeMap::new();
+        for (path, comments) in paths.into_iter().zip(found) {
+            let bytes = files.bytes(&path).map_err(|error| CoreError::ReadFailed {
+                path: path.clone(),
+                message: error.to_string(),
+            })?;
+            all.insert(path, (bytes, comments));
+        }
+        Ok(Code(all))
+    }
+
+    /// The line of a file, or of some of its lines: `code` and the hash of
+    /// its code when its reader found the comments, else `word` and the
+    /// hash of its bytes.
+    fn line(&self, word: &str, path: &str, lines: Option<(u32, u32)>) -> String {
+        let Some((bytes, comments)) = self.0.get(path) else {
+            return format!("{word} none\n");
+        };
+        let unix = unix_bytes(bytes);
+        let range = lines.map_or(0..unix.len(), |lines| Lines::new(&unix).range(lines));
+        let code = comments.as_ref().and_then(|comments| {
+            let text = std::str::from_utf8(&unix).ok()?;
+            code_text(text, range.clone(), comments)
+        });
+        match code {
+            Some(code) => format!("code {}\n", sha256_hex(code.as_bytes())),
+            None => match lfs_oid(bytes) {
+                Some(oid) => format!("{word} {oid}\n"),
+                None => format!("{word} {}\n", sha256_hex(&unix[range])),
+            },
+        }
+    }
 }
 
 /// The hash of the code of a part with the parts directly `inside` it, in
 /// the order of their stable names.
-fn hash_of(
-    part: &Part,
-    inside: &[&StableName],
-    files: &dyn FileBytes,
-) -> Result<String, CoreError> {
-    let bytes = |path: &str| {
-        files
-            .bytes(path)
-            .map_err(|error: io::Error| CoreError::ReadFailed {
-                path: path.to_owned(),
-                message: error.to_string(),
-            })
-    };
+fn hash_of(part: &Part, inside: &[&StableName], code: &Code) -> String {
     // The bytes count, not their place: a file that only moves, or a
     // module that only goes down in its file, is the same code (D549).
-    let mut hashes = Vec::with_capacity(part.files.len());
-    for path in &part.files {
-        hashes.push(content_hash(&bytes(path)?));
-    }
-    hashes.sort();
-    let mut list: String = hashes.iter().map(|hash| format!("file {hash}\n")).collect();
+    let mut lines: Vec<String> = part
+        .files
+        .iter()
+        .map(|path| code.line("file", path, None))
+        .collect();
+    lines.sort();
+    let mut list = lines.concat();
     if let Some(span) = &part.span {
-        let text = unix(&bytes(&span.path)?);
-        let lines = Lines::new(&text);
-        let hash = lines.hash_except((span.first_line, span.last_line), &[]);
-        list.push_str(&format!("lines {hash}\n"));
+        let lines = (span.first_line, span.last_line);
+        list.push_str(&code.line("lines", &span.path, Some(lines)));
     }
     for name in inside {
         list.push_str(&format!("part {name}\n"));
@@ -179,7 +234,7 @@ fn hash_of(
     for fact in &part.facts {
         list.push_str(&format!("fact {} {}\n", fact.name, fact.value));
     }
-    Ok(format!("sha256:{}", &sha256_hex(list.as_bytes())[..DIGITS]))
+    format!("sha256:{}", &sha256_hex(list.as_bytes())[..DIGITS])
 }
 
 /// The revision of the bytes of a description file (29c, "Save"): the
@@ -187,33 +242,6 @@ fn hash_of(
 #[must_use]
 pub fn revision(bytes: &[u8]) -> String {
     format!("sha256:{}", &sha256_hex(bytes)[..DIGITS])
-}
-
-/// The hash of a file, the same in each clone: the oid of a Git LFS
-/// pointer, the bytes of a file with a NUL byte as they are, else the
-/// bytes with each CR LF and each CR as LF (git takes a file with a NUL
-/// byte for a binary file too, and never changes its line ends).
-fn content_hash(bytes: &[u8]) -> String {
-    if let Some(oid) = lfs_oid(bytes) {
-        return oid.to_owned();
-    }
-    sha256_hex(&unix(bytes))
-}
-
-/// The bytes with LF line ends, or a binary file as it is.
-fn unix(bytes: &[u8]) -> Vec<u8> {
-    if !bytes.contains(&b'\r') || bytes.contains(&0) {
-        return bytes.to_vec();
-    }
-    let mut out = Vec::with_capacity(bytes.len());
-    for (at, &byte) in bytes.iter().enumerate() {
-        match byte {
-            b'\r' if bytes.get(at + 1) == Some(&b'\n') => {}
-            b'\r' => out.push(b'\n'),
-            _ => out.push(byte),
-        }
-    }
-    out
 }
 
 /// The description file of each part (29a, "Where"), from the folder of

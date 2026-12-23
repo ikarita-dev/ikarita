@@ -3,13 +3,14 @@
 use std::ffi::OsString;
 use std::path::Path;
 
-use ikarita_core::{CoreMap, DiskFiles, Entry, code_hash};
+use ikarita_core::{CoreMap, DiskFiles, Entry, code_hashes};
 use ikarita_git::Git;
 use ikarita_model::Part;
 
 use super::format::by_rule;
 use super::{EntryFiles, FileEntry, Homes, write_changes};
 use crate::commands::code_map_of_tree;
+use crate::comment_reader::TreeComments;
 use crate::errors::ErrorMessage;
 use crate::history::time::offset_time;
 use crate::messages::{Notice, of_git};
@@ -47,37 +48,35 @@ impl<'r> Working<'r> {
         })
     }
 
-    /// The hash of the code of a part now.
+    /// The hash of the code of each of the parts now.
     ///
     /// # Errors
     ///
     /// `read-failed`.
-    pub fn hash(&self, part: &Part) -> Result<String, ErrorMessage> {
-        let files = DiskFiles::new(self.repository.root.clone());
-        code_hash(&self.made.map, part, &files).map_err(|error| ErrorMessage::of_core(&error))
+    pub fn hashes(&self, parts: &[&Part]) -> Result<Vec<String>, ErrorMessage> {
+        let root = &self.repository.root;
+        let files = DiskFiles::new(root.clone());
+        code_hashes(&self.made.map, parts, &files, &TreeComments::new(root))
+            .map_err(|error| ErrorMessage::of_core(&error))
     }
 
     /// Puts a text into the entry of a part, with its writer, the time, the
-    /// commit and the hash of the code now. False when the entry already has this
+    /// commit and `code`, the hash of its code now. False when the entry already has this
     /// text for this code: then nothing changes.
-    ///
-    /// # Errors
-    ///
-    /// `read-failed`.
     pub fn put(
         &mut self,
         part: &Part,
         text: &str,
+        code: String,
         (by, when): (&str, &Moment),
-    ) -> Result<bool, ErrorMessage> {
+    ) -> bool {
         let homes = Homes::of(&self.made.map);
-        let code = self.hash(part)?;
         let name = part.name.as_str();
         let old = self.all.entry(name, &homes).map(|(_, entry)| entry.clone());
         if old.as_ref().is_some_and(|old| {
             old.entry.text == text && old.entry.code.as_deref() == Some(code.as_str())
         }) {
-            return Ok(false);
+            return false;
         }
         let entry = FileEntry {
             entry: Entry {
@@ -90,7 +89,7 @@ impl<'r> Working<'r> {
             unknown: old.map(|old| old.unknown).unwrap_or_default(),
         };
         self.all.set(name, entry, &homes);
-        Ok(true)
+        true
     }
 
     /// Each file that changed since the read, and its new text.

@@ -38,7 +38,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 21 relations of parts inside · [`crates/reader-ruby/Cargo.toml:11`](../../../crates/reader-ruby/Cargo.toml#L11)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 22 relations of parts inside · [`crates/reader-ruby/Cargo.toml:11`](../../../crates/reader-ruby/Cargo.toml#L11)
 
 ## Used by
 
@@ -58,7 +58,7 @@ flowchart TB
 
 ## Inside
 
-This part has 27 parts inside, 1 related part outside and 127 relations.
+This part has 28 parts inside, 1 related part outside and 129 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -66,6 +66,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
+- [module `ikarita-reader-ruby::comments`](ikarita-reader-ruby/comments.md) · The comments of a Ruby file (29a, D595), from the tree of its parse. · uses 2, used by 0
 - [module `ikarita-reader-ruby::facts`](ikarita-reader-ruby/facts.md) · The facts of a run (27a to 27c): the parts, the relations of the `require` lines, of the constants and of the gems of the repository, the files that are not owned, and what the map did not look for. · uses 17, used by 0
 
 ### Row 2
@@ -109,7 +110,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-reader-ruby::paths`](ikarita-reader-ruby/paths.md) · The paths of the repository (27a, "Rules for the whole reader"): the folder and the name of a path, a path from a folder, and the code files. · uses 0, used by 16
 - [module `ikarita-reader-ruby::rails`](ikarita-reader-ruby/rails.md) · The words of the known folders of Rails (27b, D425) and the base classes of a Rails app that get no line (27c, D424). · uses 1, used by 2
 - [module `ikarita-reader-ruby::stack`](ikarita-reader-ruby/stack.md) · The size of the stack on which the reader parses (19a, 27a): tree-sitter parses with a stack of its own, and the reader walks a tree with a cursor, not by recursion; the large stack is a margin for the code of the libraries. · uses 0, used by 1
-- [module `ikarita-reader-ruby::tokens`](ikarita-reader-ruby/tokens.md) · The count of the tokens of a code file before its parse (27a, "The limits"; as 19a): a linear scan that never counts fewer than the leaves of the tree of tree-sitter, also with the missing leaves of a recovery from an error, as in the Go reader (05a). · uses 0, used by 1
+- [module `ikarita-reader-ruby::tokens`](ikarita-reader-ruby/tokens.md) · The count of the tokens of a code file before its parse (27a, "The limits"; as 19a): a linear scan that never counts fewer than the leaves of the tree of tree-sitter, also with the missing leaves of a recovery from an error, as in the Go reader (05a). · uses 0, used by 2
 
 ### Row 8
 

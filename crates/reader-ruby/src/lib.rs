@@ -16,6 +16,7 @@
 mod apps;
 mod associations;
 mod child;
+mod comments;
 mod deps;
 mod describe;
 mod entries;
@@ -78,6 +79,15 @@ impl Reader for RubyReader {
 
     fn parse_server(&self) -> Option<Box<dyn ParseServer>> {
         Some(Box::new(child::child_server()))
+    }
+
+    fn finds_comments(&self, path: &str) -> bool {
+        comments::is_ruby(path)
+    }
+
+    fn comments(&self, path: &str, text: &str) -> Option<ikarita_model::Comments> {
+        self.finds_comments(path)
+            .then(|| comments::comments(text))?
     }
 
     fn read(&self, tree: &Tree, run: &dyn CommandRunner) -> Result<Facts, ReaderError> {
