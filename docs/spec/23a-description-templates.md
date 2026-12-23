@@ -4,7 +4,7 @@ title: "ikarita spec — description templates: the command, the view, ikarita.t
 description: "What 0.1.0-alpha.10 adds so that agents write the missing descriptions: the settings file ikarita.toml, the command ikarita template, the template view of the page, the proposed part, the templates by language, the words of the terminal, the hook, CI, AGENTS.md and the skill before and after a template, the file comment after the imports, and the last line of map. The first of two files on 0.1.0-alpha.10."
 tags: [ikarita, spec, alpha-10]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T06:01:47+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T22:09:37+09:00" }
 ---
 
 This file is the first of two files on `0.1.0-alpha.10`. The owner accepted
@@ -17,6 +17,10 @@ description (D342). A repository with many such parts (for example, 224 of
 290) can then not change code before an agent writes text that nobody
 asked for, in a form that nobody chose. In `0.1.0-alpha.10` the person
 first chooses the form once. Until then, nothing blocks.
+
+`0.1.0-alpha.19` adds the choice **Description file**, as the first row,
+and the title `Choose where descriptions go`
+([29b](/spec/29b-description-file-command.md), D518).
 
 # The settings file `ikarita.toml`
 

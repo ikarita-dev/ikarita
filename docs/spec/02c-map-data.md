@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the map data"
 description: "Specifies the exact JSON format of the map data: each object and field, the order of keys and lists, the encoding, the version field, and one complete example."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T17:31:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T22:09:37+09:00" }
 ---
 
 This file is the third of five files on the model of ikarita v0. It
@@ -51,7 +51,8 @@ Part { name, kind, role, form, word, label, parent, outputs,
 | Part | `span` | Span | null, except for a module written inside a file (D118) |
 | Part | `files` | list of strings (paths) | can be empty |
 | Description | `summary` | string | never |
-| Description | `docComment`, `manifestDescription` | Text | null when none; not both null. `manifestDescription` is the `description` of a manifest (`Cargo.toml`, `package.json`); `place.path` names the file (D231) |
+| Description | `descriptionFile` | `{ text, by, at, codeChanged }` | null when the part has no entry in a description file (29a, D548); `by` and `at` can be null |
+| Description | `docComment`, `manifestDescription` | Text | null when none; not both null when `descriptionFile` is null. `manifestDescription` is the `description` of a manifest (`Cargo.toml`, `package.json`); `place.path` names the file (D231) |
 | Text | `text` | string | never empty |
 | Text | `place` | Place | never |
 | Text | `lastLine` | integer from 1, not less than `place.line` | never |

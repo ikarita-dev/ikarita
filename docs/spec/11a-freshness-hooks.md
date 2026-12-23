@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the hooks"
 description: "Specifies the rule that keeps the committed map current, the command ikarita hook for each git event, the replacement of a commit (D120, specified in 11e), the paths that the hook adds, the failures of a hook, and which git events give a right map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T02:14:48+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T22:09:52+09:00" }
 ---
 
 This file specifies how the committed map stays the map of the code: the
@@ -251,7 +251,10 @@ The replacement after one cherry-pick or one revert (D120):
    temporary index of `HEAD` (`git read-tree HEAD`) `git diff --quiet`
    and `git ls-files --others --exclude-standard` show nothing under
    `docs/ikarita` that is in `HEAD` or in the real index (a new page
-   counts; an untracked file does not), run `git reset -q HEAD -- <it>`.
+   counts; an untracked file does not), run `git reset -q HEAD -- <it>`. The tool does
+   this for each path of the folder alone (D547): a staged file beside a
+   page stays staged and does not stop the repair. A description file
+   (29a) is repaired only when the commit of `HEAD` changed it.
    Then the CI job file: when the file of the real index differs from the
    file of `HEAD` only by the change that `pre-commit` made at the raise
    (the raise of `11c` on the file of the real index gives the bytes of

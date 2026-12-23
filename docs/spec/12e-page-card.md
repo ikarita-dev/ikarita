@@ -3,7 +3,7 @@ type: Spec
 title: "ikarita v0 spec — the interactive page: the card"
 description: "Specifies the card of the selected part: when it shows, where it lies, each section in order with its exact words, what the map did not look for in the code of the part, how a place in the code shows and when it is a link, and the large card."
 tags: [ikarita, spec]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T17:31:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T22:09:52+09:00" }
 ---
 
 This file specifies the card: the detail of the selected part (D43). It
@@ -97,6 +97,11 @@ after it (600, background `--panel-3`, a 1 px border `--line`, padding 0
 The head has 34 px of space at its right for the button of the size.
 
 ## What it does (a code part)
+
+A part with an entry in a description file shows that text first, with the
+line "Written by …" ([29a](/spec/29a-description-file.md), D516, D517),
+also a part that is not code. A served page has `Edit`
+([29c](/spec/29c-description-file-page.md), D524).
 
 The heading is `What it does`. Its content:
 

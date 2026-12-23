@@ -1,23 +1,21 @@
 ---
 type: Spec
 title: "ikarita spec 29a — the description file: descriptions outside the code"
-description: "How a team keeps the description of each part in a file of docs/ikarita/descriptions/ in place of a comment in the code: the problem, the file and its entries, the hash of the code, the order of the sources, the quiet line of an old text, the kind of the file in the map folder, and the move of an entry when a part moves. The first of three files. A draft: the owner has not accepted it."
+description: "How a team keeps the description of each part in a file of docs/ikarita/descriptions/ in place of a comment in the code: the problem, the file and its entries, the hash of the code, the order of the sources, the quiet line of an old text, the kind of the file in the map folder, and the move of an entry when a part moves. The first of three files. Built on 2026-12-23."
 tags: [ikarita, spec, descriptions, description-file]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T15:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T22:09:37+09:00" }
 ---
 
-This file is the first of three files on the description file. It says what the file is. It is a
-draft: the owner has not accepted the spec as a whole. The proposed rows
-D513 to D527 are in [29c](/spec/29c-description-file-page.md),
-"Proposed decisions"; the owner confirmed the rows marked so on
-2026-12-23.
+This file is the first of three files on the description file. It says what the file is. The owner accepted the
+design on 2026-12-23, and it is built. The rows D513 to D527 and D547 to
+D549 are in [the decisions](/decisions.md).
 
 | File | What it specifies |
 | --- | --- |
 | [29a](/spec/29a-description-file.md) | The problem, the file, the entries, the hash of the code, the sources, old text, the map folder, moves and removals |
 | [29b](/spec/29b-description-file-command.md) | The choice in the template view, `ikarita describe`, the check, the hook and the agents, merges |
-| [29c](/spec/29c-description-file-page.md) | Edit and Commit in the page, the local server, the size, the tests, the order of work, the proposed decisions D513 to D527, what is out of scope |
+| [29c](/spec/29c-description-file-page.md) | Edit and Commit in the page, the local server, the size, the tests, the order of work, what is out of scope |
 
 # The problem
 
@@ -104,7 +102,8 @@ code = "sha256:3f9a07c21be8d644"
 - **The text** follows the rules of a doc comment: the tool makes it
   uniform (`uniform` of `crates/core/src/describe.rs`: LF, no spaces at
   the end of a line, no empty line at the start or the end), and it must
-  have a first sentence (`first_sentence`). At most 2 000 bytes.
+  have a first sentence (`first_sentence`). At most 2 000 bytes, and no
+  control character but a tab and a line end.
 - **`by` and privacy.** `human:<name>` takes `user.name` of git. The same
   name is already in each commit of that person, so the file adds no new
   fact. The tool never writes an e-mail address.
@@ -122,7 +121,8 @@ The tool writes one form only, so that two writes of the same entries
 give the same bytes:
 
 1. the comment line of the example, with the label of the App (for
-   `top.toml`: `the parts with no App`);
+   `top.toml`: `this repository with no App`; for an App in the root
+   folder: `this repository`);
 2. the entries in byte order of the stable name, one empty line between
    two entries;
 3. in each entry: `text`, `by`, `at`, `code`, then the unknown keys;
@@ -147,13 +147,17 @@ check):
 
 | Line | When |
 | --- | --- |
-| `file <path> <sha256 of the bytes>` | for each path in `files` of the part (02b), in byte order |
-| `lines <path> <first>-<last> <sha256 of the lines>` | when the part has a `span` (a module written inside a file, D118) |
+| `file <sha256 of the bytes>` | for each path in `files` of the part (02b); the hashes in byte order |
+| `lines <sha256 of the lines>` | when the part has a `span` (a module written inside a file, D118) |
 | `part <stable name>` | for each part directly inside it, in byte order |
 | `fact <name> <value>` | for each fact of the part, in the order of 02a |
 
 - Before a hash, each CR LF and each CR in the bytes becomes LF, so a
-  clone on Windows gives the same hash.
+  clone on Windows gives the same hash. A file with a NUL byte keeps its
+  bytes, and a Git LFS file has its oid, so each clone has one hash (D549).
+- **The place does not count** (D549): no path and no line number. A file
+  that only gets a new name, or a module that only moves down in its file,
+  is the same code.
 - **So:** a file part changes its hash at each change of its file. An
   App or a crate changes its hash when its own files change (its
   `Cargo.toml`, `package.json`, root file) or when a part comes inside it
@@ -233,9 +237,15 @@ stable name, and its entry must follow it.
   1. for each part of `HEAD` with an entry whose file the index renames,
      and a part of the index at the new path with the same kind: the
      entry goes to the new stable name, with its `text`, `by`, `at` and
-     `code` as they are (the next `describe` writes a new hash);
-  2. for each part of `HEAD` with an entry that is not on the map of the
+     `code` as they are;
+  2. the same for a part whose file keeps its path and whose name changed
+     (an App with a new name in its manifest), when exactly one new part
+     fits (D549);
+  3. for each part of `HEAD` with an entry that is not on the map of the
      index and that no rename explains: the entry is removed.
+
+  An entry of a name that `HEAD` never had, or with two possible new
+  parts, stays, with the warning `description-orphan`.
 
   The hook writes the description files that change and adds them to the
   index with the map files (11a). It never adds another file.

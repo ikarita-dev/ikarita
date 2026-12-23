@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the skill"
 description: "Specifies the skill of ikarita: what it is, its complete text and header, where the command ikarita skill installs it, how the first ikarita map installs it and a later map updates it, and how a new version of the tool updates it."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T16:20:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T22:09:37+09:00" }
 ---
 
 This file specifies the skill, the text that tells an agent how to use
@@ -218,9 +218,9 @@ get none. With a template, a commit names each changed part with none, and
 - `ikarita template` opens a browser, for a person.
 ````
 
-The text has 115 lines, the header included (at most 115: the skill stays
+The text has 120 lines, the header included (at most 120: the skill stays
 short; the limit was 100 before the section "Show the map to the person",
-D537). To keep the limit with the step of D344, some sentences of
+D537, and 115 before the case of the description file, D520). To keep the limit with the step of D344, some sentences of
 0.1.0-alpha.8 are shorter; no rule was removed. To keep it with the rule
 of the component files (D382), four sentences of "Before you change code"
 and "Write a missing description" are shorter in 0.1.0-alpha.12; no rule

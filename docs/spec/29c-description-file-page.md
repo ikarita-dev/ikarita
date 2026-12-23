@@ -1,10 +1,10 @@
 ---
 type: Spec
 title: "ikarita spec 29c — the description file: Edit and Commit in the page, the size, the tests and the decisions"
-description: "How a person edits a description in the card of ikarita open and commits it: the button Edit, the text field, Save through the local server with a check that the file did not change, the button Commit that commits only the description file, the cases where git refuses; the size of the page, the tests, the order of work, the proposed decisions D513 to D527 and what is out of scope. The third of three files. A draft: the owner has not accepted it."
+description: "How a person edits a description in the card of ikarita open and commits it: the button Edit, the text field, Save through the local server with a check that the file did not change, the button Commit that commits only the description file, the cases where git refuses; the size of the page, the tests, the order of work, and what is out of scope. The third of three files. Built on 2026-12-23."
 tags: [ikarita, spec, descriptions, description-file]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T15:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T22:09:37+09:00" }
 ---
 
 This file is the third of three files on the description file.
@@ -75,8 +75,7 @@ the origin of 23b:
   The field keeps the text of the person; Save stays off until a reload.
 - **The server stopped**: `The map server stopped. Run ikarita open again to save.`
   The field keeps the text (the words of D394).
-- **The limits** of 23b rule 4: the body of `POST /description` is at
-  most 4 KiB.
+- **The limits** of 23b rule 4: the body of `POST /description` is at most 16 KiB: 2 000 bytes of text can be longer in JSON.
 
 ## Commit
 
@@ -90,11 +89,20 @@ git commit --only -m "docs: describe <label>" -- <description file>
 - **Only that file.** `--only` with a path commits that path and leaves
   each other staged file staged and out of the commit. The hook
   `pre-commit` of ikarita runs as for each commit: it writes the map
-  pages that the new text changes and adds them, so the commit holds the
-  description file and those pages. The worker checks this first (see
-  "The order of work", step 1): after the commit, `git status` must show
-  no change to the map pages, and each other staged file must stay
-  staged.
+  pages that the new text changes and adds them. So the commit holds the
+  description file and those pages. When the tool is newer than the
+  committed map, the hook also raises the version, as at each commit.
+- **The evidence** (step 1 of the work, git 2.31.8 and git 2.54): git gives
+  the hook a temporary index, and the pages are in the commit. The real
+  index does not get them, so `post-commit` repairs it (11a). That repair
+  stopped when another file in `docs/ikarita/` was staged. It now goes path
+  by path (D547): the pages are clean after the commit, and each other
+  staged file stays staged.
+- **A new file.** `--only` refuses a file that git does not know, so the
+  server runs `git add --intent-to-add` first, and removes the file from
+  the index again when git makes no commit.
+- **With no hook of ikarita**, the commit holds only the description file.
+  When the hook says that it did not update the map, the page says it too.
 - **The answer** names the commit: `✓ Committed as 4f0c2a1: docs: describe refunds.`
 - **Before git runs**, the server refuses with 409 and one sentence:
 
@@ -102,7 +110,7 @@ git commit --only -m "docs: describe <label>" -- <description file>
 | --- | --- |
 | A merge, a rebase, a cherry-pick or a revert is in progress | `A merge is in progress. Commit the description file with the merge.` (the name of the operation in place of "merge") |
 | The file is the same as in `HEAD` | `Nothing to commit: the description file is the same as in the last commit.` |
-| The file has conflict markers or does not parse | `The description file has a merge conflict. Resolve it, then reload the page.` |
+| The file has conflict markers or does not parse | `The description file has a merge conflict or an error. Repair it, then reload the page.` |
 
 - **When git fails**, the server answers 500 with the first 5 lines of the
   standard error of git, and the page shows them under one sentence:
@@ -137,26 +145,25 @@ request.
   path and its revision; the data of the parts get the fields of 29a
   (texts with their source, `by`, `at`, old or not).
 - `GET /top/<stable name>` (23b) does not change.
+- `GET /` makes the page again when a description file changed on the disk,
+  with the same map of the code and the same compared point. So a reload
+  shows the text of an agent or of a Save.
+- One Save or Commit runs at a time.
 
 # The size
 
-**Before the work**: `local` 174 054 bytes of 180 000 (D336); the folders
-of 28a take about 600 bytes more, so about 5 350 bytes are free. The
-template view (D391): 17 335 bytes of 24 000.
+Measured in bytes, with no minification:
 
-| What | Where | Estimate |
-| --- | --- | --- |
-| The labels of the sources for each part (the code of the crate card, used for each part), the line "Written by …", the words of "Old text" | each delivery (`local`, `file`, `shared`) | about 350 bytes |
-| The button, the text field, Save, Cancel, Commit, the rules of the text, the words of the answers | the template view files, which only the local server sends (D391) | about 3 500 bytes of script and 500 of style |
-| The choice `Description file` and its preview of an entry | the template view files | about 900 bytes |
+| Files | Before | After | Limit |
+| --- | --- | --- | --- |
+| `local` | 176 526 | 177 528 | 180 000 |
+| `file` | 164 401 | 165 403 | 180 000 |
+| `/template.js` and `/template.css` | 17 418 | 18 736 | 24 000 |
+| `/edit.js` and `/edit.css` | none | 8 042 | 24 000 |
 
-- So `local` grows by about 350 bytes (to about 175 000 with 28a), and the
-  template view grows by about 4 900 bytes (to about 22 200 of 24 000).
-- **It fits, with little room.** When the template view passes 24 000
-  bytes, the edit part goes to a third pair of files, `/edit.js` and
-  `/edit.css`, with the rules of D391 (public, only the Host check, loaded
-  with the page). The limit of 24 000 bytes stays for each pair.
-- The worker measures each number after the first slice of the page.
+- The template view and the edit part together passed 24 000 bytes, so the
+  edit part is a pair of its own, `/edit.js` and `/edit.css`, with the rules
+  of D391: public, only the Host check, loaded with the served page.
 - The data of `example-fleet` (D338) does not change: its map has no
   description file.
 
@@ -223,29 +230,11 @@ template view (D391): 17 335 bytes of 24 000.
 **The release** comes after release A of the content and static folders
 (28a) and before their release B. Confirmed by the owner on 2026-12-23.
 
-# Proposed decisions
+# Decisions
 
-These rows are proposed. They are not in [the decisions](/decisions.md)
-until the owner accepts them. "Owner" marks what the owner decided on
-2026-12-23; "lead" marks a proposal of the lead.
-
-| Row | Decision | Changes |
-| --- | --- | --- |
-| D513 | A description can live outside the code, in one TOML file for each App in `docs/ikarita/descriptions/`, and `top.toml` for the parts with no App (owner: outside the code files, in `docs/ikarita/`; lead: one file for each App) | D52, D150 |
-| D514 | An entry has `text`, `by`, `at` and `code`; the tool writes one form, and a write of a read gives the same bytes (lead) | |
-| D515 | `code` is a hash of the own files, the span, the parts directly inside and the facts of the part, with LF line ends, 16 hexadecimal digits (lead) | |
-| D516 | The summary comes from the entry first, then the order of D117; the card and the page label each text with its source, and a part with an entry and a doc comment shows both (lead; both texts confirmed by the owner on 2026-12-23) | D117, D147 |
-| D517 | Nobody must check a description: the quiet line "Written by … The code changed after this text." takes the place of the age of D53 for an entry, and never fails a check (owner: no "not checked by a person", nobody is forced to check; lead: the words) | D53 |
-| D518 | `template = "file"` and the choice `Description file` in the template view, for each language, as the first row, with no choice picked at the start; the title `Choose where descriptions go` (lead, after the owner's question on the screen with one choice; the first row and no pick confirmed by the owner on 2026-12-23) | D346, D352 |
-| D519 | After `template = "file"`, a part with an entry or a doc comment counts as described; the hook and CI lines name `ikarita describe` (lead; the doc comment that counts confirmed by the owner on 2026-12-23) | D341, D354 |
-| D520 | After `template = "file"`, `AGENTS.md` and the skill tell agents to run `ikarita describe` with `--by <tool/model>` and never to add description comments to code files (lead) | D58, D340, D344, D355 |
-| D521 | The command `ikarita describe` with `--remove`, `--stale`, `--import`, `--prune`, `--dry-run` and `--json`; `--by` is required with no terminal (lead) | D57 |
-| D522 | The hook and `map` move the entry of a part that git renames and remove the entry of a removed part; `check` only warns `description-orphan` (lead) | |
-| D523 | **Later.** No merge driver for the description files in this release: the sorted entries with an empty line between them need the normal merge of git in most cases. A merge entry by entry in the driver comes later, if conflicts are a real problem (confirmed by the owner on 2026-12-23) | |
-| D524 | A person edits a description in the card of a served page: `Edit` or `Add a description`, a plain `<textarea>`, `Save` through `POST /description` with the revision of the file, and a refusal when the file changed; in each served page, with each template (owner: edit in the map, a textarea, no editor of rich text, and Edit in each served page confirmed on 2026-12-23; lead: the flow) | D392 |
-| D525 | `Commit` runs `git commit --only` of the one description file; the hook adds the map pages; a merge in progress, no change and a bad file are refused before git (owner: commit from the map; lead: the cases) | |
-| D526 | The edit part is in the template view files; the deliveries get only the labels and the line "Written by"; a third pair of files when the template view passes 24 000 bytes (lead) | D391 |
-| D527 | Two new words of the glossary: "Description file" and "Entry" (lead) | |
+The rows D513 to D527 are in [the decisions](/decisions.md), each with its
+mark: what the owner confirmed and what the lead proposed. The rows D547 to
+D549 come from the build; the owner has not confirmed them.
 
 # Open questions
 

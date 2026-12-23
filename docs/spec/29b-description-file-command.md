@@ -1,23 +1,21 @@
 ---
 type: Spec
 title: "ikarita spec 29b — the description file: the template view, the command ikarita describe, the check and the agents"
-description: "The choice Description file in the template view, the command ikarita describe and its options, the rule of the check and the hook in file mode, the block of AGENTS.md and the skill, and what happens when two branches change a description file. The second of three files. A draft: the owner has not accepted it."
+description: "The choice Description file in the template view, the command ikarita describe and its options, the rule of the check and the hook in file mode, the block of AGENTS.md and the skill, and what happens when two branches change a description file. The second of three files. Built on 2026-12-23."
 tags: [ikarita, spec, descriptions, description-file]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T15:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T22:09:37+09:00" }
 ---
 
-This file is the second of three files on the description file. It says how people and agents write the file. It is a
-draft: the owner has not accepted the spec as a whole. The proposed rows
-D513 to D527 are in [29c](/spec/29c-description-file-page.md),
-"Proposed decisions"; the owner confirmed the rows marked so on
-2026-12-23.
+This file is the second of three files on the description file. It says how people and agents write the file. The owner accepted the
+design on 2026-12-23, and it is built. The rows D513 to D527 and D547 to
+D549 are in [the decisions](/decisions.md).
 
 | File | What it specifies |
 | --- | --- |
 | [29a](/spec/29a-description-file.md) | The problem, the file, the entries, the hash of the code, the sources, old text, the map folder, moves and removals |
 | [29b](/spec/29b-description-file-command.md) | The choice in the template view, `ikarita describe`, the check, the hook and the agents, merges |
-| [29c](/spec/29c-description-file-page.md) | Edit and Commit in the page, the local server, the size, the tests, the order of work, the proposed decisions D513 to D527, what is out of scope |
+| [29c](/spec/29c-description-file-page.md) | Edit and Commit in the page, the local server, the size, the tests, the order of work, what is out of scope |
 
 # The choice in the template view
 
@@ -65,8 +63,8 @@ ikarita describe --prune [--dry-run] [--json]
 ```
 
 - **`<part>`** is a stable name (it has a `:`) or a path from the root of
-  the repository. A path gives the part whose `code` is that file and that
-  has no `span`, or the App or folder part whose folder it is. A path of
+  the repository. A path gives the part whose `code` is that file and   that has no `span`, or the App or folder part whose folder it is; a part
+  whose own name is the path comes first. A path of
   two parts or more is the error `describe-ambiguous`, which lists their
   stable names; a path or name of no part is `describe-unknown-part`.
 - **`<text>`** is the text; `-` reads it from standard input (for a text
@@ -125,8 +123,8 @@ no description).
   --by <your tool/model>`. Never add description comments to code files.
   Never edit `docs/ikarita/` by hand."
 - **The skill** gets the same rule as a third case of "Write a missing
-  description", and a line for `describe-*` errors. It stays at most 100
-  lines (D344): in the case `file`, the rules of each language do not
+  description", and a line for `describe-*` errors. It has at most 120
+  lines (115 before, D537): in the case `file`, the rules of each language do not
   apply, and the text says so in one line before them.
 - **The README of the map**, section "Descriptions": `The description of
   a part is its entry in docs/ikarita/descriptions/, else its doc comment
