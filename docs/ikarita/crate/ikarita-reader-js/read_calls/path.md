@@ -23,7 +23,7 @@ None.
 ## Uses
 
 - [module `ikarita-reader-js::address`](../address.md) · approximate · `use` line · [`crates/reader-js/src/read_calls/path.rs:8`](../../../../../crates/reader-js/src/read_calls/path.rs#L8)
-- [module `ikarita-reader-js::literal`](../literal.md) · approximate · path in the code · [`crates/reader-js/src/read_calls/path.rs:143`](../../../../../crates/reader-js/src/read_calls/path.rs#L143)
+- [module `ikarita-reader-js::literal`](../literal.md) · approximate · path in the code · [`crates/reader-js/src/read_calls/path.rs:158`](../../../../../crates/reader-js/src/read_calls/path.rs#L158)
 - [module `ikarita-reader-js::parse`](../parse.md) · approximate · `use` line · [`crates/reader-js/src/read_calls/path.rs:9`](../../../../../crates/reader-js/src/read_calls/path.rs#L9)
 
 ## Used by

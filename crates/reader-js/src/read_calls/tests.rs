@@ -147,3 +147,18 @@ fn the_loader_of_astro_has_its_folder_in_base() {
     assert_eq!(paths(&read(&source("{ pattern: '*.md' }"))).len(), 0);
     assert_eq!(read(&source("{ base: dir }")).read_dynamic, Some(2));
 }
+
+#[test]
+fn names_that_name_each_other_many_times_end_fast() {
+    let many = |name: &str| vec![name; 400].join(", ");
+    let source = format!(
+        "import fs from 'fs'; import path from 'path';\nconst d = 'x';\nconst c = path.join({});\nconst b = path.join({});\nconst a = path.join({});\nfs.readFileSync(path.join({}));\n",
+        many("d"),
+        many("c"),
+        many("b"),
+        many("a"),
+    );
+    let start = std::time::Instant::now();
+    read(&source);
+    assert!(start.elapsed().as_secs() < 5);
+}

@@ -8,6 +8,17 @@ use super::{Module, Reader, Start};
 use crate::address::NAMES;
 use crate::parse::{fixed_text, is_meta, text};
 
+/// The most steps of one path: a made-up file with names that name each
+/// other many times gives no path.
+const STEPS: usize = 64;
+
+/// The names that a path follows now, and its steps.
+#[derive(Default)]
+struct Trail<'t> {
+    names: HashSet<&'t str>,
+    steps: usize,
+}
+
 /// A path as far as the code fixes it.
 #[derive(Clone, Debug)]
 pub(super) struct Fixed {
@@ -50,15 +61,19 @@ impl Fixed {
 impl<'t> Reader<'_, 't> {
     /// The path of the argument of a call; `None` when it is not fixed.
     pub(super) fn path(&self, node: Node<'t>) -> Option<Fixed> {
-        self.fixed(node, &mut HashSet::new())
+        self.fixed(node, &mut Trail::default())
     }
 
     /// The fixed path of an expression; `None` when even its start is not
     /// fixed.
-    fn fixed(&self, node: Node<'t>, names: &mut HashSet<&'t str>) -> Option<Fixed> {
+    fn fixed(&self, node: Node<'t>, trail: &mut Trail<'t>) -> Option<Fixed> {
+        trail.steps += 1;
+        if trail.steps > STEPS {
+            return None;
+        }
         match node.kind() {
             "string" => Some(Fixed::new(Start::App, fixed_text(node, self.source)?)),
-            "template_string" => self.template(node, names),
+            "template_string" => self.template(node, trail),
             "binary_expression" => {
                 let (left, right) = (
                     node.child_by_field_name("left")?,
@@ -66,11 +81,11 @@ impl<'t> Reader<'_, 't> {
                 );
                 match text(node.child_by_field_name("operator")?, self.source) {
                     "+" => {
-                        let mut path = self.fixed(left, names)?;
-                        path.add(self.piece(right, names).as_deref());
+                        let mut path = self.fixed(left, trail)?;
+                        path.add(self.piece(right, trail).as_deref());
                         Some(path)
                     }
-                    "??" | "||" => self.fixed(right, names),
+                    "??" | "||" => self.fixed(right, trail),
                     _ => None,
                 }
             }
@@ -81,7 +96,7 @@ impl<'t> Reader<'_, 't> {
                 }
                 match self.function(function)? {
                     (Module::Path, "join" | "resolve") => {
-                        self.join(node.child_by_field_name("arguments")?, names)
+                        self.join(node.child_by_field_name("arguments")?, trail)
                     }
                     _ => None,
                 }
@@ -93,20 +108,20 @@ impl<'t> Reader<'_, 't> {
             | "await_expression"
             | "non_null_expression"
             | "as_expression"
-            | "satisfies_expression" => self.fixed(node.named_child(0)?, names),
+            | "satisfies_expression" => self.fixed(node.named_child(0)?, trail),
             "identifier" => {
                 let name = text(node, self.source);
                 if name == "__dirname" {
                     return Some(Fixed::new(Start::File, String::new()));
                 }
-                if names.len() >= NAMES || !names.insert(name) {
+                if trail.names.len() >= NAMES || !trail.names.insert(name) {
                     return None;
                 }
                 let found = self
                     .collector
                     .binding(node, name)
-                    .and_then(|value| self.fixed(value, names));
-                names.remove(name);
+                    .and_then(|value| self.fixed(value, trail));
+                trail.names.remove(name);
                 found
             }
             _ => None,
@@ -114,27 +129,27 @@ impl<'t> Reader<'_, 't> {
     }
 
     /// The text of a piece that comes after the start of a path.
-    fn piece(&self, node: Node<'t>, names: &mut HashSet<&'t str>) -> Option<String> {
-        let piece = self.fixed(node, names)?;
+    fn piece(&self, node: Node<'t>, trail: &mut Trail<'t>) -> Option<String> {
+        let piece = self.fixed(node, trail)?;
         (piece.start == Start::App && !piece.open && !piece.path.is_empty()).then_some(piece.path)
     }
 
     /// `path.join(a, b)` and `path.resolve(a, b)`.
-    fn join(&self, arguments: Node<'t>, names: &mut HashSet<&'t str>) -> Option<Fixed> {
+    fn join(&self, arguments: Node<'t>, trail: &mut Trail<'t>) -> Option<Fixed> {
         let mut cursor = arguments.walk();
         let mut list = arguments
             .named_children(&mut cursor)
             .filter(|node| node.kind() != "comment");
-        let mut path = self.fixed(list.next()?, names)?;
+        let mut path = self.fixed(list.next()?, trail)?;
         for argument in list {
             path.add(Some("/"));
-            path.add(self.piece(argument, names).as_deref());
+            path.add(self.piece(argument, trail).as_deref());
         }
         Some(path)
     }
 
     /// A template: its fixed text up to the first value that is not fixed.
-    fn template(&self, node: Node<'t>, names: &mut HashSet<&'t str>) -> Option<Fixed> {
+    fn template(&self, node: Node<'t>, trail: &mut Trail<'t>) -> Option<Fixed> {
         let mut cursor = node.walk();
         let mut path: Option<Fixed> = None;
         for child in node.named_children(&mut cursor) {
@@ -145,12 +160,12 @@ impl<'t> Reader<'_, 't> {
             };
             match (&mut path, literal) {
                 (None, Some(literal)) => path = Some(Fixed::new(Start::App, literal)),
-                (None, None) => path = Some(self.fixed(child.named_child(0)?, names)?),
+                (None, None) => path = Some(self.fixed(child.named_child(0)?, trail)?),
                 (Some(path), Some(literal)) => path.add(Some(&literal)),
                 (Some(path), None) => {
                     let piece = child
                         .named_child(0)
-                        .and_then(|value| self.piece(value, names));
+                        .and_then(|value| self.piece(value, trail));
                     path.add(piece.as_deref());
                 }
             }
