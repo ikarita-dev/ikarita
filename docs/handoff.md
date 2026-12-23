@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-23"
 description: "The state of the work on ikarita: the published version, the release that is prepared, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T19:35:03+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T20:41:46+09:00" }
 ---
 
 # Handoff — the state of 2026-12-23
@@ -14,19 +14,17 @@ and the newest entries of the [log](/log.md).
 
 ## 1. State
 
-- **Published:** `0.1.0-alpha.17` (2026-12-23), tag `v0.1.0-alpha.17` on
-  `20aa701d`. Thirteen crates on crates.io, the GitHub Release with the
+- **Published:** `0.1.0-alpha.18` (2026-12-23), tag `v0.1.0-alpha.18` on
+  `0db0ec8b`. Thirteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
-- **Prepared, not published:** `0.1.0-alpha.18` (section 2).
 - **Ruby is complete:** releases A, B and C (specs `27a` to `27e`) are in
   `0.1.0-alpha.13`, `0.1.0-alpha.14` and `0.1.0-alpha.15`. Issue #8 is
   closed.
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `release/0.1.0-alpha.18` (section 2),
-  `docs/description-file-spec` (section 3), and the branches of the audit
-  (below). `feat/folders-a` and `docs/content-static-spec` are merged into
+- **Branches with work on them:** `docs/description-file-spec`
+  (section 3), and the branches of the audit (below). `feat/folders-a` and `docs/content-static-spec` are merged into
   `development`; delete them only with the owner's yes.
 - **The audit of December** runs on its own branches. Its reports are on
   `audit/2026-12-reports`. Its repairs are on `fix/fleet-size-check`
@@ -41,8 +39,8 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The release `0.1.0-alpha.18`
 
-It is prepared on the branch `release/0.1.0-alpha.18`; nothing is
-published. It carries release A of the content folders and the static
+It is published (2026-12-23, run 51320148895): the site, the thirteen
+crates and the GitHub Release. It carries release A of the content folders and the static
 folders ([28a](/spec/28a-content-and-static-folders.md),
 [28b](/spec/28b-content-and-static-work.md), D500 to D512 and D541 to
 D546), for JavaScript, TypeScript and Ruby:
@@ -57,7 +55,7 @@ an older version opens with the view of its version (D84). The committed
 map of a repository gets one larger change at the update; the README says
 it.
 
-The owner approves the merge and the tag. The release follows
+The record of the release is in
 [ticket 21](/build/tickets/21-release.md); no new crate.
 
 The release before it, `0.1.0-alpha.17`, is the smooth start
