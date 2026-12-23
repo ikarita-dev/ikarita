@@ -74,11 +74,13 @@ The full baseline `cargo xtask ci` passed. The test harnesses reported
 | Item of 1f | State | Branch and next step |
 | --- | --- | --- |
 | F1 | Running | `fix/fleet-size-check`. Test `27f934d0` showed both one-byte overruns. The three fleet tests pass at `6daef553`. Check all gates. |
-| F2 | Running | `fix/browser-service-ports`. [Start failure](2026-12-notes/1e-browser-start.md) in `012d2e5a`. Test `049f5c95` shows three port selections and one log. Check the repair. |
+| F2 | Running | `fix/browser-service-ports`. [Start failure](2026-12-notes/1e-browser-start.md) in `012d2e5a`. Test `049f5c95` showed three port selections and one log. At `32d61c81` all five setup tests pass. Check both real starts. |
 | F3 | Running | `perf/reuse-map-lines`. Test `6a65d184` showed zero retained groups. At `0601f633` all 12 motion and line tests pass. Check the times and all gates. |
 | Report | Not started | Link the repairs, measurements, risks and limits. |
 
-Each test failed on its branch before the repair. Check the three
-builds on all inputs. Keep the timing groups separate.
+Each test failed on its branch before the repair. F3 produced the same
+map files and snapshot data on all 14 apps, apart from the generation
+time. Check the drawings and the other builds. Keep the timing groups
+separate.
 
 No stop for a usage limit.
