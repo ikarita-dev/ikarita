@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-24"
 description: "The state of the work on ikarita: the published version, the release that is prepared, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T00:26:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T02:15:23+09:00" }
 ---
 
 # Handoff — the state of 2026-12-24
@@ -14,18 +14,17 @@ and the newest entries of the [log](/log.md).
 
 ## 1. State
 
-- **Published:** `0.1.0-alpha.18` (2026-12-23), tag `v0.1.0-alpha.18` on
-  `0db0ec8b`. Thirteen crates on crates.io, the GitHub Release with the
+- **Published:** `0.1.0-alpha.19` (2026-12-24), tag `v0.1.0-alpha.19` on
+  `f0aa92c1`. Thirteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
-- **Prepared, not published:** `0.1.0-alpha.19` (section 2).
 - **Ruby is complete:** releases A, B and C (specs `27a` to `27e`) are in
   `0.1.0-alpha.13`, `0.1.0-alpha.14` and `0.1.0-alpha.15`. Issue #8 is
   closed.
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `release/0.1.0-alpha.19` (section 2),
-  `feat/php-a` (section 3), and the branches of the audit (below).
+- **Branches with work on them:** `feat/php-a` and `docs/python-spec`
+  (section 3), and the branches of the audit (below).
   `feat/description-file` and `chore/ci-macos-and-prompt` are merged into
   `development`; delete them only with the owner's yes.
 - **The audit of December** runs on its own branches. Its reports are on
@@ -41,8 +40,8 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The release `0.1.0-alpha.19`
 
-It is prepared on the branch `release/0.1.0-alpha.19`; nothing is
-published. It carries the descriptions outside the code
+It is published (2026-12-24, run 51378677051): the site, the thirteen
+crates and the GitHub Release. It carries the descriptions outside the code
 ([29a](/spec/29a-description-file.md),
 [29b](/spec/29b-description-file-command.md),
 [29c](/spec/29c-description-file-page.md), D513 to D527, D547 to D549 and
@@ -63,9 +62,10 @@ The map data is format 7 and the snapshot is version 9 (D548). A share of
 an older version opens with the view of its version (D84). The README says
 what the update changes in a repository.
 
-The owner gave the permission to publish when all is green (2026-12-23).
-The merge, the push of `main` and the tag come next. The release follows
-[ticket 21](/build/tickets/21-release.md); no new crate.
+The record of the release is in
+[ticket 21](/build/tickets/21-release.md); no new crate. The owner gave the
+lead the open decisions and the publication of each finished release until
+the Python reader is published (2026-12-24).
 
 The release before it, `0.1.0-alpha.18`, is release A of the content
 folders and the static folders ([28a](/spec/28a-content-and-static-folders.md),
