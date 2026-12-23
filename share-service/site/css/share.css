@@ -67,8 +67,9 @@
 }
 .browser-shot img { width: 100%; border: 0; border-radius: 0; }
 
-/* Install: Cargo and the binaries side by side, on the columns of the
-   hero, then the first two commands and the link to the guide. */
+/* Install: the install script and cargo binstall side by side, on the
+   columns of the hero, the prompt for an agent, then the first two
+   commands and the link to the guide. */
 .needs { margin-top: var(--s-2); color: var(--soft); }
 .needs code { white-space: nowrap; }
 .options {
@@ -98,6 +99,13 @@
 .link-row:hover { border-color: var(--accent); background: var(--panel-3); }
 .link-row:hover .arrow, .guide-link:hover .arrow { transform: translateX(3px); }
 .option-note { margin-top: 10px; color: var(--muted); font-size: 15px; }
+
+/* The prompt for an agent (D538): a text to paste, under the two ways. */
+.agent-prompt { margin-top: var(--s-4); }
+.agent-prompt h3 { font-size: 17px; font-weight: 650; }
+.agent-prompt p { margin-top: 8px; color: var(--soft); }
+.agent-prompt .command { margin-top: var(--s-2); }
+.install .ask code { white-space: normal; }
 
 .then {
   display: grid;

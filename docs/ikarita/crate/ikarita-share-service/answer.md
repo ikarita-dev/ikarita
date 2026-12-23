@@ -33,7 +33,7 @@ None.
 - [module `ikarita-share-service::cors`](cors.md) · approximate · `use` line, path in the code · [`share-service/src/cors.rs:13`](../../../../share-service/src/cors.rs#L13)
 - [module `ikarita-share-service::pages`](pages.md) · approximate · `use` line, path in the code · [`share-service/src/pages.rs:8`](../../../../share-service/src/pages.rs#L8)
 - [module `ikarita-share-service::route`](route.md) · approximate · `use` line, path in the code · [`share-service/src/route.rs:7`](../../../../share-service/src/route.rs#L7)
-- [module `ikarita-share-service::site`](site.md) · approximate · `use` line, path in the code · [`share-service/src/site.rs:7`](../../../../share-service/src/site.rs#L7)
+- [module `ikarita-share-service::site`](site.md) · approximate · `use` line, path in the code · [`share-service/src/site.rs:8`](../../../../share-service/src/site.rs#L8)
 
 ## Neighbours
 

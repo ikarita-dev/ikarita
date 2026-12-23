@@ -35,7 +35,7 @@ None.
 - [module `ikarita-share-service::pages`](pages.md) · approximate · `use` line, path in the code · [`share-service/src/pages.rs:9`](../../../../share-service/src/pages.rs#L9)
 - [module `ikarita-share-service::route`](route.md) · approximate · `use` line · [`share-service/src/route.rs:8`](../../../../share-service/src/route.rs#L8)
 - [module `ikarita-share-service::share`](share.md) · approximate · `use` line · [`share-service/src/share.rs:6`](../../../../share-service/src/share.rs#L6)
-- [module `ikarita-share-service::site`](site.md) · approximate · `use` line · [`share-service/src/site.rs:9`](../../../../share-service/src/site.rs#L9)
+- [module `ikarita-share-service::site`](site.md) · approximate · `use` line · [`share-service/src/site.rs:10`](../../../../share-service/src/site.rs#L10)
 - [module `ikarita-share-service::sweep`](sweep.md) · approximate · `use` line · [`share-service/src/sweep.rs:5`](../../../../share-service/src/sweep.rs#L5)
 
 ## Neighbours
