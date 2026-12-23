@@ -37,7 +37,9 @@ fn symbol_keys_and_sequences_of_sidekiq() {
             ("last", 13)
         ]
     );
-    assert_eq!(top[1].value, Value::Other);
+    let texts = |words: [&str; 2]| Value::List(words.map(str::to_owned).to_vec());
+    assert_eq!(top[1].value, texts(["default", "mail"]));
+    assert_eq!(top[3].value, texts(["a", "b"]));
     let schedule = map(map(&top, "scheduler").expect("map"), "schedule").expect("map");
     assert_eq!(
         text(map(schedule, "hello").expect("map"), "cron"),
@@ -82,4 +84,21 @@ fn an_empty_file_and_a_first_document_marker() {
     assert_eq!(read("# only a comment\n"), Some(Vec::new()));
     let top = read("---\na: b\n").expect("readable");
     assert_eq!(keys(&top), [("a", 2)]);
+}
+
+#[test]
+fn a_flow_form_on_one_line() {
+    let source = "a:\n  path: '/x/{id}'\n  methods: [GET, 'HEAD']\n  controller: { path: ../src/, 'a b': [1, {c: d}] }\n  empty: []\n  bad: { x }\nb:\n  - c: d\n";
+    let top = read(source).expect("readable");
+    let a = map(&top, "a").expect("a mapping");
+    assert_eq!(text(a, "path"), Some("/x/{id}"));
+    let texts = |words: &[&str]| Value::List(words.iter().map(|w| (*w).to_owned()).collect());
+    assert_eq!(a[1].value, texts(&["GET", "HEAD"]));
+    let inner = map(a, "controller").expect("a mapping");
+    assert_eq!(text(inner, "path"), Some("../src/"));
+    assert_eq!(keys(inner), [("path", 4), ("a b", 4)]);
+    assert_eq!(inner[1].value, Value::Other);
+    assert_eq!(a[3].value, texts(&[]));
+    assert_eq!(a[4].value, Value::Other);
+    assert_eq!(top[1].value, Value::Other);
 }

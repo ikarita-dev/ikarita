@@ -29,12 +29,12 @@ None.
 ## Used by
 
 - [module `ikarita-reader-ruby::entry_points`](entry_points.md) · approximate · `use` line · [`crates/reader-ruby/src/entry_points.rs:17`](../../../../crates/reader-ruby/src/entry_points.rs#L17)
-- [module `ikarita-reader-ruby::facts`](facts.md) · approximate · `use` line · [`crates/reader-ruby/src/facts.rs:18`](../../../../crates/reader-ruby/src/facts.rs#L18)
+- [module `ikarita-reader-ruby::facts`](facts.md) · approximate · `use` line · [`crates/reader-ruby/src/facts.rs:19`](../../../../crates/reader-ruby/src/facts.rs#L19)
 - [module `ikarita-reader-ruby::folders`](folders.md) · approximate · `use` line · [`crates/reader-ruby/src/folders.rs:10`](../../../../crates/reader-ruby/src/folders.rs#L10)
-- [module `ikarita-reader-ruby::jobs`](jobs.md) · approximate · `use` line · [`crates/reader-ruby/src/jobs.rs:17`](../../../../crates/reader-ruby/src/jobs.rs#L17)
+- [module `ikarita-reader-ruby::jobs`](jobs.md) · approximate · `use` line · [`crates/reader-ruby/src/jobs.rs:18`](../../../../crates/reader-ruby/src/jobs.rs#L18)
 - [module `ikarita-reader-ruby::parts`](parts.md) · approximate · `use` line · [`crates/reader-ruby/src/parts.rs:15`](../../../../crates/reader-ruby/src/parts.rs#L15)
 
-Indirect: 13 more parts, through the parts above.
+Indirect: 12 more parts, through the parts above.
 
 ## Neighbours
 

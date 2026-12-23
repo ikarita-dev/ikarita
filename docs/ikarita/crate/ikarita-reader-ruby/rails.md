@@ -27,10 +27,10 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-ruby::facts`](facts.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/facts.rs:21`](../../../../crates/reader-ruby/src/facts.rs#L21)
+- [module `ikarita-reader-ruby::facts`](facts.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/facts.rs:22`](../../../../crates/reader-ruby/src/facts.rs#L22)
 - [module `ikarita-reader-ruby::parts`](parts.md) · approximate · path in the code · [`crates/reader-ruby/src/parts.rs:87`](../../../../crates/reader-ruby/src/parts.rs#L87)
 
-Indirect: 16 more parts, through the parts above.
+Indirect: 15 more parts, through the parts above.
 
 ## Neighbours
 

@@ -4,9 +4,9 @@
 //! regular expression, or a call whose words are not literal, is not read:
 //! the entry `inflection rules that the map cannot read`, at its line.
 
+use ikarita_jsonc::inflect::Inflections;
 use ikarita_model::{NotLookedFor, Place};
 
-use super::Inflections;
 use crate::entries::{INFLECTIONS, entry};
 use crate::parse::{Arg, DslFile};
 use crate::routes::word;

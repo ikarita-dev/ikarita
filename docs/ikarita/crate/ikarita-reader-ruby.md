@@ -38,7 +38,8 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 24 relations of parts inside · [`crates/reader-ruby/Cargo.toml:11`](../../../crates/reader-ruby/Cargo.toml#L11)
+- [crate `ikarita-jsonc`](ikarita-jsonc.md) · exact · Cargo dependency, and 7 relations of parts inside · [`crates/reader-ruby/Cargo.toml:11`](../../../crates/reader-ruby/Cargo.toml#L11)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 24 relations of parts inside · [`crates/reader-ruby/Cargo.toml:12`](../../../crates/reader-ruby/Cargo.toml#L12)
 
 ## Used by
 
@@ -49,16 +50,18 @@ None.
 ```mermaid
 flowchart TB
   crate__ikarita("crate ikarita · library, binary")
+  crate__ikarita_jsonc("crate ikarita-jsonc · library")
   crate__ikarita_model("crate ikarita-model · library")
   crate__ikarita_reader_ruby("crate ikarita-reader-ruby · library"):::this
   crate__ikarita --> crate__ikarita_reader_ruby
+  crate__ikarita_reader_ruby --> crate__ikarita_jsonc
   crate__ikarita_reader_ruby --> crate__ikarita_model
   classDef this stroke-width:3px
 ```
 
 ## Inside
 
-This part has 27 parts inside, 1 related part outside and 127 relations.
+This part has 26 parts inside, 2 related parts outside and 129 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -67,7 +70,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-reader-ruby::comments`](ikarita-reader-ruby/comments.md) · The comments of a Ruby file (29a, D595), from the tree of its parse. · uses 1, used by 0
-- [module `ikarita-reader-ruby::facts`](ikarita-reader-ruby/facts.md) · The facts of a run (27a to 27c): the parts, the relations of the `require` lines, of the constants and of the gems of the repository, the files that are not owned, and what the map did not look for. · uses 17, used by 0
+- [module `ikarita-reader-ruby::facts`](ikarita-reader-ruby/facts.md) · The facts of a run (27a to 27c): the parts, the relations of the `require` lines, of the constants and of the gems of the repository, the files that are not owned, and what the map did not look for. · uses 18, used by 0
 
 ### Row 2
 
@@ -91,15 +94,15 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-reader-ruby::associations`](ikarita-reader-ruby/associations.md) · The associations of the models (27e, "The associations"; D417): in a kept file of `app/models/`, each `belongs_to`, `has_one`, `has_many` and `has_and_belongs_to_many` with a symbol names a constant: `class_name:` when it is a fixed text, else the singular of the symbol for `has_many` and `has_and_belongs_to_many`, else the symbol, in camel case. · uses 4, used by 1
 - [module `ikarita-reader-ruby::describe`](ikarita-reader-ruby/describe.md) · Where the description of each part comes from (27b, "Descriptions"; D405): a file from the doc comment of its own declaration, else of its first top-level declaration, else from its first comment; a folder from its namespace file; an App from its gemspec, its `config/application.rb`, its `config.ru` or its entry file. · uses 6, used by 1
 - [module `ikarita-reader-ruby::entries`](ikarita-reader-ruby/entries.md) · What the Ruby reader did not look for (27a, "The entries of what the map did not look for"; 27c; D46): the texts and their entries. · uses 3, used by 6
+- [module `ikarita-reader-ruby::inflections`](ikarita-reader-ruby/inflections.md) · The calls of `config/initializers/inflections.rb` as data (27e, "The inflection rules"): `inflect.irregular "a", "b"`, `inflect.uncountable "a"` and `inflect.acronym "A"` with literal words. · uses 5, used by 1
 - [module `ikarita-reader-ruby::parts`](ikarita-reader-ruby/parts.md) · The parts of the reader (27a, "The Apps"; 27b, "Folders and files", "Descriptions"): each App, its folders between the App folder and a kept code file, and each kept code file. · uses 10, used by 4
 - [module `ikarita-reader-ruby::require`](ikarita-reader-ruby/require.md) · The file of a `require` line (27c, "require_relative, require and autoload"): `require_relative` from the folder of the file, `require` from the load folders of the App, `load` from the App folder. · uses 4, used by 1
-- [module `ikarita-reader-ruby::routes`](ikarita-reader-ruby/routes.md) · The routes of a Rails app or engine (27e, "The routes"; D415): the calls of `config/routes.rb` and of each `config/routes/<name>.rb` that a `draw :name` names, as data, with the scopes of Rails around them. · uses 4, used by 3
 
 ### Row 6
 
 - [module `ikarita-reader-ruby::deps`](ikarita-reader-ruby/deps.md) · The gems of the repository (27c, "The gems of the repository"): an exact `package-dependency` from an App to the App of a gem that its Gemfile names by `path:` or by name, or that its gemspec names. · uses 2, used by 1
 - [module `ikarita-reader-ruby::index`](ikarita-reader-ruby/~69ndex.md) · The constants of an App (27c, "Constants by the naming rule of Zeitwerk"; D403, D407): the name of each kept file from its root, the full name of each `class` and `module`, the owner of a known name, and the file of a reference by the lexical nesting of Ruby. · uses 1, used by 6
-- [module `ikarita-reader-ruby::inflect`](ikarita-reader-ruby/inflect.md) · The English inflection rules of Rails (27e, "The inflection rules"; D414): one fixed copy of the default rules of Active Support (plural, singular, irregular, uncountable), and the literal `irregular`, `uncountable` and `acronym` calls of `config/initializers/inflections.rb`. · uses 4, used by 4
+- [module `ikarita-reader-ruby::routes`](ikarita-reader-ruby/routes.md) · The routes of a Rails app or engine (27e, "The routes"; D415): the calls of `config/routes.rb` and of each `config/routes/<name>.rb` that a `draw :name` names, as data, with the scopes of Rails around them. · uses 4, used by 3
 - [module `ikarita-reader-ruby::views`](ikarita-reader-ruby/views.md) · The views of a Rails app as pages (27e, "The views as pages"; D416): each template `app/views/<folder>/<name>.<handler>` whose folder names a kept controller or mailer file is a page of that file. · uses 2, used by 1
 - [module `ikarita-reader-ruby::word`](ikarita-reader-ruby/word.md) · The word, the outputs and the tags of an App (27a, "The word, the outputs and the tags"; D32, D204, D242). · uses 4, used by 9
 
@@ -110,4 +113,3 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-reader-ruby::paths`](ikarita-reader-ruby/paths.md) · The paths of the repository (27a, "Rules for the whole reader"): the folder and the name of a path, a path from a folder, and the code files. · uses 0, used by 16
 - [module `ikarita-reader-ruby::rails`](ikarita-reader-ruby/rails.md) · The words of the known folders of Rails (27b, D425) and the base classes of a Rails app that get no line (27c, D424). · uses 1, used by 2
 - [module `ikarita-reader-ruby::stack`](ikarita-reader-ruby/stack.md) · The size of the stack on which the reader parses (19a, 27a): tree-sitter parses with a stack of its own, and the reader walks a tree with a cursor, not by recursion; the large stack is a margin for the code of the libraries. · uses 0, used by 1
-- [module `ikarita-reader-ruby::yaml`](ikarita-reader-ruby/yaml.md) · A small reader of the YAML of the schedule files (27e, "Jobs from declared schedules"; D418, D470): `config/recurring.yml`, `config/schedule.yml` and `config/sidekiq.yml`. · uses 0, used by 2

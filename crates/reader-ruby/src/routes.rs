@@ -11,10 +11,10 @@ mod verbs;
 
 use std::collections::BTreeMap;
 
+use ikarita_jsonc::inflect::Inflections;
 use ikarita_model::{Budget, NotLookedFor, Place};
 
 use crate::entries::{GEM_ROUTES, entry};
-use crate::inflect::Inflections;
 use crate::parse::{Arg, DslFile};
 
 pub(crate) use scope::Scope;

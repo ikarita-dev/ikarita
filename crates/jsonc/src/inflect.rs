@@ -6,10 +6,8 @@
 //! is `OrdersController`, `has_many :line_items` is `LineItem`.
 
 mod pattern;
-mod read;
 
 use pattern::Pattern;
-pub(crate) use read::read;
 
 /// The plural rules of Active Support, in the order of their definition:
 /// the last rule is tried first.
@@ -106,7 +104,7 @@ struct Rule {
 /// The rules of one App: the defaults and the calls of its
 /// `inflections.rb`. The rules are kept with the last one first.
 #[derive(Clone, Debug)]
-pub(crate) struct Inflections {
+pub struct Inflections {
     plurals: Vec<Rule>,
     singulars: Vec<Rule>,
     uncountables: Vec<String>,
@@ -192,7 +190,7 @@ impl Inflections {
 
     /// Adds an irregular pair of `inflections.rb`: its rules come before
     /// each other rule, as in Rails.
-    pub(crate) fn add_irregular(&mut self, one: &str, many: &str) {
+    pub fn add_irregular(&mut self, one: &str, many: &str) {
         self.uncountables
             .retain(|word| !word.eq_ignore_ascii_case(one) && !word.eq_ignore_ascii_case(many));
         for (rule, plural) in Self::irregular_rules(one, many) {
@@ -205,7 +203,7 @@ impl Inflections {
     }
 
     /// Adds an uncountable word.
-    pub(crate) fn add_uncountable(&mut self, word: &str) {
+    pub fn add_uncountable(&mut self, word: &str) {
         let word = word.to_ascii_lowercase();
         if !self.uncountables.contains(&word) {
             self.uncountables.push(word);
@@ -213,7 +211,7 @@ impl Inflections {
     }
 
     /// Adds an acronym (`API`).
-    pub(crate) fn add_acronym(&mut self, word: &str) {
+    pub fn add_acronym(&mut self, word: &str) {
         if is_plain(word) && !self.acronyms.iter().any(|known| known == word) {
             self.acronyms.push(word.to_owned());
         }
@@ -245,19 +243,22 @@ impl Inflections {
     }
 
     /// The plural of a word (`order` gives `orders`).
-    pub(crate) fn plural(&self, word: &str) -> String {
+    #[must_use]
+    pub fn plural(&self, word: &str) -> String {
         self.apply(word, &self.plurals)
     }
 
     /// The singular of a word (`line_items` gives `line_item`).
-    pub(crate) fn singular(&self, word: &str) -> String {
+    #[must_use]
+    pub fn singular(&self, word: &str) -> String {
         self.apply(word, &self.singulars)
     }
 
     /// The constant name of a path in snake case, as `camelize` of
     /// Rails: `admin/line_items` gives `Admin::LineItems`, and an acronym
     /// keeps its case (`api_keys` gives `APIKeys` with `API`).
-    pub(crate) fn camel(&self, path: &str) -> String {
+    #[must_use]
+    pub fn camel(&self, path: &str) -> String {
         path.split('/')
             .map(|segment| {
                 segment

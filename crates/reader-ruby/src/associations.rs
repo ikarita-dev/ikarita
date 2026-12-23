@@ -7,9 +7,9 @@
 //! the call. `polymorphic: true` gives nothing.
 
 use crate::index::Index;
-use crate::inflect::Inflections;
 use crate::parse::RbFile;
 use crate::paths::{at_or_below, in_folder};
+use ikarita_jsonc::inflect::Inflections;
 
 /// One line of an association: the file, its line and the call as
 /// written up to the symbol (`belongs_to :customer`).

@@ -1,10 +1,10 @@
 //! A small reader of the YAML of the schedule files (27e, "Jobs from
 //! declared schedules"; D418, D470): `config/recurring.yml`,
 //! `config/schedule.yml` and `config/sidekiq.yml`. It reads block mappings
-//! of plain or quoted texts, with the line of each key. A block sequence,
-//! a block text (`|`, `>`) and a flow form that ends on its line
-//! (`args: [ 1000 ]`) are values that the reader does not need: they are
-//! `Other`. An anchor, an alias, a merge key, a tag, ERB (`<%`), a second
+//! of plain or quoted texts, with the line of each key, and the routes of
+//! Symfony (31e). A sequence of texts is a list, and a flow form that ends
+//! on its line (`[GET, HEAD]`, `{ path: /x }`) is read. A block text (`|`,
+//! `>`) and a sequence of other values are `Other`. An anchor, an alias, a merge key, a tag, ERB (`<%`), a second
 //! document, a flow form over several lines, a text over several lines or
 //! a tab in the indentation make the file one that cannot be read. No YAML
 //! library (16d).
@@ -16,7 +16,7 @@ const DEPTH: usize = 8;
 
 /// One key of a mapping, with its line (from 1) and its value.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub(crate) struct Entry {
+pub struct Entry {
     pub key: String,
     pub line: u32,
     pub value: Value,
@@ -24,23 +24,27 @@ pub(crate) struct Entry {
 
 /// The value of a key.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub(crate) enum Value {
+pub enum Value {
     Text(String),
     Map(Vec<Entry>),
-    /// A sequence, a block text or a flow form: not read.
+    /// A sequence of plain or quoted texts, as a block or on one line.
+    List(Vec<String>),
+    /// Another sequence, a block text or another flow form: not read.
     Other,
 }
 
 impl Entry {
     /// The key without the colon of a Ruby symbol (`:schedule:` of
     /// Sidekiq is the key `:schedule`).
-    pub(crate) fn name(&self) -> &str {
+    #[must_use]
+    pub fn name(&self) -> &str {
         self.key.strip_prefix(':').unwrap_or(&self.key)
     }
 }
 
 /// The text of the key `name` of a mapping, if it is a text.
-pub(crate) fn text<'a>(map: &'a [Entry], name: &str) -> Option<&'a str> {
+#[must_use]
+pub fn text<'a>(map: &'a [Entry], name: &str) -> Option<&'a str> {
     map.iter()
         .rev()
         .find(|entry| entry.name() == name)
@@ -51,7 +55,8 @@ pub(crate) fn text<'a>(map: &'a [Entry], name: &str) -> Option<&'a str> {
 }
 
 /// The mapping of the key `name` of a mapping, if it is one.
-pub(crate) fn map<'a>(map: &'a [Entry], name: &str) -> Option<&'a [Entry]> {
+#[must_use]
+pub fn map<'a>(map: &'a [Entry], name: &str) -> Option<&'a [Entry]> {
     map.iter()
         .rev()
         .find(|entry| entry.name() == name)
@@ -70,7 +75,8 @@ struct Line<'s> {
 
 /// The top mapping of a file; `None` for a file that the reader cannot
 /// read. An empty file is an empty mapping.
-pub(crate) fn read(source: &str) -> Option<Vec<Entry>> {
+#[must_use]
+pub fn read(source: &str) -> Option<Vec<Entry>> {
     let mut lines: Vec<Line<'_>> = Vec::new();
     for (at, raw) in source.lines().enumerate() {
         let body = raw.trim_start_matches(' ');
@@ -121,8 +127,9 @@ fn mapping(lines: &[Line<'_>], at: &mut usize, indent: usize, depth: usize) -> O
         let value = if rest.is_empty() {
             match lines.get(*at) {
                 Some(next) if next.text.starts_with('-') && next.indent >= indent => {
+                    let from = *at;
                     skip(lines, at, indent, true);
-                    Value::Other
+                    texts(&lines[from..*at])
                 }
                 Some(next) if next.indent > indent => {
                     Value::Map(mapping(lines, at, next.indent, depth + 1)?)
@@ -136,7 +143,7 @@ fn mapping(lines: &[Line<'_>], at: &mut usize, indent: usize, depth: usize) -> O
             if !closed(rest) {
                 return None;
             }
-            Value::Other
+            flow(rest, line.line, depth + 1)
         } else {
             let value = scalar(rest)?;
             if lines.get(*at).is_some_and(|next| next.indent > indent) {
@@ -151,6 +158,80 @@ fn mapping(lines: &[Line<'_>], at: &mut usize, indent: usize, depth: usize) -> O
         });
     }
     Some(entries)
+}
+
+/// The value of a block sequence: a list when each item is one text.
+fn texts(lines: &[Line<'_>]) -> Value {
+    lines
+        .iter()
+        .map(|line| {
+            let item = line.text.strip_prefix("- ")?.trim();
+            let plain = !item.starts_with(['[', '{', '&', '*', '!', '|', '>', '-']);
+            (plain && split_key(item).is_none()).then(|| scalar(item))?
+        })
+        .collect::<Option<Vec<_>>>()
+        .map_or(Value::Other, Value::List)
+}
+
+/// The value of a flow form on one line, whose brackets close.
+fn flow(text: &str, line: u32, depth: usize) -> Value {
+    let inner = |open: char, close: char| text.strip_prefix(open)?.strip_suffix(close);
+    if depth > DEPTH {
+        return Value::Other;
+    }
+    if let Some(items) = inner('[', ']') {
+        return pieces(items)
+            .into_iter()
+            .map(|item| (!item.starts_with(['[', '{'])).then(|| scalar(item))?)
+            .collect::<Option<Vec<_>>>()
+            .map_or(Value::Other, Value::List);
+    }
+    let Some(items) = inner('{', '}') else {
+        return Value::Other;
+    };
+    pieces(items)
+        .into_iter()
+        .map(|item| {
+            let (key, rest) = split_key(item)?;
+            let rest = rest.trim();
+            let value = if rest.starts_with(['[', '{']) {
+                flow(rest, line, depth + 1)
+            } else {
+                Value::Text(scalar(rest)?)
+            };
+            Some(Entry { key, line, value })
+        })
+        .collect::<Option<Vec<_>>>()
+        .map_or(Value::Other, Value::Map)
+}
+
+/// The items between the commas of a flow form, outside quotes and inner
+/// brackets.
+fn pieces(text: &str) -> Vec<&str> {
+    let mut found = Vec::new();
+    let mut depth = 0usize;
+    let mut quote: Option<char> = None;
+    let mut from = 0;
+    for (at, c) in text.char_indices() {
+        match (quote, c) {
+            (Some(q), c) if c == q => quote = None,
+            (Some(_), _) => {}
+            (None, '"' | '\'') => quote = Some(c),
+            (None, '[' | '{') => depth += 1,
+            (None, ']' | '}') => depth = depth.saturating_sub(1),
+            (None, ',') if depth == 0 => {
+                found.push(&text[from..at]);
+                from = at + 1;
+            }
+            _ => {}
+        }
+    }
+    found.push(&text[from..]);
+    found
+        .into_iter()
+        .map(str::trim)
+        .filter(|item| !item.is_empty())
+        .collect()
 }
 
 /// Skips the lines of a value that the reader does not read: each line

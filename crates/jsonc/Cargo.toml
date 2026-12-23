@@ -1,6 +1,6 @@
 [package]
 name = "ikarita-jsonc"
-description = "The parser of JSON and JSONC of the readers: comments, a trailing comma, the line of each key, and no recursion."
+description = "The data files of the readers: the parser of JSON and JSONC with the line of each key, a small reader of YAML, and the English plural and singular rules."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -8,3 +8,4 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
+serde = { version = "1.0.230", features = ["derive"] }

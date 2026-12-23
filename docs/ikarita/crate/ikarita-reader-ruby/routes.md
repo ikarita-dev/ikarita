@@ -27,37 +27,38 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/routes.rs:14`](../../../../crates/reader-ruby/src/routes.rs#L14)
-- [module `ikarita-reader-ruby::entries`](entries.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-ruby/src/routes.rs:16`](../../../../crates/reader-ruby/src/routes.rs#L16)
-- [module `ikarita-reader-ruby::inflect`](inflect.md) · approximate · `use` line · [`crates/reader-ruby/src/routes.rs:17`](../../../../crates/reader-ruby/src/routes.rs#L17)
+- [crate `ikarita-jsonc`](../ikarita-jsonc.md) · approximate · 1 relation of a part inside · [`crates/reader-ruby/src/routes.rs:14`](../../../../crates/reader-ruby/src/routes.rs#L14)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/routes.rs:15`](../../../../crates/reader-ruby/src/routes.rs#L15)
+- [module `ikarita-reader-ruby::entries`](entries.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-ruby/src/routes.rs:17`](../../../../crates/reader-ruby/src/routes.rs#L17)
 - [module `ikarita-reader-ruby::parse`](parse.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/reader-ruby/src/routes.rs:18`](../../../../crates/reader-ruby/src/routes.rs#L18)
 
-Indirect: 17 more parts, through the parts above.
+Indirect: 16 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-ruby::entries`](entries.md) · approximate · path in the code · [`crates/reader-ruby/src/entries.rs:60`](../../../../crates/reader-ruby/src/entries.rs#L60)
 - [module `ikarita-reader-ruby::entry_points`](entry_points.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/entry_points.rs:21`](../../../../crates/reader-ruby/src/entry_points.rs#L21)
-- [module `ikarita-reader-ruby::inflect`](inflect.md) · approximate · 1 relation of a part inside · [`crates/reader-ruby/src/inflect/read.rs:12`](../../../../crates/reader-ruby/src/inflect/read.rs#L12)
+- [module `ikarita-reader-ruby::inflections`](inflections.md) · approximate · `use` line · [`crates/reader-ruby/src/inflections.rs:12`](../../../../crates/reader-ruby/src/inflections.rs#L12)
 
-Indirect: 14 more parts, through the parts above.
+Indirect: 13 more parts, through the parts above.
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  crate__ikarita_jsonc("crate ikarita-jsonc · library"):::outside
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_reader_ruby__entries["module entries"]
   crate__ikarita_reader_ruby__entry_Upoints["module entry_points"]
-  crate__ikarita_reader_ruby__inflect["module inflect"]
+  crate__ikarita_reader_ruby__inflections["module inflections"]
   crate__ikarita_reader_ruby__parse["module parse"]
   crate__ikarita_reader_ruby__routes["module routes"]:::this
   crate__ikarita_reader_ruby__entries -.-> crate__ikarita_reader_ruby__routes
   crate__ikarita_reader_ruby__entry_Upoints -.-> crate__ikarita_reader_ruby__routes
-  crate__ikarita_reader_ruby__inflect -.-> crate__ikarita_reader_ruby__routes
+  crate__ikarita_reader_ruby__inflections -.-> crate__ikarita_reader_ruby__routes
+  crate__ikarita_reader_ruby__routes -.-> crate__ikarita_jsonc
   crate__ikarita_reader_ruby__routes -.-> crate__ikarita_model
   crate__ikarita_reader_ruby__routes -.-> crate__ikarita_reader_ruby__entries
-  crate__ikarita_reader_ruby__routes -.-> crate__ikarita_reader_ruby__inflect
   crate__ikarita_reader_ruby__routes -.-> crate__ikarita_reader_ruby__parse
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
