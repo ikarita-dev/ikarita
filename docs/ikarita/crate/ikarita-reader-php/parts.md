@@ -39,7 +39,8 @@ Indirect: 9 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-php::facts`](facts.md) · approximate · `use` line · [`crates/reader-php/src/facts.rs:10`](../../../../crates/reader-php/src/facts.rs#L10)
+- [module `ikarita-reader-php::entry_points`](entry_points.md) · approximate · `use` line · [`crates/reader-php/src/entry_points.rs:14`](../../../../crates/reader-php/src/entry_points.rs#L14)
+- [module `ikarita-reader-php::facts`](facts.md) · approximate · `use` line · [`crates/reader-php/src/facts.rs:11`](../../../../crates/reader-php/src/facts.rs#L11)
 - [module `ikarita-reader-php::lines`](lines.md) · approximate · `use` line · [`crates/reader-php/src/lines.rs:12`](../../../../crates/reader-php/src/lines.rs#L12)
 
 ## Neighbours

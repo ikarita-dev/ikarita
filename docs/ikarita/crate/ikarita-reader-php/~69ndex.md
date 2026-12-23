@@ -32,6 +32,7 @@ Indirect: 13 more parts, through the parts above.
 
 ## Used by
 
+- [module `ikarita-reader-php::entry_points`](entry_points.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/entry_points.rs:10`](../../../../crates/reader-php/src/entry_points.rs#L10)
 - [module `ikarita-reader-php::lines`](lines.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/lines.rs:9`](../../../../crates/reader-php/src/lines.rs#L9)
 
 Indirect: 1 more part, through the parts above.
@@ -41,10 +42,12 @@ Indirect: 1 more part, through the parts above.
 ```mermaid
 flowchart TB
   crate__ikarita_reader_php__composer["module composer"]
+  crate__ikarita_reader_php__entry_Upoints["module entry_points"]
   crate__ikarita_reader_php___T69ndex["module index"]:::this
   crate__ikarita_reader_php__lines["module lines"]
   crate__ikarita_reader_php__paths["module paths"]
   crate__ikarita_reader_php__run["module run"]
+  crate__ikarita_reader_php__entry_Upoints -.-> crate__ikarita_reader_php___T69ndex
   crate__ikarita_reader_php___T69ndex -.-> crate__ikarita_reader_php__composer
   crate__ikarita_reader_php___T69ndex -.-> crate__ikarita_reader_php__paths
   crate__ikarita_reader_php___T69ndex -.-> crate__ikarita_reader_php__run

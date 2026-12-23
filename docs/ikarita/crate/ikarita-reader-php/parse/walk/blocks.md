@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Finds the PHPDoc block that belongs to a class, or to a file with no class.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 92004a0.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 92004a0. The code changed after this text.
 
 ## Entry points and pages
 

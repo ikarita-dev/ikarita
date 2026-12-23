@@ -19,7 +19,9 @@ x-ikarita-format: "1"
 
 ## Entry points and pages
 
-None.
+- REST `GET /orders/{order}` · [`app/Http/Controllers/OrderController.php:14`](../../../../../../../app/Http/Controllers/OrderController.php#L14)
+- REST `POST /orders/{order}/refund` · [`app/Http/Controllers/OrderController.php:19`](../../../../../../../app/Http/Controllers/OrderController.php#L19)
+- Page `orders/show.blade.php` · [`resources/views/orders/show.blade.php`](../../../../../../../resources/views/orders/show.blade.php)
 
 ## Uses
 

@@ -26,23 +26,23 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/jobs.rs:10`](../../../../crates/reader-ruby/src/jobs.rs#L10)
-- [module `ikarita-reader-ruby::child`](child.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/jobs.rs:14`](../../../../crates/reader-ruby/src/jobs.rs#L14)
-- [module `ikarita-reader-ruby::entries`](entries.md) · approximate · `use` line · [`crates/reader-ruby/src/jobs.rs:15`](../../../../crates/reader-ruby/src/jobs.rs#L15)
-- [module `ikarita-reader-ruby::index`](~69ndex.md) · approximate · `use` line · [`crates/reader-ruby/src/jobs.rs:16`](../../../../crates/reader-ruby/src/jobs.rs#L16)
-- [module `ikarita-reader-ruby::kinds`](kinds.md) · approximate · `use` line · [`crates/reader-ruby/src/jobs.rs:17`](../../../../crates/reader-ruby/src/jobs.rs#L17)
+- [crate `ikarita-jsonc`](../ikarita-jsonc.md) · approximate · 1 relation of a part inside · [`crates/reader-ruby/src/jobs.rs:9`](../../../../crates/reader-ruby/src/jobs.rs#L9)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/jobs.rs:11`](../../../../crates/reader-ruby/src/jobs.rs#L11)
+- [module `ikarita-reader-ruby::child`](child.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/jobs.rs:15`](../../../../crates/reader-ruby/src/jobs.rs#L15)
+- [module `ikarita-reader-ruby::entries`](entries.md) · approximate · `use` line · [`crates/reader-ruby/src/jobs.rs:16`](../../../../crates/reader-ruby/src/jobs.rs#L16)
+- [module `ikarita-reader-ruby::index`](~69ndex.md) · approximate · `use` line · [`crates/reader-ruby/src/jobs.rs:17`](../../../../crates/reader-ruby/src/jobs.rs#L17)
+- [module `ikarita-reader-ruby::kinds`](kinds.md) · approximate · `use` line · [`crates/reader-ruby/src/jobs.rs:18`](../../../../crates/reader-ruby/src/jobs.rs#L18)
 - [module `ikarita-reader-ruby::parse`](parse.md) · approximate · path in the code · [`crates/reader-ruby/src/jobs.rs:181`](../../../../crates/reader-ruby/src/jobs.rs#L181)
-- [module `ikarita-reader-ruby::parts`](parts.md) · approximate · `use` line · [`crates/reader-ruby/src/jobs.rs:18`](../../../../crates/reader-ruby/src/jobs.rs#L18)
-- [module `ikarita-reader-ruby::paths`](paths.md) · approximate · `use` line · [`crates/reader-ruby/src/jobs.rs:19`](../../../../crates/reader-ruby/src/jobs.rs#L19)
-- [module `ikarita-reader-ruby::run`](run.md) · approximate · `use` line · [`crates/reader-ruby/src/jobs.rs:20`](../../../../crates/reader-ruby/src/jobs.rs#L20)
-- [module `ikarita-reader-ruby::word`](word.md) · approximate · `use` line · [`crates/reader-ruby/src/jobs.rs:21`](../../../../crates/reader-ruby/src/jobs.rs#L21)
-- [module `ikarita-reader-ruby::yaml`](yaml.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/jobs.rs:22`](../../../../crates/reader-ruby/src/jobs.rs#L22)
+- [module `ikarita-reader-ruby::parts`](parts.md) · approximate · `use` line · [`crates/reader-ruby/src/jobs.rs:19`](../../../../crates/reader-ruby/src/jobs.rs#L19)
+- [module `ikarita-reader-ruby::paths`](paths.md) · approximate · `use` line · [`crates/reader-ruby/src/jobs.rs:20`](../../../../crates/reader-ruby/src/jobs.rs#L20)
+- [module `ikarita-reader-ruby::run`](run.md) · approximate · `use` line · [`crates/reader-ruby/src/jobs.rs:21`](../../../../crates/reader-ruby/src/jobs.rs#L21)
+- [module `ikarita-reader-ruby::word`](word.md) · approximate · `use` line · [`crates/reader-ruby/src/jobs.rs:22`](../../../../crates/reader-ruby/src/jobs.rs#L22)
 
-Indirect: 11 more parts, through the parts above.
+Indirect: 10 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-ruby::facts`](facts.md) · approximate · path in the code · [`crates/reader-ruby/src/facts.rs:294`](../../../../crates/reader-ruby/src/facts.rs#L294)
+- [module `ikarita-reader-ruby::facts`](facts.md) · approximate · path in the code · [`crates/reader-ruby/src/facts.rs:295`](../../../../crates/reader-ruby/src/facts.rs#L295)
 
 ## Neighbours
 

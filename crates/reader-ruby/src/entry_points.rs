@@ -8,12 +8,12 @@
 
 use std::collections::{BTreeSet, HashMap};
 
+use ikarita_jsonc::inflect::Inflections;
 use ikarita_model::{EntryPoint, Interface, NotLookedFor, PartFact, Place, ReaderError};
 
 use crate::child::{Kind, RbFiles, Read};
 use crate::entries::{NOT_ON_MAP, PARTIAL, REFUSED, entry};
 use crate::index::Index;
-use crate::inflect::Inflections;
 use crate::kinds::{RUBY_APP, RUBY_FILE};
 use crate::parse::DslFile;
 use crate::parts::name;

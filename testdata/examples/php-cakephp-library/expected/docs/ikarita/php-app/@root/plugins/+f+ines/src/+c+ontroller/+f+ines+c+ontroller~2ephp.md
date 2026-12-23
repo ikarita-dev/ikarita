@@ -19,7 +19,7 @@ x-ikarita-format: "1"
 
 ## Entry points and pages
 
-None.
+- Page `Fines/index.php` · [`plugins/Fines/templates/Fines/index.php`](../../../../../../../../plugins/Fines/templates/Fines/index.php)
 
 ## Uses
 

@@ -28,6 +28,7 @@ None.
 
 ## Used by
 
+- [module `ikarita-reader-php::parse::script`](script.md) · approximate · `use` line · [`crates/reader-php/src/parse/script.rs:4`](../../../../../crates/reader-php/src/parse/script.rs#L4)
 - [module `ikarita-reader-php::parse::walk`](walk.md) · approximate · `use` line · [`crates/reader-php/src/parse/walk.rs:7`](../../../../../crates/reader-php/src/parse/walk.rs#L7)
 
 ## Neighbours
@@ -35,7 +36,9 @@ None.
 ```mermaid
 flowchart TB
   crate__ikarita_reader_php__parse__errors["module errors"]:::this
+  crate__ikarita_reader_php__parse__script["module script"]
   crate__ikarita_reader_php__parse__walk["module walk"]
+  crate__ikarita_reader_php__parse__script -.-> crate__ikarita_reader_php__parse__errors
   crate__ikarita_reader_php__parse__walk -.-> crate__ikarita_reader_php__parse__errors
   classDef this stroke-width:3px
 ```

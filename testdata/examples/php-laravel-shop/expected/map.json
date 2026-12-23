@@ -290,8 +290,36 @@
         }
       ],
       "tags": [],
-      "entryPoints": [],
-      "pages": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /orders/{order}",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/OrderController.php",
+            "line": 14
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /orders/{order}/refund",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/OrderController.php",
+            "line": 19
+          }
+        }
+      ],
+      "pages": [
+        {
+          "label": "orders/show.blade.php",
+          "pattern": "laravel-view",
+          "place": {
+            "path": "resources/views/orders/show.blade.php",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "app/Http/Controllers/OrderController.php",
         "line": null
@@ -1323,11 +1351,7 @@
   ],
   "notLookedFor": [
     {
-      "text": "PHP code in configuration files, route files and templates",
-      "place": null
-    },
-    {
-      "text": "PHP routes, views and commands",
+      "text": "PHP code in configuration files",
       "place": null
     },
     {
@@ -1380,6 +1404,10 @@
     },
     {
       "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the content of Blade, Twig and PHP templates",
       "place": null
     },
     {

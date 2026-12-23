@@ -3,11 +3,13 @@
 mod apps;
 mod cake;
 mod child;
+mod commands;
 mod comments;
 mod composer;
 mod describe;
 mod engine;
 mod entries;
+mod entry_points;
 mod facts;
 mod frameworks;
 mod index;
@@ -18,12 +20,14 @@ mod parse;
 mod parts;
 mod paths;
 mod require;
+mod routes;
 mod run;
 mod services;
 mod stack;
 #[cfg(test)]
 mod token_tests;
 mod used;
+mod views;
 mod word;
 
 pub use entries::not_looked_for_texts;
@@ -76,7 +80,7 @@ impl Reader for PhpReader {
         on_large_stack("php-reader", STACK, move || {
             let mut files = PhpFiles::new(root, channel);
             let found = run::run(&tree.files, &mut files)?;
-            facts::facts(&tree.files, &found, &files)
+            facts::facts(&tree.files, &found, &mut files)
         })?
     }
 }

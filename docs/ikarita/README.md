@@ -50,13 +50,13 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-0 of 513 parts have no description.
+0 of 536 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 ## The top of the repository
 
-The top of the repository has 18 parts and 31 relations.
+The top of the repository has 18 parts and 32 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -83,7 +83,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [crate `ikarita-reader-go`](crate/ikarita-reader-go.md) · library · The Go reader: modules, packages, imports and patterns of a Go repository. · uses 1, used by 1
 - [crate `ikarita-reader-js`](crate/ikarita-reader-js.md) · library · The TypeScript and JavaScript reader: the Apps, their folders and files, and the imports of a repository. · uses 2, used by 1
 - [crate `ikarita-reader-php`](crate/ikarita-reader-php.md) · library · The PHP reader: the Laravel, Symfony and CakePHP apps, the Composer packages and the PHP websites of a repository, their folders and files, and the class names between them. · uses 2, used by 1
-- [crate `ikarita-reader-ruby`](crate/ikarita-reader-ruby.md) · library · The Ruby reader: the gems, Rails apps and Rack apps of a repository, their folders and files, and the requires and constants between them. · uses 1, used by 1
+- [crate `ikarita-reader-ruby`](crate/ikarita-reader-ruby.md) · library · The Ruby reader: the gems, Rails apps and Rack apps of a repository, their folders and files, and the requires and constants between them. · uses 2, used by 1
 
 ### Row 5
 
@@ -94,7 +94,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 6
 
-- [crate `ikarita-jsonc`](crate/ikarita-jsonc.md) · library · The parser of JSON and JSONC of the readers: comments, a trailing comma, the line of each key, and no recursion. · uses 0, used by 3
+- [crate `ikarita-jsonc`](crate/ikarita-jsonc.md) · library · The data files of the readers: the parser of JSON and JSONC with the line of each key, a small reader of YAML, and the English plural and singular rules. · uses 0, used by 4
 - [crate `ikarita-model`](crate/ikarita-model.md) · library · The map data, its JSON form, the stable names and the types of the reader boundary. · uses 0, used by 12
 
 ### Row 7

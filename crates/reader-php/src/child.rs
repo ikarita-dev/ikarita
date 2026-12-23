@@ -4,7 +4,7 @@ use std::path::{Path, PathBuf};
 use ikarita_model::{ParseServer, ReaderError, Served, tokens};
 use serde::{Deserialize, Serialize};
 
-use crate::parse::{PhpFile, PhpParser};
+use crate::parse::{PhpFile, PhpParser, Script};
 use crate::stack::STACK;
 
 mod files;
@@ -18,6 +18,8 @@ pub(crate) const LIMIT: u64 = 4 << 20;
 #[derive(Debug, Serialize, Deserialize)]
 struct Request {
     files: Vec<String>,
+    /// True for the calls of the files in place of their facts.
+    scripts: bool,
 }
 
 /// What the parse gives for one file.
@@ -29,6 +31,8 @@ pub(crate) enum Read {
     /// The facts of a code file; `generated` when one of its first 5 lines
     /// says that a tool wrote it (31b).
     Code { generated: bool, file: Box<PhpFile> },
+    /// The calls of a file of routes, commands or providers (31e).
+    Script(Box<Script>),
 }
 
 /// Why a request has no reply: the error of the reader.
@@ -60,7 +64,7 @@ impl PhpServer {
 
     /// The facts of the files of one request, in order, and their tokens;
     /// the first file that cannot be read ends the request.
-    fn files(&mut self, files: &[String]) -> (Result<Vec<Read>, Failure>, usize) {
+    fn files(&mut self, files: &[String], scripts: bool) -> (Result<Vec<Read>, Failure>, usize) {
         let mut reads = Vec::with_capacity(files.len());
         let mut work = 0_usize;
         for path in files {
@@ -74,7 +78,7 @@ impl PhpServer {
                 };
                 return (Err(failure), work);
             }
-            let (read, tokens) = self.content(&bytes);
+            let (read, tokens) = self.content(&bytes, scripts);
             work = work.saturating_add(tokens);
             match read {
                 Ok(read) => reads.push(read),
@@ -85,7 +89,7 @@ impl PhpServer {
     }
 
     /// The facts of the bytes of one file, and its tokens.
-    fn content(&mut self, bytes: &[u8]) -> (Result<Read, Failure>, usize) {
+    fn content(&mut self, bytes: &[u8], scripts: bool) -> (Result<Read, Failure>, usize) {
         if bytes.len() as u64 > LIMIT {
             return (Ok(Read::Refused), 0);
         }
@@ -103,7 +107,11 @@ impl PhpServer {
                 Err(message) => return (Err(Failure::Internal { message }), 0),
             },
         };
-        let file = Box::new(self.parser.insert(parser).code(source));
+        let parser = self.parser.insert(parser);
+        if scripts {
+            return (Ok(Read::Script(Box::new(parser.script(source)))), count);
+        }
+        let file = Box::new(parser.code(source));
         let generated = is_generated(source);
         (Ok(Read::Code { generated, file }), count)
     }
@@ -125,7 +133,7 @@ impl ParseServer for PhpServer {
 
     fn serve(&mut self, request: &[u8]) -> Served {
         let (reply, work) = match serde_json::from_slice::<Request>(request) {
-            Ok(request) => self.files(&request.files),
+            Ok(request) => self.files(&request.files, request.scripts),
             Err(error) => {
                 let message = format!("a request that is not valid: {error}");
                 (Err(Failure::Internal { message }), 0)

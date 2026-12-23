@@ -1,0 +1,7 @@
+{
+    "name": "acme/loyalty",
+    "description": "The points that a customer gets for each cake.",
+    "type": "library",
+    "require": { "illuminate/support": "^13.0" },
+    "autoload": { "psr-4": { "Acme\\Loyalty\\": "src/" } }
+}

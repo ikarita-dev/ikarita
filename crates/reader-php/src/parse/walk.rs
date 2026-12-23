@@ -5,12 +5,15 @@ use tree_sitter::{Node, Tree};
 
 use super::convention::convention;
 use super::errors::errors;
+use super::eval::{Members, members};
+use super::members::Seen;
 use super::names::Names;
 use super::path::{Constants, constant, define, fixed};
 use super::settings::settings;
-use super::{Call, ClassRef, Decl, PhpFile, REFERENCES, Require, doc, line_of, text};
+use super::{Call, ClassRef, PhpFile, REFERENCES, Require, doc, line_of, text};
 
 mod blocks;
+mod classes;
 mod imports;
 
 /// Where the code names a class.
@@ -32,15 +35,18 @@ struct Comment {
     row: usize,
 }
 
-struct Walk<'s> {
+struct Walk<'s, 't> {
     source: &'s str,
     file: PhpFile,
     names: Names,
+    members: Members<'t>,
     constants: Constants,
     comments: Vec<Comment>,
     spots: Vec<Spot>,
     by_name: HashMap<String, usize>,
     called: HashSet<Vec<String>>,
+    /// True when a comment can hold a route.
+    annotated: bool,
 }
 
 /// The facts of a tree. The walk uses a cursor, not recursion, and keeps
@@ -55,11 +61,13 @@ pub(super) fn facts_of(tree: &Tree, source: &str) -> PhpFile {
             ..PhpFile::default()
         },
         names: Names::default(),
+        members: members(tree.root_node(), source),
         constants: Constants::new(),
         comments: Vec::new(),
         spots: Vec::new(),
         by_name: HashMap::new(),
         called: HashSet::new(),
+        annotated: source.contains("Route(") || source.contains("@Rest\\"),
     };
     let mut cursor = tree.walk();
     let mut above: Vec<Node<'_>> = Vec::new();
@@ -81,15 +89,25 @@ pub(super) fn facts_of(tree: &Tree, source: &str) -> PhpFile {
     }
 }
 
-impl Walk<'_> {
+impl<'t> Walk<'_, 't> {
     /// Takes the facts of one node; false when its children give no more.
-    fn node(&mut self, node: Node<'_>, field: Option<&str>, above: &[Node<'_>]) -> bool {
-        if let Some(read) = super::env::read(node, self.source)
+    fn node(&mut self, node: Node<'t>, field: Option<&str>, above: &[Node<'t>]) -> bool {
+        // The name of a kind has a cost: one call for each node.
+        let kind = node.kind();
+        if let Some(read) = super::env::read(kind, node, self.source)
             && !self.full()
         {
             self.file.env.push(read);
         }
-        match node.kind() {
+        let seen = Seen {
+            source: self.source,
+            names: &self.names,
+            members: &self.members,
+            above,
+        };
+        let in_class = kind == "method_declaration" && seen.in_class();
+        seen.take(kind, node, &mut self.file);
+        match kind {
             "name" | "qualified_name" | "relative_name" => {
                 self.name(node, field, above);
                 return false;
@@ -98,6 +116,7 @@ impl Walk<'_> {
                 range: node.byte_range(),
                 row: node.start_position().row,
             }),
+            "method_declaration" if self.annotated && in_class => self.annotations(node, true),
             "namespace_definition" => {
                 let name = node.child_by_field_name("name");
                 self.names
@@ -142,33 +161,6 @@ impl Walk<'_> {
             _ => {}
         }
         true
-    }
-
-    fn declaration(&mut self, node: Node<'_>) {
-        let Some(name) = node.child_by_field_name("name") else {
-            return;
-        };
-        let mut extends = Vec::new();
-        let mut cursor = node.walk();
-        for clause in node.named_children(&mut cursor) {
-            if clause.kind() != "base_clause" {
-                continue;
-            }
-            let mut inner = clause.walk();
-            for base in clause.named_children(&mut inner) {
-                extends.push(self.names.class(text(base, self.source)));
-            }
-        }
-        self.file.decls.push(Decl {
-            name: self.names.declared(text(name, self.source)),
-            line: line_of(name),
-            extends,
-            doc: None,
-        });
-        self.spots.push(Spot {
-            start: node.start_byte(),
-            name: name.start_byte(),
-        });
     }
 
     /// A name counts by its place: the grammar gives the same node for a
@@ -306,6 +298,13 @@ impl Walk<'_> {
     }
 
     fn finish(mut self, tree: &Tree) -> PhpFile {
+        let seen = Seen {
+            source: self.source,
+            names: &self.names,
+            members: &self.members,
+            above: &[],
+        };
+        seen.texts(&mut self.file);
         for at in 0..self.file.decls.len() {
             let name = self.file.decls[at].name.clone();
             self.file.decls[at].doc = self

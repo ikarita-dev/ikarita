@@ -62,7 +62,7 @@ pub(crate) enum Read {
     Dsl(Box<DslFile>),
     /// The top mapping of a schedule file of YAML, or `None` for a file
     /// that the small reader cannot read (27e, D418).
-    Yaml(Option<Vec<crate::yaml::Entry>>),
+    Yaml(Option<Vec<ikarita_jsonc::yaml::Entry>>),
 }
 
 /// Why a request has no reply: the error of the reader.
@@ -135,7 +135,7 @@ impl RbServer {
             return (Ok(Read::Adapters(crate::services::adapters(source))), 0);
         }
         if kind == Kind::Yaml {
-            return (Ok(Read::Yaml(crate::yaml::read(source))), 0);
+            return (Ok(Read::Yaml(ikarita_jsonc::yaml::read(source))), 0);
         }
         if kind == Kind::Code && is_minified(source) {
             return (Ok(Read::Minified), 0);

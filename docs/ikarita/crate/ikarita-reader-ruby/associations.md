@@ -28,31 +28,32 @@ None.
 
 ## Uses
 
+- [crate `ikarita-jsonc`](../ikarita-jsonc.md) · approximate · 1 relation of a part inside · [`crates/reader-ruby/src/associations.rs:12`](../../../../crates/reader-ruby/src/associations.rs#L12)
 - [module `ikarita-reader-ruby::index`](~69ndex.md) · approximate · `use` line · [`crates/reader-ruby/src/associations.rs:9`](../../../../crates/reader-ruby/src/associations.rs#L9)
-- [module `ikarita-reader-ruby::inflect`](inflect.md) · approximate · `use` line · [`crates/reader-ruby/src/associations.rs:10`](../../../../crates/reader-ruby/src/associations.rs#L10)
-- [module `ikarita-reader-ruby::parse`](parse.md) · approximate · `use` line · [`crates/reader-ruby/src/associations.rs:11`](../../../../crates/reader-ruby/src/associations.rs#L11)
-- [module `ikarita-reader-ruby::paths`](paths.md) · approximate · `use` line · [`crates/reader-ruby/src/associations.rs:12`](../../../../crates/reader-ruby/src/associations.rs#L12)
+- [module `ikarita-reader-ruby::parse`](parse.md) · approximate · `use` line · [`crates/reader-ruby/src/associations.rs:10`](../../../../crates/reader-ruby/src/associations.rs#L10)
+- [module `ikarita-reader-ruby::paths`](paths.md) · approximate · `use` line · [`crates/reader-ruby/src/associations.rs:11`](../../../../crates/reader-ruby/src/associations.rs#L11)
 
-Indirect: 18 more parts, through the parts above.
+Indirect: 1 more part, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-ruby::facts`](facts.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/facts.rs:11`](../../../../crates/reader-ruby/src/facts.rs#L11)
+- [module `ikarita-reader-ruby::facts`](facts.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/facts.rs:12`](../../../../crates/reader-ruby/src/facts.rs#L12)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  crate__ikarita_jsonc("crate ikarita-jsonc · library"):::outside
   crate__ikarita_reader_ruby__associations["module associations"]:::this
   crate__ikarita_reader_ruby__facts["module facts"]
   crate__ikarita_reader_ruby___T69ndex["module index"]
-  crate__ikarita_reader_ruby__inflect["module inflect"]
   crate__ikarita_reader_ruby__parse["module parse"]
   crate__ikarita_reader_ruby__paths["module paths"]
+  crate__ikarita_reader_ruby__associations -.-> crate__ikarita_jsonc
   crate__ikarita_reader_ruby__associations -.-> crate__ikarita_reader_ruby___T69ndex
-  crate__ikarita_reader_ruby__associations -.-> crate__ikarita_reader_ruby__inflect
   crate__ikarita_reader_ruby__associations -.-> crate__ikarita_reader_ruby__parse
   crate__ikarita_reader_ruby__associations -.-> crate__ikarita_reader_ruby__paths
   crate__ikarita_reader_ruby__facts -.-> crate__ikarita_reader_ruby__associations
   classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
 ```

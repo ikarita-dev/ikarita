@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Parses the PHP files in the parse child and refuses a file over a limit, so that one bad file never stops the map.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 92004a0.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 92004a0. The code changed after this text.
 
 ## Entry points and pages
 
@@ -33,14 +33,16 @@ None.
 - [module `ikarita-reader-php::apps`](apps.md) · approximate · `use` line · [`crates/reader-php/src/apps.rs:5`](../../../../crates/reader-php/src/apps.rs#L5)
 - [module `ikarita-reader-php::engine`](engine.md) · approximate · `use` line · [`crates/reader-php/src/engine.rs:4`](../../../../crates/reader-php/src/engine.rs#L4)
 - [module `ikarita-reader-php::entries`](entries.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/entries.rs:5`](../../../../crates/reader-php/src/entries.rs#L5)
+- [module `ikarita-reader-php::entry_points`](entry_points.md) · approximate · `use` line · [`crates/reader-php/src/entry_points.rs:7`](../../../../crates/reader-php/src/entry_points.rs#L7)
 - [module `ikarita-reader-php::facts`](facts.md) · approximate · `use` line · [`crates/reader-php/src/facts.rs:5`](../../../../crates/reader-php/src/facts.rs#L5)
 - [module `ikarita-reader-php::keep`](keep.md) · approximate · `use` line · [`crates/reader-php/src/keep.rs:6`](../../../../crates/reader-php/src/keep.rs#L6)
 - [module `ikarita-reader-php::lines`](lines.md) · approximate · `use` line · [`crates/reader-php/src/lines.rs:7`](../../../../crates/reader-php/src/lines.rs#L7)
 - [module `ikarita-reader-php::parts`](parts.md) · approximate · `use` line · [`crates/reader-php/src/parts.rs:9`](../../../../crates/reader-php/src/parts.rs#L9)
+- [module `ikarita-reader-php::routes`](routes.md) · approximate · 4 relations of parts inside · [`crates/reader-php/src/routes/cake.rs:6`](../../../../crates/reader-php/src/routes/cake.rs#L6)
 - [module `ikarita-reader-php::run`](run.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/run.rs:6`](../../../../crates/reader-php/src/run.rs#L6)
 - [module `ikarita-reader-php::services`](services.md) · approximate · `use` line · [`crates/reader-php/src/services.rs:9`](../../../../crates/reader-php/src/services.rs#L9)
 
-Indirect: 6 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Neighbours
 

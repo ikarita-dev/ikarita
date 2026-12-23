@@ -1,5 +1,9 @@
 use std::collections::HashMap;
 
+use tree_sitter::Node;
+
+use super::text;
+
 /// The namespace and the import tables at one point of a file: the state
 /// that PHP uses to give a name its full name (31c, "Why this is exact in
 /// PHP"; the manual, "Name resolution rules").
@@ -91,6 +95,74 @@ fn split(name: &str) -> (&str, Option<&str>) {
 /// The part of a name after its last `\`.
 pub(super) fn last(name: &str) -> &str {
     name.rsplit('\\').next().unwrap_or(name)
+}
+
+/// One name of a `use` at the top of a file.
+pub(super) struct Import<'t, 's> {
+    pub function: bool,
+    pub name: String,
+    pub alias: Option<&'s str>,
+    pub node: Node<'t>,
+}
+
+/// `use A\B;`, `use A\B as C, D;`, `use A\{B, function c};`, with no
+/// constant.
+pub(super) fn imported<'t, 's>(node: Node<'t>, source: &'s str) -> Vec<Import<'t, 's>> {
+    let mut prefix = None;
+    let mut function = false;
+    let mut constant = false;
+    let mut clauses = Vec::new();
+    let mut cursor = node.walk();
+    for child in node.children(&mut cursor) {
+        match child.kind() {
+            "function" => function = true,
+            "const" => constant = true,
+            "namespace_name" => prefix = Some(text(child, source)),
+            "namespace_use_clause" => clauses.push(child),
+            "namespace_use_group" => {
+                let mut inner = child.walk();
+                clauses.extend(
+                    child
+                        .named_children(&mut inner)
+                        .filter(|clause| clause.kind() == "namespace_use_clause"),
+                );
+            }
+            _ => {}
+        }
+    }
+    let mut found = Vec::new();
+    for clause in clauses {
+        let mut function = function;
+        let mut constant = constant;
+        let mut name = None;
+        let mut inner = clause.walk();
+        for child in clause.children(&mut inner) {
+            match child.kind() {
+                "function" => function = true,
+                "const" => constant = true,
+                "name" | "qualified_name" | "namespace_name" if name.is_none() => {
+                    name = Some(text(child, source));
+                }
+                _ => {}
+            }
+        }
+        let Some(name) = name.filter(|_| !constant) else {
+            continue;
+        };
+        let full = match prefix {
+            Some(prefix) => format!("{prefix}\\{name}"),
+            None => name.to_owned(),
+        };
+        found.push(Import {
+            function,
+            name: full.trim_start_matches('\\').to_owned(),
+            alias: clause
+                .child_by_field_name("alias")
+                .map(|alias| text(alias, source)),
+            node: clause,
+        });
+    }
+    found
 }
 
 #[cfg(test)]

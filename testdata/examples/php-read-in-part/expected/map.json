@@ -237,7 +237,7 @@
   ],
   "notLookedFor": [
     {
-      "text": "PHP code in configuration files, route files and templates",
+      "text": "PHP code in configuration files",
       "place": null
     },
     {
@@ -253,10 +253,6 @@
         "path": "src/TopError.php",
         "line": null
       }
-    },
-    {
-      "text": "PHP routes, views and commands",
-      "place": null
     },
     {
       "text": "PHP schedules, addresses and content folders",
@@ -308,6 +304,10 @@
     },
     {
       "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the content of Blade, Twig and PHP templates",
       "place": null
     },
     {

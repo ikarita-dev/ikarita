@@ -4,6 +4,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
+use ikarita_jsonc::inflect::Inflections;
 use ikarita_model::{
     Fact, FactKind, FactName, Facts, NotLookedFor, Place, ReaderError, UsesFact, UsesTarget,
 };
@@ -13,7 +14,7 @@ use crate::child::{Kind, RbFiles, Read};
 use crate::entries::{self, ANCESTORS, IN_CODE, NOT_HELD, OVER_FILES, UNREADABLE, entry};
 use crate::entry_points;
 use crate::index::{Index, roots};
-use crate::inflect::{self, Inflections};
+use crate::inflections;
 use crate::keep::{Plan, by_folder};
 use crate::kinds::{RUBY_APP, RUBY_FILE};
 use crate::parts::{name, parts};
@@ -74,7 +75,7 @@ fn inflections(
         }
         match files.read(&path, Kind::Dsl)? {
             Read::Dsl(file) => {
-                let (rules, entries) = inflect::read(&path, file);
+                let (rules, entries) = inflections::read(&path, file);
                 list.extend(entries);
                 all.push(rules);
             }
