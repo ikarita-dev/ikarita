@@ -1,0 +1,426 @@
+{
+  "format": 6,
+  "parts": [
+    {
+      "name": "content-folder:src/data",
+      "kind": "content-folder",
+      "role": "data",
+      "form": "plain",
+      "word": "content folder",
+      "label": "src/data",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .md"
+        },
+        {
+          "name": "folders",
+          "value": "blog"
+        },
+        {
+          "name": "shown-at",
+          "value": "/blog/[slug]"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/data/blog/spring.md",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/data/blog/spring.md",
+        "src/data/blog/summer.md"
+      ]
+    },
+    {
+      "name": "content-folder:src/notes",
+      "kind": "content-folder",
+      "role": "data",
+      "form": "plain",
+      "word": "content folder",
+      "label": "src/notes",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .md"
+        },
+        {
+          "name": "shown-at",
+          "value": "/notes"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/notes/soil.md",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/notes/soil.md"
+      ]
+    },
+    {
+      "name": "js-app:.",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Astro website",
+      "label": "garden",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "A website about a garden.",
+        "docComment": null,
+        "manifestDescription": {
+          "text": "A website about a garden.",
+          "place": {
+            "path": "package.json",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [
+        "astro"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "package.json"
+      ]
+    },
+    {
+      "name": "js-file:src/content.config.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "content.config.ts",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": {
+        "summary": "The collections of the website.",
+        "docComment": {
+          "text": "The collections of the website.",
+          "place": {
+            "path": "src/content.config.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/content.config.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/content.config.ts"
+      ]
+    },
+    {
+      "name": "js-file:src/pages/blog/[slug].astro",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Astro component",
+      "label": "[slug].astro",
+      "parent": "js-folder:src/pages/blog",
+      "outputs": [],
+      "description": {
+        "summary": "One article of the blog.",
+        "docComment": {
+          "text": "One article of the blog.",
+          "place": {
+            "path": "src/pages/blog/[slug].astro",
+            "line": 2
+          },
+          "lastLine": 2
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/blog/[slug]",
+          "pattern": "astro-page",
+          "place": {
+            "path": "src/pages/blog/[slug].astro",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "src/pages/blog/[slug].astro",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/pages/blog/[slug].astro"
+      ]
+    },
+    {
+      "name": "js-file:src/pages/notes.astro",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Astro component",
+      "label": "notes.astro",
+      "parent": "js-folder:src/pages",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/notes",
+          "pattern": "astro-page",
+          "place": {
+            "path": "src/pages/notes.astro",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "src/pages/notes.astro",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/pages/notes.astro"
+      ]
+    },
+    {
+      "name": "js-folder:src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/content.config.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:src/pages",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "pages",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/pages/blog/[slug].astro",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:src/pages/blog",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "blog",
+      "parent": "js-folder:src/pages",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/pages/blog/[slug].astro",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "static-folder:public",
+      "kind": "static-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "static folder",
+      "label": "public",
+      "parent": "js-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .svg"
+        },
+        {
+          "name": "served-at",
+          "value": "/"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "public/favicon.svg",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "public/favicon.svg"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "js-file:src/content.config.ts",
+      "to": "content-folder:src/data",
+      "exact": false,
+      "found": [
+        {
+          "fact": "reads-folder",
+          "place": {
+            "path": "src/content.config.ts",
+            "line": 6
+          },
+          "name": "src/data"
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/pages/blog/[slug].astro",
+      "to": "js-file:src/content.config.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/pages/blog/[slug].astro",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/pages/notes.astro",
+      "to": "content-folder:src/notes",
+      "exact": false,
+      "found": [
+        {
+          "fact": "reads-folder",
+          "place": {
+            "path": "src/pages/notes.astro",
+            "line": 3
+          },
+          "name": "src/notes"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "components that a template uses with no import line",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "files that JavaScript loads with new URL or import.meta.glob",
+      "place": {
+        "path": "src/pages/notes.astro",
+        "line": 3
+      }
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

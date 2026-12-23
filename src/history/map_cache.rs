@@ -7,7 +7,7 @@ use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
 use ikarita_core::{FileHash, PartContent};
-use ikarita_model::{Map, StableName};
+use ikarita_model::{FORMAT, Map, StableName};
 use serde::{Deserialize, Serialize};
 
 use super::looks::{is_full_commit, tool_folder};
@@ -59,6 +59,10 @@ pub(super) fn read(common: &Path, version: &str, commit: &str) -> Option<OldMap>
     let path = cache_path(common, version, commit);
     let file: CacheFile = serde_json::from_slice(&fs::read(&path).ok()?).ok()?;
     if file.cache != 1 || file.tool != version || file.commit != commit {
+        return None;
+    }
+    // A build from source can have the version of an older format (02c).
+    if file.map.format != FORMAT {
         return None;
     }
     touch(&path);

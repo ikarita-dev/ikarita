@@ -6,7 +6,7 @@ use std::collections::{HashMap, HashSet};
 use ikarita_model::{Map, Role, StableName};
 
 use super::{BoxMark, Counts, LevelChange, LineChange, Mark, NewOrRemoved};
-use crate::levels::Level;
+use crate::levels::{Level, LevelLine};
 
 /// The pairs (from, to) of the lines of each level of one map, by the
 /// open part.
@@ -27,23 +27,36 @@ pub(crate) fn lines_by_open(levels: &[Level]) -> LinesByOpen {
         .collect()
 }
 
-/// The data stores of the two maps, by stable name.
-pub(crate) struct Stores<'a>(HashSet<&'a StableName>);
+/// The relations of the two maps by which the code can change a data
+/// store: its `to` is a data store, and a fact does more than read (07c,
+/// D51, D546).
+pub(crate) struct Stores<'a>(HashSet<(&'a StableName, &'a StableName)>);
 
 impl<'a> Stores<'a> {
     pub(crate) fn new(now: &'a Map, before: &'a Map) -> Self {
+        let stores: HashSet<&StableName> = now
+            .parts
+            .iter()
+            .chain(&before.parts)
+            .filter(|part| part.role == Role::Data)
+            .map(|part| &part.name)
+            .collect();
         Stores(
-            now.parts
+            now.relations
                 .iter()
-                .chain(&before.parts)
-                .filter(|part| part.role == Role::Data)
-                .map(|part| &part.name)
+                .chain(&before.relations)
+                .filter(|relation| stores.contains(&relation.to))
+                .filter(|relation| relation.found.iter().any(|found| !found.fact.only_reads()))
+                .map(|relation| (&relation.from, &relation.to))
                 .collect(),
         )
     }
 
-    fn contains(&self, part: &StableName) -> bool {
-        self.0.contains(part)
+    /// True when a relation behind the line can change its data store.
+    fn can_change(&self, line: &LevelLine) -> bool {
+        line.behind
+            .iter()
+            .any(|key| self.0.contains(&(&key.from, &key.to)))
     }
 }
 
@@ -61,7 +74,7 @@ pub(crate) fn level_change(
         if changed(&line.to) && !changed(&line.from) {
             affected.insert(&line.from);
         }
-        if changed(&line.from) && !changed(&line.to) && stores.contains(&line.to) {
+        if changed(&line.from) && !changed(&line.to) && stores.can_change(line) {
             affected.insert(&line.to);
         }
     }

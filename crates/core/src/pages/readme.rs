@@ -94,7 +94,7 @@ fn descriptions(pages: &Pages, blocks: &mut Blocks) {
         .map
         .parts
         .iter()
-        .filter(|part| part.role.is_code())
+        .filter(|part| part.needs_description())
         .collect();
     let missing: Vec<_> = code
         .iter()

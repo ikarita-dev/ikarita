@@ -616,13 +616,13 @@
     },
     {
       "open": "js-app:nuxt",
-      "width": 423,
+      "width": 582,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 362.8,
+        "width": 522,
         "height": 192,
         "heightNow": 192
       },
@@ -631,13 +631,13 @@
         "y": 148,
         "width": 228.8,
         "height": 28,
-        "text": "Nuxt app word-nuxt · 1 inside"
+        "text": "Nuxt app word-nuxt · 2 inside"
       },
       "path": [
         {
           "name": null,
           "text": "js-words",
-          "x": 95.1,
+          "x": 174.7,
           "y": 30,
           "width": 86.4,
           "height": 34
@@ -645,13 +645,13 @@
         {
           "name": "js-app:nuxt",
           "text": "word-nuxt",
-          "x": 215.5,
+          "x": 295.1,
           "y": 30,
           "width": 112.2,
           "height": 34
         }
       ],
-      "contains": "M271.6 64C271.6 95 158.4 95 158.4 126L158.4 142L158.4 148",
+      "contains": "M351.2 64C351.2 95 158.4 95 158.4 126L158.4 142L158.4 148",
       "boxes": [
         {
           "part": "js-folder:nuxt/src",
@@ -659,7 +659,18 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 109.4,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "static-folder:nuxt/public",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
           "y": 202,
           "width": 204,
           "height": 96
@@ -722,13 +733,13 @@
     },
     {
       "open": "js-app:react-router",
-      "width": 502,
+      "width": 582,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 442,
+        "width": 522,
         "height": 192,
         "heightNow": 192
       },
@@ -737,13 +748,13 @@
         "y": 148,
         "width": 308,
         "height": 28,
-        "text": "React Router app word-react-router · 1 inside"
+        "text": "React Router app word-react-router · 2 inside"
       },
       "path": [
         {
           "name": null,
           "text": "js-words",
-          "x": 103.5,
+          "x": 143.5,
           "y": 30,
           "width": 86.4,
           "height": 34
@@ -751,13 +762,13 @@
         {
           "name": "js-app:react-router",
           "text": "word-react-router",
-          "x": 223.9,
+          "x": 263.9,
           "y": 30,
           "width": 174.6,
           "height": 34
         }
       ],
-      "contains": "M311.2 64C311.2 95 198 95 198 126L198 142L198 148",
+      "contains": "M351.2 64C351.2 95 198 95 198 126L198 142L198 148",
       "boxes": [
         {
           "part": "js-folder:react-router/src",
@@ -765,7 +776,18 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 149,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "static-folder:react-router/public",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
           "y": 202,
           "width": 204,
           "height": 96
@@ -987,13 +1009,13 @@
     },
     {
       "open": "js-app:vite",
-      "width": 452,
+      "width": 582,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 391.6,
+        "width": 522,
         "height": 192,
         "heightNow": 192
       },
@@ -1002,13 +1024,13 @@
         "y": 148,
         "width": 257.6,
         "height": 28,
-        "text": "Vite website word-vite · 1 inside"
+        "text": "Vite website word-vite · 2 inside"
       },
       "path": [
         {
           "name": null,
           "text": "js-words",
-          "x": 109.5,
+          "x": 174.7,
           "y": 30,
           "width": 86.4,
           "height": 34
@@ -1016,13 +1038,13 @@
         {
           "name": "js-app:vite",
           "text": "word-vite",
-          "x": 229.9,
+          "x": 295.1,
           "y": 30,
           "width": 112.2,
           "height": 34
         }
       ],
-      "contains": "M286 64C286 95 172.8 95 172.8 126L172.8 142L172.8 148",
+      "contains": "M351.2 64C351.2 95 172.8 95 172.8 126L172.8 142L172.8 148",
       "boxes": [
         {
           "part": "js-folder:vite/src",
@@ -1030,7 +1052,18 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 123.8,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "static-folder:vite/public",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
           "y": 202,
           "width": 204,
           "height": 96
@@ -1040,13 +1073,13 @@
     },
     {
       "open": "js-app:vue-cli",
-      "width": 438,
+      "width": 582,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 377.2,
+        "width": 522,
         "height": 192,
         "heightNow": 192
       },
@@ -1055,13 +1088,13 @@
         "y": 148,
         "width": 243.2,
         "height": 28,
-        "text": "Vue app word-vue-cli · 1 inside"
+        "text": "Vue app word-vue-cli · 2 inside"
       },
       "path": [
         {
           "name": null,
           "text": "js-words",
-          "x": 90.6,
+          "x": 163,
           "y": 30,
           "width": 86.4,
           "height": 34
@@ -1069,13 +1102,13 @@
         {
           "name": "js-app:vue-cli",
           "text": "word-vue-cli",
-          "x": 211,
+          "x": 283.4,
           "y": 30,
           "width": 135.6,
           "height": 34
         }
       ],
-      "contains": "M278.8 64C278.8 95 165.6 95 165.6 126L165.6 142L165.6 148",
+      "contains": "M351.2 64C351.2 95 165.6 95 165.6 126L165.6 142L165.6 148",
       "boxes": [
         {
           "part": "js-folder:vue-cli/src",
@@ -1083,7 +1116,18 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 116.6,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "static-folder:vue-cli/public",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
           "y": 202,
           "width": 204,
           "height": 96

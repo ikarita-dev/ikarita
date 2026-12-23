@@ -233,7 +233,7 @@ fn add(found: &mut Found, path: &str, kind: Kind, reads: &HashMap<String, Read>)
 /// at `/` (22c, "A static file"; D333). A folder that a configuration
 /// changes (`publicDir` of Vite, `kit.files.assets` of SvelteKit) is not
 /// read.
-fn static_folder(word: &str) -> Option<&'static str> {
+pub(crate) fn static_folder(word: &str) -> Option<&'static str> {
     match word {
         "Next.js app" | "Astro website" | "Nuxt app" | "React Router app" | "Vite website"
         | "Vue app" | "Svelte app" => Some("public"),

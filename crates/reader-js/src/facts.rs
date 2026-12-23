@@ -193,6 +193,8 @@ pub(crate) fn facts(
     entries.extend(found.entries);
     let calls = crate::calls::calls(repo, run, &kept, &websites)?;
     entries.extend(calls.entries);
+    let (reads, dynamic) = crate::reads::reads(repo, run, &kept)?;
+    entries.extend(dynamic);
     entries.extend(imports.finish());
     entries.extend(crate::loose::loose(repo, run));
     entries.extend(crate::stays_out::stays_out(repo, run, &kept, &app_facts));
@@ -220,6 +222,7 @@ pub(crate) fn facts(
         joins,
         inside,
         listens,
+        reads,
         ..Facts::default()
     };
     crate::vercel::add(repo, &run.apps, &mut facts)?;

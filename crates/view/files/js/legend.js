@@ -47,7 +47,7 @@ function sample(classes) {
 
 // The words of a part with no description, when the map has one (D184).
 function noDescriptionEntry(data) {
-  const code = data.now.parts.filter((part) => isCode(part));
+  const code = data.now.parts.filter((part) => isCode(part) && !hasFiles(part));
   const n = code.filter((part) => !part.description).length;
   if (n === 0) return [];
   const many = code.length === 1 ? 'part' : 'parts';

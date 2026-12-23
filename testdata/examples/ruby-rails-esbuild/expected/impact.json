@@ -489,6 +489,11 @@
             "mark": "used-by-direct"
           }
         ]
+      },
+      {
+        "part": "static-folder:public",
+        "boxes": [],
+        "lines": []
       }
     ]
   },

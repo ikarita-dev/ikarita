@@ -114,7 +114,7 @@ pub(crate) struct Head<'t> {
 #[derive(Default)]
 pub(crate) struct Collector<'t> {
     strings: Vec<Node<'t>>,
-    calls: Vec<Node<'t>>,
+    pub(crate) calls: Vec<Node<'t>>,
     pub(crate) bindings: HashMap<&'t str, Vec<(usize, Node<'t>)>>,
     /// The functions that hold the node of the walk: (end byte, id).
     scopes: Vec<(usize, usize)>,

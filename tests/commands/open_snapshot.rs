@@ -78,7 +78,7 @@ fn the_snapshot_follows_14a() {
             "served"
         ]
     );
-    assert_eq!(snapshot["snapshot"], 7);
+    assert_eq!(snapshot["snapshot"], 8);
     // 23a, "The data": no template yet, a proposed part, not served.
     assert_eq!(snapshot["descriptions"]["template"], Value::Null);
     assert_eq!(snapshot["descriptions"]["custom"], Value::Null);
@@ -113,6 +113,9 @@ fn the_snapshot_follows_14a() {
     );
     assert!(snapshot["folders"][0]["relations"].as_u64() > Some(0));
     check_lines(&snapshot);
+    // Only the entries with a place, which the card shows (D543).
+    let entries = snapshot["now"]["notLookedFor"].as_array().expect("a list");
+    assert!(entries.iter().all(|entry| !entry["place"].is_null()));
     // 14a, "What a snapshot must never hold", 2 and 3: no absolute path,
     // no home folder.
     for text in [

@@ -1,5 +1,5 @@
 {
-  "format": 5,
+  "format": 6,
   "parts": [
     {
       "name": "js-app:.",
@@ -29,16 +29,7 @@
         "astro"
       ],
       "entryPoints": [],
-      "pages": [
-        {
-          "label": "/guide/start.html",
-          "pattern": "html-page",
-          "place": {
-            "path": "public/guide/start.html",
-            "line": null
-          }
-        }
-      ],
+      "pages": [],
       "code": {
         "path": "package.json",
         "line": null
@@ -46,8 +37,7 @@
       "span": null,
       "files": [
         "astro.config.mjs",
-        "package.json",
-        "public/guide/start.html"
+        "package.json"
       ]
     },
     {
@@ -373,6 +363,51 @@
       },
       "span": null,
       "files": []
+    },
+    {
+      "name": "static-folder:public",
+      "kind": "static-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "static folder",
+      "label": "public",
+      "parent": "js-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .html"
+        },
+        {
+          "name": "folders",
+          "value": "guide"
+        },
+        {
+          "name": "served-at",
+          "value": "/"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/guide/start.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "public/guide/start.html",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "public/guide/start.html",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "public/guide/start.html"
+      ]
     }
   ],
   "relations": [
@@ -417,6 +452,10 @@
       "place": null
     },
     {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
       "text": "calls over the network with no fixed address or path in the code",
       "place": null
     },
@@ -437,7 +476,15 @@
       "place": null
     },
     {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
       "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
       "place": null
     },
     {

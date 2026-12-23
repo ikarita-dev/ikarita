@@ -205,11 +205,13 @@ fn check_relation(
         let binding = found.fact.has_name();
         ensure!(
             named == binding && (binding || found.name.is_none()),
-            "the relation {from} -> {to}: only the facts binding, served-folder, served-folder-above, package, consumes, runs, address, calls and constant have a name"
+            "the relation {from} -> {to}: only the facts binding, served-folder, served-folder-above, package, consumes, runs, address, calls, constant and reads-folder have a name"
         );
     }
     Ok(())
 }
 
+#[cfg(test)]
+mod folder_tests;
 #[cfg(test)]
 mod tests;

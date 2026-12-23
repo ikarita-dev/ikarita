@@ -2,8 +2,8 @@
 // snapshot in its block, and the page of an error when it cannot be read.
 
 // The versions of the documents that this view knows (14a).
-const SNAPSHOT_VERSION = 7;
-const MAP_FORMAT = 5;
+const SNAPSHOT_VERSION = 8;
+const MAP_FORMAT = 6;
 
 // The view knows `snapshot` and `now.format` (14a, "The encoding"; 14e,
 // step 5).

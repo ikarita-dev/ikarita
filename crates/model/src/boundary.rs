@@ -14,6 +14,7 @@ use std::path::PathBuf;
 use crate::address::{
     AddressFact, ListenFact, LocalCallFact, PathCallFact, RouteFact, VarAddressFact,
 };
+use crate::folder_part::ReadFact;
 use crate::kind::{Kind, PartKind};
 use crate::map::{EntryPoint, Fact, NotLookedFor, Page, Place, Span, Text};
 use crate::package::{PackageFact, RunsFact, VariableFact, WorkerMainFact};
@@ -106,6 +107,9 @@ pub struct Facts {
     /// (27c, D441).
     pub local_calls: Vec<LocalCallFact>,
     pub listens: Vec<ListenFact>,
+    /// The paths of the files and folders that the code reads (28a,
+    /// D541): the core finds the folder of each one.
+    pub reads: Vec<ReadFact>,
 }
 
 /// The word of a known folder of an App of `hosts` (27b, D431), for
@@ -287,6 +291,7 @@ impl Facts {
         sort_unique(&mut self.inside);
         sort_unique(&mut self.local_calls);
         sort_unique(&mut self.listens);
+        sort_unique(&mut self.reads);
     }
 
     /// Checks that each stable name is unique (02d).

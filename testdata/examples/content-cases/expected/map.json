@@ -1,0 +1,2729 @@
+{
+  "format": 6,
+  "parts": [
+    {
+      "name": "content-folder:apps/guide/docs",
+      "kind": "content-folder",
+      "role": "data",
+      "form": "plain",
+      "word": "content folder",
+      "label": "apps/guide/docs",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .md"
+        },
+        {
+          "name": "shown-at",
+          "value": "/docs"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/guide/docs/guide.md",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/guide/docs/guide.md"
+      ]
+    },
+    {
+      "name": "content-folder:apps/lessons/content",
+      "kind": "content-folder",
+      "role": "data",
+      "form": "plain",
+      "word": "content folder",
+      "label": "apps/lessons/content",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "10 .mdx"
+        },
+        {
+          "name": "folders",
+          "value": "lessons"
+        },
+        {
+          "name": "shown-at",
+          "value": "/learn"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/lessons/content/lessons/lesson-01.mdx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/lessons/content/lessons/lesson-01.mdx",
+        "apps/lessons/content/lessons/lesson-02.mdx",
+        "apps/lessons/content/lessons/lesson-03.mdx",
+        "apps/lessons/content/lessons/lesson-04.mdx",
+        "apps/lessons/content/lessons/lesson-05.mdx",
+        "apps/lessons/content/lessons/lesson-06.mdx",
+        "apps/lessons/content/lessons/lesson-07.mdx",
+        "apps/lessons/content/lessons/lesson-08.mdx",
+        "apps/lessons/content/lessons/lesson-09.mdx",
+        "apps/lessons/content/lessons/lesson-10.mdx"
+      ]
+    },
+    {
+      "name": "content-folder:apps/pages/posts",
+      "kind": "content-folder",
+      "role": "data",
+      "form": "plain",
+      "word": "content folder",
+      "label": "apps/pages/posts",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .md"
+        },
+        {
+          "name": "shown-at",
+          "value": "/a, /b, /c, /d, /e, +2 more"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/pages/posts/one.md",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/pages/posts/one.md"
+      ]
+    },
+    {
+      "name": "content-folder:apps/paths/data",
+      "kind": "content-folder",
+      "role": "data",
+      "form": "plain",
+      "word": "content folder",
+      "label": "apps/paths/data",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .json"
+        },
+        {
+          "name": "folders",
+          "value": "eur, usd"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/paths/data/eur/a.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/paths/data/eur/a.json",
+        "apps/paths/data/usd/a.json"
+      ]
+    },
+    {
+      "name": "content-folder:apps/tool/words",
+      "kind": "content-folder",
+      "role": "data",
+      "form": "plain",
+      "word": "content folder",
+      "label": "apps/tool/words",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .txt"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/tool/words/en.txt",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/tool/words/en.txt"
+      ]
+    },
+    {
+      "name": "content-folder:apps/walk/notes",
+      "kind": "content-folder",
+      "role": "data",
+      "form": "plain",
+      "word": "content folder",
+      "label": "apps/walk/notes",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .md"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/walk/notes/one.md",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/walk/notes/one.md"
+      ]
+    },
+    {
+      "name": "js-app:apps/guide",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Next.js app",
+      "label": "guide",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The website guide.",
+        "docComment": null,
+        "manifestDescription": {
+          "text": "The website guide.",
+          "place": {
+            "path": "apps/guide/package.json",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [
+        "next"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/guide/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/guide/package.json"
+      ]
+    },
+    {
+      "name": "js-app:apps/lessons",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Next.js app",
+      "label": "lessons",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The website lessons.",
+        "docComment": null,
+        "manifestDescription": {
+          "text": "The website lessons.",
+          "place": {
+            "path": "apps/lessons/package.json",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [
+        "next"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/lessons/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/lessons/package.json"
+      ]
+    },
+    {
+      "name": "js-app:apps/menu",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Next.js app",
+      "label": "menu",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The website menu.",
+        "docComment": null,
+        "manifestDescription": {
+          "text": "The website menu.",
+          "place": {
+            "path": "apps/menu/package.json",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [
+        "next"
+      ],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "index.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "apps/menu/index.html",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "apps/menu/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/menu/index.html",
+        "apps/menu/package.json"
+      ]
+    },
+    {
+      "name": "js-app:apps/pages",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Next.js app",
+      "label": "pages",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The website pages.",
+        "docComment": null,
+        "manifestDescription": {
+          "text": "The website pages.",
+          "place": {
+            "path": "apps/pages/package.json",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [
+        "next"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/pages/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/pages/package.json"
+      ]
+    },
+    {
+      "name": "js-app:apps/paths",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Next.js app",
+      "label": "paths",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The website paths.",
+        "docComment": null,
+        "manifestDescription": {
+          "text": "The website paths.",
+          "place": {
+            "path": "apps/paths/package.json",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [
+        "next"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/paths/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/paths/package.json"
+      ]
+    },
+    {
+      "name": "js-app:apps/shop",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Next.js app",
+      "label": "shop",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The website shop.",
+        "docComment": null,
+        "manifestDescription": {
+          "text": "The website shop.",
+          "place": {
+            "path": "apps/shop/package.json",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [
+        "next"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/shop/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/shop/package.json"
+      ]
+    },
+    {
+      "name": "js-app:apps/tool",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "command-line program",
+      "label": "tool",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "Prints the words.",
+        "docComment": {
+          "text": "Prints each word.",
+          "place": {
+            "path": "apps/tool/cli.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": {
+          "text": "Prints the words.",
+          "place": {
+            "path": "apps/tool/package.json",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/tool/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/tool/package.json"
+      ]
+    },
+    {
+      "name": "js-app:apps/walk",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Next.js app",
+      "label": "walk",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The website walk.",
+        "docComment": null,
+        "manifestDescription": {
+          "text": "The website walk.",
+          "place": {
+            "path": "apps/walk/package.json",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [
+        "next"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/walk/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/walk/package.json"
+      ]
+    },
+    {
+      "name": "js-app:apps/web",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Next.js app",
+      "label": "web",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The website web.",
+        "docComment": null,
+        "manifestDescription": {
+          "text": "The website web.",
+          "place": {
+            "path": "apps/web/package.json",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [
+        "next"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/web/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/web/package.json"
+      ]
+    },
+    {
+      "name": "js-file:apps/guide/app/docs/page.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "page.tsx",
+      "parent": "js-folder:apps/guide/app/docs",
+      "outputs": [],
+      "description": {
+        "summary": "Shows the guide.",
+        "docComment": {
+          "text": "Shows the guide.",
+          "place": {
+            "path": "apps/guide/app/docs/page.tsx",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/docs",
+          "pattern": "next-app-page",
+          "place": {
+            "path": "apps/guide/app/docs/page.tsx",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "apps/guide/app/docs/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/guide/app/docs/page.tsx"
+      ]
+    },
+    {
+      "name": "js-file:apps/lessons/app/learn/page.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "page.tsx",
+      "parent": "js-folder:apps/lessons/app/learn",
+      "outputs": [],
+      "description": {
+        "summary": "The lessons.",
+        "docComment": {
+          "text": "The lessons.",
+          "place": {
+            "path": "apps/lessons/app/learn/page.tsx",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/learn",
+          "pattern": "next-app-page",
+          "place": {
+            "path": "apps/lessons/app/learn/page.tsx",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "apps/lessons/app/learn/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/lessons/app/learn/page.tsx"
+      ]
+    },
+    {
+      "name": "js-file:apps/lessons/lib/content.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "content.ts",
+      "parent": "js-folder:apps/lessons/lib",
+      "outputs": [],
+      "description": {
+        "summary": "Reads the lessons.",
+        "docComment": {
+          "text": "Reads the lessons.",
+          "place": {
+            "path": "apps/lessons/lib/content.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/lessons/lib/content.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/lessons/lib/content.ts"
+      ]
+    },
+    {
+      "name": "js-file:apps/menu/app/page.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "page.tsx",
+      "parent": "js-folder:apps/menu/app",
+      "outputs": [],
+      "description": {
+        "summary": "The home page.",
+        "docComment": {
+          "text": "The home page.",
+          "place": {
+            "path": "apps/menu/app/page.tsx",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/",
+          "pattern": "next-app-page",
+          "place": {
+            "path": "apps/menu/app/page.tsx",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "apps/menu/app/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/menu/app/page.tsx"
+      ]
+    },
+    {
+      "name": "js-file:apps/menu/public/js/menu.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "menu.js",
+      "parent": "js-folder:apps/menu/public/js",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/menu/public/js/menu.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/menu/public/js/menu.js"
+      ]
+    },
+    {
+      "name": "js-file:apps/pages/app/a/page.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "page.tsx",
+      "parent": "js-folder:apps/pages/app/a",
+      "outputs": [],
+      "description": {
+        "summary": "The page a.",
+        "docComment": {
+          "text": "The page a.",
+          "place": {
+            "path": "apps/pages/app/a/page.tsx",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/a",
+          "pattern": "next-app-page",
+          "place": {
+            "path": "apps/pages/app/a/page.tsx",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "apps/pages/app/a/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/pages/app/a/page.tsx"
+      ]
+    },
+    {
+      "name": "js-file:apps/pages/app/b/page.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "page.tsx",
+      "parent": "js-folder:apps/pages/app/b",
+      "outputs": [],
+      "description": {
+        "summary": "The page b.",
+        "docComment": {
+          "text": "The page b.",
+          "place": {
+            "path": "apps/pages/app/b/page.tsx",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/b",
+          "pattern": "next-app-page",
+          "place": {
+            "path": "apps/pages/app/b/page.tsx",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "apps/pages/app/b/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/pages/app/b/page.tsx"
+      ]
+    },
+    {
+      "name": "js-file:apps/pages/app/c/page.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "page.tsx",
+      "parent": "js-folder:apps/pages/app/c",
+      "outputs": [],
+      "description": {
+        "summary": "The page c.",
+        "docComment": {
+          "text": "The page c.",
+          "place": {
+            "path": "apps/pages/app/c/page.tsx",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/c",
+          "pattern": "next-app-page",
+          "place": {
+            "path": "apps/pages/app/c/page.tsx",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "apps/pages/app/c/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/pages/app/c/page.tsx"
+      ]
+    },
+    {
+      "name": "js-file:apps/pages/app/d/page.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "page.tsx",
+      "parent": "js-folder:apps/pages/app/d",
+      "outputs": [],
+      "description": {
+        "summary": "The page d.",
+        "docComment": {
+          "text": "The page d.",
+          "place": {
+            "path": "apps/pages/app/d/page.tsx",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/d",
+          "pattern": "next-app-page",
+          "place": {
+            "path": "apps/pages/app/d/page.tsx",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "apps/pages/app/d/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/pages/app/d/page.tsx"
+      ]
+    },
+    {
+      "name": "js-file:apps/pages/app/e/page.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "page.tsx",
+      "parent": "js-folder:apps/pages/app/e",
+      "outputs": [],
+      "description": {
+        "summary": "The page e.",
+        "docComment": {
+          "text": "The page e.",
+          "place": {
+            "path": "apps/pages/app/e/page.tsx",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/e",
+          "pattern": "next-app-page",
+          "place": {
+            "path": "apps/pages/app/e/page.tsx",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "apps/pages/app/e/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/pages/app/e/page.tsx"
+      ]
+    },
+    {
+      "name": "js-file:apps/pages/app/f/page.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "page.tsx",
+      "parent": "js-folder:apps/pages/app/f",
+      "outputs": [],
+      "description": {
+        "summary": "The page f.",
+        "docComment": {
+          "text": "The page f.",
+          "place": {
+            "path": "apps/pages/app/f/page.tsx",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/f",
+          "pattern": "next-app-page",
+          "place": {
+            "path": "apps/pages/app/f/page.tsx",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "apps/pages/app/f/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/pages/app/f/page.tsx"
+      ]
+    },
+    {
+      "name": "js-file:apps/pages/app/g/page.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "page.tsx",
+      "parent": "js-folder:apps/pages/app/g",
+      "outputs": [],
+      "description": {
+        "summary": "The page g.",
+        "docComment": {
+          "text": "The page g.",
+          "place": {
+            "path": "apps/pages/app/g/page.tsx",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/g",
+          "pattern": "next-app-page",
+          "place": {
+            "path": "apps/pages/app/g/page.tsx",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "apps/pages/app/g/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/pages/app/g/page.tsx"
+      ]
+    },
+    {
+      "name": "js-file:apps/pages/lib/posts.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "posts.ts",
+      "parent": "js-folder:apps/pages/lib",
+      "outputs": [],
+      "description": {
+        "summary": "Reads the posts.",
+        "docComment": {
+          "text": "Reads the posts.",
+          "place": {
+            "path": "apps/pages/lib/posts.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/pages/lib/posts.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/pages/lib/posts.ts"
+      ]
+    },
+    {
+      "name": "js-file:apps/paths/app/page.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "page.tsx",
+      "parent": "js-folder:apps/paths/app",
+      "outputs": [],
+      "description": {
+        "summary": "Shows the terms.",
+        "docComment": {
+          "text": "Shows the terms.",
+          "place": {
+            "path": "apps/paths/app/page.tsx",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/",
+          "pattern": "next-app-page",
+          "place": {
+            "path": "apps/paths/app/page.tsx",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "apps/paths/app/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/paths/app/page.tsx"
+      ]
+    },
+    {
+      "name": "js-file:apps/paths/src/prices.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "prices.ts",
+      "parent": "js-folder:apps/paths/src",
+      "outputs": [],
+      "description": {
+        "summary": "Reads each price file.",
+        "docComment": {
+          "text": "Reads each price file.",
+          "place": {
+            "path": "apps/paths/src/prices.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/paths/src/prices.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/paths/src/prices.ts"
+      ]
+    },
+    {
+      "name": "js-file:apps/paths/src/terms.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "terms.ts",
+      "parent": "js-folder:apps/paths/src",
+      "outputs": [],
+      "description": {
+        "summary": "Reads one file beside code, a file of a test, a file outside and a file by a name.",
+        "docComment": {
+          "text": "Reads one file beside code, a file of a test, a file outside and a file by a name.",
+          "place": {
+            "path": "apps/paths/src/terms.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/paths/src/terms.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/paths/src/terms.ts"
+      ]
+    },
+    {
+      "name": "js-file:apps/shop/app/page.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "page.tsx",
+      "parent": "js-folder:apps/shop/app",
+      "outputs": [],
+      "description": {
+        "summary": "The prices.",
+        "docComment": {
+          "text": "The prices.",
+          "place": {
+            "path": "apps/shop/app/page.tsx",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/",
+          "pattern": "next-app-page",
+          "place": {
+            "path": "apps/shop/app/page.tsx",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "apps/shop/app/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/shop/app/page.tsx"
+      ]
+    },
+    {
+      "name": "js-file:apps/shop/lib/prices.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "prices.ts",
+      "parent": "js-folder:apps/shop/lib",
+      "outputs": [],
+      "description": {
+        "summary": "Reads the prices that the website also serves.",
+        "docComment": {
+          "text": "Reads the prices that the website also serves.",
+          "place": {
+            "path": "apps/shop/lib/prices.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/shop/lib/prices.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/shop/lib/prices.ts"
+      ]
+    },
+    {
+      "name": "js-file:apps/tool/cli.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "cli.ts",
+      "parent": "js-app:apps/tool",
+      "outputs": [],
+      "description": {
+        "summary": "Prints each word.",
+        "docComment": {
+          "text": "Prints each word.",
+          "place": {
+            "path": "apps/tool/cli.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/tool/cli.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/tool/cli.ts"
+      ]
+    },
+    {
+      "name": "js-file:apps/walk/app/far/page.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "page.tsx",
+      "parent": "js-folder:apps/walk/app/far",
+      "outputs": [],
+      "description": {
+        "summary": "The page that is 7 steps away.",
+        "docComment": {
+          "text": "The page that is 7 steps away.",
+          "place": {
+            "path": "apps/walk/app/far/page.tsx",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/far",
+          "pattern": "next-app-page",
+          "place": {
+            "path": "apps/walk/app/far/page.tsx",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "apps/walk/app/far/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/walk/app/far/page.tsx"
+      ]
+    },
+    {
+      "name": "js-file:apps/walk/lib/a.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "a.ts",
+      "parent": "js-folder:apps/walk/lib",
+      "outputs": [],
+      "description": {
+        "summary": "Reads the notes; it and b.ts import each other.",
+        "docComment": {
+          "text": "Reads the notes; it and b.ts import each other.",
+          "place": {
+            "path": "apps/walk/lib/a.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/walk/lib/a.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/walk/lib/a.ts"
+      ]
+    },
+    {
+      "name": "js-file:apps/walk/lib/b.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "b.ts",
+      "parent": "js-folder:apps/walk/lib",
+      "outputs": [],
+      "description": {
+        "summary": "The second file of the cycle.",
+        "docComment": {
+          "text": "The second file of the cycle.",
+          "place": {
+            "path": "apps/walk/lib/b.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/walk/lib/b.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/walk/lib/b.ts"
+      ]
+    },
+    {
+      "name": "js-file:apps/walk/lib/s2.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "s2.ts",
+      "parent": "js-folder:apps/walk/lib",
+      "outputs": [],
+      "description": {
+        "summary": "Step 2 to the far page.",
+        "docComment": {
+          "text": "Step 2 to the far page.",
+          "place": {
+            "path": "apps/walk/lib/s2.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/walk/lib/s2.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/walk/lib/s2.ts"
+      ]
+    },
+    {
+      "name": "js-file:apps/walk/lib/s3.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "s3.ts",
+      "parent": "js-folder:apps/walk/lib",
+      "outputs": [],
+      "description": {
+        "summary": "Step 3 to the far page.",
+        "docComment": {
+          "text": "Step 3 to the far page.",
+          "place": {
+            "path": "apps/walk/lib/s3.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/walk/lib/s3.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/walk/lib/s3.ts"
+      ]
+    },
+    {
+      "name": "js-file:apps/walk/lib/s4.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "s4.ts",
+      "parent": "js-folder:apps/walk/lib",
+      "outputs": [],
+      "description": {
+        "summary": "Step 4 to the far page.",
+        "docComment": {
+          "text": "Step 4 to the far page.",
+          "place": {
+            "path": "apps/walk/lib/s4.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/walk/lib/s4.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/walk/lib/s4.ts"
+      ]
+    },
+    {
+      "name": "js-file:apps/walk/lib/s5.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "s5.ts",
+      "parent": "js-folder:apps/walk/lib",
+      "outputs": [],
+      "description": {
+        "summary": "Step 5 to the far page.",
+        "docComment": {
+          "text": "Step 5 to the far page.",
+          "place": {
+            "path": "apps/walk/lib/s5.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/walk/lib/s5.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/walk/lib/s5.ts"
+      ]
+    },
+    {
+      "name": "js-file:apps/walk/lib/s6.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "s6.ts",
+      "parent": "js-folder:apps/walk/lib",
+      "outputs": [],
+      "description": {
+        "summary": "Step 6 to the far page.",
+        "docComment": {
+          "text": "Step 6 to the far page.",
+          "place": {
+            "path": "apps/walk/lib/s6.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/walk/lib/s6.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/walk/lib/s6.ts"
+      ]
+    },
+    {
+      "name": "js-file:apps/web/app/page.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "page.tsx",
+      "parent": "js-folder:apps/web/app",
+      "outputs": [],
+      "description": {
+        "summary": "The prices.",
+        "docComment": {
+          "text": "The prices.",
+          "place": {
+            "path": "apps/web/app/page.tsx",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/",
+          "pattern": "next-app-page",
+          "place": {
+            "path": "apps/web/app/page.tsx",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "apps/web/app/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/web/app/page.tsx"
+      ]
+    },
+    {
+      "name": "js-file:apps/web/lib/prices.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "prices.ts",
+      "parent": "js-folder:apps/web/lib",
+      "outputs": [],
+      "description": {
+        "summary": "Reads the prices of the shop.",
+        "docComment": {
+          "text": "Reads the prices of the shop.",
+          "place": {
+            "path": "apps/web/lib/prices.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/web/lib/prices.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/web/lib/prices.ts"
+      ]
+    },
+    {
+      "name": "js-folder:apps/guide/app",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "parent": "js-app:apps/guide",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/guide/app/docs/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:apps/guide/app/docs",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "docs",
+      "parent": "js-folder:apps/guide/app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/guide/app/docs/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:apps/lessons/app",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "parent": "js-app:apps/lessons",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/lessons/app/learn/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:apps/lessons/app/learn",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "learn",
+      "parent": "js-folder:apps/lessons/app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/lessons/app/learn/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:apps/lessons/lib",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "lib",
+      "parent": "js-app:apps/lessons",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/lessons/lib/content.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:apps/menu/app",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "parent": "js-app:apps/menu",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/menu/app/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:apps/menu/public/js",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "js",
+      "parent": "static-folder:apps/menu/public",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/menu/public/js/menu.js",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:apps/pages/app",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "parent": "js-app:apps/pages",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/pages/app/a/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:apps/pages/app/a",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "a",
+      "parent": "js-folder:apps/pages/app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/pages/app/a/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:apps/pages/app/b",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "b",
+      "parent": "js-folder:apps/pages/app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/pages/app/b/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:apps/pages/app/c",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "c",
+      "parent": "js-folder:apps/pages/app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/pages/app/c/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:apps/pages/app/d",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "d",
+      "parent": "js-folder:apps/pages/app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/pages/app/d/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:apps/pages/app/e",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "e",
+      "parent": "js-folder:apps/pages/app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/pages/app/e/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:apps/pages/app/f",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "f",
+      "parent": "js-folder:apps/pages/app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/pages/app/f/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:apps/pages/app/g",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "g",
+      "parent": "js-folder:apps/pages/app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/pages/app/g/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:apps/pages/lib",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "lib",
+      "parent": "js-app:apps/pages",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/pages/lib/posts.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:apps/paths/app",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "parent": "js-app:apps/paths",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/paths/app/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:apps/paths/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:apps/paths",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/paths/src/prices.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/paths/src/terms.json"
+      ]
+    },
+    {
+      "name": "js-folder:apps/shop/app",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "parent": "js-app:apps/shop",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/shop/app/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:apps/shop/lib",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "lib",
+      "parent": "js-app:apps/shop",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/shop/lib/prices.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:apps/walk/app",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "parent": "js-app:apps/walk",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/walk/app/far/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:apps/walk/app/far",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "far",
+      "parent": "js-folder:apps/walk/app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/walk/app/far/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:apps/walk/lib",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "lib",
+      "parent": "js-app:apps/walk",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/walk/lib/a.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:apps/web/app",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "parent": "js-app:apps/web",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/web/app/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:apps/web/lib",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "lib",
+      "parent": "js-app:apps/web",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/web/lib/prices.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "static-folder:apps/menu/public",
+      "kind": "static-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "static folder",
+      "label": "public",
+      "parent": "js-app:apps/menu",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .svg"
+        },
+        {
+          "name": "served-at",
+          "value": "/"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/menu/public/logo.svg",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/menu/public/logo.svg"
+      ]
+    },
+    {
+      "name": "static-folder:apps/shop/public",
+      "kind": "static-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "static folder",
+      "label": "public",
+      "parent": "js-app:apps/shop",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .json"
+        },
+        {
+          "name": "folders",
+          "value": "data"
+        },
+        {
+          "name": "served-at",
+          "value": "/"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/shop/public/data/prices.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/shop/public/data/prices.json"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "js-file:apps/guide/app/docs/page.tsx",
+      "to": "content-folder:apps/guide/docs",
+      "exact": false,
+      "found": [
+        {
+          "fact": "reads-folder",
+          "place": {
+            "path": "apps/guide/app/docs/page.tsx",
+            "line": 4
+          },
+          "name": "apps/guide/docs"
+        }
+      ]
+    },
+    {
+      "from": "js-file:apps/lessons/app/learn/page.tsx",
+      "to": "js-file:apps/lessons/lib/content.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "apps/lessons/app/learn/page.tsx",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:apps/lessons/lib/content.ts",
+      "to": "content-folder:apps/lessons/content",
+      "exact": false,
+      "found": [
+        {
+          "fact": "reads-folder",
+          "place": {
+            "path": "apps/lessons/lib/content.ts",
+            "line": 4
+          },
+          "name": "apps/lessons/content"
+        }
+      ]
+    },
+    {
+      "from": "js-file:apps/pages/app/a/page.tsx",
+      "to": "js-file:apps/pages/lib/posts.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "apps/pages/app/a/page.tsx",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:apps/pages/app/b/page.tsx",
+      "to": "js-file:apps/pages/lib/posts.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "apps/pages/app/b/page.tsx",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:apps/pages/app/c/page.tsx",
+      "to": "js-file:apps/pages/lib/posts.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "apps/pages/app/c/page.tsx",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:apps/pages/app/d/page.tsx",
+      "to": "js-file:apps/pages/lib/posts.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "apps/pages/app/d/page.tsx",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:apps/pages/app/e/page.tsx",
+      "to": "js-file:apps/pages/lib/posts.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "apps/pages/app/e/page.tsx",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:apps/pages/app/f/page.tsx",
+      "to": "js-file:apps/pages/lib/posts.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "apps/pages/app/f/page.tsx",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:apps/pages/app/g/page.tsx",
+      "to": "js-file:apps/pages/lib/posts.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "apps/pages/app/g/page.tsx",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:apps/pages/lib/posts.ts",
+      "to": "content-folder:apps/pages/posts",
+      "exact": false,
+      "found": [
+        {
+          "fact": "reads-folder",
+          "place": {
+            "path": "apps/pages/lib/posts.ts",
+            "line": 4
+          },
+          "name": "apps/pages/posts"
+        }
+      ]
+    },
+    {
+      "from": "js-file:apps/paths/app/page.tsx",
+      "to": "js-file:apps/paths/src/terms.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "apps/paths/app/page.tsx",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:apps/paths/src/prices.ts",
+      "to": "content-folder:apps/paths/data",
+      "exact": false,
+      "found": [
+        {
+          "fact": "reads-folder",
+          "place": {
+            "path": "apps/paths/src/prices.ts",
+            "line": 3
+          },
+          "name": "apps/paths/data"
+        }
+      ]
+    },
+    {
+      "from": "js-file:apps/shop/app/page.tsx",
+      "to": "js-file:apps/shop/lib/prices.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "apps/shop/app/page.tsx",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:apps/shop/lib/prices.ts",
+      "to": "static-folder:apps/shop/public",
+      "exact": false,
+      "found": [
+        {
+          "fact": "reads-folder",
+          "place": {
+            "path": "apps/shop/lib/prices.ts",
+            "line": 4
+          },
+          "name": "public"
+        }
+      ]
+    },
+    {
+      "from": "js-file:apps/tool/cli.ts",
+      "to": "content-folder:apps/tool/words",
+      "exact": false,
+      "found": [
+        {
+          "fact": "reads-folder",
+          "place": {
+            "path": "apps/tool/cli.ts",
+            "line": 4
+          },
+          "name": "apps/tool/words"
+        }
+      ]
+    },
+    {
+      "from": "js-file:apps/walk/app/far/page.tsx",
+      "to": "js-file:apps/walk/lib/s6.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "apps/walk/app/far/page.tsx",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:apps/walk/lib/a.ts",
+      "to": "content-folder:apps/walk/notes",
+      "exact": false,
+      "found": [
+        {
+          "fact": "reads-folder",
+          "place": {
+            "path": "apps/walk/lib/a.ts",
+            "line": 5
+          },
+          "name": "apps/walk/notes"
+        }
+      ]
+    },
+    {
+      "from": "js-file:apps/walk/lib/a.ts",
+      "to": "js-file:apps/walk/lib/b.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "apps/walk/lib/a.ts",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:apps/walk/lib/b.ts",
+      "to": "js-file:apps/walk/lib/a.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "apps/walk/lib/b.ts",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:apps/walk/lib/s2.ts",
+      "to": "js-file:apps/walk/lib/b.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "apps/walk/lib/s2.ts",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:apps/walk/lib/s3.ts",
+      "to": "js-file:apps/walk/lib/s2.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "apps/walk/lib/s3.ts",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:apps/walk/lib/s4.ts",
+      "to": "js-file:apps/walk/lib/s3.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "apps/walk/lib/s4.ts",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:apps/walk/lib/s5.ts",
+      "to": "js-file:apps/walk/lib/s4.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "apps/walk/lib/s5.ts",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:apps/walk/lib/s6.ts",
+      "to": "js-file:apps/walk/lib/s5.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "apps/walk/lib/s6.ts",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:apps/web/app/page.tsx",
+      "to": "js-file:apps/web/lib/prices.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "apps/web/app/page.tsx",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:apps/web/lib/prices.ts",
+      "to": "static-folder:apps/shop/public",
+      "exact": false,
+      "found": [
+        {
+          "fact": "reads-folder",
+          "place": {
+            "path": "apps/web/lib/prices.ts",
+            "line": 5
+          },
+          "name": "public"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "content folders that the code names by a path that is not a fixed text",
+      "place": {
+        "path": "apps/paths/src/terms.ts",
+        "line": 8
+      }
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "files that JavaScript loads with new URL or import.meta.glob",
+      "place": {
+        "path": "apps/paths/src/prices.ts",
+        "line": 3
+      }
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

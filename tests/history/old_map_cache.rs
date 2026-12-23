@@ -79,6 +79,10 @@ fn an_invalid_cache_file_is_ignored_and_made_again() {
         json[key] = value;
         cases.push(json.to_string());
     }
+    // A build from source of the same version with an older format (02c).
+    let mut older = good.clone();
+    older["map"]["format"] = Value::from(1);
+    cases.push(older.to_string());
     for case in cases {
         fs::write(&path, &case).expect("a cache file");
         let again = history.old_map(&first).expect("the old map");

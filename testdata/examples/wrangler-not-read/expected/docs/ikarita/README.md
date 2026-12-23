@@ -29,6 +29,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - Workers AI bindings
   - [`wrangler.toml:10`](../../wrangler.toml#L10)
   - [`wrangler.toml:44`](../../wrangler.toml#L44)
+- a static folder that a configuration of the framework moves
 - calls over the network with no fixed address or path in the code
 - calls through a trait
 - dead-letter queues
@@ -70,10 +71,12 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`wrangler.toml:64`](../../wrangler.toml#L64)
   - [`wrangler.toml:65`](../../wrangler.toml#L65)
 - outside services and databases that no package of the catalog names
+- pages that show a content folder through more than 6 steps, or with no line of the map
 - service bindings between Workers
   - [`wrangler.toml:4`](../../wrangler.toml#L4)
   - [`wrangler.toml:38`](../../wrangler.toml#L38)
 - services that the code reaches by an address from configuration or a variable
+- static and content folders of Go and Rust code
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 - variables and secrets of a Worker

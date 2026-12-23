@@ -6,6 +6,8 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 
 use ikarita_model::{NAME, PartFact, Role, StableName};
 
+use crate::folder_parts::{is_content, is_static};
+
 /// The skipped folders of 03a, besides each name that starts with `.`.
 const SKIPPED: &[&str] = &["testdata", "node_modules", "target", "vendor"];
 
@@ -35,14 +37,11 @@ struct NeverOwned<'a> {
 impl NeverOwned<'_> {
     fn contains(&self, path: &str) -> bool {
         let file = path.rsplit('/').next().unwrap_or(path);
-        let lower = file.to_ascii_lowercase();
         path.starts_with(&self.map_folder)
             || path == self.ci_file
             || self.not_owned.contains(path)
             || self.skipped(path)
             || file.starts_with('.')
-            || lower.ends_with(".md")
-            || lower.ends_with(".mdx")
             || file == "Cargo.lock"
             || file == "go.sum"
     }
@@ -64,6 +63,13 @@ impl NeverOwned<'_> {
         }
         false
     }
+}
+
+/// True for a Markdown file: a document of the project, which no part owns
+/// (D126), but in a folder part it is content (28a, D507).
+fn is_document(path: &str) -> bool {
+    let lower = path.to_ascii_lowercase();
+    lower.ends_with(".md") || lower.ends_with(".mdx")
 }
 
 /// The files of each part, in byte order, from the files of the tree,
@@ -94,7 +100,7 @@ pub(crate) fn owned_files(
     let mut owner: HashMap<&str, &StableName> = HashMap::new();
     for part in &parts {
         for path in &part.own_files {
-            if ownable.contains(path.as_str()) {
+            if ownable.contains(path.as_str()) && !is_document(path) {
                 owner.entry(path.as_str()).or_insert(&part.name);
             }
         }
@@ -114,11 +120,21 @@ pub(crate) fn owned_files(
                 .or_insert(part);
         }
     }
+    let folder_parts: HashMap<&str, &PartFact> = by_folder
+        .iter()
+        .filter(|(_, part)| is_content(part) || is_static(part))
+        .map(|(folder, part)| (*folder, *part))
+        .collect();
     for path in &ownable {
         if owner.contains_key(path) {
             continue;
         }
-        if let Some(part) = deepest(path, &by_folder) {
+        let candidates = if is_document(path) {
+            &folder_parts
+        } else {
+            &by_folder
+        };
+        if let Some(part) = deepest(path, candidates) {
             owner.insert(path, &part.name);
         }
     }

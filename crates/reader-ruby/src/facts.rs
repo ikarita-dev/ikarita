@@ -123,6 +123,7 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<F
     let mut constants = Lowest::new();
     let mut bases: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
     let mut imports = Lowest::new();
+    let mut reads = Vec::new();
     for (at, mine) in by_app.iter().enumerate() {
         let mut index = own[at].clone();
         for dep in &run.deps[at] {
@@ -134,6 +135,7 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<F
             let Some(file) = files.code(path) else {
                 continue;
             };
+            reads.extend(crate::folders::reads(repo, run, at, path, file)?);
             if rails && associations::is_model(&run.apps.list[at].folder, path) {
                 for line in associations::lines(file, &index, &rules[at]) {
                     if kept.contains(line.to) {
@@ -259,6 +261,7 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<F
     if !run.apps.list.is_empty() {
         list.push(entry(ANCESTORS, None));
     }
+    parts.extend(crate::folders::static_folders(repo, run)?);
     let own_files: BTreeSet<&String> = parts
         .iter()
         .flat_map(|part| part.own_files.iter())
@@ -303,6 +306,7 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<F
         addresses: services.addresses,
         hosts,
         folder_words,
+        reads,
         ..Facts::default()
     };
     facts.sort();

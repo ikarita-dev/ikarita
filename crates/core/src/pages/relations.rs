@@ -4,7 +4,7 @@
 
 use std::collections::HashMap;
 
-use ikarita_model::{Found, Part, StableName};
+use ikarita_model::{FactKind, Found, Part, StableName};
 
 use super::mermaid::{Class, NEIGHBOUR_LIMIT, PictureBox, picture, too_many_neighbours};
 use super::readme::count;
@@ -123,7 +123,15 @@ fn relation_item(
 ) -> Option<String> {
     let target = pages.part(&other.part)?;
     let exact = if other.exact { "exact" } else { "approximate" };
-    let inside = |n: usize| count(n, "relation of a part inside", "relations of parts inside");
+    let inside = |n: usize| {
+        let mut words = folder_reads(pages, line);
+        words.push(count(
+            n,
+            "relation of a part inside",
+            "relations of parts inside",
+        ));
+        words.join(", ")
+    };
     let how = match &other.direct {
         Some(direct) => {
             let mut words: Vec<String> = Vec::new();
@@ -155,6 +163,24 @@ fn relation_item(
         text.push_str(&code_link(path, &found.place));
     }
     Some(text)
+}
+
+/// The words "reads `public`" of the relations of parts inside a line that
+/// read a folder (28a): the line can go to the whole App of the folder.
+fn folder_reads(pages: &Pages, line: Option<&LevelLine>) -> Vec<String> {
+    let mut words: Vec<String> = Vec::new();
+    for key in line.map_or(&[][..], |line| &line.behind) {
+        for found in pages
+            .relation(&key.from, &key.to)
+            .map_or(&[][..], |relation| &relation.found)
+        {
+            let word = relation_fact_word(found.fact, found.name.as_deref());
+            if found.fact == FactKind::ReadsFolder && !words.contains(&word) {
+                words.push(word);
+            }
+        }
+    }
+    words
 }
 
 /// The picture of the neighbours, the sentence above the limit, or the

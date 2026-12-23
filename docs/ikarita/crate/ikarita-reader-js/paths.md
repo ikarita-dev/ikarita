@@ -44,8 +44,9 @@ None.
 - [module `ikarita-reader-js::nuxt`](nuxt.md) · approximate · `use` line · [`crates/reader-js/src/nuxt.rs:6`](../../../../crates/reader-js/src/nuxt.rs#L6)
 - [module `ikarita-reader-js::packages`](packages.md) · approximate · `use` line · [`crates/reader-js/src/packages.rs:16`](../../../../crates/reader-js/src/packages.rs#L16)
 - [module `ikarita-reader-js::parse`](parse.md) · approximate · 1 relation of a part inside · [`crates/reader-js/src/parse/grammar.rs:89`](../../../../crates/reader-js/src/parse/grammar.rs#L89)
-- [module `ikarita-reader-js::parts`](parts.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-js/src/parts.rs:16`](../../../../crates/reader-js/src/parts.rs#L16)
+- [module `ikarita-reader-js::parts`](parts.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`crates/reader-js/src/parts.rs:16`](../../../../crates/reader-js/src/parts.rs#L16)
 - [module `ikarita-reader-js::prisma`](prisma.md) · approximate · `use` line · [`crates/reader-js/src/prisma.rs:8`](../../../../crates/reader-js/src/prisma.rs#L8)
+- [module `ikarita-reader-js::reads`](reads.md) · approximate · `use` line · [`crates/reader-js/src/reads.rs:12`](../../../../crates/reader-js/src/reads.rs#L12)
 - [module `ikarita-reader-js::resolve`](resolve.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-js/src/resolve.rs:10`](../../../../crates/reader-js/src/resolve.rs#L10)
 - [module `ikarita-reader-js::run`](run.md) · approximate · `use` line · [`crates/reader-js/src/run.rs:14`](../../../../crates/reader-js/src/run.rs#L14)
 - [module `ikarita-reader-js::scan`](scan.md) · approximate · `use` line · [`crates/reader-js/src/scan.rs:12`](../../../../crates/reader-js/src/scan.rs#L12)
@@ -55,7 +56,7 @@ None.
 - [module `ikarita-reader-js::word`](word.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/word.rs:11`](../../../../crates/reader-js/src/word.rs#L11)
 - [module `ikarita-reader-js::workers`](workers.md) · approximate · `use` line · [`crates/reader-js/src/workers.rs:11`](../../../../crates/reader-js/src/workers.rs#L11)
 
-Indirect: 9 more parts, through the parts above.
+Indirect: 10 more parts, through the parts above.
 
 ## Neighbours
 

@@ -214,6 +214,20 @@ impl<'a, 'r, 'b> Resolver<'a, 'r, 'b> {
         }
     }
 
+    /// The file of the content collections of an Astro website (28a, D542):
+    /// Astro makes the module `astro:content` from it.
+    fn astro_content(&self, from: &str) -> Target {
+        let Owner::App(at) = self.apps.owner(self.repo, from) else {
+            return Target::Nothing;
+        };
+        ["src/content.config", "src/content/config"]
+            .iter()
+            .flat_map(|name| ["ts", "mts", "js", "mjs"].map(|end| format!("{name}.{end}")))
+            .map(|name| in_folder(&self.apps.list[at].folder, &name))
+            .find(|path| self.repo.has(path))
+            .map_or(Target::Nothing, Target::File)
+    }
+
     /// The target of the module name `name` in the file `from`.
     pub(crate) fn resolve(&mut self, from: &str, name: &str) -> Target {
         let name = name.split('?').next().unwrap_or(name);
@@ -223,6 +237,9 @@ impl<'a, 'r, 'b> Resolver<'a, 'r, 'b> {
                 None => Target::Leaves,
                 Some(path) => file_of(self.repo, &path).map_or(Target::NotHeld, kind_of),
             };
+        }
+        if name == "astro:content" {
+            return self.astro_content(from);
         }
         if name.contains("://") || SYSTEM.iter().any(|start| name.starts_with(start)) {
             return Target::Nothing;

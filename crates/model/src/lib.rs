@@ -7,6 +7,7 @@ mod address;
 mod boundary;
 mod catalog;
 mod check;
+mod folder_part;
 mod json;
 mod kind;
 mod map;
@@ -31,6 +32,7 @@ pub use boundary::{
 };
 pub use catalog::{Catalog, CatalogError, HostRow, PackageRow, Target, catalog};
 pub use check::MapProblem;
+pub use folder_part::{CONTENT_FOLDER, FOLDER_NOT_FIXED, ReadFact, STATIC_FOLDER};
 pub use json::ReadError;
 pub use kind::{Kind, PartKind};
 pub use map::{

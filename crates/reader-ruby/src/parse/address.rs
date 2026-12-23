@@ -1,15 +1,16 @@
 //! The addresses of one Ruby file (22a, the address rule; 27e, "Services
-//! by address"; D419). A second walk of the tree, only for a file whose
-//! text holds `://`, keeps its strings, its calls and its bindings; then
+//! by address"; D419), from the strings, the calls and the bindings that
+//! the walk of `collect` keeps:
 //! the head of each argument of a request call and of each option of a
 //! client says which address the call reaches. Only the host is kept.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::HashSet;
 
 use ikarita_model::{Address, address_of};
 use serde::{Deserialize, Serialize};
-use tree_sitter::{Node, Tree};
+use tree_sitter::Node;
 
+use super::collect::Collector;
 use super::{RbFile, line_of, text};
 
 /// One address of the file: its host, whether it reaches a request call,
@@ -22,9 +23,9 @@ pub(crate) struct FoundAddress {
 }
 
 /// The most names that one head follows (22a, "A binding").
-const NAMES: usize = 4;
+pub(super) const NAMES: usize = 4;
 /// The most steps of one head: a deep expression gives no head.
-const STEPS: usize = 64;
+pub(super) const STEPS: usize = 64;
 
 /// The request names with any receiver (22a, 27e), and each name that
 /// starts with `fetch_`, as the Rust names (D473).
@@ -58,19 +59,13 @@ struct Head<'t> {
     origin: Node<'t>,
 }
 
-/// What the walk keeps of one file.
-#[derive(Default)]
-struct Collector<'t> {
-    strings: Vec<Node<'t>>,
-    /// Each call with the scope that holds it.
-    calls: Vec<(Node<'t>, usize)>,
-    /// The values of each name, with their scope: a method, or 0 for the
-    /// file. A constant is always of the file.
-    bindings: HashMap<&'t str, Vec<(usize, Node<'t>)>>,
+/// True when the text of a file can hold an address.
+pub(super) fn has_address(source: &str) -> bool {
+    source.contains("://")
 }
 
 /// The receiver as written, without a leading `::`.
-fn receiver<'s>(call: Node<'_>, source: &'s str) -> Option<&'s str> {
+pub(super) fn receiver<'s>(call: Node<'_>, source: &'s str) -> Option<&'s str> {
     call.child_by_field_name("receiver")
         .map(|r| text(r, source).trim_start_matches("::"))
 }
@@ -93,7 +88,7 @@ fn is_request(call: Node<'_>, source: &str) -> bool {
 }
 
 /// The positional arguments of a call.
-fn positional<'t>(call: Node<'t>) -> Vec<Node<'t>> {
+pub(super) fn positional<'t>(call: Node<'t>) -> Vec<Node<'t>> {
     let Some(list) = call.child_by_field_name("arguments") else {
         return Vec::new();
     };
@@ -145,14 +140,6 @@ fn literal<'t>(string: Node<'t>, source: &str) -> (String, bool, Option<Node<'t>
 }
 
 impl<'t> Collector<'t> {
-    fn binding(&self, name: &str, scope: usize) -> Option<(usize, Node<'t>)> {
-        let list = self.bindings.get(name)?;
-        list.iter()
-            .find(|(at, _)| *at == scope)
-            .or_else(|| list.iter().find(|(at, _)| *at == 0))
-            .copied()
-    }
-
     /// The head of an expression in a scope (22a, "Its head").
     fn head(
         &self,
@@ -223,70 +210,11 @@ impl<'t> Collector<'t> {
     }
 }
 
-/// The addresses of a tree, into the facts of the file.
-pub(super) fn addresses(tree: &Tree, source: &str, file: &mut RbFile) {
-    if !source.contains("://") {
+/// The addresses of what the walk kept, into the facts of the file.
+pub(super) fn addresses<'t>(collector: &Collector<'t>, source: &'t str, file: &mut RbFile) {
+    if !has_address(source) {
         return;
     }
-    let mut collector = Collector::default();
-    // The methods around the node of the walk: (end byte, id).
-    let mut scopes: Vec<(usize, usize)> = Vec::new();
-    let mut cursor = tree.walk();
-    loop {
-        let node = cursor.node();
-        while scopes
-            .last()
-            .is_some_and(|(end, _)| *end <= node.start_byte())
-        {
-            scopes.pop();
-        }
-        let scope = scopes.last().map_or(0, |(_, id)| *id);
-        match node.kind() {
-            "string" => collector.strings.push(node),
-            "call" => collector.calls.push((node, scope)),
-            "method" | "singleton_method" => scopes.push((node.end_byte(), node.id())),
-            "assignment" | "optional_parameter" | "keyword_parameter" => {
-                let (name, value) = match node.kind() {
-                    "assignment" => (
-                        node.child_by_field_name("left"),
-                        node.child_by_field_name("right"),
-                    ),
-                    _ => (
-                        node.child_by_field_name("name"),
-                        node.child_by_field_name("value"),
-                    ),
-                };
-                if let (Some(name), Some(value)) = (name, value) {
-                    let at = match name.kind() {
-                        "constant" => Some(0),
-                        "identifier" => Some(scope),
-                        _ => None,
-                    };
-                    if let Some(at) = at {
-                        collector
-                            .bindings
-                            .entry(text(name, source))
-                            .or_default()
-                            .push((at, value));
-                    }
-                }
-            }
-            _ => {}
-        }
-        if cursor.goto_first_child() {
-            continue;
-        }
-        while !cursor.goto_next_sibling() {
-            if !cursor.goto_parent() {
-                finish(&collector, source, file);
-                return;
-            }
-        }
-    }
-}
-
-/// The facts of what the walk kept.
-fn finish(collector: &Collector<'_>, source: &str, file: &mut RbFile) {
     let mut reached: HashSet<usize> = HashSet::new();
     for (call, scope) in &collector.calls {
         let mut values = base_options(*call, source);

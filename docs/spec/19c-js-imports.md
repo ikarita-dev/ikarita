@@ -4,7 +4,7 @@ title: "ikarita spec — the TypeScript and JavaScript reader: the imports"
 description: "Which imports of TypeScript and JavaScript make a relation, how the reader finds the file of a module name (relative paths, tsconfig paths, package names, exports), and how it counts each import that it cannot resolve."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T22:06:03+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T17:31:23+09:00" }
 ---
 
 This file is the third of five files on the TypeScript and JavaScript
@@ -75,7 +75,9 @@ applies decides.
    `imports of a file that the repository does not hold`.
 2. **An address or a system module:** a name with `://`, or that starts with
    `node:`, `bun:`, `cloudflare:`, `npm:`, `jsr:`, `data:`, `virtual:` or
-   `astro:`. No relation, no entry.
+   `astro:`. No relation, no entry. One exception: `astro:content` is the
+   file of the content collections of the website
+   ([28a](/spec/28a-content-and-static-folders.md), D542).
 3. **A name that starts with `/`:** the path from the App folder, then from
    its `public/`. In a plain website and in a script that a page loads, the
    App folder is the root of the site. No file: the same entry as step 1.

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: the change"
 description: "Specifies what the core calculates for the change view: the change of each part, of each relation and of each line, the mark \"may be affected\", the mark \"description not updated\", the counts of a level, the data that the page gets, and the tests."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T17:43:39+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T19:15:49+09:00" }
 ---
 
 This file specifies what the core calculates for the change view: the
@@ -172,7 +172,8 @@ removed line with a dash (see
 
 The change view also marks the parts that may be affected: a part that
 directly uses a changed part, and a data store that a changed part uses
-(D51). The core calculates this mark for each level, on the boxes and the
+(D51). A content folder and a static folder are no such data store
+(D546). The core calculates this mark for each level, on the boxes and the
 lines of that level, in these steps:
 
 1. Let M be the set of the boxes of the level, inside and outside, whose
@@ -183,7 +184,10 @@ lines of that level, in these steps:
    removed data store is marked.
 3. A box that is not in M gets the mark "may be affected" when:
    - it is `from` of a line whose `to` is in M; or
-   - it is a data store, and it is `to` of a line whose `from` is in M.
+   - it is a data store, and it is `to` of a line whose `from` is in M,
+     and a relation behind the line has a fact that is not `reads-folder`,
+     `served-folder` or `served-folder-above`: code that only reads a
+     folder of files cannot change it (D546).
 4. The open part has no box on its own level. Its mark is the mark of its
    box on the level above.
 
@@ -249,7 +253,8 @@ and [Sharing](/spec/14a-sharing.md) own the complete page data.
 Change       { parts: [PartChange], removedParts: [Part],
                levels: [LevelChange] }
 PartChange   { part, change, changedInside, descriptionNotUpdated,
-               entryPoints: [ItemChange], pages: [ItemChange] }
+               entryPoints: [ItemChange], pages: [ItemChange],
+               files: [Path] }     // only for a changed folder part
 ItemChange   { item: EntryPoint | Page, change }   // change: "new" | "removed"
 LevelChange  { open, boxes: [BoxMark], lines: [LineChange], counts: Counts }
 BoxMark      { part, mark }        // mark: "new" | "changed" | "removed" | "may-be-affected"
@@ -264,6 +269,10 @@ Counts       { new, changed, removed, mayBeAffected }
   model ([The content of a part](/spec/02b-part-content.md)). `item` is
   the `EntryPoint` or the `Page` of the model, with its fields of now for
   a new item and of before for a removed item.
+- `files`: the new, changed and removed files of a content folder or a
+  static folder with `change: "changed"`, in byte order, all of them
+  ([28a](/spec/28a-content-and-static-folders.md), D507). Each other part has no
+  key `files`.
 - `removedParts`: the `Part` of before (the form of
   [The map data](/spec/02c-map-data.md)) of each removed part, with all
   its fields, sorted by `name`, so that the page can draw its box and its

@@ -2,6 +2,8 @@
 //! the map data of 02c, in its key order, without the keys that the page
 //! never reads: `kind`, `span` and `files` of a part, `place` and `lastLine` of a
 //! text of a description, and `pattern` of an entry point and of a page.
+//! An entry of `notLookedFor` with no place is left out too: the card shows
+//! only the entries of a place, and the README of the map shows all.
 //! `now` and the removed parts of the change data have this form.
 
 use serde::Serialize;
@@ -18,7 +20,7 @@ pub struct MapData<'a> {
     format: u32,
     parts: Vec<PartData<'a>>,
     relations: &'a [Relation],
-    not_looked_for: &'a [NotLookedFor],
+    not_looked_for: Vec<&'a NotLookedFor>,
     left_out: &'a [LeftOut],
     not_read: &'a [NotRead],
 }
@@ -31,7 +33,11 @@ impl<'a> MapData<'a> {
             format: map.format,
             parts: map.parts.iter().map(PartData::of).collect(),
             relations: &map.relations,
-            not_looked_for: &map.not_looked_for,
+            not_looked_for: map
+                .not_looked_for
+                .iter()
+                .filter(|entry| entry.place.is_some())
+                .collect(),
             left_out: &map.left_out,
             not_read: &map.not_read,
         }

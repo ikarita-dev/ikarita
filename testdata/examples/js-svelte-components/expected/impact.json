@@ -21,6 +21,11 @@
         "part": "js-folder:src",
         "boxes": [],
         "lines": []
+      },
+      {
+        "part": "static-folder:static",
+        "boxes": [],
+        "lines": []
       }
     ]
   },

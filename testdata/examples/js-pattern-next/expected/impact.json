@@ -146,6 +146,11 @@
         ]
       },
       {
+        "part": "static-folder:public",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "vercel-cron:/api/orders",
         "boxes": [
           {

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the change view: now, the looks and the compared poi
 description: "Specifies the map of now, the record of the looks, how the tool chooses the compared point, the words that the page shows for it, how the tool makes the map of a commit, and the cache of these maps."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T16:29:33+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T17:31:23+09:00" }
 ---
 
 This file specifies the two points in time that the change view compares:
@@ -339,7 +339,9 @@ The core keeps the map of a commit in
   `content` is the list of `PartContent` of `07a`. These two are all that
   the change needs from the compared map.
 - The tool reads the file only when `cache` is 1, `tool` is its own
-  version, `commit` is the commit of the name, and the JSON is valid.
+  version, `commit` is the commit of the name, the JSON is valid, and its
+  map has the `format` of this version (a build from source can have the
+  version of an older format, D543).
   Else it ignores the file, makes the map again and writes the file
   again.
 - Writes: to `<commit>.json.tmp-<process id>`, then a rename. Two runs at

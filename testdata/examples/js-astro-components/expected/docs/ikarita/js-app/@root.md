@@ -26,7 +26,7 @@ Not on the map: 1 configuration file.
 - Page `/` · [Astro component `src/pages/index.astro`](@root/src/pages/index~2eastro.md) · [`src/pages/index.astro`](../../../src/pages/index.astro)
 - Page `/about` · [folder `src/pages`](@root/src/pages.md) · [`src/pages/about.html`](../../../src/pages/about.html)
 - Page `/blog/[slug]` · [folder `src/pages`](@root/src/pages.md) · [`src/pages/blog/[slug].md`](../../../src/pages/blog/%5Bslug%5D.md)
-- Page `/guide/start.html` · [`public/guide/start.html`](../../../public/guide/start.html)
+- Page `/guide/start.html` · [static folder `public`](@root/public.md) · [`public/guide/start.html`](../../../public/guide/start.html)
 
 ## Uses
 
@@ -42,12 +42,13 @@ None.
 
 ## Inside
 
-This part has 1 part inside, 0 related parts outside and 0 relations.
+This part has 2 parts inside, 0 related parts outside and 0 relations.
 
 ```mermaid
 flowchart TB
   subgraph js_app___Aroot ["Astro website blog-components"]
     js_app___Aroot__src["folder src"]
+    js_app___Aroot__public["static folder public"]
   end
 ```
 
@@ -56,3 +57,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [folder `src`](@root/src.md) · No description in the code. · uses 0, used by 0
+- [static folder `public`](@root/public.md) · Static folder: files `1 .html`. · uses 0, used by 0

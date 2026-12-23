@@ -14,6 +14,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 - SQL tables
 - UTCP entry points
+- a static folder that a configuration of the framework moves
 - calls of a website to a path that no part of the map serves
   - [`src/api/cart.ts:4`](../../src/api/cart.ts#L4)
 - calls over the network with no fixed address or path in the code
@@ -21,9 +22,11 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - components that a template uses with no import line
 - entry points of frameworks with no pattern
 - outside services and databases that no package of the catalog names
+- pages that show a content folder through more than 6 steps, or with no line of the map
 - scripts of component files in a language that the map cannot read
   - [`src/components/Legacy.vue:1`](../../src/components/Legacy.vue#L1)
 - services that the code reaches by an address from configuration or a variable
+- static and content folders of Go and Rust code
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 

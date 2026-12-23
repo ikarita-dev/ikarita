@@ -28,7 +28,7 @@ The `description` in `package.json`: The shop on Next.js.
 - Page `/blog/[slug]` · [TypeScript file `app/blog/[slug]/page.tsx`](@root/app/blog/~5bslug~5d/page~2etsx.md) · [`app/blog/[slug]/page.tsx`](../../../app/blog/%5Bslug%5D/page.tsx)
 - Page `/cart` · [TypeScript file `app/(shop)/cart/page.tsx`](@root/app/~28shop~29/cart/page~2etsx.md) · [`app/(shop)/cart/page.tsx`](../../../app/%28shop%29/cart/page.tsx)
 - Page `/docs/[[...path]]` · [folder `app`](@root/app.md) · [`app/docs/[[...path]]/page.mdx`](../../../app/docs/%5B%5B...path%5D%5D/page.mdx)
-- Page `/help/forms/contact.html` · [`public/help/forms/contact.html`](../../../public/help/forms/contact.html)
+- Page `/help/forms/contact.html` · [static folder `public`](@root/public.md) · [`public/help/forms/contact.html`](../../../public/help/forms/contact.html)
 
 ## Uses
 
@@ -53,7 +53,7 @@ flowchart TB
 
 ## Inside
 
-This part has 2 parts inside, 1 related part outside and 3 relations.
+This part has 3 parts inside, 1 related part outside and 3 relations.
 
 ```mermaid
 flowchart TB
@@ -61,6 +61,7 @@ flowchart TB
   subgraph js_app___Aroot ["Next.js app shop · website"]
     js_app___Aroot__app["folder app"]
     js_app___Aroot__components["folder components"]
+    js_app___Aroot__public["static folder public"]
   end
   js_app___Aroot__app --> js_app___Aroot__components
   js_app___Aroot__components -.-> js_app___Aroot__app
@@ -73,6 +74,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [folder `app`](@root/app.md) · No description in the code. · uses 1, used by 2
+- [static folder `public`](@root/public.md) · Static folder: files `1 .html`. · uses 0, used by 0
 
 ### Row 2
 

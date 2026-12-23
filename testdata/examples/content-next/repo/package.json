@@ -1,0 +1,7 @@
+{
+  "name": "school-web",
+  "description": "The website of the school.",
+  "dependencies": {
+    "next": "^16.0.0"
+  }
+}

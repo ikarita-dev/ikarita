@@ -220,14 +220,14 @@ pub fn older_map(repository: &Repository, run: &Run) -> Option<String> {
         .raised
 }
 
-/// The counts of the parts: all parts, the code parts, and the code parts
-/// with no description (07a).
+/// The counts of the parts: all parts, the code parts that need a
+/// description (28a, D503), and those with none (07a).
 #[must_use]
 pub fn part_counts(map: &Map) -> (usize, usize, usize) {
     let code: Vec<_> = map
         .parts
         .iter()
-        .filter(|part| part.role.is_code())
+        .filter(|part| part.needs_description())
         .collect();
     let none = code
         .iter()

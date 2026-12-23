@@ -10,6 +10,12 @@ function directOf(line, relations) {
   return line && line.direct !== null ? relations[line.direct] : null;
 }
 
+// The folders at or inside `to` that the parts inside `from` read (28a).
+function folderReads(from, to, parts, relations) {
+  const inside = (name, holder) => name === holder || partsAbove(parts.get(name), parts).some((up) => up.name === holder);
+  return relations.flatMap((item) => item.found.filter((found) => found.fact === 'reads-folder' && inside(item.from, from) && inside(item.to, to)));
+}
+
 function lineGroup(place, line, parts, relations) {
   const from = parts.get(place.from);
   const to = parts.get(place.to);
@@ -19,7 +25,7 @@ function lineGroup(place, line, parts, relations) {
     title += ' — removed';
   } else {
     title += ` — ${exact ? 'exact' : 'approximate'}`;
-    const how = line ? foundWords(line, directOf(line, relations)).split('`').join('') : '';
+    const how = line ? foundWords(line, directOf(line, relations), folderReads(place.from, place.to, parts, relations)).split('`').join('') : '';
     if (how) title += `, ${how}`;
   }
   return svgElement('g', {

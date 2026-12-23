@@ -1,5 +1,5 @@
 {
-  "format": 5,
+  "format": 6,
   "parts": [
     {
       "name": "js-app:.",
@@ -30,16 +30,7 @@
         "vite"
       ],
       "entryPoints": [],
-      "pages": [
-        {
-          "label": "/help/faq.html",
-          "pattern": "html-page",
-          "place": {
-            "path": "static/help/faq.html",
-            "line": null
-          }
-        }
-      ],
+      "pages": [],
       "code": {
         "path": "package.json",
         "line": null
@@ -47,7 +38,6 @@
       "span": null,
       "files": [
         "package.json",
-        "static/help/faq.html",
         "svelte.config.js",
         "vite.config.ts"
       ]
@@ -455,6 +445,51 @@
       },
       "span": null,
       "files": []
+    },
+    {
+      "name": "static-folder:static",
+      "kind": "static-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "static folder",
+      "label": "static",
+      "parent": "js-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .html"
+        },
+        {
+          "name": "folders",
+          "value": "help"
+        },
+        {
+          "name": "served-at",
+          "value": "/"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/help/faq.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "static/help/faq.html",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "static/help/faq.html",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "static/help/faq.html"
+      ]
     }
   ],
   "relations": [
@@ -499,6 +534,10 @@
       "place": null
     },
     {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
       "text": "calls over the network with no fixed address or path in the code",
       "place": null
     },
@@ -519,7 +558,15 @@
       "place": null
     },
     {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
       "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
       "place": null
     },
     {

@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-23"
 description: "The state of the work on ikarita: the published version, the release that is prepared, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T18:48:05+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T19:15:49+09:00" }
 ---
 
 # Handoff — the state of 2026-12-23
@@ -62,10 +62,21 @@ The owner's rule (2026-12-20): **the map shows each piece that makes the
 running app, not only its code.** It leaves out what does not run in the
 app and what a person does not need to understand it.
 
-- **The folders (spec 28) are built, not merged,** on the branch `feat/folders-a`:
-  one box for a folder of content that the code reads, and one box for
-  the static folder that a website serves. The specs `28a` and `28b` are
-  on that branch.
+- **The folders (spec 28), release A, are built and wait for their
+  release.** They are on the branch `feat/folders-a`, which holds
+  `development` with `0.1.0-alpha.17`. One box shows a folder of content
+  that the code reads, and one box shows the static folder that a website
+  serves ([28a](/spec/28a-content-and-static-folders.md),
+  [28b](/spec/28b-content-and-static-work.md), D500 to D512). Release A
+  covers JavaScript, TypeScript and Ruby. The owner accepted the pictures.
+  He also confirmed D541 to D546: a change of the code that only reads a
+  folder does not mark the folder (D546).
+- **At the release of the folders:** the map data is format 6 and the
+  snapshot is version 8, so the views of `0.1.0-alpha.17` and before refuse
+  them. Raise the version first, then make the new view with
+  `cargo xtask view`. The view of `0.1.0-alpha.17` never changes (D84).
+- **Release B of the folders** (Go, Rust, the source folder of a Wrangler
+  file) comes later on its own branch.
 - **The description file (spec 29) comes after the folders.** It is only
   a spec, on the branch `docs/description-file-spec` (`29a`, `29b` and
   `29c`).
@@ -80,9 +91,8 @@ app and what a person does not need to understand it.
   drop today), #19 (test the component files on real Vue, Nuxt and Svelte
   repositories), #20 (polish the grid of dots; it waits for the end of the
   holidays).
-- **Sizes:** the page `example-fleet` is 284 800 of 285 000 bytes; it
-  needs room before its next change. The page script and style in mode
-  `local` are 174 054 of 180 000 bytes.
+- **Sizes:** the page `example-fleet` is 283 480 of 285 000 bytes with the folders. The
+  page script and style in mode `local` are 176 526 of 180 000 bytes.
 - **Known points of the map from the Ruby tests:** dense model folders,
   a long list of entry points on the card of a Rails app, no phone layout
   of the map.

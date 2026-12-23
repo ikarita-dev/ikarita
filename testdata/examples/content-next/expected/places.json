@@ -1,0 +1,811 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 373,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 312.4,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 178.4,
+        "height": 28,
+        "text": "content-next · 2 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-next",
+          "x": 127.4,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        }
+      ],
+      "contains": "M186.2 64C186.2 95 133.2 95 133.2 126L133.2 142L133.2 148",
+      "boxes": [
+        {
+          "part": "js-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 84.2,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "content-folder:content",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 84.2,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-app:.",
+          "to": "content-folder:content",
+          "removed": false,
+          "path": "M186.2 298L186.2 345",
+          "arrow": {
+            "x": 186.2,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-app:.",
+      "width": 582,
+      "height": 630,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 257.6,
+        "height": 28,
+        "text": "Next.js app school-web · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-next",
+          "x": 155.2,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "school-web",
+          "x": 306.8,
+          "y": 30,
+          "width": 120,
+          "height": 34
+        }
+      ],
+      "contains": "M366.8 64C366.8 95 172.8 95 172.8 126L172.8 142L172.8 148",
+      "boxes": [
+        {
+          "part": "js-folder:app",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "static-folder:public",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:lib",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 189,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "content-folder:content",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 205,
+          "y": 546,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-folder:app",
+          "to": "js-folder:lib",
+          "removed": false,
+          "path": "M172 298C172 321.5 291 321.5 291 345",
+          "arrow": {
+            "x": 291,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-folder:lib",
+          "to": "content-folder:content",
+          "removed": false,
+          "path": "M291 448L291 468L291 484L291 539",
+          "arrow": {
+            "x": 291,
+            "y": 546,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:app",
+      "width": 820,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder app · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-next",
+          "x": 230.2,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "school-web",
+          "x": 381.8,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app",
+          "text": "app",
+          "x": 517.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M553.8 64C553.8 95 129.6 95 129.6 126L129.6 142L129.6 148",
+      "boxes": [
+        {
+          "part": "js-file:app/page.tsx",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:app/api",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:app/learn",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:lib",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 324,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-folder:app/api",
+          "to": "js-folder:lib",
+          "removed": false,
+          "path": "M410 298L410 318L410 334C410 361.5 377.3 361.5 377.3 389",
+          "arrow": {
+            "x": 377.3,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-folder:app/learn",
+          "to": "js-folder:lib",
+          "removed": false,
+          "path": "M648 298L648 318L648 334C648 361.5 442.7 361.5 442.7 389",
+          "arrow": {
+            "x": 442.7,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:app/api",
+      "width": 526,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 110.2,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 124.2,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder api · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-next",
+          "x": 30,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "school-web",
+          "x": 181.6,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app",
+          "text": "app",
+          "x": 317.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app/api",
+          "text": "api",
+          "x": 423.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M459.6 64C459.6 95 209.8 95 209.8 126L209.8 142L209.8 148",
+      "boxes": [
+        {
+          "part": "js-folder:app/api/search",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 160.8,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:lib",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 176.8,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-folder:app/api/search",
+          "to": "js-folder:lib",
+          "removed": false,
+          "path": "M262.8 298L262.8 318L262.8 334L262.8 389",
+          "arrow": {
+            "x": 262.8,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:app/api/search",
+      "width": 649,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 160.8,
+        "y": 134,
+        "width": 326.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 174.8,
+        "y": 148,
+        "width": 192.8,
+        "height": 28,
+        "text": "folder search · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-next",
+          "x": 30,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "school-web",
+          "x": 181.6,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app",
+          "text": "app",
+          "x": 317.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app/api",
+          "text": "api",
+          "x": 423.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app/api/search",
+          "text": "search",
+          "x": 529.6,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M574 64C574 95 271.2 95 271.2 126L271.2 142L271.2 148",
+      "boxes": [
+        {
+          "part": "js-file:app/api/search/route.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 222.2,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:lib",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 238.2,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:app/api/search/route.ts",
+          "to": "js-folder:lib",
+          "removed": false,
+          "path": "M324.2 298L324.2 318L324.2 334L324.2 389",
+          "arrow": {
+            "x": 324.2,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:app/learn",
+      "width": 582,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "folder learn · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-next",
+          "x": 53.7,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "school-web",
+          "x": 205.3,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app",
+          "text": "app",
+          "x": 341.3,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app/learn",
+          "text": "learn",
+          "x": 447.3,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M487.8 64C487.8 95 136.8 95 136.8 126L136.8 142L136.8 148",
+      "boxes": [
+        {
+          "part": "js-file:app/learn/page.tsx",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:app/learn/[slug]",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:lib",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 205,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:app/learn/page.tsx",
+          "to": "js-folder:lib",
+          "removed": false,
+          "path": "M172 298L172 318L172 334C172 361.5 258.3 361.5 258.3 389",
+          "arrow": {
+            "x": 258.3,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-folder:app/learn/[slug]",
+          "to": "js-folder:lib",
+          "removed": false,
+          "path": "M410 298L410 318L410 334C410 361.5 323.7 361.5 323.7 389",
+          "arrow": {
+            "x": 323.7,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:app/learn/[slug]",
+      "width": 649,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 160.8,
+        "y": 134,
+        "width": 326.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 174.8,
+        "y": 148,
+        "width": 192.8,
+        "height": 28,
+        "text": "folder [slug] · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-next",
+          "x": 30,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "school-web",
+          "x": 181.6,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app",
+          "text": "app",
+          "x": 317.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app/learn",
+          "text": "learn",
+          "x": 423.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app/learn/[slug]",
+          "text": "[slug]",
+          "x": 529.6,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M574 64C574 95 271.2 95 271.2 126L271.2 142L271.2 148",
+      "boxes": [
+        {
+          "part": "js-file:app/learn/[slug]/page.tsx",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 222.2,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:lib",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 238.2,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:app/learn/[slug]/page.tsx",
+          "to": "js-folder:lib",
+          "removed": false,
+          "path": "M324.2 298L324.2 318L324.2 334L324.2 389",
+          "arrow": {
+            "x": 324.2,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:lib",
+      "width": 420,
+      "height": 588,
+      "rowCount": 5,
+      "frame": {
+        "x": 57.2,
+        "y": 242,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 71.2,
+        "y": 256,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder lib · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-next",
+          "x": 30,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "school-web",
+          "x": 181.6,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "js-folder:lib",
+          "text": "lib",
+          "x": 317.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M353.6 64C353.6 87 312.8 87 312.8 110L312.8 180C312.8 207 156.8 207 156.8 234L156.8 250L156.8 256",
+      "boxes": [
+        {
+          "part": "js-folder:app",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 123.8,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "js-file:lib/content.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 107.8,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "content-folder:content",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 123.8,
+          "y": 504,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:lib/content.ts",
+          "to": "content-folder:content",
+          "removed": false,
+          "path": "M209.8 406L209.8 426L209.8 442L209.8 497",
+          "arrow": {
+            "x": 209.8,
+            "y": 504,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-folder:app",
+          "to": "js-file:lib/content.ts",
+          "removed": false,
+          "path": "M209.8 172C209.8 203 259.4 203 259.4 234L259.4 250L259.4 248L259.4 292C259.4 297.5 209.8 297.5 209.8 303",
+          "arrow": {
+            "x": 209.8,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

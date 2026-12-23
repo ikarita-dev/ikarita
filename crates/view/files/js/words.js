@@ -61,6 +61,8 @@ const FACT_WORDS = {
   'vercel-file': 'vercel.json',
   'schedule-file': 'schedule file',
   'base-class': 'base class',
+  'shown-at': 'shown at (approximate)',
+  'served-at': 'served at',
 };
 
 // What the code does not prove, for each role that is not code (21d,
@@ -104,6 +106,11 @@ function isCode(part) {
   return part.role === 'app' || part.role === 'inside';
 }
 
+// A folder of files: its facts take the place of a description (D503).
+function hasFiles(part) {
+  return part.facts.some((fact) => fact.name === 'files');
+}
+
 // The outputs that the word does not say: a `Vite website` is a website,
 // a program is a binary (D242).
 function outputWords(part) {
@@ -123,19 +130,20 @@ function badgeWords(part) {
   return words;
 }
 
+// `12 .svg` stays on one line.
 function storeFacts(part) {
-  return part.facts.map((fact) => [FACT_WORDS[fact.name] || fact.name, fact.value]);
+  return part.facts.map(({ name, value }) => [FACT_WORDS[name] || name, name === 'files' ? value.replace(/(\d) /g, '$1\u00a0') : value]);
 }
 
 // How a line was found (12e): each word of `found` of `direct` (14a, or
-// null) once, then the parts inside.
-function foundWords(line, direct) {
+// null) once, then the parts inside, with what these read.
+function foundWords(line, direct, reads = []) {
   const words = [];
-  for (const item of direct ? direct.found : []) {
+  for (const item of [...(direct ? direct.found : []), ...reads]) {
     // These name their item (19d: "serves `web/dist`"; 21d: "runs
     // `scheduled`"; 22d: "address `api.nasa.gov`"); an association
     // only its call, on one line (D444).
-    const named = { binding: 'binding', 'served-folder': 'serves', 'served-folder-above': 'serves', package: 'package', consumes: 'takes messages from', runs: 'runs', address: 'address', calls: 'calls', constant: 'constant' }[item.fact];
+    const named = { binding: 'binding', 'served-folder': 'serves', 'served-folder-above': 'serves', package: 'package', consumes: 'takes messages from', runs: 'runs', address: 'address', calls: 'calls', constant: 'constant', 'reads-folder': 'reads' }[item.fact];
     const word = named
       ? (item.name === null ? named : item.fact === 'constant' && item.name.includes(' ')
         ? `\`${item.name.replace(' ', '\u00a0')}\`` : `${named} \`${item.name}\``)
@@ -147,7 +155,7 @@ function foundWords(line, direct) {
     const inside = line.insideCount === 1
       ? '1 relation of a part inside'
       : `${line.insideCount} relations of parts inside`;
-    text = direct ? `${text}, and ${inside}` : inside;
+    text = direct ? `${text}, and ${inside}` : [...words, inside].join(', ');
   }
   return text;
 }

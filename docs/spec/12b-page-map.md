@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the map of a level"
 description: "Specifies how the page draws one level from its places: the SVG structure, the box of a part line by line, the shape of each role, the box of the open part and the frame, the outside box, the line and its arrow head, the pointer and the click, and the fit, the size and the move of the picture."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-21T01:06:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T17:31:23+09:00" }
 ---
 
 This file specifies how the interactive page draws one level. The page
@@ -136,6 +136,12 @@ the box: each line has its rule for a long text.
   box has no button and no count, and a double click does nothing. In the
   change view the box has the button, and n is the number of boxes of the
   bands `code` and `store` that the change view shows on that level.
+
+**A folder of files.** The box of a content folder and of a static folder
+shows its fact `files`, with at most 2 groups and then the rest as
+`other` ([28a](/spec/28a-content-and-static-folders.md), D503). A static folder never
+shows "no description in the code", and the line of facts leaves the
+folder out of both numbers of "N of M parts".
 
 ## The shape of each role
 
