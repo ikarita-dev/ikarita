@@ -63,11 +63,11 @@ function freePort() {
 }
 
 // Starts `wrangler dev`; gives the process and the origin when it answers.
-async function start(scratch, config, state, offset, samePort = null) {
-  if (!fs.existsSync(WRANGLER)) throw new Error(`No wrangler at ${WRANGLER}. Run "npm ci" in share-service/ first.`);
+async function start(wrangler, scratch, config, state, offset, samePort = null) {
+  if (!fs.existsSync(wrangler)) throw new Error(`No wrangler at ${wrangler}. Run "npm ci" in share-service/ first.`);
   const port = samePort || await freePort();
   const log = fs.openSync(path.join(scratch, `wrangler-${port}.log`), 'w');
-  const child = spawn(WRANGLER, ['dev', '--config', config, '--env', 'test', '--ip', '127.0.0.1',
+  const child = spawn(wrangler, ['dev', '--config', config, '--env', 'test', '--ip', '127.0.0.1',
     '--port', String(port), '--inspector-port', String(await freePort()), '--persist-to', state,
     '--var', `TEST_NOW_OFFSET:${offset}`], {
     cwd: path.dirname(config),
@@ -148,11 +148,17 @@ async function startService(scratch, locks, plan, withTool) {
   for (const version of olderVersions()) {
     fs.cpSync(path.join(VIEWS, version), path.join(assets, 'v', version), { recursive: true });
   }
+  return startWithShares(scratch, assets, locks, plan, withTool);
+}
+
+// Starts the service with the prepared assets, stores the shares, and
+// starts it again on the same port with the time offset of the tests.
+async function startWithShares(scratch, assets, locks, plan, withTool, wrangler = WRANGLER) {
   const config = path.join(scratch, 'wrangler.toml');
   fs.writeFileSync(config, testConfig(assets));
   const state = path.join(scratch, 'state');
   fs.mkdirSync(state);
-  const first = await start(scratch, config, state, 0);
+  const first = await start(wrangler, scratch, config, state, 0);
   const shares = {};
   let tool = null;
   try {
@@ -165,8 +171,8 @@ async function startService(scratch, locks, plan, withTool) {
     await stop(first.child);
   }
   fs.rmSync(path.join(assets, 'v', GONE_VERSION), { recursive: true });
-  const later = await start(scratch, config, state, OFFSET, Number(new URL(first.origin).port));
+  const later = await start(wrangler, scratch, config, state, OFFSET, Number(new URL(first.origin).port));
   return { child: later.child, origin: later.origin, shares, assets, tool };
 }
 
-module.exports = { startService, stop, olderVersions, VERSION };
+module.exports = { startService, startWithShares, stop, olderVersions, VERSION };
