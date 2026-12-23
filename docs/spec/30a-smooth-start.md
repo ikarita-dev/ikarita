@@ -4,7 +4,7 @@ title: "ikarita spec 30a — the smooth start: the install script, cargo binstal
 description: "How a person or a coding agent goes from nothing to a map with no Rust toolchain and no guess: the order of the ways to install, the install script at https://ikarita.dev/install.sh (its choices, its checks, its messages and its variables), the metadata of cargo binstall, the page https://ikarita.dev/llms.txt for agents, the section of the skill that says how to show the map to a person, the prompt for an agent on the site, the platforms covered and not covered, and the tests."
 tags: [ikarita, spec, install, site, skill]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T21:23:01+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:53:30+09:00" }
 ---
 
 This file specifies the smooth start: a person, or a coding agent for a
@@ -247,7 +247,8 @@ The skill (15) gets the section `Show the map to the person`:
 The description of the header also names the trigger: the person asks to
 see or to share the map of a repository. The line "`ikarita open` and
 `ikarita template` open a browser, for a person" becomes "`ikarita
-template` opens a browser, for a person". The limit of the text goes
+template` opens a browser, for a person" (`0.1.0-alpha.19` removed that
+command, D590). The limit of the text goes
 from 100 to 115 lines (15, 10e).
 
 # The prompt for an agent (D538, D551)

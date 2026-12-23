@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the snapshot and the link"
 description: "Specifies the two ways to share a map, the snapshot document that the local page and a shared link both hold, what a snapshot must never hold, and the form of a shared link and of the address of a share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T22:09:37+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:53:30+09:00" }
 ---
 
 This file is the first of six files on sharing. It specifies the two ways
@@ -79,7 +79,9 @@ snapshot; a new run makes a new one.
 
 ## The top level
 
-**From the description files** the snapshot is version 9: its `now` is map data of format 7 ([29a](/spec/29a-description-file.md), D548). A description has the key `descriptionFile` only for a part with an entry. In a page of the local server, `descriptions` has the key `files`: the path and the revision of each description file. A share and a page in a file never have it.
+**From the description files** the snapshot is version 9: its `now` is map data of format 7 ([29a](/spec/29a-description-file.md), D548). A description has the key `descriptionFile` (`text`, `by`, `at`, `commit`, `codeChanged`) only for a part with an entry. The key `descriptionFiles` at the top level is null, but in a page of the local server it holds, for each description file, its path, its revision and whether git ignores it. The keys of the template of `0.1.0-alpha.10` are gone (D590).
+
+**A snapshot that leaves the computer has no name of a person** (D596). In the modes `shared` and `file`, `by` is `a person` for each text that a person wrote, also in the parts of the change; `<tool>/<model>` and `unknown` stay. The mode `local` has the name.
 
 **From the content folders and the static folders** the snapshot is version 8: its `now` is map data of format 6, and the change of a changed folder part has the key `files` ([28a](/spec/28a-content-and-static-folders.md), D543). Only that part has the key: the one exception to "each key always present", so that the page of `example-fleet` does not grow. For the same reason `now.notLookedFor` holds only the entries with a place: the page shows no other one (12e), and the README of the committed map shows all.
 

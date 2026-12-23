@@ -1,25 +1,26 @@
 ---
 type: Spec
 title: "ikarita spec 29a — the description file: descriptions outside the code"
-description: "How a team keeps the description of each part in a file of docs/ikarita/descriptions/ in place of a comment in the code: the problem, the file and its entries, the hash of the code, the order of the sources, the quiet line of an old text, the kind of the file in the map folder, and the move of an entry when a part moves. The first of three files. Built on 2026-12-23."
+description: "How a team keeps the description of each part in a file of docs/ikarita/descriptions/ in place of a comment in the code: the problem, the file and its entries, the hash of the code with no comments, the order of the sources, the quiet line of an old text, the kind of the file in the map folder, a folder that git ignores, and the move of an entry when a part moves. The first of three files. Built on 2026-12-23."
 tags: [ikarita, spec, descriptions, description-file]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T22:09:37+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:52:33+09:00" }
 ---
 
 This file is the first of three files on the description file. It says what the file is. The owner accepted the
-design on 2026-12-23, and it is built. The rows D513 to D527 and D547 to
-D549 are in [the decisions](/decisions.md).
+design on 2026-12-23, and it is built. The rows D513 to D527, D547 to
+D549 and D590 to D596 are in [the decisions](/decisions.md).
 
 | File | What it specifies |
 | --- | --- |
 | [29a](/spec/29a-description-file.md) | The problem, the file, the entries, the hash of the code, the sources, old text, the map folder, moves and removals |
-| [29b](/spec/29b-description-file-command.md) | The choice in the template view, `ikarita describe`, the check, the hook and the agents, merges |
+| [29b](/spec/29b-description-file-command.md) | No choice, `ikarita describe`, the check, the hook and the agents, merges |
 | [29c](/spec/29c-description-file-page.md) | Edit and Commit in the page, the local server, the size, the tests, the order of work, what is out of scope |
 
 # The problem
 
-Today the description of a part is its doc comment in the code (D52). The
+Before `0.1.0-alpha.19` the description of a part was its doc comment in
+the code (D52). The
 owner (2026-12-23) gave two reasons to keep it outside the code:
 
 1. **Teams.** A comment at the top of each file is a rule for each person
@@ -41,6 +42,11 @@ it.
 never asks a person to confirm a text, and `ikarita check` never fails
 because a text is old. The map only shows, in one quiet line, that the
 code changed after the text ("Old text" below).
+
+**There is nothing to choose** (the owner, 2026-12-23; D590). Each
+description that ikarita writes goes into the description file. A doc
+comment that is already in the code still counts and still shows, but no
+agent is told to write one (D591).
 
 # The description file
 
@@ -80,6 +86,7 @@ code changed after the text ("Old text" below).
 text = "The REST API of the shop: orders, refunds and the admin."
 by = "human:<git user.name>"
 at = 2026-12-02T09:15:00+09:00
+commit = "5e0c1f7d2b94a6e83c01d7f5a9b24e6c8d13f072"
 code = "sha256:91c0d2e4b7aa1f03"
 
 ["module:shop-api::refunds"]
@@ -88,6 +95,7 @@ Refunds an order: checks the payment state, asks the payment service,
 and writes the refund to the database."""
 by = "claude-code/claude-opus-5-5"
 at = 2026-12-23T11:40:00+09:00
+commit = "1fd0b72c93ae45f6d8217b0e6a5c4f39d2e81b70"
 code = "sha256:3f9a07c21be8d644"
 ```
 
@@ -97,6 +105,7 @@ code = "sha256:3f9a07c21be8d644"
 | `text` | the description, Markdown, one line or more; the first sentence is the summary of the box (D52) |
 | `by` | who wrote the text: `human:<name>` for a person, or `<tool>/<model>` for an agent (the form of OKF `generated.by`), or `unknown` (`--import`) |
 | `at` | when the text was written: RFC 3339 with the offset of the clock of the writer, to the second |
+| `commit` | the full hash of `HEAD` when the text was written (D592); no key before the first commit |
 | `code` | the hash of the code of the part when the text was written ("The hash of the code") |
 
 - **The text** follows the rules of a doc comment: the tool makes it
@@ -107,6 +116,17 @@ code = "sha256:3f9a07c21be8d644"
 - **`by` and privacy.** `human:<name>` takes `user.name` of git. The same
   name is already in each commit of that person, so the file adds no new
   fact. The tool never writes an e-mail address.
+- **`commit` helps the reader, `code` decides.** `commit` says which
+  version of the repository the writer had. When the working folder had
+  changes that no commit had, the text can describe those changes: they
+  are in the next commit, not in `commit`. So the test for old text is
+  `code`, never `commit` (D592). After a squash or a rebase, the commit
+  can be gone from the host of git; the text and `code` stay right.
+- **The name of a person stays inside git** (D596). In a map that leaves
+  the computer (`ikarita share`, the button `Share`, `ikarita open
+  --out`), `by` is `a person`, and the name is not in the data. A tool
+  with its model stays, because it says how much to trust the text. The
+  map of `ikarita open` and the committed pages show the name.
 - **A key that this version does not know** stays in its entry, after the
   known keys, in byte order, with the note `descriptions-key-unknown` (a
   newer tool may write it).
@@ -125,7 +145,7 @@ give the same bytes:
    folder: `this repository`);
 2. the entries in byte order of the stable name, one empty line between
    two entries;
-3. in each entry: `text`, `by`, `at`, `code`, then the unknown keys;
+3. in each entry: `text`, `by`, `at`, `commit`, `code`, then the unknown keys;
 4. `text` on one line as a basic string when it has no line break, else
    as a multi-line basic string that starts on a new line;
 5. LF line ends; `.gitattributes` of the map folder (09a) already gives
@@ -147,8 +167,9 @@ check):
 
 | Line | When |
 | --- | --- |
-| `file <sha256 of the bytes>` | for each path in `files` of the part (02b); the hashes in byte order |
-| `lines <sha256 of the lines>` | when the part has a `span` (a module written inside a file, D118) |
+| `code <sha256 of the code>` | for each path in `files` of the part (02b) whose comments the reader finds; the lines of the files in byte order |
+| `file <sha256 of the bytes>` | for each other file |
+| `code <…>`, or `lines <sha256 of the lines>` | when the part has a `span` (a module written inside a file, D118): the same, for its lines only |
 | `part <stable name>` | for each part directly inside it, in byte order |
 | `fact <name> <value>` | for each fact of the part, in the order of 02a |
 
@@ -158,8 +179,8 @@ check):
 - **The place does not count** (D549): no path and no line number. A file
   that only gets a new name, or a module that only moves down in its file,
   is the same code.
-- **So:** a file part changes its hash at each change of its file. An
-  App or a crate changes its hash when its own files change (its
+- **So:** a file part changes its hash at each change of the code of its
+  file. An App or a crate changes its hash when its own files change (its
   `Cargo.toml`, `package.json`, root file) or when a part comes inside it
   or goes; not at each change of a file of a part inside it. A data store
   changes its hash when its facts change. A content folder (28a) changes
@@ -167,6 +188,50 @@ check):
 - The hash comes from the files of the tree that the command reads (the
   working folder, the index in the hook, the commit in CI), so the
   committed map depends only on the commit (D69).
+
+### Comments do not count
+
+(D595) A team runs `ikarita describe --import`, then deletes its old
+comments. The code did not change, so no card must say that it did.
+
+**The code of a file** is its text with these changes, in this order:
+
+1. each comment goes. When a space or a tab is on both sides of it, the
+   one after it goes too, so `a /* b */ c` and `a c` are one code;
+2. the spaces and tabs at the end of each line go;
+3. each empty line goes, and the last line ends with a LF.
+
+So a deleted header with the empty lines around it gives the same hash.
+The spaces at the start of a line and between two words count, so a run
+of a formatter is a change of the code. The steps 2 and 3 do not touch a
+token on more than one line (a string, a template, a heredoc, the text of
+JSX): each byte of it counts.
+
+**A comment inside a string or a template is text**, because the parse of
+the reader finds the comments, not a search in the text. The reader runs
+in its parse child (03e), so a file that stops the parse costs only that
+file.
+
+| Files | How the comments are found | These comments stay code, because a tool of the language reads them |
+| --- | --- | --- |
+| Rust (`.rs`) | the tokens of `proc-macro2`: all between two tokens is a space or a comment; `///`, `//!`, `/** */` and `/*! */` go too | `#[doc = "…"]` is an attribute, so it stays. A `///` that a macro reads (the help of a command line made by a derive) goes, as each doc comment |
+| TOML (`Cargo.toml`, `wrangler.toml`) | the tree of `toml_edit` | none |
+| Go (`.go`) | the tree of tree-sitter | `//go:…`, `// +build`, `//export`, `//line`; and each comment of a file with `import "C"`, where a comment is C code |
+| JavaScript and TypeScript, with JSX | the tree of tree-sitter | `@ts-nocheck`, `@ts-check`, `@ts-ignore`, `@ts-expect-error`, `@jsx…`, `@flow`, `/// <reference …>`, `@vite-ignore`, `webpack…`, `turbopack…`, `__PURE__`, `__NO_SIDE_EFFECTS__`, `sourceMappingURL` |
+| `.vue`, `.svelte`, `.astro` | the same tree, for the script blocks; and the HTML comment that is the first thing in the file (D382) | as above; each other byte of the markup and the style counts, also a comment |
+| Ruby (`.rb`, `.rake`, `.ru`, `.gemspec`, `Gemfile`, `Rakefile`) | the tree of tree-sitter; `=begin … =end` goes too | `#!`, `frozen_string_literal:`, `encoding:`, `warn_indent:`, `shareable_constant_value:`, `typed:` (Sorbet) |
+| `.jsonc`, `wrangler.json` | the scanner of the JSONC reader, after a parse with no error | none |
+
+**These keep the hash of their bytes** (`file`), so each change counts:
+
+- a file that does not parse, that is not UTF-8, that starts with a byte
+  order mark, that is larger than 4 MiB, or that has more tokens than the
+  limit of its reader (03e);
+- `go.mod`, where `// indirect` has a meaning;
+- the other kinds of files: JSON, YAML, CSS, HTML, SQL, ERB, Markdown.
+
+A file that parses at one commit and not at the next changes its hash;
+that is a change of the code.
 
 # The order of the sources
 
@@ -194,10 +259,13 @@ first sentence of the first one in this order:
 When the `code` of an entry is not the hash of the code now, the card and
 the page of the part show one quiet line under the text:
 
-> Written by claude-code/claude-haiku-4-5 on 2026-03-01. The code changed after this text.
+> Written by claude-code/claude-haiku-4-5 on 2026-03-01, for commit 1fd0b72. The code changed after this text.
 
-When the hash is the same, the line is `Written by <by> on <date>.`,
-also quiet. The date is the date of `at`, as written.
+When the hash is the same, the line is `Written by <by> on <date>, for
+commit <short hash>.`, also quiet. The date is the date of `at`, as
+written. The commit has 7 digits; it is a link when the links of the page
+to the code are links (12e), and an entry with no `commit` has no such
+words.
 
 - This line takes the place of the age of the description (D53) for a
   text that comes from the description file. The age from the history of
@@ -225,6 +293,34 @@ description files. A description file is a third kind of file:
 - A file in `descriptions/` that has another first line, or another
   extension, stays a foreign file (09a).
 - `docs/ikarita/.gitattributes` (09a) does not change.
+
+# A folder that git ignores
+
+(D593) A person can use ikarita alone, in a team that does not want its
+texts. Then `docs/ikarita/descriptions/` is in `.gitignore`, and the
+texts are only on that computer. "Ignored" is the answer of git for the
+path of the description file: a rule for the folder or for one file, in
+any `.gitignore`. A file that git tracks counts as tracked, also under a
+rule.
+
+| Where | What happens |
+| --- | --- |
+| `ikarita open`, `ikarita share` | show the texts |
+| the committed pages | never hold them, so each clone makes the same bytes and `check` stays current |
+| the hook, `map` and `check` | ask for no text of a part whose file is ignored |
+| the hook | never adds the file to a commit |
+| `ikarita describe` | writes the text and says that it stays on this computer |
+| the card of a served page | has `Save`, no `Commit`, and one line that says why (29c) |
+| moves | the entry follows its part to a new name, in the working folder |
+| removals | an entry is never removed when its part goes, because git has no copy; no warning |
+
+- **To start again with the team:** remove the rule and commit the
+  folder. The texts are then in the pages at that commit.
+- **To stop:** add the rule and run `git rm --cached` for the folder. The
+  pages lose the texts at that commit; the file stays on the computer.
+- A rule in `.git/info/exclude`, or in the global file of one person,
+  works on that computer. CI does not know it, so CI can still name the
+  parts. Use `.gitignore`.
 
 # Moves and removals
 

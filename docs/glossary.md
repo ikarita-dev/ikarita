@@ -3,7 +3,7 @@ type: Glossary
 title: ikarita glossary
 description: The words ikarita uses for the things on its map. Each term is added when the owner confirms it.
 tags: [ikarita, glossary]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T22:09:37+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:53:30+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -281,8 +281,8 @@ parts of one App, outside the code files. People and agents write it with
 _Avoid_: Metadata file, sidecar
 
 **Entry**:
-The text of one part in a description file, with who wrote it, when, and a
-hash of the code that it describes.
+The text of one part in a description file, with who wrote it, when, for
+which commit, and a hash of the code that it describes.
 _Avoid_: Record, annotation
 
 **Aside**:

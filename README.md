@@ -261,10 +261,13 @@ to miss:
   `#` lines above a Ruby class) is also the description of its part. When a
   part has both, the box shows the text of the description file, and the
   card shows both. `ikarita describe --import` copies the doc comments into
-  the description files; it changes no code file.
+  the description files; it changes no code file. You can delete the old
+  comments after it: a change of only comments is no change of the code.
 - **To keep the texts only on your computer**, let git ignore
   `docs/ikarita/descriptions/`. Then `ikarita open` and `ikarita share` show
   them, the committed map does not hold them, and nothing asks for one.
+- **A map that you share** says "a person", never the name of the person
+  who wrote a text.
 - Each `ikarita map` writes a short block of rules for any agent into
   `AGENTS.md` at the root, between `<!-- ikarita:start … -->` and
   `<!-- ikarita:end -->`, and keeps it current: read `docs/ikarita/`

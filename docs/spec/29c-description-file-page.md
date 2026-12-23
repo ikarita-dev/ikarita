@@ -4,7 +4,7 @@ title: "ikarita spec 29c — the description file: Edit and Commit in the page, 
 description: "How a person edits a description in the card of ikarita open and commits it: the button Edit, the text field, Save through the local server with a check that the file did not change, the button Commit that commits only the description file, the cases where git refuses; the size of the page, the tests, the order of work, and what is out of scope. The third of three files. Built on 2026-12-23."
 tags: [ikarita, spec, descriptions, description-file]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T22:09:37+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:53:30+09:00" }
 ---
 
 This file is the third of three files on the description file.
@@ -17,20 +17,16 @@ done.
 
 **Only a served page** (`ikarita open` in a terminal, 23b) has it. A
 shared map, `open --out` and the page of `open` with no terminal have no
-button and no text field (D392). The page must show the working folder:
+button and no text field. The page must show the working folder:
 a page of a point in the past has no button.
 
 - **The button.** In the section "What it does" of the card (small and
   large): `Edit` when the part has a text; `Add a description` when it
   has none. It is a quiet button, after the text and the line "Written
   by" (29a, "Old text").
-- **In each served page**, with each template and before a template
-  (confirmed by the owner on 2026-12-23). The page can only write the
-  description file (it never edits code), and the entry wins over a
-  comment, so an edit works the same with each template. Before
-  `template = "file"`, the words after Save add: `The description file
-  now holds this text. To keep descriptions only there, choose
-  Description file in the template view.`
+- **In each served page** (confirmed by the owner on 2026-12-23). The page
+  can only write the description file (it never edits code), and the entry
+  wins over a comment.
 - **The text field.** A click on the button puts a `<textarea>` in place
   of the text, with the text of the entry, or else the summary of the
   part (so an edit of a doc comment starts from its text). Under it:
@@ -62,15 +58,23 @@ the origin of 23b:
      entry of the part. It writes nothing.
   2. else it writes the entry as `ikarita describe` does (29b): `by =
      "human:<user.name>"` (`human` when git has no name), `at` = now,
-     `code` = the hash now; by a temporary file and a rename.
+     `commit` = `HEAD`, `code` = the hash now; by a temporary file and a
+     rename.
   3. answers 200 with the new revision of the file, the path of the file,
      and the description of the part as the map data has it (summary,
-     texts, `by`, `at`, old or not).
+     texts, `by`, `at`, `commit`, old or not), and whether git ignores the
+     file.
 - **The page** puts the new text in the card and the new summary in the
   box at once, from the answer, and keeps the new revision for the next
   Save. It sends one Save at a time; the button is off until the answer.
 - **The words after Save**: `✓ Saved in docs/ikarita/descriptions/crate/shop-api.toml.`
   and the button `Commit`.
+- **A file that git ignores** (29a, D593) has no `Commit`. In its place is
+  the quiet line `git ignores this file, so there is nothing to commit. The
+  text is only on this computer.`
+- **`Share` after Save** sends the new text, with `a person` in place of
+  the name (D596). The page keeps the new snapshot beside its data block,
+  because the content policy refuses a write into the block.
 - **409**: `Someone changed this description file after the page loaded (for example an agent). Your text is not saved. Copy it, then reload the page.`
   The field keeps the text of the person; Save stays off until a reload.
 - **The server stopped**: `The map server stopped. Run ikarita open again to save.`
@@ -109,6 +113,7 @@ git commit --only -m "docs: describe <label>" -- <description file>
 | Case | Words |
 | --- | --- |
 | A merge, a rebase, a cherry-pick or a revert is in progress | `A merge is in progress. Commit the description file with the merge.` (the name of the operation in place of "merge") |
+| git ignores the file | `git ignores this description file, so there is nothing to commit. The text is only on this computer.` |
 | The file is the same as in `HEAD` | `Nothing to commit: the description file is the same as in the last commit.` |
 | The file has conflict markers or does not parse | `The description file has a merge conflict or an error. Repair it, then reload the page.` |
 
@@ -143,8 +148,9 @@ request.
 
 - The snapshot of the served page gets, for each description file, its
   path and its revision; the data of the parts get the fields of 29a
-  (texts with their source, `by`, `at`, old or not).
-- `GET /top/<stable name>` (23b) does not change.
+  (texts with their source, `by`, `at`, `commit`, old or not).
+- `GET /edit.js` and `GET /edit.css` are the edit part of the page: public,
+  because they hold no data; only the Host check.
 - `GET /` makes the page again when a description file changed on the disk,
   with the same map of the code and the same compared point. So a reload
   shows the text of an agent or of a Save.
@@ -154,16 +160,17 @@ request.
 
 Measured in bytes, with no minification:
 
-| Files | Before | After | Limit |
+| Files | Before (alpha.18) | After | Limit |
 | --- | --- | --- | --- |
-| `local` | 176 526 | 177 528 | 180 000 |
-| `file` | 164 401 | 165 403 | 180 000 |
-| `/template.js` and `/template.css` | 17 418 | 18 736 | 24 000 |
-| `/edit.js` and `/edit.css` | none | 8 042 | 24 000 |
+| `local` | 176 526 | 177 055 | 180 000 |
+| `file` | 164 401 | 164 986 | 180 000 |
+| `/template.js` and `/template.css` | 17 418 | none (D590) | |
+| `/edit.js` and `/edit.css` | none | 8 163 | 24 000 |
 
-- The template view and the edit part together passed 24 000 bytes, so the
-  edit part is a pair of its own, `/edit.js` and `/edit.css`, with the rules
-  of D391: public, only the Host check, loaded with the served page.
+- The edit part is a pair of files of its own, with the rules of D391:
+  public, only the Host check, loaded with the served page. It was over the
+  limit together with the template view; without that view, `local` has
+  2 945 bytes free, so the pair stays.
 - The data of `example-fleet` (D338) does not change: its map has no
   description file.
 
@@ -173,8 +180,11 @@ Measured in bytes, with no minification:
   form, the fixed point (`write(read(x)) == x` for 20 files of the
   examples), an unknown key, a bad file (`descriptions-bad` with the
   line), the delete of an empty file, `top.toml`.
-- **Rust, the hash**: each line kind of 29a (file, span, part inside,
-  fact), CR LF and LF give the same hash, the hash in the working folder,
+- **Rust, the hash**: each line kind of 29a (code, file, span, part
+  inside, fact), CR LF and LF give the same hash; for each language, a
+  comment that comes or goes gives the same hash and a change of the code
+  another one, a comment in a string or a template, a comment that a tool
+  reads, a file that does not parse; the comments of an import deleted; the hash in the working folder,
   the index and a commit.
 - **Rust, the core**: the order of the sources, the labels, the line
   "Written by" with an old and a current hash, "description not updated"
@@ -194,9 +204,15 @@ Measured in bytes, with no minification:
   different entries, not next to each other, merge with the normal merge
   of git and no conflict; the merge driver of 11d gives a description
   file the normal text merge.
-- **The check and the agents**: the lines of the hook and CI after
-  `template = "file"`, a part with only a doc comment counts as described,
-  the block of `AGENTS.md`, the skill at most 100 lines.
+- **The check and the agents**: the lines of the hook and CI, the default
+  that only warns, `required = true`, the option and the variable over it,
+  a part with only a doc comment counts as described, the block of
+  `AGENTS.md`, the skill at most 115 lines, an old `ikarita.toml`.
+- **A folder that git ignores**: two clones with the same committed bytes,
+  with `CI=true` too; from tracked to ignored and back; a move; a rule in
+  each place; the page with no `Commit`.
+- **The name of a person**: the bytes of the page of `open --out`, of a
+  share of the command and of a share of the button have no name.
 - **The server**: `POST /description` and `POST /commit` with each rule of
   23b (Host, key, origin, size), an unknown stable name, the 409 of a
   changed file, two Saves in a row with the new revision.
@@ -207,8 +223,7 @@ Measured in bytes, with no minification:
 - **Browser, three engines**: Edit and Add, the rules of the text, Save,
   the card and the box after Save, 409, the server stopped, Commit and
   each refusal, Cancel and the keys, no button in a shared page and in
-  `open --out`, the template view with four and with two choices, the
-  preview of an entry; ink and paper; 1440, 1920 and 2560 px, and 390 px.
+  `open --out`; ink and paper; 1440, 1920 and 2560 px, and 390 px.
 - **Size**: the tests of D336 and D391 with the new numbers.
 
 # The order of work
@@ -218,11 +233,10 @@ Measured in bytes, with no minification:
    result of "Commit", stop and report to the lead before more work.
 2. The file: read, write, the hash, `top.toml`, the map folder kind, the
    order of the sources, "Old text" in the core and the pages.
-3. `ikarita describe` and its options; `template file`; the check, the
+3. `ikarita describe` and its options; the check, the
    hook lines, `AGENTS.md`, the skill, the README of the map.
 4. The moves in the hook and `map`, and `description-orphan`.
-5. The page: the labels and the line "Written by"; then the template
-   view (the choice and its preview); then Edit, Save and Commit; the
+5. The page: the labels and the line "Written by"; then Edit, Save and Commit; the
    server routes. Measure the size after each slice.
 6. A test on scratchpad copies of real repositories (Rust only, and
    TypeScript with React), with pictures in ink, before the merge.
@@ -232,17 +246,18 @@ Measured in bytes, with no minification:
 
 # Decisions
 
-The rows D513 to D527 are in [the decisions](/decisions.md), each with its
-mark: what the owner confirmed and what the lead proposed. The rows D547 to
-D549 come from the build; the owner has not confirmed them.
+The rows D513 to D527, D547 to D549 and D590 to D596 are in
+[the decisions](/decisions.md), each with its mark: what the owner
+confirmed and what the lead proposed.
 
 # Open questions
 
-None. The owner answered the six questions on 2026-12-23: a doc comment
-still counts in file mode, Edit is in each served page, `Description
-file` is the first choice, the card shows both texts, a folder box gets a
-description later, and this release comes after release A of 28a. The
-owner also removed the merge driver from this release (D523).
+None. The owner answered the questions on 2026-12-23: a doc comment still
+counts, Edit is in each served page, the card shows both texts, a folder
+box gets a description later, no merge driver in this release (D523), and
+then: no choice (D590), the commit of each entry (D592), the ignored folder
+(D593), a check that only warns by default (D594), a hash with no comments
+(D595) and no name in a shared map (D596).
 
 # Out of scope
 
