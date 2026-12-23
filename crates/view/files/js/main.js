@@ -28,7 +28,7 @@ function startMap(data) {
   const lift = (part) => [part.name, held.has(part.name) ? { ...part, parent: held.get(part.name) } : part];
   const folders = data.folders.map((folder) => [folder.name, {
     name: folder.name, role: 'folder', word: 'folder', label: folder.label, parent: folder.holder, folder,
-    outputs: [], tags: [], entryPoints: [], pages: [], code: { path: folder.path, line: null },
+    facts: [], outputs: [], tags: [], entryPoints: [], pages: [], code: { path: folder.path, line: null },
   }]);
   const parts = new Map([...data.now.parts.map(lift), ...folders]);
   const change = readChange(data);
@@ -171,7 +171,7 @@ function startMap(data) {
   }
 
   function drawFacts() {
-    showFacts(byId('facts'), levelOf(state.open), [templates.bar(), legendButton], data.now.notRead || []);
+    showFacts(byId('facts'), levelOf(state.open), [templates.bar(), legendButton], data.now.notRead || [], parts);
   }
 
   // The selected box shows left of the small card (12b, "Showing a box").

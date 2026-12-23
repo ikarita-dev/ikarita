@@ -164,7 +164,7 @@ function makeTemplates(tools, data, stage, go, refresh) {
   function fileOf(part) {
     if (!holds(part)) return part;
     const folder = part.name.slice(part.name.indexOf(':') + 1).replace(/^\.$/, '');
-    const inside = parts.filter((item) => !holds(item) && /\.[a-z]+$/.test(item.code.path) && item.code.path.startsWith(folder ? `${folder}/` : ''))
+    const inside = parts.filter((item) => !holds(item) && !item.facts.some((fact) => fact.name === 'files') && /\.[a-z]+$/.test(item.code.path) && item.code.path.startsWith(folder ? `${folder}/` : ''))
       .sort((a, b) => (a.code.path < b.code.path ? -1 : 1));
     return inside.find((item) => !item.description) || inside.find((item) => /(^|\/)index\.[^/]+$/.test(item.code.path)) || null;
   }

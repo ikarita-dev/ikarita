@@ -362,6 +362,25 @@ fn a_changed_lesson_changes_only_the_content_folder() {
 }
 
 #[test]
+fn a_changed_reader_does_not_mark_the_content_folder() {
+    let before = js(vec![read("content", false)]);
+    let mut now = before.clone();
+    for content in &mut now.contents {
+        if content.part.as_str() == "module:a" {
+            content.files[0].sha256 = "other".to_owned();
+        }
+    }
+    let data = change(&now, &before);
+    let marked = |level: &crate::change::LevelChange| {
+        level
+            .boxes
+            .iter()
+            .any(|item| item.part.as_str() == "content-folder:content")
+    };
+    assert!(!data.levels.iter().any(marked));
+}
+
+#[test]
 fn a_new_page_that_shows_the_folder_does_not_change_it() {
     let before = js(vec![read("content", false)]);
     let mut now = before.clone();

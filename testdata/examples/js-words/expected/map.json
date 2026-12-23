@@ -1,5 +1,5 @@
 {
-  "format": 5,
+  "format": 6,
   "parts": [
     {
       "name": "js-app:angular",
@@ -219,24 +219,14 @@
         "vue"
       ],
       "entryPoints": [],
-      "pages": [
-        {
-          "label": "/terms.html",
-          "pattern": "html-page",
-          "place": {
-            "path": "nuxt/public/terms.html",
-            "line": null
-          }
-        }
-      ],
+      "pages": [],
       "code": {
         "path": "nuxt/package.json",
         "line": null
       },
       "span": null,
       "files": [
-        "nuxt/package.json",
-        "nuxt/public/terms.html"
+        "nuxt/package.json"
       ]
     },
     {
@@ -283,24 +273,14 @@
         "preact"
       ],
       "entryPoints": [],
-      "pages": [
-        {
-          "label": "/offline.html",
-          "pattern": "html-page",
-          "place": {
-            "path": "react-router/public/offline.html",
-            "line": null
-          }
-        }
-      ],
+      "pages": [],
       "code": {
         "path": "react-router/package.json",
         "line": null
       },
       "span": null,
       "files": [
-        "react-router/package.json",
-        "react-router/public/offline.html"
+        "react-router/package.json"
       ]
     },
     {
@@ -443,14 +423,6 @@
       "entryPoints": [],
       "pages": [
         {
-          "label": "/legal.html",
-          "pattern": "html-page",
-          "place": {
-            "path": "vite/public/legal.html",
-            "line": null
-          }
-        },
-        {
           "label": "app/index.html",
           "pattern": "html-page",
           "place": {
@@ -467,7 +439,6 @@
       "files": [
         "vite/app/index.html",
         "vite/package.json",
-        "vite/public/legal.html",
         "vite/vite.config.ts"
       ]
     },
@@ -488,16 +459,7 @@
         "vue"
       ],
       "entryPoints": [],
-      "pages": [
-        {
-          "label": "/index.html",
-          "pattern": "html-page",
-          "place": {
-            "path": "vue-cli/public/index.html",
-            "line": null
-          }
-        }
-      ],
+      "pages": [],
       "code": {
         "path": "vue-cli/package.json",
         "line": null
@@ -505,7 +467,6 @@
       "span": null,
       "files": [
         "vue-cli/package.json",
-        "vue-cli/public/index.html",
         "vue-cli/vue.config.js"
       ]
     },
@@ -1387,6 +1348,170 @@
       },
       "span": null,
       "files": []
+    },
+    {
+      "name": "static-folder:nuxt/public",
+      "kind": "static-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "static folder",
+      "label": "public",
+      "parent": "js-app:nuxt",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .html"
+        },
+        {
+          "name": "served-at",
+          "value": "/"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/terms.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "nuxt/public/terms.html",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "nuxt/public/terms.html",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "nuxt/public/terms.html"
+      ]
+    },
+    {
+      "name": "static-folder:react-router/public",
+      "kind": "static-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "static folder",
+      "label": "public",
+      "parent": "js-app:react-router",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .html"
+        },
+        {
+          "name": "served-at",
+          "value": "/"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/offline.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "react-router/public/offline.html",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "react-router/public/offline.html",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "react-router/public/offline.html"
+      ]
+    },
+    {
+      "name": "static-folder:vite/public",
+      "kind": "static-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "static folder",
+      "label": "public",
+      "parent": "js-app:vite",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .html"
+        },
+        {
+          "name": "served-at",
+          "value": "/"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/legal.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "vite/public/legal.html",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "vite/public/legal.html",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "vite/public/legal.html"
+      ]
+    },
+    {
+      "name": "static-folder:vue-cli/public",
+      "kind": "static-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "static folder",
+      "label": "public",
+      "parent": "js-app:vue-cli",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .html"
+        },
+        {
+          "name": "served-at",
+          "value": "/"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/index.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "vue-cli/public/index.html",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "vue-cli/public/index.html",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "vue-cli/public/index.html"
+      ]
     }
   ],
   "relations": [
@@ -1431,6 +1556,10 @@
       "place": null
     },
     {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
       "text": "calls over the network with no fixed address or path in the code",
       "place": null
     },
@@ -1458,7 +1587,15 @@
       "place": null
     },
     {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
       "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
       "place": null
     },
     {

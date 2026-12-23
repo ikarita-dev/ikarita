@@ -1,0 +1,5 @@
+{
+  "name": "@school/lessons",
+  "description": "Reads the lessons.",
+  "main": "index.js"
+}

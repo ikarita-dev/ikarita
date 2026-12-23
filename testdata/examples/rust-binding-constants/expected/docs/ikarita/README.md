@@ -16,6 +16,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - Rust relations through a re-export, a glob import or a method call
 - SQL tables
 - UTCP entry points
+- a static folder that a configuration of the framework moves
 - binding names that are not a string literal or a string constant
   - [`src/bad.rs:12`](../../src/bad.rs#L12)
   - [`src/bad.rs:13`](../../src/bad.rs#L13)
@@ -25,7 +26,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - calls through a trait
 - entry points of frameworks with no pattern
 - outside services and databases that no package of the catalog names
+- pages that show a content folder through more than 6 steps, or with no line of the map
 - services that the code reaches by an address from configuration or a variable
+- static and content folders of Go and Rust code
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 - which Rust code a cfg condition or a feature turns off

@@ -1,0 +1,7 @@
+{
+  "name": "paths",
+  "description": "The website paths.",
+  "dependencies": {
+    "next": "^16.0.0"
+  }
+}

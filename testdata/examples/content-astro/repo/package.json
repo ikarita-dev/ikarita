@@ -1,0 +1,7 @@
+{
+  "name": "garden",
+  "description": "A website about a garden.",
+  "dependencies": {
+    "astro": "^6.0.0"
+  }
+}

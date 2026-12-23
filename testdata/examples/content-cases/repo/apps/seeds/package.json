@@ -1,0 +1,7 @@
+{
+  "name": "seeds",
+  "description": "The website seeds.",
+  "dependencies": {
+    "next": "^16.0.0"
+  }
+}

@@ -23,7 +23,7 @@ Not on the map: 1 test, 1 configuration file.
 
 ## Entry points and pages
 
-- Page `public/about.html` · [`public/about.html`](../../../public/about.html)
+- Page `public/about.html` · [static folder `public`](@root/public.md) · [`public/about.html`](../../../public/about.html)
 
 ## Uses
 
@@ -48,7 +48,7 @@ flowchart TB
 
 ## Inside
 
-This part has 1 part inside, 2 related parts outside and 2 relations.
+This part has 2 parts inside, 2 related parts outside and 2 relations.
 
 ```mermaid
 flowchart TB
@@ -56,6 +56,7 @@ flowchart TB
   outside_service__service_twilio[/"SMS service Twilio"/]:::outside
   subgraph ruby_app___Aroot ["Rails app . · website"]
     ruby_app___Aroot__app["folder app"]
+    ruby_app___Aroot__public["static folder public"]
   end
   ruby_app___Aroot__app --> outside_service__service_anthropic
   ruby_app___Aroot__app --> outside_service__service_twilio
@@ -67,3 +68,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [folder `app`](@root/app.md) · No description in the code. · uses 2, used by 0
+- [static folder `public`](@root/public.md) · Static folder: files `3 .html`. · uses 0, used by 0

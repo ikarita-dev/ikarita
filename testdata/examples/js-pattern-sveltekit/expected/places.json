@@ -47,13 +47,13 @@
     },
     {
       "open": "js-app:.",
-      "width": 430,
+      "width": 582,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 370,
+        "width": 522,
         "height": 192,
         "heightNow": 192
       },
@@ -62,13 +62,13 @@
         "y": 148,
         "width": 236,
         "height": 28,
-        "text": "SvelteKit app store · 1 inside"
+        "text": "SvelteKit app store · 2 inside"
       },
       "path": [
         {
           "name": null,
           "text": "js-pattern-sveltekit",
-          "x": 67.5,
+          "x": 143.5,
           "y": 30,
           "width": 180,
           "height": 34
@@ -76,13 +76,13 @@
         {
           "name": "js-app:.",
           "text": "store",
-          "x": 281.5,
+          "x": 357.5,
           "y": 30,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M322 64C322 95 162 95 162 126L162 142L162 148",
+      "contains": "M398 64C398 95 162 95 162 126L162 142L162 148",
       "boxes": [
         {
           "part": "js-folder:src",
@@ -90,7 +90,18 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 113,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "static-folder:static",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
           "y": 202,
           "width": 204,
           "height": 96

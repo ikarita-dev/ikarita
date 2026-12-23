@@ -1,0 +1,8 @@
+{
+  "name": "web",
+  "description": "The website of the school.",
+  "dependencies": {
+    "next": "^16.0.0",
+    "@school/lessons": "workspace:*"
+  }
+}

@@ -14,6 +14,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 - SQL tables
 - UTCP entry points
+- a static folder that a configuration of the framework moves
 - addresses whose host is not a fixed text
   - [`app/src/dyn.ts:2`](../../app/src/dyn.ts#L2)
 - calls over the network with no fixed address or path in the code
@@ -22,7 +23,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - imports of a name that no package.json declares
   - [`app/src/Footer.tsx:1`](../../app/src/Footer.tsx#L1)
 - outside services and databases that no package of the catalog names
+- pages that show a content folder through more than 6 steps, or with no line of the map
 - services that the code reaches by an address from configuration or a variable
+- static and content folders of Go and Rust code
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 

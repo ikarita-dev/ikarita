@@ -14,13 +14,16 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 - SQL tables
 - UTCP entry points
+- a static folder that a configuration of the framework moves
 - calls over the network with no fixed address or path in the code
 - calls through a trait
 - entry points of frameworks with no pattern
 - outside services and databases that no package of the catalog names
+- pages that show a content folder through more than 6 steps, or with no line of the map
 - route files whose methods the map cannot read
   - [`app/api/broken/route.ts`](../../app/api/broken/route.ts)
 - services that the code reaches by an address from configuration or a variable
+- static and content folders of Go and Rust code
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 
