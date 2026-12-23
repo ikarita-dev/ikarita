@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T18:48:05+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T19:35:03+09:00" }
 ---
 
 ## Question
@@ -373,6 +373,37 @@ It is the first release whose site has `install.sh` and `llms.txt`:
 - **After step 9**, check it by hand, in a temporary folder:
   `curl -fsSL https://ikarita.dev/install.sh | HOME=$(mktemp -d) sh`,
   and `cargo binstall ikarita@0.1.0-alpha.17 --dry-run`.
+
+The release `0.1.0-alpha.18` (release A of the content folders and the
+static folders, `28a` and `28b`, D500 to D512 and D541 to D546: one box
+for each folder, `shown at`, and the changed files of a folder, for
+JavaScript, TypeScript and Ruby) is prepared, and nothing is published.
+The branch starts from the merge of `feat/folders-a` into `development`.
+It adds no crate: the list of `.github/release/publish-new-crates.sh` is
+empty (its dry run says "nothing to publish"), and the thirteen crates
+are the thirteen of `0.1.0-alpha.17`, so the job `crates` publishes the
+thirteen with Trusted Publishing. `cargo xtask view --check
+0.1.0-alpha.18` passes; the views of `0.1.0-alpha.2` to `0.1.0-alpha.17`
+do not change. The map data has format 6 and the snapshot is version 8
+(D543), so what was the same at the last releases is different here:
+
+- **An older share.** A share of `0.1.0-alpha.17` holds a snapshot 7 with
+  map data of format 5, and opens with the view of its version. The test
+  of the older shares gives it the live map of `0.1.0-alpha.13`
+  (`snapshot-7-format-5.json`; the one of `0.1.0-alpha.17` differs only in
+  `made`). A real share that the published `0.1.0-alpha.17` sent to a
+  local service with this commit also opened with its view.
+- **The committed map of a repository** changes in more than its version
+  at the update: one new page for each content folder and each static
+  folder, the pages around them, and the first page. `check` of the new
+  tool on the old map gives `map-older` and exit 1; `open` gives the same
+  note and exit 0 (D497). The first `map` or commit raises the version,
+  also in the CI job file and in `AGENTS.md`. Until then the CI job
+  installs `0.1.0-alpha.17`, as its file says, and does not change. After
+  it, `check` of `0.1.0-alpha.17` gives `tool-older` and exit 2. The
+  README tells the user.
+- **The cache of the compared map** has one folder for each version, and
+  a file of format 5 in the folder of this version is made again (13a).
 
 **What is built.** `.github/workflows/release.yml`, as
 [16b](/spec/16b-tests-release.md) says ("The release" and "The workflow

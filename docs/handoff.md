@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-23"
 description: "The state of the work on ikarita: the published version, the release that is prepared, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T19:15:49+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T19:35:03+09:00" }
 ---
 
 # Handoff — the state of 2026-12-23
@@ -17,14 +17,17 @@ and the newest entries of the [log](/log.md).
 - **Published:** `0.1.0-alpha.17` (2026-12-23), tag `v0.1.0-alpha.17` on
   `20aa701d`. Thirteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
+- **Prepared, not published:** `0.1.0-alpha.18` (section 2).
 - **Ruby is complete:** releases A, B and C (specs `27a` to `27e`) are in
   `0.1.0-alpha.13`, `0.1.0-alpha.14` and `0.1.0-alpha.15`. Issue #8 is
   closed.
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `feat/folders-a` and `docs/description-file-spec` (section 3), and the
-  branches of the audit (below).
+- **Branches with work on them:** `release/0.1.0-alpha.18` (section 2),
+  `docs/description-file-spec` (section 3), and the branches of the audit
+  (below). `feat/folders-a` and `docs/content-static-spec` are merged into
+  `development`; delete them only with the owner's yes.
 - **The audit of December** runs on its own branches. Its reports are on
   `audit/2026-12-reports`. Its repairs are on `fix/fleet-size-check`
   (pull request 21, open), `fix/browser-service-ports` and
@@ -36,50 +39,42 @@ and the newest entries of the [log](/log.md).
   flaky start of `wrangler dev` (see the log of 2026-12-21); its repair
   is on `fix/browser-service-ports`.
 
-## 2. The release `0.1.0-alpha.17`
+## 2. The release `0.1.0-alpha.18`
 
-It is published (2026-12-23, run 51293281077): the site, the thirteen
-crates and the GitHub Release. It carries the smooth start
-([30a](/spec/30a-smooth-start.md), D530 to D540): a person or an agent
-goes from nothing to a map with no Rust toolchain.
+It is prepared on the branch `release/0.1.0-alpha.18`; nothing is
+published. It carries release A of the content folders and the static
+folders ([28a](/spec/28a-content-and-static-folders.md),
+[28b](/spec/28b-content-and-static-work.md), D500 to D512 and D541 to
+D546), for JavaScript, TypeScript and Ruby:
 
-- The install script `curl -fsSL https://ikarita.dev/install.sh | sh`,
-  which checks the SHA-256 of the download.
-- `cargo binstall ikarita@<version>`.
-- The page for agents, `https://ikarita.dev/llms.txt`.
-- The prompt for an agent, on the home page and in the guide.
-- The section "Show the map to the person" of the skill.
+- One box for a folder of content that the code reads, with `shown at`:
+  the pages and the routes that show the content.
+- One box for the static folder that a website serves, inside its App.
+- The changed files of a folder, on its card in the change view.
 
-The binaries are for macOS and Linux, on arm64 and x86-64. There is no
-Windows and no Homebrew yet.
+The map data is format 6 and the snapshot is version 8 (D543). A share of
+an older version opens with the view of its version (D84). The committed
+map of a repository gets one larger change at the update; the README says
+it.
 
-The record of the release is in
+The owner approves the merge and the tag. The release follows
 [ticket 21](/build/tickets/21-release.md); no new crate.
 
-## 3. In build: each piece that makes the app
+The release before it, `0.1.0-alpha.17`, is the smooth start
+([30a](/spec/30a-smooth-start.md), D530 to D540). There is no Windows and
+no Homebrew yet.
+
+## 3. Next: each piece that makes the app
 
 The owner's rule (2026-12-20): **the map shows each piece that makes the
 running app, not only its code.** It leaves out what does not run in the
 app and what a person does not need to understand it.
 
-- **The folders (spec 28), release A, are built and wait for their
-  release.** They are on the branch `feat/folders-a`, which holds
-  `development` with `0.1.0-alpha.17`. One box shows a folder of content
-  that the code reads, and one box shows the static folder that a website
-  serves ([28a](/spec/28a-content-and-static-folders.md),
-  [28b](/spec/28b-content-and-static-work.md), D500 to D512). Release A
-  covers JavaScript, TypeScript and Ruby. The owner accepted the pictures.
-  He also confirmed D541 to D546: a change of the code that only reads a
-  folder does not mark the folder (D546).
-- **At the release of the folders:** the map data is format 6 and the
-  snapshot is version 8, so the views of `0.1.0-alpha.17` and before refuse
-  them. Raise the version first, then make the new view with
-  `cargo xtask view`. The view of `0.1.0-alpha.17` never changes (D84).
-- **Release B of the folders** (Go, Rust, the source folder of a Wrangler
-  file) comes later on its own branch.
-- **The description file (spec 29) comes after the folders.** It is only
-  a spec, on the branch `docs/description-file-spec` (`29a`, `29b` and
-  `29c`).
+1. **The description file (spec 29)** comes next. It is only a spec, on
+   the branch `docs/description-file-spec` (`29a`, `29b` and `29c`).
+2. **Release B of the folders** comes after it, on its own branch: Go,
+   Rust and the source folder of a Wrangler file (D510). PHP gets its
+   static folder with the PHP reader (issue #9).
 
 ## 4. Other open items
 
@@ -91,8 +86,8 @@ app and what a person does not need to understand it.
   drop today), #19 (test the component files on real Vue, Nuxt and Svelte
   repositories), #20 (polish the grid of dots; it waits for the end of the
   holidays).
-- **Sizes:** the page `example-fleet` is 283 480 of 285 000 bytes with the folders. The
-  page script and style in mode `local` are 176 526 of 180 000 bytes.
+- **Sizes:** the page `example-fleet` is 283 480 of 285 000 bytes. The page
+  script and style in mode `local` are 176 526 of 180 000 bytes.
 - **Known points of the map from the Ruby tests:** dense model folders,
   a long list of entry points on the card of a Rails app, no phone layout
   of the map.
