@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "folder gems/accounts/app"
-description: "No description in the code."
+description: "No description yet."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description in the code.
+No description yet.
 
 ## Entry points and pages
 
@@ -59,8 +59,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [Rails controllers `gems/accounts/app/controllers`](app/controllers.md) · No description in the code. · uses 1, used by 0
+- [Rails controllers `gems/accounts/app/controllers`](app/controllers.md) · No description yet. · uses 1, used by 0
 
 ### Row 2
 
-- [folder `gems/accounts/app/services`](app/services.md) · No description in the code. · uses 0, used by 2
+- [folder `gems/accounts/app/services`](app/services.md) · No description yet. · uses 0, used by 2

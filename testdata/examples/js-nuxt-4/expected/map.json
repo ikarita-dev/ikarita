@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "js-app:.",
@@ -87,6 +87,7 @@
       "outputs": [],
       "description": {
         "summary": "The cart of the person, kept between the pages.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The cart of the person, kept between the pages.",
           "place": {
@@ -217,6 +218,7 @@
       "outputs": [],
       "description": {
         "summary": "One order: its lines and its total.",
+        "descriptionFile": null,
         "docComment": {
           "text": "One order: its lines and its total.",
           "place": {

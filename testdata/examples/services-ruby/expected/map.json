@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "database:postgresql",
@@ -104,6 +104,7 @@
       ],
       "description": {
         "summary": "The back office of the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The back office of the shop.",
           "place": {
@@ -149,6 +150,7 @@
       ],
       "description": {
         "summary": "The public API of the orders.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The public API of the orders.",
           "place": {
@@ -192,6 +194,7 @@
       "outputs": [],
       "description": {
         "summary": "The base of the models of the back office.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The base of the models of the back office.",
           "place": {
@@ -226,6 +229,7 @@
       "outputs": [],
       "description": {
         "summary": "Writes the archive of the orders to S3.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Writes the archive of the orders to S3.",
           "place": {
@@ -260,6 +264,7 @@
       "outputs": [],
       "description": {
         "summary": "Sends the receipt of an order.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Sends the receipt of an order.",
           "place": {
@@ -294,6 +299,7 @@
       "outputs": [],
       "description": {
         "summary": "The base of the models of the API.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The base of the models of the API.",
           "place": {

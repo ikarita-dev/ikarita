@@ -29,9 +29,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-35 of 37 parts have no description in the code.
+35 of 37 parts have no description.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [TypeScript file `app/(shop)/cart/page.tsx`](js-app/@root/app/~28shop~29/cart/page~2etsx.md) · [`app/(shop)/cart/page.tsx`](../../app/%28shop%29/cart/page.tsx)
 - [TypeScript file `app/@modal/(.)photo/[id]/page.tsx`](js-app/@root/app/~40modal/~28~2e~29photo/~5bid~5d/page~2etsx.md) · [`app/@modal/(.)photo/[id]/page.tsx`](../../app/@modal/%28.%29photo/%5Bid%5D/page.tsx)

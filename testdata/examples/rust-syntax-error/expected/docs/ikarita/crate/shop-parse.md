@@ -55,7 +55,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [binary `src/bin/repair.rs`](shop-parse/binary-repair.md) · No description in the code. · uses 0, used by 0
+- [binary `src/bin/repair.rs`](shop-parse/binary-repair.md) · No description yet. · uses 0, used by 0
 - [module `shop-parse::format`](shop-parse/format.md) · Writes an order back as text. · uses 0, used by 0
-- [module `shop-parse::lexer`](shop-parse/lexer.md) · No description in the code. · uses 0, used by 0
-- [module `shop-parse::parser`](shop-parse/parser.md) · No description in the code. · uses 0, used by 0
+- [module `shop-parse::lexer`](shop-parse/lexer.md) · No description yet. · uses 0, used by 0
+- [module `shop-parse::parser`](shop-parse/parser.md) · No description yet. · uses 0, used by 0

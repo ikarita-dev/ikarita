@@ -30,9 +30,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-2 of 8 parts have no description in the code.
+2 of 8 parts have no description.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [Go module `tools/export`](go-module/tools-export.md) · [`tools/export/go.mod`](../../tools/export/go.mod)
 - [Go package `empty`](go-module/@root/empty.md) · [`empty/empty.go`](../../empty/empty.go)
@@ -52,4 +52,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [Go module `example.com/catalog`](go-module/@root.md) · Package catalog keeps the list of products of the shop. · uses 0, used by 0
-- [Go module `tools/export`](go-module/tools-export.md) · No description in the code. · uses 0, used by 0
+- [Go module `tools/export`](go-module/tools-export.md) · No description yet. · uses 0, used by 0

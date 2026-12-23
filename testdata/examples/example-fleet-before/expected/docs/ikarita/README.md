@@ -36,9 +36,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-32 of 145 parts have no description in the code.
+32 of 145 parts have no description.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [crate `fleet-telemetry`](crate/fleet-telemetry.md) · [`crates/fleet-telemetry/src/lib.rs`](../../crates/fleet-telemetry/src/lib.rs)
 - [Go module `tools/importer`](go-module/tools-importer.md) · [`tools/importer/go.mod`](../../tools/importer/go.mod)
@@ -93,8 +93,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 2
 
 - [crate `fleet-webhooks`](crate/fleet-webhooks.md) · Worker · Receives the calls of the partners and turns them into events. · uses 10, used by 0
-- [Go module `tools/importer`](go-module/tools-importer.md) · No description in the code. · uses 0, used by 0
-- [Go module `tools/loadgen`](go-module/tools-loadgen.md) · No description in the code. · uses 0, used by 0
+- [Go module `tools/importer`](go-module/tools-importer.md) · No description yet. · uses 0, used by 0
+- [Go module `tools/loadgen`](go-module/tools-loadgen.md) · No description yet. · uses 0, used by 0
 
 ### Row 3
 
@@ -118,7 +118,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [crate `fleet-domain`](crate/fleet-domain.md) · library · The words of the fleet that each crate shares. · uses 2, used by 11
 - [crate `fleet-geo`](crate/fleet-geo.md) · library · Calculates distances and places on the map. · uses 2, used by 2
 - [crate `fleet-storage`](crate/fleet-storage.md) · library · Reads and writes the tables and the files. · uses 7, used by 10
-- [crate `fleet-telemetry`](crate/fleet-telemetry.md) · library · No description in the code. · uses 2, used by 8
+- [crate `fleet-telemetry`](crate/fleet-telemetry.md) · library · No description yet. · uses 2, used by 8
 
 ### Row 6
 

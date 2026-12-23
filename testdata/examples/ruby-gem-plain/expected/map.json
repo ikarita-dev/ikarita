@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "ruby-app:.",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "Reads messy CSV files and writes clean ones.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Cleans the rows of a CSV file.",
           "place": {
@@ -59,6 +60,7 @@
       "outputs": [],
       "description": {
         "summary": "The command tidy-csv.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The command tidy-csv.",
           "place": {
@@ -93,6 +95,7 @@
       "outputs": [],
       "description": {
         "summary": "Cleans the rows of a CSV file.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Cleans the rows of a CSV file.",
           "place": {
@@ -127,6 +130,7 @@
       "outputs": [],
       "description": {
         "summary": "Reads the rows of a file, also with a broken quote.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads the rows of a file, also with a broken quote.",
           "place": {
@@ -184,6 +188,7 @@
       "outputs": [],
       "description": {
         "summary": "Writes the clean rows.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Writes the clean rows.",
           "place": {
@@ -281,6 +286,7 @@
       "outputs": [],
       "description": {
         "summary": "Cleans the rows of a CSV file.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Cleans the rows of a CSV file.",
           "place": {

@@ -3,7 +3,7 @@ type: Spec
 title: "ikarita v0 spec — the interactive page: the card"
 description: "Specifies the card of the selected part: when it shows, where it lies, each section in order with its exact words, what the map did not look for in the code of the part, how a place in the code shows and when it is a link, and the large card."
 tags: [ikarita, spec]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T17:31:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:53:30+09:00" }
 ---
 
 This file specifies the card: the detail of the selected part (D43). It
@@ -98,6 +98,12 @@ The head has 34 px of space at its right for the button of the size.
 
 ## What it does (a code part)
 
+A part with an entry in a description file shows that text first, with the
+line "Written by <who> on <date>, for commit <7 digits>." The commit is a
+link when the links to the code are links ([29a](/spec/29a-description-file.md), D516, D517, D592),
+also a part that is not code. A served page has `Edit`
+([29c](/spec/29c-description-file-page.md), D524).
+
 The heading is `What it does`. Its content:
 
 - A part inside an app, and an app with no output (today a module, a Go
@@ -109,15 +115,11 @@ The heading is `What it does`. Its content:
   `From Cargo.toml` or `From package.json` (D231);
   `From the doc comment`, then the doc comment (D147). A block whose text is null
   is not shown.
-- A part with a null description (D52, D392): before a description
-  template, in italic, `--earth`: `No description in the code.` In a
-  page that the local server serves, the button `Choose a description
-  template` follows; it opens the template view on this part
-  ([23a](/spec/23a-description-templates.md)). After a template, the
-  same words in normal text and `--text`, then the quiet line (12px,
-  `--quiet`) `Your agent will add the description, using your template,
-  the next time it changes this file.` and no button. While the template
-  view is open, the section shows the preview of the template (23a).
+- A part with a null description (D52): `No description yet.` in normal
+  text and `--text`, then the quiet line (12px, `--quiet`) `Your agent
+  will describe this part the next time it changes it.` In a page that
+  the local server serves, the button `Add a description` follows
+  ([29c](/spec/29c-description-file-page.md)).
 - After the texts, for an App with an item in `leftOut`, the quiet line
   (12px, `--quiet`; D203, D232): `Not on the map: ` and each reason of
   the App with its number of files, joined with `, `, and a `.`, for

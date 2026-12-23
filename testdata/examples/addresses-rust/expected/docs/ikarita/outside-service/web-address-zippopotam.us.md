@@ -17,7 +17,7 @@ x-ikarita-format: "1"
 
 `reach ›`
 
-- [module `reach::zip`](../crate/reach/zip.md): No description in the code. Address `api.zippopotam.us`.
+- [module `reach::zip`](../crate/reach/zip.md): No description yet. Address `api.zippopotam.us`.
 
 ## What it does
 

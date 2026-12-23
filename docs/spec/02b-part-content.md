@@ -106,12 +106,12 @@ Text        { text, place, lastLine }
   range (see
   [The change view: the age of a description](/spec/13b-description-age.md)).
 - The description is null when both texts are null. A null description
-  shows as "no description in the code" (D52).
+  shows as "no description yet" (D52).
 - A part that is not code, for example a data store, always has a null
   description. Its facts describe it (D52).
 - The number of parts without a description counts the code parts with a
   null description. The other parts are not in the count. The core shows the
-  number as "N of M parts have no description in the code", where M is the
+  number as "N of M parts have no description", where M is the
   number of code parts (D52).
 
 ## The first sentence

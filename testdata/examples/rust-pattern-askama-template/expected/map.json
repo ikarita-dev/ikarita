@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "crate:shop-pages",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "The pages of the shop, made from templates.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The pages of the shop, made from templates.",
           "place": {
@@ -62,6 +63,7 @@
       "outputs": [],
       "description": {
         "summary": "The mails of the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The mails of the shop.",
           "place": {

@@ -32,13 +32,13 @@ None.
 - [module `ikarita::agents`](agents.md) · approximate · 1 relation of a part inside · [`src/hook/agents.rs:11`](../../../../src/hook/agents.rs#L11)
 - [module `ikarita::commands`](commands.md) · approximate · `use` line, and 6 relations of parts inside · [`src/hook.rs:15`](../../../../src/hook.rs#L15)
 - [module `ikarita::compare`](compare.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/hook.rs:16`](../../../../src/hook.rs#L16)
-- [module `ikarita::descriptions`](descriptions.md) · approximate · 1 relation of a part inside · [`src/hook/events.rs:20`](../../../../src/hook/events.rs#L20)
-- [module `ikarita::errors`](errors.md) · approximate · 4 relations of parts inside · [`src/hook/events.rs:21`](../../../../src/hook/events.rs#L21)
+- [module `ikarita::description_file`](description_file.md) · approximate · 2 relations of parts inside · [`src/hook/events.rs:20`](../../../../src/hook/events.rs#L20)
+- [module `ikarita::descriptions`](descriptions.md) · approximate · 1 relation of a part inside · [`src/hook/events.rs:21`](../../../../src/hook/events.rs#L21)
+- [module `ikarita::errors`](errors.md) · approximate · 4 relations of parts inside · [`src/hook/events.rs:22`](../../../../src/hook/events.rs#L22)
 - [module `ikarita::folder`](folder.md) · approximate · 1 relation of a part inside · [`src/hook/folder.rs:13`](../../../../src/hook/folder.rs#L13)
 - [module `ikarita::messages`](messages.md) · approximate · `use` line, and 5 relations of parts inside · [`src/hook.rs:17`](../../../../src/hook.rs#L17)
 - [module `ikarita::output`](output.md) · approximate · `use` line, and 1 relation of a part inside · [`src/hook.rs:18`](../../../../src/hook.rs#L18)
 - [module `ikarita::repository`](repository.md) · approximate · 5 relations of parts inside · [`src/hook/agents.rs:14`](../../../../src/hook/agents.rs#L14)
-- [module `ikarita::settings`](settings.md) · approximate · 2 relations of parts inside · [`src/hook/agents.rs:15`](../../../../src/hook/agents.rs#L15)
 - [module `ikarita::setup`](setup.md) · approximate · 4 relations of parts inside · [`src/hook/events.rs:26`](../../../../src/hook/events.rs#L26)
 - [module `ikarita::version`](version.md) · approximate · 2 relations of parts inside · [`src/hook/events.rs:27`](../../../../src/hook/events.rs#L27)
 - [module `ikarita::write`](write.md) · approximate · 1 relation of a part inside · [`src/hook/folder.rs:16`](../../../../src/hook/folder.rs#L16)
@@ -49,7 +49,7 @@ Indirect: 22 more parts, through the parts above.
 
 - [module `ikarita::cli`](cli.md) · approximate · `use` line · [`src/cli.rs:19`](../../../../src/cli.rs#L19)
 
-Indirect: 12 more parts, through the parts above.
+Indirect: 15 more parts, through the parts above.
 
 ## Neighbours
 
@@ -69,7 +69,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [module `ikarita::hook::agents`](hook/agents.md) · The block of `AGENTS.md` in the hook (D340, 11a): `pre-commit` writes the block as `map` does, and puts the file into the index of the commit only when the file of the working folder was equal to the file of that index before the write. · uses 6, used by 2
+- [module `ikarita::hook::agents`](hook/agents.md) · The block of `AGENTS.md` in the hook (D340, 11a): `pre-commit` writes the block as `map` does, and puts the file into the index of the commit only when the file of the working folder was equal to the file of that index before the write. · uses 5, used by 2
 - [module `ikarita::hook::folder`](hook/folder.md) · The map of a tree written into the map folder of the working folder, for the hook (11a, "The map of the index", step 4): the safety rule of 09a, with the files of the index as the files of the folder. · uses 9, used by 2
 - [module `ikarita::hook::job`](hook/job.md) · The CI job file in an index, when the hook raises the version of the map (11c, "The versions", row `hook`): the hook changes the line of the version in the blob of the index and never runs `git add` on the file, so an unstaged edit of the person stays unstaged. · uses 6, used by 2
-- [module `ikarita::hook::replace`](hook/replace.md) · The replacement of a merge commit (`post-merge`) and of one cherry-pick or one revert (`post-commit`), D120 (11a). · uses 12, used by 1
+- [module `ikarita::hook::replace`](hook/replace.md) · The replacement of a merge commit (`post-merge`) and of one cherry-pick or one revert (`post-commit`), D120 (11a). · uses 13, used by 1

@@ -1,7 +1,8 @@
 //! The map data of the example of 02e, made with the types of the model.
 
+use crate::description::{Description, Text};
 use crate::kind::{Kind, PartKind};
-use crate::map::{Description, Fact, Found, Map, NotLookedFor, Part, Place, Relation, Text};
+use crate::map::{Fact, Found, Map, NotLookedFor, Part, Place, Relation};
 use crate::stable_name::StableName;
 use crate::values::{FactKind, FactName, Output, Role};
 
@@ -67,6 +68,7 @@ fn shop_core() -> Part {
     part.outputs = vec![Output::Library];
     part.description = Some(Description {
         summary: "The rules of the shop: what an order is, how a price is calculated, and when a product is in stock.".to_owned(),
+        description_file: None,
         doc_comment: Some(text(
             "The rules of the shop: what an order is, how a price is calculated, and\nwhen a product is in stock. It has no knowledge of HTTP or of the database.",
             "crates/shop-core/src/lib.rs",
@@ -89,6 +91,7 @@ fn shop_store() -> Part {
     part.outputs = vec![Output::Library];
     part.description = Some(Description {
         summary: "Reads and writes orders, products and files.".to_owned(),
+        description_file: None,
         doc_comment: Some(text(
             "Reads and writes orders, products and files. It is the only crate that\nknows the tables of the database.",
             "crates/shop-store/src/lib.rs",
@@ -141,6 +144,7 @@ fn orders() -> Part {
     part.parent = Some(name("crate:shop-store"));
     part.description = Some(Description {
         summary: "Reads and writes the orders.".to_owned(),
+        description_file: None,
         doc_comment: Some(text(
             "Reads and writes the orders.",
             "crates/shop-store/src/orders.rs",

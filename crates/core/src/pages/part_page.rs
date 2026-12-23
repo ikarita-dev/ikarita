@@ -126,8 +126,28 @@ fn facts(part: &Part, path: &str) -> Vec<String> {
     lines
 }
 
-/// The blocks of "What it does" (D43, D52, D117).
+/// The blocks of "What it does" (D43, D52, D117, D516): the text of the
+/// description file with its quiet line, then the texts of the code.
 fn what_it_does(part: &Part, path: &str, blocks: &mut Blocks) {
+    let entry = part
+        .description
+        .as_ref()
+        .and_then(|description| description.description_file.as_ref());
+    let more = part.description.as_ref().is_some_and(|description| {
+        description.doc_comment.is_some() || description.manifest_description.is_some()
+    });
+    if let Some(entry) = entry {
+        if more {
+            blocks.push("The description file:");
+        }
+        blocks.lines(&quote(&entry.text));
+        if let Some(line) = entry.written() {
+            blocks.push(one_line(&line));
+        }
+        if part.needs_description() && !more {
+            return;
+        }
+    }
     if !part.needs_description() {
         let lines: Vec<String> = part
             .facts
@@ -169,7 +189,12 @@ fn what_it_does(part: &Part, path: &str, blocks: &mut Blocks) {
         return;
     }
     match doc {
-        Some(doc) => blocks.lines(&quote(&doc.text)),
+        Some(doc) => {
+            if entry.is_some() {
+                blocks.push("The doc comment:");
+            }
+            blocks.lines(&quote(&doc.text));
+        }
         None => blocks.push(NO_DESCRIPTION),
     }
 }

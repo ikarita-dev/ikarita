@@ -97,7 +97,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `fleet-drivers::convert`](fleet-drivers/convert.md) · Turns the drivers into other forms. · uses 1, used by 0
 - [module `fleet-drivers::error`](fleet-drivers/error.md) · The errors of the drivers. · uses 0, used by 0
 - [module `fleet-drivers::service`](fleet-drivers/service.md) · The work on the drivers. · uses 4, used by 0
-- [module `fleet-drivers::store`](fleet-drivers/store.md) · No description in the code. · uses 1, used by 0
+- [module `fleet-drivers::store`](fleet-drivers/store.md) · No description yet. · uses 1, used by 0
 
 ### Row 2
 

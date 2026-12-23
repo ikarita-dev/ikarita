@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "binary:crates/shop-cli/src/bin/shop-migrate.rs",
@@ -12,6 +12,7 @@
       "outputs": [],
       "description": {
         "summary": "The migration tool.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The migration tool.",
           "place": {
@@ -48,6 +49,7 @@
       ],
       "description": {
         "summary": "The API of the names example: modules whose names need an escape in a path.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The API of the names example: modules whose names need an escape in a path.",
           "place": {
@@ -87,6 +89,7 @@
       ],
       "description": {
         "summary": "The library of the command-line tool.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The library of the command-line tool.",
           "place": {
@@ -124,6 +127,7 @@
       ],
       "description": {
         "summary": "The tasks of the names example.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The tasks of the names example.",
           "place": {
@@ -161,6 +165,7 @@
       ],
       "description": {
         "summary": "The tasks in a folder whose name has a space.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The tasks in a folder whose name has a space.",
           "place": {
@@ -198,6 +203,7 @@
       ],
       "description": {
         "summary": "The tasks of a release.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The tasks of a release.",
           "place": {
@@ -317,6 +323,7 @@
       "outputs": [],
       "description": {
         "summary": "Package names gives the names of the example.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package names gives the names of the example.",
           "place": {
@@ -351,6 +358,7 @@
       "outputs": [],
       "description": {
         "summary": "Package toolssync is a module whose folder has a dash.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package toolssync is a module whose folder has a dash.",
           "place": {
@@ -385,6 +393,7 @@
       "outputs": [],
       "description": {
         "summary": "Package sync copies the names.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package sync copies the names.",
           "place": {
@@ -421,6 +430,7 @@
       ],
       "description": {
         "summary": "Package names gives the names of the example.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package names gives the names of the example.",
           "place": {
@@ -458,6 +468,7 @@
       ],
       "description": {
         "summary": "Package api is the second version of the API.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package api is the second version of the API.",
           "place": {
@@ -494,6 +505,7 @@
       ],
       "description": {
         "summary": "Package toolssync is a module whose folder has a dash.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package toolssync is a module whose folder has a dash.",
           "place": {
@@ -530,6 +542,7 @@
       ],
       "description": {
         "summary": "Package sync copies the names.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package sync copies the names.",
           "place": {
@@ -566,6 +579,7 @@
       ],
       "description": {
         "summary": "Command shop-sync runs the copy.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Command shop-sync runs the copy.",
           "place": {
@@ -602,6 +616,7 @@
       ],
       "description": {
         "summary": "Package supplier reads the names of the supplier.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package supplier reads the names of the supplier.",
           "place": {
@@ -1495,6 +1510,7 @@
       "outputs": [],
       "description": {
         "summary": "The plan of the library.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The plan of the library.",
           "place": {
@@ -1529,6 +1545,7 @@
       "outputs": [],
       "description": {
         "summary": "The plan of a migration.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The plan of a migration.",
           "place": {
@@ -1563,6 +1580,7 @@
       "outputs": [],
       "description": {
         "summary": "The arguments of a release.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The arguments of a release.",
           "place": {

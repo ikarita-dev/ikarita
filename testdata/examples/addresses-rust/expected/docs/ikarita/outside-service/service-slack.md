@@ -17,7 +17,7 @@ x-ikarita-format: "1"
 
 `reach ›`
 
-- [module `reach::edge`](../crate/reach/edge.md): No description in the code. Address `hooks.slack.com`.
+- [module `reach::edge`](../crate/reach/edge.md): No description yet. Address `hooks.slack.com`.
 
 ## What it does
 

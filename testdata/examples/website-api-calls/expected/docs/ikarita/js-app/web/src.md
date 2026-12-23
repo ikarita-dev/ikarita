@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "folder web/src"
-description: "No description in the code."
+description: "No description yet."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description in the code.
+No description yet.
 
 ## Entry points and pages
 
@@ -66,11 +66,11 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [TypeScript file `web/src/main.ts`](src/main~2ets.md) · No description in the code. · uses 4, used by 0
+- [TypeScript file `web/src/main.ts`](src/main~2ets.md) · No description yet. · uses 4, used by 0
 
 ### Row 2
 
-- [TypeScript file `web/src/admin.ts`](src/admin~2ets.md) · No description in the code. · uses 0, used by 1
-- [TypeScript file `web/src/cdn.ts`](src/cdn~2ets.md) · No description in the code. · uses 0, used by 1
-- [TypeScript file `web/src/forecast.ts`](src/forecast~2ets.md) · No description in the code. · uses 1, used by 1
-- [TypeScript file `web/src/list.ts`](src/list~2ets.md) · No description in the code. · uses 1, used by 1
+- [TypeScript file `web/src/admin.ts`](src/admin~2ets.md) · No description yet. · uses 0, used by 1
+- [TypeScript file `web/src/cdn.ts`](src/cdn~2ets.md) · No description yet. · uses 0, used by 1
+- [TypeScript file `web/src/forecast.ts`](src/forecast~2ets.md) · No description yet. · uses 1, used by 1
+- [TypeScript file `web/src/list.ts`](src/list~2ets.md) · No description yet. · uses 1, used by 1

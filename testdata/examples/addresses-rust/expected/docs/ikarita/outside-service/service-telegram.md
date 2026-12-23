@@ -17,7 +17,7 @@ x-ikarita-format: "1"
 
 `reach ›`
 
-- [module `reach::edge`](../crate/reach/edge.md): No description in the code. Address `api.telegram.org`.
+- [module `reach::edge`](../crate/reach/edge.md): No description yet. Address `api.telegram.org`.
 
 ## What it does
 

@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "crate:shop-tasks",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "Starts the tasks of each night.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Starts the tasks of each night.",
           "place": {
@@ -52,6 +53,7 @@
       ],
       "description": {
         "summary": "Takes the jobs of the shop from the queue.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Takes the jobs of the shop from the queue.",
           "place": {
@@ -88,6 +90,7 @@
       "outputs": [],
       "description": {
         "summary": "The times of the tasks.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The times of the tasks.",
           "place": {
@@ -122,6 +125,7 @@
       "outputs": [],
       "description": {
         "summary": "Reads the next job.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads the next job.",
           "place": {

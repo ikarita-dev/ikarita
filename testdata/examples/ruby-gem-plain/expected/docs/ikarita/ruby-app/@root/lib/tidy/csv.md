@@ -66,7 +66,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [Ruby file `lib/tidy/csv/version.rb`](csv/version~2erb.md) · No description in the code. · uses 0, used by 1
+- [Ruby file `lib/tidy/csv/version.rb`](csv/version~2erb.md) · No description yet. · uses 0, used by 1
 - [Ruby file `lib/tidy/csv/writer.rb`](csv/writer~2erb.md) · Writes the clean rows. · uses 1, used by 1
 
 ### Row 2

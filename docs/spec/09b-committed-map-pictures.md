@@ -31,7 +31,7 @@ and the code spans are in [The pages](/spec/09c-committed-map-pages.md).
 | exact | `exact` or `approximate` (D48) |
 | fact of a relation | `Cargo dependency`, `Go import`, `package dependency`, `import`, `` `use` line ``, `path in the code`, and for `binding`: ``binding `<name>` ``, where `<name>` is `name` of the item of `found` (the same words as the card) |
 | fact of a data store | `Binding`, `Database name`, `Bucket name`, `Queue name`, `Class name`, `Defined in`, `Script name`, `Environment`, `Producer`, `Consumer`, `Worker`, `Wrangler file` |
-| no description | `No description in the code.` (D52) |
+| no description | `No description yet.` (D52) |
 
 The **name** of a part is the text after the kind word in its title. It is the
 text after the first `:` of the stable name; when that is `.` (the root

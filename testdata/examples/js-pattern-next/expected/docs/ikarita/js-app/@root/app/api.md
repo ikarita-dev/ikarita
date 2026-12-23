@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "folder app/api"
-description: "No description in the code."
+description: "No description yet."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description in the code.
+No description yet.
 
 ## Entry points and pages
 
@@ -71,6 +71,6 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [folder `app/api/auth`](api/auth.md) · No description in the code. · uses 1, used by 0
-- [folder `app/api/broken`](api/broken.md) · No description in the code. · uses 0, used by 0
-- [folder `app/api/orders`](api/orders.md) · No description in the code. · uses 0, used by 2
+- [folder `app/api/auth`](api/auth.md) · No description yet. · uses 1, used by 0
+- [folder `app/api/broken`](api/broken.md) · No description yet. · uses 0, used by 0
+- [folder `app/api/orders`](api/orders.md) · No description yet. · uses 0, used by 2

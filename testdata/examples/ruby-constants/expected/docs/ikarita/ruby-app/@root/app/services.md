@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "folder app/services"
-description: "No description in the code."
+description: "No description yet."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description in the code.
+No description yet.
 
 ## Entry points and pages
 
@@ -68,11 +68,11 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [Ruby file `app/services/fetcher.rb`](services/fetcher~2erb.md) · No description in the code. · uses 1, used by 0
-- [Ruby file `app/services/uses_admin.rb`](services/uses_admin~2erb.md) · No description in the code. · uses 1, used by 0
-- [folder `app/services/billing`](services/billing.md) · No description in the code. · uses 2, used by 0
+- [Ruby file `app/services/fetcher.rb`](services/fetcher~2erb.md) · No description yet. · uses 1, used by 0
+- [Ruby file `app/services/uses_admin.rb`](services/uses_admin~2erb.md) · No description yet. · uses 1, used by 0
+- [folder `app/services/billing`](services/billing.md) · No description yet. · uses 2, used by 0
 
 ### Row 2
 
-- [Ruby file `app/services/http_client.rb`](services/http_client~2erb.md) · No description in the code. · uses 0, used by 1
-- [folder `app/services/admin`](services/admin.md) · No description in the code. · uses 0, used by 1
+- [Ruby file `app/services/http_client.rb`](services/http_client~2erb.md) · No description yet. · uses 0, used by 1
+- [folder `app/services/admin`](services/admin.md) · No description yet. · uses 0, used by 1

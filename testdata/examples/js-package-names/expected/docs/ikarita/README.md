@@ -29,9 +29,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-12 of 12 parts have no description in the code.
+12 of 12 parts have no description.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [Node.js program `shop`](js-app/@root.md) · [`package.json`](../../package.json)
 - [library `packages/a`](js-app/packages-a.md) · [`packages/a/package.json`](../../packages/a/package.json)
@@ -63,10 +63,10 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [Node.js program `shop`](js-app/@root.md) · No description in the code. · uses 1, used by 0
-- [library `packages/x`](js-app/packages-x.md) · No description in the code. · uses 0, used by 0
-- [library `packages/y`](js-app/packages-y.md) · No description in the code. · uses 0, used by 0
+- [Node.js program `shop`](js-app/@root.md) · No description yet. · uses 1, used by 0
+- [library `packages/x`](js-app/packages-x.md) · No description yet. · uses 0, used by 0
+- [library `packages/y`](js-app/packages-y.md) · No description yet. · uses 0, used by 0
 
 ### Row 2
 
-- [library `packages/a`](js-app/packages-a.md) · No description in the code. · uses 0, used by 1
+- [library `packages/a`](js-app/packages-a.md) · No description yet. · uses 0, used by 1

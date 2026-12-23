@@ -56,6 +56,20 @@ function docText(text) {
   return blocks;
 }
 
+// The quiet line of a text of the description file (29a, "Old text"). The
+// form `human:` of the file is not for a reader. The commit is a link when
+// the places in the code are links.
+function writtenLine({ by, at, commit, codeChanged }, links) {
+  const words = [by && ` by ${by.replace(/^human:/, '').replace(/^(human)?$/, 'a person')}`, at && ` on ${at.slice(0, 10)}`].filter(Boolean);
+  if (commit) {
+    const short = commit.slice(0, 7);
+    words.push(`${words.length > 0 ? ',' : ''} for commit `, links.now && commit.length === 40
+      ? element('a', 'place link', short, { href: links.now.replace(/blob\/.*/, `commit/${commit}`), title: commit, target: '_blank', rel: 'noopener noreferrer' })
+      : element('span', null, short, { title: commit }));
+  }
+  return element('p', 'age', [words.length > 0 && ['Written', words, '.'], codeChanged && ' The code changed after this text.']);
+}
+
 // The age of a description (13b), or null.
 function ageWords(age) {
   if (!age) return null;

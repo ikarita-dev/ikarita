@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "folder app"
-description: "No description in the code."
+description: "No description yet."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description in the code.
+No description yet.
 
 ## Entry points and pages
 
@@ -60,14 +60,14 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [TypeScript file `app/layout.tsx`](app/layout~2etsx.md) · No description in the code. · uses 0, used by 0
-- [TypeScript file `app/page.tsx`](app/page~2etsx.md) · No description in the code. · uses 1, used by 0
-- [TypeScript file `app/sitemap.ts`](app/sitemap~2ets.md) · No description in the code. · uses 0, used by 0
-- [folder `app/(shop)`](app/~28shop~29.md) · No description in the code. · uses 0, used by 0
-- [folder `app/@modal`](app/~40modal.md) · No description in the code. · uses 0, used by 0
-- [folder `app/_lib`](app/_lib.md) · No description in the code. · uses 0, used by 0
+- [TypeScript file `app/layout.tsx`](app/layout~2etsx.md) · No description yet. · uses 0, used by 0
+- [TypeScript file `app/page.tsx`](app/page~2etsx.md) · No description yet. · uses 1, used by 0
+- [TypeScript file `app/sitemap.ts`](app/sitemap~2ets.md) · No description yet. · uses 0, used by 0
+- [folder `app/(shop)`](app/~28shop~29.md) · No description yet. · uses 0, used by 0
+- [folder `app/@modal`](app/~40modal.md) · No description yet. · uses 0, used by 0
+- [folder `app/_lib`](app/_lib.md) · No description yet. · uses 0, used by 0
 
 ### Row 2
 
-- [folder `app/api`](app/api.md) · No description in the code. · uses 1, used by 2
-- [folder `app/blog`](app/blog.md) · No description in the code. · uses 0, used by 0
+- [folder `app/api`](app/api.md) · No description yet. · uses 1, used by 2
+- [folder `app/blog`](app/blog.md) · No description yet. · uses 0, used by 0

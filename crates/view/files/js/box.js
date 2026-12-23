@@ -35,17 +35,16 @@ function levelText(part, ending, width, readers) {
     ]),
     wraps ? element('div', 'label wraps', labelLines(part.label, width - 22)) : element('div', 'label', part.label),
   ];
-  if (!isCode(part)) {
-    lines.push(element('div', 'summary', boxFacts(part, width, wraps ? 1 : 2, readers)));
-    return lines;
-  }
   if (part.description) {
     lines.push(element('div', 'summary', withCode(part.description.summary)));
+  } else if (!isCode(part)) {
+    lines.push(element('div', 'summary', boxFacts(part, width, wraps ? 1 : 2, readers)));
   } else if (hasFiles(part)) {
     lines.push(element('div', 'summary', boxFacts(part, width, 2, readers)));
   } else {
-    lines.push(element('div', 'summary none', 'no description in the code'));
+    lines.push(element('div', 'summary none', 'no description yet'));
   }
+  if (!isCode(part)) return lines;
   lines.push(markWord('stale-word'));
   lines.push(element('div', 'l4', [
     element('span', 'badges', badgeWords(part).map((word) => element('span', 'badge', word))),

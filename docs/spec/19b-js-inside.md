@@ -4,7 +4,7 @@ title: "ikarita spec — the TypeScript and JavaScript reader: the parts inside 
 description: "How the TypeScript and JavaScript reader makes the folder and file parts of an App, what it leaves out (tests, stories, configuration, scripts, build output, one-time helpers), and where a description comes from."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T09:20:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:53:30+09:00" }
 ---
 
 This file is the second of five files on the TypeScript and JavaScript
@@ -234,17 +234,14 @@ the App folder.
    describes that declaration (for example `// Reuse the connection pool
    across dev hot-reloads` above `const globalForDb = …`), however many
    lines it has. A section divider is never the file comment.
-6. **A custom template** (D353): when `ikarita.toml` has a custom
-   template and the file comment matches it, the description is only the
-   text at the place of `{description}`. The fixed text of the template
-   (for example `Summary: ` or ` * Team: web`) is not part of it. A file
-   comment that does not match the template is read by steps 1 to 5
-   ([23a](/spec/23a-description-templates.md), "Custom").
+6. A custom template (D353) is no longer a rule: `0.1.0-alpha.19` removed
+   it (D590). A file comment that such a template made is read by steps 1
+   to 5, so its fixed words are part of the text.
 
 **A run of `//` lines counts**, although it is not a doc comment of the
 language. Reason, from 2 663 real files: 1 046 start with a `//` or `/* */` text for
 the file, and only 39 with a `/** */` text for it. Without `//`, the
-map would say "no description in the code" under a file that has one. Go
+map would say "no description yet" under a file that has one. Go
 has the same rule.
 
 **A comment directly above a declaration, also in a component file**
@@ -254,11 +251,11 @@ starts with `// The frame of each page: head, font and colours.` and the
 next line is `interface Props {`. The comment describes `Props`, so the
 file gets no description. On a real Astro repository this was 1 file of
 36. To make it the file comment, put an empty line after it, or the tag
-`@file` (the template Doc comment writes it). The owner kept this rule on
+`@file`. The owner kept this rule on
 2026-12-19 and can come back to it in a later work on descriptions.
 
 The core cuts the first sentence, as for each reader. With no comment, the
-map says "no description in the code" (D52). The reader never makes a
+map says "no description yet" (D52). The reader never makes a
 text from a name.
 
 # Decisions covered

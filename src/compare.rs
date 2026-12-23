@@ -189,6 +189,7 @@ pub fn plan(
                 deletes.insert(file.path.clone());
             }
             Kind::Foreign => plan.foreign.push(file.path.clone()),
+            Kind::Descriptions => {}
         }
     }
     deletes.extend(disk.temporary.iter().cloned());
@@ -270,7 +271,7 @@ pub fn groups(
         let path = full(file);
         let group = match present.get(path.as_str()) {
             None => Some(Group::Missing),
-            Some(Kind::Foreign) => Some(Group::Foreign),
+            Some(Kind::Foreign | Kind::Descriptions) => Some(Group::Foreign),
             Some(_) if different.contains(&path) => Some(Group::Different),
             Some(_) => match fs::read(root.join(&path)) {
                 Ok(bytes) if bytes == file.bytes => None,
@@ -290,6 +291,7 @@ pub fn groups(
             continue;
         }
         let group = match kind {
+            Kind::Descriptions => continue,
             Kind::Foreign => Group::Foreign,
             Kind::Own | Kind::Temporary => Group::Extra,
         };

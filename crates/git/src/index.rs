@@ -121,103 +121,99 @@ impl Git {
         add: &[String],
         remove: &[String],
     ) -> Result<(), GitError> {
-        if add.is_empty() && remove.is_empty() {
+        self.add_with(top, index, add, &["add"])?;
+        self.add_with(
+            top,
+            index,
+            remove,
+            &["rm", "--cached", "-q", "--ignore-unmatch"],
+        )
+    }
+
+    /// `git <words>` with the paths in a temporary file, literal, on an
+    /// index; no call with no path.
+    pub(crate) fn add_with(
+        &self,
+        top: &Path,
+        index: Option<&Path>,
+        paths: &[String],
+        words: &[&str],
+    ) -> Result<(), GitError> {
+        if paths.is_empty() {
             return Ok(());
         }
+        let command = format!("git {}", words.first().unwrap_or(&""));
         let folder = self.temp_folder(top)?;
-        let more = Self::index_var(index);
-        for (paths, command, words) in [
-            (add, "git add", &["add"][..]),
-            (
-                remove,
-                "git rm",
-                &["rm", "--cached", "-q", "--ignore-unmatch"][..],
-            ),
-        ] {
-            if paths.is_empty() {
-                continue;
-            }
-            let list = folder.path().join("pathspec");
-            let mut bytes = Vec::new();
-            for path in paths {
-                bytes.extend_from_slice(path.as_bytes());
-                bytes.push(0);
-            }
-            fs::write(&list, &bytes).map_err(|error| write_error(&list, &error))?;
-            let from = format!("--pathspec-from-file={}", list.display());
-            let mut args = vec!["--literal-pathspecs"];
-            args.extend(words);
-            args.extend([from.as_str(), "--pathspec-file-nul"]);
-            succeeded(self.call_with(top, &args, command, &more, None)?, command)?;
+        let list = folder.path().join("pathspec");
+        let mut bytes = Vec::new();
+        for path in paths {
+            bytes.extend_from_slice(path.as_bytes());
+            bytes.push(0);
         }
+        fs::write(&list, &bytes).map_err(|error| write_error(&list, &error))?;
+        let from = format!("--pathspec-from-file={}", list.display());
+        let mut args = vec!["--literal-pathspecs"];
+        args.extend(words);
+        args.extend([from.as_str(), "--pathspec-file-nul"]);
+        let more = Self::index_var(index);
+        succeeded(self.call_with(top, &args, &command, &more, None)?, &command)?;
         Ok(())
     }
 
     /// The repair of the index after `git commit <paths>` (11a,
-    /// post-commit, step 1): when the path in the working folder is equal
-    /// to `HEAD` (a temporary index of `HEAD`: no difference with the
-    /// working folder, and no file of the real index that it does not
-    /// have, so a new page counts and an untracked file does not), and
-    /// the real index is not, `git reset -q HEAD -- <path>`.
+    /// post-commit, step 1; D547), for each path of the folder alone: a
+    /// path that differs between the real index and `HEAD`, and whose file
+    /// in the working folder is the file of `HEAD` (or is gone in both),
+    /// gets the entry of `HEAD`. So a staged file that the commit does not
+    /// have stays staged, and it does not stop the repair of the other
+    /// paths. A path that starts with `aside` (the description files, which
+    /// people stage too) counts only when the commit of `HEAD` changed it.
     /// True when it repaired the index.
     ///
     /// # Errors
     ///
     /// `Failed` when a call fails, `Write` for the temporary folder.
-    pub fn repair_index(&self, top: &Path, path: &str) -> Result<bool, GitError> {
+    pub fn repair_index(&self, top: &Path, path: &str, aside: &str) -> Result<bool, GitError> {
         let staged = ["diff", "--cached", "--quiet", "HEAD", "--", path];
         if self.yes_or_no(top, &staged, "git diff")? {
             return Ok(false);
         }
+        const DIFF: &str = "git diff";
+        let names = |index: Option<&Path>, words: &[&str]| -> Result<Vec<String>, GitError> {
+            // With this setting, a file that differs only by its times in
+            // the index is no difference.
+            let mut args = vec!["-c", "diff.autoRefreshIndex=true", "--literal-pathspecs"];
+            args.extend(words);
+            args.extend(["--name-only", "-z", "--no-renames"]);
+            args.extend(["--no-relative", "--no-ext-diff"]);
+            if words.contains(&"--cached") || words.contains(&"diff-tree") {
+                args.push("HEAD");
+            }
+            args.extend(["--", path]);
+            let more = Self::index_var(index);
+            let finished = succeeded(self.call_with(top, &args, DIFF, &more, None)?, DIFF)?;
+            Ok(nul_paths(&finished.stdout))
+        };
+        let staged = names(None, &["diff", "--cached"])?;
         let folder = self.temp_folder(top)?;
         let index = folder.path().join("index");
         let more = Self::index_var(Some(&index));
-        let read = ["read-tree", "HEAD"];
         succeeded(
-            self.call_with(top, &read, "git read-tree", &more, None)?,
+            self.call_with(top, &["read-tree", "HEAD"], "git read-tree", &more, None)?,
             "git read-tree",
         )?;
-        const DIFF: &str = "git diff";
-        let working = [
-            "--literal-pathspecs",
-            "diff",
-            "--quiet",
-            "--no-ext-diff",
-            "--",
-            path,
-        ];
-        let finished = self.call_with(top, &working, DIFF, &more, None)?;
-        match finished.code {
-            Some(0) => {}
-            Some(1) => return Ok(false),
-            _ => return Err(failed(DIFF, &finished.stderr)),
-        }
-        const OTHERS: &str = "git ls-files";
-        let others = [
-            "--literal-pathspecs",
-            "ls-files",
-            "-z",
-            "--others",
-            "--exclude-standard",
-            "--",
-            path,
-        ];
-        let finished = succeeded(self.call_with(top, &others, OTHERS, &more, None)?, OTHERS)?;
-        // Only a path of the real index counts: a file that is in neither
-        // `HEAD` nor the real index is untracked, and changes nothing.
-        let real = self.index_paths(top, None, path)?;
-        if nul_paths(&finished.stdout)
-            .iter()
-            .any(|other| real.binary_search(other).is_ok())
-        {
-            return Ok(false);
-        }
-        const COMMAND: &str = "git reset";
-        succeeded(
-            self.call(top, &["reset", "-q", "HEAD", "--", path], COMMAND)?,
-            COMMAND,
-        )?;
-        Ok(true)
+        let edited = names(Some(&index), &["diff"])?;
+        let head = self.index_paths(top, Some(&index), path)?;
+        let of_commit = names(None, &["diff-tree", "-r", "--root", "--no-commit-id"])?;
+        let has = |list: &[String], path: &String| list.binary_search(path).is_ok();
+        let stale: Vec<String> = staged
+            .into_iter()
+            .filter(|path| !has(&edited, path))
+            .filter(|path| has(&head, path) || fs::symlink_metadata(top.join(path)).is_err())
+            .filter(|path| !path.starts_with(aside) || has(&of_commit, path))
+            .collect();
+        self.add_with(top, None, &stale, &["reset", "-q", "HEAD"])?;
+        Ok(!stale.is_empty())
     }
 }
 

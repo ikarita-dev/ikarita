@@ -23,13 +23,13 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 5 relations of parts inside · [`src/cli.rs:12`](../../../../src/cli.rs#L12)
-- [crate `ikarita-share`](../ikarita-share.md) · approximate · 1 relation of a part inside · [`src/cli/args.rs:13`](../../../../src/cli/args.rs#L13)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 6 relations of parts inside · [`src/cli.rs:12`](../../../../src/cli.rs#L12)
+- [crate `ikarita-share`](../ikarita-share.md) · approximate · 1 relation of a part inside · [`src/cli/args.rs:14`](../../../../src/cli/args.rs#L14)
 - [module `ikarita::commands`](commands.md) · approximate · `use` line, and 9 relations of parts inside · [`src/cli.rs:17`](../../../../src/cli.rs#L17)
-- [module `ikarita::errors`](errors.md) · approximate · `use` line, and 2 relations of parts inside · [`src/cli.rs:18`](../../../../src/cli.rs#L18)
+- [module `ikarita::errors`](errors.md) · approximate · `use` line, and 3 relations of parts inside · [`src/cli.rs:18`](../../../../src/cli.rs#L18)
 - [module `ikarita::hook`](hook.md) · approximate · `use` line · [`src/cli.rs:19`](../../../../src/cli.rs#L19)
 - [module `ikarita::merge_driver`](merge_driver.md) · approximate · `use` line · [`src/cli.rs:20`](../../../../src/cli.rs#L20)
-- [module `ikarita::messages`](messages.md) · approximate · 1 relation of a part inside · [`src/cli/args.rs:9`](../../../../src/cli/args.rs#L9)
+- [module `ikarita::messages`](messages.md) · approximate · 2 relations of parts inside · [`src/cli/args.rs:9`](../../../../src/cli/args.rs#L9)
 - [module `ikarita::output`](output.md) · approximate · `use` line, path in the code · [`src/cli.rs:21`](../../../../src/cli.rs#L21)
 
 Indirect: 30 more parts, through the parts above.
@@ -37,9 +37,9 @@ Indirect: 30 more parts, through the parts above.
 ## Used by
 
 - [binary `src/main.rs`](binary-ikarita.md) · approximate · path in the code · [`src/main.rs:32`](../../../../src/main.rs#L32)
-- [module `ikarita::commands`](commands.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:294`](../../../../src/commands/map.rs#L294)
+- [module `ikarita::commands`](commands.md) · approximate · 2 relations of parts inside · [`src/commands/describe.rs:10`](../../../../src/commands/describe.rs#L10)
 
-Indirect: 11 more parts, through the parts above.
+Indirect: 14 more parts, through the parts above.
 
 ## Neighbours
 
@@ -47,7 +47,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 3 parts inside, 5 related parts outside and 11 relations.
+This part has 3 parts inside, 5 related parts outside and 12 relations.
 
 ```mermaid
 flowchart TB
@@ -71,6 +71,7 @@ flowchart TB
   crate__ikarita__cli__help -.-> crate__ikarita__cli__listing
   crate__ikarita__cli__listing -.-> crate__ikarita_model
   crate__ikarita__cli__listing -.-> crate__ikarita__cli__args
+  crate__ikarita__commands -.-> crate__ikarita__cli__args
   crate__ikarita__commands -.-> crate__ikarita__cli__listing
   classDef outside stroke-dasharray:4 3
 ```
@@ -83,5 +84,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [module `ikarita::cli::args`](cli/args.md) · The arguments of the tool (10a, "Options and usage errors", "Help and version"), with its own code, because the help texts and the usage errors are exact (16d). · uses 5, used by 2
+- [module `ikarita::cli::args`](cli/args.md) · The arguments of the tool (10a, "Options and usage errors", "Help and version"), with its own code, because the help texts and the usage errors are exact (16d). · uses 5, used by 3
 - [module `ikarita::cli::listing`](cli/listing.md) · The commands of this version of the tool, in one place (10a, "Help and version"): the help of the tool lists them, the message of an unknown command names them, and the parse of the arguments knows them. · uses 2, used by 3

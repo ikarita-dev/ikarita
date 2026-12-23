@@ -24,6 +24,9 @@ pub(crate) struct Masked {
     /// The HTML comment that is the first thing in the file, as a file
     /// comment.
     pub html_doc: Option<FileDoc>,
+    /// The content of each script block that is read, in the order of the
+    /// file.
+    pub blocks: Vec<std::ops::Range<usize>>,
 }
 
 impl Masked {
@@ -79,10 +82,12 @@ pub(crate) fn mask(flavor: Flavor, text: &str) -> Masked {
     let mut grammars: Vec<Grammar> = Vec::new();
     let mut unread = None;
     let mut open = false;
+    let mut blocks = Vec::new();
     for block in &found.blocks {
         match grammar_of(flavor, block) {
             Some(grammar) => {
                 grammars.push(grammar);
+                blocks.push(block.content.clone());
                 bytes[block.content.clone()]
                     .copy_from_slice(&text.as_bytes()[block.content.clone()]);
                 open |= block.open;
@@ -110,6 +115,7 @@ pub(crate) fn mask(flavor: Flavor, text: &str) -> Masked {
             .map(|(src, at)| (src, line_at(text, at)))
             .collect(),
         html_doc: html_doc(text),
+        blocks,
     }
 }
 
@@ -139,42 +145,4 @@ fn html_doc(text: &str) -> Option<FileDoc> {
         })
         .collect();
     text_of(lines)
-}
-
-/// Where the description of a component file goes (25a, "The template
-/// view"; D382): for the preview of the template view and the line of
-/// the hook.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Top {
-    /// At the top of the first script block that the map reads (Astro:
-    /// the `---` block): after the line of its start tag, from 1.
-    Block { line: u32 },
-    /// A Vue or Svelte file with no script block: an HTML comment on the
-    /// first line.
-    Html,
-    /// An Astro file with no `---` block: the `---` lines, with the
-    /// comment between them, at the top.
-    Fence,
-}
-
-/// The top of a component file, or `None` for a file that is no
-/// component.
-#[must_use]
-pub fn top_of(path: &str, text: &str) -> Option<Top> {
-    let flavor = Flavor::of(path)?;
-    let found = scan(flavor, text);
-    let first = found
-        .blocks
-        .iter()
-        .find(|block| grammar_of(flavor, block).is_some());
-    // The line of the `>` of the tag, or of the first `---`.
-    let line = |block: &Block| line_at(text, block.content.start.saturating_sub(1));
-    Some(match (flavor, first) {
-        (Flavor::Astro, Some(block)) if text[block.tag..].starts_with("---") => {
-            Top::Block { line: line(block) }
-        }
-        (Flavor::Astro, _) => Top::Fence,
-        (_, Some(block)) => Top::Block { line: line(block) },
-        (_, None) => Top::Html,
-    })
 }

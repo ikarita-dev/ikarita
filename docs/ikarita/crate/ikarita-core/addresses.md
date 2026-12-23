@@ -39,7 +39,7 @@ Indirect: 5 more parts, through the parts above.
 - [module `ikarita-core::run`](run.md) · approximate · path in the code · [`crates/core/src/run.rs:105`](../../../../crates/core/src/run.rs#L105)
 - [module `ikarita-core::services`](services.md) · approximate · path in the code · [`crates/core/src/services.rs:87`](../../../../crates/core/src/services.rs#L87)
 
-Indirect: 11 more parts, through the parts above.
+Indirect: 12 more parts, through the parts above.
 
 ## Neighbours
 

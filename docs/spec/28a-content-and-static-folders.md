@@ -128,7 +128,7 @@ A folder has no doc comment, so it has no description (D52). Its facts
 take the place of the description. A data part already works this way.
 A static folder is the first part of the role `inside` that does: so
 `ikarita check`, the count "N of M parts have no description", the
-template of descriptions (23a) and the box "no description in the code"
+template of descriptions (23a) and the box "no description yet"
 must leave it out. **A folder part counts in neither number of "N of M
 parts have no description"** (the owner, 2026-12-23): not in N, and not
 in M. A content folder is a data part, so it is already out of both. **One rule decides it, in the model:** a code part

@@ -15,12 +15,11 @@ use crate::history::time::utc_time;
 use crate::history::{Compared, DescriptionAge};
 use crate::levels_json::LevelData;
 use crate::places_json::SnapshotPlaces;
-use crate::snapshot_map::MapData;
+use crate::snapshot_map::{MapData, People};
 
-/// The version of the snapshot document (14a): 8 since the content folders
-/// and the static folders, with the changed files of a folder part (28a,
-/// D507, D543).
-pub const SNAPSHOT: u32 = 8;
+/// The version of the snapshot document (14a): 9 since the description
+/// files, with the text, the writer and the date of an entry (29a, D548).
+pub const SNAPSHOT: u32 = 9;
 
 /// The mode of a page (12a, "The three modes").
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -135,20 +134,16 @@ pub struct Header<'a> {
     pub compared: Compared,
     pub ages: &'a [DescriptionAge],
     pub code_links: CodeLinks,
-    pub descriptions: Descriptions,
+    /// Only for the page of the local server (29c).
+    pub description_files: Option<DescriptionFiles>,
     /// True when the local server serves the page (23b, D347).
     pub served: bool,
 }
 
-/// `{ template, custom, proposed }` (23a): the description template of
-/// `<name>.toml` (`null` before a template), the text of a custom
-/// template, and the proposed part of the template view (D351).
-#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize)]
-pub struct Descriptions {
-    pub template: Option<crate::settings::Template>,
-    pub custom: Option<String>,
-    pub proposed: Option<StableName>,
-}
+/// The path and the revision of each description file, and whether git
+/// ignores it, by the stable name of its App; the empty name is the file of
+/// the parts with no App (29c). Only a page of the local server has it.
+pub type DescriptionFiles = std::collections::BTreeMap<String, (String, String, bool)>;
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -168,7 +163,7 @@ struct Snapshot<'a> {
     levels: Vec<SnapshotLevel<'a>>,
     ages: &'a [DescriptionAge],
     code_links: &'a CodeLinks,
-    descriptions: &'a Descriptions,
+    description_files: &'a Option<DescriptionFiles>,
     served: bool,
 }
 
@@ -239,6 +234,12 @@ struct SnapshotLevel<'a> {
 /// end.
 #[must_use]
 pub fn snapshot_json(header: &Header, now: &Map, views: &Views) -> String {
+    // A share and a page in a file leave the computer (D596).
+    let people = if header.mode == Mode::Local {
+        People::Shown
+    } else {
+        People::Hidden
+    };
     let document = Snapshot {
         snapshot: SNAPSHOT,
         made: utc_time(header.made),
@@ -254,9 +255,12 @@ pub fn snapshot_json(header: &Header, now: &Map, views: &Views) -> String {
             .iter()
             .map(|folder| FolderData::of(folder, now))
             .collect(),
-        now: MapData::of(now),
+        now: MapData::of(now, people),
         compared: &header.compared,
-        change: views.change.as_ref().map(ChangeData::snapshot),
+        change: views
+            .change
+            .as_ref()
+            .map(|change| ChangeData::snapshot(change, people)),
         levels: views
             .levels
             .iter()
@@ -269,7 +273,7 @@ pub fn snapshot_json(header: &Header, now: &Map, views: &Views) -> String {
             .collect(),
         ages: header.ages,
         code_links: &header.code_links,
-        descriptions: &header.descriptions,
+        description_files: &header.description_files,
         served: header.served,
     };
     // Only strings, numbers, booleans, lists and objects with fixed keys:

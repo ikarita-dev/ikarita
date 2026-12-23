@@ -17,7 +17,7 @@ x-ikarita-format: "1"
 
 `reach ›`
 
-- [module `reach::ai`](../crate/reach/ai.md): No description in the code. Address `api.openai.com`.
+- [module `reach::ai`](../crate/reach/ai.md): No description yet. Address `api.openai.com`.
 
 ## What it does
 

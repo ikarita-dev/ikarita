@@ -30,9 +30,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-10 of 12 parts have no description in the code.
+10 of 12 parts have no description.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [Nuxt app `people`](js-app/@root.md) · [`package.json`](../../package.json)
 - [Vue component `components/UserCard.vue`](js-app/@root/components/+u+ser+c+ard~2evue.md) · [`components/UserCard.vue`](../../components/UserCard.vue)
@@ -58,4 +58,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [Nuxt app `people`](js-app/@root.md) · website · No description in the code. · uses 0, used by 0
+- [Nuxt app `people`](js-app/@root.md) · website · No description yet. · uses 0, used by 0

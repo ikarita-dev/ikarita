@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "crate:lonely",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "The code that no Worker uses.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The code that no Worker uses.",
           "place": {
@@ -53,6 +54,7 @@
       ],
       "description": {
         "summary": "The code that only Worker A uses.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The code that only Worker A uses.",
           "place": {
@@ -92,6 +94,7 @@
       ],
       "description": {
         "summary": "The code that both Workers use.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The code that both Workers use.",
           "place": {
@@ -131,6 +134,7 @@
       ],
       "description": {
         "summary": "The Worker A.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The Worker A.",
           "place": {
@@ -171,6 +175,7 @@
       ],
       "description": {
         "summary": "The Worker B.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The Worker B.",
           "place": {

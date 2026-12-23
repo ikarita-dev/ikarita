@@ -8,7 +8,7 @@ use crate::harness::TestRepo;
 
 #[test]
 fn a_crate_counts_when_its_manifest_or_its_root_file_changes() {
-    let fresh = Fresh::with_template();
+    let fresh = Fresh::with_required();
     let lib = fresh.repo.read("src/lib.rs");
     fresh.repo.write(
         "src/lib.rs",
@@ -20,9 +20,8 @@ fn a_crate_counts_when_its_manifest_or_its_root_file_changes() {
     fresh.commit("no description");
     let ran = check(&fresh.repo, "HEAD~1", &[]);
     assert!(
-        ran.stdout.contains(
-            "error: no description: src/lib.rs. Write a //! comment at the top of the file, or a description in its Cargo.toml."
-        ),
+        ran.stdout
+            .contains("error: no description: src/lib.rs. Run: ikarita describe "),
         "{}",
         ran.stdout
     );
@@ -45,10 +44,10 @@ fn a_crate_counts_when_its_manifest_or_its_root_file_changes() {
     );
 }
 
-/// The example with the template `doc`, committed with its map.
+/// The example with `required = true`, committed with its map.
 fn mapped(example: &str) -> TestRepo {
     let repo = TestRepo::with_example(example);
-    repo.write("ikarita.toml", "[descriptions]\ntemplate = \"doc\"\n");
+    repo.write("ikarita.toml", "[descriptions]\nrequired = true\n");
     assert_eq!(repo.run(&["map"]).code, Some(0));
     repo.commit_all();
     repo
@@ -75,9 +74,8 @@ fn the_parts_of_a_javascript_app() {
     let ran = check(&repo, "HEAD~1", &[]);
     assert_eq!(ran.code, Some(1));
     assert!(
-        ran.stdout.contains(
-            "error: no description: src/main.tsx. Write it at the top of the file, as ikarita.toml says."
-        ),
+        ran.stdout
+            .contains("error: no description: src/main.tsx. Run: ikarita describe "),
         "{}",
         ran.stdout
     );
@@ -87,9 +85,8 @@ fn the_parts_of_a_javascript_app() {
     commit_mapped(&repo);
     let ran = check(&repo, "HEAD~1", &[]);
     assert!(
-        ran.stdout.contains(
-            "error: no description: package.json. Write a \"description\" in the package.json, or write it at the top of its entry file, as ikarita.toml says."
-        ),
+        ran.stdout
+            .contains("error: no description: package.json. Run: ikarita describe "),
         "{}",
         ran.stdout
     );
@@ -106,7 +103,8 @@ fn the_parts_of_a_go_module() {
     let ran = check(&repo, "HEAD~1", &[]);
     assert_eq!(ran.code, Some(1), "{ran:?}");
     assert!(
-        ran.stdout.contains("error: no description: store/shelf.go. Write a comment that starts with \"// Package <name>\""),
+        ran.stdout
+            .contains("error: no description: store/shelf.go. Run: ikarita describe "),
         "{}",
         ran.stdout
     );
@@ -123,20 +121,20 @@ fn the_parts_of_a_go_module() {
     let ran = check(&repo, "HEAD~1", &[]);
     assert!(
         ran.stdout
-            .contains("error: no description: go.mod. Write the package comment"),
+            .contains("error: no description: go.mod. Run: ikarita describe "),
         "{}",
         ran.stdout
     );
     assert!(
         ran.stdout
-            .contains("error: no description: inventory.go. Write a comment"),
+            .contains("error: no description: inventory.go. Run: ikarita describe "),
         "{}",
         ran.stdout
     );
 }
 
 #[test]
-fn a_component_file_names_its_script_block_or_an_html_comment() {
+fn a_component_file_counts_as_each_other_file() {
     let repo = mapped("js-vue-vite");
     for path in [
         "src/views/Home.vue",
@@ -150,9 +148,9 @@ fn a_component_file_names_its_script_block_or_an_html_comment() {
     let ran = check(&repo, "HEAD~1", &[]);
     assert_eq!(ran.code, Some(1));
     for line in [
-        "error: no description: src/views/Home.vue. Write it at the top of its first <script> block, as ikarita.toml says.",
-        "error: no description: src/components/TopBar.vue. Write it in an HTML comment on the first line of the file.",
-        "error: no description: src/components/Legacy.vue. Write it in an HTML comment on the first line of the file.",
+        "error: no description: src/views/Home.vue. Run: ikarita describe ",
+        "error: no description: src/components/TopBar.vue. Run: ikarita describe ",
+        "error: no description: src/components/Legacy.vue. Run: ikarita describe ",
     ] {
         assert!(ran.stdout.contains(line), "{line}\n{}", ran.stdout);
     }
@@ -162,9 +160,8 @@ fn a_component_file_names_its_script_block_or_an_html_comment() {
     commit_mapped(&astro);
     let ran = check(&astro, "HEAD~1", &[]);
     assert!(
-        ran.stdout.contains(
-            "error: no description: src/pages/index.astro. Write it at the top of its --- block, as ikarita.toml says."
-        ),
+        ran.stdout
+            .contains("error: no description: src/pages/index.astro. Run: ikarita describe "),
         "{}",
         ran.stdout
     );

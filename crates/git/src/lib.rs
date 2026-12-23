@@ -13,6 +13,7 @@
 
 mod blob;
 mod changes;
+mod commit;
 mod environment;
 mod export;
 mod gitlinks;
@@ -20,6 +21,7 @@ mod history;
 mod hooks;
 mod ignore;
 mod index;
+mod renames;
 mod replace;
 mod temp;
 mod version;
@@ -34,6 +36,7 @@ use ikarita_exec::{Call, CallError, Finished, find_program};
 
 pub use blob::IndexBlob;
 pub use changes::Side;
+pub use commit::{CommitError, Committed};
 pub use export::{Export, Source};
 pub use history::{Lines, StatusEntry};
 pub use replace::{ReplaceError, Replaced};
@@ -323,5 +326,7 @@ mod gitlinks_tests;
 mod history_tests;
 #[cfg(test)]
 mod paths_tests;
+#[cfg(test)]
+mod repair_tests;
 #[cfg(test)]
 mod tests;

@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "crate:shop-core",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "The core types of the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The core types of the shop.",
           "place": {
@@ -51,6 +52,7 @@
       ],
       "description": {
         "summary": "The tasks of a release.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The tasks of a release.",
           "place": {
@@ -88,6 +90,7 @@
       ],
       "description": {
         "summary": "The tasks of the shop repository.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The tasks of the shop repository.",
           "place": {
@@ -123,6 +126,7 @@
       "outputs": [],
       "description": {
         "summary": "The arguments of a release.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The arguments of a release.",
           "place": {
@@ -157,6 +161,7 @@
       "outputs": [],
       "description": {
         "summary": "Checks the style of the code.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Checks the style of the code.",
           "place": {

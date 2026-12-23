@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 `. › app › models ›`
 
-- [Ruby file `app/models/application_record.rb`](../ruby-app/@root/app/models/application_record~2erb.md): No description in the code. Package `activerecord`.
+- [Ruby file `app/models/application_record.rb`](../ruby-app/@root/app/models/application_record~2erb.md): No description yet. Package `activerecord`.
 
 ## What it does
 

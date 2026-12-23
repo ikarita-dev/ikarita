@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "go-module:.",
@@ -12,6 +12,7 @@
       "outputs": [],
       "description": {
         "summary": "Package scanner reads the tokens of a text.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package scanner reads the tokens of a text.",
           "place": {
@@ -48,6 +49,7 @@
       ],
       "description": {
         "summary": "Package scanner reads the tokens of a text.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package scanner reads the tokens of a text.",
           "place": {
@@ -84,6 +86,7 @@
       ],
       "description": {
         "summary": "Package afterimports reads the tokens after the imports.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package afterimports reads the tokens after the imports.",
           "place": {
@@ -196,6 +199,7 @@
       ],
       "description": {
         "summary": "Package tokens has the tokens.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package tokens has the tokens.",
           "place": {

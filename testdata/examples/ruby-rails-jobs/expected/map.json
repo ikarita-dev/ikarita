@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "js-file:app/javascript/application.js",
@@ -12,6 +12,7 @@
       "outputs": [],
       "description": {
         "summary": "The entry of the browser code.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The entry of the browser code.",
           "place": {
@@ -46,6 +47,7 @@
       "outputs": [],
       "description": {
         "summary": "The Stimulus application.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The Stimulus application.",
           "place": {
@@ -80,6 +82,7 @@
       "outputs": [],
       "description": {
         "summary": "Registers the Stimulus controllers.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Registers the Stimulus controllers.",
           "place": {
@@ -158,6 +161,7 @@
       "outputs": [],
       "description": {
         "summary": "Registers the Stimulus controllers.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Registers the Stimulus controllers.",
           "place": {
@@ -272,6 +276,7 @@
       ],
       "description": {
         "summary": "The app that waters the plants of a greenhouse.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The app that waters the plants of a greenhouse.",
           "place": {
@@ -318,6 +323,7 @@
       "outputs": [],
       "description": {
         "summary": "Takes the readings of the sensors.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Takes the readings of the sensors.",
           "place": {
@@ -390,6 +396,7 @@
       "outputs": [],
       "description": {
         "summary": "Shows the plants of the greenhouse.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Shows the plants of the greenhouse.",
           "place": {
@@ -471,6 +478,7 @@
       "outputs": [],
       "description": {
         "summary": "Waters each plant that the forecast says is dry.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Waters each plant that the forecast says is dry.",
           "place": {
@@ -533,6 +541,7 @@
       "outputs": [],
       "description": {
         "summary": "A plant of the greenhouse, with its last reading.",
+        "descriptionFile": null,
         "docComment": {
           "text": "A plant of the greenhouse, with its last reading.",
           "place": {
@@ -572,6 +581,7 @@
       "outputs": [],
       "description": {
         "summary": "Asks an AI model how to care for a plant.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Asks an AI model how to care for a plant.",
           "place": {
@@ -606,6 +616,7 @@
       "outputs": [],
       "description": {
         "summary": "Lists the sensors of the hub.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Lists the sensors of the hub.",
           "place": {
@@ -640,6 +651,7 @@
       "outputs": [],
       "description": {
         "summary": "Reads the forecast of the next day.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads the forecast of the next day.",
           "place": {

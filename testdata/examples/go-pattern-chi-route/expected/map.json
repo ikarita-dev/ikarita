@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "go-module:.",
@@ -37,6 +37,7 @@
       ],
       "description": {
         "summary": "Package admin is the router of the staff.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package admin is the router of the staff.",
           "place": {
@@ -202,6 +203,7 @@
       ],
       "description": {
         "summary": "Package api is the router of the web shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package api is the router of the web shop.",
           "place": {

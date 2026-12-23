@@ -56,7 +56,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [Go package `.`](@root/@root.md) · library · Package catalog keeps the list of products of the shop. · uses 0, used by 0
-- [Go package `empty`](@root/empty.md) · library · No description in the code. · uses 0, used by 0
+- [Go package `empty`](@root/empty.md) · library · No description yet. · uses 0, used by 0
 - [Go package `labels`](@root/labels.md) · library · Package labels prints the labels of the shelves. · uses 0, used by 0
 - [Go package `prices`](@root/prices.md) · library · Package prices computes the price of each product with its tax. · uses 0, used by 0
 - [Go package `stock`](@root/stock.md) · library · Package stock counts the products in the store room. · uses 0, used by 0

@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "content-folder:content",
@@ -53,6 +53,7 @@
       ],
       "description": {
         "summary": "The website of the school.",
+        "descriptionFile": null,
         "docComment": null,
         "manifestDescription": {
           "text": "The website of the school.",
@@ -89,6 +90,7 @@
       "outputs": [],
       "description": {
         "summary": "Finds a lesson by a word.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Finds a lesson by a word.",
           "place": {
@@ -133,6 +135,7 @@
       "outputs": [],
       "description": {
         "summary": "One lesson.",
+        "descriptionFile": null,
         "docComment": {
           "text": "One lesson.",
           "place": {
@@ -176,6 +179,7 @@
       "outputs": [],
       "description": {
         "summary": "The list of the lessons.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The list of the lessons.",
           "place": {
@@ -219,6 +223,7 @@
       "outputs": [],
       "description": {
         "summary": "The home page.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The home page.",
           "place": {
@@ -262,6 +267,7 @@
       "outputs": [],
       "description": {
         "summary": "Reads the lessons and the glossary from the content folder.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads the lessons and the glossary from the content folder.",
           "place": {

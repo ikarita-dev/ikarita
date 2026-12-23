@@ -28,9 +28,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-8 of 16 parts have no description in the code.
+8 of 16 parts have no description.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [folder `app-host/app`](ruby-app/app~2dhost/app.md) · [`app-host/app/controllers/sessions_controller.rb`](../../app-host/app/controllers/sessions_controller.rb)
 - [Rails controllers `app-host/app/controllers`](ruby-app/app~2dhost/app/controllers.md) · [`app-host/app/controllers/sessions_controller.rb`](../../app-host/app/controllers/sessions_controller.rb)

@@ -60,6 +60,7 @@ None.
 
 ## Used by
 
+- [module `ikarita-reader-rust::comments`](comments.md) · approximate · `use` line · [`crates/reader-rust/src/comments.rs:10`](../../../../crates/reader-rust/src/comments.rs#L10)
 - [module `ikarita-reader-rust::scan`](scan.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/scan.rs:14`](../../../../crates/reader-rust/src/scan.rs#L14)
 - [module `ikarita-reader-rust::source`](source.md) · approximate · 1 relation of a part inside · [`crates/reader-rust/src/source/parse.rs:14`](../../../../crates/reader-rust/src/source/parse.rs#L14)
 
@@ -69,9 +70,11 @@ Indirect: 13 more parts, through the parts above.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_reader_rust__comments["module comments"]
   crate__ikarita_reader_rust__guard["module guard"]:::this
   crate__ikarita_reader_rust__scan["module scan"]
   crate__ikarita_reader_rust__source["module source"]
+  crate__ikarita_reader_rust__comments -.-> crate__ikarita_reader_rust__guard
   crate__ikarita_reader_rust__scan -.-> crate__ikarita_reader_rust__guard
   crate__ikarita_reader_rust__source -.-> crate__ikarita_reader_rust__guard
   classDef this stroke-width:3px

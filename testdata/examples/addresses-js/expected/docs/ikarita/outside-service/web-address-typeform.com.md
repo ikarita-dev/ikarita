@@ -17,7 +17,7 @@ x-ikarita-format: "1"
 
 `app › src ›`
 
-- [TypeScript file `app/src/client.ts`](../js-app/app/src/client~2ets.md): No description in the code. Address `api.typeform.com`.
+- [TypeScript file `app/src/client.ts`](../js-app/app/src/client~2ets.md): No description yet. Address `api.typeform.com`.
 
 ## What it does
 

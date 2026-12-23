@@ -172,6 +172,18 @@ pub fn resolve_conflicts(
         return Ok(false);
     }
     add_map(repository, None, files)?;
+    // A description file with a conflict stopped the map before this, so
+    // here a person resolved each one.
+    let git = repository.git();
+    let descriptions: Vec<String> = git
+        .index_paths(&repository.root, None, &crate::description_file::folder())
+        .map_err(|error| of_git(&error))?
+        .into_iter()
+        .filter(|path| git.has_unmerged(&repository.root, path).unwrap_or(false))
+        .filter(|path| repository.root.join(path).is_file())
+        .collect();
+    git.add_paths(&repository.root, None, &descriptions, &[])
+        .map_err(|error| of_git(&error))?;
     output.note(conflicts_resolved());
     Ok(true)
 }

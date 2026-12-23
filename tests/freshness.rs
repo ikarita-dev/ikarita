@@ -18,12 +18,16 @@ mod freshness {
     pub mod agents;
     pub mod check_hooks;
     pub mod check_limits;
+    pub mod comments;
+    pub mod describe;
+    pub mod description_file;
     pub mod descriptions;
     pub mod descriptions_kinds;
     pub mod events;
     pub mod facts;
     pub mod hook_command;
     pub mod identity;
+    pub mod ignored;
     pub mod index;
     pub mod install;
     pub mod job_upgrade;
@@ -32,6 +36,7 @@ mod freshness {
     pub mod merge_setting;
     pub mod merges;
     pub mod old_tool;
+    pub mod page;
     pub mod picks;
     pub mod real_managers;
     pub mod review;
@@ -40,5 +45,4 @@ mod freshness {
     pub mod signed;
     pub mod source_build;
     pub mod support;
-    pub mod template_state;
 }

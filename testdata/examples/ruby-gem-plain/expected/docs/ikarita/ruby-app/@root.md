@@ -56,8 +56,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [folder `exe`](@root/exe.md) · No description in the code. · uses 1, used by 0
+- [folder `exe`](@root/exe.md) · No description yet. · uses 1, used by 0
 
 ### Row 2
 
-- [folder `lib`](@root/lib.md) · No description in the code. · uses 0, used by 1
+- [folder `lib`](@root/lib.md) · No description yet. · uses 0, used by 1

@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "go-module:.",
@@ -12,6 +12,7 @@
       "outputs": [],
       "description": {
         "summary": "Package sensors reads the sensors of the house.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package sensors reads the sensors of the house.",
           "place": {
@@ -48,6 +49,7 @@
       ],
       "description": {
         "summary": "Package sensors reads the sensors of the house.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package sensors reads the sensors of the house.",
           "place": {
@@ -88,6 +90,7 @@
       ],
       "description": {
         "summary": "Package clib wraps a C library.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package clib wraps a C library.",
           "place": {
@@ -124,6 +127,7 @@
       ],
       "description": {
         "summary": "Package mac reads the sensors of a Mac.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package mac reads the sensors of a Mac.",
           "place": {
@@ -160,6 +164,7 @@
       ],
       "description": {
         "summary": "Package units has the units of the sensors.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package units has the units of the sensors.",
           "place": {
@@ -196,6 +201,7 @@
       ],
       "description": {
         "summary": "Package probe reads a probe with C code.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package probe reads a probe with C code.",
           "place": {

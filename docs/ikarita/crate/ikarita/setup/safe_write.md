@@ -30,8 +30,8 @@ None.
 ## Used by
 
 - [module `ikarita::agents`](../agents.md) · approximate · `use` line · [`src/agents.rs:26`](../../../../../src/agents.rs#L26)
+- [module `ikarita::description_file`](../description_file.md) · approximate · `use` line · [`src/description_file.rs:23`](../../../../../src/description_file.rs#L23)
 - [module `ikarita::hook`](../hook.md) · approximate · 1 relation of a part inside · [`src/hook/events.rs:25`](../../../../../src/hook/events.rs#L25)
-- [module `ikarita::settings`](../settings.md) · approximate · `use` line · [`src/settings.rs:24`](../../../../../src/settings.rs#L24)
 - [module `ikarita::setup::ci_job`](ci_job.md) · approximate · `use` line · [`src/setup/ci_job.rs:14`](../../../../../src/setup/ci_job.rs#L14)
 - [module `ikarita::setup::install`](install.md) · approximate · `use` line · [`src/setup/install.rs:19`](../../../../../src/setup/install.rs#L19)
 
@@ -43,14 +43,14 @@ Indirect: 8 more parts, through the parts above.
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita__agents["module agents"]:::outside
+  crate__ikarita__description_Ufile["module description_file"]:::outside
   crate__ikarita__hook["module hook"]:::outside
-  crate__ikarita__settings["module settings"]:::outside
   crate__ikarita__setup__ci_Ujob["module ci_job"]
   crate__ikarita__setup__install["module install"]
   crate__ikarita__setup__safe_Uwrite["module safe_write"]:::this
   crate__ikarita__agents -.-> crate__ikarita__setup__safe_Uwrite
+  crate__ikarita__description_Ufile -.-> crate__ikarita__setup__safe_Uwrite
   crate__ikarita__hook -.-> crate__ikarita__setup__safe_Uwrite
-  crate__ikarita__settings -.-> crate__ikarita__setup__safe_Uwrite
   crate__ikarita__setup__ci_Ujob -.-> crate__ikarita__setup__safe_Uwrite
   crate__ikarita__setup__install -.-> crate__ikarita__setup__safe_Uwrite
   crate__ikarita__setup__safe_Uwrite -.-> crate__ikarita_model

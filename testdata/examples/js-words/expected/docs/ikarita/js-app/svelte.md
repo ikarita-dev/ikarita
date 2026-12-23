@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "Svelte app svelte"
-description: "No description in the code."
+description: "No description yet."
 x-ikarita-format: "1"
 ---
 
@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description in the code.
+No description yet.
 
 Not on the map: 1 configuration file.
 
@@ -51,4 +51,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [folder `svelte/src`](svelte/src.md) · No description in the code. · uses 0, used by 0
+- [folder `svelte/src`](svelte/src.md) · No description yet. · uses 0, used by 0

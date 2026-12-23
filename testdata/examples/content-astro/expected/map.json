@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "content-folder:src/data",
@@ -83,6 +83,7 @@
       ],
       "description": {
         "summary": "A website about a garden.",
+        "descriptionFile": null,
         "docComment": null,
         "manifestDescription": {
           "text": "A website about a garden.",
@@ -119,6 +120,7 @@
       "outputs": [],
       "description": {
         "summary": "The collections of the website.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The collections of the website.",
           "place": {
@@ -153,6 +155,7 @@
       "outputs": [],
       "description": {
         "summary": "One article of the blog.",
+        "descriptionFile": null,
         "docComment": {
           "text": "One article of the blog.",
           "place": {

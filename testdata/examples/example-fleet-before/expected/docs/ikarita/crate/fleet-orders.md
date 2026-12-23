@@ -74,7 +74,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `fleet-orders::service`](fleet-orders/service.md) · The work on the orders of the customers. · uses 4, used by 0
-- [module `fleet-orders::store`](fleet-orders/store.md) · No description in the code. · uses 1, used by 0
+- [module `fleet-orders::store`](fleet-orders/store.md) · No description yet. · uses 1, used by 0
 
 ### Row 2
 

@@ -30,6 +30,7 @@ None.
 ## Used by
 
 - [module `ikarita-reader-ruby::child`](child.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/child.rs:18`](../../../../crates/reader-ruby/src/child.rs#L18)
+- [module `ikarita-reader-ruby::comments`](comments.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/comments.rs:6`](../../../../crates/reader-ruby/src/comments.rs#L6)
 
 Indirect: 17 more parts, through the parts above.
 
@@ -38,7 +39,9 @@ Indirect: 17 more parts, through the parts above.
 ```mermaid
 flowchart TB
   crate__ikarita_reader_ruby__child["module child"]
+  crate__ikarita_reader_ruby__comments["module comments"]
   crate__ikarita_reader_ruby__tokens["module tokens"]:::this
   crate__ikarita_reader_ruby__child -.-> crate__ikarita_reader_ruby__tokens
+  crate__ikarita_reader_ruby__comments -.-> crate__ikarita_reader_ruby__tokens
   classDef this stroke-width:3px
 ```

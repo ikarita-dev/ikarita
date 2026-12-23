@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "database:postgresql",
@@ -64,6 +64,7 @@
       "outputs": [],
       "description": {
         "summary": "Package main is the command line of the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package main is the command line of the shop.",
           "place": {
@@ -100,6 +101,7 @@
       ],
       "description": {
         "summary": "Package main is the command line of the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package main is the command line of the shop.",
           "place": {
@@ -136,6 +138,7 @@
       ],
       "description": {
         "summary": "The shop: orders, payments and receipts for small sellers.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The shop: orders, payments and receipts for small sellers.",
           "place": {
@@ -204,6 +207,7 @@
       "outputs": [],
       "description": {
         "summary": "Gives a model a total from its lines.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Gives a model a total from its lines.",
           "place": {
@@ -238,6 +242,7 @@
       "outputs": [],
       "description": {
         "summary": "One purchase of a customer: its lines, its total and its state.",
+        "descriptionFile": null,
         "docComment": {
           "text": "One purchase of a customer: its lines, its total and its state.",
           "place": {
@@ -277,6 +282,7 @@
       "outputs": [],
       "description": {
         "summary": "The tax rate of each country.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The tax rate of each country.",
           "place": {

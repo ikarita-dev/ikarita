@@ -94,7 +94,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `fleet-vehicles::error`](fleet-vehicles/error.md) · No description in the code. · uses 0, used by 0
+- [module `fleet-vehicles::error`](fleet-vehicles/error.md) · No description yet. · uses 0, used by 0
 - [module `fleet-vehicles::service`](fleet-vehicles/service.md) · The work on the vehicles. · uses 4, used by 0
 - [module `fleet-vehicles::store`](fleet-vehicles/store.md) · Where the vehicles are kept. · uses 1, used by 0
 

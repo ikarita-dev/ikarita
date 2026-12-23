@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "crate:shop-api",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "The public API of the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The public API of the shop.",
           "place": {
@@ -55,6 +56,7 @@
       ],
       "description": {
         "summary": "The core types of the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The core types of the shop.",
           "place": {
@@ -92,6 +94,7 @@
       ],
       "description": {
         "summary": "The old import of the shop, outside the workspace.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The old import of the shop, outside the workspace.",
           "place": {
@@ -129,6 +132,7 @@
       ],
       "description": {
         "summary": "Keeps the orders of the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Keeps the orders of the shop.",
           "place": {
@@ -166,6 +170,7 @@
       ],
       "description": {
         "summary": "Small helpers that the API needs.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Small helpers that the API needs.",
           "place": {

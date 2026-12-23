@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita::settings"
-description: "The settings file `<name>.toml` at the root of git (23a, D346): the first settings file of the tool."
+description: "The settings file `<name>.toml` at the root of git (D346, D594): its one table `[descriptions]` holds `required`."
 x-ikarita-format: "1"
 ---
 
@@ -14,12 +14,9 @@ x-ikarita-format: "1"
 
 ## What it does
 
-> The settings file `<name>.toml` at the root of git (23a, D346): the
-> first settings file of the tool. Its one table `[descriptions]` holds
-> the description template (`doc`, `plain` or `custom`) and, for
-> `custom`, the text of the template (D353). The tool never needs the
-> file; it reads it with the lines of its values, and writes only the
-> keys of `[descriptions]`, so each other line and comment stays.
+> The settings file `<name>.toml` at the root of git (D346, D594): its
+> one table `[descriptions]` holds `required`. The tool never needs the
+> file, and never writes it.
 
 ## Entry points and pages
 
@@ -27,45 +24,30 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/settings.rs:16`](../../../../src/settings.rs#L16)
-- [crate `ikarita-reader-js`](../ikarita-reader-js.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/settings.rs:17`](../../../../src/settings.rs#L17)
-- [module `ikarita::errors`](errors.md) · approximate · `use` line · [`src/settings.rs:21`](../../../../src/settings.rs#L21)
-- [module `ikarita::messages`](messages.md) · approximate · `use` line, path in the code · [`src/settings.rs:22`](../../../../src/settings.rs#L22)
-- [module `ikarita::output`](output.md) · approximate · `use` line · [`src/settings.rs:23`](../../../../src/settings.rs#L23)
-- [module `ikarita::setup`](setup.md) · approximate · 1 relation of a part inside · [`src/settings.rs:24`](../../../../src/settings.rs#L24)
+- [module `ikarita::errors`](errors.md) · approximate · `use` line · [`src/settings.rs:14`](../../../../src/settings.rs#L14)
+- [module `ikarita::messages`](messages.md) · approximate · `use` line · [`src/settings.rs:16`](../../../../src/settings.rs#L16)
+- [module `ikarita::output`](output.md) · approximate · `use` line · [`src/settings.rs:18`](../../../../src/settings.rs#L18)
 
-Indirect: 32 more parts, through the parts above.
+Indirect: 7 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · path in the code, and 5 relations of parts inside · [`src/commands.rs:123`](../../../../src/commands.rs#L123)
-- [module `ikarita::descriptions`](descriptions.md) · approximate · `use` line · [`src/descriptions.rs:28`](../../../../src/descriptions.rs#L28)
-- [module `ikarita::hook`](hook.md) · approximate · 2 relations of parts inside · [`src/hook/agents.rs:15`](../../../../src/hook/agents.rs#L15)
-- [module `ikarita::serve`](serve.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:12`](../../../../src/serve/routes.rs#L12)
-- [module `ikarita::snapshot`](snapshot.md) · approximate · path in the code · [`src/snapshot.rs:148`](../../../../src/snapshot.rs#L148)
+- [module `ikarita::commands`](commands.md) · approximate · 2 relations of parts inside · [`src/commands/check.rs:23`](../../../../src/commands/check.rs#L23)
 
-Indirect: 8 more parts, through the parts above.
+Indirect: 16 more parts, through the parts above.
 
 ## Neighbours
 
-This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.
-
-## Inside
-
-This part has 1 part inside, 1 related part outside and 1 relation.
-
 ```mermaid
 flowchart TB
-  crate__ikarita_reader_js("crate ikarita-reader-js · library"):::outside
-  subgraph crate__ikarita__settings ["module settings"]
-    crate__ikarita__settings__custom["module custom"]
-  end
-  crate__ikarita__settings__custom -.-> crate__ikarita_reader_js
-  classDef outside stroke-dasharray:4 3
+  crate__ikarita__commands["module commands"]
+  crate__ikarita__errors["module errors"]
+  crate__ikarita__messages["module messages"]
+  crate__ikarita__output["module output"]
+  crate__ikarita__settings["module settings"]:::this
+  crate__ikarita__commands -.-> crate__ikarita__settings
+  crate__ikarita__settings -.-> crate__ikarita__errors
+  crate__ikarita__settings -.-> crate__ikarita__messages
+  crate__ikarita__settings -.-> crate__ikarita__output
+  classDef this stroke-width:3px
 ```
-
-The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
-
-### Row 1
-
-- [module `ikarita::settings::custom`](settings/custom.md) · The rules of the text of a custom template (23a, "Custom"; D353). · uses 1, used by 0

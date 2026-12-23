@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita::setup::ci_job::older"
-description: "The older texts of the CI job file (D343): the text that each version of the tool from 0.1.0-alpha.2 to 0.1.0-alpha.8 wrote, and the text of 0.1.0-alpha.9, which is the text of now with another first line (23a)."
+description: "The older texts of the CI job file (D343): the text that each version of the tool from 0.1.0-alpha.2 to 0.1.0-alpha.8 wrote, and the text of 0.1.0-alpha.9 to 0.1.0-alpha.18, which is the text of now with another first line (D590)."
 x-ikarita-format: "1"
 ---
 
@@ -16,8 +16,8 @@ x-ikarita-format: "1"
 
 > The older texts of the CI job file (D343): the text that each version
 > of the tool from 0.1.0-alpha.2 to 0.1.0-alpha.8 wrote, and the text of
-> 0.1.0-alpha.9, which is the text of now with another first line
-> (23a). At a raise of the version, a file that is exactly one of these
+> 0.1.0-alpha.9 to 0.1.0-alpha.18, which is the text of now with another
+> first line (D590). At a raise of the version, a file that is exactly one of these
 > texts, with any version and any `go.mod`, becomes the text of the
 > tool. A file that the person changed keeps its text; only its line of
 > the version changes.

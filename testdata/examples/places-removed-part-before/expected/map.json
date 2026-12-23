@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "crate:old-reports",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "Writes the reports of the old year.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Writes the reports of the old year.",
           "place": {
@@ -51,6 +52,7 @@
       ],
       "description": {
         "summary": "Takes the orders of the customers.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Takes the orders of the customers.",
           "place": {
@@ -88,6 +90,7 @@
       ],
       "description": {
         "summary": "Keeps the count of each item.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Keeps the count of each item.",
           "place": {

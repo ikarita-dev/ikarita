@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "Rails models app/models"
-description: "No description in the code."
+description: "No description yet."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description in the code.
+No description yet.
 
 ## Entry points and pages
 
@@ -77,10 +77,10 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [Ruby file `app/models/application_record.rb`](models/application_record~2erb.md) · No description in the code. · uses 1, used by 0
-- [Ruby file `app/models/customer.rb`](models/customer~2erb.md) · No description in the code. · uses 1, used by 1
+- [Ruby file `app/models/application_record.rb`](models/application_record~2erb.md) · No description yet. · uses 1, used by 0
+- [Ruby file `app/models/customer.rb`](models/customer~2erb.md) · No description yet. · uses 1, used by 1
 
 ### Row 2
 
 - [Ruby file `app/models/order.rb`](models/order~2erb.md) · One purchase of a customer: its lines, its total and its state. · uses 3, used by 3
-- [Rails concerns `app/models/concerns`](models/concerns.md) · No description in the code. · uses 0, used by 1
+- [Rails concerns `app/models/concerns`](models/concerns.md) · No description yet. · uses 0, used by 1

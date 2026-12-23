@@ -1,7 +1,7 @@
 //! The parsers of the reader and the grammar of a text (19a, "The
 //! parser"; 25a, "The language of a block"; D378).
 
-use tree_sitter::{Language, Parser};
+use tree_sitter::{Language, Parser, Tree};
 
 use super::{JsFile, facts_of};
 
@@ -46,7 +46,18 @@ impl JsParser {
     /// is parsed again with TSX, which reads the simple forms of Flow; the
     /// second tree counts when it has no error (19a).
     pub(crate) fn read_as(&mut self, grammar: Grammar, source: &str) -> JsFile {
-        let tree = match grammar {
+        self.tree(grammar, source).map_or_else(
+            || JsFile {
+                partial: true,
+                ..JsFile::default()
+            },
+            |tree| facts_of(&tree, source),
+        )
+    }
+
+    /// The tree of a text by a grammar.
+    pub(crate) fn tree(&mut self, grammar: Grammar, source: &str) -> Option<Tree> {
+        match grammar {
             Grammar::Tsx => self.tsx.parse(source, None),
             Grammar::TypeScript => self.typescript.parse(source, None),
             Grammar::JavaScript => {
@@ -63,14 +74,7 @@ impl JsParser {
                     tree
                 }
             }
-        };
-        tree.map_or_else(
-            || JsFile {
-                partial: true,
-                ..JsFile::default()
-            },
-            |tree| facts_of(&tree, source),
-        )
+        }
     }
 }
 
@@ -85,7 +89,7 @@ pub(crate) enum Grammar {
 
 impl Grammar {
     /// The grammar of a code file by its extension.
-    fn of_path(path: &str) -> Self {
+    pub(crate) fn of_path(path: &str) -> Self {
         match crate::paths::extension(path) {
             Some("tsx") => Grammar::Tsx,
             Some("ts" | "mts" | "cts") => Grammar::TypeScript,

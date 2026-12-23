@@ -6,6 +6,7 @@ mod attrs;
 mod candidates;
 mod child;
 mod code;
+mod comments;
 mod copies;
 mod crates;
 mod dependencies;
@@ -67,6 +68,15 @@ impl ikarita_model::Reader for RustReader {
 
     fn parse_server(&self) -> Option<Box<dyn ParseServer>> {
         Some(Box::new(RustServer))
+    }
+
+    fn finds_comments(&self, path: &str) -> bool {
+        path.ends_with(".rs") || path.ends_with(".toml")
+    }
+
+    fn comments(&self, path: &str, text: &str) -> Option<ikarita_model::Comments> {
+        self.finds_comments(path)
+            .then(|| comments::comments(path, text))?
     }
 
     fn read(&self, tree: &Tree, run: &dyn CommandRunner) -> Result<Facts, ReaderError> {

@@ -52,6 +52,17 @@ impl Reader for WranglerReader {
         files::candidates(files).next().is_some()
     }
 
+    fn finds_comments(&self, path: &str) -> bool {
+        path.ends_with(".jsonc") || path.rsplit('/').next() == Some("wrangler.json")
+    }
+
+    fn comments(&self, _path: &str, text: &str) -> Option<ikarita_model::Comments> {
+        Some(ikarita_model::Comments {
+            comments: ikarita_jsonc::comments(text)?,
+            solid: Vec::new(),
+        })
+    }
+
     fn read(&self, tree: &Tree, _run: &dyn CommandRunner) -> Result<Facts, ReaderError> {
         read_files(&tree.files, &|path| {
             read_at_most(&tree.root.join(path)).map_err(|error| ReaderError::ReadFailed {

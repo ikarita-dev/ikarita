@@ -28,9 +28,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-28 of 29 parts have no description in the code.
+28 of 29 parts have no description.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [Rails app `.`](ruby-app/@root.md) · [`config/application.rb`](../../config/application.rb)
 - [Rails app `other`](ruby-app/other.md) · [`other/config/application.rb`](../../other/config/application.rb)
@@ -77,8 +77,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [Rails app `.`](ruby-app/@root.md) · website · No description in the code. · uses 1, used by 0
-- [Rails app `other`](ruby-app/other.md) · website · No description in the code. · uses 0, used by 0
+- [Rails app `.`](ruby-app/@root.md) · website · No description yet. · uses 1, used by 0
+- [Rails app `other`](ruby-app/other.md) · website · No description yet. · uses 0, used by 0
 
 ### Row 2
 

@@ -289,12 +289,11 @@ tooltip is the whole text. Its items, joined with ` · `:
 1. `<n> parts` (`1 part`): `parts` of the facts of the level.
 2. `<n> relations` (`1 relation`): `relations` of the facts.
 3. When not 0: `<n> related parts outside` (`1 related part outside`).
-4. When not 0, in `--earth`: `<n> of <m> parts have no description in
-   the code`, where `n` is `noDescription` of the facts and `m` is
+4. When not 0, in `--earth`: `<n> of <m> parts have no description`, where `n` is `noDescription` of the facts and `m` is
    `parts` of the facts, the number of item 1 and of the head of the
    frame: each box of the frame, a folder and a data store too (D269;
    this changes D52 for the page). With m = 1:
-   `1 of 1 part has no description in the code`.
+   `1 of 1 part has no description`.
 5. Only on the first picture (level 1), when `notRead` of the map data
    has an item: `not read: <language> <n> files`, each language in the
    order of `notRead`, joined with `, `, for example

@@ -127,19 +127,28 @@ function startMap(data) {
     open: openLevel,
     show: showPart,
     close: () => select(null),
-    // True after a template is chosen (23a).
-    get templated() { return Boolean(data.descriptions && data.descriptions.template); },
   };
-  // Only the local server gives the template view (`template.js`, 23b,
-  // D391, D392).
-  const served = globalThis.{{NAME}}Templates;
-  const templates = world.template = served && data.served
-    ? served({ element, levelText }, data, stage, showPart, () => {
-      drawFacts();
-      go({ ...state }, { replace: true });
-    })
-    : { bar: () => null, button: () => null, preview: () => null };
-  document.documentElement.classList.toggle('templated', Boolean(data.descriptions && data.descriptions.template));
+  // The new description of a part after a Save (29c): in the data, in the
+  // snapshot that `Share` sends, on its box and in the count of its
+  // picture.
+  function describe(name, description) {
+    const sent = JSON.parse(dataText());
+    const part = parts.get(name);
+    const first = !part.description && isCode(part) && !hasFiles(part);
+    for (const { now, levels: all } of [data, sent]) {
+      now.parts.find((item) => item.name === name).description = description;
+      for (const { data: level } of all) if (first && level.parts.includes(name)) level.facts.noDescription -= 1;
+    }
+    part.description = description;
+    savedData = JSON.stringify(sent);
+    drawMap(false);
+    showSelection(svg, state.sel, state.view !== 'impact');
+  }
+  // Only the local server gives the edit of a description (`edit.js`, 29c,
+  // D526).
+  const editor = globalThis.{{NAME}}Editor;
+  world.edit = editor && data.served
+    ? editor({ element, describe }, data, () => go({ ...state }, { replace: true })) : (part, texts) => texts;
   const plain = (all) => new Map(all.map((part) => [part.name, part]));
   const tree = makeTree(byId('aside'), {
     repository: data.repository, parts: plain(data.now.parts), removed: plain(change ? change.removedParts : []), open: openLevel, markOf: treeMark,
@@ -171,7 +180,7 @@ function startMap(data) {
   }
 
   function drawFacts() {
-    showFacts(byId('facts'), levelOf(state.open), [templates.bar(), legendButton], data.now.notRead || [], parts);
+    showFacts(byId('facts'), levelOf(state.open), [legendButton], data.now.notRead || [], parts);
   }
 
   // The selected box shows left of the small card (12b, "Showing a box").
@@ -293,7 +302,6 @@ function startMap(data) {
   svg.hidden = false;
   byId('size').hidden = false;
   readAddress(true);
-  if (templates.open && /[?&]template/.test(location.search)) templates.open(null);
 }
 
 startGround();

@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "Rails models app/models"
-description: "No description in the code."
+description: "No description yet."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description in the code.
+No description yet.
 
 ## Entry points and pages
 
@@ -64,12 +64,12 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [Ruby file `app/models/both.rb`](models/both~2erb.md) · No description in the code. · uses 2, used by 0
-- [Ruby file `app/models/child.rb`](models/child~2erb.md) · No description in the code. · uses 1, used by 0
-- [Ruby file `app/models/user.rb`](models/user~2erb.md) · No description in the code. · uses 0, used by 0
+- [Ruby file `app/models/both.rb`](models/both~2erb.md) · No description yet. · uses 2, used by 0
+- [Ruby file `app/models/child.rb`](models/child~2erb.md) · No description yet. · uses 1, used by 0
+- [Ruby file `app/models/user.rb`](models/user~2erb.md) · No description yet. · uses 0, used by 0
 
 ### Row 2
 
-- [Ruby file `app/models/foo_bar.rb`](models/foo_bar~2erb.md) · No description in the code. · uses 0, used by 1
-- [Ruby file `app/models/foobar.rb`](models/foobar~2erb.md) · No description in the code. · uses 0, used by 1
-- [Ruby file `app/models/order.rb`](models/order~2erb.md) · No description in the code. · uses 0, used by 2
+- [Ruby file `app/models/foo_bar.rb`](models/foo_bar~2erb.md) · No description yet. · uses 0, used by 1
+- [Ruby file `app/models/foobar.rb`](models/foobar~2erb.md) · No description yet. · uses 0, used by 1
+- [Ruby file `app/models/order.rb`](models/order~2erb.md) · No description yet. · uses 0, used by 2

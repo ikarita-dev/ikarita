@@ -78,5 +78,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [module `fleet-domain::model`](fleet-domain/model.md) · No description in the code. · uses 0, used by 3
+- [module `fleet-domain::model`](fleet-domain/model.md) · No description yet. · uses 0, used by 3
 - [module `fleet-domain::rules`](fleet-domain/rules.md) · The rules of the words of the fleet. · uses 1, used by 1

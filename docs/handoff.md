@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-23"
 description: "The state of the work on ikarita: the published version, the release that is prepared, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T21:23:01+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:53:30+09:00" }
 ---
 
 # Handoff — the state of 2026-12-23
@@ -23,7 +23,7 @@ and the newest entries of the [log](/log.md).
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `docs/description-file-spec`
+- **Branches with work on them:** `feat/description-file`
   (section 3), and the branches of the audit (below). `feat/folders-a` and `docs/content-static-spec` are merged into
   `development`; delete them only with the owner's yes.
 - **The audit of December** runs on its own branches. Its reports are on
@@ -71,7 +71,11 @@ app and what a person does not need to understand it.
 The owner confirmed this order of the releases on 2026-12-23:
 
 1. **`0.1.0-alpha.19`: the description file (spec 29) and the new prompt
-   for an agent** (D551). The spec is `29a`, `29b` and `29c`.
+   for an agent** (D551). Spec 29 (`29a`, `29b`, `29c`) is built on
+   `feat/description-file` and waits for its release. The owner confirmed
+   its rows on 2026-12-23 and gave the permission to publish when all is
+   green. There is nothing to choose: `ikarita template` is gone (D590),
+   and `ikarita check` only warns by default (D594).
 2. **PHP (issue #9), from `0.1.0-alpha.20`**, probably in more than one
    small release. PHP gets its static folder with its reader.
 3. **Python (issue #10).**

@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "crate:mixed-tools",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "The tools of the mixed repository, in Rust.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The Rust half of the tools.",
           "place": {
@@ -56,6 +57,7 @@
       "outputs": [],
       "description": {
         "summary": "Package mixed is the Go half of the tools.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package mixed is the Go half of the tools.",
           "place": {
@@ -92,6 +94,7 @@
       ],
       "description": {
         "summary": "Package mixed is the Go half of the tools.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package mixed is the Go half of the tools.",
           "place": {
@@ -129,6 +132,7 @@
       "outputs": [],
       "description": {
         "summary": "Small helpers.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Small helpers.",
           "place": {

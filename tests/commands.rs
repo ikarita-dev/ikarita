@@ -14,7 +14,7 @@ mod commands {
     pub mod git_environment;
     pub mod harness;
     pub mod help;
-    pub mod help_template;
+    pub mod help_describe;
     pub mod json;
     pub mod map;
     pub mod map_folder_edges;
@@ -30,7 +30,6 @@ mod commands {
     pub mod other_repository_case;
     pub mod parse_child;
     pub mod process;
-    pub mod proposed;
     pub mod readers;
     pub mod repository_edges;
     pub mod root_not_utf8;

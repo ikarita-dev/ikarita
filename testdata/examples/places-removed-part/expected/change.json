@@ -23,6 +23,7 @@
       ],
       "description": {
         "summary": "Writes the reports of the old year.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Writes the reports of the old year.",
           "place": {

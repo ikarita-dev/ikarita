@@ -32,9 +32,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-1 of 13 parts has no description in the code.
+1 of 13 parts has no description.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [Go module `tools/feed`](go-module/tools-feed.md) · [`tools/feed/go.mod`](../../tools/feed/go.mod)
 
@@ -61,4 +61,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [Go module `tools/feed`](go-module/tools-feed.md) · No description in the code. · uses 0, used by 1
+- [Go module `tools/feed`](go-module/tools-feed.md) · No description yet. · uses 0, used by 1

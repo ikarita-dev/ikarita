@@ -31,9 +31,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-3 of 4 parts have no description in the code.
+3 of 4 parts have no description.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [Vite website `web`](js-app/web.md) · [`web/package.json`](../../web/package.json)
 - [TypeScript file `web/src/main.ts`](js-app/web/src/main~2ets.md) · [`web/src/main.ts`](../../web/src/main.ts)
@@ -58,4 +58,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [Vite website `web`](js-app/web.md) · No description in the code. · uses 0, used by 1
+- [Vite website `web`](js-app/web.md) · No description yet. · uses 0, used by 1

@@ -33,7 +33,7 @@ test('the static folder is inside its App, with two groups of files and no descr
   await expect(folder.locator('.badge')).toHaveText(['Page']);
   // The two folders with code have no description; the static folder is in
   // neither number (D503).
-  await expect(page.locator('#facts .facts-text')).toContainText('2 of 2 parts have no description in the code');
+  await expect(page.locator('#facts .facts-text')).toContainText('2 of 2 parts have no description');
   await page.click('#facts .legend-button');
   await expect(page.locator('#legend .word-entry .words').last()).toContainText('This map has 6 of 12 parts with no description.');
 });

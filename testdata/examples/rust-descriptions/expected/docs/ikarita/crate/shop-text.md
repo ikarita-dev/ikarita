@@ -54,9 +54,9 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [module `shop-text::included`](shop-text/included.md) · No description in the code. · uses 0, used by 0
+- [module `shop-text::included`](shop-text/included.md) · No description yet. · uses 0, used by 0
 - [module `shop-text::links`](shop-text/links.md) · Reads the list of `Code`s. · uses 0, used by 0
 - [module `shop-text::list`](shop-text/list.md) · Reads the file. · uses 0, used by 0
-- [module `shop-text::missing`](shop-text/missing.md) · No description in the code. · uses 0, used by 0
+- [module `shop-text::missing`](shop-text/missing.md) · No description yet. · uses 0, used by 0
 - [module `shop-text::no_end`](shop-text/no_end.md) · Version 1.5 of the format · uses 0, used by 0
 - [module `shop-text::prices`](shop-text/prices.md) · The prices, e.g. in euros. · uses 0, used by 0

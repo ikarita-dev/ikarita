@@ -96,7 +96,7 @@ the box: each line has its rule for a long text.
   of the doc comment (D52, D117). A text between two backticks is shown in
   the code style (0.95em, background `--code-bg`, padding 0 3 px), without
   the backticks. A part with a null description shows
-  `no description in the code` in italic, `--earth` (D52).
+  `no description yet` in italic, `--earth` (D52).
 - Line 3 of a part that is not code, for example a data store, is its facts, in the order of
   [The parts](/spec/02a-parts.md), each as `<word> <value>` with the value
   in the code style, joined with ` · `; for example
@@ -140,7 +140,7 @@ the box: each line has its rule for a long text.
 **A folder of files.** The box of a content folder and of a static folder
 shows its fact `files`, with at most 2 groups and then the rest as
 `other` ([28a](/spec/28a-content-and-static-folders.md), D503). A static folder never
-shows "no description in the code", and the line of facts leaves the
+shows "no description yet", and the line of facts leaves the
 folder out of both numbers of "N of M parts".
 
 ## The shape of each role

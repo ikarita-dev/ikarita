@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "crate:api-one",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "The API.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The API.",
           "place": {
@@ -53,6 +54,7 @@
       ],
       "description": {
         "summary": "The API.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The API.",
           "place": {
@@ -92,6 +94,7 @@
       ],
       "description": {
         "summary": "The Worker of pages that the server renders.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The Worker of pages that the server renders.",
           "place": {
@@ -131,6 +134,7 @@
       ],
       "description": {
         "summary": "The Worker with a style.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The Worker with a style.",
           "place": {
@@ -172,6 +176,7 @@
       ],
       "description": {
         "summary": "A Worker.",
+        "descriptionFile": null,
         "docComment": {
           "text": "A Worker.",
           "place": {
@@ -212,6 +217,7 @@
       ],
       "description": {
         "summary": "The Worker of a plain website.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The Worker of a plain website.",
           "place": {

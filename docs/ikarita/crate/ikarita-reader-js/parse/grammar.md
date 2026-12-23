@@ -23,7 +23,7 @@ None.
 
 ## Uses
 
-- [module `ikarita-reader-js::paths`](../paths.md) · approximate · path in the code · [`crates/reader-js/src/parse/grammar.rs:89`](../../../../../crates/reader-js/src/parse/grammar.rs#L89)
+- [module `ikarita-reader-js::paths`](../paths.md) · approximate · path in the code · [`crates/reader-js/src/parse/grammar.rs:93`](../../../../../crates/reader-js/src/parse/grammar.rs#L93)
 
 ## Used by
 

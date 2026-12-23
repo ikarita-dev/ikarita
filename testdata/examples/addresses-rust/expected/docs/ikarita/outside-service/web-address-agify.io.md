@@ -17,7 +17,7 @@ x-ikarita-format: "1"
 
 `reach ›`
 
-- [module `reach::age`](../crate/reach/age.md): No description in the code. Address `api.agify.io`.
+- [module `reach::age`](../crate/reach/age.md): No description yet. Address `api.agify.io`.
 
 ## What it does
 

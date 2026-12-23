@@ -74,10 +74,10 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `fleet-config::service`](fleet-config/service.md) · No description in the code. · uses 4, used by 0
-- [module `fleet-config::store`](fleet-config/store.md) · No description in the code. · uses 1, used by 0
+- [module `fleet-config::service`](fleet-config/service.md) · No description yet. · uses 4, used by 0
+- [module `fleet-config::store`](fleet-config/store.md) · No description yet. · uses 1, used by 0
 
 ### Row 2
 
 - [module `fleet-config::model`](fleet-config/model.md) · The data of the settings. · uses 0, used by 3
-- [module `fleet-config::rules`](fleet-config/rules.md) · No description in the code. · uses 1, used by 1
+- [module `fleet-config::rules`](fleet-config/rules.md) · No description yet. · uses 1, used by 1

@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "folder app/learn"
-description: "No description in the code."
+description: "No description yet."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description in the code.
+No description yet.
 
 ## Entry points and pages
 
@@ -61,4 +61,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [TypeScript file `app/learn/page.tsx`](learn/page~2etsx.md) · The list of the lessons. · uses 1, used by 0
-- [folder `app/learn/[slug]`](learn/~5bslug~5d.md) · No description in the code. · uses 1, used by 0
+- [folder `app/learn/[slug]`](learn/~5bslug~5d.md) · No description yet. · uses 1, used by 0

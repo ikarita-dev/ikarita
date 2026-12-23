@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "js-app:.",
@@ -39,6 +39,7 @@
       "outputs": [],
       "description": {
         "summary": "Reads the cart.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads the cart.\nThen it stops.",
           "place": {
@@ -96,6 +97,7 @@
       "outputs": [],
       "description": {
         "summary": "Adds two numbers.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Adds two numbers.",
           "place": {
@@ -130,6 +132,7 @@
       "outputs": [],
       "description": {
         "summary": "The form of an order.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The form of an order.",
           "place": {
@@ -164,6 +167,7 @@
       "outputs": [],
       "description": {
         "summary": "Prints a list.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Prints a list.",
           "place": {
@@ -198,6 +202,7 @@
       "outputs": [],
       "description": {
         "summary": "Keeps the prices.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Keeps the prices.",
           "place": {

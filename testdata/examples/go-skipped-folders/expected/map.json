@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "go-module:.",
@@ -12,6 +12,7 @@
       "outputs": [],
       "description": {
         "summary": "Package depot stores the boxes of the depot.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package depot stores the boxes of the depot.",
           "place": {
@@ -48,6 +49,7 @@
       ],
       "description": {
         "summary": "Package depot stores the boxes of the depot.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package depot stores the boxes of the depot.",
           "place": {

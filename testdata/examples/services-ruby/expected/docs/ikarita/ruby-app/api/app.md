@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "folder api/app"
-description: "No description in the code."
+description: "No description yet."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description in the code.
+No description yet.
 
 ## Entry points and pages
 
@@ -68,5 +68,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [Rails jobs `api/app/jobs`](app/jobs.md) · No description in the code. · uses 1, used by 0
-- [Rails models `api/app/models`](app/models.md) · No description in the code. · uses 2, used by 0
+- [Rails jobs `api/app/jobs`](app/jobs.md) · No description yet. · uses 1, used by 0
+- [Rails models `api/app/models`](app/models.md) · No description yet. · uses 2, used by 0

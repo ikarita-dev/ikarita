@@ -55,9 +55,9 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [Go package `.`](@root/@root.md) · library · Package scanner reads the tokens of a text. · uses 1, used by 0
 - [Go package `afterimports`](@root/afterimports.md) · library · Package afterimports reads the tokens after the imports. · uses 0, used by 0
-- [Go package `inclause`](@root/inclause.md) · library · No description in the code. · uses 0, used by 0
-- [Go package `inimports`](@root/inimports.md) · library · No description in the code. · uses 0, used by 0
-- [Go package `notutf8`](@root/notutf8.md) · library · No description in the code. · uses 0, used by 0
+- [Go package `inclause`](@root/inclause.md) · library · No description yet. · uses 0, used by 0
+- [Go package `inimports`](@root/inimports.md) · library · No description yet. · uses 0, used by 0
+- [Go package `notutf8`](@root/notutf8.md) · library · No description yet. · uses 0, used by 0
 
 ### Row 2
 

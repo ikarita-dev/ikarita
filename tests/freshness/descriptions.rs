@@ -1,8 +1,8 @@
-//! The rule of the descriptions after a description template (D341 to
-//! D343, D354): the notes of the hook and of `map` for a changed part with
+//! The rule of the descriptions with `required = true` (D341 to D343,
+//! D594): the notes of the hook and of `map` for a changed part with
 //! no description, and `check --base`, which fails on such a part and not
 //! on an old one, warns in the mode `warn`, and says why when it has no
-//! base. Each kind of each reader. Before a template: `template_state`.
+//! base. Each kind of each reader.
 
 use std::ffi::OsString;
 
@@ -13,7 +13,9 @@ use crate::harness::{Ran, TestRepo};
 
 /// The line of the note of the module `name` with no description.
 fn module_note(name: &str) -> String {
-    format!("ikarita: no description: src/{name}.rs. Write a //! comment at the top of the file.")
+    format!(
+        "ikarita: no description: src/{name}.rs. Run: ikarita describe src/{name}.rs \"<what it does>\" --by <you>"
+    )
 }
 
 /// Adds a module with no description to the crate of `Fresh`.
@@ -39,7 +41,7 @@ pub fn check(repo: &TestRepo, base: &str, more: &[(&str, &str)]) -> Ran {
 
 #[test]
 fn the_hook_names_each_changed_part_with_no_description_and_the_commit_passes() {
-    let fresh = Fresh::with_template();
+    let fresh = Fresh::with_required();
     add_bare_module(&fresh, "alpha");
     fresh.git(&["add", "-A"]);
     let ran = fresh.git_ran(&["commit", "-q", "-m", "alpha"]);
@@ -48,8 +50,6 @@ fn the_hook_names_each_changed_part_with_no_description_and_the_commit_passes() 
         line_with(&ran.stderr, "no description: src/"),
         module_note("alpha")
     );
-    // After a template, no line counts the parts: each line names one.
-    assert!(!ran.stderr.contains("changed part"), "{}", ran.stderr);
     assert!(fresh.right("HEAD"));
     // A commit that does not touch the module says nothing of it.
     fresh.add_module("beta");
@@ -60,7 +60,7 @@ fn the_hook_names_each_changed_part_with_no_description_and_the_commit_passes() 
 
 #[test]
 fn map_names_the_parts_changed_since_the_last_commit() {
-    let fresh = Fresh::with_template();
+    let fresh = Fresh::with_required();
     add_bare_module(&fresh, "alpha");
     let ran = fresh.tool(&["map"]);
     assert_eq!(
@@ -74,7 +74,7 @@ fn map_names_the_parts_changed_since_the_last_commit() {
 
 #[test]
 fn check_fails_on_a_changed_part_with_no_description_and_not_on_an_old_one() {
-    let fresh = Fresh::with_template();
+    let fresh = Fresh::with_required();
     add_bare_module(&fresh, "alpha");
     fresh.commit("alpha");
     let ran = check(&fresh.repo, "HEAD~1", &[]);
@@ -82,7 +82,7 @@ fn check_fails_on_a_changed_part_with_no_description_and_not_on_an_old_one() {
     assert!(
         ran.stdout.ends_with(
             "The map in docs/ikarita/ is current: 5 files.\n\
-             error: no description: src/alpha.rs. Write a //! comment at the top of the file.\n\
+             error: no description: src/alpha.rs. Run: ikarita describe src/alpha.rs \"<what it does>\" --by <you>\n\
              To make this a warning, set the variable IKARITA_DESCRIPTIONS to warn (on GitHub: a variable of the repository), or run \"ikarita check --descriptions warn\".\n"
         ),
         "{}",
@@ -104,19 +104,16 @@ fn check_fails_on_a_changed_part_with_no_description_and_not_on_an_old_one() {
 
 #[test]
 fn the_mode_warn_and_the_json() {
-    let fresh = Fresh::with_template();
+    let fresh = Fresh::with_required();
     add_bare_module(&fresh, "alpha");
     fresh.commit("alpha");
     let ran = check(&fresh.repo, "HEAD~1", &[("IKARITA_DESCRIPTIONS", "warn")]);
     assert_eq!(ran.code, Some(0), "{ran:?}");
     assert!(
         ran.stdout
-            .contains("warning: no description: src/alpha.rs. Write a //! comment")
+            .contains("warning: no description: src/alpha.rs. Run: ikarita describe")
     );
-    assert!(
-        ran.stdout
-            .contains("This is only a warning (the mode warn)")
-    );
+    assert!(ran.stdout.contains("This is only a warning"));
     let ran = fresh.tool(&[
         "check",
         "--base",
@@ -130,7 +127,7 @@ fn the_mode_warn_and_the_json() {
     let result = &document["check"]["descriptions"];
     assert_eq!(result["checked"], true);
     assert_eq!(result["mode"], "warn");
-    assert_eq!(result["template"], "doc");
+    assert_eq!(result["required"], true);
     assert_eq!(result["base"], fresh.rev("HEAD~1"));
     assert_eq!(result["missing"][0]["label"], "alpha");
     assert_eq!(result["missing"][0]["path"], "src/alpha.rs");
@@ -153,7 +150,7 @@ fn the_mode_warn_and_the_json() {
 
 #[test]
 fn with_no_base_the_rule_says_why_and_does_not_fail() {
-    let fresh = Fresh::with_template();
+    let fresh = Fresh::with_required();
     add_bare_module(&fresh, "alpha");
     fresh.commit("alpha");
     let zero = "0".repeat(40);
@@ -194,7 +191,7 @@ fn with_no_base_the_rule_says_why_and_does_not_fail() {
 
 #[test]
 fn a_module_written_inside_a_file_counts_only_when_its_lines_change() {
-    let fresh = Fresh::with_template();
+    let fresh = Fresh::with_required();
     let lib = fresh.repo.read("src/lib.rs");
     fresh.repo.write(
         "src/lib.rs",
@@ -205,7 +202,7 @@ fn a_module_written_inside_a_file_counts_only_when_its_lines_change() {
     assert_eq!(ran.code, Some(1));
     assert!(
         ran.stdout.contains(
-            "error: no description: src/lib.rs:8. Write a //! comment at the top of the module."
+            "error: no description: src/lib.rs:8. Run: ikarita describe module:shop-notes::inner \"<what it does>\" --by <you>"
         ),
         "{}",
         ran.stdout
@@ -233,19 +230,21 @@ fn a_touched_binary_of_a_crate_with_a_library_counts_with_its_root_file() {
     let bare = "fn main() {\n    println!(\"{}\", shop_notes::count(&[]));\n}\n";
     fresh.repo.write("src/main.rs", bare);
     fresh.commit("no description");
-    // Before a template: one count, and no failure (D354).
+    // Nothing asks for the failure: a warning (D594).
     let ran = check(&fresh.repo, "HEAD~1", &[]);
     assert_eq!(ran.code, Some(0), "{ran:?}");
     assert!(
-        ran.stdout.contains("1 changed part has no description."),
+        ran.stdout
+            .contains("warning: no description: src/main.rs. "),
         "{}",
         ran.stdout
     );
-    // After a template: the rule of its language, whatever the template.
+    let failed = check(&fresh.repo, "HEAD~1", &[("IKARITA_DESCRIPTIONS", "fail")]);
+    assert_eq!(failed.code, Some(1), "{failed:?}");
     fresh
         .repo
-        .write("ikarita.toml", "[descriptions]\ntemplate = \"plain\"\n");
-    fresh.commit("template");
+        .write("ikarita.toml", "[descriptions]\nrequired = true\n");
+    fresh.commit("required");
     fresh
         .repo
         .write("src/main.rs", &bare.replace("&[]", "&[][..]"));
@@ -254,7 +253,7 @@ fn a_touched_binary_of_a_crate_with_a_library_counts_with_its_root_file() {
     assert_eq!(ran.code, Some(1), "{ran:?}");
     assert!(
         ran.stdout.contains(
-            "error: no description: src/main.rs. Write a //! comment at the top of the file.\n"
+            "error: no description: src/main.rs. Run: ikarita describe src/main.rs \"<what it does>\" --by <you>\n"
         ),
         "{}",
         ran.stdout

@@ -75,7 +75,7 @@ pub fn entries(facts: &Facts) -> Vec<String> {
 
 #[test]
 fn the_js_reader_gives_the_packages_and_variables_of_services_catalog() {
-    let facts = facts("services-catalog", &ikarita_reader_js::JsReader::default());
+    let facts = facts("services-catalog", &ikarita_reader_js::JsReader);
     let packages: Vec<String> = facts.packages.iter().map(package).collect();
     assert_eq!(
         packages,
@@ -105,7 +105,7 @@ fn the_js_reader_gives_the_packages_and_variables_of_services_catalog() {
 
 #[test]
 fn the_js_reader_gives_the_packages_and_variables_of_variables_forms() {
-    let facts = facts("variables-forms", &ikarita_reader_js::JsReader::default());
+    let facts = facts("variables-forms", &ikarita_reader_js::JsReader);
     let packages: Vec<String> = facts.packages.iter().map(package).collect();
     assert_eq!(
         packages,
@@ -142,7 +142,7 @@ fn the_js_reader_gives_the_packages_and_variables_of_variables_forms() {
 
 #[test]
 fn the_js_reader_gives_the_packages_and_variables_of_services_prisma() {
-    let facts = facts("services-prisma", &ikarita_reader_js::JsReader::default());
+    let facts = facts("services-prisma", &ikarita_reader_js::JsReader);
     let packages: Vec<String> = facts.packages.iter().map(package).collect();
     assert_eq!(
         packages,

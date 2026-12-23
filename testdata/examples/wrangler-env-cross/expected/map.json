@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "crate:worker-a",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "The Worker A: it writes the events of each request into its database.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The Worker A: it writes the events of each request into its database.",
           "place": {

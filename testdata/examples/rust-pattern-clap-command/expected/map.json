@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "crate:jobs-admin",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "The tool of the staff for the jobs.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The tool of the staff for the jobs.",
           "place": {
@@ -73,6 +74,7 @@
       ],
       "description": {
         "summary": "The tool that runs the jobs of the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The tool that runs the jobs of the shop.",
           "place": {
@@ -138,6 +140,7 @@
       "outputs": [],
       "description": {
         "summary": "The commands of the tool of the staff.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The commands of the tool of the staff.",
           "place": {

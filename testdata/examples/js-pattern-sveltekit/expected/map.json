@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "js-app:.",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "The store on SvelteKit.",
+        "descriptionFile": null,
         "docComment": null,
         "manifestDescription": {
           "text": "The store on SvelteKit.",

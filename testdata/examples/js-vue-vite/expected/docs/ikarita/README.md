@@ -32,9 +32,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-7 of 15 parts have no description in the code.
+7 of 15 parts have no description.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [Vue component `src/components/Legacy.vue`](js-app/@root/src/components/+l+egacy~2evue.md) · [`src/components/Legacy.vue`](../../src/components/Legacy.vue)
 - [Vue component `src/components/TopBar.vue`](js-app/@root/src/components/+t+op+b+ar~2evue.md) · [`src/components/TopBar.vue`](../../src/components/TopBar.vue)

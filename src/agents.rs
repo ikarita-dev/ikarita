@@ -89,7 +89,7 @@ fn read_text(root: &Path, name: &str) -> Found {
 fn plan(
     root: &Path,
     name: &'static str,
-    (version, templated): (&str, bool),
+    version: &str,
     make: bool,
     output: &mut Output,
 ) -> Option<Written> {
@@ -109,7 +109,7 @@ fn plan(
     {
         return None;
     }
-    match merged(text.as_deref(), version, templated) {
+    match merged(text.as_deref(), version) {
         Merged::Same => None,
         Merged::Broken => {
             output.note(agents_block_broken(name));
@@ -126,16 +126,11 @@ fn plan(
 /// Writes the block of the version into `AGENTS.md` (made when it is
 /// missing) and into `CLAUDE.md` (only when it exists and does not
 /// import `AGENTS.md`). Gives each file that it wrote. A file that it
-/// cannot write gives a note and is left as it is. `templated` is true
-/// when `<name>.toml` has a description template (D355).
-pub fn write_blocks(
-    root: &Path,
-    (version, templated): (&str, bool),
-    output: &mut Output,
-) -> Vec<Written> {
+/// cannot write gives a note and is left as it is.
+pub fn write_blocks(root: &Path, version: &str, output: &mut Output) -> Vec<Written> {
     let mut done = Vec::new();
     for (name, make) in [(AGENTS, true), (CLAUDE, false)] {
-        let Some(written) = plan(root, name, (version, templated), make, output) else {
+        let Some(written) = plan(root, name, version, make, output) else {
             continue;
         };
         let mode = fs::metadata(root.join(name)).map_or(0o644, |meta| meta.permissions().mode());
@@ -160,7 +155,7 @@ pub fn write_blocks(
 pub fn blocks_at_map(
     root: &Path,
     env: &[(OsString, OsString)],
-    (version, templated): (&str, bool),
+    version: &str,
     no_agents: bool,
     output: &mut Output,
 ) -> Vec<&'static str> {
@@ -168,7 +163,7 @@ pub fn blocks_at_map(
         return Vec::new();
     }
     let mut names = Vec::new();
-    for written in write_blocks(root, (version, templated), output) {
+    for written in write_blocks(root, version, output) {
         output.note(agents_block_written(written.name));
         names.push(written.name);
     }

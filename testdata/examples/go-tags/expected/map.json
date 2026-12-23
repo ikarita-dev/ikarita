@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "database:mongodb",
@@ -175,6 +175,7 @@
       ],
       "description": {
         "summary": "Package agents offers tools to agents.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package agents offers tools to agents.",
           "place": {
@@ -216,6 +217,7 @@
       ],
       "description": {
         "summary": "Package cli has the commands of the terminal.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package cli has the commands of the terminal.",
           "place": {
@@ -257,6 +259,7 @@
       ],
       "description": {
         "summary": "Package helpers has small helpers and no tag.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package helpers has small helpers and no tag.",
           "place": {
@@ -293,6 +296,7 @@
       ],
       "description": {
         "summary": "Package router routes the requests with chi.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package router routes the requests with chi.",
           "place": {
@@ -331,6 +335,7 @@
       ],
       "description": {
         "summary": "Package store keeps the data in databases.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package store keeps the data in databases.",
           "place": {
@@ -379,6 +384,7 @@
       ],
       "description": {
         "summary": "Package web answers the requests of the browser.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package web answers the requests of the browser.",
           "place": {

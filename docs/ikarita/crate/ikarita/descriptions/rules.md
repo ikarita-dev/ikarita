@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita::descriptions::rules"
-description: "Where and how to write the description of a part, in one short sentence for each kind of each reader (D328, `15`)."
+description: "The line that says how to describe a part (29b, D519): the command, with the path of the part as one word of a shell."
 x-ikarita-format: "1"
 ---
 
@@ -14,9 +14,8 @@ x-ikarita-format: "1"
 
 ## What it does
 
-> Where and how to write the description of a part, in one short
-> sentence for each kind of each reader (D328, `15`). The skill gives
-> the whole rule of each language.
+> The line that says how to describe a part (29b, D519): the command, with
+> the path of the part as one word of a shell.
 
 ## Entry points and pages
 
@@ -24,9 +23,8 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/descriptions/rules.rs:8`](../../../../../src/descriptions/rules.rs#L8)
-- [crate `ikarita-reader-js`](../../ikarita-reader-js.md) · approximate · `use` line, path in the code · [`src/descriptions/rules.rs:9`](../../../../../src/descriptions/rules.rs#L9)
-- [module `ikarita::messages`](../messages.md) · approximate · path in the code · [`src/descriptions/rules.rs:37`](../../../../../src/descriptions/rules.rs#L37)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/descriptions/rules.rs:4`](../../../../../src/descriptions/rules.rs#L4)
+- [module `ikarita::description_file`](../description_file.md) · approximate · `use` line · [`src/descriptions/rules.rs:6`](../../../../../src/descriptions/rules.rs#L6)
 
 ## Used by
 
@@ -37,12 +35,10 @@ None.
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
-  crate__ikarita_reader_js("crate ikarita-reader-js · library"):::outside
+  crate__ikarita__description_Ufile["module description_file"]:::outside
   crate__ikarita__descriptions__rules["module rules"]:::this
-  crate__ikarita__messages["module messages"]:::outside
   crate__ikarita__descriptions__rules -.-> crate__ikarita_model
-  crate__ikarita__descriptions__rules -.-> crate__ikarita_reader_js
-  crate__ikarita__descriptions__rules -.-> crate__ikarita__messages
+  crate__ikarita__descriptions__rules -.-> crate__ikarita__description_Ufile
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

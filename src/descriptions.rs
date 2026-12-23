@@ -1,14 +1,11 @@
-//! The rule of the descriptions (10b, 11a, D341 to D343): the parts that
-//! a change touches and that have no description in the code. The hook
-//! and `map` print them, and `check --base` fails on them.
+//! The rule of the descriptions (10b, 11a, D341 to D343, D594): the parts
+//! that a change touches and that have no description. The hook and `map`
+//! print them, and `check --base` names them.
 //!
-//! A part counts only when it can carry a description in the code: a
-//! code part (an App or a part inside an App) that is not a folder. The
-//! rule of "a part that the change touches" is in `touches`.
-//!
-//! Before a description template (D354), the hook and `check` only count
-//! the parts and name `<name> template`; after it, each line names the
-//! file of a part.
+//! A part counts only when a person expects a description of it: a code
+//! part (an App or a part inside an App) that is not a folder. The rule of
+//! "a part that the change touches" is in `touches`. A part whose
+//! description file git ignores never counts (29a, D593).
 
 mod rules;
 #[cfg(test)]
@@ -21,14 +18,14 @@ use ikarita_model::{Map, NAME, Part};
 use ikarita_reader_js::JS_FOLDER;
 use serde::Serialize;
 
+use crate::description_file::Homes;
 use crate::history::ages::hunks::{Mapped, map_range, parse_hunks};
 use crate::messages::Notice;
 use crate::output::Output;
 use crate::repository::Repository;
-use crate::settings::Template;
 use crate::shown::shown;
 
-pub use rules::{component_top, rule_of};
+pub use rules::rule_of;
 
 /// The most parts that the hook and `map` print one by one; a last line
 /// counts the others.
@@ -165,57 +162,75 @@ pub fn can_have_description(part: &Part) -> bool {
 /// # Errors
 ///
 /// The error of a call of git.
-pub fn missing(map: &Map, change: &Change) -> Result<Vec<Missing>, GitError> {
+pub fn missing(
+    repository: &Repository,
+    map: &Map,
+    change: &Change,
+) -> Result<Vec<Missing>, GitError> {
     let mut found = Vec::new();
     for part in &map.parts {
-        if part.description.is_some() || !can_have_description(part) {
-            continue;
-        }
-        if change.touches(part)? {
-            found.push(Missing {
-                word: part.word.clone(),
-                label: part.label.clone(),
-                path: part.code.path.clone(),
-                line: part.code.line,
-                rule: rule_of(part, component_top(change.top, part)),
-            });
+        if part.description.is_none() && can_have_description(part) && change.touches(part)? {
+            found.push(part);
         }
     }
-    Ok(found)
+    Ok(asked(repository, map, found)?
+        .into_iter()
+        .map(|part| Missing {
+            word: part.word.clone(),
+            label: part.label.clone(),
+            path: part.code.path.clone(),
+            line: part.code.line,
+            rule: rule_of(map, part),
+        })
+        .collect())
+}
+
+/// The parts whose description file git does not ignore: only for them
+/// does the tool ask for a description (29a, D593).
+///
+/// # Errors
+///
+/// The error of a call of git.
+pub fn asked<'m>(
+    repository: &Repository,
+    map: &Map,
+    parts: Vec<&'m Part>,
+) -> Result<Vec<&'m Part>, GitError> {
+    if parts.is_empty() {
+        return Ok(parts);
+    }
+    let homes = Homes::of(map);
+    let home = |part: &Part| {
+        homes
+            .file(part.name.as_str())
+            .unwrap_or_default()
+            .to_owned()
+    };
+    let mut files: Vec<String> = parts.iter().map(|part| home(part)).collect();
+    files.sort();
+    files.dedup();
+    let ignored = repository.git().ignored(&repository.root, &files)?;
+    Ok(parts
+        .into_iter()
+        .filter(|part| !ignored.contains(&home(part)))
+        .collect())
 }
 
 /// The notes of the parts that the change since `HEAD` touches and that
 /// have no description: for `map` (the working folder) and the hook
 /// `pre-commit` (the index of the commit). This is only a help: when git
 /// fails, nothing is printed.
-pub fn note_since_head(
-    repository: &Repository,
-    map: &Map,
-    (side, template): (Side, Option<Template>),
-    output: &mut Output,
-) {
+pub fn note_since_head(repository: &Repository, map: &Map, side: Side, output: &mut Output) {
     let found = Change::since_head(repository.git(), &repository.root, side)
-        .and_then(|change| missing(map, &change));
+        .and_then(|change| missing(repository, map, &change));
     if let Ok(found) = found {
-        print_notes(output, &found, template);
+        print_notes(output, &found);
     }
 }
 
-/// The notes of the hook and of `map` (D341, D354). Before a template:
-/// one line that counts the parts and names `<name> template`. After
-/// it: one line for each part, at most `SHOWN`, then one line for the
-/// others.
-pub fn print_notes(output: &mut Output, missing: &[Missing], template: Option<Template>) {
-    if missing.is_empty() {
-        return;
-    }
-    if template.is_none() {
-        output.note(Notice {
-            code: "no-description-total",
-            message: count_and_command(missing.len()),
-        });
-        return;
-    }
+/// The notes of the hook and of `map` (D341): one line for each part, at
+/// most `SHOWN`, then one line for the others.
+pub fn print_notes(output: &mut Output, missing: &[Missing]) {
     for part in missing.iter().take(SHOWN) {
         output.note(Notice {
             code: "no-description",
@@ -230,32 +245,10 @@ pub fn print_notes(output: &mut Output, missing: &[Missing], template: Option<Te
     }
 }
 
-/// The last line of the notes after a template, for the parts after
-/// the first `SHOWN`: `1 more part` or `<n> more parts`.
+/// The last line of the notes, for the parts after the first `SHOWN`: `1
+/// more part` or `<n> more parts`.
 #[must_use]
 pub fn more_parts(count: usize) -> String {
     let parts = if count == 1 { "part" } else { "parts" };
     format!("no description: {count} more {parts}; see \"Descriptions\" in docs/{NAME}/README.md.")
-}
-
-/// The line before a template (D354): `1 changed part has no
-/// description. To let agents write it, run: <name> template`.
-#[must_use]
-pub fn count_and_command(count: usize) -> String {
-    let them = if count == 1 { "it" } else { "them" };
-    format!(
-        "{} no description. To let agents write {them}, run: {NAME} template",
-        parts_have(count)
-    )
-}
-
-/// `1 changed part has` or `<n> changed parts have`: the start of a
-/// sentence.
-#[must_use]
-pub fn parts_have(count: usize) -> String {
-    if count == 1 {
-        "1 changed part has".to_owned()
-    } else {
-        format!("{count} changed parts have")
-    }
 }

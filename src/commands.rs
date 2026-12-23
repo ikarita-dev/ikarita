@@ -4,6 +4,7 @@
 
 pub mod check;
 pub mod check_descriptions;
+pub mod describe;
 pub mod first_map;
 pub mod hooks;
 pub mod map;
@@ -11,7 +12,6 @@ pub mod now;
 pub mod open;
 pub mod share;
 pub mod skill;
-pub mod template;
 pub mod unshare;
 
 use std::ffi::OsString;
@@ -23,6 +23,7 @@ use ikarita_exec::LanguageRunner;
 use ikarita_model::{Map, Reader, RunError, Tree};
 use serde::Serialize;
 
+use crate::description_file::EntryFiles;
 use crate::errors::ErrorMessage;
 use crate::folder::{FolderFile, Kind, answerable_by_git, listed, prefix};
 use crate::messages::{internal, map_folder_ignored, of_git, tool_older, version_unreadable};
@@ -105,6 +106,19 @@ pub fn map_of_tree_with(
     path: Option<OsString>,
     version: &str,
 ) -> Result<(CoreMap, Vec<MapFile>), ErrorMessage> {
+    let (all, _) = EntryFiles::load(&tree.root, &tree.files)?;
+    let mut made = code_map_of_tree(tree, path)?;
+    all.put_into(&mut made, &tree.root)?;
+    let files = map_files(&made.map, version);
+    Ok((made, files))
+}
+
+/// The map of the code of a tree, with no text of a description file.
+///
+/// # Errors
+///
+/// The error of a reader or of the core.
+pub fn code_map_of_tree(tree: &Tree, path: Option<OsString>) -> Result<CoreMap, ErrorMessage> {
     let runner = LanguageRunner::with_path(&tree.root, path)
         .map(|runner| runner.with_files(&tree.files))
         .map(|runner| match crate::parse_child::program() {
@@ -120,11 +134,9 @@ pub fn map_of_tree_with(
                 command, message, ..
             } => internal(&format!("\"{command}\" failed: {message}")),
         })?;
-    let readers = crate::readers::readers(crate::settings::custom_of_tree(tree));
+    let readers = crate::readers::readers();
     let readers: Vec<&dyn Reader> = readers.iter().map(AsRef::as_ref).collect();
-    let made = map_tree(tree, &readers, &runner).map_err(|error| ErrorMessage::of_core(&error))?;
-    let files = map_files(&made.map, version);
-    Ok((made, files))
+    map_tree(tree, &readers, &runner).map_err(|error| ErrorMessage::of_core(&error))
 }
 
 /// The warning `map-folder-ignored` (10d) when git ignores a map file:
@@ -159,7 +171,8 @@ pub fn warn_when_ignored(repository: &Repository, files: &[MapFile], output: &mu
 /// "The paths that the tool adds" (11a): `git add` of each map file, and
 /// `git rm --cached` of each path of the index under the map folder that
 /// is not a map file and is not in the working folder (the files of the
-/// tool that the run deleted, or that were already absent). A file that is
+/// tool that the run deleted, or that were already absent). A description
+/// file is never one of them: the hook puts it into the index by itself. A file that is
 /// in the working folder and is not a map file is a foreign file: it stays
 /// in the index as it is. `index` is a temporary index of the tool, or
 /// none for the index of the environment.
@@ -183,6 +196,7 @@ pub fn add_map(
         .map_err(|error| of_git(&error))?
         .into_iter()
         .filter(|path| !add.contains(path))
+        .filter(|path| !path.starts_with(&crate::description_file::folder()))
         .filter(|path| fs::symlink_metadata(root.join(path)).is_err())
         .collect();
     git.add_paths(root, index, &add, &remove)

@@ -28,9 +28,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-4 of 10 parts have no description in the code.
+4 of 10 parts have no description.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [Ruby file `lib/tidy/csv/version.rb`](ruby-app/@root/lib/tidy/csv/version~2erb.md) · [`lib/tidy/csv/version.rb`](../../lib/tidy/csv/version.rb)
 - [folder `exe`](ruby-app/@root/exe.md) · [`exe/tidy-csv`](../../exe/tidy-csv)

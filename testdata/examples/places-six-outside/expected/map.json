@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "crate:core",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "Holds the shared words of the six tools.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Holds the shared words of the six tools.",
           "place": {
@@ -51,6 +52,7 @@
       ],
       "description": {
         "summary": "Tool number 1 of the set.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Tool number 1 of the set.",
           "place": {
@@ -88,6 +90,7 @@
       ],
       "description": {
         "summary": "Tool number 2 of the set.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Tool number 2 of the set.",
           "place": {
@@ -125,6 +128,7 @@
       ],
       "description": {
         "summary": "Tool number 3 of the set.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Tool number 3 of the set.",
           "place": {
@@ -162,6 +166,7 @@
       ],
       "description": {
         "summary": "Tool number 4 of the set.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Tool number 4 of the set.",
           "place": {
@@ -199,6 +204,7 @@
       ],
       "description": {
         "summary": "Tool number 5 of the set.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Tool number 5 of the set.",
           "place": {
@@ -236,6 +242,7 @@
       ],
       "description": {
         "summary": "Tool number 6 of the set.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Tool number 6 of the set.",
           "place": {
@@ -271,6 +278,7 @@
       "outputs": [],
       "description": {
         "summary": "The first set of shared words.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The first set of shared words.",
           "place": {
@@ -305,6 +313,7 @@
       "outputs": [],
       "description": {
         "summary": "The second set of shared words.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The second set of shared words.",
           "place": {

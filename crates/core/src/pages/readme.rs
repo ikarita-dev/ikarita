@@ -102,11 +102,14 @@ fn descriptions(pages: &Pages, blocks: &mut Blocks) {
         .collect();
     let verb = if missing.len() == 1 { "has" } else { "have" };
     blocks.push(format!(
-        "{} of {} parts {verb} no description in the code.",
+        "{} of {} parts {verb} no description.",
         missing.len(),
         code.len()
     ));
-    blocks.push("The description of a part is its doc comment in the code.");
+    blocks.push(format!(
+        "The description of a part is its entry in `{}/descriptions/`, else its doc comment in the code.",
+        super::map_folder()
+    ));
     if !missing.is_empty() {
         // The parts of the map are sorted by stable name.
         let lines: Vec<String> = missing

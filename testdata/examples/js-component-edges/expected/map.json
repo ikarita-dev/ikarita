@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "js-app:.",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "The start of the odd files: it loads each one.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The start of the odd files: it loads each one.",
           "place": {
@@ -52,6 +53,7 @@
       ],
       "description": {
         "summary": "The start of the Vue CLI app.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The start of the Vue CLI app.",
           "place": {
@@ -117,6 +119,7 @@
       "outputs": [],
       "description": {
         "summary": "The frame of the Vue CLI app.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The frame of the Vue CLI app.",
           "place": {
@@ -151,6 +154,7 @@
       "outputs": [],
       "description": {
         "summary": "A greeting for the person.",
+        "descriptionFile": null,
         "docComment": {
           "text": "A greeting for the person.",
           "place": {
@@ -185,6 +189,7 @@
       "outputs": [],
       "description": {
         "summary": "The start of the Vue CLI app.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The start of the Vue CLI app.",
           "place": {
@@ -219,6 +224,7 @@
       "outputs": [],
       "description": {
         "summary": "The main layout of the pages.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The main layout of the pages.",
           "place": {
@@ -253,6 +259,7 @@
       "outputs": [],
       "description": {
         "summary": "The start of the pages of the Laravel app.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The start of the pages of the Laravel app.",
           "place": {
@@ -287,6 +294,7 @@
       "outputs": [],
       "description": {
         "summary": "A file with a byte order mark.",
+        "descriptionFile": null,
         "docComment": {
           "text": "A file with a byte order mark.",
           "place": {
@@ -344,6 +352,7 @@
       "outputs": [],
       "description": {
         "summary": "A file with the line ends of Windows.",
+        "descriptionFile": null,
         "docComment": {
           "text": "A file with the line ends of Windows.",
           "place": {
@@ -378,6 +387,7 @@
       "outputs": [],
       "description": {
         "summary": "A text in the template that ends it early.",
+        "descriptionFile": null,
         "docComment": {
           "text": "A text in the template that ends it early.",
           "place": {
@@ -435,6 +445,7 @@
       "outputs": [],
       "description": {
         "summary": "A script with no end tag.",
+        "descriptionFile": null,
         "docComment": {
           "text": "A script with no end tag.",
           "place": {
@@ -469,6 +480,7 @@
       "outputs": [],
       "description": {
         "summary": "A template in Pug.",
+        "descriptionFile": null,
         "docComment": {
           "text": "A template in Pug.",
           "place": {
@@ -503,6 +515,7 @@
       "outputs": [],
       "description": {
         "summary": "A text that holds an end tag of a script.",
+        "descriptionFile": null,
         "docComment": {
           "text": "A text that holds an end tag of a script.",
           "place": {
@@ -537,6 +550,7 @@
       "outputs": [],
       "description": {
         "summary": "The logic of the cart button, kept out of its component.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The logic of the cart button, kept out of its component.",
           "place": {
@@ -571,6 +585,7 @@
       "outputs": [],
       "description": {
         "summary": "The start of the odd files: it loads each one.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The start of the odd files: it loads each one.",
           "place": {

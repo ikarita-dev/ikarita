@@ -36,7 +36,7 @@ const VIEW_ENTRIES = {
 // a word on a box.
 function sample(classes) {
   if (classes === 'stale') return element('span', 'sample word-sample', NOT_UPDATED);
-  if (classes === 'none') return element('span', 'sample word-sample none', 'no description in the code');
+  if (classes === 'none') return element('span', 'sample word-sample none', 'no description yet');
   if (classes.startsWith('role ')) return roleSign(classes.slice(5), null);
   const node = element('span', `sample ${classes}`);
   node.setAttribute('aria-hidden', 'true');
@@ -51,7 +51,7 @@ function noDescriptionEntry(data) {
   const n = code.filter((part) => !part.description).length;
   if (n === 0) return [];
   const many = code.length === 1 ? 'part' : 'parts';
-  return [['none', `The part has no doc comment. This map has ${n} of ${code.length} ${many} with no description.`]];
+  return [['none', `The part has no description. This map has ${n} of ${code.length} ${many} with no description.`]];
 }
 
 // The shapes of the roles with a sign, when the map has such a part (D216).

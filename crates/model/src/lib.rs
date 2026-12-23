@@ -7,6 +7,8 @@ mod address;
 mod boundary;
 mod catalog;
 mod check;
+mod comments;
+mod description;
 mod folder_part;
 mod json;
 mod kind;
@@ -32,12 +34,14 @@ pub use boundary::{
 };
 pub use catalog::{Catalog, CatalogError, HostRow, PackageRow, Target, catalog};
 pub use check::MapProblem;
+pub use comments::{COMMENTS_LIMIT, Comments, CommentsRequest, unix_bytes, unix_text};
+pub use description::{Description, EntryText, Text, writer_words};
 pub use folder_part::{CONTENT_FOLDER, FOLDER_NOT_FIXED, ReadFact, STATIC_FOLDER};
 pub use json::ReadError;
 pub use kind::{Kind, PartKind};
 pub use map::{
-    Description, EntryPoint, FORMAT, Fact, Found, LeftOut, Map, NotLookedFor, NotRead, Page, Part,
-    Place, Relation, Span, Text,
+    EntryPoint, FORMAT, Fact, Found, LeftOut, Map, NotLookedFor, NotRead, Page, Part, Place,
+    Relation, Span,
 };
 pub use name::NAME;
 pub use package::{PackageFact, RunsFact, VariableFact, WorkerMainFact};

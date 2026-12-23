@@ -1,4 +1,4 @@
-use super::{Missing, count_and_command, more_parts, parts_have};
+use super::{Missing, more_parts};
 
 fn missing(line: Option<u32>) -> Missing {
     Missing {
@@ -21,25 +21,6 @@ fn a_line_names_the_part_its_place_and_its_rule() {
             .line_text()
             .starts_with("src/refunds.rs:12. ")
     );
-}
-
-#[test]
-fn the_count_agrees_with_its_verb() {
-    assert_eq!(parts_have(1), "1 changed part has");
-    assert_eq!(parts_have(3), "3 changed parts have");
-}
-
-#[test]
-fn the_line_before_a_template_counts_and_names_one_command() {
-    assert_eq!(
-        count_and_command(1),
-        "1 changed part has no description. To let agents write it, run: ikarita template"
-    );
-    assert_eq!(
-        count_and_command(2),
-        "2 changed parts have no description. To let agents write them, run: ikarita template"
-    );
-    assert!(count_and_command(1).len() < 100 - "ikarita: ".len());
 }
 
 #[test]

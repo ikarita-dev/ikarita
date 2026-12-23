@@ -33,9 +33,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-33 of 51 parts have no description in the code.
+33 of 51 parts have no description.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [module `shop-api::Cart`](crate/shop-api/+c+art.md) · [`crates/shop-api/src/lib.rs:3`](../../crates/shop-api/src/lib.rs#L3)
 - [module `shop-api::Index`](crate/shop-api/+i+ndex.md) · [`crates/shop-api/src/lib.rs:35`](../../crates/shop-api/src/lib.rs#L35)

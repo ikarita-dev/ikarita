@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "go-module:.",
@@ -12,6 +12,7 @@
       "outputs": [],
       "description": {
         "summary": "Package catalog keeps the list of products of the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package catalog keeps the list of products of the shop.\n\nEach product has a kind and a price.\n\nThe catalog also reads the list of suppliers.",
           "place": {
@@ -71,6 +72,7 @@
       ],
       "description": {
         "summary": "Package catalog keeps the list of products of the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package catalog keeps the list of products of the shop.\n\nEach product has a kind and a price.\n\nThe catalog also reads the list of suppliers.",
           "place": {
@@ -133,6 +135,7 @@
       ],
       "description": {
         "summary": "Package labels prints the labels of the shelves.",
+        "descriptionFile": null,
         "docComment": {
           "text": "   Package labels prints the labels of the shelves.\n\n   It prints one line for each shelf.",
           "place": {
@@ -169,6 +172,7 @@
       ],
       "description": {
         "summary": "Package prices computes the price of each product with its tax.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package prices computes the price of each product with its tax.",
           "place": {
@@ -205,6 +209,7 @@
       ],
       "description": {
         "summary": "Package stock counts the products in the store room.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package stock counts the products in the store room.",
           "place": {
@@ -241,6 +246,7 @@
       ],
       "description": {
         "summary": "Command export writes the catalog as a list of lines.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Command export writes the catalog as a list of lines.",
           "place": {

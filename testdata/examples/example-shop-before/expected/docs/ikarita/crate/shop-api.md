@@ -97,4 +97,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `shop-api::auth`](shop-api/auth.md) · Checks the token of a caller and says if the caller is a customer, a staff member or an agent. · uses 2, used by 1
 - [module `shop-api::error`](shop-api/error.md) · The one error type of the API, and how each error becomes an HTTP answer. · uses 0, used by 2
-- [module `shop-api::state`](shop-api/state.md) · No description in the code. · uses 1, used by 2
+- [module `shop-api::state`](shop-api/state.md) · No description yet. · uses 1, used by 2

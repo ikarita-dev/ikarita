@@ -30,9 +30,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-3 of 16 parts have no description in the code.
+3 of 16 parts have no description.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [crate `shop-silent`](crate/shop-silent.md) · [`crates/shop-silent/src/lib.rs`](../../crates/shop-silent/src/lib.rs)
 - [module `shop-text::included`](crate/shop-text/included.md) · [`crates/shop-text/src/included.rs`](../../crates/shop-text/src/included.rs)
@@ -56,5 +56,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [crate `shop-docs`](crate/shop-docs.md) · library · Writes the documents of the shop. Each document has one owner. · uses 0, used by 0
 - [crate `shop-inherit`](crate/shop-inherit.md) · library · The words of the whole shop. · uses 0, used by 0
-- [crate `shop-silent`](crate/shop-silent.md) · library · No description in the code. · uses 0, used by 0
+- [crate `shop-silent`](crate/shop-silent.md) · library · No description yet. · uses 0, used by 0
 - [crate `shop-text`](crate/shop-text.md) · library · Formats the texts of the shop. · uses 0, used by 0

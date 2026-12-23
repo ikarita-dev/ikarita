@@ -51,9 +51,9 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [folder `web/src/app/[slug]`](app/~5bslug~5d.md) · No description in the code. · uses 1, used by 0
+- [folder `web/src/app/[slug]`](app/~5bslug~5d.md) · No description yet. · uses 1, used by 0
 
 ### Row 2
 
-- [TypeScript file `web/src/app/cart.ts`](app/cart~2ets.md) · No description in the code. · uses 0, used by 1
+- [TypeScript file `web/src/app/cart.ts`](app/cart~2ets.md) · No description yet. · uses 0, used by 1
 - [TypeScript file `web/src/app/index.ts`](app/index~2ets.md) · Starts the shop. · uses 1, used by 1

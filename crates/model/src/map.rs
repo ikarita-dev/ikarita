@@ -7,17 +7,19 @@ use std::collections::HashSet;
 
 use serde::{Deserialize, Deserializer, Serialize};
 
+use crate::description::Description;
 use crate::kind::Kind;
 use crate::stable_name::StableName;
 use crate::values::{FactKind, FactName, Form, Interface, LeftOutReason, Output, Role};
 
 /// The value of `format` (02c). Format 2 has the role, the form and the
-/// word of each part (D204, D214).
-pub const FORMAT: u32 = 6;
+/// word of each part (D204, D214); format 7 the text of the description
+/// file (29a, D548).
+pub const FORMAT: u32 = 7;
 
 /// Reads a value that can be null, but refuses a missing key: each key of
 /// the map data is always present (02c).
-fn required<'de, D, T>(deserializer: D) -> Result<Option<T>, D::Error>
+pub(crate) fn required<'de, D, T>(deserializer: D) -> Result<Option<T>, D::Error>
 where
     D: Deserializer<'de>,
     T: Deserialize<'de>,
@@ -108,26 +110,6 @@ pub struct Span {
 pub struct Fact {
     pub name: FactName,
     pub value: String,
-}
-
-/// The description of a part (02b, D52, D117).
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
-pub struct Description {
-    pub summary: String,
-    #[serde(deserialize_with = "required")]
-    pub doc_comment: Option<Text>,
-    #[serde(deserialize_with = "required")]
-    pub manifest_description: Option<Text>,
-}
-
-/// One text of a description, with its first line and its last line.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
-pub struct Text {
-    pub text: String,
-    pub place: Place,
-    pub last_line: u32,
 }
 
 /// One entry point of a part (02b, D33).

@@ -31,9 +31,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-7 of 8 parts have no description in the code.
+7 of 8 parts have no description.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [TypeScript file `apps/web/app/api/cron/daily/route.ts`](js-app/apps-web/app/api/cron/daily/route~2ets.md) · [`apps/web/app/api/cron/daily/route.ts`](../../apps/web/app/api/cron/daily/route.ts)
 - [TypeScript file `apps/web/app/api/cron/weekly/route.ts`](js-app/apps-web/app/api/cron/weekly/route~2ets.md) · [`apps/web/app/api/cron/weekly/route.ts`](../../apps/web/app/api/cron/weekly/route.ts)

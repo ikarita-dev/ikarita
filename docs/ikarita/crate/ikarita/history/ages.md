@@ -34,7 +34,7 @@ Indirect: 5 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::descriptions`](../descriptions.md) · approximate · 1 relation of a part inside · [`src/descriptions.rs:24`](../../../../../src/descriptions.rs#L24)
+- [module `ikarita::descriptions`](../descriptions.md) · approximate · 1 relation of a part inside · [`src/descriptions.rs:22`](../../../../../src/descriptions.rs#L22)
 
 ## Neighbours
 
