@@ -62,6 +62,7 @@ pub fn not_looked_for_texts() -> Vec<String> {
         NO_CODE,
         NO_METHODS,
         ikarita_model::HOST_NOT_FIXED,
+        ikarita_model::FOLDER_NOT_FIXED,
     ]
     .map(str::to_owned)
     .to_vec()

@@ -32,27 +32,11 @@ None.
 - [module `ikarita-reader-js::facts`](facts.md) · approximate · `use` line · [`crates/reader-js/src/facts.rs:18`](../../../../crates/reader-js/src/facts.rs#L18)
 - [module `ikarita-reader-js::packages`](packages.md) · approximate · `use` line · [`crates/reader-js/src/packages.rs:15`](../../../../crates/reader-js/src/packages.rs#L15)
 - [module `ikarita-reader-js::parts`](parts.md) · approximate · `use` line · [`crates/reader-js/src/parts.rs:15`](../../../../crates/reader-js/src/parts.rs#L15)
+- [module `ikarita-reader-js::reads`](reads.md) · approximate · `use` line · [`crates/reader-js/src/reads.rs:10`](../../../../crates/reader-js/src/reads.rs#L10)
 - [module `ikarita-reader-js::vercel`](vercel.md) · approximate · `use` line · [`crates/reader-js/src/vercel.rs:15`](../../../../crates/reader-js/src/vercel.rs#L15)
 
 Indirect: 15 more parts, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_model("crate ikarita-model · library"):::outside
-  crate__ikarita_reader_js__calls["module calls"]
-  crate__ikarita_reader_js__facts["module facts"]
-  crate__ikarita_reader_js__kinds["module kinds"]:::this
-  crate__ikarita_reader_js__packages["module packages"]
-  crate__ikarita_reader_js__parts["module parts"]
-  crate__ikarita_reader_js__vercel["module vercel"]
-  crate__ikarita_reader_js__calls -.-> crate__ikarita_reader_js__kinds
-  crate__ikarita_reader_js__facts -.-> crate__ikarita_reader_js__kinds
-  crate__ikarita_reader_js__kinds -.-> crate__ikarita_model
-  crate__ikarita_reader_js__packages -.-> crate__ikarita_reader_js__kinds
-  crate__ikarita_reader_js__parts -.-> crate__ikarita_reader_js__kinds
-  crate__ikarita_reader_js__vercel -.-> crate__ikarita_reader_js__kinds
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

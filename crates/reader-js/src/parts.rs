@@ -18,8 +18,10 @@ use crate::scan::Repo;
 use crate::word::Words;
 
 mod files;
+mod static_folder;
 
 use files::{file_word, framework_files, handlers};
+use static_folder::StaticFolder;
 
 /// The names of an index file, in their order (19b).
 const INDEX: [&str; 8] = [
@@ -107,6 +109,12 @@ pub(crate) fn parts(
                 }
             }
         }
+        // The static folder takes the place of the folder part of its path
+        // (28a, D501).
+        let static_folder = StaticFolder::of(repo, apps, at, facts[at].words.word);
+        if let Some(found) = &static_folder {
+            folders.insert(found.path.clone(), found.name.clone());
+        }
         let parent_of = |path: &str| -> StableName {
             folders
                 .get(folder_of(path))
@@ -114,6 +122,10 @@ pub(crate) fn parts(
                 .unwrap_or_else(|| app_name.clone())
         };
         for (folder, folder_name) in &folders {
+            if let Some(found) = static_folder.as_ref().filter(|found| found.path == *folder) {
+                parts.push(found.part(parent_of(folder)));
+                continue;
+            }
             let inside: Vec<&str> = files[at]
                 .iter()
                 .copied()

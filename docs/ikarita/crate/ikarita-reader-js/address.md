@@ -32,13 +32,14 @@ None.
 - [module `ikarita-reader-js::literal`](literal.md) · approximate · 1 relation of a part inside · [`crates/reader-js/src/address/head.rs:139`](../../../../crates/reader-js/src/address/head.rs#L139)
 - [module `ikarita-reader-js::parse`](parse.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-js/src/address.rs:14`](../../../../crates/reader-js/src/address.rs#L14)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-js::parse`](parse.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/parse.rs:9`](../../../../crates/reader-js/src/parse.rs#L9)
+- [module `ikarita-reader-js::read_calls`](read_calls.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/reader-js/src/read_calls.rs:11`](../../../../crates/reader-js/src/read_calls.rs#L11)
 
-Indirect: 16 more parts, through the parts above.
+Indirect: 17 more parts, through the parts above.
 
 ## Neighbours
 
@@ -49,11 +50,13 @@ flowchart TB
   crate__ikarita_reader_js__env["module env"]
   crate__ikarita_reader_js__literal["module literal"]
   crate__ikarita_reader_js__parse["module parse"]
+  crate__ikarita_reader_js__read_Ucalls["module read_calls"]
   crate__ikarita_reader_js__address -.-> crate__ikarita_model
   crate__ikarita_reader_js__address -.-> crate__ikarita_reader_js__env
   crate__ikarita_reader_js__address -.-> crate__ikarita_reader_js__literal
   crate__ikarita_reader_js__address -.-> crate__ikarita_reader_js__parse
   crate__ikarita_reader_js__parse -.-> crate__ikarita_reader_js__address
+  crate__ikarita_reader_js__read_Ucalls -.-> crate__ikarita_reader_js__address
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```
