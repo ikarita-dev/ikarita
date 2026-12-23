@@ -1,10 +1,10 @@
 ---
 type: Spec
 title: "ikarita spec 28b — content folders and static folders: the needs, the examples, the tests, the decisions and the questions"
-description: "What the model, the core and the page need for the content folders (data parts on level 1) and the static folders (parts inside their App) of 28a, and for the fact `shown at`; the example repositories and the tests that the worker adds; the size of the page; the order of work; the decisions D500 to D512, with the four answers of the owner of 2026-12-23; the open questions. A draft: the spec as a whole is not accepted."
+description: "What the model, the core and the page need for the content folders (data parts on level 1) and the static folders (parts inside their App) of 28a, and for the fact `shown at`; the example repositories and the tests that the worker adds; the size of the page; the order of work; the decisions D500 to D512, with the answers of the owner of 2026-12-23. A draft: the spec as a whole is not accepted."
 tags: [ikarita, spec, content, static, map-every-piece]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T13:02:51+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T14:44:57+09:00" }
 ---
 
 This file is the second of two files on the pieces of an app that are
@@ -143,14 +143,14 @@ They go into [decisions](/decisions.md) when the owner accepts the spec.
 | Row | Decision |
 | --- | --- |
 | D500 | **The map shows each piece that makes the running app: a content folder that kept code reads and a static folder that a website serves, one box for each folder.** Tests, scripts, seeds, migrations, built output and third-party code stay off. `docs/` is a content folder only when kept code reads it while the app runs; else it stays off. The owner on 2026-12-20; **`docs/` confirmed by the owner on 2026-12-23.** |
-| D501 | **A static folder is a part inside the App that serves it** (role `inside`, kind `static-folder`, label = the name of the folder, stable name `static-folder:<path>`). It belongs to one website, as a `package.json` in a Rails folder is a part inside the Rails app. It takes the place of the folder part of its path (`js-folder:public`). No line from its App: the App contains it. **Confirmed by the owner on 2026-12-23.** |
+| D501 | **A static folder is a part inside the App that serves it** (role `inside`, kind `static-folder`, label = the name of the folder, stable name `static-folder:<path>`). It belongs to one website, as a `package.json` in a Rails folder is a part inside the Rails app. It takes the place of the folder part of its path (`js-folder:public`). No line from its App: the App contains it. **Confirmed by the owner on 2026-12-23**, also the rule of no line from the own App. |
 | D502 | **A content folder is a data part on level 1** (role `data`, kind `content-folder`, label = its path from the root, stable name `content-folder:<path>`), because several Apps can read it. **Confirmed by the owner on 2026-12-23.** |
 | D503 | **A folder part is described by its facts**: `files`, `folders`, and `served-at` or `shown-at`. One rule in the model: a code part needs a description unless it has the fact `files`. `ikarita check`, the counts, the template and the page use it. Proposed by the lead. |
 | D504 | **The static folders of the first release:** `public/` of the JavaScript frameworks of D333, `static/` of SvelteKit, and `public/` of a Rails app, which is no longer left out as `built`. A Worker of another App keeps its line "serves". Proposed by the lead. |
 | D505 | **A content folder is found by a path that is a fixed text in a call that reads files** (the tables of 28a), resolved to the first folder from the root that holds no code part and is no App folder. The line `reads-folder` is approximate. A read from a left-out file is no read. First release: JavaScript and Ruby. Proposed by the lead. |
 | D506 | **One box for one folder**: a static folder that the code also reads is the static folder inside its App, with the line "reads" (also from another App); an HTML page in it is a page of the static folder; a code file in it is a part inside the static folder. **The one box confirmed by the owner on 2026-12-23**; the rest proposed by the lead. |
 | D507 | **A folder part owns the files of its folder that no code part owns.** A changed lesson changes the content folder, and each part that reads it gets "may be affected" (the general rule, no exception). **Confirmed by the owner on 2026-12-23.** |
-| D508 | **A content folder has the fact `shown at`: the pages (label with `/` first) and the REST routes that the core reaches from the parts that read it**, by "used by" through `import`, `use-line`, `path`, `go-import`, `constant` and `calls`, across Apps, at most 6 steps, each part one time, stopping at a part with a page or a route; nearest first, then by label; at most 5, then `+N more`; approximate; no fact when no page is found. A static folder has no `shown at`. **The fact `shown at` in release A confirmed by the owner on 2026-12-23**; the rules of the walk proposed by the lead. |
+| D508 | **A content folder has the fact `shown at`: the pages (label with `/` first) and the REST routes that the core reaches from the parts that read it**, by "used by" through `import`, `use-line`, `path`, `go-import`, `constant` and `calls`, across Apps, at most 6 steps, each part one time, stopping at a part with a page or a route; nearest first, then by label; at most 5, then `+N more`; approximate; no fact when no page is found. A static folder has no `shown at`. **The fact `shown at` in release A confirmed by the owner on 2026-12-23**; the rules of the walk proposed by the lead and confirmed by the owner on 2026-12-23 (the worker reports `shown at` on three real apps). |
 | D509 | **What the map did not look for** gets the four entries of 28a. Proposed by the lead. |
 | D510 | **Two releases**: A = JavaScript and Ruby; B = Go, Rust and the source folder of a Wrangler file. PHP gets its static folder with the PHP reader (issue 9). Proposed by the lead. |
 | D511 | **The page change is small**: no new shape, colour or legend entry; one helper for "a code part with the fact `files`", the words of two facts and of one line, no "Not known from the code" for a folder part; under 1 000 bytes (estimate: about 550). Proposed by the lead. |
@@ -158,20 +158,13 @@ They go into [decisions](/decisions.md) when the owner accepts the spec.
 
 # Open questions for the owner
 
-1. **No line "serves" from the App to its own static folder.** The
-   answer of 2026-12-23 says "both lines" for a folder that is static and
-   read. The map draws no line from a part to a part inside it (19d, step
-   3), and the box of the static folder is inside the App, so the App
-   needs no line: the frame says it. The line "reads" stays, and a Worker
-   of another App keeps its line "serves". **Recommendation: no line from
-   the own App.**
-2. **The limits of the walk of `shown at`: 6 steps, and a stop at the
-   first part with a page or a route.** A file that imports almost
-   everything (an `index.ts` that re-exports all of `lib/`) can make many
-   pages show a folder that they do not show. The limit of 5 items and
-   the word "approximate" keep the card short and honest. **Recommendation:
-   keep these limits in release A; the worker reports `shown at` on three
-   real apps, and the owner decides after the pictures.**
+None. The owner answered the last two on 2026-12-23:
+
+1. **No line "serves" from the App to its own static folder**: the box
+   inside the App says it (D501).
+2. **The limits of the walk of `shown at`**: 6 steps, a stop at the first
+   part with a page or a route, at most 5 items. They stay in release A;
+   the worker reports `shown at` on three real apps (D508).
 
 # Related
 
