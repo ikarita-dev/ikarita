@@ -2,6 +2,7 @@
 
 ## 2026-12-23
 
+- The specs `28a` and `28b` take the four answers of the owner of 2026-12-23. A static folder is a part inside the App that serves it, and it takes the place of the folder part of its path; a content folder stays a data part on level 1. `docs/` is a content folder only when kept code reads it while the app runs. A changed lesson marks the parts that read it as "may be affected". A content folder gets the fact `shown at` in release A: the core walks the relations "used by" from the parts that read the folder to the pages and the REST routes, also across Apps and to the routes of a Rails controller. One rule in the model says that a code part with the fact `files` needs no description. The rows are now D500 to D512; the owner has not accepted the spec as a whole, so they are not in the decisions. Two new questions: no line "serves" from the App to its own static folder, and the limits of the walk.
 - The draft of the specs `28a` and `28b` (content folders and static folders) is on the branch `docs/content-static-spec`. The map shows a folder of content that the code reads and the static folder that a website serves, one box for each folder, with the role `data` and facts in place of a description. The first release covers JavaScript and Ruby; Go, Rust and the source folder of a Wrangler file come in a second release. The owner decided that `docs/` stays off the map. The rows D500 to D510 are proposed in `28b`; the owner has not confirmed them, so they are not in the decisions.
 
 ## 2026-12-21
