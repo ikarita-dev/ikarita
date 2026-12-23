@@ -138,6 +138,20 @@ module.exports = async function setup() {
   // The routes, the views and the associations of a Rails app (27e).
   pages.railsRoutes = out(scratch, 'rails-routes.html');
   ScratchRepo.ofExample(scratch, 'rails-routes', 'ruby-rails-routes').run(['open', '--out', pages.railsRoutes]);
+  // The content folders and the static folders (28a): one website with
+  // both, on a remote of GitHub, and the cases with a compared point.
+  const content = ScratchRepo.ofExample(scratch, 'content', 'content-next');
+  content.git(['remote', 'add', 'origin', GITHUB_REMOTE]);
+  content.git(['update-ref', 'refs/remotes/origin/main', 'HEAD']);
+  pages.content = out(scratch, 'content.html');
+  content.run(['open', '--out', pages.content]);
+  content.git(['rm', '-r', '-q', '--cached', 'content']);
+  content.git(['commit', '-q', '--no-verify', '-m', 'test']);
+  content.git(['update-ref', 'refs/remotes/origin/main', 'HEAD']);
+  pages.contentNotCommitted = out(scratch, 'content-not-committed.html');
+  content.run(['open', '--out', pages.contentNotCommitted]);
+  pages.contentCases = out(scratch, 'content-cases.html');
+  ScratchRepo.withComparedPoint(scratch, 'content-cases', 'content-cases').run(['open', '--out', pages.contentCases, '--since', 'HEAD~1']);
   pages.jobs = out(scratch, 'jobs.html');
   ScratchRepo.ofExample(scratch, 'jobs', 'jobs-wrangler').run(['open', '--out', pages.jobs]);
 
