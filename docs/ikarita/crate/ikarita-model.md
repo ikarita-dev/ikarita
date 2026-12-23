@@ -52,7 +52,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 17 parts inside, 5 related parts outside and 39 relations.
+This part has 18 parts inside, 5 related parts outside and 44 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -60,7 +60,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-model::boundary`](ikarita-model/boundary.md) · The reader boundary (03a): what a reader receives (`Tree`), what it gives back (`Facts`), and the trait `Reader`. · uses 8, used by 0
+- [module `ikarita-model::boundary`](ikarita-model/boundary.md) · The reader boundary (03a): what a reader receives (`Tree`), what it gives back (`Facts`), and the trait `Reader`. · uses 9, used by 0
 - [module `ikarita-model::catalog`](ikarita-model/catalog.md) · The catalog of known packages (21b, D273 to D275): the one table that maps a package of npm, crates.io or Go modules, or the host of an address (22b, D303), to an outside service or a database engine. · uses 1, used by 5
 - [module `ikarita-model::json`](ikarita-model/json.md) · The JSON form of the map data, byte by byte (02c): the writer and the reader. · uses 2, used by 0
 - [module `ikarita-model::name`](ikarita-model/name.md) · The one definition of the name of the product (D30, D62, D148). · uses 0, used by 0
@@ -75,17 +75,18 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita-model::address`](ikarita-model/address.md) · The addresses of the code (22a, D301, D302): what an address is, its host, the hosts that are never a service, and the facts of the readers that the core joins (the address join, the path join). · uses 2, used by 1
 - [module `ikarita-model::check`](ikarita-model/check.md) · The rules of the map data that a program can check on the data alone (02a, 02b, 02c): the order of each list, the fields that are never null or empty, the tree of parts, the relations and the form of each path and line. · uses 4, used by 1
+- [module `ikarita-model::folder_part`](ikarita-model/folder_part.md) · The folders that the running app needs and that are not code (28a): a content folder that the code reads and a static folder that a website serves, with the read of a path that gives them. · uses 4, used by 1
 - [module `ikarita-model::package`](ikarita-model/package.md) · The facts of the readers that the core joins after the parts (21a, 21c): a package of the catalog that a part declares or uses, an environment variable that a part reads, and the code that a job runs. · uses 3, used by 1
 - [module `ikarita-model::runner`](ikarita-model/runner.md) · The outside commands of a reader and the errors of a reader (03a): the `CommandRunner`, its output and its errors, and `ReaderError`. · uses 4, used by 2
 
 ### Row 4
 
-- [module `ikarita-model::map`](ikarita-model/map.md) · The map data (02a, 02b, 02c): the one document that holds the model. · uses 3, used by 7
-- [module `ikarita-model::stable_name`](ikarita-model/stable_name.md) · The stable names of the parts (02d, D34): the grammar, the crate key, the folders. · uses 3, used by 6
+- [module `ikarita-model::map`](ikarita-model/map.md) · The map data (02a, 02b, 02c): the one document that holds the model. · uses 3, used by 8
+- [module `ikarita-model::stable_name`](ikarita-model/stable_name.md) · The stable names of the parts (02d, D34): the grammar, the crate key, the folders. · uses 3, used by 7
 
 ### Row 5
 
-- [module `ikarita-model::kind`](ikarita-model/kind.md) · The kind of a part (02a, D32, D204): an open list. · uses 1, used by 3
+- [module `ikarita-model::kind`](ikarita-model/kind.md) · The kind of a part (02a, D32, D204): an open list. · uses 1, used by 4
 - [module `ikarita-model::parse`](ikarita-model/parse.md) · The parse child (03e, "The parse child"; D156, D163): a reader sends the work of its parse as requests, and gets the replies. · uses 0, used by 2
 - [module `ikarita-model::path`](ikarita-model/path.md) · The form of a path in the model (02a, 02d, 03a): relative to the root of the repository, with `/` between the names, and never `.` or `..` as a name. · uses 0, used by 2
-- [module `ikarita-model::values`](ikarita-model/values.md) · The closed lists of machine values of the model: roles, outputs, interface types, the names of the facts of a data store, the facts of the relation "uses" (02a, 02b), and the values of the reader boundary (03a). · uses 0, used by 9
+- [module `ikarita-model::values`](ikarita-model/values.md) · The closed lists of machine values of the model: roles, outputs, interface types, the names of the facts of a data store, the facts of the relation "uses" (02a, 02b), and the values of the reader boundary (03a). · uses 0, used by 10

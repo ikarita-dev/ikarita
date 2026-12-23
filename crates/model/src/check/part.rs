@@ -74,13 +74,20 @@ pub(super) fn check_part(
     }
     // A code part has only the facts of its Ruby code: a base class and
     // the module of a Rails app (D424, D426).
+    // A static folder has the facts of its files (28a).
+    let folder = part.is_folder_part();
     ensure!(
         !code
-            || part
-                .facts
-                .iter()
-                .all(|fact| matches!(fact.name, FactName::BaseClass | FactName::Module)),
-        "{name}: a code part has a fact other than base-class and module"
+            || part.facts.iter().all(|fact| match fact.name {
+                FactName::BaseClass | FactName::Module => !folder,
+                FactName::Files | FactName::Folders | FactName::ServedAt => folder,
+                _ => false,
+            }),
+        "{name}: a code part has a fact other than base-class and module, or than files, folders and served-at"
+    );
+    ensure!(
+        !folder || part.description.is_none(),
+        "{name}: a folder part has a description"
     );
     ensure!(
         strictly_sorted(&part.facts),
@@ -118,8 +125,8 @@ pub(super) fn check_part(
         "{name}: the files are not sorted"
     );
     ensure!(
-        code || part.files.is_empty(),
-        "{name}: only a code part has files"
+        code || folder || part.files.is_empty(),
+        "{name}: only a code part or a folder part has files"
     );
     for file in &part.files {
         ensure!(
@@ -183,7 +190,7 @@ fn check_text(name: &StableName, text: &Text) -> Result<(), MapProblem> {
 /// The link to the code and the span (02a): an app has no line; a part
 /// inside an app has a line exactly when it is written inside a file, and
 /// then its span is in the same file and contains that line; a data store
-/// has a line.
+/// has a line, and a content folder has none.
 fn check_code(part: &Part) -> Result<(), MapProblem> {
     let name = &part.name;
     let code = &part.code;
@@ -191,7 +198,8 @@ fn check_code(part: &Part) -> Result<(), MapProblem> {
     let line_ok = match part.role {
         Role::App => code.line.is_none(),
         Role::Inside => code.line.is_some() == part.span.is_some(),
-        Role::Data => code.line.is_some(),
+        // The code of a content folder is a file of it (28a).
+        Role::Data => code.line.is_none() == part.is_folder_part(),
         Role::Outside | Role::Job => true,
     };
     ensure!(

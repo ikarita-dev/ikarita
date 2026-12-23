@@ -13,7 +13,7 @@ use crate::values::{FactKind, FactName, Form, Interface, LeftOutReason, Output, 
 
 /// The value of `format` (02c). Format 2 has the role, the form and the
 /// word of each part (D204, D214).
-pub const FORMAT: u32 = 5;
+pub const FORMAT: u32 = 6;
 
 /// Reads a value that can be null, but refuses a missing key: each key of
 /// the map data is always present (02c).
@@ -282,6 +282,20 @@ impl Map {
 }
 
 impl Part {
+    /// True for a content folder and a static folder (28a, D503): the
+    /// fact `files` says it, not the kind.
+    #[must_use]
+    pub fn is_folder_part(&self) -> bool {
+        self.facts.iter().any(|fact| fact.name == FactName::Files)
+    }
+
+    /// The one rule of the description (28a, D503): a code part needs
+    /// one, unless its facts take its place.
+    #[must_use]
+    pub fn needs_description(&self) -> bool {
+        self.role.is_code() && !self.is_folder_part()
+    }
+
     /// Puts each list of the part in the order of the spec, with no
     /// equal items.
     pub fn sort(&mut self) {

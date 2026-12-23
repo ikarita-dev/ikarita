@@ -198,6 +198,16 @@ machine_values! {
         /// The module of a Rails app in its `config/application.rb` (27a,
         /// D426).
         Module = "module",
+        /// The files of a content folder or a static folder, by extension
+        /// (28a, D503): a part with this fact has facts in place of a
+        /// description.
+        Files = "files",
+        /// The folders directly in it (28a).
+        Folders = "folders",
+        /// The pages and routes that show a content folder (28a, D508).
+        ShownAt = "shown-at",
+        /// The path where the website serves a static folder (28a).
+        ServedAt = "served-at",
     }
 }
 
@@ -231,6 +241,9 @@ machine_values! {
         /// A Ruby file names a constant that the used file owns (27c,
         /// D403): approximate.
         Constant = "constant",
+        /// A file reads a content folder or a static folder (28a, D505):
+        /// approximate.
+        ReadsFolder = "reads-folder",
     }
 }
 
@@ -325,6 +338,7 @@ impl FactKind {
                 | FactKind::Address
                 | FactKind::Calls
                 | FactKind::Constant
+                | FactKind::ReadsFolder
         )
     }
 

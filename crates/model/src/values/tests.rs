@@ -44,7 +44,8 @@ fn each_list_has_the_machine_values_of_the_spec_in_its_order() {
             "runs",
             "address",
             "calls",
-            "constant"
+            "constant",
+            "reads-folder"
         ]
     );
     assert_eq!(
@@ -76,7 +77,11 @@ fn each_list_has_the_machine_values_of_the_spec_in_its_order() {
             "variable",
             "variable-by-name",
             "base-class",
-            "module"
+            "module",
+            "files",
+            "folders",
+            "shown-at",
+            "served-at"
         ]
     );
     assert_eq!(
@@ -199,7 +204,8 @@ fn the_facts_with_a_name() {
             FactKind::Runs,
             FactKind::Address,
             FactKind::Calls,
-            FactKind::Constant
+            FactKind::Constant,
+            FactKind::ReadsFolder
         ]
     );
 }
