@@ -46,7 +46,9 @@ file says how the page talks to the tool. The rows D346 to D360 and D391 to D395
 
 - **Only the standard library of Rust**: `std::net::TcpListener`, one
   small HTTP/1.1 reader with `Content-Length`, `Connection: close`, no
-  keep-alive, one request at a time on one thread. No new dependency
+  keep-alive, one request on each
+  connection and one thread for each connection (Safari opens a connection
+  before it needs one; on one thread, the page then waited 10 seconds). No new dependency
   (16d). The surface is four routes; a library would add more code than it
   saves.
 - **Address**: `127.0.0.1` only (never `0.0.0.0`, never `::`).

@@ -78,7 +78,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita::agents`](ikarita/agents.md) · The block of the tool in `AGENTS.md` (D340): the rules for any agent, between two marker lines, which `map` and the hook keep current. · uses 6, used by 2
 - [module `ikarita::descriptions`](ikarita/descriptions.md) · The rule of the descriptions (10b, 11a, D341 to D343): the parts that a change touches and that have no description in the code. · uses 10, used by 3
 - [module `ikarita::proposed`](ikarita/proposed.md) · The proposed part of the template view (23a, "The proposed part"; D351): the view opens on one real file part with no description, so the person sees the preview on their own code at once. · uses 2, used by 1
-- [module `ikarita::serve`](ikarita/serve.md) · The local server of `open` and `template` in a terminal (23b; D347 to D350): only the standard library, `127.0.0.1` only, one request at a time on one thread, the page as one complete file. · uses 16, used by 1
+- [module `ikarita::serve`](ikarita/serve.md) · The local server of `open` and `template` in a terminal (23b; D347 to D350): only the standard library, `127.0.0.1` only, one thread for each connection, the page as one complete file. · uses 16, used by 1
 
 ### Row 5
 

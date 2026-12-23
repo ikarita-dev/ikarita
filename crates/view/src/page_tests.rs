@@ -60,7 +60,7 @@ fn the_script_has_the_words_of_the_tree_the_path_the_card_and_the_position() {
         &format!("'{NAME}.tree'"),
         // 12e.
         "'No description in the code.'",
-        "'Your agent will add the description, using your template, the next time it changes this file.'",
+        "`Your agent will add the description${world.templated === 'file' ? '' : ', using your template,'} the next time it changes this file.`",
         "`From ${from}`",
         "Not on the map: ",
         "not read: ",

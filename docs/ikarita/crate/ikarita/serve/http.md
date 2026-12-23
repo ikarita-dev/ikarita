@@ -28,7 +28,7 @@ None.
 
 ## Used by
 
-- [module `ikarita::serve::describe`](describe.md) · approximate · `use` line, path in the code · [`src/serve/describe.rs:11`](../../../../../src/serve/describe.rs#L11)
+- [module `ikarita::serve::describe`](describe.md) · approximate · `use` line, path in the code · [`src/serve/describe.rs:12`](../../../../../src/serve/describe.rs#L12)
 - [module `ikarita::serve::routes`](routes.md) · approximate · `use` line, path in the code · [`src/serve/routes.rs:11`](../../../../../src/serve/routes.rs#L11)
 
 Indirect: 1 more part, through the parts above.

@@ -89,10 +89,7 @@ pub fn serve_page(
         root: repository.root.clone(),
         files: now.part_files(),
         forward: forward(service.clone(), run.version.to_owned(), run.env.to_vec()),
-        editor: Editor {
-            root: repository.root.clone(),
-            env: run.env.to_vec(),
-        },
+        editor: Editor::new(repository.root.clone(), run.env.to_vec()),
         map: now.map().clone(),
         remake: Box::new(again),
     };

@@ -2,6 +2,7 @@
 
 use std::ffi::OsString;
 use std::path::{Path, PathBuf};
+use std::sync::{Mutex, PoisonError};
 
 use ikarita_core::{entry_text, revision};
 use ikarita_git::{CommitError, Committed};
@@ -32,8 +33,10 @@ const LABEL: usize = 100;
 /// What Save and Commit need: the repository of the page.
 pub struct Editor {
     /// The root of the repository.
-    pub root: PathBuf,
-    pub env: Vec<(OsString, OsString)>,
+    root: PathBuf,
+    env: Vec<(OsString, OsString)>,
+    /// One Save or Commit at a time.
+    turn: Mutex<()>,
 }
 
 /// The revision of a description file, or `none` with no file.
@@ -84,6 +87,17 @@ fn label<'a>(part: &'a Part, root: &'a Path) -> std::borrow::Cow<'a, str> {
 }
 
 impl Editor {
+    /// The editor of the repository at the root, with the environment of
+    /// the command.
+    #[must_use]
+    pub fn new(root: PathBuf, env: Vec<(OsString, OsString)>) -> Editor {
+        Editor {
+            root,
+            env,
+            turn: Mutex::new(()),
+        }
+    }
+
     fn repository(&self) -> Result<Repository, ErrorMessage> {
         Repository::open(&self.root, &self.env)
     }
@@ -110,6 +124,7 @@ impl Editor {
             Ok(text) => text,
             Err(rule) => return (error(400, "describe-bad-text", rule), false),
         };
+        let _turn = self.turn.lock().unwrap_or_else(PoisonError::into_inner);
         match self.write(name, &text, (&file, base)) {
             Ok(answer) => {
                 let saved = answer.status == 200;
@@ -193,6 +208,7 @@ impl Editor {
         let (Some(part), Some(file)) = (part, file(name)) else {
             return Answer::empty(404);
         };
+        let _turn = self.turn.lock().unwrap_or_else(PoisonError::into_inner);
         match self.commit_file(&label(part, &self.root), &file) {
             Ok(answer) => answer,
             Err(failure) => failed(&failure),

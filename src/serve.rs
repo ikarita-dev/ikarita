@@ -1,6 +1,6 @@
 //! The local server of `open` and `template` in a terminal (23b; D347 to
-//! D350): only the standard library, `127.0.0.1` only, one request at a
-//! time on one thread, the page as one complete file. It stops with
+//! D350): only the standard library, `127.0.0.1` only, one thread for each
+//! connection, the page as one complete file. It stops with
 //! Ctrl+C, SIGTERM or SIGHUP, prints nothing more and exits 0.
 
 pub mod describe;
@@ -92,9 +92,13 @@ fn start(announce: impl FnOnce()) {
 /// the person; it runs only when the state is serving.
 pub fn serve(listener: &TcpListener, site: &Site, announce: impl FnOnce()) -> ! {
     start(announce);
-    loop {
-        if let Ok((stream, _)) = listener.accept() {
-            handle(stream, site);
+    // Safari opens a connection before it needs one. On one thread, the
+    // page waited 10 seconds for it.
+    std::thread::scope(|scope| {
+        loop {
+            if let Ok((stream, _)) = listener.accept() {
+                scope.spawn(|| handle(stream, site));
+            }
         }
-    }
+    })
 }

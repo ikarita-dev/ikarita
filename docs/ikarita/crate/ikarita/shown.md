@@ -35,7 +35,7 @@ None.
 - [module `ikarita::errors`](errors.md) · approximate · `use` line · [`src/errors.rs:8`](../../../../src/errors.rs#L8)
 - [module `ikarita::messages`](messages.md) · approximate · 1 relation of a part inside · [`src/messages/describe_words.rs:5`](../../../../src/messages/describe_words.rs#L5)
 - [module `ikarita::output`](output.md) · approximate · `use` line · [`src/output.rs:14`](../../../../src/output.rs#L14)
-- [module `ikarita::serve`](serve.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:17`](../../../../src/serve/describe.rs#L17)
+- [module `ikarita::serve`](serve.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:18`](../../../../src/serve/describe.rs#L18)
 
 Indirect: 17 more parts, through the parts above.
 
