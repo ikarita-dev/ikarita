@@ -1,25 +1,26 @@
 ---
 type: Spec
 title: "ikarita spec 31a — the PHP reader: releases, files, Apps, words, parser and limits"
-description: "How the PHP reader of issue 9 finds its files and its Apps (a Laravel app, a Symfony app, a CakePHP app, a Composer package, a PHP website or program), gives their label, word, outputs and tags, which files it reads as data (composer.json and the configuration of the frameworks), how the JavaScript of such an app goes into its box, the parser tree-sitter-php with its measures, the limits and the speed. The first of seven files on the PHP reader; a draft that the owner has not accepted."
+description: "How the PHP reader of issue 9 finds its files and its Apps (a Laravel app, a Symfony app, a CakePHP app, a Composer package, a PHP website or program), gives their label, word, outputs and tags, which files it reads as data (composer.json and the configuration of the frameworks), how the JavaScript of such an app goes into its box, the parser tree-sitter-php with its measures, the limits and the speed. The first of seven files on the PHP reader. The owner accepted the plan on 2026-12-23; nothing is built."
 tags: [ikarita, spec, php, issue-9]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T21:31:53+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:29:34+09:00" }
 ---
 
-This file is the first of seven files on the PHP reader (issue 9). It is a
-draft: the owner has not accepted it, and nothing is built. The proposed
-rows D552 to D586 and the open questions are in 31g.
+This file is the first of seven files on the PHP reader (issue 9). The
+owner accepted the plan on 2026-12-23. Nothing is built: the build starts
+when `0.1.0-alpha.19` is merged. The rows D552 to D586 are in 31g, each
+with its mark: what the owner confirmed and what the lead proposes.
 
 | File | What it specifies | Release |
 | --- | --- | --- |
 | `31a` (this file) | The releases, the files, the Apps, the word, the outputs, the tags, the parser, the limits, the speed | A |
-| [31b](/spec/31b-php-inside.md) | Folders and files, what is left out, the static folder, the descriptions, the template, the skill | A |
+| [31b](/spec/31b-php-inside.md) | Folders and files, what is left out, the static folder, the descriptions, the hash of the code | A |
 | [31c](/spec/31c-php-relations.md) | Class names, `require`, packages of the repository, services, the database engine, variables | A |
 | [31d](/spec/31d-php-examples.md) | The examples, the tests, the order of work, the size, the speed, the risks | A |
 | [31e](/spec/31e-php-routes-views.md) | Routes, views, commands | B |
-| [31f](/spec/31f-php-jobs-addresses.md) | Jobs, addresses, content folders, calls of the JavaScript, WordPress | C |
-| [31g](/spec/31g-php-decisions.md) | The proposed decisions, the open questions, out of scope, the sources | all |
+| [31f](/spec/31f-php-jobs-addresses.md) | Jobs, addresses, content folders, calls of the JavaScript | C |
+| [31g](/spec/31g-php-decisions.md) | The decisions, out of scope, the sources | all |
 
 **The goal.** A person opens the map of a Laravel, Symfony or CakePHP app
 and recognises it: the app, its models, controllers and services, which
@@ -29,13 +30,14 @@ cannot read` (D230).
 
 # The releases
 
-Three small releases (D552). Each one is useful alone.
+Three small releases (D552). Each one is useful alone. Python (issue 10)
+comes after them.
 
 | Release | What the person gets | Questions of the brief |
 | --- | --- | --- |
-| **A** | One box for each app. Its folders and files with the words of the framework. The description of each part. A line for each class that a file names, so also from a controller to its model, from a model to its relations and from a listener to its event. The services, the database engine, the static folder, and the JavaScript of the app inside its box. | 1, 2, 3, 4 |
-| **B** | What a user can reach: each route (`GET /orders/{id}`) on the controller that answers it, each view that a controller renders, each command. | 2, 4 |
-| **C** | What runs with no user (the declared schedules), the services that the code reaches by an address, the content folders with `shown at`, the line from the JavaScript to the route, and WordPress plugins and themes. | 1, 2, 4 |
+| **A**, `0.1.0-alpha.20` | One box for each app. Its folders and files with the words of the framework. The description of each part. A line for each class that a file names, so also from a controller to its model, from a model to its relations and from a listener to its event. The services, the database engine, the static folder, and the JavaScript of the app inside its box. | 1, 2, 3, 4 |
+| **B**, `0.1.0-alpha.21` | What a user can reach: each route (`GET /orders/{id}`) on the controller that answers it, each view that a controller renders, each command. | 2, 4 |
+| **C**, `0.1.0-alpha.22` | What runs with no user (the declared schedules), the services that the code reaches by an address, the content folders with `shown at`, and the line from the JavaScript to the route. | 1, 2, 4 |
 
 **Why A is useful alone.** The Ruby reader needed its constant rule in
 release A, because a Rails app has almost no `require` (D403). PHP is the
@@ -55,8 +57,10 @@ not depend on the framework.
   command: no `php`, `composer`, `artisan`, `bin/console` or `bin/cake`
   (D59). **It never runs code of the repository.** A configuration file
   in PHP is code: the reader reads only its literal forms from the tree.
-- It never reads `composer.lock`, `auth.json`, `.env` or
-  `config/app_local.php`. Open question 1 asks about `.env.example`.
+- It never opens `.env`, `.env.local` or another `.env` file, except
+  `.env.example`, from which it takes only the name of the database engine
+  (31c, D573). It never reads `composer.lock`, `auth.json` or
+  `config/app_local.php`.
 - **The code files** are the files with the extension `php`, in
   lowercase, and the files that `bin` of a `composer.json` names. **A
   template is no code file:** `*.blade.php`, `*.phtml`, `*.ctp`, `*.twig`,
@@ -75,6 +79,7 @@ not depend on the framework.
 | `composer.json` | `name`, `description`, `type`, `bin`; the package names and versions of `require` and `require-dev`; `autoload` (`psr-4`, `psr-0`, `classmap`, `files`, `exclude-from-classmap`); `extra.public-dir` | A |
 | `config/database.php` (Laravel), `config/packages/doctrine.yaml` (Symfony), `config/app.php` (CakePHP) | the engine of the database (31c) | A |
 | each `.php` file of `config/`; the `.yaml` files of `config/` of a Symfony app | the names of environment variables (31c) | A |
+| `.env.example` | one word: the name of the database engine (31c) | A |
 | the route files | the routes (31e) | B |
 | `routes/console.php`, `bootstrap/app.php`, `app/Console/Kernel.php` (Laravel) | the schedules (31f) | C |
 
@@ -273,6 +278,6 @@ the file system.
 # Related
 
 - [Inside an App](/spec/31b-php-inside.md), [the relations](/spec/31c-php-relations.md)
-- [The decisions and the open questions](/spec/31g-php-decisions.md)
+- [The decisions](/spec/31g-php-decisions.md)
 - [The Ruby reader](/spec/27a-ruby-reader.md), the pattern of this reader
 - [The parse child](/spec/03e-command-runner.md)
