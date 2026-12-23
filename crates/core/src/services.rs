@@ -62,7 +62,12 @@ pub(crate) fn catalog_join<'a>(
             item.facts
                 .insert(fact_of(FactName::Package, package_value(fact, feature)));
             if let (Some(schema), Some(_)) = (&fact.schema, row.variant) {
-                item.facts.insert(fact_of(FactName::Schema, schema.clone()));
+                let name = if fact.by_default {
+                    FactName::DefaultOf
+                } else {
+                    FactName::Schema
+                };
+                item.facts.insert(fact_of(name, schema.clone()));
             }
             uses.push(Use {
                 from: fact.from.clone(),

@@ -2,6 +2,36 @@
   "format": 8,
   "parts": [
     {
+      "name": "database:mysql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "MySQL database",
+      "label": "MySQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "laravel/framework in composer.json"
+        },
+        {
+          "name": "default-of",
+          "value": ".env.example"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Models/Customer.php",
+        "line": 5
+      },
+      "span": null,
+      "files": []
+    },
+    {
       "name": "js-file:resources/js/app.js",
       "kind": "js-file",
       "role": "inside",
@@ -826,6 +856,62 @@
       "files": []
     },
     {
+      "name": "service:s3",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "object storage",
+      "label": "S3 storage",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "aws/aws-sdk-php ^3.300 in composer.json"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "composer.json",
+        "line": 7
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:stripe",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "payment service",
+      "label": "Stripe",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "stripe/stripe-php ^17.0 in composer.json"
+        },
+        {
+          "name": "variable-by-name",
+          "value": "STRIPE_SECRET"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "composer.json",
+        "line": 9
+      },
+      "span": null,
+      "files": []
+    },
+    {
       "name": "static-folder:public",
       "kind": "static-folder",
       "role": "inside",
@@ -871,6 +957,36 @@
             "line": 1
           },
           "name": null
+        }
+      ]
+    },
+    {
+      "from": "php-app:.",
+      "to": "service:s3",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "composer.json",
+            "line": 7
+          },
+          "name": "aws/aws-sdk-php"
+        }
+      ]
+    },
+    {
+      "from": "php-app:.",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "composer.json",
+            "line": 9
+          },
+          "name": "stripe/stripe-php"
         }
       ]
     },
@@ -935,6 +1051,21 @@
       ]
     },
     {
+      "from": "php-file:app/Jobs/StoreReceipt.php",
+      "to": "service:s3",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/Jobs/StoreReceipt.php",
+            "line": 5
+          },
+          "name": "aws/aws-sdk-php"
+        }
+      ]
+    },
+    {
       "from": "php-file:app/Listeners/SendReceipt.php",
       "to": "php-file:app/Events/OrderPaid.php",
       "exact": true,
@@ -966,6 +1097,21 @@
     },
     {
       "from": "php-file:app/Models/Customer.php",
+      "to": "database:mysql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/Models/Customer.php",
+            "line": 5
+          },
+          "name": "laravel/framework"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Models/Customer.php",
       "to": "php-file:app/Models/Order.php",
       "exact": true,
       "found": [
@@ -976,6 +1122,21 @@
             "line": 12
           },
           "name": "App\\Models\\Order"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Models/Order.php",
+      "to": "database:mysql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/Models/Order.php",
+            "line": 6
+          },
+          "name": "laravel/framework"
         }
       ]
     },
@@ -1143,6 +1304,21 @@
           "name": "App\\Contracts\\Gateway"
         }
       ]
+    },
+    {
+      "from": "php-file:app/Services/Billing/StripeGateway.php",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/Services/Billing/StripeGateway.php",
+            "line": 6
+          },
+          "name": "stripe/stripe-php"
+        }
+      ]
     }
   ],
   "notLookedFor": [
@@ -1205,6 +1381,13 @@
     {
       "text": "tests, examples, benchmarks and build scripts",
       "place": null
+    },
+    {
+      "text": "the database engine that the environment chooses: the map shows the default of the configuration",
+      "place": {
+        "path": ".env.example",
+        "line": 2
+      }
     },
     {
       "text": "the difference between a read and a write",

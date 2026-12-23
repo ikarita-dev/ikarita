@@ -209,6 +209,7 @@ pub(crate) fn services(
             version: None,
             manifest: manifest(run, at),
             schema,
+            by_default: false,
         });
     }
     // A gem that names no engine by itself, or Active Record with no
@@ -274,6 +275,7 @@ fn declared(
             version: gem.version.clone(),
             manifest: manifest.to_owned(),
             schema: schema.filter(|_| engine).map(str::to_owned),
+            by_default: false,
         });
     };
     let list = &run.apps.list[at];

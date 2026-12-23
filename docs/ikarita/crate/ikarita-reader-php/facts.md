@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Puts together what the PHP reader gives to the map: the parts, the files that no part owns, and what the map did not look for.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 131ce34.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit f30c41b.
 
 ## Entry points and pages
 
@@ -33,8 +33,9 @@ None.
 - [module `ikarita-reader-php::parts`](parts.md) · approximate · `use` line · [`crates/reader-php/src/facts.rs:10`](../../../../crates/reader-php/src/facts.rs#L10)
 - [module `ikarita-reader-php::paths`](paths.md) · approximate · `use` line · [`crates/reader-php/src/facts.rs:11`](../../../../crates/reader-php/src/facts.rs#L11)
 - [module `ikarita-reader-php::run`](run.md) · approximate · `use` line · [`crates/reader-php/src/facts.rs:12`](../../../../crates/reader-php/src/facts.rs#L12)
+- [module `ikarita-reader-php::services`](services.md) · approximate · `use` line · [`crates/reader-php/src/facts.rs:13`](../../../../crates/reader-php/src/facts.rs#L13)
 
-Indirect: 11 more parts, through the parts above.
+Indirect: 13 more parts, through the parts above.
 
 ## Used by
 

@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Walks the syntax tree of a PHP file and collects the names, calls, require lines and comments that become lines and descriptions on the map.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 9cd5cf9.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit f30c41b.
 
 ## Entry points and pages
 
@@ -25,10 +25,12 @@ None.
 ## Uses
 
 - [module `ikarita-reader-php::parse::convention`](convention.md) · approximate · `use` line · [`crates/reader-php/src/parse/walk.rs:6`](../../../../../crates/reader-php/src/parse/walk.rs#L6)
-- [module `ikarita-reader-php::parse::doc`](doc.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-php/src/parse/walk.rs:10`](../../../../../crates/reader-php/src/parse/walk.rs#L10)
+- [module `ikarita-reader-php::parse::doc`](doc.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-php/src/parse/walk.rs:11`](../../../../../crates/reader-php/src/parse/walk.rs#L11)
+- [module `ikarita-reader-php::parse::env`](env.md) · approximate · path in the code · [`crates/reader-php/src/parse/walk.rs:87`](../../../../../crates/reader-php/src/parse/walk.rs#L87)
 - [module `ikarita-reader-php::parse::errors`](errors.md) · approximate · `use` line · [`crates/reader-php/src/parse/walk.rs:7`](../../../../../crates/reader-php/src/parse/walk.rs#L7)
 - [module `ikarita-reader-php::parse::names`](names.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parse/walk.rs:8`](../../../../../crates/reader-php/src/parse/walk.rs#L8)
 - [module `ikarita-reader-php::parse::path`](path.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parse/walk.rs:9`](../../../../../crates/reader-php/src/parse/walk.rs#L9)
+- [module `ikarita-reader-php::parse::settings`](settings.md) · approximate · `use` line · [`crates/reader-php/src/parse/walk.rs:10`](../../../../../crates/reader-php/src/parse/walk.rs#L10)
 
 ## Used by
 
@@ -36,21 +38,7 @@ None.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_reader_php__parse__convention["module convention"]
-  crate__ikarita_reader_php__parse__doc["module doc"]
-  crate__ikarita_reader_php__parse__errors["module errors"]
-  crate__ikarita_reader_php__parse__names["module names"]
-  crate__ikarita_reader_php__parse__path["module path"]
-  crate__ikarita_reader_php__parse__walk["module walk"]:::this
-  crate__ikarita_reader_php__parse__walk -.-> crate__ikarita_reader_php__parse__convention
-  crate__ikarita_reader_php__parse__walk -.-> crate__ikarita_reader_php__parse__doc
-  crate__ikarita_reader_php__parse__walk -.-> crate__ikarita_reader_php__parse__errors
-  crate__ikarita_reader_php__parse__walk -.-> crate__ikarita_reader_php__parse__names
-  crate__ikarita_reader_php__parse__walk -.-> crate__ikarita_reader_php__parse__path
-  classDef this stroke-width:3px
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.
 
 ## Inside
 

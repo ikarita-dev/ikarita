@@ -183,7 +183,10 @@ The reader gives `PackageFact`s (21a) with the new ecosystem `packagist`
 | Kind | From | Fact |
 | --- | --- | --- |
 | Declared | the App | each package of `require`, with its version text; `place` = its line in `composer.json` |
-| Used | the file | a class name whose start is the `lib` of a `packagist` row, when the App names that package |
+| Used | the file | a class name whose start is the `lib` of a `packagist` row, when the App names that package, or another package of the same service (D607: `laravel/cashier` brings `stripe/stripe-php`) |
+
+The App never declares its framework as a database: only a file that uses
+it has the line.
 
 - **The column `lib`** of `packages.txt` holds the namespace of the
   package (`Stripe`, `Aws\S3`), on each row, as for `rubygems` (D408).
@@ -200,7 +203,7 @@ Three frameworks have one virtual row with the engine as `variant`:
 
 | Package | `lib` | A file that uses the database names |
 | --- | --- | --- |
-| `laravel/framework` | `Illuminate\Database` | `Illuminate\Database\…`, `Illuminate\Foundation\Auth\User`, the facades `DB` and `Schema` |
+| `laravel/framework` | `Illuminate\Database` | `Illuminate\Database\…`, `Illuminate\Foundation\Auth\User`, the facades `DB` and `Schema`. The facade `Redis` counts for `ext-redis` or `predis/predis` |
 | `doctrine/orm`, `doctrine/dbal` | `Doctrine\ORM`, `Doctrine\DBAL` | these namespaces |
 | `cakephp/cakephp` | `Cake\ORM` | `Cake\ORM\…`, `Cake\Datasource\ConnectionManager` |
 
@@ -229,9 +232,19 @@ step that gives one:
 - **Steps 1 (CakePHP only), 3 and 4 give a default, not a proof:** the
   server can choose another engine. The map shows the engine **with a
   note** (confirmed by the owner on 2026-12-23): the card of the database
-  says `default of config/database.php: the environment can choose another
-  engine`, from a new fact `default-of` with the path of the file; and
-  "What the map did not look for" has the entry below, at that line.
+  has the fact `default-of`, with the words `engine by default (the
+  environment can change it)` and the path of the file. "What the map did
+  not look for" has the entry below, at that line. An engine with no doubt
+  has the fact `schema`, with the words `engine set in`.
+- **The configuration file can be in another folder:** the first file of the
+  App whose path ends with `config/database.php`, in any case
+  (`app/Config/database.php`). CakePHP: `config/app.php`, else
+  `config/app.default.php`.
+- **Plain PHP** (D606): `new PDO('mysql:host=…')` gives the engine from the
+  word before the first `:` and nothing else of the text; `mysqli`,
+  `mysqli_connect`, `pg_connect`, `sqlsrv_connect` and `SQLite3` name it by
+  themselves. The map says `ext-pdo_mysql in db.php` when there is no
+  `composer.json`.
 - With no step: the entry `database packages that do not name their
   engine` (21a). This is the normal case of a Symfony app whose only sign
   is `DATABASE_URL`.

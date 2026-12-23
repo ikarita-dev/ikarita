@@ -2,6 +2,36 @@
   "format": 8,
   "parts": [
     {
+      "name": "database:mysql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "MySQL database",
+      "label": "MySQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "cakephp/cakephp in composer.json"
+        },
+        {
+          "name": "default-of",
+          "value": "config/app.php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "plugins/Fines/src/Model/Table/FinesTable.php",
+        "line": 5
+      },
+      "span": null,
+      "files": []
+    },
+    {
       "name": "php-app:.",
       "kind": "php-app",
       "role": "app",
@@ -608,6 +638,21 @@
       ]
     },
     {
+      "from": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+      "to": "database:mysql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "plugins/Fines/src/Model/Table/FinesTable.php",
+            "line": 5
+          },
+          "name": "cakephp/cakephp"
+        }
+      ]
+    },
+    {
       "from": "php-file:src/Controller/BooksController.php",
       "to": "php-file:src/Model/Table/BooksTable.php",
       "exact": false,
@@ -634,6 +679,51 @@
             "line": 15
           },
           "name": "fetchTable Loans"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Model/Entity/Book.php",
+      "to": "database:mysql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/Model/Entity/Book.php",
+            "line": 5
+          },
+          "name": "cakephp/cakephp"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Model/Table/AuthorsTable.php",
+      "to": "database:mysql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/Model/Table/AuthorsTable.php",
+            "line": 5
+          },
+          "name": "cakephp/cakephp"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Model/Table/BooksTable.php",
+      "to": "database:mysql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/Model/Table/BooksTable.php",
+            "line": 5
+          },
+          "name": "cakephp/cakephp"
         }
       ]
     },
@@ -679,6 +769,21 @@
             "line": 15
           },
           "name": "hasMany OpenLoans"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Model/Table/LoansTable.php",
+      "to": "database:mysql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/Model/Table/LoansTable.php",
+            "line": 5
+          },
+          "name": "cakephp/cakephp"
         }
       ]
     },
@@ -758,6 +863,13 @@
     {
       "text": "tests, examples, benchmarks and build scripts",
       "place": null
+    },
+    {
+      "text": "the database engine that the environment chooses: the map shows the default of the configuration",
+      "place": {
+        "path": "config/app.php",
+        "line": 8
+      }
     },
     {
       "text": "the difference between a read and a write",

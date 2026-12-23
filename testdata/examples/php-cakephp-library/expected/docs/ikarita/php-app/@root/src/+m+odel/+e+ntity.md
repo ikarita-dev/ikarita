@@ -22,7 +22,7 @@ None.
 
 ## Uses
 
-None.
+- [MySQL database `MySQL`](../../../../data-store/database-mysql.md) · exact · 1 relation of a part inside · [`src/Model/Entity/Book.php:5`](../../../../../../src/Model/Entity/Book.php#L5)
 
 ## Used by
 
@@ -30,21 +30,31 @@ None.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  data_store__database_mysql[("MySQL database MySQL")]:::outside
+  php_app___Aroot__src___Pm_Podel___Pe_Pntity["CakePHP entities Entity"]:::this
+  php_app___Aroot__src___Pm_Podel___Pe_Pntity --> data_store__database_mysql
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```
 
 ## Inside
 
-This part has 1 part inside, 0 related parts outside and 0 relations.
+This part has 1 part inside, 1 related part outside and 1 relation.
 
 ```mermaid
 flowchart TB
+  data_store__database_mysql[("MySQL database MySQL")]:::outside
   subgraph php_app___Aroot__src___Pm_Podel___Pe_Pntity ["CakePHP entities Entity"]
     php_app___Aroot__src___Pm_Podel___Pe_Pntity___Pb_Pook_T2ephp["PHP file Book.php"]
   end
+  php_app___Aroot__src___Pm_Podel___Pe_Pntity___Pb_Pook_T2ephp --> data_store__database_mysql
+  classDef outside stroke-dasharray:4 3
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 
 ### Row 1
 
-- [PHP file `src/Model/Entity/Book.php`](+e+ntity/+b+ook~2ephp.md) · One book, with the number of its copies. · uses 0, used by 0
+- [PHP file `src/Model/Entity/Book.php`](+e+ntity/+b+ook~2ephp.md) · One book, with the number of its copies. · uses 1, used by 0

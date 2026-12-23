@@ -22,6 +22,7 @@ None.
 
 ## Uses
 
+- [MySQL database `MySQL`](../../../../../data-store/database-mysql.md) · exact · package `cakephp/cakephp` · [`src/Model/Table/BooksTable.php:5`](../../../../../../../src/Model/Table/BooksTable.php#L5)
 - [PHP file `src/Model/Table/AuthorsTable.php`](+a+uthors+t+able~2ephp.md) · approximate · `belongsTo Authors` · [`src/Model/Table/BooksTable.php:14`](../../../../../../../src/Model/Table/BooksTable.php#L14)
 - [PHP file `src/Model/Table/LoansTable.php`](+l+oans+t+able~2ephp.md) · approximate · `hasMany OpenLoans` · [`src/Model/Table/BooksTable.php:15`](../../../../../../../src/Model/Table/BooksTable.php#L15)
 - [CakePHP plugins `plugins`](../../../plugins.md) · approximate · 1 relation of a part inside · [`src/Model/Table/BooksTable.php:16`](../../../../../../../src/Model/Table/BooksTable.php#L16)
@@ -37,11 +38,13 @@ Indirect: 1 more part, through the parts above.
 
 ```mermaid
 flowchart TB
+  data_store__database_mysql[("MySQL database MySQL")]:::outside
   php_app___Aroot__src___Pm_Podel___Pt_Pable___Pa_Puthors_Pt_Pable_T2ephp["PHP file AuthorsTable.php"]
   php_app___Aroot__src___Pm_Podel___Pt_Pable___Pb_Pooks_Pt_Pable_T2ephp["PHP file BooksTable.php"]:::this
   php_app___Aroot__src___Pm_Podel___Pt_Pable___Pl_Poans_Pt_Pable_T2ephp["PHP file LoansTable.php"]
   php_app___Aroot__plugins["CakePHP plugins plugins"]:::outside
   php_app___Aroot__src___Pc_Pontroller["CakePHP controllers Controller"]:::outside
+  php_app___Aroot__src___Pm_Podel___Pt_Pable___Pb_Pooks_Pt_Pable_T2ephp --> data_store__database_mysql
   php_app___Aroot__src___Pm_Podel___Pt_Pable___Pb_Pooks_Pt_Pable_T2ephp -.-> php_app___Aroot__src___Pm_Podel___Pt_Pable___Pa_Puthors_Pt_Pable_T2ephp
   php_app___Aroot__src___Pm_Podel___Pt_Pable___Pb_Pooks_Pt_Pable_T2ephp -.-> php_app___Aroot__src___Pm_Podel___Pt_Pable___Pl_Poans_Pt_Pable_T2ephp
   php_app___Aroot__src___Pm_Podel___Pt_Pable___Pb_Pooks_Pt_Pable_T2ephp -.-> php_app___Aroot__plugins

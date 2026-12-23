@@ -21,6 +21,7 @@ fn npm(from: &str, package: &str, declared: bool, path: &str, line: u32) -> Pack
         version: Some("^14.2.0".to_owned()),
         manifest: "web/package.json".to_owned(),
         schema: None,
+        by_default: false,
     }
 }
 

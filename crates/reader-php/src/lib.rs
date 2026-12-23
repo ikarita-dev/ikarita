@@ -6,6 +6,7 @@ mod child;
 mod comments;
 mod composer;
 mod describe;
+mod engine;
 mod entries;
 mod facts;
 mod frameworks;
@@ -18,9 +19,11 @@ mod parts;
 mod paths;
 mod require;
 mod run;
+mod services;
 mod stack;
 #[cfg(test)]
 mod token_tests;
+mod used;
 mod word;
 
 pub use entries::not_looked_for_texts;

@@ -22,6 +22,7 @@ None.
 
 ## Uses
 
+- [MySQL database `MySQL`](../../../data-store/database-mysql.md) · exact · 1 relation of a part inside · [`plugins/Fines/src/Model/Table/FinesTable.php:5`](../../../../../plugins/Fines/src/Model/Table/FinesTable.php#L5)
 - [folder `src`](../src.md) · approximate · 1 relation of a part inside · [`plugins/Fines/src/Controller/FinesController.php:14`](../../../../../plugins/Fines/src/Controller/FinesController.php#L14)
 
 ## Used by
@@ -32,8 +33,10 @@ None.
 
 ```mermaid
 flowchart TB
+  data_store__database_mysql[("MySQL database MySQL")]:::outside
   php_app___Aroot__plugins___Pf_Pines["folder Fines"]:::this
   php_app___Aroot__src["folder src"]:::outside
+  php_app___Aroot__plugins___Pf_Pines --> data_store__database_mysql
   php_app___Aroot__plugins___Pf_Pines -.-> php_app___Aroot__src
   php_app___Aroot__src -.-> php_app___Aroot__plugins___Pf_Pines
   classDef this stroke-width:3px
@@ -42,14 +45,16 @@ flowchart TB
 
 ## Inside
 
-This part has 1 part inside, 1 related part outside and 2 relations.
+This part has 1 part inside, 2 related parts outside and 3 relations.
 
 ```mermaid
 flowchart TB
+  data_store__database_mysql[("MySQL database MySQL")]:::outside
   php_app___Aroot__src["folder src"]:::outside
   subgraph php_app___Aroot__plugins___Pf_Pines ["folder Fines"]
     php_app___Aroot__plugins___Pf_Pines__src["folder src"]
   end
+  php_app___Aroot__plugins___Pf_Pines__src --> data_store__database_mysql
   php_app___Aroot__plugins___Pf_Pines__src -.-> php_app___Aroot__src
   php_app___Aroot__src -.-> php_app___Aroot__plugins___Pf_Pines__src
   classDef outside stroke-dasharray:4 3
@@ -59,4 +64,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [folder `plugins/Fines/src`](+f+ines/src.md) · No description yet. · uses 1, used by 1
+- [folder `plugins/Fines/src`](+f+ines/src.md) · No description yet. · uses 2, used by 1

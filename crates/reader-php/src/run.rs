@@ -5,8 +5,9 @@ use ikarita_model::{LeftOutReason, ReaderError};
 use crate::apps::{self, Apps};
 use crate::child::{PhpFiles, Read};
 use crate::keep::{self, Code, Plan};
-use crate::paths::at_or_below;
+use crate::paths::{at_or_below, is_php};
 use crate::require::{Found, resolve};
+use crate::services::config_files;
 
 /// One `require` that reaches a code file of the repository, or none.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -51,13 +52,19 @@ pub(crate) fn run(repo: &[String], files: &mut PhpFiles) -> Result<Run, ReaderEr
                 .into_iter()
                 .filter(|path| !dropped.iter().any(|folder| at_or_below(folder, path)))
                 .collect();
-            return Ok(Run {
+            let run = Run {
                 apps,
                 plan,
                 kept,
                 loose,
                 requires,
-            });
+            };
+            // The configuration files are no parts; their settings and
+            // variables are read as data (31c).
+            for at in 0..run.apps.list.len() {
+                files.read_all(config_files(repo, &run, at).filter(|path| is_php(path)))?;
+            }
+            return Ok(run);
         }
         let (stay, empty): (Vec<_>, Vec<_>) = apps
             .list

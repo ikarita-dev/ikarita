@@ -2,34 +2,34 @@
   "now": [
     {
       "open": null,
-      "width": 416,
-      "height": 328,
-      "rowCount": 3,
+      "width": 423,
+      "height": 478,
+      "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 355.6,
-        "height": 192,
-        "heightNow": 192
+        "width": 362.8,
+        "height": 342,
+        "heightNow": 342
       },
       "head": {
         "x": 44,
         "y": 148,
-        "width": 221.6,
+        "width": 228.8,
         "height": 28,
-        "text": "php-cakephp-library · 1 part"
+        "text": "php-cakephp-library · 2 parts"
       },
       "path": [
         {
           "name": null,
           "text": "php-cakephp-library",
-          "x": 121.7,
+          "x": 125.3,
           "y": 30,
           "width": 172.2,
           "height": 34
         }
       ],
-      "contains": "M207.8 64C207.8 95 154.8 95 154.8 126L154.8 142L154.8 148",
+      "contains": "M211.4 64C211.4 95 158.4 95 158.4 126L158.4 142L158.4 148",
       "boxes": [
         {
           "part": "php-app:.",
@@ -37,19 +37,42 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 105.8,
+          "x": 109.4,
           "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:mysql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 109.4,
+          "y": 352,
           "width": 204,
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "php-app:.",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M211.4 298L211.4 345",
+          "arrow": {
+            "x": 211.4,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
     },
     {
       "open": "php-app:.",
       "width": 582,
-      "height": 478,
-      "rowCount": 4,
+      "height": 630,
+      "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
@@ -116,14 +139,36 @@
           "y": 352,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "database:mysql",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 205,
+          "y": 546,
+          "width": 172,
+          "height": 54
         }
       ],
       "lines": [
         {
           "from": "php-folder:plugins",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M120.3 298C120.3 321 172 321 172 344L172 456L172 468L172 484C172 511.5 258.3 511.5 258.3 539",
+          "arrow": {
+            "x": 258.3,
+            "y": 546,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:plugins",
           "to": "php-folder:src",
           "removed": false,
-          "path": "M133.2 298C133.2 321.5 252.2 321.5 252.2 345",
+          "path": "M172 298C172 321.5 252.2 321.5 252.2 345",
           "arrow": {
             "x": 252.2,
             "y": 352,
@@ -132,11 +177,22 @@
         },
         {
           "from": "php-folder:src",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M291 448L291 468L291 484C291 511.5 323.7 511.5 323.7 539",
+          "arrow": {
+            "x": 323.7,
+            "y": 546,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:src",
           "to": "php-folder:plugins",
           "removed": false,
-          "path": "M210.8 305C210.8 328.5 329.8 328.5 329.8 352",
+          "path": "M223.7 305C223.7 328.5 329.8 328.5 329.8 352",
           "arrow": {
-            "x": 210.8,
+            "x": 223.7,
             "y": 298,
             "direction": "up"
           }
@@ -146,8 +202,8 @@
     {
       "open": "php-folder:plugins",
       "width": 469,
-      "height": 436,
-      "rowCount": 4,
+      "height": 588,
+      "rowCount": 5,
       "frame": {
         "x": 63.8,
         "y": 242,
@@ -211,9 +267,31 @@
           "y": 310,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "database:mysql",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 148.4,
+          "y": 504,
+          "width": 172,
+          "height": 54
         }
       ],
       "lines": [
+        {
+          "from": "php-folder:plugins/Fines",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M234.4 406L234.4 426L234.4 442L234.4 497",
+          "arrow": {
+            "x": 234.4,
+            "y": 504,
+            "direction": "down"
+          }
+        },
         {
           "from": "php-folder:plugins/Fines",
           "to": "php-folder:src",
@@ -241,8 +319,8 @@
     {
       "open": "php-folder:plugins/Fines",
       "width": 566,
-      "height": 436,
-      "rowCount": 4,
+      "height": 588,
+      "rowCount": 5,
       "frame": {
         "x": 123.1,
         "y": 242,
@@ -314,9 +392,31 @@
           "y": 310,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "database:mysql",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 196.9,
+          "y": 504,
+          "width": 172,
+          "height": 54
         }
       ],
       "lines": [
+        {
+          "from": "php-folder:plugins/Fines/src",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M282.9 406L282.9 426L282.9 442L282.9 497",
+          "arrow": {
+            "x": 282.9,
+            "y": 504,
+            "direction": "down"
+          }
+        },
         {
           "from": "php-folder:plugins/Fines/src",
           "to": "php-folder:src",
@@ -344,8 +444,8 @@
     {
       "open": "php-folder:plugins/Fines/src",
       "width": 663,
-      "height": 436,
-      "rowCount": 4,
+      "height": 588,
+      "rowCount": 5,
       "frame": {
         "x": 70.4,
         "y": 242,
@@ -436,6 +536,17 @@
           "y": 310,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "database:mysql",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 245.4,
+          "y": 504,
+          "width": 172,
+          "height": 54
         }
       ],
       "lines": [
@@ -448,6 +559,17 @@
             "x": 298.7,
             "y": 172,
             "direction": "up"
+          }
+        },
+        {
+          "from": "php-folder:plugins/Fines/src/Model",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M450.4 406L450.4 426L450.4 442C450.4 469.5 331.4 469.5 331.4 497",
+          "arrow": {
+            "x": 331.4,
+            "y": 504,
+            "direction": "down"
           }
         },
         {
@@ -574,8 +696,8 @@
     {
       "open": "php-folder:plugins/Fines/src/Model",
       "width": 778,
-      "height": 436,
-      "rowCount": 4,
+      "height": 588,
+      "rowCount": 5,
       "frame": {
         "x": 229.1,
         "y": 242,
@@ -663,9 +785,31 @@
           "y": 310,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "database:mysql",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 302.9,
+          "y": 504,
+          "width": 172,
+          "height": 54
         }
       ],
       "lines": [
+        {
+          "from": "php-folder:plugins/Fines/src/Model/Table",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M388.9 406L388.9 426L388.9 442L388.9 497",
+          "arrow": {
+            "x": 388.9,
+            "y": 504,
+            "direction": "down"
+          }
+        },
         {
           "from": "php-folder:src",
           "to": "php-folder:plugins/Fines/src/Model/Table",
@@ -682,8 +826,8 @@
     {
       "open": "php-folder:plugins/Fines/src/Model/Table",
       "width": 884,
-      "height": 436,
-      "rowCount": 4,
+      "height": 588,
+      "rowCount": 5,
       "frame": {
         "x": 282.1,
         "y": 242,
@@ -779,9 +923,31 @@
           "y": 310,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "database:mysql",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 355.9,
+          "y": 504,
+          "width": 172,
+          "height": 54
         }
       ],
       "lines": [
+        {
+          "from": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M441.9 406L441.9 426L441.9 442L441.9 497",
+          "arrow": {
+            "x": 441.9,
+            "y": 504,
+            "direction": "down"
+          }
+        },
         {
           "from": "php-folder:src",
           "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
@@ -798,8 +964,8 @@
     {
       "open": "php-folder:src",
       "width": 582,
-      "height": 586,
-      "rowCount": 5,
+      "height": 738,
+      "rowCount": 6,
       "frame": {
         "x": 30,
         "y": 242,
@@ -885,6 +1051,17 @@
           "y": 460,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "database:mysql",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 205,
+          "y": 654,
+          "width": 172,
+          "height": 54
         }
       ],
       "lines": [
@@ -907,6 +1084,17 @@
           "arrow": {
             "x": 342.7,
             "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:src/Model",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M291 556L291 576L291 592L291 647",
+          "arrow": {
+            "x": 291,
+            "y": 654,
             "direction": "down"
           }
         },
@@ -1029,8 +1217,8 @@
     {
       "open": "php-folder:src/Model",
       "width": 582,
-      "height": 436,
-      "rowCount": 4,
+      "height": 588,
+      "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 242,
@@ -1104,7 +1292,7 @@
           "height": 54
         },
         {
-          "part": "php-folder:src/Model/Entity",
+          "part": "php-folder:src/Model/Table",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -1115,7 +1303,7 @@
           "height": 96
         },
         {
-          "part": "php-folder:src/Model/Table",
+          "part": "php-folder:src/Model/Entity",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -1124,6 +1312,17 @@
           "y": 310,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "database:mysql",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 205,
+          "y": 504,
+          "width": 172,
+          "height": 54
         }
       ],
       "lines": [
@@ -1131,9 +1330,9 @@
           "from": "php-folder:plugins",
           "to": "php-folder:src/Model/Table",
           "removed": false,
-          "path": "M141.1 172C141.1 203 341.5 203 341.5 234L341.5 250L341.5 248L341.5 292C341.5 297.5 358.3 297.5 358.3 303",
+          "path": "M141.1 172C141.1 203 243.4 203 243.4 234L243.4 250L243.4 248L243.4 292C243.4 297.5 120.3 297.5 120.3 303",
           "arrow": {
-            "x": 358.3,
+            "x": 120.3,
             "y": 310,
             "direction": "down"
           }
@@ -1142,10 +1341,32 @@
           "from": "php-folder:src/Controller",
           "to": "php-folder:src/Model/Table",
           "removed": false,
-          "path": "M394 172C394 203 405.4 203 405.4 234L405.4 250L405.4 248L405.4 292C405.4 297.5 461.7 297.5 461.7 303",
+          "path": "M394 172C394 203 249.8 203 249.8 234L249.8 250L249.8 248L249.8 292C249.8 297.5 223.7 297.5 223.7 303",
           "arrow": {
-            "x": 461.7,
+            "x": 223.7,
             "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:src/Model/Entity",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M410 406L410 426L410 442C410 469.5 323.7 469.5 323.7 497",
+          "arrow": {
+            "x": 323.7,
+            "y": 504,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:src/Model/Table",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M172 406L172 426L172 442C172 469.5 258.3 469.5 258.3 497",
+          "arrow": {
+            "x": 258.3,
+            "y": 504,
             "direction": "down"
           }
         },
@@ -1153,7 +1374,7 @@
           "from": "php-folder:src/Model/Table",
           "to": "php-folder:plugins",
           "removed": false,
-          "path": "M206.5 179C206.5 206.5 341.5 206.5 341.5 234L341.5 250L341.5 248L341.5 292C341.5 301 410 301 410 310",
+          "path": "M206.5 179C206.5 206.5 246.6 206.5 246.6 234L246.6 250L246.6 248L246.6 292C246.6 301 172 301 172 310",
           "arrow": {
             "x": 206.5,
             "y": 172,
@@ -1165,8 +1386,8 @@
     {
       "open": "php-folder:src/Model/Entity",
       "width": 673,
-      "height": 328,
-      "rowCount": 3,
+      "height": 480,
+      "rowCount": 4,
       "frame": {
         "x": 137.1,
         "y": 134,
@@ -1235,15 +1456,38 @@
           "y": 202,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "database:mysql",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 250.5,
+          "y": 396,
+          "width": 172,
+          "height": 54
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "php-file:src/Model/Entity/Book.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M336.5 298L336.5 318L336.5 334L336.5 389",
+          "arrow": {
+            "x": 336.5,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
     },
     {
       "open": "php-folder:src/Model/Table",
       "width": 666,
-      "height": 586,
-      "rowCount": 5,
+      "height": 738,
+      "rowCount": 6,
       "frame": {
         "x": 71.6,
         "y": 242,
@@ -1356,14 +1600,47 @@
           "y": 460,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "database:mysql",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 246.6,
+          "y": 654,
+          "width": 172,
+          "height": 54
         }
       ],
       "lines": [
         {
+          "from": "php-file:src/Model/Table/AuthorsTable.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M451.6 556L451.6 576L451.6 592C451.6 619.5 376.2 619.5 376.2 647",
+          "arrow": {
+            "x": 376.2,
+            "y": 654,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:src/Model/Table/BooksTable.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M352 406C352 429 332.6 429 332.6 452L332.6 564L332.6 576L332.6 592L332.6 647",
+          "arrow": {
+            "x": 332.6,
+            "y": 654,
+            "direction": "down"
+          }
+        },
+        {
           "from": "php-file:src/Model/Table/BooksTable.php",
           "to": "php-file:src/Model/Table/AuthorsTable.php",
           "removed": false,
-          "path": "M384.3 406C384.3 429.5 451.6 429.5 451.6 453",
+          "path": "M390.7 406C390.7 429.5 451.6 429.5 451.6 453",
           "arrow": {
             "x": 451.6,
             "y": 460,
@@ -1374,7 +1651,7 @@
           "from": "php-file:src/Model/Table/BooksTable.php",
           "to": "php-file:src/Model/Table/LoansTable.php",
           "removed": false,
-          "path": "M280.9 406C280.9 429.5 233 429.5 233 453",
+          "path": "M274.5 406C274.5 429.5 233 429.5 233 453",
           "arrow": {
             "x": 233,
             "y": 460,
@@ -1394,11 +1671,22 @@
         },
         {
           "from": "php-file:src/Model/Table/LoansTable.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M213.6 556L213.6 576L213.6 592C213.6 619.5 289 619.5 289 647",
+          "arrow": {
+            "x": 289,
+            "y": 654,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:src/Model/Table/LoansTable.php",
           "to": "php-file:src/Model/Table/BooksTable.php",
           "removed": false,
-          "path": "M332.6 413C332.6 436.5 271.7 436.5 271.7 460",
+          "path": "M313.2 413C313.2 436.5 271.7 436.5 271.7 460",
           "arrow": {
-            "x": 332.6,
+            "x": 313.2,
             "y": 406,
             "direction": "up"
           }

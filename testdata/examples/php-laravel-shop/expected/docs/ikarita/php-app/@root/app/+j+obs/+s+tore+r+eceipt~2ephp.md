@@ -22,7 +22,7 @@ None.
 
 ## Uses
 
-None.
+- [object storage `S3 storage`](../../../../outside-service/service-s3.md) · exact · package `aws/aws-sdk-php` · [`app/Jobs/StoreReceipt.php:5`](../../../../../../app/Jobs/StoreReceipt.php#L5)
 
 ## Used by
 
@@ -34,6 +34,8 @@ None.
 flowchart TB
   php_app___Aroot__app___Pj_Pobs___Ps_Ptore_Pr_Peceipt_T2ephp["PHP file StoreReceipt.php"]:::this
   php_app___Aroot__app___Pl_Pisteners["event listeners Listeners"]:::outside
+  outside_service__service_s3[/"object storage S3 storage"/]:::outside
+  php_app___Aroot__app___Pj_Pobs___Ps_Ptore_Pr_Peceipt_T2ephp --> outside_service__service_s3
   php_app___Aroot__app___Pl_Pisteners --> php_app___Aroot__app___Pj_Pobs___Ps_Ptore_Pr_Peceipt_T2ephp
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

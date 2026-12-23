@@ -113,7 +113,7 @@ for one prefix, the longest prefix, `psr-0` with `_`, a classmap, a
 real-time facade, a class of `vendor/`); a file with `list:` (no entry), a
 file with a real error in a method, a `composer.json` with an error.
 
-**services-php.** Several small Apps: AWS with only `Aws\Sqs`; `ext-redis`;
+**services-php.** Six small Apps: AWS with only `Aws\Sqs`; `ext-redis`; `PDO`;
 the engine by each step; a package in `require-dev` only; an
 `.env.example` with `DB_CONNECTION=pgsql` and invented secrets, beside a
 `.env` with another engine. No expected file holds a value of a secret, and

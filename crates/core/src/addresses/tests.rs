@@ -216,6 +216,7 @@ fn a_package_and_an_address_of_one_service_give_one_part() {
         version: Some("0.9".to_owned()),
         manifest: "crates/cli/Cargo.toml".to_owned(),
         schema: None,
+        by_default: false,
     });
     let found = address_join(&facts, &[], &[]);
     let (parts, uses) = catalog_join(&facts, &found.services);

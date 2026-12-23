@@ -19,6 +19,7 @@ fn package(from: &str, path: &str) -> PackageFact {
         version: Some("^0.8".to_owned()),
         manifest: path.to_owned(),
         schema: None,
+        by_default: false,
     }
 }
 

@@ -311,3 +311,31 @@ class A {
         ]
     );
 }
+
+#[test]
+fn the_variables_and_the_engine_of_pdo() {
+    let source = "<?php
+env('A', 'x'); getenv('B'); Env::get('C'); $_ENV['D']; $_SERVER['E']; env($x); getenv();
+class S { function __construct(#[Autowire(env: 'F')] string $f, #[Autowire('G')] $g) {} }
+new PDO('mysql:host=a;dbname=b', $u, 'secret'); new \\PDO(\"sqlite:$file\"); new PDO($dsn); new Pdo('pgsql:' . $x);
+";
+    let file = parse(source);
+    let names: Vec<(Option<&str>, u32)> = file
+        .env
+        .iter()
+        .map(|read| (read.name.as_deref(), read.line))
+        .collect();
+    assert_eq!(
+        names,
+        [
+            (Some("A"), 2),
+            (Some("B"), 2),
+            (Some("C"), 2),
+            (Some("D"), 2),
+            (None, 2),
+            (Some("F"), 3),
+        ]
+    );
+    let engines: Vec<&str> = file.pdo.iter().map(|(engine, _)| engine.as_str()).collect();
+    assert_eq!(engines, ["mysql", "sqlite", "pgsql"]);
+}

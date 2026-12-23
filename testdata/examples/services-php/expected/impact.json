@@ -1,0 +1,1152 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "database:mysql",
+        "boxes": [
+          {
+            "part": "php-app:driver",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-app:fixed",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-app:plain",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:driver",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-app:fixed",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-app:plain",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "php-app:chosen",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-app:plain",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:chosen",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-app:plain",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "database:redis",
+        "boxes": [
+          {
+            "part": "php-app:driver",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:driver",
+            "to": "database:redis",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-app:chosen",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:chosen",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-app:chosen",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-app:driver",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:redis",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:driver",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-app:driver",
+            "to": "database:redis",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-app:fixed",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:fixed",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-app:plain",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:plain",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-app:plain",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-app:queue",
+        "boxes": [
+          {
+            "part": "service:amazon-sqs",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:queue",
+            "to": "service:amazon-sqs",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-app:unknown",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "service:amazon-sqs",
+        "boxes": [
+          {
+            "part": "php-app:queue",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:queue",
+            "to": "service:amazon-sqs",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "php-app:chosen",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:chosen",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-app:chosen",
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "php-folder:chosen/app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:chosen/app",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-app:chosen",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:chosen/app",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:chosen/app",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:chosen/app",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:chosen/app",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:chosen/app",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "php-folder:chosen/app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:chosen/app",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-app:driver",
+    "selected": [
+      {
+        "part": "database:mysql",
+        "boxes": [
+          {
+            "part": "php-folder:driver/src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:driver/src",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "database:redis",
+        "boxes": [
+          {
+            "part": "php-folder:driver/src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:driver/src",
+            "to": "database:redis",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-app:driver",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:redis",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:driver/src",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:driver/src",
+            "to": "database:redis",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:driver/src",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:redis",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:driver/src",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:driver/src",
+            "to": "database:redis",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-app:fixed",
+    "selected": [
+      {
+        "part": "database:mysql",
+        "boxes": [
+          {
+            "part": "php-folder:fixed/app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:fixed/app",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-app:fixed",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:fixed/app",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:fixed/app",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:fixed/app",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-app:plain",
+    "selected": [
+      {
+        "part": "database:mysql",
+        "boxes": [
+          {
+            "part": "php-file:plain/db.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:plain/index.php",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:plain/db.php",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:plain/index.php",
+            "to": "php-file:plain/db.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "php-file:plain/db.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:plain/index.php",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:plain/db.php",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:plain/index.php",
+            "to": "php-file:plain/db.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-app:plain",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:plain/db.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:plain/db.php",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:plain/db.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:plain/index.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:plain/db.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:plain/db.php",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:plain/index.php",
+            "to": "php-file:plain/db.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:plain/index.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:plain/db.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:plain/db.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:plain/db.php",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:plain/index.php",
+            "to": "php-file:plain/db.php",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-app:queue",
+    "selected": [
+      {
+        "part": "php-app:queue",
+        "boxes": [
+          {
+            "part": "service:amazon-sqs",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:queue/src",
+            "to": "service:amazon-sqs",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:queue/src",
+        "boxes": [
+          {
+            "part": "service:amazon-sqs",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:queue/src",
+            "to": "service:amazon-sqs",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:amazon-sqs",
+        "boxes": [
+          {
+            "part": "php-folder:queue/src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:queue/src",
+            "to": "service:amazon-sqs",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-app:unknown",
+    "selected": [
+      {
+        "part": "php-app:unknown",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:unknown/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:chosen/app",
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "php-folder:chosen/app/Models",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:chosen/app/Models",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:chosen/app/Pay.php",
+        "boxes": [
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:chosen/app/Pay.php",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:chosen/app",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:chosen/app/Pay.php",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:chosen/app/Models",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:chosen/app/Models",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:chosen/app/Models",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "php-file:chosen/app/Pay.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:chosen/app/Pay.php",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:chosen/app/Models",
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "php-file:chosen/app/Models/Bill.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:chosen/app/Models/Bill.php",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:chosen/app/Models/Bill.php",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:chosen/app/Models/Bill.php",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:chosen/app/Models",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:chosen/app/Models/Bill.php",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:driver/src",
+    "selected": [
+      {
+        "part": "database:mysql",
+        "boxes": [
+          {
+            "part": "php-folder:driver/src/Entity",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:driver/src/Entity",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "database:redis",
+        "boxes": [
+          {
+            "part": "php-file:driver/src/Cache.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:driver/src/Cache.php",
+            "to": "database:redis",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:driver/src/Cache.php",
+        "boxes": [
+          {
+            "part": "database:redis",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:driver/src/Cache.php",
+            "to": "database:redis",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:driver/src",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:redis",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:driver/src/Cache.php",
+            "to": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:driver/src/Entity",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:driver/src/Entity",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:driver/src/Entity",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:driver/src/Entity",
+    "selected": [
+      {
+        "part": "database:mysql",
+        "boxes": [
+          {
+            "part": "php-file:driver/src/Entity/Ship.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:driver/src/Entity/Ship.php",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:driver/src/Entity/Ship.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:driver/src/Entity/Ship.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:driver/src/Entity",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:driver/src/Entity/Ship.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:fixed/app",
+    "selected": [
+      {
+        "part": "database:mysql",
+        "boxes": [
+          {
+            "part": "php-folder:fixed/app/Models",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:fixed/app/Models",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:fixed/app",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:fixed/app/Models",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:fixed/app/Models",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:fixed/app/Models",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:fixed/app/Models",
+    "selected": [
+      {
+        "part": "database:mysql",
+        "boxes": [
+          {
+            "part": "php-file:fixed/app/Models/Tree.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:fixed/app/Models/Tree.php",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:fixed/app/Models/Tree.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:fixed/app/Models/Tree.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:fixed/app/Models",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:fixed/app/Models/Tree.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:queue/src",
+    "selected": [
+      {
+        "part": "php-file:queue/src/Worker.php",
+        "boxes": [
+          {
+            "part": "service:amazon-sqs",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:queue/src/Worker.php",
+            "to": "service:amazon-sqs",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:queue/src",
+        "boxes": [
+          {
+            "part": "service:amazon-sqs",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:queue/src/Worker.php",
+            "to": "service:amazon-sqs",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:amazon-sqs",
+        "boxes": [
+          {
+            "part": "php-file:queue/src/Worker.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:queue/src/Worker.php",
+            "to": "service:amazon-sqs",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:unknown/src",
+    "selected": [
+      {
+        "part": "php-folder:unknown/src",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:unknown/src/Entity",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:unknown/src/Entity",
+    "selected": [
+      {
+        "part": "php-file:unknown/src/Entity/Port.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:unknown/src/Entity",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

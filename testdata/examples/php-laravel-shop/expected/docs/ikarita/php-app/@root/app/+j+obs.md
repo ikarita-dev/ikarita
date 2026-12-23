@@ -22,7 +22,7 @@ None.
 
 ## Uses
 
-None.
+- [object storage `S3 storage`](../../../outside-service/service-s3.md) · exact · 1 relation of a part inside · [`app/Jobs/StoreReceipt.php:5`](../../../../../app/Jobs/StoreReceipt.php#L5)
 
 ## Used by
 
@@ -34,20 +34,25 @@ None.
 flowchart TB
   php_app___Aroot__app___Pj_Pobs["queued jobs Jobs"]:::this
   php_app___Aroot__app___Pl_Pisteners["event listeners Listeners"]
+  outside_service__service_s3[/"object storage S3 storage"/]:::outside
+  php_app___Aroot__app___Pj_Pobs --> outside_service__service_s3
   php_app___Aroot__app___Pl_Pisteners --> php_app___Aroot__app___Pj_Pobs
   classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
 ```
 
 ## Inside
 
-This part has 1 part inside, 1 related part outside and 1 relation.
+This part has 1 part inside, 2 related parts outside and 2 relations.
 
 ```mermaid
 flowchart TB
   php_app___Aroot__app___Pl_Pisteners["event listeners Listeners"]:::outside
+  outside_service__service_s3[/"object storage S3 storage"/]:::outside
   subgraph php_app___Aroot__app___Pj_Pobs ["queued jobs Jobs"]
     php_app___Aroot__app___Pj_Pobs___Ps_Ptore_Pr_Peceipt_T2ephp["PHP file StoreReceipt.php"]
   end
+  php_app___Aroot__app___Pj_Pobs___Ps_Ptore_Pr_Peceipt_T2ephp --> outside_service__service_s3
   php_app___Aroot__app___Pl_Pisteners --> php_app___Aroot__app___Pj_Pobs___Ps_Ptore_Pr_Peceipt_T2ephp
   classDef outside stroke-dasharray:4 3
 ```
@@ -56,4 +61,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [PHP file `app/Jobs/StoreReceipt.php`](+j+obs/+s+tore+r+eceipt~2ephp.md) · Keeps the PDF of a receipt in the object storage. · uses 0, used by 1
+- [PHP file `app/Jobs/StoreReceipt.php`](+j+obs/+s+tore+r+eceipt~2ephp.md) · Keeps the PDF of a receipt in the object storage. · uses 1, used by 1

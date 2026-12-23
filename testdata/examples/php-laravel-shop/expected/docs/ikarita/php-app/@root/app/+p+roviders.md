@@ -25,7 +25,7 @@ None.
 - [folder `app/Contracts`](+c+ontracts.md) · exact · 1 relation of a part inside · [`app/Providers/AppServiceProvider.php:5`](../../../../../app/Providers/AppServiceProvider.php#L5)
 - [folder `app/Services`](+s+ervices.md) · exact · 1 relation of a part inside · [`app/Providers/AppServiceProvider.php:6`](../../../../../app/Providers/AppServiceProvider.php#L6)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Used by
 

@@ -91,6 +91,7 @@ pub(crate) fn found(
                     version: dep.version.clone(),
                     manifest: package.path.clone(),
                     schema: None,
+                    by_default: false,
                 });
             }
         }
@@ -123,6 +124,7 @@ pub(crate) fn found(
                     version: pin.version.clone(),
                     manifest: manifest.clone(),
                     schema: None,
+                    by_default: false,
                 });
             }
         }
@@ -171,6 +173,7 @@ pub(crate) fn found(
                 version,
                 manifest,
                 schema: None,
+                by_default: false,
             });
         }
         variables(&mut found, &from, path, file);

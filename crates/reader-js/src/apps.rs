@@ -113,7 +113,7 @@ pub(crate) fn find(repo: &Repo<'_>) -> Apps {
         .packages
         .keys()
         .copied()
-        .filter(|folder| clean_folder(folder, &[]))
+        .filter(|folder| clean_folder(folder, &[]) && !Host::serves(repo, folder))
         .collect();
     let mut named: HashMap<&str, Vec<&str>> = HashMap::new();
     for (folder, package) in &repo.packages {

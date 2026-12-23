@@ -75,6 +75,7 @@ fn each_list_has_the_machine_values_of_the_spec_in_its_order() {
             "host",
             "package",
             "schema",
+            "default-of",
             "variable",
             "variable-by-name",
             "base-class",

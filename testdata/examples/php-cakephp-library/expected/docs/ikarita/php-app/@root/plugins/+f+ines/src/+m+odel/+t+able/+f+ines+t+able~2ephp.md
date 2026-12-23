@@ -22,7 +22,7 @@ None.
 
 ## Uses
 
-None.
+- [MySQL database `MySQL`](../../../../../../../data-store/database-mysql.md) · exact · package `cakephp/cakephp` · [`plugins/Fines/src/Model/Table/FinesTable.php:5`](../../../../../../../../../plugins/Fines/src/Model/Table/FinesTable.php#L5)
 
 ## Used by
 
@@ -32,8 +32,10 @@ None.
 
 ```mermaid
 flowchart TB
+  data_store__database_mysql[("MySQL database MySQL")]:::outside
   php_app___Aroot__plugins___Pf_Pines__src___Pm_Podel___Pt_Pable___Pf_Pines_Pt_Pable_T2ephp["PHP file FinesTable.php"]:::this
   php_app___Aroot__src["folder src"]:::outside
+  php_app___Aroot__plugins___Pf_Pines__src___Pm_Podel___Pt_Pable___Pf_Pines_Pt_Pable_T2ephp --> data_store__database_mysql
   php_app___Aroot__src -.-> php_app___Aroot__plugins___Pf_Pines__src___Pm_Podel___Pt_Pable___Pf_Pines_Pt_Pable_T2ephp
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

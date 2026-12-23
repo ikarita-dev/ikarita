@@ -7,6 +7,7 @@ use super::convention::convention;
 use super::errors::errors;
 use super::names::Names;
 use super::path::{Constants, constant, define, fixed};
+use super::settings::settings;
 use super::{Call, ClassRef, Decl, PhpFile, REFERENCES, Require, doc, line_of, text};
 
 mod blocks;
@@ -83,6 +84,11 @@ pub(super) fn facts_of(tree: &Tree, source: &str) -> PhpFile {
 impl Walk<'_> {
     /// Takes the facts of one node; false when its children give no more.
     fn node(&mut self, node: Node<'_>, field: Option<&str>, above: &[Node<'_>]) -> bool {
+        if let Some(read) = super::env::read(node, self.source)
+            && !self.full()
+        {
+            self.file.env.push(read);
+        }
         match node.kind() {
             "name" | "qualified_name" | "relative_name" => {
                 self.name(node, field, above);
@@ -123,6 +129,9 @@ impl Walk<'_> {
             | "require_once_expression"
             | "include_expression"
             | "include_once_expression" => self.require(node),
+            "object_creation_expression" => {
+                self.file.pdo.extend(super::env::pdo(node, self.source))
+            }
             "member_call_expression" | "scoped_call_expression" | "member_access_expression" => {
                 if let Some(word) = convention(node, self.source)
                     && !self.full()
@@ -290,6 +299,7 @@ impl Walk<'_> {
             + self.file.calls.len()
             + self.file.requires.len()
             + self.file.conventions.len()
+            + self.file.env.len()
             >= REFERENCES;
         self.file.over |= full;
         full
@@ -304,6 +314,9 @@ impl Walk<'_> {
         }
         if self.file.decls.is_empty() {
             self.file.doc = self.first_block(tree);
+            if !self.file.partial {
+                self.file.settings = settings(tree.root_node(), self.source);
+            }
         }
         self.file
     }

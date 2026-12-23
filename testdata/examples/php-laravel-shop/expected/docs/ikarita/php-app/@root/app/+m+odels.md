@@ -22,6 +22,7 @@ None.
 
 ## Uses
 
+- [MySQL database `MySQL`](../../../data-store/database-mysql.md) · exact · 2 relations of parts inside · [`app/Models/Customer.php:5`](../../../../../app/Models/Customer.php#L5)
 - [folder `app/Observers`](+o+bservers.md) · exact · 1 relation of a part inside · [`app/Models/Order.php:5`](../../../../../app/Models/Order.php#L5)
 
 ## Used by
@@ -37,6 +38,7 @@ Indirect: 2 more parts, through the parts above.
 
 ```mermaid
 flowchart TB
+  data_store__database_mysql[("MySQL database MySQL")]:::outside
   php_app___Aroot__app___Pe_Pvents["Laravel events Events"]
   php_app___Aroot__app___Ph_Pttp["folder Http"]
   php_app___Aroot__app___Pm_Podels["Eloquent models Models"]:::this
@@ -44,18 +46,21 @@ flowchart TB
   php_app___Aroot__app___Ps_Pervices["folder Services"]
   php_app___Aroot__app___Pe_Pvents --> php_app___Aroot__app___Pm_Podels
   php_app___Aroot__app___Ph_Pttp --> php_app___Aroot__app___Pm_Podels
+  php_app___Aroot__app___Pm_Podels --> data_store__database_mysql
   php_app___Aroot__app___Pm_Podels --> php_app___Aroot__app___Po_Pbservers
   php_app___Aroot__app___Po_Pbservers --> php_app___Aroot__app___Pm_Podels
   php_app___Aroot__app___Ps_Pervices --> php_app___Aroot__app___Pm_Podels
   classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
 ```
 
 ## Inside
 
-This part has 2 parts inside, 4 related parts outside and 7 relations.
+This part has 2 parts inside, 5 related parts outside and 9 relations.
 
 ```mermaid
 flowchart TB
+  data_store__database_mysql[("MySQL database MySQL")]:::outside
   php_app___Aroot__app___Pe_Pvents["Laravel events Events"]:::outside
   php_app___Aroot__app___Ph_Pttp["folder Http"]:::outside
   php_app___Aroot__app___Po_Pbservers["folder Observers"]:::outside
@@ -64,7 +69,9 @@ flowchart TB
     php_app___Aroot__app___Pm_Podels___Pc_Pustomer_T2ephp["PHP file Customer.php"]
     php_app___Aroot__app___Pm_Podels___Po_Prder_T2ephp["PHP file Order.php"]
   end
+  php_app___Aroot__app___Pm_Podels___Pc_Pustomer_T2ephp --> data_store__database_mysql
   php_app___Aroot__app___Pm_Podels___Pc_Pustomer_T2ephp --> php_app___Aroot__app___Pm_Podels___Po_Prder_T2ephp
+  php_app___Aroot__app___Pm_Podels___Po_Prder_T2ephp --> data_store__database_mysql
   php_app___Aroot__app___Pm_Podels___Po_Prder_T2ephp --> php_app___Aroot__app___Pm_Podels___Pc_Pustomer_T2ephp
   php_app___Aroot__app___Pm_Podels___Po_Prder_T2ephp --> php_app___Aroot__app___Po_Pbservers
   php_app___Aroot__app___Pe_Pvents --> php_app___Aroot__app___Pm_Podels___Po_Prder_T2ephp
@@ -78,8 +85,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [PHP file `app/Models/Customer.php`](+m+odels/+c+ustomer~2ephp.md) · No description yet. · uses 1, used by 1
+- [PHP file `app/Models/Customer.php`](+m+odels/+c+ustomer~2ephp.md) · No description yet. · uses 2, used by 1
 
 ### Row 2
 
-- [PHP file `app/Models/Order.php`](+m+odels/+o+rder~2ephp.md) · One purchase of a customer: its lines, its total and its state. · uses 2, used by 5
+- [PHP file `app/Models/Order.php`](+m+odels/+o+rder~2ephp.md) · One purchase of a customer: its lines, its total and its state. · uses 3, used by 5

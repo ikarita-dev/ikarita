@@ -1,0 +1,1127 @@
+{
+  "format": 8,
+  "parts": [
+    {
+      "name": "database:mysql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "MySQL database",
+      "label": "MySQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "doctrine/orm ^3.8 in driver/composer.json"
+        },
+        {
+          "name": "package",
+          "value": "ext-pdo_mysql in plain/db.php"
+        },
+        {
+          "name": "package",
+          "value": "laravel/framework in fixed/composer.json"
+        },
+        {
+          "name": "schema",
+          "value": "driver/config/packages/doctrine.yaml"
+        },
+        {
+          "name": "schema",
+          "value": "fixed/config/database.php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "driver/composer.json",
+        "line": 7
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "database:postgresql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "PostgreSQL database",
+      "label": "PostgreSQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "ext-pgsql in plain/db.php"
+        },
+        {
+          "name": "package",
+          "value": "laravel/framework in chosen/composer.json"
+        },
+        {
+          "name": "default-of",
+          "value": "chosen/.env.example"
+        },
+        {
+          "name": "variable-by-name",
+          "value": "DATABASE_URL"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "chosen/app/Models/Bill.php",
+        "line": 5
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "database:redis",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "Redis database",
+      "label": "Redis",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "ext-redis * in driver/composer.json"
+        },
+        {
+          "name": "variable",
+          "value": "REDIS_URL"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "driver/composer.json",
+        "line": 6
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-app:chosen",
+      "kind": "php-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Laravel app",
+      "label": "chosen",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "A Laravel app whose .env.example names the engine.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "A Laravel app whose .env.example names the engine.",
+          "place": {
+            "path": "chosen/composer.json",
+            "line": 4
+          },
+          "lastLine": 4
+        }
+      },
+      "facts": [],
+      "tags": [
+        "laravel/framework"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "chosen/composer.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "chosen/artisan",
+        "chosen/composer.json",
+        "chosen/config/database.php",
+        "chosen/config/services.php"
+      ]
+    },
+    {
+      "name": "php-app:driver",
+      "kind": "php-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Symfony app",
+      "label": "driver",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "A Symfony app with a driver in doctrine.yaml, and Redis.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "A Symfony app with a driver in doctrine.yaml, and Redis.",
+          "place": {
+            "path": "driver/composer.json",
+            "line": 4
+          },
+          "lastLine": 4
+        }
+      },
+      "facts": [],
+      "tags": [
+        "doctrine/orm",
+        "symfony/framework-bundle"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "driver/composer.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "driver/bin/console",
+        "driver/composer.json",
+        "driver/config/packages/doctrine.yaml"
+      ]
+    },
+    {
+      "name": "php-app:fixed",
+      "kind": "php-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Laravel app",
+      "label": "fixed",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "A Laravel app that fixes its engine.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "A Laravel app that fixes its engine.",
+          "place": {
+            "path": "fixed/composer.json",
+            "line": 4
+          },
+          "lastLine": 4
+        }
+      },
+      "facts": [],
+      "tags": [
+        "laravel/framework"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "fixed/composer.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "fixed/artisan",
+        "fixed/composer.json",
+        "fixed/config/database.php"
+      ]
+    },
+    {
+      "name": "php-app:plain",
+      "kind": "php-app",
+      "role": "app",
+      "form": "plain",
+      "word": "PHP website",
+      "label": "plain",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "plain/index.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-app:queue",
+      "kind": "php-app",
+      "role": "app",
+      "form": "plain",
+      "word": "PHP program",
+      "label": "queue",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "A program that uses only the queue of AWS.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "A program that uses only the queue of AWS.",
+          "place": {
+            "path": "queue/composer.json",
+            "line": 4
+          },
+          "lastLine": 4
+        }
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "queue/composer.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "queue/composer.json"
+      ]
+    },
+    {
+      "name": "php-app:unknown",
+      "kind": "php-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Symfony app",
+      "label": "unknown",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "A Symfony app that names no engine.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "A Symfony app that names no engine.",
+          "place": {
+            "path": "unknown/composer.json",
+            "line": 4
+          },
+          "lastLine": 4
+        }
+      },
+      "facts": [],
+      "tags": [
+        "doctrine/orm",
+        "symfony/framework-bundle"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "unknown/composer.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "unknown/bin/console",
+        "unknown/composer.json",
+        "unknown/config/packages/doctrine.yaml"
+      ]
+    },
+    {
+      "name": "php-file:chosen/app/Models/Bill.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Bill.php",
+      "parent": "php-folder:chosen/app/Models",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "chosen/app/Models/Bill.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "chosen/app/Models/Bill.php"
+      ]
+    },
+    {
+      "name": "php-file:chosen/app/Pay.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Pay.php",
+      "parent": "php-folder:chosen/app",
+      "outputs": [],
+      "description": {
+        "summary": "Takes the money with Stripe, which the package cashier brings.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Takes the money with Stripe, which the package cashier brings.",
+          "place": {
+            "path": "chosen/app/Pay.php",
+            "line": 7
+          },
+          "lastLine": 7
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "chosen/app/Pay.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "chosen/app/Pay.php"
+      ]
+    },
+    {
+      "name": "php-file:driver/src/Cache.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Cache.php",
+      "parent": "php-folder:driver/src",
+      "outputs": [],
+      "description": {
+        "summary": "Keeps the positions of the ships for one minute.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Keeps the positions of the ships for one minute.",
+          "place": {
+            "path": "driver/src/Cache.php",
+            "line": 5
+          },
+          "lastLine": 5
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "driver/src/Cache.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "driver/src/Cache.php"
+      ]
+    },
+    {
+      "name": "php-file:driver/src/Entity/Ship.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Ship.php",
+      "parent": "php-folder:driver/src/Entity",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "driver/src/Entity/Ship.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "driver/src/Entity/Ship.php"
+      ]
+    },
+    {
+      "name": "php-file:fixed/app/Models/Tree.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Tree.php",
+      "parent": "php-folder:fixed/app/Models",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "fixed/app/Models/Tree.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "fixed/app/Models/Tree.php"
+      ]
+    },
+    {
+      "name": "php-file:plain/db.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "db.php",
+      "parent": "php-app:plain",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "plain/db.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "plain/db.php"
+      ]
+    },
+    {
+      "name": "php-file:plain/index.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "index.php",
+      "parent": "php-app:plain",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "plain/index.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "plain/index.php"
+      ]
+    },
+    {
+      "name": "php-file:queue/src/Worker.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Worker.php",
+      "parent": "php-folder:queue/src",
+      "outputs": [],
+      "description": {
+        "summary": "Takes the orders from the queue.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Takes the orders from the queue.",
+          "place": {
+            "path": "queue/src/Worker.php",
+            "line": 8
+          },
+          "lastLine": 8
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "queue/src/Worker.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "queue/src/Worker.php"
+      ]
+    },
+    {
+      "name": "php-file:unknown/src/Entity/Port.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Port.php",
+      "parent": "php-folder:unknown/src/Entity",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "unknown/src/Entity/Port.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "unknown/src/Entity/Port.php"
+      ]
+    },
+    {
+      "name": "php-folder:chosen/app",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "parent": "php-app:chosen",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "chosen/app/Models/Bill.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:chosen/app/Models",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Eloquent models",
+      "label": "Models",
+      "parent": "php-folder:chosen/app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "chosen/app/Models/Bill.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:driver/src",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "php-app:driver",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "driver/src/Cache.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:driver/src/Entity",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Doctrine entities",
+      "label": "Entity",
+      "parent": "php-folder:driver/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "driver/src/Entity/Ship.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:fixed/app",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "parent": "php-app:fixed",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "fixed/app/Models/Tree.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:fixed/app/Models",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Eloquent models",
+      "label": "Models",
+      "parent": "php-folder:fixed/app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "fixed/app/Models/Tree.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:queue/src",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "php-app:queue",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "queue/src/Worker.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:unknown/src",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "php-app:unknown",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "unknown/src/Entity/Port.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:unknown/src/Entity",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Doctrine entities",
+      "label": "Entity",
+      "parent": "php-folder:unknown/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "unknown/src/Entity/Port.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:amazon-sqs",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "queue service",
+      "label": "Amazon SQS",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "aws/aws-sdk-php ^3.300 in queue/composer.json"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "queue/composer.json",
+        "line": 6
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:stripe",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "payment service",
+      "label": "Stripe",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "laravel/cashier ^16.0 in chosen/composer.json"
+        },
+        {
+          "name": "variable-by-name",
+          "value": "STRIPE_KEY"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "chosen/composer.json",
+        "line": 7
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "php-app:chosen",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "chosen/composer.json",
+            "line": 7
+          },
+          "name": "laravel/cashier"
+        }
+      ]
+    },
+    {
+      "from": "php-app:driver",
+      "to": "database:mysql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "driver/composer.json",
+            "line": 7
+          },
+          "name": "doctrine/orm"
+        }
+      ]
+    },
+    {
+      "from": "php-app:driver",
+      "to": "database:redis",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "driver/composer.json",
+            "line": 6
+          },
+          "name": "ext-redis"
+        }
+      ]
+    },
+    {
+      "from": "php-app:queue",
+      "to": "service:amazon-sqs",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "queue/composer.json",
+            "line": 6
+          },
+          "name": "aws/aws-sdk-php"
+        }
+      ]
+    },
+    {
+      "from": "php-file:chosen/app/Models/Bill.php",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "chosen/app/Models/Bill.php",
+            "line": 5
+          },
+          "name": "laravel/framework"
+        }
+      ]
+    },
+    {
+      "from": "php-file:chosen/app/Pay.php",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "chosen/app/Pay.php",
+            "line": 5
+          },
+          "name": "laravel/cashier"
+        }
+      ]
+    },
+    {
+      "from": "php-file:driver/src/Cache.php",
+      "to": "database:redis",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "driver/src/Cache.php",
+            "line": 8
+          },
+          "name": "ext-redis"
+        }
+      ]
+    },
+    {
+      "from": "php-file:driver/src/Entity/Ship.php",
+      "to": "database:mysql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "driver/src/Entity/Ship.php",
+            "line": 5
+          },
+          "name": "doctrine/orm"
+        }
+      ]
+    },
+    {
+      "from": "php-file:fixed/app/Models/Tree.php",
+      "to": "database:mysql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "fixed/app/Models/Tree.php",
+            "line": 5
+          },
+          "name": "laravel/framework"
+        }
+      ]
+    },
+    {
+      "from": "php-file:plain/db.php",
+      "to": "database:mysql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "plain/db.php",
+            "line": 3
+          },
+          "name": "ext-pdo_mysql"
+        }
+      ]
+    },
+    {
+      "from": "php-file:plain/db.php",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "plain/db.php",
+            "line": 4
+          },
+          "name": "ext-pgsql"
+        }
+      ]
+    },
+    {
+      "from": "php-file:plain/index.php",
+      "to": "php-file:plain/db.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "plain/index.php",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "php-file:queue/src/Worker.php",
+      "to": "service:amazon-sqs",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "queue/src/Worker.php",
+            "line": 5
+          },
+          "name": "aws/aws-sdk-php"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "PHP code in configuration files, route files and templates",
+      "place": null
+    },
+    {
+      "text": "PHP routes, views and commands",
+      "place": null
+    },
+    {
+      "text": "PHP schedules, addresses and content folders",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "classes and functions that a service container, a facade, a hook or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "database packages that do not name their engine",
+      "place": {
+        "path": "unknown/src/Entity/Port.php",
+        "line": 5
+      }
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "environment variables with a name that is not a fixed text",
+      "place": {
+        "path": "chosen/config/services.php",
+        "line": 3
+      }
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the database engine that the environment chooses: the map shows the default of the configuration",
+      "place": {
+        "path": "chosen/.env.example",
+        "line": 2
+      }
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "php-app:chosen",
+      "reason": "configuration",
+      "files": 2
+    },
+    {
+      "app": "php-app:fixed",
+      "reason": "configuration",
+      "files": 1
+    }
+  ],
+  "notRead": []
+}

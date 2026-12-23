@@ -1,6 +1,6 @@
 # The packages of the catalog of known packages (21b, D274, D275): each
-# package of npm, crates.io, Go modules or RubyGems that names a target
-# of targets.txt.
+# package of npm, crates.io, Go modules, RubyGems or Packagist that names
+# a target of targets.txt.
 #
 # One row on each line; the fields are separated by `|`; `-` is an empty
 # field. The rows are sorted by ecosystem, then package, then variant (`-`
@@ -10,7 +10,10 @@
 # provider. The lib is the name of the library of a crate in the code, when
 # it is not the package name with `-` changed to `_`; for a gem, it is the
 # constant that the code names (`Aws::S3`), and each gem has one. The
-# variant of `activerecord` is an adapter of `config/database.yml`. The
+# variant of `activerecord` is an adapter of `config/database.yml`. For a
+# package of Packagist, the lib is its namespace (`Aws\S3`); an extension of
+# PHP (`ext-pdo_mysql`) is a package too, and can have no lib. The variant
+# is a service of AWS, or an engine of a framework (`mysql`, `pgsql`). The
 # target `-` is a database library that names no engine by itself.
 #
 # To add a row: find the exact name on its registry, add the line in its
@@ -215,6 +218,109 @@ npm         | twilio                                          | -             | 
 npm         | typesense                                       | -             | -      | typesense
 npm         | uploadthing                                     | -             | -      | uploadthing
 npm         | zeptomail                                       | -             | -      | zeptomail
+packagist   | ably/ably-php                                   | -             | Ably | ably
+packagist   | algolia/algoliasearch-client-php                | -             | Algolia\AlgoliaSearch | algolia
+packagist   | algolia/scout-extended                          | -             | Algolia\ScoutExtended | algolia
+packagist   | algolia/search-bundle                           | -             | Algolia\SearchBundle | algolia
+packagist   | anthropic-ai/sdk                                | -             | Anthropic | anthropic
+packagist   | async-aws/s3                                    | -             | AsyncAws\S3 | s3
+packagist   | async-aws/ses                                   | -             | AsyncAws\Ses | amazon-ses
+packagist   | async-aws/sqs                                   | -             | AsyncAws\Sqs | amazon-sqs
+packagist   | auth0/auth0-php                                 | -             | Auth0\SDK | auth0
+packagist   | auth0/login                                     | -             | Auth0\Laravel | auth0
+packagist   | aws/aws-sdk-php                                 | s3            | Aws\S3 | s3
+packagist   | aws/aws-sdk-php                                 | ses           | Aws\Ses | amazon-ses
+packagist   | aws/aws-sdk-php                                 | sesv2         | Aws\SesV2 | amazon-ses
+packagist   | aws/aws-sdk-php                                 | sqs           | Aws\Sqs | amazon-sqs
+packagist   | bugsnag/bugsnag                                 | -             | Bugsnag | bugsnag
+packagist   | bugsnag/bugsnag-laravel                         | -             | Bugsnag\BugsnagLaravel | bugsnag
+packagist   | cakephp/cakephp                                 | mysql         | Cake\ORM | mysql
+packagist   | cakephp/cakephp                                 | pgsql         | Cake\ORM | postgresql
+packagist   | cakephp/cakephp                                 | sqlite        | Cake\ORM | sqlite
+packagist   | cakephp/cakephp                                 | sqlsrv        | Cake\ORM | sql-server
+packagist   | cakephp/cakephp                                 | -             | Cake\ORM | -
+packagist   | cakephp/elastic-search                          | -             | Cake\ElasticSearch | elasticsearch
+packagist   | cloudinary-labs/cloudinary-laravel              | -             | CloudinaryLabs\CloudinaryLaravel | cloudinary
+packagist   | cloudinary/cloudinary_php                       | -             | Cloudinary | cloudinary
+packagist   | doctrine/dbal                                   | mysql         | Doctrine\DBAL | mysql
+packagist   | doctrine/dbal                                   | pgsql         | Doctrine\DBAL | postgresql
+packagist   | doctrine/dbal                                   | sqlite        | Doctrine\DBAL | sqlite
+packagist   | doctrine/dbal                                   | sqlsrv        | Doctrine\DBAL | sql-server
+packagist   | doctrine/dbal                                   | -             | Doctrine\DBAL | -
+packagist   | doctrine/mongodb-odm-bundle                     | -             | Doctrine\ODM\MongoDB | mongodb
+packagist   | doctrine/orm                                    | mysql         | Doctrine\ORM | mysql
+packagist   | doctrine/orm                                    | pgsql         | Doctrine\ORM | postgresql
+packagist   | doctrine/orm                                    | sqlite        | Doctrine\ORM | sqlite
+packagist   | doctrine/orm                                    | sqlsrv        | Doctrine\ORM | sql-server
+packagist   | doctrine/orm                                    | -             | Doctrine\ORM | -
+packagist   | elasticsearch/elasticsearch                     | -             | Elastic\Elasticsearch | elasticsearch
+packagist   | ext-mongodb                                     | -             | MongoDB\Driver | mongodb
+packagist   | ext-mysqli                                      | -             | mysqli | mysql
+packagist   | ext-pdo_mysql                                   | -             | - | mysql
+packagist   | ext-pdo_pgsql                                   | -             | - | postgresql
+packagist   | ext-pdo_sqlite                                  | -             | - | sqlite
+packagist   | ext-pdo_sqlsrv                                  | -             | - | sql-server
+packagist   | ext-pgsql                                       | -             | - | postgresql
+packagist   | ext-redis                                       | -             | Redis | redis
+packagist   | ext-sqlite3                                     | -             | SQLite3 | sqlite
+packagist   | ext-sqlsrv                                      | -             | - | sql-server
+packagist   | google-gemini-php/client                        | -             | Gemini | google-gemini
+packagist   | google/cloud-storage                            | -             | Google\Cloud\Storage | google-cloud-storage
+packagist   | irazasyed/telegram-bot-sdk                      | -             | Telegram\Bot | telegram
+packagist   | kreait/firebase-php                             | -             | Kreait\Firebase | firebase
+packagist   | kreait/laravel-firebase                         | -             | Kreait\Laravel\Firebase | firebase
+packagist   | laravel/cashier                                 | -             | Laravel\Cashier | stripe
+packagist   | laravel/cashier-paddle                          | -             | Laravel\Paddle | paddle
+packagist   | laravel/framework                               | mysql         | Illuminate\Database | mysql
+packagist   | laravel/framework                               | pgsql         | Illuminate\Database | postgresql
+packagist   | laravel/framework                               | sqlite        | Illuminate\Database | sqlite
+packagist   | laravel/framework                               | sqlsrv        | Illuminate\Database | sql-server
+packagist   | laravel/framework                               | -             | Illuminate\Database | -
+packagist   | laravel/horizon                                 | -             | Laravel\Horizon | redis
+packagist   | league/flysystem-aws-s3-v3                      | -             | League\Flysystem\AwsS3V3 | s3
+packagist   | league/flysystem-azure-blob-storage             | -             | League\Flysystem\AzureBlobStorage | azure-blob-storage
+packagist   | league/flysystem-google-cloud-storage           | -             | League\Flysystem\GoogleCloudStorage | google-cloud-storage
+packagist   | league/oauth2-facebook                          | -             | League\OAuth2\Client\Provider\Facebook | facebook-sign-in
+packagist   | league/oauth2-google                            | -             | League\OAuth2\Client\Provider\Google | google-sign-in
+packagist   | lemonsqueezy/laravel                            | -             | LemonSqueezy\Laravel | lemon-squeezy
+packagist   | mailgun/mailgun-php                             | -             | Mailgun | mailgun
+packagist   | meilisearch/meilisearch-php                     | -             | Meilisearch | meilisearch
+packagist   | microsoft/azure-storage-blob                    | -             | MicrosoftAzure\Storage\Blob | azure-blob-storage
+packagist   | mixpanel/mixpanel-php                           | -             | Mixpanel | mixpanel
+packagist   | mongodb/laravel-mongodb                         | -             | MongoDB\Laravel | mongodb
+packagist   | mongodb/mongodb                                 | -             | MongoDB | mongodb
+packagist   | openai-php/client                               | -             | OpenAI | openai
+packagist   | openai-php/laravel                              | -             | OpenAI\Laravel | openai
+packagist   | paddlehq/paddle-php-sdk                         | -             | Paddle\SDK | paddle
+packagist   | paypal/paypal-server-sdk                        | -             | PaypalServerSdkLib | paypal
+packagist   | php-amqplib/php-amqplib                         | -             | PhpAmqpLib | rabbitmq
+packagist   | posthog/posthog-php                             | -             | PostHog | posthog
+packagist   | predis/predis                                   | -             | Predis | redis
+packagist   | pusher/pusher-php-server                        | -             | Pusher | pusher
+packagist   | resend/resend-laravel                           | -             | Resend\Laravel | resend
+packagist   | resend/resend-php                               | -             | Resend | resend
+packagist   | rollbar/rollbar                                 | -             | Rollbar | rollbar
+packagist   | rollbar/rollbar-laravel                         | -             | Rollbar\Laravel | rollbar
+packagist   | segmentio/analytics-php                         | -             | Segment | segment
+packagist   | sendgrid/sendgrid                               | -             | SendGrid | sendgrid
+packagist   | sentry/sentry                                   | -             | Sentry | sentry
+packagist   | sentry/sentry-laravel                           | -             | Sentry\Laravel | sentry
+packagist   | sentry/sentry-symfony                           | -             | Sentry\SentryBundle | sentry
+packagist   | stripe/stripe-php                               | -             | Stripe | stripe
+packagist   | symfony/amazon-mailer                           | -             | Symfony\Component\Mailer\Bridge\Amazon | amazon-ses
+packagist   | symfony/amazon-sqs-messenger                    | -             | Symfony\Component\Messenger\Bridge\AmazonSqs | amazon-sqs
+packagist   | symfony/amqp-messenger                          | -             | Symfony\Component\Messenger\Bridge\Amqp | rabbitmq
+packagist   | symfony/mailgun-mailer                          | -             | Symfony\Component\Mailer\Bridge\Mailgun | mailgun
+packagist   | symfony/postmark-mailer                         | -             | Symfony\Component\Mailer\Bridge\Postmark | postmark
+packagist   | symfony/redis-messenger                         | -             | Symfony\Component\Messenger\Bridge\Redis | redis
+packagist   | symfony/resend-mailer                           | -             | Symfony\Component\Mailer\Bridge\Resend | resend
+packagist   | symfony/sendgrid-mailer                         | -             | Symfony\Component\Mailer\Bridge\Sendgrid | sendgrid
+packagist   | twilio/sdk                                      | -             | Twilio | twilio
+packagist   | typesense/typesense-php                         | -             | Typesense | typesense
+packagist   | vonage/client                                   | -             | Vonage | vonage
+packagist   | vonage/client-core                              | -             | Vonage | vonage
+packagist   | wildbit/postmark-php                            | -             | Postmark | postmark
+packagist   | workos/workos-php                               | -             | WorkOS | workos
 rubygems    | ably                                            | -             | Ably | ably
 rubygems    | activerecord                                    | mysql2        | ActiveRecord::Base | mysql
 rubygems    | activerecord                                    | postgis       | ActiveRecord::Base | postgresql

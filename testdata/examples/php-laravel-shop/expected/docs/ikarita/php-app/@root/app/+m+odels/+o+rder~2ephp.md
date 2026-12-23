@@ -22,6 +22,7 @@ None.
 
 ## Uses
 
+- [MySQL database `MySQL`](../../../../data-store/database-mysql.md) · exact · package `laravel/framework` · [`app/Models/Order.php:6`](../../../../../../app/Models/Order.php#L6)
 - [PHP file `app/Models/Customer.php`](+c+ustomer~2ephp.md) · exact · class `App\Models\Customer` · [`app/Models/Order.php:20`](../../../../../../app/Models/Order.php#L20)
 - [folder `app/Observers`](../+o+bservers.md) · exact · 1 relation of a part inside · [`app/Models/Order.php:5`](../../../../../../app/Models/Order.php#L5)
 
@@ -37,6 +38,7 @@ None.
 
 ```mermaid
 flowchart TB
+  data_store__database_mysql[("MySQL database MySQL")]:::outside
   php_app___Aroot__app___Pm_Podels___Pc_Pustomer_T2ephp["PHP file Customer.php"]
   php_app___Aroot__app___Pm_Podels___Po_Prder_T2ephp["PHP file Order.php"]:::this
   php_app___Aroot__app___Pe_Pvents["Laravel events Events"]:::outside
@@ -44,6 +46,7 @@ flowchart TB
   php_app___Aroot__app___Po_Pbservers["folder Observers"]:::outside
   php_app___Aroot__app___Ps_Pervices["folder Services"]:::outside
   php_app___Aroot__app___Pm_Podels___Pc_Pustomer_T2ephp --> php_app___Aroot__app___Pm_Podels___Po_Prder_T2ephp
+  php_app___Aroot__app___Pm_Podels___Po_Prder_T2ephp --> data_store__database_mysql
   php_app___Aroot__app___Pm_Podels___Po_Prder_T2ephp --> php_app___Aroot__app___Pm_Podels___Pc_Pustomer_T2ephp
   php_app___Aroot__app___Pm_Podels___Po_Prder_T2ephp --> php_app___Aroot__app___Po_Pbservers
   php_app___Aroot__app___Pe_Pvents --> php_app___Aroot__app___Pm_Podels___Po_Prder_T2ephp

@@ -33,29 +33,13 @@ None.
 - [crate `ikarita-core`](../ikarita-core.md) · approximate · 2 relations of parts inside · [`crates/core/src/addresses.rs:10`](../../../../crates/core/src/addresses.rs#L10)
 - [crate `ikarita-reader-go`](../ikarita-reader-go.md) · approximate · 1 relation of a part inside · [`crates/reader-go/src/packages.rs:10`](../../../../crates/reader-go/src/packages.rs#L10)
 - [crate `ikarita-reader-js`](../ikarita-reader-js.md) · approximate · 1 relation of a part inside · [`crates/reader-js/src/packages.rs:9`](../../../../crates/reader-js/src/packages.rs#L9)
+- [crate `ikarita-reader-php`](../ikarita-reader-php.md) · approximate · 2 relations of parts inside · [`crates/reader-php/src/services.rs:5`](../../../../crates/reader-php/src/services.rs#L5)
 - [crate `ikarita-reader-ruby`](../ikarita-reader-ruby.md) · approximate · 1 relation of a part inside · [`crates/reader-ruby/src/services.rs:10`](../../../../crates/reader-ruby/src/services.rs#L10)
 - [crate `ikarita-reader-rust`](../ikarita-reader-rust.md) · approximate · 2 relations of parts inside · [`crates/reader-rust/src/crates.rs:230`](../../../../crates/reader-rust/src/crates.rs#L230)
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_core("crate ikarita-core · library"):::outside
-  crate__ikarita_reader_go("crate ikarita-reader-go · library"):::outside
-  crate__ikarita_reader_js("crate ikarita-reader-js · library"):::outside
-  crate__ikarita_reader_ruby("crate ikarita-reader-ruby · library"):::outside
-  crate__ikarita_reader_rust("crate ikarita-reader-rust · library"):::outside
-  crate__ikarita_model__catalog["module catalog"]:::this
-  crate__ikarita_model__values["module values"]
-  crate__ikarita_core -.-> crate__ikarita_model__catalog
-  crate__ikarita_reader_go -.-> crate__ikarita_model__catalog
-  crate__ikarita_reader_js -.-> crate__ikarita_model__catalog
-  crate__ikarita_reader_ruby -.-> crate__ikarita_model__catalog
-  crate__ikarita_reader_rust -.-> crate__ikarita_model__catalog
-  crate__ikarita_model__catalog -.-> crate__ikarita_model__values
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.
 
 ## Inside
 

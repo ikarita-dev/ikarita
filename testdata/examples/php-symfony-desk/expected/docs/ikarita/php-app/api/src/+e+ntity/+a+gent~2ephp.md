@@ -22,7 +22,7 @@ None.
 
 ## Uses
 
-None.
+- [PostgreSQL database `PostgreSQL`](../../../../data-store/database-postgresql.md) · exact · package `doctrine/orm` · [`api/src/Entity/Agent.php:5`](../../../../../../api/src/Entity/Agent.php#L5)
 
 ## Used by
 
@@ -34,8 +34,11 @@ Indirect: 1 more part, through the parts above.
 
 ```mermaid
 flowchart TB
+  data_store__database_postgresql[("PostgreSQL database PostgreSQL")]:::outside
   php_app__api__src___Pe_Pntity___Pa_Pgent_T2ephp["PHP file Agent.php"]:::this
   php_app__api__src___Pe_Pntity___Pt_Picket_T2ephp["PHP file Ticket.php"]
+  php_app__api__src___Pe_Pntity___Pa_Pgent_T2ephp --> data_store__database_postgresql
   php_app__api__src___Pe_Pntity___Pt_Picket_T2ephp --> php_app__api__src___Pe_Pntity___Pa_Pgent_T2ephp
   classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
 ```

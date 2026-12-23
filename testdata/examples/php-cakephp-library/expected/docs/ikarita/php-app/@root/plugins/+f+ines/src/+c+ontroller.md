@@ -24,7 +24,7 @@ None.
 
 - [folder `src`](../../../src.md) · approximate · 1 relation of a part inside · [`plugins/Fines/src/Controller/FinesController.php:14`](../../../../../../../plugins/Fines/src/Controller/FinesController.php#L14)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Used by
 

@@ -3,15 +3,19 @@ use tree_sitter::{Node, Parser, Tree};
 
 mod convention;
 mod doc;
+mod env;
 mod errors;
 mod names;
 mod path;
+mod settings;
 mod walk;
 
 pub(crate) use convention::{Convention, Named};
 pub(crate) use doc::Doc;
+pub(crate) use env::EnvRead;
 pub(crate) use errors::has_error;
 pub(crate) use path::Start;
+pub(crate) use settings::{Keyed, Setting};
 
 /// The most references of one file that count (31a).
 pub(crate) const REFERENCES: usize = 10_000;
@@ -71,6 +75,12 @@ pub(crate) struct PhpFile {
     pub requires: Vec<Require>,
     /// The words that CakePHP resolves by its convention (31c, D567).
     pub conventions: Vec<Convention>,
+    /// The reads of an environment variable (31c, D574).
+    pub env: Vec<EnvRead>,
+    /// The engine and the line of each `new PDO(…)` with a fixed text.
+    pub pdo: Vec<(String, u32)>,
+    /// The settings of a file that returns an array (31c, D573).
+    pub settings: Vec<Keyed>,
     /// The first line of a `require` whose path is not a fixed text.
     pub dynamic: Option<u32>,
     /// The first PHPDoc block of the file before any code (31b, step 3).

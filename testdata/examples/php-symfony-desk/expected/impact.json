@@ -3,9 +3,61 @@
     "open": null,
     "selected": [
       {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "php-app:api",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:api",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
         "part": "php-app:api",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:postmark",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:api",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-app:api",
+            "to": "service:postmark",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:postmark",
+        "boxes": [
+          {
+            "part": "php-app:api",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:api",
+            "to": "service:postmark",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   },
@@ -108,19 +160,57 @@
     "open": "php-app:api",
     "selected": [
       {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "php-folder:api/src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:api/src",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
         "part": "js-folder:api/assets",
         "boxes": [],
         "lines": []
       },
       {
         "part": "php-app:api",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:api/src",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:api/src",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:api/src",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   },
@@ -128,18 +218,91 @@
     "open": "php-folder:api/src",
     "selected": [
       {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "php-folder:api/src/Controller",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:api/src/Entity",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:api/src/MessageHandler",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:api/src/Repository",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:api/src/Controller",
+            "to": "php-folder:api/src/Repository",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:api/src/Entity",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:api/src/Entity",
+            "to": "php-folder:api/src/Repository",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:api/src/MessageHandler",
+            "to": "php-folder:api/src/Repository",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:api/src/Repository",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:api/src/Repository",
+            "to": "php-folder:api/src/Entity",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
         "part": "php-file:api/src/Kernel.php",
         "boxes": [],
         "lines": []
       },
       {
         "part": "php-folder:api/src",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:api/src/Entity",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:api/src/Repository",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:api/src/Controller",
         "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
           {
             "part": "php-folder:api/src/Entity",
             "mark": "uses-indirect"
@@ -166,7 +329,17 @@
           },
           {
             "from": "php-folder:api/src/Entity",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:api/src/Entity",
             "to": "php-folder:api/src/Repository",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:api/src/Repository",
+            "to": "database:postgresql",
             "mark": "uses-indirect"
           },
           {
@@ -179,6 +352,10 @@
       {
         "part": "php-folder:api/src/Entity",
         "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
           {
             "part": "php-folder:api/src/Controller",
             "mark": "used-by-indirect"
@@ -200,6 +377,11 @@
           },
           {
             "from": "php-folder:api/src/Entity",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:api/src/Entity",
             "to": "php-folder:api/src/Repository",
             "mark": "uses-direct"
           },
@@ -207,6 +389,11 @@
             "from": "php-folder:api/src/MessageHandler",
             "to": "php-folder:api/src/Repository",
             "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:api/src/Repository",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
           },
           {
             "from": "php-folder:api/src/Repository",
@@ -244,6 +431,10 @@
         "part": "php-folder:api/src/MessageHandler",
         "boxes": [
           {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "php-folder:api/src/Entity",
             "mark": "uses-indirect"
           },
@@ -257,6 +448,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "php-folder:api/src/Entity",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
           {
             "from": "php-folder:api/src/Entity",
             "to": "php-folder:api/src/Repository",
@@ -274,6 +470,11 @@
           },
           {
             "from": "php-folder:api/src/Repository",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:api/src/Repository",
             "to": "php-folder:api/src/Entity",
             "mark": "uses-indirect"
           }
@@ -282,6 +483,10 @@
       {
         "part": "php-folder:api/src/Repository",
         "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
           {
             "part": "php-folder:api/src/Controller",
             "mark": "used-by-direct"
@@ -303,6 +508,11 @@
           },
           {
             "from": "php-folder:api/src/Entity",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:api/src/Entity",
             "to": "php-folder:api/src/Repository",
             "mark": "used-by-direct"
           },
@@ -310,6 +520,11 @@
             "from": "php-folder:api/src/MessageHandler",
             "to": "php-folder:api/src/Repository",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:api/src/Repository",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
           },
           {
             "from": "php-folder:api/src/Repository",
@@ -411,8 +626,12 @@
     "open": "php-folder:api/src/Entity",
     "selected": [
       {
-        "part": "php-file:api/src/Entity/Agent.php",
+        "part": "database:postgresql",
         "boxes": [
+          {
+            "part": "php-file:api/src/Entity/Agent.php",
+            "mark": "used-by-direct"
+          },
           {
             "part": "php-file:api/src/Entity/Ticket.php",
             "mark": "used-by-direct"
@@ -423,6 +642,55 @@
           }
         ],
         "lines": [
+          {
+            "from": "php-file:api/src/Entity/Agent.php",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:api/src/Entity/Ticket.php",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:api/src/Entity/Ticket.php",
+            "to": "php-file:api/src/Entity/Agent.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:api/src/Entity/Ticket.php",
+            "to": "php-folder:api/src/Repository",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:api/src/Repository",
+            "to": "php-file:api/src/Entity/Ticket.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:api/src/Entity/Agent.php",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:api/src/Entity/Ticket.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:api/src/Repository",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:api/src/Entity/Agent.php",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
           {
             "from": "php-file:api/src/Entity/Ticket.php",
             "to": "php-file:api/src/Entity/Agent.php",
@@ -444,6 +712,10 @@
         "part": "php-file:api/src/Entity/Ticket.php",
         "boxes": [
           {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
             "part": "php-file:api/src/Entity/Agent.php",
             "mark": "uses-direct"
           },
@@ -453,6 +725,16 @@
           }
         ],
         "lines": [
+          {
+            "from": "php-file:api/src/Entity/Agent.php",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:api/src/Entity/Ticket.php",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
           {
             "from": "php-file:api/src/Entity/Ticket.php",
             "to": "php-file:api/src/Entity/Agent.php",
@@ -474,11 +756,25 @@
         "part": "php-folder:api/src/Entity",
         "boxes": [
           {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
             "part": "php-folder:api/src/Repository",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "php-file:api/src/Entity/Agent.php",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:api/src/Entity/Ticket.php",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
           {
             "from": "php-file:api/src/Entity/Ticket.php",
             "to": "php-folder:api/src/Repository",
@@ -495,6 +791,10 @@
         "part": "php-folder:api/src/Repository",
         "boxes": [
           {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "php-file:api/src/Entity/Agent.php",
             "mark": "uses-indirect"
           },
@@ -504,6 +804,16 @@
           }
         ],
         "lines": [
+          {
+            "from": "php-file:api/src/Entity/Agent.php",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:api/src/Entity/Ticket.php",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
           {
             "from": "php-file:api/src/Entity/Ticket.php",
             "to": "php-file:api/src/Entity/Agent.php",
@@ -701,8 +1011,60 @@
     "open": "php-folder:api/src/Repository",
     "selected": [
       {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "php-file:api/src/Repository/TicketRepository.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:api/src/Controller",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:api/src/Entity",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:api/src/MessageHandler",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:api/src/Repository/TicketRepository.php",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:api/src/Repository/TicketRepository.php",
+            "to": "php-folder:api/src/Entity",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:api/src/Controller",
+            "to": "php-file:api/src/Repository/TicketRepository.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:api/src/Entity",
+            "to": "php-file:api/src/Repository/TicketRepository.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:api/src/MessageHandler",
+            "to": "php-file:api/src/Repository/TicketRepository.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
         "part": "php-file:api/src/Repository/TicketRepository.php",
         "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
           {
             "part": "php-folder:api/src/Controller",
             "mark": "used-by-direct"
@@ -717,6 +1079,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "php-file:api/src/Repository/TicketRepository.php",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
           {
             "from": "php-file:api/src/Repository/TicketRepository.php",
             "to": "php-folder:api/src/Entity",
@@ -743,6 +1110,10 @@
         "part": "php-folder:api/src/Controller",
         "boxes": [
           {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "php-file:api/src/Repository/TicketRepository.php",
             "mark": "uses-direct"
           },
@@ -752,6 +1123,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "php-file:api/src/Repository/TicketRepository.php",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
           {
             "from": "php-file:api/src/Repository/TicketRepository.php",
             "to": "php-folder:api/src/Entity",
@@ -773,6 +1149,10 @@
         "part": "php-folder:api/src/Entity",
         "boxes": [
           {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "php-file:api/src/Repository/TicketRepository.php",
             "mark": "used-by-direct"
           },
@@ -786,6 +1166,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "php-file:api/src/Repository/TicketRepository.php",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
           {
             "from": "php-file:api/src/Repository/TicketRepository.php",
             "to": "php-folder:api/src/Entity",
@@ -812,6 +1197,10 @@
         "part": "php-folder:api/src/MessageHandler",
         "boxes": [
           {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "php-file:api/src/Repository/TicketRepository.php",
             "mark": "uses-direct"
           },
@@ -821,6 +1210,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "php-file:api/src/Repository/TicketRepository.php",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
           {
             "from": "php-file:api/src/Repository/TicketRepository.php",
             "to": "php-folder:api/src/Entity",
@@ -842,6 +1236,10 @@
         "part": "php-folder:api/src/Repository",
         "boxes": [
           {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
             "part": "php-folder:api/src/Controller",
             "mark": "used-by-direct"
           },
@@ -855,6 +1253,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "php-file:api/src/Repository/TicketRepository.php",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
           {
             "from": "php-file:api/src/Repository/TicketRepository.php",
             "to": "php-folder:api/src/Entity",

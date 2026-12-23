@@ -65,6 +65,7 @@ fn a_copied_library_in_the_served_folder_is_no_website() {
         ("artisan", ""),
         ("public/libs/picker/index.html", page),
         ("public/libs/picker/a.js", ""),
+        ("public/libs/picker/package.json", r#"{ "main": "a.js" }"#),
         ("site/index.html", page),
         ("site/a.js", ""),
     ];

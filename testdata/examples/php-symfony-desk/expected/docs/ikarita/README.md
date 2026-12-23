@@ -50,15 +50,27 @@ The description of a part is its entry in `docs/ikarita/descriptions/`, else its
 
 ## The top of the repository
 
-The top of the repository has 1 part and 0 relations.
+The top of the repository has 3 parts and 2 relations.
 
 ```mermaid
 flowchart TB
+  data_store__database_postgresql[("PostgreSQL database PostgreSQL")]
   php_app__api("Symfony app api · website")
+  outside_service__service_postmark[/"email service Postmark"/]
+  php_app__api --> data_store__database_postgresql
+  php_app__api --> outside_service__service_postmark
 ```
 
-The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores and the outside services are in the last rows.
 
 ### Row 1
 
-- [Symfony app `api`](php-app/api.md) · website · The help desk: customers write tickets and agents answer them. · uses 0, used by 0
+- [Symfony app `api`](php-app/api.md) · website · The help desk: customers write tickets and agents answer them. · uses 2, used by 0
+
+### Row 2
+
+- [PostgreSQL database `PostgreSQL`](data-store/database-postgresql.md) · PostgreSQL database. · uses 0, used by 1
+
+### Row 3
+
+- [email service `Postmark`](outside-service/service-postmark.md) · Email service. · uses 0, used by 1

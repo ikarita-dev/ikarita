@@ -10,6 +10,7 @@ use crate::lines::lines;
 use crate::parts::{name, parts};
 use crate::paths::{folders_below, is_php};
 use crate::run::Run;
+use crate::services::services;
 
 /// The most kept code files of a repository (31a).
 pub(crate) const FILES: usize = 20_000;
@@ -60,6 +61,24 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &PhpFiles) -> Result<Fact
         .filter(|app| app.source.is_framework() || app.index.is_some())
         .map(|app| name(&PHP_APP, &app.folder))
         .collect::<Result<Vec<_>, _>>()?;
+    let apps = run
+        .apps
+        .list
+        .iter()
+        .map(|app| name(&PHP_APP, &app.folder))
+        .collect::<Result<Vec<_>, _>>()?;
+    let holds = |path: &str| {
+        repo.binary_search_by(|file| file.as_str().cmp(path))
+            .is_ok()
+    };
+    let own = |class: &str| {
+        run.apps
+            .composers
+            .values()
+            .any(|composer| composer.autoload.file_of(class, holds).is_some())
+    };
+    let services = services(repo, run, files, &parts, &apps, own)?;
+    list.extend(services.entries);
     let own_files: BTreeSet<&String> = parts.iter().flat_map(|part| &part.own_files).collect();
     let not_owned = repo
         .iter()
@@ -70,6 +89,8 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &PhpFiles) -> Result<Fact
         parts,
         hosts,
         uses: lines.uses,
+        packages: services.packages,
+        variables: services.variables,
         not_owned,
         not_looked_for: list,
         ..Facts::default()

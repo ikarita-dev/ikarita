@@ -24,6 +24,8 @@ None.
 
 - [Eloquent models `app/Models`](+m+odels.md) · exact · 1 relation of a part inside · [`app/Observers/OrderObserver.php:5`](../../../../../app/Observers/OrderObserver.php#L5)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
 - [Eloquent models `app/Models`](+m+odels.md) · exact · 1 relation of a part inside · [`app/Models/Order.php:5`](../../../../../app/Models/Order.php#L5)

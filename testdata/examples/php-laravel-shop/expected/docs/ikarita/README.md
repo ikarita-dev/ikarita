@@ -27,6 +27,8 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - services that the code reaches by an address from configuration or a variable
 - static and content folders of Go and Rust code
 - tests, examples, benchmarks and build scripts
+- the database engine that the environment chooses: the map shows the default of the configuration
+  - [`.env.example:2`](../../.env.example#L2)
 - the difference between a read and a write
 
 ## Descriptions
@@ -59,15 +61,30 @@ The description of a part is its entry in `docs/ikarita/descriptions/`, else its
 
 ## The top of the repository
 
-The top of the repository has 1 part and 0 relations.
+The top of the repository has 4 parts and 3 relations.
 
 ```mermaid
 flowchart TB
+  data_store__database_mysql[("MySQL database MySQL")]
   php_app___Aroot("Laravel app shop · website")
+  outside_service__service_s3[/"object storage S3 storage"/]
+  outside_service__service_stripe[/"payment service Stripe"/]
+  php_app___Aroot --> data_store__database_mysql
+  php_app___Aroot --> outside_service__service_s3
+  php_app___Aroot --> outside_service__service_stripe
 ```
 
-The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores and the outside services are in the last rows.
 
 ### Row 1
 
-- [Laravel app `shop`](php-app/@root.md) · website · Orders and receipts for small sellers. · uses 0, used by 0
+- [Laravel app `shop`](php-app/@root.md) · website · Orders and receipts for small sellers. · uses 3, used by 0
+
+### Row 2
+
+- [MySQL database `MySQL`](data-store/database-mysql.md) · MySQL database. · uses 0, used by 1
+
+### Row 3
+
+- [object storage `S3 storage`](outside-service/service-s3.md) · Object storage. · uses 0, used by 1
+- [payment service `Stripe`](outside-service/service-stripe.md) · Payment service. · uses 0, used by 1

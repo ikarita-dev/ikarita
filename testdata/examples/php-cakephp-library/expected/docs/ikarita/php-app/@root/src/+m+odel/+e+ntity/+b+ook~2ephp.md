@@ -22,7 +22,7 @@ None.
 
 ## Uses
 
-None.
+- [MySQL database `MySQL`](../../../../../data-store/database-mysql.md) · exact · package `cakephp/cakephp` · [`src/Model/Entity/Book.php:5`](../../../../../../../src/Model/Entity/Book.php#L5)
 
 ## Used by
 
@@ -30,4 +30,11 @@ None.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  data_store__database_mysql[("MySQL database MySQL")]:::outside
+  php_app___Aroot__src___Pm_Podel___Pe_Pntity___Pb_Pook_T2ephp["PHP file Book.php"]:::this
+  php_app___Aroot__src___Pm_Podel___Pe_Pntity___Pb_Pook_T2ephp --> data_store__database_mysql
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

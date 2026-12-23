@@ -27,6 +27,8 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - services that the code reaches by an address from configuration or a variable
 - static and content folders of Go and Rust code
 - tests, examples, benchmarks and build scripts
+- the database engine that the environment chooses: the map shows the default of the configuration
+  - [`config/app.php:8`](../../config/app.php#L8)
 - the difference between a read and a write
 
 ## Descriptions
@@ -53,15 +55,21 @@ The description of a part is its entry in `docs/ikarita/descriptions/`, else its
 
 ## The top of the repository
 
-The top of the repository has 1 part and 0 relations.
+The top of the repository has 2 parts and 1 relation.
 
 ```mermaid
 flowchart TB
+  data_store__database_mysql[("MySQL database MySQL")]
   php_app___Aroot("CakePHP app . · website")
+  php_app___Aroot --> data_store__database_mysql
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
 
 ### Row 1
 
-- [CakePHP app `.`](php-app/@root.md) · website · No description yet. · uses 0, used by 0
+- [CakePHP app `.`](php-app/@root.md) · website · No description yet. · uses 1, used by 0
+
+### Row 2
+
+- [MySQL database `MySQL`](data-store/database-mysql.md) · MySQL database. · uses 0, used by 1

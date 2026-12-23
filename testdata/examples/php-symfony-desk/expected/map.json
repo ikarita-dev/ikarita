@@ -2,6 +2,44 @@
   "format": 8,
   "parts": [
     {
+      "name": "database:postgresql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "PostgreSQL database",
+      "label": "PostgreSQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "doctrine/orm ^3.8 in api/composer.json"
+        },
+        {
+          "name": "package",
+          "value": "ext-pdo_pgsql * in api/composer.json"
+        },
+        {
+          "name": "schema",
+          "value": "api/composer.json"
+        },
+        {
+          "name": "variable-by-name",
+          "value": "DATABASE_URL"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/composer.json",
+        "line": 8
+      },
+      "span": null,
+      "files": []
+    },
+    {
       "name": "js-file:api/assets/app.js",
       "kind": "js-file",
       "role": "inside",
@@ -482,6 +520,32 @@
       },
       "span": null,
       "files": []
+    },
+    {
+      "name": "service:postmark",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "email service",
+      "label": "Postmark",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "symfony/postmark-mailer ^8 in api/composer.json"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/composer.json",
+        "line": 12
+      },
+      "span": null,
+      "files": []
     }
   ],
   "relations": [
@@ -497,6 +561,44 @@
             "line": 1
           },
           "name": null
+        }
+      ]
+    },
+    {
+      "from": "php-app:api",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "api/composer.json",
+            "line": 7
+          },
+          "name": "ext-pdo_pgsql"
+        },
+        {
+          "fact": "package",
+          "place": {
+            "path": "api/composer.json",
+            "line": 8
+          },
+          "name": "doctrine/orm"
+        }
+      ]
+    },
+    {
+      "from": "php-app:api",
+      "to": "service:postmark",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "api/composer.json",
+            "line": 12
+          },
+          "name": "symfony/postmark-mailer"
         }
       ]
     },
@@ -527,6 +629,36 @@
             "line": 6
           },
           "name": "App\\Repository\\TicketRepository"
+        }
+      ]
+    },
+    {
+      "from": "php-file:api/src/Entity/Agent.php",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "api/src/Entity/Agent.php",
+            "line": 5
+          },
+          "name": "doctrine/orm"
+        }
+      ]
+    },
+    {
+      "from": "php-file:api/src/Entity/Ticket.php",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "api/src/Entity/Ticket.php",
+            "line": 6
+          },
+          "name": "doctrine/orm"
         }
       ]
     },
@@ -587,6 +719,21 @@
             "line": 6
           },
           "name": "App\\Repository\\TicketRepository"
+        }
+      ]
+    },
+    {
+      "from": "php-file:api/src/Repository/TicketRepository.php",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "api/src/Repository/TicketRepository.php",
+            "line": 6
+          },
+          "name": "doctrine/orm"
         }
       ]
     },

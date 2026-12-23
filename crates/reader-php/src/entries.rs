@@ -13,6 +13,9 @@ pub(crate) const NOT_HELD: &str = "requires of a file that the repository does n
 pub(crate) const CONTAINER: &str =
     "classes and functions that a service container, a facade, a hook or a name in a string gives";
 pub(crate) const DATA: &str = "PHP code in configuration files, route files and templates";
+pub(crate) const NO_ENGINE: &str = "database packages that do not name their engine";
+pub(crate) const ENV_DYNAMIC: &str = "environment variables with a name that is not a fixed text";
+pub(crate) const DEFAULT_ENGINE: &str = "the database engine that the environment chooses: the map shows the default of the configuration";
 pub(crate) const REFUSED: &str = "files too large or too deeply nested to read";
 pub(crate) const OVER_FILES: &str = "code files over the limit of the map";
 pub(crate) const LATER: [&str; 2] = [
@@ -33,6 +36,9 @@ pub fn not_looked_for_texts() -> Vec<String> {
         NOT_HELD,
         CONTAINER,
         DATA,
+        NO_ENGINE,
+        ENV_DYNAMIC,
+        DEFAULT_ENGINE,
         REFUSED,
         OVER_FILES,
     ]

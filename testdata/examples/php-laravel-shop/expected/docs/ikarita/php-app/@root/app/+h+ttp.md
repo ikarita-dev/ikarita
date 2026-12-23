@@ -26,7 +26,7 @@ None.
 - [Eloquent models `app/Models`](+m+odels.md) · exact · 1 relation of a part inside · [`app/Http/Controllers/OrderController.php:6`](../../../../../app/Http/Controllers/OrderController.php#L6)
 - [folder `app/Services`](+s+ervices.md) · exact · 1 relation of a part inside · [`app/Http/Controllers/OrderController.php:7`](../../../../../app/Http/Controllers/OrderController.php#L7)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Used by
 

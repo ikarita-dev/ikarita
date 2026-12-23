@@ -11,6 +11,8 @@ pub(crate) const LIMIT: usize = 10_000_000;
 pub(crate) struct Required {
     pub name: String,
     pub line: u32,
+    /// The version as the file writes it.
+    pub version: Option<String>,
 }
 
 /// The keys `autoload` of one `composer.json`: each folder and file is a
@@ -118,6 +120,7 @@ impl Composer {
                     .map(|member| Required {
                         name: member.key.to_ascii_lowercase(),
                         line: member.line,
+                        version: text(&member.node).map(str::to_owned),
                     })
                     .collect();
             }

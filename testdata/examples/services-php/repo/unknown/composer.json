@@ -1,0 +1,10 @@
+{
+    "name": "acme/unknown",
+    "type": "project",
+    "description": "A Symfony app that names no engine.",
+    "require": {
+        "doctrine/orm": "^3.8",
+        "symfony/framework-bundle": "^8"
+    },
+    "autoload": { "psr-4": { "App\\": "src/" } }
+}

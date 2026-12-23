@@ -25,7 +25,7 @@ None.
 - [Messenger messages `api/src/Message`](+m+essage.md) · exact · 1 relation of a part inside · [`api/src/Controller/TicketController.php:5`](../../../../../api/src/Controller/TicketController.php#L5)
 - [Doctrine repositories `api/src/Repository`](+r+epository.md) · exact · 1 relation of a part inside · [`api/src/Controller/TicketController.php:6`](../../../../../api/src/Controller/TicketController.php#L6)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Used by
 

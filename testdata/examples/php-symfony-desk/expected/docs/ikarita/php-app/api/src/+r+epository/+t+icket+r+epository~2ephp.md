@@ -22,6 +22,7 @@ None.
 
 ## Uses
 
+- [PostgreSQL database `PostgreSQL`](../../../../data-store/database-postgresql.md) · exact · package `doctrine/orm` · [`api/src/Repository/TicketRepository.php:6`](../../../../../../api/src/Repository/TicketRepository.php#L6)
 - [Doctrine entities `api/src/Entity`](../+e+ntity.md) · exact · 1 relation of a part inside · [`api/src/Repository/TicketRepository.php:5`](../../../../../../api/src/Repository/TicketRepository.php#L5)
 
 ## Used by
@@ -34,10 +35,12 @@ None.
 
 ```mermaid
 flowchart TB
+  data_store__database_postgresql[("PostgreSQL database PostgreSQL")]:::outside
   php_app__api__src___Pr_Pepository___Pt_Picket_Pr_Pepository_T2ephp["PHP file TicketRepository.php"]:::this
   php_app__api__src___Pc_Pontroller["Symfony controllers Controller"]:::outside
   php_app__api__src___Pe_Pntity["Doctrine entities Entity"]:::outside
   php_app__api__src___Pm_Pessage_Ph_Pandler["message handlers MessageHandler"]:::outside
+  php_app__api__src___Pr_Pepository___Pt_Picket_Pr_Pepository_T2ephp --> data_store__database_postgresql
   php_app__api__src___Pr_Pepository___Pt_Picket_Pr_Pepository_T2ephp --> php_app__api__src___Pe_Pntity
   php_app__api__src___Pc_Pontroller --> php_app__api__src___Pr_Pepository___Pt_Picket_Pr_Pepository_T2ephp
   php_app__api__src___Pe_Pntity --> php_app__api__src___Pr_Pepository___Pt_Picket_Pr_Pepository_T2ephp

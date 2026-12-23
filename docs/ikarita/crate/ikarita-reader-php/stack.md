@@ -30,7 +30,7 @@ None.
 
 - [module `ikarita-reader-php::child`](child.md) · approximate · `use` line · [`crates/reader-php/src/child.rs:8`](../../../../crates/reader-php/src/child.rs#L8)
 
-Indirect: 12 more parts, through the parts above.
+Indirect: 15 more parts, through the parts above.
 
 ## Neighbours
 

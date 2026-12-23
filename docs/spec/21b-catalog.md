@@ -65,10 +65,10 @@ crates      | sqlx                       | -        | -      | -
 
 | Field | Rule |
 | --- | --- |
-| `ecosystem` | `npm`, `crates`, `go` or `rubygems` (27c, D408) |
+| `ecosystem` | `npm`, `crates`, `go`, `packagist` (31c, D572) or `rubygems` (27c, D408) |
 | `package` | npm: a package name, a scope (`@sentry`) or a package with a subpath (`drizzle-orm/pg-core`); crates: a package name of crates.io; go: a module path or a family of import paths |
-| `variant` | crates: one feature; npm: a Prisma provider for `@prisma/client`; rubygems: an adapter of `config/database.yml` for `activerecord`; else `-` |
-| `lib` | crates: the name of the library in the code, only when it is not the package name with `-` changed to `_`; rubygems: the constant of the gem (`Aws::S3`), on each row; else `-` |
+| `variant` | crates: one feature; npm: a Prisma provider for `@prisma/client`; rubygems: an adapter of `config/database.yml` for `activerecord`; packagist: a service of `aws/aws-sdk-php`, or an engine of a framework; else `-` |
+| `lib` | crates: the name of the library in the code, only when it is not the package name with `-` changed to `_`; rubygems: the constant of the gem (`Aws::S3`), on each row; packagist: the namespace (`Aws\S3`), on each row except an extension of PHP; else `-` |
 | `target` | the `id` of a target, or `-`: a package that is a database library but names no engine without a variant (21a, "A dependency that names no engine") |
 
 The rows are sorted by `ecosystem`, then `package`, then `variant` (`-`
@@ -183,6 +183,9 @@ do not change.
 `rubygems` with 52 rows (45 gems and 7 rows of `activerecord`) and the
 three targets of sign-in above; the rows are in 27c, "The first rows". The
 test checks that each `rubygems` row has a `lib`.
+
+**PHP** (`0.1.0-alpha.20`, D572) added the ecosystem `packagist` with 103
+rows for 84 packages and extensions; the rows are in 31c, "The first rows".
 
 # The first catalog
 

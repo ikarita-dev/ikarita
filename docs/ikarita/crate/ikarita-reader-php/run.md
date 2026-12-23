@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Runs the PHP reader up to the kept files: finds the Apps, parses their files, and drops an App that keeps none.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit f1bf27a.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit f30c41b.
 
 ## Entry points and pages
 
@@ -30,15 +30,20 @@ None.
 - [module `ikarita-reader-php::keep`](keep.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/run.rs:7`](../../../../crates/reader-php/src/run.rs#L7)
 - [module `ikarita-reader-php::paths`](paths.md) · approximate · `use` line · [`crates/reader-php/src/run.rs:8`](../../../../crates/reader-php/src/run.rs#L8)
 - [module `ikarita-reader-php::require`](require.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/run.rs:9`](../../../../crates/reader-php/src/run.rs#L9)
+- [module `ikarita-reader-php::services`](services.md) · approximate · `use` line · [`crates/reader-php/src/run.rs:10`](../../../../crates/reader-php/src/run.rs#L10)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Used by
 
+- [module `ikarita-reader-php::engine`](engine.md) · approximate · `use` line · [`crates/reader-php/src/engine.rs:7`](../../../../crates/reader-php/src/engine.rs#L7)
 - [module `ikarita-reader-php::facts`](facts.md) · approximate · `use` line · [`crates/reader-php/src/facts.rs:12`](../../../../crates/reader-php/src/facts.rs#L12)
 - [module `ikarita-reader-php::index`](~69ndex.md) · approximate · `use` line · [`crates/reader-php/src/index.rs:5`](../../../../crates/reader-php/src/index.rs#L5)
 - [module `ikarita-reader-php::lines`](lines.md) · approximate · `use` line · [`crates/reader-php/src/lines.rs:14`](../../../../crates/reader-php/src/lines.rs#L14)
 - [module `ikarita-reader-php::parts`](parts.md) · approximate · `use` line · [`crates/reader-php/src/parts.rs:15`](../../../../crates/reader-php/src/parts.rs#L15)
+- [module `ikarita-reader-php::services`](services.md) · approximate · `use` line · [`crates/reader-php/src/services.rs:15`](../../../../crates/reader-php/src/services.rs#L15)
+
+Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 
