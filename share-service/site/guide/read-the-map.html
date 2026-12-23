@@ -121,11 +121,12 @@
 <li>A class name gives a line to the file of the class, by the rules of PHP and of Composer. In CakePHP, a name that the framework finds by its convention, for example <code>belongsTo('Members')</code>, gives a dashed line. A base class of the app gives no line.</li>
 <li>The description of a file is the <code>/** … */</code> block of its class. A block that only repeats the name, such as <code>Class Order</code>, counts as no description.</li>
 <li>A Composer package of the catalog gives the box of its service, for example <code>stripe/stripe-php</code>. The database engine comes from the configuration. When only a default names it, the card says so: the server can use another engine. {{NAME}} reads the name of the engine from <code>.env.example</code> and never opens <code>.env</code>.</li>
+<li>Not found yet: the <a href="#not-there">routes, views, commands and schedules of PHP</a>. So the map does not show which address of the website reaches a controller.</li>
 </ul>
 </section>
 <section aria-labelledby="folders">
 <h2 id="folders"><a href="#folders">Content and static folders</a></h2>
-<p>An app is more than its code. For TypeScript, JavaScript and Ruby, the map also shows two kinds of folder. Each folder is one box, never one box for each file.</p>
+<p>An app is more than its code. The map also shows two kinds of folder: content folders for TypeScript, JavaScript and Ruby, and static folders for these languages and PHP. Each folder is one box, never one box for each file.</p>
 <ul class="g-list">
 <li>A <strong>content folder</strong> holds files that the code reads while the app runs, for example the lessons in <code>content/</code>. Its box is on the first picture, with a dashed line from the app that reads it. The path must be a fixed text in the code, for example <code>path.join(process.cwd(), "content")</code> or <code>Rails.root.join("content")</code>.</li>
 <li>A <strong>static folder</strong> holds files that a website sends to the browser as they are, for example fonts and pictures. Its box is inside the app. It is <code>public/</code> of Next.js, Astro, Nuxt, React Router, Vite, Vue, Svelte, Rails, Laravel and Symfony, <code>static/</code> of SvelteKit, and <code>webroot/</code> of CakePHP.</li>
@@ -133,7 +134,7 @@
 <li><strong>shown at</strong>, on the card of a content folder, lists the pages and the routes that show the content, for example <code>/learn/[slug]</code> or <code>GET /api/search</code>. It is approximate: it follows the lines of the map from the file that reads the folder. It lists at most 5.</li>
 <li>These folders need no description, and the map never asks for one.</li>
 </ul>
-<p>Not covered yet: the folders that Go or Rust code reads or serves, the source folder of a Wrangler file, and the folders that PHP code reads. A folder that only a test or a script reads has no box.</p>
+<p>Not covered yet: the folders that Go or Rust code reads or serves, the source folder of a Wrangler file, and the content folders of PHP. A folder that only a test or a script reads has no box.</p>
 </section>
 <section aria-labelledby="not-there">
 <h2 id="not-there"><a href="#not-there">What is not on the map</a></h2>
