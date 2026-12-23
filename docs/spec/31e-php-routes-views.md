@@ -4,7 +4,7 @@ title: "ikarita spec 31e — the PHP reader, release B: routes, views and comman
 description: "How release B of the PHP reader reads the routes of Laravel (routes/*.php), Symfony (the attribute Route, routes.yaml, routes.php) and CakePHP (config/routes.php with its fallbacks) into REST entry points on the controller files, lists the Blade, Twig and CakePHP templates and the Inertia pages that a controller renders as its pages, and lists the commands of the three frameworks as CLI entry points; with the forms that give nothing and their entries. The fifth of seven files on the PHP reader; the owner accepted the plan on 2026-12-23."
 tags: [ikarita, spec, php, issue-9]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T08:02:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T08:15:17+09:00" }
 ---
 
 This file is the fifth of seven files on the PHP reader (release B,
@@ -228,6 +228,12 @@ Each slice ends with a commit and with passing tests.
   a controller in a plugin and in a package of the repository; the
   fallbacks with a base controller; a route file with an error.
 - **The speed:** the test of 31d also has 2 997 routes and 666 views.
+  Measured on 2026-12-24 in the release build: 1.02 to 1.16 s for the first
+  run in the new repository of the test, and 0.66 s for the next runs (0.59
+  s with release A on the same files). So the first run is a little over the
+  goal of 1 second of D318. A large public app takes 5 % more time than with
+  release A.
+- **The binary:** 19 775 040 bytes, 0.47 MB more than release A.
 
 # Related
 
