@@ -4,7 +4,7 @@ title: "ikarita spec 30a — the smooth start: the install script, cargo binstal
 description: "How a person or a coding agent goes from nothing to a map with no Rust toolchain and no guess: the order of the ways to install, the install script at https://ikarita.dev/install.sh (its choices, its checks, its messages and its variables), the metadata of cargo binstall, the page https://ikarita.dev/llms.txt for agents, the section of the skill that says how to show the map to a person, the prompt for an agent on the site, the platforms covered and not covered, and the tests."
 tags: [ikarita, spec, install, site, skill]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T16:12:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T17:17:46+09:00" }
 ---
 
 This file specifies the smooth start: a person, or a coding agent for a
@@ -31,7 +31,8 @@ order:
    the sentence "needs Rust 1.89 or later and a C compiler". It builds
    from source.
 
-Homebrew comes later; it is not in this release, and no page names it.
+Homebrew comes later; it is not in this release. No page of the site
+names it, and the README says that there is no formula yet.
 Windows stays "Not yet" (D108, D202).
 
 `<version>` is the version of the site. Each version of ikarita is a
