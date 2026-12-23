@@ -43,7 +43,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Languages that the map cannot read
 
-- Shell: 1 file
+- Shell: 2 files
 
 ## Descriptions
 

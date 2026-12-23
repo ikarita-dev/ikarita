@@ -537,8 +537,9 @@ button { font: inherit; color: inherit; }
 }
 .browser-shot img { width: 100%; border: 0; border-radius: 0; }
 
-/* Install: Cargo and the binaries side by side, on the columns of the
-   hero, then the first two commands and the link to the guide. */
+/* Install: the install script and cargo binstall side by side, on the
+   columns of the hero, the prompt for an agent, then the first two
+   commands and the link to the guide. */
 .needs { margin-top: var(--s-2); color: var(--soft); }
 .needs code { white-space: nowrap; }
 .options {
@@ -568,6 +569,13 @@ button { font: inherit; color: inherit; }
 .link-row:hover { border-color: var(--accent); background: var(--panel-3); }
 .link-row:hover .arrow, .guide-link:hover .arrow { transform: translateX(3px); }
 .option-note { margin-top: 10px; color: var(--muted); font-size: 15px; }
+
+/* The prompt for an agent (D538): a text to paste, under the two ways. */
+.agent-prompt { margin-top: var(--s-4); }
+.agent-prompt h3 { font-size: 17px; font-weight: 650; }
+.agent-prompt p { margin-top: 8px; color: var(--soft); }
+.agent-prompt .command { margin-top: var(--s-2); }
+.install .ask code { white-space: normal; }
 
 .then {
   display: grid;
@@ -622,6 +630,7 @@ button { font: inherit; color: inherit; }
 .page section { margin-top: 64px; }
 .page h2 { font-size: clamp(1.4rem, 2.2vw, 1.75rem); font-weight: 650; line-height: 1.2; letter-spacing: -0.02em; }
 .page p { margin-top: var(--s-2); color: var(--soft); }
+.page p code { white-space: nowrap; }
 .page .message { margin-top: var(--s-3); color: var(--soft); font-size: 19px; }
 .page .back { display: inline-flex; align-items: center; gap: 10px; margin-top: var(--s-4); color: var(--strong); font-weight: 650; text-decoration: none; }
 .page .back:hover { color: var(--accent-strong); }
@@ -677,7 +686,8 @@ button { font: inherit; color: inherit; }
 .g-text h3 { margin-top: var(--s-4); font-size: 1.15rem; font-weight: 650; }
 .g-text p, .g-list { margin-top: var(--s-2); color: var(--soft); }
 .g-text .command { margin-top: var(--s-3); }
-/* A short piece of code stays on one line; on a phone it can break. */
+/* A piece of code in a text stays on one line, also on a phone: write
+   none that is wider than the text at 360 px. */
 .g-text p code, .g-list code { white-space: nowrap; }
 .g-see { color: var(--muted); }
 .g-out {
@@ -744,8 +754,10 @@ button { font: inherit; color: inherit; }
 @media (max-width: 560px) {
   .g-text section { margin-top: 48px; }
   .g-lede { font-size: 17.5px; }
-  .g-text p code, .g-list code { white-space: normal; }
   .g-text .command:not(.ask) code { font-size: 14px; }
+  /* The long prompt for an agent: Copy goes under the text. */
+  .agent-ask { flex-direction: column; }
+  .agent-ask .copy { min-height: 44px; border-left: 0; border-top: 1px solid var(--line-bright); }
   .g-out { padding: 14px; font-size: 12.5px; }
 }
 /* Where the program runs (D202): a quiet row at Install and, a little
