@@ -166,7 +166,7 @@ a compiled module has no file. The line between the two Apps says it.
 | kind | `python-app` |
 | role | `app` |
 | stable name | `python-app:<App folder>`: `python-app:.`, `python-app:backend` |
-| label | a package (below): its `name`, as written. Else the name of the App folder, `.` for the root (D426, D427) |
+| label | the `name` of its manifest, as written (`paperless-ngx`), except `app` and `project`, which say nothing: the FastAPI template has `app` in `backend/`. Else the name of the App folder, `.` for the root (D426, D427) |
 | parent | none |
 | `code` | the manifest; with none, `manage.py` or the first kept file; line null |
 | `folder` | the App folder |

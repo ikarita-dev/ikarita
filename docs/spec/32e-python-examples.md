@@ -96,7 +96,7 @@ and `settings.AUTH_USER_MODEL`, `views.py`, `urls.py`, `admin.py`,
 `tests/test_refunds.py`, `static/orders/cart.js`,
 `templates/orders/list.html`, `management/commands/close_orders.py`);
 `customers/models.py`; `docs/` as a Django app of `INSTALLED_APPS`.
-Expected: one App `python-app:.`, `Django project`, label `.`, output
+Expected: one App `python-app:.`, `Django project`, label `shop`, output
 `website`; the word `Django app` on three folders and the words of the
 files; solid lines from `views.py` to `models.py` and `refunds.py`; dashed
 lines to `customers/models.py` and from `config/urls.py`; Stripe,

@@ -20,7 +20,7 @@ This file is the third of eight files on the Python reader (release A).
 | `package-dependency` (D217) | App → App, by a manifest | yes | the line of the name in the manifest |
 
 - No new fact is needed, so the map data keeps its `format` for this
-  reader. The text of `constant` in 02b then also names Python strings.
+  reader (D640). The text of `constant` in 02b then also names Python strings.
 - For one `from`, `to`, fact and file, the reader gives the fact with the
   lowest line. A file never relates to itself (D132). Cycles are normal.
 
