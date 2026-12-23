@@ -18,7 +18,7 @@ x-ikarita-format: "1"
 
 ## Entry points and pages
 
-None.
+- REST `POST /tickets/{id}/close` · [`api/src/Controller/TicketController.php:22`](../../../../../../api/src/Controller/TicketController.php#L22)
 
 ## Uses
 

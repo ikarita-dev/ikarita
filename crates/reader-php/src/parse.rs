@@ -18,11 +18,11 @@ pub(crate) use convention::{Convention, Named};
 pub(crate) use doc::Doc;
 pub(crate) use env::EnvRead;
 pub(crate) use errors::has_error;
-pub(crate) use members::{Attribute, Method, ViewCall};
+pub(crate) use members::{Attribute, Method, REST_BUNDLE, ViewCall};
 pub(crate) use path::Start;
 pub(crate) use script::Script;
 pub(crate) use settings::{Keyed, Setting};
-pub(crate) use value::{Base, Chain, HOLE, Link, Root, Value};
+pub(crate) use value::{Arg, Base, Chain, HOLE, Link, Root, Value, argument};
 
 /// The most references of one file that count (31a).
 pub(crate) const REFERENCES: usize = 10_000;

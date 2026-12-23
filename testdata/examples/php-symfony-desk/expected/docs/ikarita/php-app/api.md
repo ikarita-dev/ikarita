@@ -22,7 +22,7 @@ Not on the map: 1 test, 1 script, 2 configuration files.
 
 ## Entry points and pages
 
-None.
+- REST `POST /tickets/{id}/close` · [PHP file `api/src/Controller/TicketController.php`](api/src/+c+ontroller/+t+icket+c+ontroller~2ephp.md) · [`api/src/Controller/TicketController.php:22`](../../../api/src/Controller/TicketController.php#L22)
 
 ## Uses
 

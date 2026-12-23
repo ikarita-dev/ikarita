@@ -1,0 +1,676 @@
+{
+  "format": 8,
+  "parts": [
+    {
+      "name": "php-app:.",
+      "kind": "php-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Symfony app",
+      "label": "library",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The loans of a town library, for its readers and its desk.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "The loans of a town library, for its readers and its desk.",
+          "place": {
+            "path": "composer.json",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [
+        "symfony/framework-bundle"
+      ],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /a-propos",
+          "pattern": "symfony-route",
+          "place": {
+            "path": "config/routes.yaml",
+            "line": 12
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /about",
+          "pattern": "symfony-route",
+          "place": {
+            "path": "config/routes.yaml",
+            "line": 12
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "composer.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "bin/console",
+        "composer.json",
+        "config/bundles.php",
+        "config/routes.yaml",
+        "config/routes/dev.php",
+        "config/routes/security.yaml",
+        "templates/base.html.twig",
+        "templates/book/_loan.html.twig",
+        "templates/book/list.html.twig",
+        "templates/book/loan.html.twig",
+        "templates/book/show.html.twig",
+        "templates/desk/returns.html.twig",
+        "templates/home.html.twig",
+        "templates/mail/reminder.html.twig",
+        "templates/mail/reminder.txt.twig",
+        "templates/page/about.html.twig"
+      ]
+    },
+    {
+      "name": "php-file:src/Command/CountCommand.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "CountCommand.php",
+      "parent": "php-folder:src/Command",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Command/CountCommand.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Command/CountCommand.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Command/LoanCommands.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "LoanCommands.php",
+      "parent": "php-folder:src/Command",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Command/LoanCommands.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Command/LoanCommands.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Command/RemindCommand.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "RemindCommand.php",
+      "parent": "php-folder:src/Command",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Command/RemindCommand.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Command/RemindCommand.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Controller/BookController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "BookController.php",
+      "parent": "php-folder:src/Controller",
+      "outputs": [],
+      "description": {
+        "summary": "Shows the books of the library and lends them.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Shows the books of the library and lends them.",
+          "place": {
+            "path": "src/Controller/BookController.php",
+            "line": 12
+          },
+          "lastLine": 12
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "DELETE /books/{id}/loan",
+          "pattern": "symfony-route",
+          "place": {
+            "path": "src/Controller/BookController.php",
+            "line": 32
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /books",
+          "pattern": "symfony-route",
+          "place": {
+            "path": "src/Controller/BookController.php",
+            "line": 20
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /books/page/{page}",
+          "pattern": "symfony-route",
+          "place": {
+            "path": "src/Controller/BookController.php",
+            "line": 20
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /books/{slug}",
+          "pattern": "symfony-route",
+          "place": {
+            "path": "src/Controller/BookController.php",
+            "line": 26
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /books/{id}/loan",
+          "pattern": "symfony-route",
+          "place": {
+            "path": "src/Controller/BookController.php",
+            "line": 32
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/Controller/BookController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Controller/BookController.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Controller/HomeController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "HomeController.php",
+      "parent": "php-folder:src/Controller",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /",
+          "pattern": "symfony-route",
+          "place": {
+            "path": "src/Controller/HomeController.php",
+            "line": 12
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/Controller/HomeController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Controller/HomeController.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Controller/LegacyController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "LegacyController.php",
+      "parent": "php-folder:src/Controller",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Controller/LegacyController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Controller/LegacyController.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Desk/ReturnController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "ReturnController.php",
+      "parent": "php-folder:src/Desk",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /desk/returns",
+          "pattern": "symfony-route",
+          "place": {
+            "path": "src/Desk/ReturnController.php",
+            "line": 12
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/Desk/ReturnController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Desk/ReturnController.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Info/OpeningHours.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "OpeningHours.php",
+      "parent": "php-folder:src/Info",
+      "outputs": [],
+      "description": {
+        "summary": "Says when the library is open.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Says when the library is open.",
+          "place": {
+            "path": "src/Info/OpeningHours.php",
+            "line": 8
+          },
+          "lastLine": 8
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /opening/{day?}",
+          "pattern": "symfony-route",
+          "place": {
+            "path": "src/Info/OpeningHours.php",
+            "line": 12
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "HEAD /opening/{day?}",
+          "pattern": "symfony-route",
+          "place": {
+            "path": "src/Info/OpeningHours.php",
+            "line": 12
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /check",
+          "pattern": "symfony-route",
+          "place": {
+            "path": "src/Info/OpeningHours.php",
+            "line": 17
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/Info/OpeningHours.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Info/OpeningHours.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Kernel.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Kernel.php",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Kernel.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Kernel.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Mail/ReminderMailer.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "ReminderMailer.php",
+      "parent": "php-folder:src/Mail",
+      "outputs": [],
+      "description": {
+        "summary": "Reminds a reader of a book that is late.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Reminds a reader of a book that is late.",
+          "place": {
+            "path": "src/Mail/ReminderMailer.php",
+            "line": 8
+          },
+          "lastLine": 8
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Mail/ReminderMailer.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Mail/ReminderMailer.php"
+      ]
+    },
+    {
+      "name": "php-folder:src",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Command/CountCommand.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src/Command",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Symfony commands",
+      "label": "Command",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Command/CountCommand.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src/Controller",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Symfony controllers",
+      "label": "Controller",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Controller/BookController.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src/Desk",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Desk",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Desk/ReturnController.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src/Info",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Info",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Info/OpeningHours.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src/Mail",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Mail",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Mail/ReminderMailer.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "php-file:src/Command/RemindCommand.php",
+      "to": "php-file:src/Mail/ReminderMailer.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "src/Command/RemindCommand.php",
+            "line": 5
+          },
+          "name": "App\\Mail\\ReminderMailer"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "PHP code in configuration files, route files and templates",
+      "place": null
+    },
+    {
+      "text": "PHP routes, views and commands",
+      "place": null
+    },
+    {
+      "text": "PHP schedules, addresses and content folders",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "classes and functions that a service container, a facade, a hook or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "routes in comments",
+      "place": {
+        "path": "src/Controller/LegacyController.php",
+        "line": 11
+      }
+    },
+    {
+      "text": "routes that a package adds",
+      "place": {
+        "path": "config/routes/security.yaml",
+        "line": 1
+      }
+    },
+    {
+      "text": "routes whose controller is not on the map",
+      "place": {
+        "path": "config/routes.yaml",
+        "line": 21
+      }
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "php-app:.",
+      "reason": "configuration",
+      "files": 3
+    }
+  ],
+  "notRead": []
+}

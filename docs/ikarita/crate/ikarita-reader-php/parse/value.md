@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > The value of a PHP expression as data: a text with a mark for each part that is not fixed, a class, a list, a closure, or a chain of calls.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 5cf9771.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit b2d7cb5.
 
 ## Entry points and pages
 

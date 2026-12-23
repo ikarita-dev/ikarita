@@ -245,6 +245,6 @@ fn the_routes_of_a_package_are_an_entry() {
             )
         })
         .collect();
-    let text = "routes that a package adds with a method";
+    let text = "routes that a package adds";
     assert_eq!(entries, [(text, Some(3)), (text, Some(4))]);
 }

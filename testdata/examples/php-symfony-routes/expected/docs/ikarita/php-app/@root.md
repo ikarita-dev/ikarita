@@ -1,0 +1,65 @@
+---
+type: Part
+title: "Symfony app library"
+description: "The loans of a town library, for its readers and its desk."
+x-ikarita-format: "1"
+---
+
+[Map](../README.md) › Symfony app `library`
+
+# Symfony app `library`
+
+- Kind: Symfony app
+- Output: website
+- Code: [`composer.json`](../../../composer.json)
+- Tags: `symfony/framework-bundle`
+
+## What it does
+
+The `description` in `composer.json`: The loans of a town library, for its readers and its desk.
+
+Not on the map: 3 configuration files.
+
+## Entry points and pages
+
+- REST `ANY /` · [PHP file `src/Controller/HomeController.php`](@root/src/+c+ontroller/+h+ome+c+ontroller~2ephp.md) · [`src/Controller/HomeController.php:12`](../../../src/Controller/HomeController.php#L12)
+- REST `ANY /a-propos` · [`config/routes.yaml:12`](../../../config/routes.yaml#L12)
+- REST `ANY /about` · [`config/routes.yaml:12`](../../../config/routes.yaml#L12)
+- REST `DELETE /books/{id}/loan` · [PHP file `src/Controller/BookController.php`](@root/src/+c+ontroller/+b+ook+c+ontroller~2ephp.md) · [`src/Controller/BookController.php:32`](../../../src/Controller/BookController.php#L32)
+- REST `GET /books` · [PHP file `src/Controller/BookController.php`](@root/src/+c+ontroller/+b+ook+c+ontroller~2ephp.md) · [`src/Controller/BookController.php:20`](../../../src/Controller/BookController.php#L20)
+- REST `GET /books/page/{page}` · [PHP file `src/Controller/BookController.php`](@root/src/+c+ontroller/+b+ook+c+ontroller~2ephp.md) · [`src/Controller/BookController.php:20`](../../../src/Controller/BookController.php#L20)
+- REST `GET /books/{slug}` · [PHP file `src/Controller/BookController.php`](@root/src/+c+ontroller/+b+ook+c+ontroller~2ephp.md) · [`src/Controller/BookController.php:26`](../../../src/Controller/BookController.php#L26)
+- REST `GET /desk/returns` · [PHP file `src/Desk/ReturnController.php`](@root/src/+d+esk/+r+eturn+c+ontroller~2ephp.md) · [`src/Desk/ReturnController.php:12`](../../../src/Desk/ReturnController.php#L12)
+- REST `GET /opening/{day?}` · [PHP file `src/Info/OpeningHours.php`](@root/src/+i+nfo/+o+pening+h+ours~2ephp.md) · [`src/Info/OpeningHours.php:12`](../../../src/Info/OpeningHours.php#L12)
+- REST `HEAD /opening/{day?}` · [PHP file `src/Info/OpeningHours.php`](@root/src/+i+nfo/+o+pening+h+ours~2ephp.md) · [`src/Info/OpeningHours.php:12`](../../../src/Info/OpeningHours.php#L12)
+- REST `POST /books/{id}/loan` · [PHP file `src/Controller/BookController.php`](@root/src/+c+ontroller/+b+ook+c+ontroller~2ephp.md) · [`src/Controller/BookController.php:32`](../../../src/Controller/BookController.php#L32)
+- REST `POST /check` · [PHP file `src/Info/OpeningHours.php`](@root/src/+i+nfo/+o+pening+h+ours~2ephp.md) · [`src/Info/OpeningHours.php:17`](../../../src/Info/OpeningHours.php#L17)
+
+## Uses
+
+None.
+
+## Used by
+
+None.
+
+## Neighbours
+
+None.
+
+## Inside
+
+This part has 1 part inside, 0 related parts outside and 0 relations.
+
+```mermaid
+flowchart TB
+  subgraph php_app___Aroot ["Symfony app library · website"]
+    php_app___Aroot__src["folder src"]
+  end
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [folder `src`](@root/src.md) · No description yet. · uses 0, used by 0

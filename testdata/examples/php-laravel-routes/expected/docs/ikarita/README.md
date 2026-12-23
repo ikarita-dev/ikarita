@@ -27,7 +27,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - pages that show a content folder through more than 6 steps, or with no line of the map
 - route files that no code loads by a fixed path
   - [`routes/old.php`](../../routes/old.php)
-- routes that a package adds with a method
+- routes that a package adds
   - [`routes/web.php:36`](../../routes/web.php#L36)
 - routes whose controller is not on the map
   - [`routes/web.php:35`](../../routes/web.php#L35)

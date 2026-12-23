@@ -1,0 +1,260 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "php-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-app:.",
+    "selected": [
+      {
+        "part": "php-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src",
+    "selected": [
+      {
+        "part": "php-file:src/Kernel.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src/Command",
+        "boxes": [
+          {
+            "part": "php-folder:src/Mail",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:src/Command",
+            "to": "php-folder:src/Mail",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src/Controller",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src/Desk",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src/Info",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src/Mail",
+        "boxes": [
+          {
+            "part": "php-folder:src/Command",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:src/Command",
+            "to": "php-folder:src/Mail",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src/Command",
+    "selected": [
+      {
+        "part": "php-file:src/Command/CountCommand.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:src/Command/LoanCommands.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:src/Command/RemindCommand.php",
+        "boxes": [
+          {
+            "part": "php-folder:src/Mail",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Command/RemindCommand.php",
+            "to": "php-folder:src/Mail",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src/Command",
+        "boxes": [
+          {
+            "part": "php-folder:src/Mail",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Command/RemindCommand.php",
+            "to": "php-folder:src/Mail",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src/Mail",
+        "boxes": [
+          {
+            "part": "php-file:src/Command/RemindCommand.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Command/RemindCommand.php",
+            "to": "php-folder:src/Mail",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src/Controller",
+    "selected": [
+      {
+        "part": "php-file:src/Controller/BookController.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:src/Controller/HomeController.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:src/Controller/LegacyController.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src/Controller",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src/Desk",
+    "selected": [
+      {
+        "part": "php-file:src/Desk/ReturnController.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src/Desk",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src/Info",
+    "selected": [
+      {
+        "part": "php-file:src/Info/OpeningHours.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src/Info",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src/Mail",
+    "selected": [
+      {
+        "part": "php-file:src/Mail/ReminderMailer.php",
+        "boxes": [
+          {
+            "part": "php-folder:src/Command",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:src/Command",
+            "to": "php-file:src/Mail/ReminderMailer.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src/Command",
+        "boxes": [
+          {
+            "part": "php-file:src/Mail/ReminderMailer.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:src/Command",
+            "to": "php-file:src/Mail/ReminderMailer.php",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src/Mail",
+        "boxes": [
+          {
+            "part": "php-folder:src/Command",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:src/Command",
+            "to": "php-file:src/Mail/ReminderMailer.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

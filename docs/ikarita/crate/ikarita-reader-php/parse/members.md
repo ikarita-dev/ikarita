@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Takes from a PHP class its methods, its attributes, the views that it names and the texts that name a command.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 5cf9771.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit b2d7cb5.
 
 ## Entry points and pages
 

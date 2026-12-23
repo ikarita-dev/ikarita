@@ -36,7 +36,9 @@ pub(crate) struct ViewCall {
 }
 
 /// The attributes whose arguments count, by their last word.
-const ATTRIBUTES: [&str; 4] = ["Route", "AsCommand", "Template", "Signature"];
+const ATTRIBUTES: [&str; 5] = ["Route", "AsCommand", "Template", "Signature", "ApiResource"];
+/// The attributes of this bundle are routes too, with their method as name.
+pub(crate) const REST_BUNDLE: &str = "FOS\\RestBundle\\Controller\\Annotations\\";
 /// The methods of an object that name a view.
 const VIEWS: [&str; 12] = [
     "view",
@@ -125,7 +127,8 @@ impl Seen<'_, '_> {
             return;
         };
         let full = self.names.class(text(name, self.source));
-        if !ATTRIBUTES.contains(&full.rsplit('\\').next().unwrap_or_default()) {
+        let known = ATTRIBUTES.contains(&full.rsplit('\\').next().unwrap_or_default());
+        if !known && !full.starts_with(REST_BUNDLE) {
             return;
         }
         // Its group, its list, and what they belong to.

@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Puts the routes of a PHP app on the files that answer them, at the line of the method.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 5cf9771.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit b2d7cb5.
 
 ## Entry points and pages
 
@@ -32,7 +32,7 @@ None.
 - [module `ikarita-reader-php::kinds`](kinds.md) · approximate · `use` line · [`crates/reader-php/src/entry_points.rs:9`](../../../../crates/reader-php/src/entry_points.rs#L9)
 - [module `ikarita-reader-php::lines`](lines.md) · approximate · `use` line · [`crates/reader-php/src/entry_points.rs:10`](../../../../crates/reader-php/src/entry_points.rs#L10)
 - [module `ikarita-reader-php::parts`](parts.md) · approximate · `use` line · [`crates/reader-php/src/entry_points.rs:11`](../../../../crates/reader-php/src/entry_points.rs#L11)
-- [module `ikarita-reader-php::routes`](routes.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-php/src/entry_points.rs:12`](../../../../crates/reader-php/src/entry_points.rs#L12)
+- [module `ikarita-reader-php::routes`](routes.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`crates/reader-php/src/entry_points.rs:12`](../../../../crates/reader-php/src/entry_points.rs#L12)
 - [module `ikarita-reader-php::run`](run.md) · approximate · `use` line · [`crates/reader-php/src/entry_points.rs:13`](../../../../crates/reader-php/src/entry_points.rs#L13)
 
 Indirect: 14 more parts, through the parts above.

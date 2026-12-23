@@ -9,7 +9,7 @@ use crate::index::{Declared, Index};
 use crate::kinds::{PHP_APP, PHP_FILE};
 use crate::lines::{declared, packages};
 use crate::parts::name;
-use crate::routes::{Drawn, Target, laravel};
+use crate::routes::{Drawn, Target, laravel, symfony};
 use crate::run::Run;
 
 /// What finds the file of a class for each App.
@@ -106,6 +106,9 @@ pub(crate) fn add(
             Source::Package if for_laravel => {
                 (laravel::ROUTE, laravel::draw(repo, app, mine, mcp, files)?)
             }
+            Source::Symfony => (symfony::ROUTE, symfony::draw(repo, app, mine, files)?),
+            // The routes of a bundle, or of the controllers of a package.
+            Source::Package => (symfony::ROUTE, symfony::draw(repo, app, mine, files)?),
             _ => ("", Drawn::default()),
         });
     }

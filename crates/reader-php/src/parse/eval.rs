@@ -190,6 +190,7 @@ impl<'a, 't> Eval<'a, 't> {
             items.push(Item {
                 key,
                 value: self.value(value, room - 3),
+                line: line_of(child),
             });
         }
         Value::List(items)
@@ -216,6 +217,9 @@ impl<'a, 't> Eval<'a, 't> {
             } else {
                 Value::Class(self.names.class(of))
             };
+        } else if let Some(method) = name.strip_prefix("METHOD_") {
+            // `Request::METHOD_GET` of Symfony.
+            return Value::Text(method.to_owned());
         } else if own {
             name.to_owned()
         } else {

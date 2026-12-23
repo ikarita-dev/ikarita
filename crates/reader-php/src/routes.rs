@@ -4,6 +4,7 @@ use crate::entries::{PATH_NOT_FIXED, entry};
 use crate::parse::{HOLE, Value};
 
 pub(crate) mod laravel;
+pub(crate) mod symfony;
 
 /// The code that answers a route.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -71,7 +72,8 @@ impl Drawn {
     }
 }
 
-/// The words of HTTP methods in capital letters; `ANY` for none.
+/// The words of HTTP methods in capital letters: `ANY` for none, and `…`
+/// when the text of the code does not say them.
 fn methods(value: Option<&Value>) -> Vec<String> {
     let mut found: Vec<String> = value
         .map(Value::texts)
@@ -83,7 +85,12 @@ fn methods(value: Option<&Value>) -> Vec<String> {
         .collect();
     found.dedup();
     if found.is_empty() {
-        found.push("ANY".to_owned());
+        let none = value.is_none_or(|value| *value == Value::List(Vec::new()));
+        found.push(if none {
+            "ANY".to_owned()
+        } else {
+            HOLE.to_string()
+        });
     }
     found
 }

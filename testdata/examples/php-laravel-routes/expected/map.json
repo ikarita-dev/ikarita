@@ -1338,7 +1338,7 @@
       }
     },
     {
-      "text": "routes that a package adds with a method",
+      "text": "routes that a package adds",
       "place": {
         "path": "routes/web.php",
         "line": 36

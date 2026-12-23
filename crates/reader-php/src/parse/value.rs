@@ -34,6 +34,7 @@ pub(crate) enum Value {
 pub(crate) struct Item {
     pub key: Option<String>,
     pub value: Value,
+    pub line: u32,
 }
 
 /// `A::b(…)->c(…)`: its start and its calls in order.
@@ -77,6 +78,20 @@ impl Value {
             Value::Text(text) if !text.contains(HOLE) => Some(text),
             _ => None,
         }
+    }
+
+    /// A list of fixed texts.
+    pub(crate) fn list_of(texts: &[String]) -> Value {
+        Value::List(
+            texts
+                .iter()
+                .map(|text| Item {
+                    key: None,
+                    value: Value::Text(text.clone()),
+                    line: 0,
+                })
+                .collect(),
+        )
     }
 
     /// The text with its holes; one hole for each other value.

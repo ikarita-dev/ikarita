@@ -198,7 +198,17 @@
       },
       "facts": [],
       "tags": [],
-      "entryPoints": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "POST /tickets/{id}/close",
+          "pattern": "symfony-route",
+          "place": {
+            "path": "api/src/Controller/TicketController.php",
+            "line": 22
+          }
+        }
+      ],
       "pages": [],
       "code": {
         "path": "api/src/Controller/TicketController.php",
