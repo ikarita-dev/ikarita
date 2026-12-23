@@ -111,5 +111,8 @@
   .g-lede { font-size: 17.5px; }
   .g-text p code, .g-list code { white-space: normal; }
   .g-text .command:not(.ask) code { font-size: 14px; }
+  /* The long prompt for an agent: Copy goes under the text. */
+  .agent-ask { flex-direction: column; }
+  .agent-ask .copy { min-height: 44px; border-left: 0; border-top: 1px solid var(--line-bright); }
   .g-out { padding: 14px; font-size: 12.5px; }
 }

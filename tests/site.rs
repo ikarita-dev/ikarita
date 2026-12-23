@@ -124,3 +124,40 @@ fn each_place_to_install_says_that_windows_is_not_supported() {
         "README.md"
     );
 }
+
+/// The README and the page `Start` show the ways to install in their
+/// order (D530): the install script, cargo binstall, then cargo install
+/// with its needs. The home page and the guide show the one prompt for an
+/// agent (D538).
+#[test]
+fn the_ways_to_install_come_in_their_order() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let source = |file: &str| std::fs::read_to_string(root.join(file)).expect(file);
+    let readme = source("README.md");
+    let (_, install) = readme.split_once("## Install").expect("Install");
+    let (install, _) = install.split_once("### Binaries").expect("Binaries");
+    let start = source("share-service/site/guide/start.html").replace("{{NAME}}", NAME);
+    let (_, start) = start.split_once("id=\"install\"").expect("Install");
+    let (start, _) = start.split_once("</section>").expect("its end");
+    for (place, text) in [("README.md", words(install)), ("start", words(start))] {
+        let at = |needle: &str| {
+            text.find(needle)
+                .unwrap_or_else(|| panic!("{place} has no {needle}"))
+        };
+        let script = at("/install.sh | sh");
+        let binstall = at(&format!("cargo binstall {NAME}@"));
+        let install = at(&format!("cargo install {NAME} --locked"));
+        assert!(script < binstall && binstall < install, "{place}");
+        assert!(
+            text.contains("needs Rust 1.89 or later and a C compiler"),
+            "{place}"
+        );
+        assert!(!text.to_lowercase().contains("homebrew"), "{place}");
+    }
+    for page in [
+        "share-service/site/home.html",
+        "share-service/site/guide/use-it-with-your-agent.html",
+    ] {
+        assert_eq!(source(page).matches("{{PROMPT}}").count(), 1, "{page}");
+    }
+}

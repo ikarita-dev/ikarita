@@ -98,14 +98,20 @@
 <p class="needs">It needs git 2.31 or later. Rust code also needs <code>cargo</code>, and Go code needs <code>go</code>. TypeScript, JavaScript and Ruby need nothing more.</p>
 <div class="options">
 <div class="option">
-<h3>With Cargo</h3>
-<div class="command"><code><span class="nw">cargo install {{NAME}} --locked</span> <span class="nw">--version {{VERSION}}</span></code><button type="button" class="copy" data-copy="cargo install {{NAME}} --locked --version {{VERSION}}" hidden>Copy</button></div>
+<h3>macOS and Linux</h3>
+<div class="command"><code><span class="nw">curl -fsSL</span> <span class="nw">https://{{NAME}}.dev/install.sh</span> <span class="nw">| sh</span></code><button type="button" class="copy" data-copy="curl -fsSL https://{{NAME}}.dev/install.sh | sh" hidden>Copy</button></div>
+<p class="option-note">It checks the download, and installs <span class="nw">{{NAME}} {{VERSION}}</span> and the skill for your agents. No Rust needed.</p>
 </div>
 <div class="option">
-<h3>As a binary</h3>
-<a class="link-row" href="https://github.com/{{NAME}}-dev/{{NAME}}/releases/tag/v{{VERSION}}">Download for macOS or Linux <span class="arrow" aria-hidden="true">&rarr;</span></a>
-<p class="option-note">arm64 and x86-64, from the release <span class="nw">v{{VERSION}}</span> on GitHub.</p>
+<h3>With Rust</h3>
+<div class="command"><code><span class="nw">cargo binstall</span> <span class="nw">{{NAME}}@{{VERSION}}</span></code><button type="button" class="copy" data-copy="cargo binstall {{NAME}}@{{VERSION}}" hidden>Copy</button></div>
+<p class="option-note">The same binary, with no build. <a href="/guide/#install">Build from source</a></p>
 </div>
+</div>
+<div class="agent-prompt" id="prompt">
+<h3>Or ask your agent</h3>
+<p>Paste this into Claude Code, Codex or another coding agent. It installs {{NAME}} and gives you a link to the map. It changes no repository.</p>
+{{PROMPT}}
 </div>
 <div class="then">
 <h3>Then, in your repository</h3>

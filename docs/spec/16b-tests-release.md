@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-20T09:19:42+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T16:45:00+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -375,6 +375,7 @@ jobs:
 | `msrv` | Linux x86-64 | `cargo +1.89 build --locked --package ikarita` |
 | `service` | Linux x86-64 | the Rust of `rust-toolchain.toml` and the Node.js of `.node-version`; `cargo install worker-build --version 0.9.0 --locked`; `npm ci` in `share-service/`; `cargo test --locked -p ikarita-share-service` (the unit tests, natively); builds the Worker with `worker-build --release`; `cargo test --locked --test share` |
 | `browser` | Linux x86-64 (`ubuntu-24.04`, the `ubuntu-latest` of now, pinned as the other jobs) | the Rust of `rust-toolchain.toml`, the Go of `.go-version` and the Node.js of `.node-version`; `cargo build --release --locked`; `cargo install worker-build --version 0.9.0 --locked` and `npm ci` in `share-service/` (the shared page, `14e`); `npm ci` and `npx playwright install --with-deps chromium firefox webkit` in a step of its own; `npm test` in `tests/browser/` |
+| `install` | Linux x86-64, macOS arm64 | `.github/ci/check-install.sh`: the install script of the commit, with the version of the last GitHub Release, installs it in a temporary `HOME` and folder (the binary prints its version; both skills are there), and a run with a changed `SHA256SUMS` stops and installs nothing (30a, D540). The only job that downloads the archives of a release |
 | `view` | Linux x86-64 | A released view never changes (D84). For each folder of `share-service/assets/v/` whose version has the tag `v<version>`: its files are the files of that tag (`git diff --quiet v<version> -- <folder>`, and no file that git does not track); a changed, missing or extra file fails. For each folder whose version has no tag yet: `cargo xtask view --check <version>` (the files of `v/<version>/` and of `assets/site/` are exactly the files and the bytes that the task writes; a missing, changed or extra file fails), so the view can be made again while the release is prepared, before its tag. A folder of the commit before the push (`github.event.before`) or of the base of a pull request that is not in the checkout fails: a view is never removed. The checkout has the whole history and the tags (`fetch-depth: 0`, `fetch-tags: true`) |
 
 The job `lint` uses the network for `cargo deny` (the database of
@@ -458,7 +459,7 @@ succeeded:
    (the style, the script, the fonts, the pictures) has the bytes of the
    commit at `GET <service>/site/<path>`, and each page of the site
    answers `200` (its body is not compared: the service puts in the
-   report line). The step tries again for some
+   report line), and so do `/install.sh` and `/llms.txt` (30a). The step tries again for some
    time, because a new deploy needs some seconds to reach each place.
    `GET /v/<v>/view.html` answers `200` for each
    older version in `assets/v/`, so the old links still open. On a

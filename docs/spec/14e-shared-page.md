@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the shared page"
 description: "Specifies what the browser does when it opens a shared link, each message, the line of a shared page, Share position in a shared page, the safety rules of the view and the headers, and the site of the share service: its pages, its guide and its live map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-21T00:54:32+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T16:45:00+09:00" }
 ---
 
 This file specifies the shared page: what the browser does from a shared
@@ -218,6 +218,8 @@ the `Copy` buttons, which show only with the script.
 | `/guide/<page>` | `read-the-map`, `see-a-change`, `keep-it-current`, `share-with-your-team`, `use-it-with-your-agent`, `commands` |
 | `/example` | the live map: the view of this version with the snapshot of `example-shop` in its data block, in the mode `file` |
 | `/robots.txt` | no search engine reads `/s/`, `/api/` and `/example` |
+| `/install.sh` | the install script, as text (30a, D531 to D534, D539) |
+| `/llms.txt` | the page for agents, as text (30a, D536) |
 | `/s/<id>` with no share | the page `not-found`, with `404` |
 | each other address | the page `no-page`, with `404` |
 
@@ -241,10 +243,16 @@ the `Copy` buttons, which show only with the script.
 - **The page `no-page`** is for an unknown address outside `/s/` and
   `/api/`: the heading `This page does not exist`, the line `No page of
   ikarita has this address.`, and links to the home page and to the guide.
-- The install command of the home page and of `Start` is
-  `cargo install ikarita --locked --version <version>`, with the version of
-  the site: cargo finds a pre-release only by its exact version. So the
-  site goes live only with the release of its version
+- The ways to install (30a, D530), on the home page and on `Start`, in
+  this order: `curl -fsSL https://ikarita.dev/install.sh | sh`;
+  `cargo binstall ikarita@<version>`; on `Start` also
+  `cargo install ikarita --locked --version <version>` with "needs Rust
+  1.89 or later and a C compiler" (the home page links to it). Each has
+  the version of the site: cargo finds a pre-release only by its exact
+  version, and the install script installs the version of the site
+  (D531). The home page and the guide page `Use it with your agent` show
+  the prompt for an agent, the part `parts/prompt.html`, with `Copy`
+  (D538). So the site goes live only with the release of its version
   ([The tests and the release](/spec/16b-tests-release.md), "The version of
   the site").
 - **The hero of the home page** (D240) has the title `Understand any
@@ -327,7 +335,10 @@ the `Copy` buttons, which show only with the script.
    its tooltip on focus and on hover, at each width below (D202);
    the menu of the guide with the keyboard, and without JavaScript; no
    sideways scroll and nothing cut off at 360, 390, 768, 1024 and 1440 px;
-   the contrast of AA (4.5, or 3 for a large text) of each text.
+   the contrast of AA (4.5, or 3 for a large text) of each text; the
+   order of the ways to install, `/install.sh` and `/llms.txt` as text
+   with the version of the site, and the one prompt for an agent on the
+   home page and in the guide (30a).
 
 # Decisions covered
 

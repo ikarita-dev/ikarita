@@ -10,6 +10,8 @@
 //!   page `stopped`) and `{{REPORT}}` (the privacy page).
 //! - `{{PLATFORMS}}` is the part `platforms.html`: where the program runs
 //!   (D202), the same on the home page and on the page `Start`.
+//! - `{{PROMPT}}` is the part `prompt.html`: the prompt for an agent
+//!   (D538), the same on the home page and in the guide.
 //! - Each page of the guide also gets its menu (`{{GUIDE_MENU}}`) and the
 //!   link to the next page (`{{GUIDE_NEXT}}`), from `GUIDE`.
 //! - `site.css` is the style files of `css/` in the order of `STYLES`;
@@ -190,6 +192,10 @@ fn page(root: &Path, version: &str, source: &str, guide: Option<usize>) -> Resul
         .replace(
             "{{PLATFORMS}}",
             source_text(root, "parts/platforms.html")?.trim_end(),
+        )
+        .replace(
+            "{{PROMPT}}",
+            source_text(root, "parts/prompt.html")?.trim_end(),
         )
         .replace("{{LICENCE}}", &licence_line(version));
     if let Some(at) = guide {

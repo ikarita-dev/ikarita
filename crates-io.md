@@ -63,14 +63,45 @@ What ikarita does not find yet is in "Known limits".
 ikarita runs on macOS and Linux, on arm64 and x86-64. Windows is not
 supported yet.
 
+On macOS and Linux, with no Rust:
+
+```sh
+curl -fsSL https://ikarita.dev/install.sh | sh
+```
+
+The [install script](https://ikarita.dev/install.sh) downloads the binary
+of the release from GitHub, checks its SHA-256 against `SHA256SUMS`, and
+puts it in `~/.local/bin`. A wrong checksum stops it, and it installs
+nothing. Then it runs `ikarita skill`, which installs the skill for your
+coding agents. It needs no `sudo` and changes no shell profile: when the
+folder is not in your `PATH`, it prints the line to add.
+`IKARITA_VERSION=<version>` installs another version,
+`IKARITA_INSTALL_DIR=<folder>` another folder, and `IKARITA_NO_SKILL=1`
+no skill (`curl -fsSL https://ikarita.dev/install.sh | IKARITA_NO_SKILL=1 sh`).
+
+With Rust and [cargo-binstall](https://github.com/cargo-bins/cargo-binstall),
+cargo downloads the same binary, with no build:
+
+```sh
+cargo binstall ikarita@0.1.0-alpha.16
+```
+
+Or build it from source. `cargo install` needs Rust 1.89 or later and a C
+compiler:
+
 ```sh
 cargo install ikarita --locked --version 0.1.0-alpha.16
 ```
 
+Each version is a pre-release for now, so both cargo commands name it.
+
 ikarita needs git 2.31 or later. To read Rust code it also needs `cargo`,
 and to read Go code it needs `go`. TypeScript, JavaScript and Ruby need
-nothing more, not even Node.js or Ruby. `cargo install` needs Rust 1.89 or later and a C
-compiler.
+nothing more, not even Node.js or Ruby.
+
+To let a coding agent install ikarita and open the map for you, give it
+the [prompt for your agent](https://ikarita.dev/guide/use-it-with-your-agent#prompt).
+The page for agents is [llms.txt](https://ikarita.dev/llms.txt).
 
 ### Binaries
 
