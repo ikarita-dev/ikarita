@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.20 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.21 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>Read the map: the guide of ikarita</title>
@@ -9,8 +9,8 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.20">
-<script src="/site/site.js?v=0.1.0-alpha.20"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.21">
+<script src="/site/site.js?v=0.1.0-alpha.21"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -169,9 +169,11 @@
 <li>The app is one box: the JavaScript that it builds, for example <code>resources/js</code> or <code>assets/</code>, is inside. A program or a website with its own <code>package.json</code> in the folder of the app is a part of its own.</li>
 <li>The files are those that Composer loads. The known folders have their own words, for example <code>Laravel controllers</code>, <code>Doctrine entities</code> and <code>CakePHP tables</code>. The migrations, the tests, the templates and <code>vendor/</code> have no box.</li>
 <li>A class name gives a line to the file of the class, by the rules of PHP and of Composer. In CakePHP, a name that the framework finds by its convention, for example <code>belongsTo('Members')</code>, gives a dashed line. A base class of the app gives no line.</li>
+<li>Each route is an entry point of the file of its controller, for example <code>GET /orders/{order}</code> on <code>OrderController.php</code>, at the line of its method. It comes from the route files of Laravel, the <code>Route</code> attributes and the route files of Symfony, and <code>config/routes.php</code> of CakePHP with its fallbacks. A route with its code in the route file is on the card of the app. A part of a path that the code gives only when it runs shows as <code>…</code>.</li>
+<li>Each view that a file shows, for example <code>orders/show.blade.php</code>, is on its card under <strong>Entry points and pages</strong>; so is a page of Inertia. A command shows its name, for example <code>orders:close</code>.</li>
 <li>The description of a file is the <code>/** … */</code> block of its class. A block that only repeats the name, such as <code>Class Order</code>, counts as no description.</li>
 <li>A Composer package of the catalog gives the box of its service, for example <code>stripe/stripe-php</code>. The database engine comes from the configuration. When only a default names it, the card says so: the server can use another engine. ikarita reads the name of the engine from <code>.env.example</code> and never opens <code>.env</code>.</li>
-<li>Not found yet: the <a href="#not-there">routes, views, commands and schedules of PHP</a>. So the map does not show which address of the website reaches a controller.</li>
+<li>Not found yet: the routes that a package adds, for example the ones of Filament or API Platform, and the schedules. <a href="#not-there">All the limits of PHP</a></li>
 </ul>
 </section>
 <section aria-labelledby="folders">
@@ -208,7 +210,7 @@
 <p>For Rust, it also does not look for code inside macro calls, relations through a re-export, a glob import or a method call, and code that a <code>cfg</code> condition or a feature turns off.</p>
 <p>For TypeScript and JavaScript, it does not find yet the routes of Express, Hono, Fastify, Remix and React Router, the server routes of Nuxt, the code that uses a database of Cloudflare, and the template of a Vue, Svelte or Astro component.</p>
 <p>For Ruby, it does not find yet the routes that a gem adds with a method, the content of a template, the tables and the queries of Active Record, a schedule in code, and a constant that Ruby finds through an ancestor or by a name in a string.</p>
-<p>For PHP, it does not find yet the routes, the views, the commands, the schedules, the services by address, the content of a template, and a class that a service container, a facade, a hook of WordPress or a name in a string gives.</p>
+<p>For PHP, it does not find yet the routes that a package adds, the routes of a framework other than Laravel, Symfony and CakePHP, the schedules, the services by address, the content of a template, and a class that a service container, a facade, a hook of WordPress or a name in a string gives.</p>
 <p>The line at the bottom of the first picture names the languages that ikarita cannot read, for example <code>not read: Shell 10 files</code>.</p>
 <p>When a limit applies to one place in the code, for example a file with a syntax error, the card of that part shows it under <strong>Not looked for here</strong>. The first page of the map, <code>docs/ikarita/README.md</code>, lists each limit of your map.</p>
 </section>
