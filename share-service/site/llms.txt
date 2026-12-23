@@ -55,9 +55,13 @@ Run each command in a folder of the git repository.
 - The person wants a link to copy, is at another computer, or you run in
   the cloud: also run `{{NAME}} share --days 7 --json` and write its `link`
   in your reply.
-- Do not run `{{NAME}} map` when the person only wants to see the map: it
-  changes the repository. `open` and `share` need no map, and they change
-  no file of the repository.
+- Do not run `{{NAME}} map` when the person only wants to see the map.
+  `open` and `share` make the map themselves, from the code, and change no
+  file of the working folder; `{{NAME}} map` writes the map into the
+  repository.
+- In a repository that already has docs/{{NAME}}/, `open` and `share` also
+  install the git hooks and the merge driver, inside .git, when they are
+  missing.
 - Give the link only to the person who asked. Each person with the
   complete link can open the map until the link stops.
 

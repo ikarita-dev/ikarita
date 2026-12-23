@@ -4,7 +4,7 @@ title: "ikarita spec 30a — the smooth start: the install script, cargo binstal
 description: "How a person or a coding agent goes from nothing to a map with no Rust toolchain and no guess: the order of the ways to install, the install script at https://ikarita.dev/install.sh (its choices, its checks, its messages and its variables), the metadata of cargo binstall, the page https://ikarita.dev/llms.txt for agents, the section of the skill that says how to show the map to a person, the prompt for an agent on the site, the platforms covered and not covered, and the tests."
 tags: [ikarita, spec, install, site, skill]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T17:17:46+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T21:23:01+09:00" }
 ---
 
 This file specifies the smooth start: a person, or a coding agent for a
@@ -221,7 +221,9 @@ person sends to the site. It says:
 - the commands that an agent uses: `ikarita open`,
   `ikarita share --days 7 --json`, `ikarita map`, `ikarita check`,
   `ikarita skill`;
-- the rules of "Show the map to the person" (below), in short form;
+- the rules of "Show the map to the person" (below), in short form, with
+  the reason: `open` and `share` make the map themselves, and
+  `ikarita map` writes it into the repository (D551);
 - the links to the guide and to the repository.
 
 # The skill: "Show the map to the person" (D537)
@@ -248,7 +250,7 @@ see or to share the map of a repository. The line "`ikarita open` and
 template` opens a browser, for a person". The limit of the text goes
 from 100 to 115 lines (15, 10e).
 
-# The prompt for an agent (D538)
+# The prompt for an agent (D538, D551)
 
 The home page (section `Install`) and the guide page
 `Use it with your agent` (its first section, `Prompt for your agent`)
@@ -256,8 +258,19 @@ show this text in a block with a `Copy` button. The page `Start` links
 to it.
 
 ```text
-Read https://ikarita.dev/llms.txt. If `ikarita` is not installed, install it with the install script that the page gives. Then, in each repository that I name, open the ikarita map and give me a link I can copy. Do not run `ikarita map` and do not change the repositories.
+Read https://ikarita.dev/llms.txt. If `ikarita` is not installed, install it with the install script that the page gives. Then, in each repository that I name, run `ikarita open` to show me the map, and `ikarita share` to give me a link I can copy. Both make the map from the code and change no file. Do not run `ikarita map`: it writes the map into the repository.
 ```
+
+The text names the commands and says why the agent does not run
+`ikarita map` (D551): a reader asked how `open` and `share` work with no
+`map`. They make the map themselves, from the code. They change no file of
+the working folder: `open` keeps the time of the last look and the cache
+of the compared map inside the folder `.git` (13a), its page is in the
+cache folder of the user (10c), and `share` keeps the record of its links
+in the data folder of the user (14c). In a repository that already has
+`docs/ikarita/`, both also install the hooks and the merge driver, inside
+`.git`, when they are missing, as `map` and `check` do, but not in CI
+(11b); `llms.txt` and the guide page say it.
 
 # The service (D539)
 
@@ -286,14 +299,18 @@ Read https://ikarita.dev/llms.txt. If `ikarita` is not installed, install it wit
    when the folder is not in `PATH`; `IKARITA_NO_SKILL` runs no
    `ikarita skill`; a failed skill step keeps the binary and exits 0; the
    lines of the end name the folders of the skill.
-2. **The script against a published release** (the job `install` of
-   `ci.yml`, on Linux x86-64 and macOS arm64): the script of the source,
+2. **The script against a published release** (`.github/ci/check-install.sh`:
+   the job `install` of `ci.yml` on Linux x86-64, and the last step of the
+   job `test` on macOS arm64, D550): the script of the source,
    with the version of the last GitHub Release (`gh release list`), in a
    temporary `HOME` and folder. The binary prints its version, and both
    skills are installed. A second run with a `curl` that changes
    `SHA256SUMS` must stop with the error of the checksum and install
-   nothing. The job needs the network; it is the only test of the
-   repository that downloads the archives.
+   nothing. The check needs the network; it is the only test of the
+   repository that downloads the archives. On macOS it has no job of its
+   own, so that a run of CI needs one macOS runner less. It is the last
+   step there: a failure of the network does not stop the tests, and a
+   failed test does not stop the check.
 3. **cargo binstall**: by hand before a release, with
    `cargo binstall --manifest-path . ikarita@<version> --dry-run` (the
    metadata of the checkout and the archives of a published release).
@@ -322,7 +339,8 @@ Read https://ikarita.dev/llms.txt. If `ikarita` is not installed, install it wit
 | D537 | The skill: "Show the map to the person" |
 | D538 | The prompt for an agent |
 | D539 | The service |
-| D540 | Tests |
+| D540, D550 | Tests |
+| D551 | The prompt for an agent; The page for agents: /llms.txt |
 
 # Related
 

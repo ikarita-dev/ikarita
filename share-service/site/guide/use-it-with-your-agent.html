@@ -18,7 +18,7 @@
 <p>Copy this prompt into your coding agent, for example Claude Code or Codex. The agent reads the <a href="/llms.txt">page for agents</a>, installs {{NAME}} when it is missing, and gives you a link to the map of each repository that you name.</p>
 {{PROMPT}}
 <p>When you are at the same computer, the agent runs <code>{{NAME}} open</code>, and the map opens in your browser. For a link that you can copy, or when the agent runs in the cloud, it also runs <code>{{NAME}} share <span class="nw">--days 7</span> <span class="nw">--json</span></code>: the link stops after 7 days. Each person with the complete link can open the map, so the agent gives the link only to you.</p>
-<p>The agent does not run <code>{{NAME}} map</code>: <code>open</code> and <code>share</code> need no map, and they write no file in your repositories. Run <code>{{NAME}} map</code> yourself when you want the map in the repository, kept current at each commit.</p>
+<p><code>open</code> and <code>share</code> make the map themselves, from the code, and change no file of your working folder; in a repository that already has <code>docs/{{NAME}}/</code>, they also install the git hooks and the merge driver, inside <code>.git</code>, when they are missing. <code>{{NAME}} map</code> writes the map into the repository, so the agent does not run it. Run it yourself when you want the map there, kept current at each commit.</p>
 </section>
 <section aria-labelledby="skill">
 <h2 id="skill"><a href="#skill">Install the skill</a></h2>
