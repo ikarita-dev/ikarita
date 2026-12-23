@@ -127,18 +127,29 @@ function startMap(data) {
     open: openLevel,
     show: showPart,
     close: () => select(null),
-    // True after a template is chosen (23a).
-    get templated() { return Boolean(data.descriptions && data.descriptions.template); },
+    // The chosen template (23a).
+    get templated() { return data.descriptions && data.descriptions.template; },
   };
+  // The new description of a part after a Save (29c): in the data, on its
+  // box and in the count of its picture.
+  function describe(name, description) {
+    const all = [parts.get(name), data.now.parts.find((part) => part.name === name)];
+    if (!all[0].description && isCode(all[0]) && !hasFiles(all[0])) {
+      for (const { data: level } of data.levels) if (level.parts.includes(name)) level.facts.noDescription -= 1;
+    }
+    for (const part of all) part.description = description;
+    drawMap(false);
+    showSelection(svg, state.sel, state.view !== 'impact');
+  }
   // Only the local server gives the template view (`template.js`, 23b,
   // D391, D392).
   const served = globalThis.{{NAME}}Templates;
   const templates = world.template = served && data.served
-    ? served({ element, levelText }, data, stage, showPart, () => {
+    ? served({ element, levelText, describe }, data, stage, showPart, () => {
       drawFacts();
       go({ ...state }, { replace: true });
     })
-    : { bar: () => null, button: () => null, preview: () => null };
+    : { bar: () => null, button: () => null, preview: () => null, edit: (part, texts) => texts };
   document.documentElement.classList.toggle('templated', Boolean(data.descriptions && data.descriptions.template));
   const plain = (all) => new Map(all.map((part) => [part.name, part]));
   const tree = makeTree(byId('aside'), {

@@ -82,4 +82,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita-view::policy`](ikarita-view/policy.md) · The content policy of the local page (12g, "The content policy"): a `<meta http-equiv="Content-Security-Policy">` that allows no outside source, and only the inline script and style blocks of the page, each by the SHA-256 hash of its exact text. · uses 0, used by 0
 - [module `ikarita-view::service`](ikarita-view/service.md) · The view of the share service (16a, "The view"; 14b, "The views"): four files at `/v/<version>/`, with no inline script and no inline style, so that the content policy of the service needs no hash (14e). · uses 0, used by 1
-- [module `ikarita-view::template`](ikarita-view/template.md) · The template view (23a, 23b; D391): its script and its style, which only the local server sends, next to the page, at the paths below. · uses 0, used by 1
+- [module `ikarita-view::template`](ikarita-view/template.md) · The template view (23a, 23b; D391) and the edit of a description (29c; D526): their scripts and their styles, which only the local server sends, next to the page. · uses 0, used by 1

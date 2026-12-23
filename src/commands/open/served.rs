@@ -85,10 +85,7 @@ pub fn serve_page(
         page: std::sync::Mutex::new(page),
         descriptions: std::sync::Mutex::new(header.descriptions.clone()),
         policy,
-        view: (
-            ikarita_view::template::script(run.version),
-            ikarita_view::template::style(run.version),
-        ),
+        view: ikarita_view::template::files(run.version),
         root: repository.root.clone(),
         files: now.part_files(),
         forward: forward(service.clone(), run.version.to_owned(), run.env.to_vec()),

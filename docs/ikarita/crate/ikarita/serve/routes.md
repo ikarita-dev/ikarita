@@ -23,9 +23,9 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · path in the code · [`src/serve/routes.rs:68`](../../../../../src/serve/routes.rs#L68)
-- [crate `ikarita-share`](../../ikarita-share.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:278`](../../../../../src/serve/routes.rs#L278)
-- [crate `ikarita-view`](../../ikarita-view.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:123`](../../../../../src/serve/routes.rs#L123)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · path in the code · [`src/serve/routes.rs:69`](../../../../../src/serve/routes.rs#L69)
+- [crate `ikarita-share`](../../ikarita-share.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:273`](../../../../../src/serve/routes.rs#L273)
+- [crate `ikarita-view`](../../ikarita-view.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:59`](../../../../../src/serve/routes.rs#L59)
 - [module `ikarita::description_file`](../description_file.md) · approximate · `use` line, path in the code · [`src/serve/routes.rs:13`](../../../../../src/serve/routes.rs#L13)
 - [module `ikarita::serve::describe`](describe.md) · approximate · `use` line · [`src/serve/routes.rs:10`](../../../../../src/serve/routes.rs#L10)
 - [module `ikarita::serve::http`](http.md) · approximate · `use` line, path in the code · [`src/serve/routes.rs:11`](../../../../../src/serve/routes.rs#L11)

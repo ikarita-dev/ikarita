@@ -4,8 +4,8 @@
 // page; no delivery of the page holds it (D336). It registers one
 // function, which the page calls with its own helpers.
 
-const TPL_NAMES = { doc: 'Doc comment', plain: 'Plain comment', custom: 'Custom' };
-const TPL_FORMS = { doc: '/** @file … */', plain: '// …', custom: 'your header' };
+const TPL_NAMES = { file: 'Description file', doc: 'Doc comment', plain: 'Plain comment', custom: 'Custom' };
+const TPL_FORMS = { file: 'docs/{{NAME}}/descriptions/…', doc: '/** @file … */', plain: '// …', custom: 'your header' };
 const TPL_NONE = 'What this file does, in one sentence.';
 const TPL_PLACE = '{description}';
 const TPL_JS = /\.([cm]?[jt]sx?|vue|svelte|astro)$/;
@@ -77,10 +77,11 @@ function makeTemplates(tools, data, stage, go, refresh) {
   const parts = data.now.parts;
   const hasJs = parts.some((part) => TPL_JS.test(part.code.path));
   const languages = [...new Set(parts.map(tplLanguage))].filter((language) => language !== 'js');
-  const forms = hasJs ? TPL_FORMS : { doc: languages.map((language) => ({ go: '// Package <name> …', ruby: '# …' }[language] || '//! …')).join(' · ') };
+  const forms = hasJs ? TPL_FORMS : { file: TPL_FORMS.file, doc: languages.map((language) => ({ go: '// Package <name> …', ruby: '# …' }[language] || '//! …')).join(' · ') };
   const tops = new Map();
   const ask = (path, init) => fetch(path, { ...init, credentials: 'omit', cache: 'no-store', headers: { 'X-{{NAME}}-Key': key, ...(init || {}).headers } });
 
+  const edit = globalThis.{{NAME}}Editor(tools, data, ask, refresh);
   const field = element('textarea', 'tpl-field', null, { rows: 5, spellcheck: 'false', 'aria-label': 'The custom template' });
   field.value = state.custom;
   const rule = element('p', 'tpl-rule');
@@ -89,10 +90,10 @@ function makeTemplates(tools, data, stage, go, refresh) {
     element('code', null, forms[radio.value]), radio.value === 'custom' ? [field, rule] : null]));
   const save = element('button', 'card-button primary tpl-save', 'Save', { type: 'button' });
   const note = element('p', 'tpl-note', null, { role: 'status' });
-  const close = element('button', 'tool tpl-close', '×', { type: 'button', title: 'Close', 'aria-label': 'Close the templates' });
-  const section = element('section', 'tpl', [close, element('h2', null, 'Choose a description template'),
-    element('p', 'tpl-say', 'Agents will add this comment at the top of each file they change.'), rows, save, note],
-  { 'aria-label': 'Description template' });
+  const close = element('button', 'tool tpl-close', '×', { type: 'button', title: 'Close', 'aria-label': 'Close' });
+  const section = element('section', 'tpl', [close, element('h2', null, 'Choose where descriptions go'),
+    element('p', 'tpl-say', 'Agents will write the description of each part they change here.'), rows, save, note],
+  { 'aria-label': 'Where descriptions go' });
   section.hidden = true;
   stage.prepend(section);
 
@@ -182,11 +183,23 @@ function makeTemplates(tools, data, stage, go, refresh) {
     return undefined;
   }
 
+  // The entry as the tool will write it, in green (29b), with the path of
+  // its file.
+  function entryLines(part) {
+    const text = part.description && (part.description.descriptionFile || { text: part.description.summary });
+    const { by = '<tool>/<model>', at = '<now>' } = text || {};
+    const value = (words) => JSON.stringify(words);
+    return [element('p', 'tpl-on', ['In ', element('code', null, edit.fileOf(part)[0])]),
+      element('pre', 'tpl-top tpl-entry', [`[${value(part.name)}]`, `text = ${value(text ? text.text : TPL_NONE)}`, `by = ${value(by || 'unknown')}`, `at = ${at || '<now>'}`, 'code = "<the hash of the code>"']
+        .map((line) => element('div', 'tpl-add', line)))];
+  }
+
   // The lines of `Top of <path>`: the first lines of the file, with the
   // added lines in green at the place of the description. In a component
   // file that place is in its first script block (`above`, D382); with
   // no script block, an HTML comment or the `---` lines of Astro.
   function topLines(file, pick) {
+    if (pick === 'file') return entryLines(file);
     const text = file.description ? file.description.summary : TPL_NONE;
     const found = file.code.line > 1 ? false : top(file);
     const form = found && found.form;
@@ -211,6 +224,8 @@ function makeTemplates(tools, data, stage, go, refresh) {
   }
 
   return {
+    // The texts of a part with Edit (29c); none while the view is open.
+    edit: (part, texts) => (state.open ? texts : edit.show(part, texts)),
     // Opens the view on a part, or on the proposed part (D351).
     open(name) {
       state.open = true;
@@ -240,7 +255,8 @@ function makeTemplates(tools, data, stage, go, refresh) {
     // the card. Null when the view is closed.
     preview(part, content) {
       if (!state.open) return null;
-      const file = fileOf(part);
+      // Each part has an entry; only a file has a top.
+      const file = state.pick === 'file' ? part : fileOf(part);
       const after = file ? topLines(file, state.pick) : [];
       if (state.pick && saved()) return [content, after];
       const shown = file || part;

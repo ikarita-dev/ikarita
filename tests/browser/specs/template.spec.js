@@ -9,9 +9,9 @@ const fs = require('node:fs');
 const net = require('node:net');
 const os = require('node:os');
 const path = require('node:path');
-const { spawn } = require('node:child_process');
 const { test, expect } = require('@playwright/test');
-const { NAME, BINARY, ScratchRepo } = require('../support/repo');
+const { NAME, ScratchRepo } = require('../support/repo');
+const { serve, stop, watch } = require('../support/serve');
 
 // The page talks to its server on 127.0.0.1.
 test.use({ offline: false });
@@ -39,38 +39,6 @@ function repository(settings = null) {
   return repo;
 }
 
-// The command in a terminal: the server and its address.
-function serve(repo, args) {
-  const child = spawn(BINARY, args, {
-    cwd: repo.root, env: { ...repo.env, [`${NAME.toUpperCase()}_TEST_TERMINAL`]: '1' }, stdio: ['ignore', 'pipe', 'pipe'],
-  });
-  return new Promise((resolve, reject) => {
-    let text = '';
-    child.stdout.on('data', (chunk) => {
-      text += chunk;
-      const found = /(http:\/\/127\.0\.0\.1:\d+\/\S*)\n/.exec(text);
-      if (found) resolve({ child, url: found[1] });
-    });
-    child.on('exit', (code) => reject(new Error(`the server stopped (${code}): ${text}`)));
-  });
-}
-
-const stop = (server) => new Promise((resolve) => {
-  server.child.removeAllListeners('exit');
-  server.child.on('exit', resolve);
-  server.child.kill('SIGTERM');
-});
-
-// Each error of the script and each violation of the content policy.
-async function watch(page) {
-  const problems = [];
-  page.on('pageerror', (error) => problems.push(error.message));
-  await page.addInitScript(() => document.addEventListener('securitypolicyviolation', (event) => {
-    window.__violations = (window.__violations || []).concat(event.violatedDirective);
-  }));
-  return async () => problems.concat(await page.evaluate(() => window.__violations || []).catch(() => []));
-}
-
 const card = (page) => page.locator('.card');
 const topLines = (page) => page.locator('.tpl-top').innerText();
 const pick = (page, words) => page.locator('.tpl-row', { hasText: words }).locator('input').check();
@@ -82,9 +50,11 @@ test('template opens the view on the proposed part, with the top of its real fil
     const problems = await watch(page);
     expect(server.url).toMatch(/\/\?template$/);
     await page.goto(server.url);
-    await expect(page.locator('.tpl h2')).toHaveText('Choose a description template');
-    await expect(page.locator('.tpl-say')).toHaveText('Agents will add this comment at the top of each file they change.');
-    await expect(page.locator('.tpl-row b')).toHaveText(['Doc comment', 'Plain comment', 'Custom']);
+    await expect(page.locator('.tpl h2')).toHaveText('Choose where descriptions go');
+    await expect(page.locator('.tpl-say')).toHaveText('Agents will write the description of each part they change here.');
+    // The description file is first, and nothing is picked (D518).
+    await expect(page.locator('.tpl-row input:checked')).toHaveCount(0);
+    await expect(page.locator('.tpl-row b')).toHaveText(['Description file', 'Doc comment', 'Plain comment', 'Custom']);
     await expect(card(page).locator('.card-label')).toHaveText('session.ts');
     await expect(page.locator('#map')).toHaveCSS('visibility', 'hidden');
     await expect(page.locator('.tpl-save')).toBeDisabled();

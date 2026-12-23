@@ -56,6 +56,12 @@ function docText(text) {
   return blocks;
 }
 
+// The quiet line of a text of the description file (29a, "Old text").
+function writtenWords({ by, at, codeChanged }) {
+  const who = `Written${by ? ` by ${by}` : ''}${at ? ` on ${at.slice(0, 10)}` : ''}. `;
+  return (by || at ? who : '') + (codeChanged ? 'The code changed after this text.' : '');
+}
+
 // The age of a description (13b), or null.
 function ageWords(age) {
   if (!age) return null;

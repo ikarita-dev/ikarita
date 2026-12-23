@@ -1,0 +1,17 @@
+/* Edit, Save and Commit of a description in the card (29c; D526). Only
+   the local server sends this file, next to the page. */
+.edit { margin: 0 0 10px; }
+.edit p { margin: 0 0 8px; }
+.edit-open { padding: 0; border: 0; background: none; color: var(--soft); font-size: 12px; text-decoration: underline; text-decoration-color: var(--line-bright); text-underline-offset: 3px; cursor: pointer; }
+.edit-open:hover { color: var(--text); text-decoration-color: currentColor; }
+.edit-field { display: block; margin-bottom: 10px; box-sizing: border-box; width: 100%; padding: 8px 10px; border: 1px solid var(--line-bright); background: var(--panel-3); color: var(--text); font: inherit; line-height: 1.5; resize: vertical; }
+.edit-field:focus { outline: none; border-color: var(--accent); }
+.edit .edit-rule { font-size: 12px; color: var(--quiet); }
+.edit-rule:empty { display: none; }
+.edit-buttons { display: flex; gap: 8px; }
+.edit .card-button:disabled { border-color: var(--line-bright); background: none; color: var(--faint); cursor: default; opacity: 1; }
+.edit-note { color: var(--accent); overflow-wrap: anywhere; }
+.edit-note code { padding: 0; background: none; color: var(--text); }
+.edit-note.failed { color: var(--earth); }
+.edit-say { font-size: 12px; color: var(--quiet); }
+.edit-say b { font-weight: 600; color: var(--soft); }

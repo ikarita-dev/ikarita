@@ -22,7 +22,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - a static folder that a configuration of the framework moves
 - addresses whose host is not a fixed text
   - [`src/commands/open/served.rs:78`](../../src/commands/open/served.rs#L78)
-  - [`src/serve/routes.rs:143`](../../src/serve/routes.rs#L143)
+  - [`src/serve/routes.rs:138`](../../src/serve/routes.rs#L138)
   - [`src/sharing/address.rs:16`](../../src/sharing/address.rs#L16)
 - calls over the network with no fixed address or path in the code
 - calls through a trait

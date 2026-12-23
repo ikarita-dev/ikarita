@@ -7,9 +7,9 @@
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { spawn } = require('node:child_process');
 const { test, expect } = require('@playwright/test');
-const { NAME, BINARY, ScratchRepo } = require('../support/repo');
+const { ScratchRepo } = require('../support/repo');
+const { serve, stop } = require('../support/serve');
 
 test.use({ offline: false });
 
@@ -28,28 +28,6 @@ function repository(files) {
   return repo;
 }
 
-// `template` in a terminal: the server and its address.
-function serve(repo) {
-  const child = spawn(BINARY, ['template'], {
-    cwd: repo.root, env: { ...repo.env, [`${NAME.toUpperCase()}_TEST_TERMINAL`]: '1' }, stdio: ['ignore', 'pipe', 'pipe'],
-  });
-  return new Promise((resolve, reject) => {
-    let text = '';
-    child.stdout.on('data', (chunk) => {
-      text += chunk;
-      const found = /(http:\/\/127\.0\.0\.1:\d+\/\S*)\n/.exec(text);
-      if (found) resolve({ child, url: found[1] });
-    });
-    child.on('exit', (code) => reject(new Error(`the server stopped (${code}): ${text}`)));
-  });
-}
-
-const stop = (server) => new Promise((resolve) => {
-  server.child.removeAllListeners('exit');
-  server.child.on('exit', resolve);
-  server.child.kill('SIGTERM');
-});
-
 // The rows of the preview: the number, then the text.
 async function rows(page, words) {
   await page.locator('.tpl-row', { hasText: words }).locator('input').check();
@@ -65,7 +43,7 @@ test('the comment goes inside the first script block, below its start tag', asyn
     'src/App.vue': '<template><RouterView /></template>\n<script setup lang="ts">\nimport TopBar from "./TopBar.vue";\n</script>\n',
     'src/TopBar.vue': '<!-- The bar at the top. -->\n<template><header /></template>\n',
   });
-  const server = await serve(repo);
+  const server = await serve(repo, ['template']);
   try {
     await page.goto(server.url);
     await expect(page.locator('.card .card-label')).toHaveText('App.vue');
@@ -88,7 +66,7 @@ test('below a long template, the list starts at the start tag of the script', as
     'src/main.ts': MAIN('Home.vue'),
     'src/Home.vue': `${template}\n<script setup lang="ts">\nconst items = [];\n</script>\n`,
   });
-  const server = await serve(repo);
+  const server = await serve(repo, ['template']);
   try {
     await page.goto(server.url);
     const found = await rows(page, 'Plain comment');
@@ -106,7 +84,7 @@ test('a file with no script block gets an HTML comment, an Astro file the --- li
     'src/main.ts': MAIN('Badge.vue'),
     'src/Badge.vue': '<template>\n  <span class="badge"><slot /></span>\n</template>\n',
   });
-  let server = await serve(vue);
+  let server = await serve(vue, ['template']);
   try {
     await page.goto(server.url);
     const found = await rows(page, 'Doc comment');
@@ -120,7 +98,7 @@ test('a file with no script block gets an HTML comment, an Astro file the --- li
     'package.json': '{ "name": "site", "dependencies": { "astro": "^5.0.0" } }\n',
     'src/pages/index.astro': '<h1>Home</h1>\n',
   });
-  server = await serve(astro);
+  server = await serve(astro, ['template']);
   try {
     await page.goto(server.url);
     const found = await rows(page, 'Plain comment');

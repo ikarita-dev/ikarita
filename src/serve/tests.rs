@@ -42,7 +42,7 @@ fn site(root: PathBuf) -> Site<'static> {
         ),
         descriptions: std::sync::Mutex::new(crate::snapshot::Descriptions::default()),
         policy: "default-src 'none'; connect-src 'self'".to_owned(),
-        view: ("// script".to_owned(), "/* style */".to_owned()),
+        view: ikarita_view::template::files("0.1.0"),
         editor: super::describe::Editor {
             root: root.clone(),
             env: Vec::new(),
@@ -135,13 +135,20 @@ fn each_call_but_the_page_needs_the_key() {
         }
     }
     // The template view needs no key, but the Host (D391).
-    let script = site.answer(&request("GET", "/template.js", &[HOST], b""));
-    assert_eq!(
-        (script.status, script.kind, script.body),
-        (200, "text/javascript; charset=utf-8", b"// script".to_vec())
-    );
-    let style = site.answer(&request("GET", "/template.css", &[HOST], b""));
-    assert_eq!((style.status, style.kind), (200, "text/css; charset=utf-8"));
+    for (path, kind) in [
+        ("/template.js", "text/javascript; charset=utf-8"),
+        ("/edit.js", "text/javascript; charset=utf-8"),
+        ("/template.css", "text/css; charset=utf-8"),
+        ("/edit.css", "text/css; charset=utf-8"),
+    ] {
+        let file = site.answer(&request("GET", path, &[HOST], b""));
+        assert_eq!((file.status, file.kind), (200, kind));
+        assert!(!file.body.is_empty());
+        assert_eq!(
+            site.answer(&request("POST", path, &[HOST], b"")).status,
+            403
+        );
+    }
     let elsewhere = site.answer(&request(
         "GET",
         "/template.js",

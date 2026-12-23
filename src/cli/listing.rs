@@ -63,10 +63,7 @@ pub const COMMANDS: &[Listed] = &[
         topic: Topic::Describe,
         usage: "<part>",
         summary: "Write the description of a part in the description file",
-        examples: &[(
-            "describe src/pay.ts 'Pays an order.'",
-            "write what a part does",
-        )],
+        examples: &[("describe --stale", "list the texts older than their code")],
     },
     Listed {
         name: "share",

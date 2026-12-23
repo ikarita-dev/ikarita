@@ -51,7 +51,7 @@ function noDescriptionEntry(data) {
   const n = code.filter((part) => !part.description).length;
   if (n === 0) return [];
   const many = code.length === 1 ? 'part' : 'parts';
-  return [['none', `The part has no doc comment. This map has ${n} of ${code.length} ${many} with no description.`]];
+  return [['none', `The part has no description. This map has ${n} of ${code.length} ${many} with no description.`]];
 }
 
 // The shapes of the roles with a sign, when the map has such a part (D216).

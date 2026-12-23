@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-view::template"
-description: "The template view (23a, 23b; D391): its script and its style, which only the local server sends, next to the page, at the paths below."
+description: "The template view (23a, 23b; D391) and the edit of a description (29c; D526): their scripts and their styles, which only the local server sends, next to the page."
 x-ikarita-format: "1"
 ---
 
@@ -14,11 +14,12 @@ x-ikarita-format: "1"
 
 ## What it does
 
-> The template view (23a, 23b; D391): its script and its style, which
-> only the local server sends, next to the page, at the paths below. No
-> delivery of the page holds them, so the limit of 180 000 bytes of each
-> delivery stays (D336); the two files together have their own limit of
-> 24 000 bytes, with no minification.
+> The template view (23a, 23b; D391) and the edit of a description
+> (29c; D526): their scripts and their styles, which only the local
+> server sends, next to the page. No delivery of the page holds them, so
+> the limit of 180 000 bytes of each delivery stays (D336); each pair of
+> a script and a style has its own limit of 24 000 bytes, with no
+> minification.
 
 ## Entry points and pages
 
@@ -30,7 +31,7 @@ None.
 
 ## Used by
 
-- [crate `ikarita`](../ikarita.md) · approximate · 2 relations of parts inside · [`src/commands/open/served.rs:89`](../../../../src/commands/open/served.rs#L89)
+- [crate `ikarita`](../ikarita.md) · approximate · 2 relations of parts inside · [`src/commands/open/served.rs:88`](../../../../src/commands/open/served.rs#L88)
 
 ## Neighbours
 

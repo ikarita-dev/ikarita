@@ -67,13 +67,21 @@ fn page() -> String {
     local_page("0.1.0", &snapshot, None, None)
 }
 
+/// The text of each file that only the local server sends.
+fn served_files() -> String {
+    crate::template::files("0.1.0")
+        .into_iter()
+        .map(|file| file.text)
+        .collect()
+}
+
 #[test]
 fn the_script_never_writes_html_and_never_sets_a_style_attribute() {
     let code = format!(
         "{}{}{}",
         all_scripts("0.1.0"),
         read("view.html"),
-        crate::template::script("0.1.0")
+        served_files()
     );
     for forbidden in [
         "innerHTML",
@@ -208,8 +216,7 @@ fn each_colour_is_a_token_of_the_grounds() {
     let grounds = read("css/grounds.css");
     let mut rest = style("0.1.0").replacen(&grounds, "", 1);
     rest.push_str(&all_scripts("0.1.0"));
-    rest.push_str(&crate::template::script("0.1.0"));
-    rest.push_str(&crate::template::style("0.1.0"));
+    rest.push_str(&served_files());
     for pattern in ["#", "rgb(", "rgba(", "hsl("] {
         for (at, _) in rest.match_indices(pattern) {
             let around = &rest[at.saturating_sub(20)..(at + 12).min(rest.len())];

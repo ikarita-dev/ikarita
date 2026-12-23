@@ -295,7 +295,7 @@ Examples:
   ikarita check                    in CI: fail when the map is old
   ikarita open 'view=change'       see what changed since your last look
   ikarita template                 choose the description template
-  ikarita describe src/pay.ts 'Pays an order.'write what a part does
+  ikarita describe --stale         list the texts older than their code
   ikarita share --days 7           make a link that stops after 7 days
 ```
 

@@ -54,8 +54,9 @@ pub struct Site<'a> {
     pub descriptions: Mutex<Descriptions>,
     /// The content policy of the page.
     pub policy: String,
-    /// The script and the style of the template view (D391).
-    pub view: (String, String),
+    /// The files of the template view and of the edit of a description
+    /// (D391, D526).
+    pub view: Vec<ikarita_view::template::ServedFile>,
     /// The root of the repository.
     pub root: PathBuf,
     /// The file of each part of the snapshot that has one: the only
@@ -119,18 +120,12 @@ impl Site<'_> {
             };
         }
         // The template view holds no data: no key (D391).
-        let view = match request.path.as_str() {
-            ikarita_view::template::SCRIPT_PATH => {
-                Some(("text/javascript; charset=utf-8", &self.view.0))
-            }
-            ikarita_view::template::STYLE_PATH => Some(("text/css; charset=utf-8", &self.view.1)),
-            _ => None,
-        };
-        if let (Some((kind, text)), "GET") = (view, request.method.as_str()) {
+        let file = self.view.iter().find(|file| file.path == request.path);
+        if let (Some(file), "GET") = (file, request.method.as_str()) {
             return Answer {
                 status: 200,
-                kind,
-                body: text.clone().into_bytes(),
+                kind: file.kind,
+                body: file.text.clone().into_bytes(),
                 policy: "default-src 'none'".to_owned(),
             };
         }

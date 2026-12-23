@@ -34,7 +34,7 @@ test('the legend says how many parts have no description only when the number is
   await open(page, shop, '');
   await page.click('#facts .legend-button');
   const items = await legendItems(page);
-  expect(items.at(-1)).toBe(`no description in the codeThe part has no doc comment. This map has ${none} of ${code.length} parts with no description.`);
+  expect(items.at(-1)).toBe(`no description in the codeThe part has no description. This map has ${none} of ${code.length} parts with no description.`);
   // shelf: each part has a doc comment.
   await open(page, pages().shelf, '');
   await page.click('#facts .legend-button');
