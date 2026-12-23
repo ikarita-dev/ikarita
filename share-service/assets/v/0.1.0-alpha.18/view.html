@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- ikarita 0.1.0-alpha.18 (https://github.com/ikarita-dev/ikarita) wrote this page. Its script and its style have the licence MIT OR Apache-2.0. The map in it belongs to the owner of the repository. -->
+<html lang="en" data-ground="ink">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ikarita</title>
+<script src="/v/0.1.0-alpha.18/ground.js"></script>
+<link rel="stylesheet" href="/v/0.1.0-alpha.18/view.css">
+</head>
+<body>
+<noscript>This page needs JavaScript to draw the map.</noscript>
+<header class="bar">
+<a class="name" id="home" href="#" aria-label="ikarita, home" title="Home: the start of the map"><span class="mark" aria-hidden="true"></span><span class="word">ikarita</span></a>
+<button class="tool parts" id="parts" type="button" aria-controls="aside" aria-pressed="true" title="Show or hide the tree of parts"><span class="parts-icon" aria-hidden="true"></span>Parts</button>
+<nav class="path" id="path" aria-label="Path"></nav>
+<div class="segment views" id="views" role="tablist" aria-label="View"><button type="button" role="tab" data-view="structure" aria-selected="true" title="What the architecture is now">Structure</button><button type="button" role="tab" data-view="change" aria-selected="false" title="What changed">Change</button><button type="button" role="tab" data-view="impact" aria-selected="false" title="What a part uses and what uses it">Impact</button></div>
+<button class="tool share" id="share" type="button" title="Share this position: the view, the open part and the selected part"><svg class="share-icon" width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M1 6V12H12V6"/><path d="M6.5 1.5V8.5"/><path d="M3.5 4L6.5 1L9.5 4"/></svg>Share position</button>
+<div class="segment ground" id="ground" role="group" aria-label="Ground" title="The colours of the page"><button type="button" data-ground="ink" aria-pressed="true">ink</button><button type="button" data-ground="paper" aria-pressed="false">paper</button></div>
+</header>
+<div class="note" id="note" hidden></div>
+<div class="tip" id="tip" role="status" hidden></div>
+<div class="live" id="live" aria-live="polite"></div>
+<main class="main" id="main">
+<aside class="aside" id="aside" aria-label="Parts"></aside>
+<div class="stage" id="stage">
+<svg class="map" id="map" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Map" tabindex="-1"></svg>
+<div class="facts" id="facts" hidden></div>
+<div class="size" id="size" role="group" aria-label="Size of the picture" hidden><button class="tool" id="smaller" type="button" title="Smaller">&minus;</button><span class="percent" id="percent">100%</span><button class="tool" id="larger" type="button" title="Larger">+</button><button class="tool" id="fit" type="button" title="Show the complete picture">Fit</button></div>
+<div class="legend" id="legend" role="dialog" aria-label="Legend" hidden></div>
+</div>
+</main>
+<script src="/v/0.1.0-alpha.18/view.js"></script>
+</body>
+</html>

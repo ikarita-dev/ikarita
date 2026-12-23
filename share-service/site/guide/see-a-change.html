@@ -33,9 +33,10 @@
 <li><span class="g-key g-key-new"></span><strong>new</strong>: the part was not there.</li>
 <li><span class="g-key g-key-changed"></span><strong>changed</strong>: its code changed. <strong>changed inside</strong>: a part inside it changed. A folder box, for example <code>crates/</code>, gets this mark when a part in the folder has a mark.</li>
 <li><span class="g-key g-key-removed"></span><strong>removed</strong>: the part is gone. The map still shows it, with a dashed border.</li>
-<li><span class="g-key g-key-affected"></span><strong>may be affected</strong>: it did not change, but it uses a part that changed, or it is a data store that a changed part uses. Check it.</li>
+<li><span class="g-key g-key-affected"></span><strong>may be affected</strong>: it did not change, but it uses a part that changed, or it is a data store that a changed part uses. Check it. A change of the code that only reads or serves a folder does not mark the folder.</li>
 <li><strong>description not updated</strong>: the code of the part changed, and its doc comment did not. Read whether the comment is still true.</li>
 </ul>
+<p>A <a href="/guide/read-the-map#folders">content folder or a static folder</a> is changed when a file in it changed. Its card lists the changed files: the first 5, then for example <code>+2 more</code>. The parts that read the folder may be affected.</p>
 <p>A line can be new or removed too. Open a part that changed to see which part inside it changed.</p>
 </section>
 <section aria-labelledby="review">

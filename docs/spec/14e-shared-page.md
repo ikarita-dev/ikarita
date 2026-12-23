@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the shared page"
 description: "Specifies what the browser does when it opens a shared link, each message, the line of a shared page, Share position in a shared page, the safety rules of the view and the headers, and the site of the share service: its pages, its guide and its live map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T16:37:06+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T19:29:54+09:00" }
 ---
 
 This file specifies the shared page: what the browser does from a shared
@@ -212,7 +212,7 @@ the `Copy` buttons, which show only with the script.
 
 | Address | Page |
 | --- | --- |
-| `/` | the home page: what ikarita is, the live map with four questions as tabs, the sharing of a map, the install, and what is not on the map yet |
+| `/` | the home page: what ikarita is, the live map with four questions as tabs, the sharing of a map, the install, what is on the map, and what is not on the map yet |
 | `/privacy` | that the service cannot read a shared map, what Cloudflare records, how long a link lives, how to report a shared map, the licence |
 | `/guide/` | the guide, page 1 `Start`; `/guide` goes there with `301` |
 | `/guide/<page>` | `read-the-map`, `see-a-change`, `keep-it-current`, `share-with-your-team`, `use-it-with-your-agent`, `commands` |
