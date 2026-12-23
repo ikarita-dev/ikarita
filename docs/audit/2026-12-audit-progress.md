@@ -73,9 +73,9 @@ The full baseline `cargo xtask ci` passed. The test harnesses reported
 
 | Item of 1f | State | Branch and next step |
 | --- | --- | --- |
-| F1 | Running | `fix/fleet-size-check`. Test `27f934d0` accepts both one-byte overruns on the base. Check the repair. |
+| F1 | Running | `fix/fleet-size-check`. Test `27f934d0` showed both one-byte overruns. The three fleet tests pass at `6daef553`. Check all gates. |
 | F2 | Running | `fix/browser-service-ports`. [Start failure](2026-12-notes/1e-browser-start.md) in `012d2e5a`. Test `049f5c95` shows three port selections and one log. Check the repair. |
-| F3 | Running | `perf/reuse-map-lines`. Test the repeated drawing of equal lines. |
+| F3 | Running | `perf/reuse-map-lines`. Test `6a65d184` shows zero retained groups in all three engines. Check the repair. |
 | Report | Not started | Link the repairs, measurements, risks and limits. |
 
 First check that each regression test fails on the base. Test the
