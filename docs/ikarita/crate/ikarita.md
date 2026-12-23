@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "crate ikarita"
-description: "The map of your code: a CLI tool that writes an always-current graphic view of the architecture of a Rust, Go, TypeScript, JavaScript, Ruby or PHP repository."
+description: "The map of your code: a CLI tool that writes an always-current graphic view of the architecture of a Rust, Go, TypeScript, JavaScript, Ruby, PHP or Python repository."
 x-ikarita-format: "1"
 ---
 
@@ -15,7 +15,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-The `description` in `Cargo.toml`: The map of your code: a CLI tool that writes an always-current graphic view of the architecture of a Rust, Go, TypeScript, JavaScript, Ruby or PHP repository.
+The `description` in `Cargo.toml`: The map of your code: a CLI tool that writes an always-current graphic view of the architecture of a Rust, Go, TypeScript, JavaScript, Ruby, PHP or Python repository.
 
 The doc comment:
 

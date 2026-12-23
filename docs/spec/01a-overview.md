@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the overview"
 description: "Says what ikarita is, what v0 contains and what it does not contain, the rules that apply to each part of the spec, and how to read the spec: the files in reading order and the words must and can."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T00:56:25+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T08:03:02+09:00" }
 ---
 
 This is the first file of the spec of ikarita v0. A builder reads it
@@ -256,14 +256,14 @@ one of them.
 | [31e](/spec/31e-php-routes-views.md) | PHP reader | release B: the routes, the views and the commands |
 | [31f](/spec/31f-php-jobs-addresses.md) | PHP reader | release C: the jobs, the addresses, the content folders, the calls of the JavaScript |
 | [31g](/spec/31g-php-decisions.md) | PHP reader | the decisions D552 to D586 with their marks, out of scope (also WordPress), the sources |
-| [32a](/spec/32a-python-reader.md) | Python reader (a draft, issue 10) | the releases A, B and C, the files, the Apps, the words, the tags |
+| [32a](/spec/32a-python-reader.md) | Python reader | the releases A, B and C, the files, the Apps, the words, the tags |
 | [32b](/spec/32b-python-inside.md) | Python reader | the folders and files, `__init__.py`, what is left out, the static folders, the descriptions, the docstrings and the hash of the code |
 | [32c](/spec/32c-python-relations.md) | Python reader | the imports, the re-exports, the roots, the names in strings, the packages of the repository |
 | [32d](/spec/32d-python-services.md) | Python reader | the services, the AI and data work, the database engine, the variables, the first rows of `pypi` |
 | [32e](/spec/32e-python-examples.md) | Python reader | the parser and its measures, the limits, the examples, the tests, the slices of release A, the risks |
 | [32f](/spec/32f-python-routes-commands.md) | Python reader | release B: the routes, the templates, the commands, the tools of an MCP server |
 | [32g](/spec/32g-python-jobs-addresses.md) | Python reader | release C: the jobs, the addresses, the content folders, the notebooks, the calls of the JavaScript |
-| [32h](/spec/32h-python-decisions.md) | Python reader | the decisions for the lead, the proposed rows D610 to D640, out of scope, the sources, what is not verified |
+| [32h](/spec/32h-python-decisions.md) | Python reader | the decisions for the lead, the rows D610 to D640, out of scope, the sources, what is not verified |
 
 # Decisions covered
 

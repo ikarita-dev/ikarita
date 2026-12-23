@@ -85,14 +85,19 @@ The order of the next releases (the owner, 2026-12-23):
    `0.1.0-alpha.21` and release C `0.1.0-alpha.22`. Release A is built and
    waits for its release. Its new crate `ikarita-reader-php` needs a first
    publish by hand (`16b`, "A new crate").
-2. **Python (issue #10).**
+2. **Python (issue #10), in three small releases** (specs `32a` to `32h`).
+   Release A is built on the branch `feat/python-a` and waits for its
+   merge and its release. Its new crate `ikarita-reader-python` needs a
+   first publish by hand. Release B is the routes, the templates, the
+   commands and the MCP tools; release C the schedules, the addresses, the
+   content folders, the notebooks and the calls of the JavaScript.
 3. **Release B of the content folders and the static folders:** Go, Rust
    and the source folder of a Wrangler file (D510).
 
 ## 4. Other open items
 
-- **Languages:** PHP, then Python (section 3). Each starts with a spec
-  that the owner accepts, and tests on real projects.
+- **Languages:** PHP and Python (section 3): their releases B and C. Each
+  gets tests on real projects.
 - **A command `ikarita uninstall`**, in a later release (the owner,
   2026-12-23): the steps by hand are too many. It needs a spec first. It
   removes from the computer the binary (of the install script or of

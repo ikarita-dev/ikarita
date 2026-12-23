@@ -47,7 +47,7 @@ repository = "https://github.com/ikarita-dev/ikarita"
 
 [package]
 name = "ikarita"
-description = "The map of your code: a CLI tool that writes an always-current graphic view of the architecture of a Rust, Go, TypeScript, JavaScript, Ruby or PHP repository."
+description = "The map of your code: a CLI tool that writes an always-current graphic view of the architecture of a Rust, Go, TypeScript, JavaScript, Ruby, PHP or Python repository."
 homepage = "https://ikarita.dev"
 keywords = ["cli", "architecture", "map", "codebase", "documentation"]
 categories = ["command-line-utilities", "development-tools"]

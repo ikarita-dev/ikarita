@@ -12,14 +12,15 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 
 # The new crates of this version, after the crate that they need at the
-# same version, in the order of their dependencies. 0.1.0-alpha.20 adds
-# the PHP reader (31a). 0.1.0-alpha.14 to 0.1.0-alpha.19 had an empty
+# same version, in the order of their dependencies. The Python reader
+# (32a) is new. 0.1.0-alpha.20 listed "ikarita-model ikarita-reader-php"
+# here, 0.1.0-alpha.14 to 0.1.0-alpha.19 had an empty
 # list: then the job `crates` publishes all with Trusted Publishing.
 # 0.1.0-alpha.13
 # listed "ikarita-model ikarita-reader-ruby" here, 0.1.0-alpha.6 to
 # 0.1.0-alpha.12 had an empty list, and 0.1.0-alpha.5 listed
 # "ikarita-model ikarita-jsonc ikarita-reader-js".
-crates="ikarita-model ikarita-reader-php"
+crates="ikarita-model ikarita-reader-python"
 
 mode=${1:-}
 if [ $# -gt 1 ] || { [ -n "$mode" ] && [ "$mode" != --publish ]; }; then

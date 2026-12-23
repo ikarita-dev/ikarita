@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: layout and rules of the c
 description: "Specifies the Cargo workspace of ikarita, the crates and their responsibilities, the tree of folders, the view files, the share service, the skill file, the one definition of the name, and the rules of the code: size of a file, Rust, Go, Node.js, git and systems."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T00:56:25+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T08:03:02+09:00" }
 ---
 
 This file is the first of four files on the repository of ikarita itself:
@@ -68,6 +68,7 @@ responsibility (D152):
 | `ikarita-reader-js` | `crates/reader-js` | The TypeScript and JavaScript reader (`19a`–`19d`) | model, jsonc |
 | `ikarita-reader-ruby` | `crates/reader-ruby` | The Ruby reader (`27a`–`27d`) | model |
 | `ikarita-reader-php` | `crates/reader-php` | The PHP reader (`31a`–`31d`) | model, jsonc |
+| `ikarita-reader-python` | `crates/reader-python` | The Python reader (`32a`–`32e`) | model |
 | `ikarita-core` | `crates/core` | From the facts to the map data, the join, the levels, the change and the impact (`07a`–`07f`); the reference walk of `07d`, only for the tests; the places (`08a`, `08b`); the bytes of each page of the committed map (`09a`–`09c`). It reads the files of a tree. It writes no file and runs no program. It has no `serde`: the JSON of the change data is made in `ikarita`, and the JSON of `expected/impact.json` in the test harness. | model |
 | `ikarita-exec` | `crates/exec` | The only code that starts an outside program: the `CommandRunner` of `cargo` and `go` (`03e`), `git`, and the program that opens the browser; the time limits of `10a` | model |
 | `ikarita-git` | `crates/git` | Each call of `git`, as a typed function (list the files, the export of a tree of `13a`, the hooks folder, `log`, `rev-list`, `add`, the replacement of a commit of D120). The tool reads git only with the `git` command. | exec |
@@ -127,7 +128,7 @@ ikarita/
     browser/            the tests of the page and of the shared page
   crates/
     model/  jsonc/  reader-rust/  reader-go/  reader-wrangler/  reader-js/
-    reader-ruby/  reader-php/
+    reader-ruby/  reader-php/  reader-python/
     core/  exec/  git/
     share/
       testdata/lock-vector.json  the test vector of the lock (14d)

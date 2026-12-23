@@ -1,7 +1,7 @@
 ---
 type: Readme
 title: ikarita
-description: "ikarita: the map of your code. A CLI tool that writes an always-current map of the Rust, Go, TypeScript, JavaScript, Ruby and PHP code of one repository into the repository, and checks in CI that the map is current. Alpha."
+description: "ikarita: the map of your code. A CLI tool that writes an always-current map of the Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python code of one repository into the repository, and checks in CI that the map is current. Alpha."
 tags: [ikarita, readme]
 ---
 
@@ -13,7 +13,7 @@ Maintained by adusingi. AI tools wrote much of the code.
 "map".
 
 Agents write code faster than a person can read it. ikarita is a CLI tool.
-It reads the Rust, Go, TypeScript, JavaScript, Ruby and PHP code of one
+It reads the Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python code of one
 repository and writes a map of its architecture into the repository, in
 `docs/ikarita/`: one markdown page for each part, with its description, its files and its
 relations to the other parts. The map is made from the code, so it is
@@ -85,10 +85,10 @@ time:
 - A link that an older ikarita shared still opens, with the view of its
   own version. The map data has format 7 now (`ikarita map --json`).
 
-ikarita reads Rust, Go, TypeScript, JavaScript, Ruby and PHP, Wrangler
-files and `vercel.json`, on any host: the catalog has 66 services and
+ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python, Wrangler
+files and `vercel.json`, on any host: the catalog has 82 services and
 database engines and their packages on npm, crates.io, Go modules,
-RubyGems and Packagist, and the hosts of their APIs. These sources are not
+RubyGems, Packagist and PyPI, and the hosts of their APIs. These sources are not
 read yet:
 
 - An address whose host is made at run time, for example from a variable
@@ -98,7 +98,7 @@ read yet:
 - A job of another scheduler than Wrangler, `vercel.json`, Solid Queue,
   sidekiq-cron, sidekiq-scheduler and whenever, for example a cron of a
   server or a timer in code.
-- The code of another language, for example Python. The map
+- The code of another language, for example Java or C#. The map
   names it with its number of files, for example `not read: Python 40
   files`.
 
@@ -143,7 +143,7 @@ Each version is a pre-release for now, so both cargo commands name it.
 
 ikarita needs git 2.31 or later. To read Rust code it also needs `cargo`,
 and to read Go code it needs `go`. TypeScript, JavaScript, Ruby and
-PHP need nothing more, not even Node.js, Ruby, PHP or Composer.
+PHP and Python need nothing more, not even Node.js, Ruby, PHP, Composer or Python.
 
 To let a coding agent install ikarita and open the map for you, give it
 the [prompt for your agent](https://ikarita.dev/guide/use-it-with-your-agent#prompt).
@@ -274,7 +274,7 @@ to miss:
 - **A person** can click `Edit` or `Add a description` on a card of
   `ikarita open`, save, and commit only that file.
 - **A doc comment that exists** (`//!`, `// Package …`, `/** @file … */`,
-  `#` lines above a Ruby class, `/** … */` above a PHP class) is also the description of its part. When a
+  `#` lines above a Ruby class, `/** … */` above a PHP class, the docstring of a Python module) is also the description of its part. When a
   part has both, the box shows the text of the description file, and the
   card shows both. `ikarita describe --import` copies the doc comments into
   the description files; it changes no code file. You can delete the old
@@ -351,7 +351,7 @@ ikarita in `AGENTS.md` in a commit.
 
 ## How it works
 
-ikarita reads the code with six readers: Rust (the crates and modules of
+ikarita reads the code with seven readers: Rust (the crates and modules of
 a Cargo workspace), Go (the modules and packages), TypeScript and
 JavaScript (the apps, their folders, their code files, the script blocks
 of their Vue, Svelte and Astro components, the pages and routes of
@@ -361,14 +361,15 @@ folders and files, their `require` and constant names, the routes and
 views of Rails, the associations of the models and the jobs of their
 schedule files), PHP (the Laravel, Symfony and CakePHP apps, the Composer
 packages and the plain PHP websites, their folders and files, their class
-names and `require`) and Wrangler
+names and `require`), Python (the Django, FastAPI and Flask apps, the
+packages and the scripts, their folders and files, and their imports) and Wrangler
 (the data stores of the Workers, the websites that they serve, and
 their crons and queue consumers). The TypeScript and JavaScript reader
 also reads the crons of `vercel.json`. The Rust, Go, and TypeScript and
 JavaScript readers also give the packages and the addresses that the
 code uses; the Ruby reader gives the gems, the variables and the
 addresses, and the PHP reader the Composer packages, the variables and
-the default database engine. The TypeScript and JavaScript reader also reads the import map
+the default database engine, and the Python reader the same for PyPI. The TypeScript and JavaScript reader also reads the import map
 of a Rails app. The core finds in them the packages and the hosts of the
 catalog of outside services and databases (`crates/model/catalog/`). A reader only reads files; the Rust reader also runs `cargo metadata`, and
 the Go reader `go list`. No reader builds or runs your code. The TypeScript and
@@ -458,8 +459,8 @@ Each limit has an issue in
 [docs/issues](https://github.com/ikarita-dev/ikarita/tree/main/docs/issues).
 
 The map shows the outside services and the databases that a package of
-its catalog names, on npm, crates.io, Go modules, RubyGems and
-Packagist, and the
+its catalog names, on npm, crates.io, Go modules, RubyGems,
+Packagist and PyPI, and the
 databases, queues and buckets of a Wrangler file of Cloudflare. It does
 not show yet:
 
@@ -478,10 +479,10 @@ and the jobs of other hosts are not on the map. A schedule of GitHub Actions is 
 of the map lists what the map did not look for.
 
 The map shows the content folders that TypeScript, JavaScript and Ruby
-code reads, and the static folders of their websites and of PHP apps. It
+code reads, and the static folders of their websites and of PHP and Python apps. It
 does not show yet:
 
-- the content folders of PHP, the content and static folders of Go and
+- the content folders of PHP and Python, the content and static folders of Go and
   Rust code, and the source folder of a Wrangler file;
 - a content folder whose path is not a fixed text in the code. The first
   page of the map names the call;
@@ -536,6 +537,24 @@ says that it is a default. It does not find yet:
   string gives, so the hooks of WordPress and Drupal and the XML
   configuration of Magento give no line;
 - SQL tables: an Eloquent model or a Doctrine entity is a file of the map.
+
+For Python, the map shows Django projects, FastAPI and Flask apps,
+Streamlit and Gradio apps, MCP servers, packages, command-line programs
+and folders of scripts with no manifest. It shows their folders and `.py`
+files, a line for each import (also one in a function or for types only),
+the models and modules that Django and SQLAlchemy name in a string, the
+services of the packages (also the AI services and the vector databases),
+the database engine and the static folders. An import of a name that an
+`__init__.py` repeats goes to the file that defines the name. ikarita runs
+no Python code and never opens `.env`. It does not find yet:
+
+- the routes, the templates and the commands of Python, the schedules, the
+  services by address, the content folders and the notebooks: later
+  releases;
+- a function that a signal, a plugin or a name in another string gives;
+- other web frameworks, for example Tornado, Sanic, Litestar and Django
+  Ninja: their apps have a box, files and lines, with no word of their own;
+- SQL tables: a Django or SQLAlchemy model is a class of a file of the map.
 
 Tests, scripts, configuration files and helpers that only a script uses
 are left out. The card of the app gives their numbers. The map names each
