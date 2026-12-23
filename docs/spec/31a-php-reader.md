@@ -1,15 +1,15 @@
 ---
 type: Spec
 title: "ikarita spec 31a — the PHP reader: releases, files, Apps, words, parser and limits"
-description: "How the PHP reader of issue 9 finds its files and its Apps (a Laravel app, a Symfony app, a CakePHP app, a Composer package, a PHP website or program), gives their label, word, outputs and tags, which files it reads as data (composer.json and the configuration of the frameworks), how the JavaScript of such an app goes into its box, the parser tree-sitter-php with its measures, the limits and the speed. The first of seven files on the PHP reader. The owner accepted the plan on 2026-12-23; nothing is built."
+description: "How the PHP reader of issue 9 finds its files and its Apps (a Laravel app, a Symfony app, a CakePHP app, a Composer package, a PHP website or program), gives their label, word, outputs and tags, which files it reads as data (composer.json and the configuration of the frameworks), how the JavaScript of such an app goes into its box, the parser tree-sitter-php with its measures, the limits and the speed. The first of seven files on the PHP reader. The owner accepted the plan on 2026-12-23; release A is built."
 tags: [ikarita, spec, php, issue-9]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T00:56:25+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T02:34:37+09:00" }
 ---
 
 This file is the first of seven files on the PHP reader (issue 9). The
-owner accepted the plan on 2026-12-23. Nothing is built: the build starts
-when `0.1.0-alpha.19` is merged. The rows D552 to D586 are in 31g, each
+owner accepted the plan on 2026-12-23. Release A is built, for
+`0.1.0-alpha.20`; releases B and C come after it. The rows D552 to D586 are in 31g, each
 with its mark: what the owner confirmed and what the lead proposes.
 
 | File | What it specifies | Release |

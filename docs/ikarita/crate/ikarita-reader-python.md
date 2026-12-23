@@ -19,7 +19,7 @@ The description file:
 
 > Reads the Python code of a repository: the Django, FastAPI and Flask apps, the packages and the scripts, their folders and files, the imports between them, and the services and databases that they use.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4d469bb.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4d469bb. The code changed after this text.
 
 The `description` in `Cargo.toml`: The Python reader: the Django, FastAPI and Flask apps, the packages and the scripts of a repository, their folders and files, and the imports between them.
 

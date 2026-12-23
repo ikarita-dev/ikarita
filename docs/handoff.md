@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-24"
 description: "The state of the work on ikarita: the published version, the release that is prepared, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T02:35:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T02:34:37+09:00" }
 ---
 
 # Handoff — the state of 2026-12-24
@@ -17,16 +17,18 @@ and the newest entries of the [log](/log.md).
 - **Published:** `0.1.0-alpha.19` (2026-12-24), tag `v0.1.0-alpha.19` on
   `f0aa92c1`. Thirteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
+- **Prepared, not published:** `0.1.0-alpha.20` (section 2).
 - **Ruby is complete:** releases A, B and C (specs `27a` to `27e`) are in
   `0.1.0-alpha.13`, `0.1.0-alpha.14` and `0.1.0-alpha.15`. Issue #8 is
   closed.
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `feat/php-a` and `docs/python-spec`
-  (section 3), and the branches of the audit (below).
-  `feat/description-file` and `chore/ci-macos-and-prompt` are merged into
-  `development`; delete them only with the owner's yes.
+- **Branches with work on them:** `release/0.1.0-alpha.20` (section 2),
+  `feat/php-b` and `feat/python-a` (section 3), and the branches of the
+  audit (below). `feat/description-file`, `chore/ci-macos-and-prompt` and
+  `release/0.1.0-alpha.19` are merged into `development`; delete them only
+  with the owner's yes.
 - **The audit of December** runs on its own branches. Its reports are on
   `audit/2026-12-reports`. Its repairs are on `fix/fleet-size-check`
   (pull request 21, open), `fix/browser-service-ports` and
@@ -38,38 +40,39 @@ and the newest entries of the [log](/log.md).
   flaky start of `wrangler dev` (see the log of 2026-12-21); its repair
   is on `fix/browser-service-ports`.
 
-## 2. The release `0.1.0-alpha.19`
+## 2. The release `0.1.0-alpha.20`
 
-It is published (2026-12-24, run 51378677051): the site, the thirteen
-crates and the GitHub Release. It carries the descriptions outside the code
-([29a](/spec/29a-description-file.md),
-[29b](/spec/29b-description-file-command.md),
-[29c](/spec/29c-description-file-page.md), D513 to D527, D547 to D549 and
-D590 to D596) and the new prompt for an agent (D551):
+It is prepared on the branch `release/0.1.0-alpha.20`; nothing is
+published. It carries release A of the PHP reader (issue #9,
+[31a](/spec/31a-php-reader.md) to [31d](/spec/31d-php-examples.md), D552 to
+D575 and D597 to D608):
 
-- Each description goes into `docs/ikarita/descriptions/`, with its
-  writer, date and commit. No code file changes.
-- The command `ikarita describe`, and `Edit`, `Save` and `Commit` on a card
-  of `ikarita open`.
-- There is nothing to choose: `ikarita template` is gone (D590).
-- `ikarita check` only warns on a missing description, unless
-  `ikarita.toml` has `required = true` (D594).
-- A folder that git ignores keeps the texts on the computer (D593), and a
-  shared map says "a person" (D596).
-- The first page of `ikarita open` comes at once in Safari (23b).
+- One box for each Laravel, Symfony or CakePHP app, each Composer package
+  and each plain PHP website, with the words of the framework inside.
+- An exact line for each class name, the descriptions, the services, the
+  database engine (with a note when it is only a default) and the static
+  folder.
+- The JavaScript of a PHP app is inside its box, also for a Rails app that
+  builds with Vite (D556, D604).
+- Not yet: the routes, the views and the commands (release B), the
+  schedules, the addresses and the content folders (release C). The hooks
+  of WordPress are out of the plan.
 
-The map data is format 7 and the snapshot is version 9 (D548). A share of
+**There is a new crate, `ikarita-reader-php`.** It needs a first publish by
+hand, with a token for `ikarita-model`, `ikarita-jsonc` and
+`ikarita-reader-php`, then its trusted publisher (`16b`, "A new crate").
+
+The map data is format 8 and the snapshot is version 10 (D575). A share of
 an older version opens with the view of its version (D84). The README says
 what the update changes in a repository.
 
-The record of the release is in
-[ticket 21](/build/tickets/21-release.md); no new crate. The owner gave the
-lead the open decisions and the publication of each finished release until
-the Python reader is published (2026-12-24).
+The release follows [ticket 21](/build/tickets/21-release.md). The owner
+gave the lead the open decisions and the publication of each finished
+release until the Python reader is published (2026-12-24).
 
-The release before it, `0.1.0-alpha.18`, is release A of the content
-folders and the static folders ([28a](/spec/28a-content-and-static-folders.md),
-[28b](/spec/28b-content-and-static-work.md)). There is no Windows and no
+The release before it, `0.1.0-alpha.19`, is the descriptions outside the
+code ([29a](/spec/29a-description-file.md) to
+[29c](/spec/29c-description-file-page.md)). There is no Windows and no
 Homebrew yet.
 
 ## 3. Next: each piece that makes the app
@@ -80,11 +83,10 @@ app and what a person does not need to understand it.
 
 The order of the next releases (the owner, 2026-12-23):
 
-1. **PHP (issue #9), in three small releases** (specs `31a` to `31g`, on
-   the branch `feat/php-a`): release A is `0.1.0-alpha.20`, release B
-   `0.1.0-alpha.21` and release C `0.1.0-alpha.22`. Release A is built and
-   waits for its release. Its new crate `ikarita-reader-php` needs a first
-   publish by hand (`16b`, "A new crate").
+1. **PHP (issue #9), in three small releases** (specs `31a` to `31g`):
+   release A is `0.1.0-alpha.20` (section 2). Release B, `0.1.0-alpha.21`,
+   is in build on `feat/php-b`: the routes, the views and the commands.
+   Release C is `0.1.0-alpha.22`. Issue #9 stays open until release C.
 2. **Python (issue #10), in three small releases** (specs `32a` to `32h`).
    Release A is built on the branch `feat/python-a` and waits for its
    merge and its release. Its new crate `ikarita-reader-python` needs a
@@ -112,8 +114,8 @@ The order of the next releases (the owner, 2026-12-23):
   drop today), #19 (test the component files on real Vue, Nuxt and Svelte
   repositories), #20 (polish the grid of dots; it waits for the end of the
   holidays).
-- **Sizes:** the page `example-fleet` is 283 420 of 285 000 bytes. The page
-  script and style in mode `local` are 177 166 of 180 000 bytes.
+- **Sizes:** the page `example-fleet` is 283 421 of 285 000 bytes. The page
+  script and style in mode `local` are 177 259 of 180 000 bytes.
 - **Known points of the map from the Ruby tests:** dense model folders,
   a long list of entry points on the card of a Rails app, no phone layout
   of the map.

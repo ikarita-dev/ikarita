@@ -1,16 +1,16 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.19 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.20 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>ikarita: the map of your code</title>
-<meta name="description" content="ikarita is a CLI tool. It reads Rust, Go, TypeScript, JavaScript and Ruby code and draws a map of its parts. Git hooks and CI keep it current.">
+<meta name="description" content="ikarita is a CLI tool. It reads Rust, Go, TypeScript, JavaScript, Ruby and PHP code and draws a map of its parts. Git hooks and CI keep it current.">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.19">
-<script src="/site/site.js?v=0.1.0-alpha.19"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.20">
+<script src="/site/site.js?v=0.1.0-alpha.20"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="ikarita: Understand any codebase at a glance.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="ikarita: the map of your code">
-<meta property="og:description" content="ikarita is a CLI tool. It reads Rust, Go, TypeScript, JavaScript and Ruby code and draws a map of its parts. Git hooks and CI keep it current.">
+<meta property="og:description" content="ikarita is a CLI tool. It reads Rust, Go, TypeScript, JavaScript, Ruby and PHP code and draws a map of its parts. Git hooks and CI keep it current.">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -41,7 +41,7 @@
 <div>
 <h1 id="title">Understand any codebase at a glance.</h1>
 <p class="subtitle">The map of your code</p>
-<p class="lede">ikarita is a CLI tool. It reads Rust, Go, TypeScript, JavaScript and Ruby code and draws a map of its parts. Git hooks and CI keep it current.</p>
+<p class="lede">ikarita is a CLI tool. It reads Rust, Go, TypeScript, JavaScript, Ruby and PHP code and draws a map of its parts. Git hooks and CI keep it current.</p>
 <p class="lede-note"><span class="nw">For macOS and Linux.</span> <span class="nw">Windows is not supported yet.</span></p>
 <div class="actions">
 <a class="btn" href="#install">Install</a>
@@ -138,16 +138,16 @@
 <span class="platform-tip" role="tooltip" id="platform-windows">Windows is not supported yet</span>
 </span></li>
 </ul>
-<p class="needs">It needs git 2.31 or later. Rust code also needs <code>cargo</code>, and Go code needs <code>go</code>. TypeScript, JavaScript and Ruby need nothing more.</p>
+<p class="needs">It needs git 2.31 or later. Rust code also needs <code>cargo</code>, and Go code needs <code>go</code>. TypeScript, JavaScript, Ruby and PHP need nothing more.</p>
 <div class="options">
 <div class="option">
 <h3>macOS and Linux</h3>
 <div class="command"><code><span class="nw">curl -fsSL</span> <span class="nw">https://ikarita.dev/install.sh</span> <span class="nw">| sh</span></code><button type="button" class="copy" data-copy="curl -fsSL https://ikarita.dev/install.sh | sh" hidden>Copy</button></div>
-<p class="option-note">It checks the download, and installs <span class="nw">ikarita 0.1.0-alpha.19</span> and the skill for your agents. No Rust needed.</p>
+<p class="option-note">It checks the download, and installs <span class="nw">ikarita 0.1.0-alpha.20</span> and the skill for your agents. No Rust needed.</p>
 </div>
 <div class="option">
 <h3>With Rust</h3>
-<div class="command"><code><span class="nw">cargo binstall</span> <span class="nw">ikarita@0.1.0-alpha.19</span></code><button type="button" class="copy" data-copy="cargo binstall ikarita@0.1.0-alpha.19" hidden>Copy</button></div>
+<div class="command"><code><span class="nw">cargo binstall</span> <span class="nw">ikarita@0.1.0-alpha.20</span></code><button type="button" class="copy" data-copy="cargo binstall ikarita@0.1.0-alpha.20" hidden>Copy</button></div>
 <p class="option-note">The same binary, with no build. <a href="/guide/#install">Build from source</a></p>
 </div>
 </div>
@@ -169,8 +169,8 @@
 
 <section class="limits" aria-label="Limits">
 <div class="in">
-<p><strong>On the map:</strong> the code, the outside services, databases and jobs that it proves, and, for TypeScript, JavaScript and Ruby, the <a href="/guide/read-the-map#folders">content that the code reads and the static files that a website serves</a>.</p>
-<p><strong>Not on the map yet:</strong> the content and static folders of Go, Rust, PHP and a Wrangler file, the cron jobs of a server, and the routes of Express, Hono, Fastify, Remix and React Router. <a href="/guide/read-the-map#not-there">All the limits</a></p>
+<p><strong>On the map:</strong> the code, the outside services, databases and jobs that it proves, the <a href="/guide/read-the-map#folders">static files that a website serves</a> (TypeScript, JavaScript, Ruby and PHP), and the content that the code reads (not for PHP yet).</p>
+<p><strong>Not on the map yet:</strong> the routes, views and schedules of PHP, the content and static folders of Go, Rust and a Wrangler file, the cron jobs of a server, and the routes of Express, Hono, Fastify, Remix and React Router. <a href="/guide/read-the-map#not-there">All the limits</a></p>
 </div>
 </section>
 </main>

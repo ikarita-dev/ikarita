@@ -467,7 +467,7 @@ succeeded:
    no person can send a share that the service cannot show (D84).
 8. **Publish the crates.** `cargo publish --locked` for each crate of the
    tool, in the order of their dependencies: `ikarita-model`,
-   `ikarita-jsonc`, the four readers, `ikarita-core`, `ikarita-exec`,
+   `ikarita-jsonc`, the six readers, `ikarita-core`, `ikarita-exec`,
    `ikarita-git`, `ikarita-view`, `ikarita-share`, `ikarita`. A crate that
    crates.io does not have yet needs "A new crate" (below) first: before
    the first publish, the job checks that the sparse index has a file for
@@ -518,8 +518,10 @@ environment `release`) and adds the other owners of the crates, as for
 `ikarita-reader-js`.
 
 **The release of the PHP reader** (31a, `0.1.0-alpha.20`) is such a
-release too: the list is `ikarita-model ikarita-reader-php`, with the same
-steps for `ikarita-reader-php`.
+release too: the list is `ikarita-model ikarita-jsonc ikarita-reader-php`,
+because the reader needs the two other crates at the same version (its
+`composer.json` is JSON). The token of step 1 is for these three crates.
+The steps for `ikarita-reader-php` are the same.
 
 **The release of the Python reader** (32a) is such a release too: the list
 is `ikarita-model ikarita-reader-python`, with the same steps for
