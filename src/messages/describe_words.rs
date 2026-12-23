@@ -1,6 +1,6 @@
 //! The lines that `describe` prints on standard output (29b).
 
-use ikarita_model::NAME;
+use ikarita_model::{NAME, writer_words};
 
 use crate::shown::shown;
 
@@ -87,6 +87,6 @@ pub fn item((part, file): (&str, &str), (by, at): (Option<&str>, Option<&str>)) 
     format!(
         "{part}  {}  {date}  {}\n",
         shown(file),
-        shown(by.unwrap_or("unknown"))
+        shown(writer_words(by.unwrap_or("unknown")))
     )
 }

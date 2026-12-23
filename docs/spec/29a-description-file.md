@@ -4,7 +4,7 @@ title: "ikarita spec 29a — the description file: descriptions outside the code
 description: "How a team keeps the description of each part in a file of docs/ikarita/descriptions/ in place of a comment in the code: the problem, the file and its entries, the hash of the code with no comments, the order of the sources, the quiet line of an old text, the kind of the file in the map folder, a folder that git ignores, and the move of an entry when a part moves. The first of three files. Built on 2026-12-23."
 tags: [ikarita, spec, descriptions, description-file]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:52:33+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T00:05:27+09:00" }
 ---
 
 This file is the first of three files on the description file. It says what the file is. The owner accepted the
@@ -262,7 +262,9 @@ the page of the part show one quiet line under the text:
 > Written by claude-code/claude-haiku-4-5 on 2026-03-01, for commit 1fd0b72. The code changed after this text.
 
 When the hash is the same, the line is `Written by <by> on <date>, for
-commit <short hash>.`, also quiet. The date is the date of `at`, as
+commit <short hash>.`, also quiet. A reader sees a person as the name with no
+`human:` (`Written by Ada`), or as `a person` when the entry has no name;
+the file and the JSON keep `human:<name>`. The date is the date of `at`, as
 written. The commit has 7 digits; it is a link when the links of the page
 to the code are links (12e), and an entry with no `commit` has no such
 words.

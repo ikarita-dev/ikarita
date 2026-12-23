@@ -40,6 +40,16 @@ pub struct EntryText {
 /// The writer of a text in a map that leaves the computer (29a, D596).
 pub const A_PERSON: &str = "a person";
 
+/// The writer as the words for a reader (29a, "Old text"): a person has the
+/// name with no `human:`, which is only the form of the file.
+#[must_use]
+pub fn writer_words(by: &str) -> &str {
+    match by.strip_prefix("human:").unwrap_or(by) {
+        "" | "human" => A_PERSON,
+        words => words,
+    }
+}
+
 impl EntryText {
     /// Takes the name of a person out of the text: only a tool and its
     /// model (`<tool>/<model>`) and `unknown` stay (D596).
@@ -59,7 +69,7 @@ impl EntryText {
     pub fn written(&self) -> Option<String> {
         let mut words = Vec::new();
         if let Some(by) = &self.by {
-            words.push(format!(" by {by}"));
+            words.push(format!(" by {}", writer_words(by)));
         }
         if let Some(at) = &self.at {
             words.push(format!(" on {}", at.get(..10).unwrap_or(at)));
@@ -112,6 +122,13 @@ mod tests {
                 commit: None,
                 code_changed: false,
             };
+            let words = match by {
+                "human:Ada L" => "Ada L",
+                "human:ada/l" => "ada/l",
+                "human" => "a person",
+                other => other,
+            };
+            assert_eq!(entry.written(), Some(format!("Written by {words}.")));
             entry.hide_person();
             assert_eq!(entry.by.as_deref(), Some(shown), "{by}");
         }

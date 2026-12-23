@@ -235,5 +235,5 @@ fn a_page_in_a_file_hides_the_name_of_a_person() {
         assert!(text.contains("\"by\":\"tool/model-1\""));
     }
     let committed = fresh.repo.read("docs/ikarita/crate/shop-notes/alpha.md");
-    assert!(committed.contains(&format!("Written by human:{name} on ")));
+    assert!(committed.contains(&format!("Written by {name} on ")));
 }

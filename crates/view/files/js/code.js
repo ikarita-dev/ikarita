@@ -57,9 +57,10 @@ function docText(text) {
 }
 
 // The quiet line of a text of the description file (29a, "Old text"). The
-// commit is a link when the places in the code are links.
+// form `human:` of the file is not for a reader. The commit is a link when
+// the places in the code are links.
 function writtenLine({ by, at, commit, codeChanged }, links) {
-  const words = [by && ` by ${by}`, at && ` on ${at.slice(0, 10)}`].filter(Boolean);
+  const words = [by && ` by ${by.replace(/^human:/, '').replace(/^(human)?$/, 'a person')}`, at && ` on ${at.slice(0, 10)}`].filter(Boolean);
   if (commit) {
     const short = commit.slice(0, 7);
     words.push(`${words.length > 0 ? ',' : ''} for commit `, links.now && commit.length === 40

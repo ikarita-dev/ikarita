@@ -84,7 +84,7 @@ test('Add a description: the rules, Save, the card, the box, the count and Commi
     await expect(card(page).locator('.about .doc').first()).toHaveText('<img src=x onerror="window.__bad=1"> pays.');
     await expect(page.locator('.box[data-part="js-file:lib/pay.ts"] .summary')).toHaveText('<img src=x onerror="window.__bad=1"> pays.');
     await expect(page.locator('.box[data-part="js-file:lib/pay.ts"]')).toHaveClass(/selected/);
-    await expect(card(page).locator('.about .age')).toHaveText(`Written by human:Ada on 2026-01-01, for commit ${short}.`);
+    await expect(card(page).locator('.about .age')).toHaveText(`Written by Ada on 2026-01-01, for commit ${short}.`);
     // No link with no remote on GitHub.
     await expect(card(page).locator('.about .age a')).toHaveCount(0);
     await expect(page.locator('.facts')).not.toContainText('no description');
@@ -140,7 +140,7 @@ test('Edit starts from the comment, the card shows both texts, and the keys', as
     const again = await serve(repo, ['open']);
     try {
       await open(page, again, 'cart.ts');
-      await expect(card(page).locator('.about .age').first()).toHaveText(/^Written by human:Ada on 2026-01-01, for commit [0-9a-f]{7}\. The code changed after this text\.$/);
+      await expect(card(page).locator('.about .age').first()).toHaveText(/^Written by Ada on 2026-01-01, for commit [0-9a-f]{7}\. The code changed after this text\.$/);
     } finally {
       await stop(again);
     }
@@ -242,7 +242,7 @@ test('Share of a served page has the saved text and not the name of the person (
     await card(page).locator('.edit-open').click();
     await card(page).locator('.edit-field').fill('Pays an order.');
     await card(page).locator('.edit-save').click();
-    await expect(card(page).locator('.about .age')).toContainText('Written by human:Ada on');
+    await expect(card(page).locator('.about .age')).toContainText('Written by Ada on');
     await page.locator('#share').click();
     await expect(page.locator('#tip')).toContainText('Link copied.');
     const sent = await page.evaluate(() => window.__sent);

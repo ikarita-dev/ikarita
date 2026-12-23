@@ -125,13 +125,28 @@ fn the_text_of_standard_input_and_the_writer_in_a_terminal() {
     // In a terminal, the writer is the person of git; an e-mail address
     // never goes into the file.
     let terminal = [("IKARITA_TEST_TERMINAL", "1")];
-    for (name, by) in [("Ada L", "human:Ada L"), ("ada@example.com", "human")] {
+    let alpha = fresh.repo.read("src/alpha.rs");
+    for (name, by, words) in [
+        ("Ada L", "human:Ada L", "Ada L"),
+        ("ada@example.com", "human", "a person"),
+    ] {
         fresh.git(&["config", "user.name", name]);
         let args = ["describe", "src/alpha.rs", name];
         let done = fresh.tool_in(fresh.root(), &args, &terminal);
         assert_eq!(done.code, Some(0), "{done:?}");
         let text = fresh.repo.read(FILE);
         assert!(text.contains(&format!("by = \"{by}\"\n")), "{text}");
+        // The list shows the words for a reader; the JSON has the form of
+        // the file.
+        fresh
+            .repo
+            .write("src/alpha.rs", &format!("{alpha}\nfn new() {{}}\n"));
+        let list = fresh.tool(&["describe", "--stale"]).stdout;
+        assert!(list.contains(&format!("by {words}")), "{list}");
+        assert!(!list.contains("human"), "{list}");
+        let list = json(&fresh.tool(&["describe", "--stale", "--json"]));
+        assert_eq!(list["stale"][0]["by"], by);
+        fresh.repo.write("src/alpha.rs", &alpha);
     }
 }
 
