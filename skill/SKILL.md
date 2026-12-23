@@ -46,10 +46,10 @@ needed):
 First read `{{NAME}}.toml` at the root. With no `template` in it, add no
 description that nobody asked for; when the person asks about them, tell them
 to run `{{NAME}} template`. Never choose the template. With a template,
-describe each part that you change and that has no description, or whose
-description is no longer true, in the same change. The first sentence must
-stand alone (the map box shows only it) and say what the part does for the
-app; for an outside service, what the user gets ("The receipt, sent with
+describe each part that you change and that has none ("Descriptions" in the
+README) or an untrue one, in the same change. The first sentence must stand
+alone (the map box shows only it) and say what the part does for the app;
+for an outside service, what the user gets ("The receipt, sent with
 Resend"). Read the code first.
 
 With `template = "file"`, add no description comment to a code file and skip
