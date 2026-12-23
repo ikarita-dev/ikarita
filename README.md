@@ -21,69 +21,70 @@ always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.19`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.20`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.18`: the descriptions are outside the code. You can
-use ikarita with no comment in a code file.
+New since `0.1.0-alpha.19`: ikarita reads PHP. This is the first of three
+small releases for PHP.
 
-- **Description files.** Each description goes into
-  `docs/ikarita/descriptions/`, one file for each app. The entry keeps who
-  wrote the text, when, and for which commit. When the code changes after
-  the text, the card says so in one quiet line.
-- **`ikarita describe`.** An agent or a person writes a description with
-  one command. `ikarita describe --import` copies the doc comments that you
-  have into the description files; it changes no code file.
-- **Edit in the map.** Run `ikarita open` in a terminal and select a part.
-  Its card has `Edit` or `Add a description`, then `Save`, then `Commit`.
-- **Nothing to choose.** The description templates and the command
-  `ikarita template` are gone. A doc comment that exists still counts.
-- **A missing description is a warning.** `ikarita check` does not fail on
-  it. `required = true` in `ikarita.toml` makes it an error.
-- **Texts only for you.** When git ignores the folder of the descriptions,
-  the texts stay on your computer, and nothing asks for one.
-- **No name in a shared map.** A map that you share says "a person" in place
-  of the name of the person who wrote a text.
-- **A faster page in Safari.** The first page of `ikarita open` comes at
-  once. Before, it could take 10 seconds.
-- **A clearer prompt for your agent.** It names the commands that show the
-  map and change no file:
-  [Use it with your agent](https://ikarita.dev/guide/use-it-with-your-agent).
+- **PHP apps.** Each Laravel, Symfony or CakePHP app, each Composer package
+  and each plain PHP website is one box. ikarita runs no PHP code and needs
+  no PHP and no Composer.
+- **The words of your framework.** Open the app to see its folders and
+  files, for example `Eloquent models`, `Symfony controllers` or `CakePHP
+  tables`.
+- **What uses what.** A class name gives an exact line to the file of the
+  class. So you see what can break when you change a model. The names that
+  CakePHP finds by its convention give a dashed line.
+- **What each part does.** The `/** … */` block of a class is its
+  description. `ikarita describe` writes a missing one, with no change to
+  the code.
+- **Services and the database.** The Composer packages give the outside
+  services, for example Stripe. The configuration gives the database
+  engine. When only a default names the engine, the card says so. ikarita
+  never opens `.env`.
+- **One box with the JavaScript.** The JavaScript that a PHP app builds, and
+  its static folder, are inside the box of the app. This is also new for a
+  Rails app that builds with Vite.
 
-How it works is in "Descriptions are part of the work".
+**What the map does not find yet in PHP:**
 
-**When you update from `0.1.0-alpha.18`,** the committed map changes one
+- the routes, the views and the commands: the next release;
+- the schedules, the services that the code reaches by an address, and the
+  content folders: the release after it;
+- the class that a service container, a facade or a hook gives. So a
+  WordPress site or plugin gets boxes for its files, but no line for its
+  hooks.
+
+"Known limits" has the complete list.
+
+**When you update from `0.1.0-alpha.19`,** the committed map changes one
 time:
 
 - CI installs the version that the CI job file names. So CI stays on
-  `0.1.0-alpha.18`, with its rules, until you commit the new map.
-- With `0.1.0-alpha.19`, `ikarita check` fails until you run
+  `0.1.0-alpha.19` until you commit the new map.
+- With `0.1.0-alpha.20`, `ikarita check` fails until you run
   `ikarita map`, or commit, one time. Commit `docs/ikarita/`, `AGENTS.md`
-  and the CI job file together. The first page, the page of each part with
-  no description and the pages that name such a part change.
-- **When your `ikarita.toml` has `template` or `custom`,** the two keys do
-  nothing now. `map` and `check` print one note until you remove them. The
-  comments that your agents wrote stay, and the map still shows them.
-- **When your CI failed on a missing description,** it now only warns. To
-  keep the failure, write this in `ikarita.toml`:
-
-  ```toml
-  [descriptions]
-  required = true
-  ```
-
-  The variable `IKARITA_DESCRIPTIONS` (`warn` or `fail`) still works and
-  wins over the file.
-- `ikarita map` writes the new rules for agents into `AGENTS.md`: use
-  `ikarita describe`, and add no description comment to a code file.
-- Then each person of the team needs `0.1.0-alpha.19`: an older ikarita
+  and the CI job file together.
+- **With no PHP code and no Rails app that builds with Vite,** most
+  repositories change only their version.
+- **With PHP code,** the map gets a page for each app, folder and file of
+  PHP. Before, the first page only said `PHP: 23 files` under "Languages
+  that the map cannot read". The JavaScript of the app had a box of its own;
+  its pages move into the box of the app.
+- **In a Rails app that builds with Vite,** the pages of the JavaScript also
+  move into the box of the app.
+- The descriptions of the moved files stay. A description of the old
+  JavaScript box itself has no part any more: ikarita names it, and
+  `ikarita describe --prune` removes it.
+- Then each person of the team needs `0.1.0-alpha.20`: an older ikarita
   never writes over the map of a newer one, and its `ikarita check` says
   which version to install.
 - A link that an older ikarita shared still opens, with the view of its
-  own version. The map data has format 7 now (`ikarita map --json`).
+  own version. The map data has format 8 now (`ikarita map --json`).
 
 ikarita reads Rust, Go, TypeScript, JavaScript, Ruby and PHP, Wrangler
 files and `vercel.json`, on any host: the catalog has 66 services and
@@ -129,14 +130,14 @@ With Rust and [cargo-binstall](https://github.com/cargo-bins/cargo-binstall),
 cargo downloads the same binary, with no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.19
+cargo binstall ikarita@0.1.0-alpha.20
 ```
 
 Or build it from source. `cargo install` needs Rust 1.89 or later and a C
 compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.19
+cargo install ikarita --locked --version 0.1.0-alpha.20
 ```
 
 Each version is a pre-release for now, so both cargo commands name it.
@@ -555,7 +556,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.19+source`). The first release
+with `+source` (for example `0.1.0-alpha.20+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that
