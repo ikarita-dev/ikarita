@@ -3,6 +3,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 use ikarita_model::{FactKind, NotLookedFor, Place, ReaderError, UsesFact, UsesTarget};
 
 use crate::apps::{App, Source};
+use crate::cake;
 use crate::child::PhpFiles;
 use crate::entries::{DYNAMIC, NOT_HELD, entry};
 use crate::index::{Declared, Index};
@@ -123,6 +124,15 @@ pub(crate) fn lines(
                     class.line,
                     found,
                 );
+            }
+            for word in &file.conventions {
+                if let Some(class) = cake::class_of(&run.apps, at, file, word)
+                    && let Some(to) = index.class(repo, &declared, &class)
+                    && on_map.contains(to.as_str())
+                {
+                    let found = Some(word.written.clone());
+                    add(&mut lowest, FactKind::Constant, path, &to, word.line, found);
+                }
             }
             for call in &file.calls {
                 if let Some(to) = index.function(&declared, &call.names)

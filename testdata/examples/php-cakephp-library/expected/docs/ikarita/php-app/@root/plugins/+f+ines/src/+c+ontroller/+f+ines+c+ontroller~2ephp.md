@@ -23,7 +23,7 @@ None.
 
 ## Uses
 
-None.
+- [folder `src`](../../../../src.md) · approximate · 1 relation of a part inside · [`plugins/Fines/src/Controller/FinesController.php:14`](../../../../../../../../plugins/Fines/src/Controller/FinesController.php#L14)
 
 ## Used by
 
@@ -31,4 +31,11 @@ None.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__plugins___Pf_Pines__src___Pc_Pontroller___Pf_Pines_Pc_Pontroller_T2ephp["PHP file FinesController.php"]:::this
+  php_app___Aroot__src["folder src"]:::outside
+  php_app___Aroot__plugins___Pf_Pines__src___Pc_Pontroller___Pf_Pines_Pc_Pontroller_T2ephp -.-> php_app___Aroot__src
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

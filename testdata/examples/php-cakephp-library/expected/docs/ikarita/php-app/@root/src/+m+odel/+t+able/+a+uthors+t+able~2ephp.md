@@ -26,8 +26,16 @@ None.
 
 ## Used by
 
-None.
+- [PHP file `src/Model/Table/BooksTable.php`](+b+ooks+t+able~2ephp.md) · approximate · `belongsTo Authors` · [`src/Model/Table/BooksTable.php:14`](../../../../../../../src/Model/Table/BooksTable.php#L14)
+
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__src___Pm_Podel___Pt_Pable___Pa_Puthors_Pt_Pable_T2ephp["PHP file AuthorsTable.php"]:::this
+  php_app___Aroot__src___Pm_Podel___Pt_Pable___Pb_Pooks_Pt_Pable_T2ephp["PHP file BooksTable.php"]
+  php_app___Aroot__src___Pm_Podel___Pt_Pable___Pb_Pooks_Pt_Pable_T2ephp -.-> php_app___Aroot__src___Pm_Podel___Pt_Pable___Pa_Puthors_Pt_Pable_T2ephp
+  classDef this stroke-width:3px
+```

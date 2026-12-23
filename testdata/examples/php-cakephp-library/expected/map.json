@@ -591,7 +591,113 @@
       ]
     }
   ],
-  "relations": [],
+  "relations": [
+    {
+      "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
+      "to": "php-file:src/Model/Table/LoansTable.php",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "plugins/Fines/src/Controller/FinesController.php",
+            "line": 14
+          },
+          "name": "fetchTable Loans"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Controller/BooksController.php",
+      "to": "php-file:src/Model/Table/BooksTable.php",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "src/Controller/BooksController.php",
+            "line": 14
+          },
+          "name": "table Books"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Controller/BooksController.php",
+      "to": "php-file:src/Model/Table/LoansTable.php",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "src/Controller/BooksController.php",
+            "line": 15
+          },
+          "name": "fetchTable Loans"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Model/Table/BooksTable.php",
+      "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "src/Model/Table/BooksTable.php",
+            "line": 16
+          },
+          "name": "hasMany Fines"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Model/Table/BooksTable.php",
+      "to": "php-file:src/Model/Table/AuthorsTable.php",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "src/Model/Table/BooksTable.php",
+            "line": 14
+          },
+          "name": "belongsTo Authors"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Model/Table/BooksTable.php",
+      "to": "php-file:src/Model/Table/LoansTable.php",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "src/Model/Table/BooksTable.php",
+            "line": 15
+          },
+          "name": "hasMany OpenLoans"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Model/Table/LoansTable.php",
+      "to": "php-file:src/Model/Table/BooksTable.php",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "src/Model/Table/LoansTable.php",
+            "line": 14
+          },
+          "name": "belongsTo Books"
+        }
+      ]
+    }
+  ],
   "notLookedFor": [
     {
       "text": "PHP code in configuration files, route files and templates",

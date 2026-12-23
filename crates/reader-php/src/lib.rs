@@ -1,6 +1,7 @@
 #![forbid(unsafe_code)]
 
 mod apps;
+mod cake;
 mod child;
 mod comments;
 mod composer;

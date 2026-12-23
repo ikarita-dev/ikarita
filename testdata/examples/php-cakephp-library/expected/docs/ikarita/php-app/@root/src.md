@@ -22,27 +22,39 @@ None.
 
 ## Uses
 
-None.
+- [CakePHP plugins `plugins`](plugins.md) · approximate · 1 relation of a part inside · [`src/Model/Table/BooksTable.php:16`](../../../../src/Model/Table/BooksTable.php#L16)
 
 ## Used by
 
-None.
+- [CakePHP plugins `plugins`](plugins.md) · approximate · 1 relation of a part inside · [`plugins/Fines/src/Controller/FinesController.php:14`](../../../../plugins/Fines/src/Controller/FinesController.php#L14)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__plugins["CakePHP plugins plugins"]
+  php_app___Aroot__src["folder src"]:::this
+  php_app___Aroot__plugins -.-> php_app___Aroot__src
+  php_app___Aroot__src -.-> php_app___Aroot__plugins
+  classDef this stroke-width:3px
+```
 
 ## Inside
 
-This part has 3 parts inside, 0 related parts outside and 0 relations.
+This part has 3 parts inside, 1 related part outside and 3 relations.
 
 ```mermaid
 flowchart TB
+  php_app___Aroot__plugins["CakePHP plugins plugins"]:::outside
   subgraph php_app___Aroot__src ["folder src"]
     php_app___Aroot__src___Pa_Ppplication_T2ephp["PHP file Application.php"]
     php_app___Aroot__src___Pc_Pontroller["CakePHP controllers Controller"]
     php_app___Aroot__src___Pm_Podel["folder Model"]
   end
+  php_app___Aroot__plugins -.-> php_app___Aroot__src___Pm_Podel
+  php_app___Aroot__src___Pc_Pontroller -.-> php_app___Aroot__src___Pm_Podel
+  php_app___Aroot__src___Pm_Podel -.-> php_app___Aroot__plugins
+  classDef outside stroke-dasharray:4 3
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
@@ -50,5 +62,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [PHP file `src/Application.php`](src/+a+pplication~2ephp.md) · Application setup class. · uses 0, used by 0
-- [CakePHP controllers `src/Controller`](src/+c+ontroller.md) · No description yet. · uses 0, used by 0
-- [folder `src/Model`](src/+m+odel.md) · No description yet. · uses 0, used by 0
+- [CakePHP controllers `src/Controller`](src/+c+ontroller.md) · No description yet. · uses 1, used by 0
+
+### Row 2
+
+- [folder `src/Model`](src/+m+odel.md) · No description yet. · uses 1, used by 2

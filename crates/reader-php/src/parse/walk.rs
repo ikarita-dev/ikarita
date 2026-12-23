@@ -3,6 +3,7 @@ use std::ops::Range;
 
 use tree_sitter::{Node, Tree};
 
+use super::convention::convention;
 use super::errors::errors;
 use super::names::Names;
 use super::path::{Constants, constant, define, fixed};
@@ -122,6 +123,13 @@ impl Walk<'_> {
             | "require_once_expression"
             | "include_expression"
             | "include_once_expression" => self.require(node),
+            "member_call_expression" | "scoped_call_expression" | "member_access_expression" => {
+                if let Some(word) = convention(node, self.source)
+                    && !self.full()
+                {
+                    self.file.conventions.push(word);
+                }
+            }
             _ => {}
         }
         true
@@ -278,7 +286,10 @@ impl Walk<'_> {
 
     /// True when the file has its most references.
     fn full(&mut self) -> bool {
-        let full = self.file.classes.len() + self.file.calls.len() + self.file.requires.len()
+        let full = self.file.classes.len()
+            + self.file.calls.len()
+            + self.file.requires.len()
+            + self.file.conventions.len()
             >= REFERENCES;
         self.file.over |= full;
         full

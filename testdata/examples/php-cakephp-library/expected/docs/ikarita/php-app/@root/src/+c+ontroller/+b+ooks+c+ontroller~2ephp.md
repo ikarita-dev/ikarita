@@ -23,7 +23,7 @@ None.
 
 ## Uses
 
-None.
+- [folder `src/Model`](../+m+odel.md) · approximate · 2 relations of parts inside · [`src/Controller/BooksController.php:14`](../../../../../../src/Controller/BooksController.php#L14)
 
 ## Used by
 
@@ -31,4 +31,11 @@ None.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__src___Pc_Pontroller___Pb_Pooks_Pc_Pontroller_T2ephp["PHP file BooksController.php"]:::this
+  php_app___Aroot__src___Pm_Podel["folder Model"]:::outside
+  php_app___Aroot__src___Pc_Pontroller___Pb_Pooks_Pc_Pontroller_T2ephp -.-> php_app___Aroot__src___Pm_Podel
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

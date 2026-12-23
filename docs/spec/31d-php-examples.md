@@ -159,7 +159,7 @@ are in the same commit; no slice leaves a test for a later one.
 
 | # | Slice | It is done when |
 | --- | --- | --- |
-| 1 | **The grammar.** The crate `ikarita-reader-php` with `tree-sitter-php`, built with Rust 1.89, and the parse child with the argument `php` | The binary is measured. Stop and report when it grows by more than 1.5 MB |
+| 1 | **The grammar.** The crate `ikarita-reader-php` with `tree-sitter-php`, built with Rust 1.89, and the parse child with the argument `php` | The binary is measured. The limit is in "Size and speed" |
 | 2 | **The parse.** Declarations, `use`, references, `require`, functions and comments of a file; the limits; the rule of errors with `list:` | The unit tests of each form and `php-read-in-part` pass |
 | 3 | **The Apps.** `composer.json`, the five steps, the words, the tags, the skeleton texts; `PHP` leaves the table of the core | `php-monorepo` shows the right Apps |
 | 4 | **The parts.** Folders and files, kept and left out, the quiet line, the known folders, the static folder | The parts of `php-library-plain` and `php-website-plain` are right |
@@ -189,9 +189,11 @@ you see what a change of a model can break?"
 
 # Size and speed
 
-- **The binary:** about 1.1 MB for the grammar (measured, 31a) and about
-  0.5 MB for the code of the reader (an estimate from the Ruby reader:
-  2.6 MB in all against 2.09 MB for its grammar).
+- **The binary:** the limit for release A is **2.0 MB** in all (the lead,
+  2026-12-24, D603). Measured after slice 6: 1.53 MB more (17 649 344 to
+  19 175 008 bytes). The tables of the grammar are 1.09 MB of it (31a), and
+  no code of ours can make them smaller. So the first limit of 1.5 MB left
+  too little for the reader.
 - **The page:** the words of two facts, `class` and the note of the
   default: less than 300 bytes (an estimate). The limit of D162 holds.
 - **The speed** (D318): a new speed test of 1 000 files of 5 KB in one

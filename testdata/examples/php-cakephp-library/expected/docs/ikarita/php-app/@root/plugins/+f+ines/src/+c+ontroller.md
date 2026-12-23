@@ -22,7 +22,9 @@ None.
 
 ## Uses
 
-None.
+- [folder `src`](../../../src.md) · approximate · 1 relation of a part inside · [`plugins/Fines/src/Controller/FinesController.php:14`](../../../../../../../plugins/Fines/src/Controller/FinesController.php#L14)
+
+Indirect: 1 more part, through the parts above.
 
 ## Used by
 
@@ -30,21 +32,31 @@ None.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__plugins___Pf_Pines__src___Pc_Pontroller["folder Controller"]:::this
+  php_app___Aroot__src["folder src"]:::outside
+  php_app___Aroot__plugins___Pf_Pines__src___Pc_Pontroller -.-> php_app___Aroot__src
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```
 
 ## Inside
 
-This part has 1 part inside, 0 related parts outside and 0 relations.
+This part has 1 part inside, 1 related part outside and 1 relation.
 
 ```mermaid
 flowchart TB
+  php_app___Aroot__src["folder src"]:::outside
   subgraph php_app___Aroot__plugins___Pf_Pines__src___Pc_Pontroller ["folder Controller"]
     php_app___Aroot__plugins___Pf_Pines__src___Pc_Pontroller___Pf_Pines_Pc_Pontroller_T2ephp["PHP file FinesController.php"]
   end
+  php_app___Aroot__plugins___Pf_Pines__src___Pc_Pontroller___Pf_Pines_Pc_Pontroller_T2ephp -.-> php_app___Aroot__src
+  classDef outside stroke-dasharray:4 3
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 
 ### Row 1
 
-- [PHP file `plugins/Fines/src/Controller/FinesController.php`](+c+ontroller/+f+ines+c+ontroller~2ephp.md) · Shows the fines of a reader. · uses 0, used by 0
+- [PHP file `plugins/Fines/src/Controller/FinesController.php`](+c+ontroller/+f+ines+c+ontroller~2ephp.md) · Shows the fines of a reader. · uses 1, used by 0

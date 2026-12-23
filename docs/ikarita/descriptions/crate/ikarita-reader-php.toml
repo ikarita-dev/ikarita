@@ -7,6 +7,13 @@ at = 2026-12-24T00:39:09+09:00
 commit = "f1bf27a492110c599ed6bf427e1c420b7b2d0c4b"
 code = "sha256:0e0584f4a68c251a"
 
+["module:ikarita-reader-php::cake"]
+text = "Turns a word such as fetchTable('Orders') into the class that CakePHP finds for it."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T01:06:33+09:00
+commit = "9cd5cf93310881ef69c1ebd8edebf5e4ecf31591"
+code = "sha256:2aa7768d3f5059c2"
+
 ["module:ikarita-reader-php::child"]
 text = "Parses the PHP files in the parse child and refuses a file over a limit, so that one bad file never stops the map."
 by = "claude-code/claude-opus-5-6"
@@ -87,16 +94,23 @@ code = "sha256:16e48477c11b10d6"
 ["module:ikarita-reader-php::lines"]
 text = "Draws the lines between PHP files: class names, function calls, require lines and the packages of the repository."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T00:48:15+09:00
-commit = "c9f513f818614a3760b5bc8c7725e253091f7f63"
-code = "sha256:6669e0b3c5c35296"
+at = 2026-12-24T01:06:33+09:00
+commit = "9cd5cf93310881ef69c1ebd8edebf5e4ecf31591"
+code = "sha256:02a20b849455408e"
 
 ["module:ikarita-reader-php::parse"]
 text = "Gives what the map takes from one PHP file: its classes with their descriptions, the class names and functions that it uses, and its require lines."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T00:29:59+09:00
-commit = "92004a06055310e6f76255b33d4013d5595b4b4e"
-code = "sha256:8a9ae785e461eb04"
+at = 2026-12-24T01:06:23+09:00
+commit = "9cd5cf93310881ef69c1ebd8edebf5e4ecf31591"
+code = "sha256:7ca98d0320abf035"
+
+["module:ikarita-reader-php::parse::convention"]
+text = "Finds the words in PHP code that CakePHP resolves by its convention: tables, associations, components and behaviors."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T01:06:33+09:00
+commit = "9cd5cf93310881ef69c1ebd8edebf5e4ecf31591"
+code = "sha256:3ef082015ea80fe7"
 
 ["module:ikarita-reader-php::parse::doc"]
 text = "Decides if a PHPDoc block is a description, and gives its text: a block with only tags, a licence or the name of the class is none."
@@ -129,9 +143,9 @@ code = "sha256:0b340b73b76e5443"
 ["module:ikarita-reader-php::parse::walk"]
 text = "Walks the syntax tree of a PHP file and collects the names, calls, require lines and comments that become lines and descriptions on the map."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T00:30:03+09:00
-commit = "92004a06055310e6f76255b33d4013d5595b4b4e"
-code = "sha256:a0b4da455e7fe239"
+at = 2026-12-24T01:06:25+09:00
+commit = "9cd5cf93310881ef69c1ebd8edebf5e4ecf31591"
+code = "sha256:66ca498de65b426e"
 
 ["module:ikarita-reader-php::parse::walk::blocks"]
 text = "Finds the PHPDoc block that belongs to a class, or to a file with no class."

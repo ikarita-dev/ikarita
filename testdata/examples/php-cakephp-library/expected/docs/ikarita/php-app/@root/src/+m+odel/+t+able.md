@@ -22,33 +22,57 @@ None.
 
 ## Uses
 
-None.
+- [CakePHP plugins `plugins`](../../plugins.md) · approximate · 1 relation of a part inside · [`src/Model/Table/BooksTable.php:16`](../../../../../../src/Model/Table/BooksTable.php#L16)
 
 ## Used by
 
-None.
+- [CakePHP plugins `plugins`](../../plugins.md) · approximate · 1 relation of a part inside · [`plugins/Fines/src/Controller/FinesController.php:14`](../../../../../../plugins/Fines/src/Controller/FinesController.php#L14)
+- [CakePHP controllers `src/Controller`](../+c+ontroller.md) · approximate · 2 relations of parts inside · [`src/Controller/BooksController.php:14`](../../../../../../src/Controller/BooksController.php#L14)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__plugins["CakePHP plugins plugins"]:::outside
+  php_app___Aroot__src___Pc_Pontroller["CakePHP controllers Controller"]:::outside
+  php_app___Aroot__src___Pm_Podel___Pt_Pable["CakePHP tables Table"]:::this
+  php_app___Aroot__plugins -.-> php_app___Aroot__src___Pm_Podel___Pt_Pable
+  php_app___Aroot__src___Pc_Pontroller -.-> php_app___Aroot__src___Pm_Podel___Pt_Pable
+  php_app___Aroot__src___Pm_Podel___Pt_Pable -.-> php_app___Aroot__plugins
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```
 
 ## Inside
 
-This part has 3 parts inside, 0 related parts outside and 0 relations.
+This part has 3 parts inside, 2 related parts outside and 7 relations.
 
 ```mermaid
 flowchart TB
+  php_app___Aroot__plugins["CakePHP plugins plugins"]:::outside
+  php_app___Aroot__src___Pc_Pontroller["CakePHP controllers Controller"]:::outside
   subgraph php_app___Aroot__src___Pm_Podel___Pt_Pable ["CakePHP tables Table"]
     php_app___Aroot__src___Pm_Podel___Pt_Pable___Pa_Puthors_Pt_Pable_T2ephp["PHP file AuthorsTable.php"]
     php_app___Aroot__src___Pm_Podel___Pt_Pable___Pb_Pooks_Pt_Pable_T2ephp["PHP file BooksTable.php"]
     php_app___Aroot__src___Pm_Podel___Pt_Pable___Pl_Poans_Pt_Pable_T2ephp["PHP file LoansTable.php"]
   end
+  php_app___Aroot__src___Pm_Podel___Pt_Pable___Pb_Pooks_Pt_Pable_T2ephp -.-> php_app___Aroot__src___Pm_Podel___Pt_Pable___Pa_Puthors_Pt_Pable_T2ephp
+  php_app___Aroot__src___Pm_Podel___Pt_Pable___Pb_Pooks_Pt_Pable_T2ephp -.-> php_app___Aroot__src___Pm_Podel___Pt_Pable___Pl_Poans_Pt_Pable_T2ephp
+  php_app___Aroot__src___Pm_Podel___Pt_Pable___Pb_Pooks_Pt_Pable_T2ephp -.-> php_app___Aroot__plugins
+  php_app___Aroot__src___Pm_Podel___Pt_Pable___Pl_Poans_Pt_Pable_T2ephp -.-> php_app___Aroot__src___Pm_Podel___Pt_Pable___Pb_Pooks_Pt_Pable_T2ephp
+  php_app___Aroot__plugins -.-> php_app___Aroot__src___Pm_Podel___Pt_Pable___Pl_Poans_Pt_Pable_T2ephp
+  php_app___Aroot__src___Pc_Pontroller -.-> php_app___Aroot__src___Pm_Podel___Pt_Pable___Pb_Pooks_Pt_Pable_T2ephp
+  php_app___Aroot__src___Pc_Pontroller -.-> php_app___Aroot__src___Pm_Podel___Pt_Pable___Pl_Poans_Pt_Pable_T2ephp
+  classDef outside stroke-dasharray:4 3
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 
 ### Row 1
 
-- [PHP file `src/Model/Table/AuthorsTable.php`](+t+able/+a+uthors+t+able~2ephp.md) · No description yet. · uses 0, used by 0
-- [PHP file `src/Model/Table/BooksTable.php`](+t+able/+b+ooks+t+able~2ephp.md) · The books of the library, with their authors and their loans. · uses 0, used by 0
-- [PHP file `src/Model/Table/LoansTable.php`](+t+able/+l+oans+t+able~2ephp.md) · No description yet. · uses 0, used by 0
+- [PHP file `src/Model/Table/BooksTable.php`](+t+able/+b+ooks+t+able~2ephp.md) · The books of the library, with their authors and their loans. · uses 3, used by 2
+
+### Row 2
+
+- [PHP file `src/Model/Table/AuthorsTable.php`](+t+able/+a+uthors+t+able~2ephp.md) · No description yet. · uses 0, used by 1
+- [PHP file `src/Model/Table/LoansTable.php`](+t+able/+l+oans+t+able~2ephp.md) · No description yet. · uses 1, used by 3

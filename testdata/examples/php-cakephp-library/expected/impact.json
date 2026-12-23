@@ -19,13 +19,45 @@
       },
       {
         "part": "php-folder:plugins",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins",
+            "to": "php-folder:src",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:plugins",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:src",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:plugins",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins",
+            "to": "php-folder:src",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:plugins",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "static-folder:webroot",
@@ -39,13 +71,66 @@
     "selected": [
       {
         "part": "php-folder:plugins",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins/Fines",
+            "to": "php-folder:src",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:plugins/Fines",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:plugins/Fines",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins/Fines",
+            "to": "php-folder:src",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:plugins/Fines",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [
+          {
+            "part": "php-folder:plugins/Fines",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins/Fines",
+            "to": "php-folder:src",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:plugins/Fines",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   },
@@ -54,13 +139,66 @@
     "selected": [
       {
         "part": "php-folder:plugins/Fines",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins/Fines/src",
+            "to": "php-folder:src",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:plugins/Fines/src",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:plugins/Fines/src",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins/Fines/src",
+            "to": "php-folder:src",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:plugins/Fines/src",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [
+          {
+            "part": "php-folder:plugins/Fines/src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins/Fines/src",
+            "to": "php-folder:src",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:plugins/Fines/src",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   },
@@ -69,18 +207,99 @@
     "selected": [
       {
         "part": "php-folder:plugins/Fines/src",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins/Fines/src/Controller",
+            "to": "php-folder:src",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:plugins/Fines/src/Model",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:plugins/Fines/src/Controller",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:plugins/Fines/src/Model",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:src",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins/Fines/src/Controller",
+            "to": "php-folder:src",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:plugins/Fines/src/Model",
+            "mark": "uses-indirect"
+          }
+        ]
       },
       {
         "part": "php-folder:plugins/Fines/src/Model",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:plugins/Fines/src/Controller",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins/Fines/src/Controller",
+            "to": "php-folder:src",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:plugins/Fines/src/Model",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [
+          {
+            "part": "php-folder:plugins/Fines/src/Controller",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:plugins/Fines/src/Model",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins/Fines/src/Controller",
+            "to": "php-folder:src",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:plugins/Fines/src/Model",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   },
@@ -89,13 +308,51 @@
     "selected": [
       {
         "part": "php-file:plugins/Fines/src/Controller/FinesController.php",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
+            "to": "php-folder:src",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:plugins/Fines/src/Controller",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
+            "to": "php-folder:src",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [
+          {
+            "part": "php-file:plugins/Fines/src/Controller/FinesController.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
+            "to": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   },
@@ -104,13 +361,51 @@
     "selected": [
       {
         "part": "php-folder:plugins/Fines/src/Model",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:plugins/Fines/src/Model/Table",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:plugins/Fines/src/Model/Table",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:plugins/Fines/src/Model/Table",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [
+          {
+            "part": "php-folder:plugins/Fines/src/Model/Table",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:plugins/Fines/src/Model/Table",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   },
@@ -119,13 +414,51 @@
     "selected": [
       {
         "part": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:src",
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:plugins/Fines/src/Model/Table",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:src",
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [
+          {
+            "part": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:src",
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   },
@@ -138,19 +471,115 @@
         "lines": []
       },
       {
+        "part": "php-folder:plugins",
+        "boxes": [
+          {
+            "part": "php-folder:src/Controller",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:src/Model",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins",
+            "to": "php-folder:src/Model",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src/Controller",
+            "to": "php-folder:src/Model",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:src/Model",
+            "to": "php-folder:plugins",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
         "part": "php-folder:src",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:plugins",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins",
+            "to": "php-folder:src/Model",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/Model",
+            "to": "php-folder:plugins",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:src/Controller",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:plugins",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:src/Model",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins",
+            "to": "php-folder:src/Model",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:src/Controller",
+            "to": "php-folder:src/Model",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src/Model",
+            "to": "php-folder:plugins",
+            "mark": "uses-indirect"
+          }
+        ]
       },
       {
         "part": "php-folder:src/Model",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:plugins",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:src/Controller",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins",
+            "to": "php-folder:src/Model",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/Controller",
+            "to": "php-folder:src/Model",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/Model",
+            "to": "php-folder:plugins",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   },
@@ -164,13 +593,51 @@
       },
       {
         "part": "php-file:src/Controller/BooksController.php",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:src/Model",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-folder:src/Model",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:src/Controller",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:src/Model",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-folder:src/Model",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src/Model",
+        "boxes": [
+          {
+            "part": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-folder:src/Model",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   },
@@ -178,9 +645,94 @@
     "open": "php-folder:src/Model",
     "selected": [
       {
+        "part": "php-folder:plugins",
+        "boxes": [
+          {
+            "part": "php-folder:src/Controller",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:src/Model/Table",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins",
+            "to": "php-folder:src/Model/Table",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src/Controller",
+            "to": "php-folder:src/Model/Table",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:src/Model/Table",
+            "to": "php-folder:plugins",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src/Controller",
+        "boxes": [
+          {
+            "part": "php-folder:plugins",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:src/Model/Table",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins",
+            "to": "php-folder:src/Model/Table",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:src/Controller",
+            "to": "php-folder:src/Model/Table",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src/Model/Table",
+            "to": "php-folder:plugins",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
         "part": "php-folder:src/Model",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:plugins",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:src/Controller",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins",
+            "to": "php-folder:src/Model/Table",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/Controller",
+            "to": "php-folder:src/Model/Table",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/Model/Table",
+            "to": "php-folder:plugins",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:src/Model/Entity",
@@ -189,8 +741,33 @@
       },
       {
         "part": "php-folder:src/Model/Table",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:plugins",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:src/Controller",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins",
+            "to": "php-folder:src/Model/Table",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/Controller",
+            "to": "php-folder:src/Model/Table",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/Model/Table",
+            "to": "php-folder:plugins",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   },
@@ -214,23 +791,328 @@
     "selected": [
       {
         "part": "php-file:src/Model/Table/AuthorsTable.php",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:plugins",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:src/Controller",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:src/Model/Table/AuthorsTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-folder:plugins",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/LoansTable.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:plugins",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:src/Controller",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:src/Controller",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-indirect"
+          }
+        ]
       },
       {
         "part": "php-file:src/Model/Table/BooksTable.php",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-file:src/Model/Table/AuthorsTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:plugins",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:src/Controller",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:src/Model/Table/AuthorsTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-folder:plugins",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/LoansTable.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:plugins",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:src/Controller",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/Controller",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-indirect"
+          }
+        ]
       },
       {
         "part": "php-file:src/Model/Table/LoansTable.php",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-file:src/Model/Table/AuthorsTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:plugins",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:src/Controller",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:src/Model/Table/AuthorsTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-folder:plugins",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/LoansTable.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:plugins",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/Controller",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:src/Controller",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:plugins",
+        "boxes": [
+          {
+            "part": "php-file:src/Model/Table/AuthorsTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:src/Controller",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:src/Model/Table/AuthorsTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-folder:plugins",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/LoansTable.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:plugins",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src/Controller",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:src/Controller",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src/Controller",
+        "boxes": [
+          {
+            "part": "php-file:src/Model/Table/AuthorsTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:plugins",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:src/Model/Table/AuthorsTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-folder:plugins",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/LoansTable.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:plugins",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:src/Controller",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src/Controller",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:src/Model/Table",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:plugins",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:src/Controller",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-folder:plugins",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:plugins",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/Controller",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/Controller",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   }

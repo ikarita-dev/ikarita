@@ -1,4 +1,4 @@
-use super::{PhpFile, PhpParser, Start};
+use super::{Named, PhpFile, PhpParser, Start};
 
 fn parse(source: &str) -> PhpFile {
     PhpParser::new().expect("a parser").code(source)
@@ -274,4 +274,40 @@ fn a_file_with_too_many_references_is_over_the_limit() {
     let file = parse(&source);
     assert!(file.over);
     assert_eq!(file.classes.len(), super::REFERENCES);
+}
+
+#[test]
+fn the_words_of_cakephp() {
+    let source = "<?php
+class A {
+  function b($x) {
+    $this->fetchTable('Orders'); $this->fetchTable($x);
+    TableRegistry::getTableLocator()->get('Shop.Lines');
+    \\Cake\\ORM\\TableRegistry::get('Old'); $request->get('page');
+    $this->hasMany('Late', ['foreignKey' => 'x', 'className' => 'Loans']);
+    $this->hasOne('Typed', ['className' => T::class]);
+    $this->loadComponent('Cart'); $this->addBehavior('Timestamp');
+    return $this->Orders->find() . $this->name;
+  }
+}
+";
+    let found: Vec<(Named, String, String, u32)> = parse(source)
+        .conventions
+        .into_iter()
+        .map(|c| (c.named, c.word, c.written, c.line))
+        .collect();
+    let row =
+        |named, word: &str, written: &str, line| (named, word.to_owned(), written.to_owned(), line);
+    assert_eq!(
+        found,
+        [
+            row(Named::Table, "Orders", "fetchTable Orders", 4),
+            row(Named::Table, "Shop.Lines", "table Shop.Lines", 5),
+            row(Named::Table, "Old", "table Old", 6),
+            row(Named::Table, "Loans", "hasMany Late", 7),
+            row(Named::Component, "Cart", "loadComponent Cart", 9),
+            row(Named::Behavior, "Timestamp", "addBehavior Timestamp", 9),
+            row(Named::Property, "Orders", "table Orders", 10),
+        ]
+    );
 }

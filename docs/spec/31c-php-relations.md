@@ -104,7 +104,8 @@ have this line. Another reference to that class keeps its line.
 
 A CakePHP controller reaches its table with a word and no class name:
 without this rule, release A draws no line from a controller to a table.
-In one public CakePHP app, 483 of 2 023 kept files make 713 such calls.
+In one public CakePHP app, this rule gives 809 such names, and 503
+lines between files that no class name gives.
 
 | Form | File |
 | --- | --- |
@@ -112,9 +113,13 @@ In one public CakePHP app, 483 of 2 023 kept files make 713 such calls.
 | `$this->Orders` in `OrdersController` | the same: the default table of a controller has its name |
 | `belongsTo('Customers')`, `hasOne`, `hasMany`, `belongsToMany` in a table class; the key `className` wins | the table of that name |
 | `loadComponent('Cart')` | `Controller/Component/CartComponent.php` |
+| `loadModel('Orders')` (before CakePHP 5) | as `fetchTable` |
+| `addBehavior('Priced')` | `Model/Behavior/PricedBehavior.php` |
 
 `'Shop.Orders'` and `'Acme/Shop.Orders'` name a plugin: the namespace
-`Shop\` or `Acme\Shop\`. The name must be a fixed text. The relation has
+`Shop\` or `Acme\Shop\`. A word with no plugin is in `src/`, also when a plugin says it: this is
+the rule of CakePHP. The default table of a controller is in the namespace
+of the controller. The name must be a fixed text. The relation has
 the fact `constant` (dashed), and its item of `found` is the call as
 written (`fetchTable Orders`): a name with a space already shows without
 the word `constant` (D444, D567).

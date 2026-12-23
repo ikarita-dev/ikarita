@@ -1,12 +1,14 @@
 use serde::{Deserialize, Serialize};
 use tree_sitter::{Node, Parser, Tree};
 
+mod convention;
 mod doc;
 mod errors;
 mod names;
 mod path;
 mod walk;
 
+pub(crate) use convention::{Convention, Named};
 pub(crate) use doc::Doc;
 pub(crate) use errors::has_error;
 pub(crate) use path::Start;
@@ -67,6 +69,8 @@ pub(crate) struct PhpFile {
     pub functions: Vec<String>,
     pub calls: Vec<Call>,
     pub requires: Vec<Require>,
+    /// The words that CakePHP resolves by its convention (31c, D567).
+    pub conventions: Vec<Convention>,
     /// The first line of a `require` whose path is not a fixed text.
     pub dynamic: Option<u32>,
     /// The first PHPDoc block of the file before any code (31b, step 3).

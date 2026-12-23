@@ -108,6 +108,13 @@ one release.
 - **Known points of the map from the Ruby tests:** dense model folders,
   a long list of entry points on the card of a Rails app, no phone layout
   of the map.
+- **Dense pictures of a large folder**, in each language. The PHP tests
+  show it best: in a public Laravel app, `app/Models` has 109 files and
+  1 061 lines, and `app/` has 19 folders and 97 lines. The lines are right,
+  but the picture is hard to read. Two ideas: in the impact view, draw only
+  the parts that relate to the chosen part; in the structure view, fold what
+  has no line to the rest, or start from the list for a large folder. This
+  is work on the view, not on a reader.
 - **D331** (the zoom stays when the card opens): the owner asked for an
   explanation; it is still owed.
 - **`cargo package` warns** "ignoring test … not included in the

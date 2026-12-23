@@ -29,7 +29,7 @@ None.
 ## Used by
 
 - [module `ikarita-reader-php::facts`](facts.md) · approximate · `use` line · [`crates/reader-php/src/facts.rs:8`](../../../../crates/reader-php/src/facts.rs#L8)
-- [module `ikarita-reader-php::lines`](lines.md) · approximate · `use` line · [`crates/reader-php/src/lines.rs:9`](../../../../crates/reader-php/src/lines.rs#L9)
+- [module `ikarita-reader-php::lines`](lines.md) · approximate · `use` line · [`crates/reader-php/src/lines.rs:10`](../../../../crates/reader-php/src/lines.rs#L10)
 - [module `ikarita-reader-php::parts`](parts.md) · approximate · `use` line · [`crates/reader-php/src/parts.rs:13`](../../../../crates/reader-php/src/parts.rs#L13)
 
 ## Neighbours

@@ -26,8 +26,15 @@ None.
 
 ## Used by
 
-None.
+- [folder `src`](../../../../../src.md) · approximate · 1 relation of a part inside · [`src/Model/Table/BooksTable.php:16`](../../../../../../../../../src/Model/Table/BooksTable.php#L16)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__plugins___Pf_Pines__src___Pm_Podel___Pt_Pable___Pf_Pines_Pt_Pable_T2ephp["PHP file FinesTable.php"]:::this
+  php_app___Aroot__src["folder src"]:::outside
+  php_app___Aroot__src -.-> php_app___Aroot__plugins___Pf_Pines__src___Pm_Podel___Pt_Pable___Pf_Pines_Pt_Pable_T2ephp
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

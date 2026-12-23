@@ -34,6 +34,7 @@ Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
+- [module `ikarita-reader-php::cake`](cake.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/cake.rs:1`](../../../../crates/reader-php/src/cake.rs#L1)
 - [module `ikarita-reader-php::frameworks`](frameworks.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/frameworks.rs:1`](../../../../crates/reader-php/src/frameworks.rs#L1)
 - [module `ikarita-reader-php::keep`](keep.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/keep.rs:5`](../../../../crates/reader-php/src/keep.rs#L5)
 - [module `ikarita-reader-php::lines`](lines.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/lines.rs:5`](../../../../crates/reader-php/src/lines.rs#L5)
