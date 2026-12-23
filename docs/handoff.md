@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-23"
 description: "The state of the work on ikarita: the published version, the release that is prepared, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T17:17:46+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T18:48:05+09:00" }
 ---
 
 # Handoff — the state of 2026-12-23
@@ -14,18 +14,16 @@ and the newest entries of the [log](/log.md).
 
 ## 1. State
 
-- **Published:** `0.1.0-alpha.16` (2026-12-21), tag `v0.1.0-alpha.16` on
-  `bbfb8be6`. Thirteen crates on crates.io, the GitHub Release with the
+- **Published:** `0.1.0-alpha.17` (2026-12-23), tag `v0.1.0-alpha.17` on
+  `20aa701d`. Thirteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
-- **Prepared, not published:** `0.1.0-alpha.17` (section 2).
 - **Ruby is complete:** releases A, B and C (specs `27a` to `27e`) are in
   `0.1.0-alpha.13`, `0.1.0-alpha.14` and `0.1.0-alpha.15`. Issue #8 is
   closed.
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `release/0.1.0-alpha.17` (section 2),
-  `feat/folders-a` and `docs/description-file-spec` (section 3), and the
+- **Branches with work on them:** `feat/folders-a` and `docs/description-file-spec` (section 3), and the
   branches of the audit (below).
 - **The audit of December** runs on its own branches. Its reports are on
   `audit/2026-12-reports`. Its repairs are on `fix/fleet-size-check`
@@ -40,8 +38,8 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The release `0.1.0-alpha.17`
 
-It is prepared on the branch `release/0.1.0-alpha.17`; nothing is
-published. It carries the smooth start
+It is published (2026-12-23, run 51293281077): the site, the thirteen
+crates and the GitHub Release. It carries the smooth start
 ([30a](/spec/30a-smooth-start.md), D530 to D540): a person or an agent
 goes from nothing to a map with no Rust toolchain.
 
@@ -55,7 +53,7 @@ goes from nothing to a map with no Rust toolchain.
 The binaries are for macOS and Linux, on arm64 and x86-64. There is no
 Windows and no Homebrew yet.
 
-The owner approves the merge and the tag. The release follows
+The record of the release is in
 [ticket 21](/build/tickets/21-release.md); no new crate.
 
 ## 3. In build: each piece that makes the app
@@ -64,7 +62,7 @@ The owner's rule (2026-12-20): **the map shows each piece that makes the
 running app, not only its code.** It leaves out what does not run in the
 app and what a person does not need to understand it.
 
-- **The folders (spec 28) are in build** on the branch `feat/folders-a`:
+- **The folders (spec 28) are built, not merged,** on the branch `feat/folders-a`:
   one box for a folder of content that the code reads, and one box for
   the static folder that a website serves. The specs `28a` and `28b` are
   on that branch.

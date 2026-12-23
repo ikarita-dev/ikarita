@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T17:17:46+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T18:48:05+09:00" }
 ---
 
 ## Question
@@ -333,8 +333,15 @@ socket of the inspector); the second run of the job passed.
 
 The release `0.1.0-alpha.17` (the smooth start, `30a`, D530 to D540: the
 install script, `cargo binstall`, `/llms.txt`, the prompt for an agent
-and the section "Show the map to the person" of the skill) is prepared,
-and nothing is published. The branch starts from the merge of
+and the section "Show the map to the person" of the skill) was followed
+on 2026-12-23 (run 51293281077), with the tag on 20aa701d (run
+51288831082 of `ci`); each job passed. The lead pushed the tag and
+approved the environment `release` two times, because the owner asked for
+it for this release only. After step 9 the public install script
+installed `0.1.0-alpha.17` on macOS arm64, in a temporary folder;
+`cargo binstall` was not run after the release. In the run 51283435547
+of `ci` on `development`, the job `install (macos-15)` got no runner of
+GitHub; the second run of the job passed. The branch starts from the merge of
 `feat/smooth-start` into `development`. It adds no crate: the list of
 `.github/release/publish-new-crates.sh` is empty (its dry run says
 "nothing to publish"), and the thirteen crates are the thirteen of
