@@ -28,14 +28,19 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-php::parse::walk`](walk.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parse/walk.rs:9`](../../../../../crates/reader-php/src/parse/walk.rs#L9)
+- [module `ikarita-reader-php::parse::eval`](eval.md) · approximate · 1 relation of a part inside · [`crates/reader-php/src/parse/eval/texts.rs:3`](../../../../../crates/reader-php/src/parse/eval/texts.rs#L3)
+- [module `ikarita-reader-php::parse::walk`](walk.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parse/walk.rs:11`](../../../../../crates/reader-php/src/parse/walk.rs#L11)
+
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  crate__ikarita_reader_php__parse__eval["module eval"]
   crate__ikarita_reader_php__parse__path["module path"]:::this
   crate__ikarita_reader_php__parse__walk["module walk"]
+  crate__ikarita_reader_php__parse__eval -.-> crate__ikarita_reader_php__parse__path
   crate__ikarita_reader_php__parse__walk -.-> crate__ikarita_reader_php__parse__path
   classDef this stroke-width:3px
 ```

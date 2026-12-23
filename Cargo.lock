@@ -640,6 +640,9 @@ dependencies = [
 [[package]]
 name = "ikarita-jsonc"
 version = "0.1.0-alpha.20"
+dependencies = [
+ "serde",
+]
 
 [[package]]
 name = "ikarita-model"
@@ -701,6 +704,7 @@ dependencies = [
 name = "ikarita-reader-ruby"
 version = "0.1.0-alpha.20"
 dependencies = [
+ "ikarita-jsonc",
  "ikarita-model",
  "serde",
  "serde_json",

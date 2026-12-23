@@ -1,0 +1,15 @@
+{
+    "name": "acme/garden",
+    "description": "The beds and the harvests of a shared garden.",
+    "type": "project",
+    "require": {
+        "php": ">=8.2",
+        "cakephp/cakephp": "^5.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/",
+            "Seeds\\": "plugins/Seeds/src/"
+        }
+    }
+}

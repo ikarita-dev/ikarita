@@ -2,7 +2,7 @@ use std::collections::HashMap;
 use std::io::Read as _;
 use std::path::PathBuf;
 
-use super::{CODE_LIMIT, CodeParser, CodeRead, CodeServer, Failure, Request};
+use super::{CODE_LIMIT, CodeParser, CodeRead, CodeServer, Failure, ReadOf, Request};
 use crate::parse::{ParseChannel, ParseServer as _, ParseStop, time_limit};
 use crate::parse_bound::ParseBound;
 use crate::runner::ReaderError;
@@ -14,7 +14,8 @@ pub struct CodeFiles<P: CodeParser> {
     here: CodeServer<P>,
     /// The texts of the files of a unit test, in place of the disk.
     memory: Option<HashMap<String, Vec<u8>>>,
-    done: HashMap<String, CodeRead<P::File>>,
+    done: HashMap<String, ReadOf<P>>,
+    scripts: HashMap<String, ReadOf<P>>,
     /// The most files and bytes of one request.
     pub bound: ParseBound,
 }
@@ -29,6 +30,7 @@ impl<P: CodeParser> CodeFiles<P> {
             here: CodeServer::new(root),
             memory: None,
             done: HashMap::new(),
+            scripts: HashMap::new(),
             bound: ParseBound::DEFAULT,
         }
     }
@@ -78,22 +80,47 @@ impl<P: CodeParser> CodeFiles<P> {
         &mut self,
         paths: impl IntoIterator<Item = &'p String>,
     ) -> Result<(), ReaderError> {
+        self.read(paths, false)
+    }
+
+    /// The calls of a file of calls; `None` when a limit refuses the file.
+    ///
+    /// # Errors
+    ///
+    /// As `read_all`.
+    pub fn script(&mut self, path: &String) -> Result<Option<&P::Script>, ReaderError> {
+        self.read([path], true)?;
+        Ok(match self.scripts.get(path) {
+            Some(CodeRead::Script(script)) => Some(script),
+            _ => None,
+        })
+    }
+
+    fn done(&self, scripts: bool) -> &HashMap<String, ReadOf<P>> {
+        if scripts { &self.scripts } else { &self.done }
+    }
+
+    fn read<'p>(
+        &mut self,
+        paths: impl IntoIterator<Item = &'p String>,
+        scripts: bool,
+    ) -> Result<(), ReaderError> {
         let mut todo: Vec<String> = paths
             .into_iter()
-            .filter(|path| !self.done.contains_key(*path))
+            .filter(|path| !self.done(scripts).contains_key(*path))
             .cloned()
             .collect();
         todo.dedup();
         let sizes: Vec<u64> = todo.iter().map(|path| self.size(path)).collect();
         for range in self.bound.split(&sizes) {
-            self.parse(&todo[range])?;
+            self.parse(&todo[range], scripts)?;
         }
         Ok(())
     }
 
     /// The reply of a code file that is already parsed.
     #[must_use]
-    pub fn reply(&self, path: &str) -> Option<&CodeRead<P::File>> {
+    pub fn reply(&self, path: &str) -> Option<&ReadOf<P>> {
         self.done.get(path)
     }
 
@@ -118,13 +145,13 @@ impl<P: CodeParser> CodeFiles<P> {
 
     /// Parses the files of one request. When the child stops, each file
     /// goes again alone: a file that stops a child alone is refused (D163).
-    fn parse(&mut self, files: &[String]) -> Result<(), ReaderError> {
-        let reads = match self.ask(files)? {
+    fn parse(&mut self, files: &[String], scripts: bool) -> Result<(), ReaderError> {
+        let reads = match self.ask(files, scripts)? {
             Some(reads) => reads,
             None if files.len() == 1 => vec![CodeRead::Refused],
             None => {
                 for file in files {
-                    self.parse(std::slice::from_ref(file))?;
+                    self.parse(std::slice::from_ref(file), scripts)?;
                 }
                 return Ok(());
             }
@@ -135,22 +162,32 @@ impl<P: CodeParser> CodeFiles<P> {
                 P::LANGUAGE
             )));
         }
-        self.done.extend(files.iter().cloned().zip(reads));
+        let done = if scripts {
+            &mut self.scripts
+        } else {
+            &mut self.done
+        };
+        done.extend(files.iter().cloned().zip(reads));
         Ok(())
     }
 
     /// One request; `None` when its child stopped.
-    fn ask(&mut self, files: &[String]) -> Result<Option<Vec<CodeRead<P::File>>>, ReaderError> {
+    fn ask(
+        &mut self,
+        files: &[String],
+        scripts: bool,
+    ) -> Result<Option<Vec<ReadOf<P>>>, ReaderError> {
         if let Some(memory) = &self.memory {
             let mut reads = Vec::with_capacity(files.len());
             for path in files {
                 let bytes = memory.get(path).cloned().unwrap_or_default();
-                reads.push(self.here.content(&bytes).0?);
+                reads.push(self.here.content(&bytes, scripts).0?);
             }
             return Ok(Some(reads));
         }
         let request = serde_json::to_vec(&Request {
             files: files.to_vec(),
+            scripts,
         })
         .map_err(internal)?;
         let reply = match &mut self.channel {
@@ -163,8 +200,8 @@ impl<P: CodeParser> CodeFiles<P> {
                 }
             },
         };
-        let reply: Result<Vec<CodeRead<P::File>>, Failure> = serde_json::from_slice(&reply)
-            .map_err(|error| {
+        let reply: Result<Vec<ReadOf<P>>, Failure> =
+            serde_json::from_slice(&reply).map_err(|error| {
                 internal(format!(
                     "the parse child of the {} reader gave a reply that is not valid: {error}",
                     P::LANGUAGE

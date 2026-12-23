@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Holds the code files of one run of a reader, each parsed one time, and sends many files in each request. A file that stops the child costs only itself.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 09b3bdb.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 09b3bdb. The code changed after this text.
 
 ## Entry points and pages
 

@@ -67,7 +67,7 @@ pub(crate) fn of_file(path: &str, read: Option<&CodeRead<PyFile>>) -> Vec<NotLoo
         .into_iter()
         .flatten()
         .collect(),
-        None => Vec::new(),
+        Some(CodeRead::Script(_)) | None => Vec::new(),
     }
 }
 

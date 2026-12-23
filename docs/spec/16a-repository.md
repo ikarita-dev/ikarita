@@ -63,10 +63,10 @@ responsibility (D152):
 | `ikarita-model` | `crates/model` | The one definition of the name; the map data and its JSON form (`02a`–`02d`); the types of the reader boundary: `Reader`, `Tree`, `Facts`, `ReaderError`, `CommandRunner` (`03a`) | none |
 | `ikarita-reader-rust` | `crates/reader-rust` | The Rust reader and its six patterns (`04a`–`04d`) | model |
 | `ikarita-reader-go` | `crates/reader-go` | The Go reader and its three patterns (`05a`–`05c`) | model |
-| `ikarita-jsonc` | `crates/jsonc` | The parser of JSON and JSONC with the line of each key, and its tree of values (`06a`, "The parse"); a second user: the TypeScript and JavaScript reader (`19a`) | none |
+| `ikarita-jsonc` | `crates/jsonc` | The parser of JSON and JSONC with the line of each key, and its tree of values (`06a`, "The parse"); a second user: the TypeScript and JavaScript reader (`19a`); from the PHP reader (31e, D586) also the YAML subset and the plural rules | none |
 | `ikarita-reader-wrangler` | `crates/reader-wrangler` | The Wrangler reader (`06a`, `06b`) | model, jsonc |
 | `ikarita-reader-js` | `crates/reader-js` | The TypeScript and JavaScript reader (`19a`–`19d`) | model, jsonc |
-| `ikarita-reader-ruby` | `crates/reader-ruby` | The Ruby reader (`27a`–`27d`) | model |
+| `ikarita-reader-ruby` | `crates/reader-ruby` | The Ruby reader (`27a`–`27d`) | model, jsonc |
 | `ikarita-reader-php` | `crates/reader-php` | The PHP reader (`31a`–`31d`) | model, jsonc |
 | `ikarita-reader-python` | `crates/reader-python` | The Python reader (`32a`–`32e`) | model |
 | `ikarita-core` | `crates/core` | From the facts to the map data, the join, the levels, the change and the impact (`07a`–`07f`); the reference walk of `07d`, only for the tests; the places (`08a`, `08b`); the bytes of each page of the committed map (`09a`–`09c`). It reads the files of a tree. It writes no file and runs no program. It has no `serde`: the JSON of the change data is made in `ikarita`, and the JSON of `expected/impact.json` in the test harness. | model |

@@ -33,7 +33,7 @@ Indirect: 6 more parts, through the parts above.
 
 - [module `ikarita-reader-php::parts`](parts.md) · approximate · `use` line · [`crates/reader-php/src/parts.rs:11`](../../../../crates/reader-php/src/parts.rs#L11)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 

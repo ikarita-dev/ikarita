@@ -1,0 +1,337 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "php-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-app:.",
+    "selected": [
+      {
+        "part": "php-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:plugins",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:plugins",
+    "selected": [
+      {
+        "part": "php-folder:plugins",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:plugins/Seeds",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:plugins/Seeds",
+    "selected": [
+      {
+        "part": "php-folder:plugins/Seeds",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:plugins/Seeds/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:plugins/Seeds/src",
+    "selected": [
+      {
+        "part": "php-file:plugins/Seeds/src/SeedsPlugin.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:plugins/Seeds/src",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:plugins/Seeds/src/Command",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:plugins/Seeds/src/Controller",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:plugins/Seeds/src/Command",
+    "selected": [
+      {
+        "part": "php-file:plugins/Seeds/src/Command/SortCommand.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:plugins/Seeds/src/Command",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:plugins/Seeds/src/Controller",
+    "selected": [
+      {
+        "part": "php-file:plugins/Seeds/src/Controller/PacketsController.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:plugins/Seeds/src/Controller",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src",
+    "selected": [
+      {
+        "part": "php-file:src/Application.php",
+        "boxes": [
+          {
+            "part": "php-folder:src/Command",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Application.php",
+            "to": "php-folder:src/Command",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src/Command",
+        "boxes": [
+          {
+            "part": "php-file:src/Application.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Application.php",
+            "to": "php-folder:src/Command",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src/Controller",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src/Mailer",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src/Command",
+    "selected": [
+      {
+        "part": "php-file:src/Application.php",
+        "boxes": [
+          {
+            "part": "php-file:src/Command/WaterCommand.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Application.php",
+            "to": "php-file:src/Command/WaterCommand.php",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Command/CountHarvestsCommand.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:src/Command/SeasonCommand.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:src/Command/SecretCommand.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:src/Command/WaterCommand.php",
+        "boxes": [
+          {
+            "part": "php-file:src/Application.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Application.php",
+            "to": "php-file:src/Command/WaterCommand.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src/Command",
+        "boxes": [
+          {
+            "part": "php-file:src/Application.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Application.php",
+            "to": "php-file:src/Command/WaterCommand.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src/Controller",
+    "selected": [
+      {
+        "part": "php-file:src/Controller/AppController.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:src/Controller/GardenBedsController.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:src/Controller/PagesController.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src/Controller",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src/Controller/Admin",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src/Controller/Api",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src/Controller/Admin",
+    "selected": [
+      {
+        "part": "php-file:src/Controller/Admin/DashboardController.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src/Controller/Admin",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src/Controller/Admin/Logs",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src/Controller/Admin/Logs",
+    "selected": [
+      {
+        "part": "php-file:src/Controller/Admin/Logs/EntriesController.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src/Controller/Admin/Logs",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src/Controller/Api",
+    "selected": [
+      {
+        "part": "php-file:src/Controller/Api/HarvestsController.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src/Controller/Api",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src/Mailer",
+    "selected": [
+      {
+        "part": "php-file:src/Mailer/BedMailer.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src/Mailer",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

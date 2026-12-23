@@ -198,8 +198,27 @@
       },
       "facts": [],
       "tags": [],
-      "entryPoints": [],
-      "pages": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "POST /tickets/{id}/close",
+          "pattern": "symfony-route",
+          "place": {
+            "path": "api/src/Controller/TicketController.php",
+            "line": 22
+          }
+        }
+      ],
+      "pages": [
+        {
+          "label": "ticket/show.html.twig",
+          "pattern": "symfony-template",
+          "place": {
+            "path": "api/templates/ticket/show.html.twig",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "api/src/Controller/TicketController.php",
         "line": null
@@ -755,11 +774,7 @@
   ],
   "notLookedFor": [
     {
-      "text": "PHP code in configuration files, route files and templates",
-      "place": null
-    },
-    {
-      "text": "PHP routes, views and commands",
+      "text": "PHP code in configuration files",
       "place": null
     },
     {
@@ -812,6 +827,10 @@
     },
     {
       "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the content of Blade, Twig and PHP templates",
       "place": null
     },
     {

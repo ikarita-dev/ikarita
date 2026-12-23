@@ -12,6 +12,7 @@ struct FirstLine;
 
 impl CodeParser for FirstLine {
     type File = String;
+    type Script = usize;
 
     const LANGUAGE: &'static str = "test";
 
@@ -22,13 +23,17 @@ impl CodeParser for FirstLine {
     fn code(&mut self, source: &str) -> String {
         source.lines().next().unwrap_or_default().to_owned()
     }
+
+    fn script(&mut self, source: &str) -> usize {
+        source.lines().count()
+    }
 }
 
-type Read = CodeRead<String>;
+type Read = CodeRead<String, usize>;
 
 fn content(bytes: &[u8]) -> Read {
     CodeServer::<FirstLine>::new(".".into())
-        .content(bytes)
+        .content(bytes, false)
         .0
         .expect("a reply")
 }
@@ -57,7 +62,7 @@ fn a_bad_request_or_a_missing_file_gives_an_error() {
         serde_json::from_slice(&server.serve(request).reply).expect("a reply")
     };
     assert!(matches!(
-        reply(br#"{"files":["a.txt"]}"#),
+        reply(br#"{"files":["a.txt"],"scripts":false}"#),
         Err(Failure::ReadFailed { .. })
     ));
     assert!(matches!(reply(b"not json"), Err(Failure::Internal { .. })));
@@ -139,4 +144,14 @@ fn a_file_that_cannot_be_read_stops_the_reader() {
     let mut files = CodeFiles::<FirstLine>::new(repo(), None);
     let error = files.read_all(&["src/None.rs".to_owned()]);
     assert!(matches!(error, Err(ReaderError::ReadFailed { path, .. }) if path == "src/None.rs"));
+}
+
+#[test]
+fn the_calls_of_a_file_are_a_request_of_their_own() {
+    let mut files = CodeFiles::<FirstLine>::in_memory(&[("a", "x\ny\n")]);
+    let path = "a".to_owned();
+    assert_eq!(files.script(&path).expect("the calls"), Some(&2));
+    assert_eq!(files.code("a"), None);
+    files.read_all([&path]).expect("the facts");
+    assert_eq!(files.code("a").map(String::as_str), Some("x"));
 }

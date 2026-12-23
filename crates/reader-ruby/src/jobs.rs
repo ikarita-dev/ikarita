@@ -6,6 +6,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
+use ikarita_jsonc::yaml::{self, Entry, Value};
 use ikarita_model::{
     Fact, FactKind, FactName, Folder, NotLookedFor, PartFact, PartKind, Place, Qualifier,
     ReaderError, StableName, UsesFact, UsesTarget,
@@ -19,7 +20,6 @@ use crate::parts::name;
 use crate::paths::in_folder;
 use crate::run::Run;
 use crate::word::{is_rails, names};
-use crate::yaml::{self, Entry, Value};
 
 /// The keys of a task of Solid Queue.
 const SOLID_QUEUE: [&str; 3] = ["class", "command", "schedule"];

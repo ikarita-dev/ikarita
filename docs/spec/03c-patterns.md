@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the patterns"
 description: "Specifies what a pattern is, what it receives and gives back, when a reader runs it, the identifiers of the patterns of v0, and how a contributor adds a pattern."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T21:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T08:02:54+09:00" }
 ---
 
 This file specifies the boundary of a pattern: what a pattern receives,
@@ -110,6 +110,17 @@ is one App; they share the example `ruby-rails-routes`:
 | `rails-route` | `ruby` | `rest` | `Rails app`, `Rails engine` (`config/routes.rb`) |
 | `rails-mount` | `ruby` | `rest` | `Rails app` (a `mount` of an engine or a Rack app) |
 | `rails-view` | `ruby` | `page` | `Rails app`, `Rails engine` (`app/views/`) |
+
+From PHP release B ([31e](/spec/31e-php-routes-views.md), D576 to D579)
+the reader `php` has patterns for its three frameworks. Their unit is one
+App; they share the examples `php-laravel-routes`, `php-symfony-routes`
+and `php-cakephp-routes`:
+
+| Identifier | Reader | Gives | App |
+| --- | --- | --- | --- |
+| `laravel-route`, `symfony-route`, `cakephp-route` | `php` | `rest` | an app of that framework, and a package for it |
+| `laravel-view`, `inertia-page`, `symfony-template`, `cakephp-template` | `php` | `page` | the same |
+| `laravel-command`, `symfony-command`, `cakephp-command` | `php` | `cli` | the same |
 
 UTCP has no pattern in v0, and the map says so (D106). The reader files
 give the exact rules of each pattern:

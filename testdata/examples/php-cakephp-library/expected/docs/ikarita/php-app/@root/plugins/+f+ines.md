@@ -18,7 +18,7 @@ No description yet.
 
 ## Entry points and pages
 
-None.
+- Page `Fines/index.php` · [PHP file `plugins/Fines/src/Controller/FinesController.php`](+f+ines/src/+c+ontroller/+f+ines+c+ontroller~2ephp.md) · [`plugins/Fines/templates/Fines/index.php`](../../../../../plugins/Fines/templates/Fines/index.php)
 
 ## Uses
 

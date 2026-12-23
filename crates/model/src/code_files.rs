@@ -24,6 +24,10 @@ pub trait CodeParser: Sized + Send {
     /// The facts of one code file.
     type File: Clone + std::fmt::Debug + PartialEq + Serialize + DeserializeOwned;
 
+    /// The calls of a file that the reader reads as a list of calls, for
+    /// example a file of routes (31e); `()` for a language with none.
+    type Script: Clone + std::fmt::Debug + PartialEq + Serialize + DeserializeOwned;
+
     /// The name of the language in a message.
     const LANGUAGE: &'static str;
 
@@ -36,23 +40,30 @@ pub trait CodeParser: Sized + Send {
 
     /// The facts of a code file within the limits.
     fn code(&mut self, source: &str) -> Self::File;
+
+    /// The calls of a file within the limits.
+    fn script(&mut self, source: &str) -> Self::Script;
 }
 
 /// One request to the parse child (03e): the paths of its files, in order.
 #[derive(Debug, Serialize, Deserialize)]
 struct Request {
     files: Vec<String>,
+    /// True for the calls of the files in place of their facts.
+    scripts: bool,
 }
 
 /// What the parse gives for one file.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub enum CodeRead<F> {
+pub enum CodeRead<F, S = ()> {
     /// A limit refuses the file, or it is not UTF-8: no fact from its
     /// content.
     Refused,
     /// The facts of a code file; `generated` when one of its first 5 lines
     /// says that a tool wrote it (27b).
     Code { generated: bool, file: Box<F> },
+    /// The calls of a file of calls.
+    Script(Box<S>),
 }
 
 /// Why a request has no reply: the error of the reader.
@@ -72,7 +83,10 @@ impl From<Failure> for ReaderError {
 }
 
 /// The facts of the files of one request, in their order.
-type Reply<F> = Result<Vec<CodeRead<F>>, Failure>;
+type Reply<P> = Result<Vec<ReadOf<P>>, Failure>;
+
+/// What the parse of a language gives for one file.
+pub type ReadOf<P> = CodeRead<<P as CodeParser>::File, <P as CodeParser>::Script>;
 
 /// The side of the reader in its parse child.
 pub struct CodeServer<P> {
@@ -89,7 +103,7 @@ impl<P: CodeParser> CodeServer<P> {
 
     /// The facts of the files of one request, in order, and their tokens;
     /// the first file that cannot be read ends the request.
-    fn files(&mut self, files: &[String]) -> (Reply<P::File>, usize) {
+    fn files(&mut self, files: &[String], scripts: bool) -> (Reply<P>, usize) {
         let mut reads = Vec::with_capacity(files.len());
         let mut work = 0_usize;
         for path in files {
@@ -103,7 +117,7 @@ impl<P: CodeParser> CodeServer<P> {
                 };
                 return (Err(failure), work);
             }
-            let (read, tokens) = self.content(&bytes);
+            let (read, tokens) = self.content(&bytes, scripts);
             work = work.saturating_add(tokens);
             match read {
                 Ok(read) => reads.push(read),
@@ -114,7 +128,7 @@ impl<P: CodeParser> CodeServer<P> {
     }
 
     /// The facts of the bytes of one file, and its tokens.
-    fn content(&mut self, bytes: &[u8]) -> (Result<CodeRead<P::File>, Failure>, usize) {
+    fn content(&mut self, bytes: &[u8], scripts: bool) -> (Result<ReadOf<P>, Failure>, usize) {
         if bytes.len() as u64 > CODE_LIMIT {
             return (Ok(CodeRead::Refused), 0);
         }
@@ -132,7 +146,11 @@ impl<P: CodeParser> CodeServer<P> {
                 Err(message) => return (Err(Failure::Internal { message }), 0),
             },
         };
-        let file = Box::new(self.parser.insert(parser).code(source));
+        let parser = self.parser.insert(parser);
+        if scripts {
+            return (Ok(CodeRead::Script(Box::new(parser.script(source)))), count);
+        }
+        let file = Box::new(parser.code(source));
         let generated = is_generated(source);
         (Ok(CodeRead::Code { generated, file }), count)
     }
@@ -154,7 +172,7 @@ impl<P: CodeParser> ParseServer for CodeServer<P> {
 
     fn serve(&mut self, request: &[u8]) -> Served {
         let (reply, work) = match serde_json::from_slice::<Request>(request) {
-            Ok(request) => self.files(&request.files),
+            Ok(request) => self.files(&request.files, request.scripts),
             Err(error) => {
                 let message = format!("a request that is not valid: {error}");
                 (Err(Failure::Internal { message }), 0)

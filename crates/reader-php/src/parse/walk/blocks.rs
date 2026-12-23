@@ -3,7 +3,7 @@ use tree_sitter::Tree;
 use super::super::{doc, text};
 use super::{Comment, Spot, Walk};
 
-impl Walk<'_> {
+impl Walk<'_, '_> {
     pub(super) fn block(&self, comment: &Comment) -> &str {
         &self.source[comment.range.clone()]
     }

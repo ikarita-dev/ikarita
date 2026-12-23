@@ -1,0 +1,1176 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 409,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 348.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 214.4,
+        "height": 28,
+        "text": "php-cakephp-routes · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-cakephp-routes",
+          "x": 122,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        }
+      ],
+      "contains": "M204.2 64C204.2 95 151.2 95 151.2 126L151.2 142L151.2 148",
+      "boxes": [
+        {
+          "part": "php-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 102.2,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-app:.",
+      "width": 582,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 228.8,
+        "height": 28,
+        "text": "CakePHP app garden · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-cakephp-routes",
+          "x": 147.4,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "garden",
+          "x": 345.8,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M390.2 64C390.2 95 158.4 95 158.4 126L158.4 142L158.4 148",
+      "boxes": [
+        {
+          "part": "php-folder:plugins",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:plugins",
+      "width": 461,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 59.9,
+        "y": 134,
+        "width": 341.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 73.9,
+        "y": 148,
+        "width": 207.2,
+        "height": 28,
+        "text": "CakePHP plugins · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-cakephp-routes",
+          "x": 30,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "garden",
+          "x": 228.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:plugins",
+          "text": "plugins",
+          "x": 334.4,
+          "y": 30,
+          "width": 96.6,
+          "height": 34
+        }
+      ],
+      "contains": "M382.7 64C382.7 95 177.5 95 177.5 126L177.5 142L177.5 148",
+      "boxes": [
+        {
+          "part": "php-folder:plugins/Seeds",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 128.5,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:plugins/Seeds",
+      "width": 558,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 119.2,
+        "y": 134,
+        "width": 319.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 133.2,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "folder Seeds · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-cakephp-routes",
+          "x": 30,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "garden",
+          "x": 228.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:plugins",
+          "text": "plugins",
+          "x": 334.4,
+          "y": 30,
+          "width": 78.6,
+          "height": 34
+        },
+        {
+          "name": "php-folder:plugins/Seeds",
+          "text": "Seeds",
+          "x": 447,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M487.5 64C487.5 95 226 95 226 126L226 142L226 148",
+      "boxes": [
+        {
+          "part": "php-folder:plugins/Seeds/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 177,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:plugins/Seeds/src",
+      "width": 820,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-cakephp-routes",
+          "x": 112.5,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "garden",
+          "x": 310.9,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:plugins",
+          "text": "plugins",
+          "x": 416.9,
+          "y": 30,
+          "width": 78.6,
+          "height": 34
+        },
+        {
+          "name": "php-folder:plugins/Seeds",
+          "text": "Seeds",
+          "x": 529.5,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:plugins/Seeds/src",
+          "text": "src",
+          "x": 635.5,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M671.5 64C671.5 95 129.6 95 129.6 126L129.6 142L129.6 148",
+      "boxes": [
+        {
+          "part": "php-file:plugins/Seeds/src/SeedsPlugin.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:plugins/Seeds/src/Command",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:plugins/Seeds/src/Controller",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:plugins/Seeds/src/Command",
+      "width": 786,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 225.8,
+        "y": 134,
+        "width": 334,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 239.8,
+        "y": 148,
+        "width": 200,
+        "height": 28,
+        "text": "folder Command · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-cakephp-routes",
+          "x": 30,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "garden",
+          "x": 228.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:plugins",
+          "text": "plugins",
+          "x": 334.4,
+          "y": 30,
+          "width": 78.6,
+          "height": 34
+        },
+        {
+          "name": "php-folder:plugins/Seeds",
+          "text": "Seeds",
+          "x": 447,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:plugins/Seeds/src",
+          "text": "src",
+          "x": 553,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:plugins/Seeds/src/Command",
+          "text": "Command",
+          "x": 659,
+          "y": 30,
+          "width": 96.6,
+          "height": 34
+        }
+      ],
+      "contains": "M707.3 64C707.3 95 339.8 95 339.8 126L339.8 142L339.8 148",
+      "boxes": [
+        {
+          "part": "php-file:plugins/Seeds/src/Command/SortCommand.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 290.8,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:plugins/Seeds/src/Controller",
+      "width": 809,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 226.7,
+        "y": 134,
+        "width": 355.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 240.7,
+        "y": 148,
+        "width": 221.6,
+        "height": 28,
+        "text": "folder Controller · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-cakephp-routes",
+          "x": 30,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "garden",
+          "x": 228.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:plugins",
+          "text": "plugins",
+          "x": 334.4,
+          "y": 30,
+          "width": 78.6,
+          "height": 34
+        },
+        {
+          "name": "php-folder:plugins/Seeds",
+          "text": "Seeds",
+          "x": 447,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:plugins/Seeds/src",
+          "text": "src",
+          "x": 553,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:plugins/Seeds/src/Controller",
+          "text": "Controller",
+          "x": 659,
+          "y": 30,
+          "width": 120,
+          "height": 34
+        }
+      ],
+      "contains": "M719 64C719 95 351.5 95 351.5 126L351.5 142L351.5 148",
+      "boxes": [
+        {
+          "part": "php-file:plugins/Seeds/src/Controller/PacketsController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 302.5,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:src",
+      "width": 820,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 4 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-cakephp-routes",
+          "x": 221.8,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "garden",
+          "x": 420.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src",
+          "text": "src",
+          "x": 526.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M562.2 64C562.2 95 129.6 95 129.6 126L129.6 142L129.6 148",
+      "boxes": [
+        {
+          "part": "php-file:src/Application.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:src/Controller",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:src/Mailer",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:src/Command",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-file:src/Application.php",
+          "to": "php-folder:src/Command",
+          "removed": false,
+          "path": "M172 298C172 321.5 410 321.5 410 345",
+          "arrow": {
+            "x": 410,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-folder:src/Command",
+      "width": 820,
+      "height": 586,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 242,
+        "width": 760,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 256,
+        "width": 272,
+        "height": 28,
+        "text": "CakePHP commands Command · 4 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-cakephp-routes",
+          "x": 156.5,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "garden",
+          "x": 354.9,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src",
+          "text": "src",
+          "x": 460.9,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src/Command",
+          "text": "Command",
+          "x": 566.9,
+          "y": 30,
+          "width": 96.6,
+          "height": 34
+        }
+      ],
+      "contains": "M615.2 64C615.2 87 540.5 87 540.5 110L540.5 180C540.5 207 180 207 180 234L180 250L180 256",
+      "boxes": [
+        {
+          "part": "php-file:src/Application.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 296.5,
+          "y": 118,
+          "width": 227,
+          "height": 54
+        },
+        {
+          "part": "php-file:src/Command/CountHarvestsCommand.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-file:src/Command/SeasonCommand.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-file:src/Command/SecretCommand.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 546,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-file:src/Command/WaterCommand.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 308,
+          "y": 460,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-file:src/Application.php",
+          "to": "php-file:src/Command/WaterCommand.php",
+          "removed": false,
+          "path": "M410 172L410 234L410 250L410 248L410 292C410 297 291 297 291 302L291 414C291 433.5 410 433.5 410 453",
+          "arrow": {
+            "x": 410,
+            "y": 460,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-folder:src/Controller",
+      "width": 820,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 308,
+        "height": 28,
+        "text": "CakePHP controllers Controller · 5 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-cakephp-routes",
+          "x": 144.8,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "garden",
+          "x": 343.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src",
+          "text": "src",
+          "x": 449.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src/Controller",
+          "text": "Controller",
+          "x": 555.2,
+          "y": 30,
+          "width": 120,
+          "height": 34
+        }
+      ],
+      "contains": "M615.2 64C615.2 95 198 95 198 126L198 142L198 148",
+      "boxes": [
+        {
+          "part": "php-file:src/Controller/AppController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-file:src/Controller/GardenBedsController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-file:src/Controller/PagesController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:src/Controller/Admin",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 189,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:src/Controller/Api",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 427,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:src/Controller/Admin",
+      "width": 688,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 82.7,
+        "y": 134,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 96.7,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "folder Admin · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-cakephp-routes",
+          "x": 30,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "garden",
+          "x": 228.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src",
+          "text": "src",
+          "x": 334.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src/Controller",
+          "text": "Controller",
+          "x": 440.4,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src/Controller/Admin",
+          "text": "Admin",
+          "x": 576.4,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M616.9 64C616.9 95 189.5 95 189.5 126L189.5 142L189.5 148",
+      "boxes": [
+        {
+          "part": "php-file:src/Controller/Admin/DashboardController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 122.7,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:src/Controller/Admin/Logs",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 360.7,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:src/Controller/Admin/Logs",
+      "width": 786,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 236.6,
+        "y": 134,
+        "width": 312.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 250.6,
+        "y": 148,
+        "width": 178.4,
+        "height": 28,
+        "text": "folder Logs · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-cakephp-routes",
+          "x": 30,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "garden",
+          "x": 228.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src",
+          "text": "src",
+          "x": 334.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src/Controller",
+          "text": "Controller",
+          "x": 440.4,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src/Controller/Admin",
+          "text": "Admin",
+          "x": 576.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src/Controller/Admin/Logs",
+          "text": "Logs",
+          "x": 682.4,
+          "y": 30,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M719 64C719 95 339.8 95 339.8 126L339.8 142L339.8 148",
+      "boxes": [
+        {
+          "part": "php-file:src/Controller/Admin/Logs/EntriesController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 290.8,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:src/Controller/Api",
+      "width": 679,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 186.6,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 200.6,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder Api · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-cakephp-routes",
+          "x": 30,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "garden",
+          "x": 228.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src",
+          "text": "src",
+          "x": 334.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src/Controller",
+          "text": "Controller",
+          "x": 440.4,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src/Controller/Api",
+          "text": "Api",
+          "x": 576.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M612.4 64C612.4 95 286.2 95 286.2 126L286.2 142L286.2 148",
+      "boxes": [
+        {
+          "part": "php-file:src/Controller/Api/HarvestsController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 237.2,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:src/Mailer",
+      "width": 560,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 83.8,
+        "y": 134,
+        "width": 391.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 97.8,
+        "y": 148,
+        "width": 257.6,
+        "height": 28,
+        "text": "CakePHP mailers Mailer · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-cakephp-routes",
+          "x": 30,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "garden",
+          "x": 228.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src",
+          "text": "src",
+          "x": 334.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src/Mailer",
+          "text": "Mailer",
+          "x": 440.4,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M484.8 64C484.8 95 226.6 95 226.6 126L226.6 142L226.6 148",
+      "boxes": [
+        {
+          "part": "php-file:src/Mailer/BedMailer.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 177.6,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    }
+  ],
+  "compared": null
+}

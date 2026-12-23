@@ -3,7 +3,8 @@ use std::collections::BTreeSet;
 use ikarita_model::{Fact, FactName, Facts, Place, ReaderError};
 
 use crate::child::PhpFiles;
-use crate::entries::{self, CONTAINER, DATA, LATER, OVER_FILES, UNREADABLE, entry};
+use crate::entries::{self, CONTAINER, DATA, LATER, OVER_FILES, TEMPLATES, UNREADABLE, entry};
+use crate::entry_points;
 use crate::keep::{Plan, by_folder, is_built};
 use crate::kinds::{PHP_APP, PHP_FILE};
 use crate::lines::lines;
@@ -16,7 +17,11 @@ use crate::services::services;
 pub(crate) const FILES: usize = 20_000;
 
 /// The facts of a run.
-pub(crate) fn facts(repo: &[String], run: &Run, files: &PhpFiles) -> Result<Facts, ReaderError> {
+pub(crate) fn facts(
+    repo: &[String],
+    run: &Run,
+    files: &mut PhpFiles,
+) -> Result<Facts, ReaderError> {
     let mut list = Vec::new();
     let over = run.kept.iter().nth(FILES);
     list.extend(over.map(|first| entry(OVER_FILES, Some(Place::file(first)))));
@@ -26,6 +31,7 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &PhpFiles) -> Result<Fact
         list.extend(entries::of_file(path, files.reply(path)));
     }
     let mut parts = parts(repo, run, &kept, files)?;
+    list.extend(entry_points::add(repo, run, &kept, files, &mut parts)?);
     let lines = lines(repo, run, &kept, files)?;
     list.extend(lines.entries);
     for part in &mut parts {
@@ -50,7 +56,7 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &PhpFiles) -> Result<Fact
             .map(|path| entry(UNREADABLE, Some(Place::file(path)))),
     );
     if !run.apps.list.is_empty() {
-        list.extend([CONTAINER, DATA].map(|text| entry(text, None)));
+        list.extend([CONTAINER, DATA, TEMPLATES].map(|text| entry(text, None)));
         list.extend(LATER.map(|text| entry(text, None)));
     }
     // The App whose box takes the JavaScript of its folder (31a, D556).

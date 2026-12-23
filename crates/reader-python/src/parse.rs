@@ -138,6 +138,7 @@ impl PyParser {
 
 impl CodeParser for PyParser {
     type File = PyFile;
+    type Script = ();
 
     const LANGUAGE: &'static str = "Python";
 
@@ -158,6 +159,8 @@ impl CodeParser for PyParser {
             |tree| walk::facts_of(&tree, source),
         )
     }
+
+    fn script(&mut self, _source: &str) {}
 }
 
 /// The line (from 1) of a node.

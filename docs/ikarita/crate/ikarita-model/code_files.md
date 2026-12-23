@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Parses the code files of a reader in its parse child: the limits of a file, the reply for each file, and what a language must give. The readers of PHP and Python share it.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 09b3bdb.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 09b3bdb. The code changed after this text.
 
 ## Entry points and pages
 

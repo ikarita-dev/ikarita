@@ -1,0 +1,28 @@
+controllers:
+    resource:
+        path: ../src/Controller/
+        namespace: App\Controller
+    type: attribute
+
+desk:
+    resource: ../src/Desk/
+    type: attribute
+    prefix: /desk
+
+about:
+    path: { en: /about, fr: /a-propos }
+    template: page/about.html.twig
+
+opening:
+    path: /opening/{day<\d+>?1}
+    controller: App\Info\OpeningHours::day
+    methods: [GET, HEAD]
+
+lost:
+    path: /lost
+    controller: App\Info\Missing
+
+old:
+    path: /home
+    controller: Symfony\Bundle\FrameworkBundle\Controller\RedirectController
+    defaults: { route: home, permanent: true }

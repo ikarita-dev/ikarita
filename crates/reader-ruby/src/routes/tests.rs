@@ -1,6 +1,6 @@
 use super::{Drawn, draw};
-use crate::inflect::Inflections;
 use crate::parse::{DslFile, RbParser};
+use ikarita_jsonc::inflect::Inflections;
 
 fn dsl(source: &str) -> DslFile {
     RbParser::new().expect("parser").dsl(source)

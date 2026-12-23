@@ -4,7 +4,7 @@ title: "ikarita spec 31c — the PHP reader: relations, packages, services, data
 description: "Which relations the PHP reader gives: a class name that the name rules of PHP and the autoload map of composer.json resolve to a file (exact), a require of a fixed path (exact with __DIR__), the names that CakePHP resolves by its convention and function calls (approximate), the packages of the repository; what facades, container bindings and configuration give and do not give; and the facts for the catalog join: the packages of composer.json, the engine of the database, the environment variables, the new ecosystem packagist and its first rows. The third of seven files on the PHP reader; the owner accepted the plan on 2026-12-23."
 tags: [ikarita, spec, php, issue-9]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T00:56:25+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T08:02:54+09:00" }
 ---
 
 This file is the third of seven files on the PHP reader (release A).
@@ -298,12 +298,13 @@ call `env` only there. `$_SERVER` is not read: it mostly holds the request.
 | Text | Place |
 | --- | --- |
 | `classes and functions that a service container, a facade, a hook or a name in a string gives` | the repository (general) |
-| `PHP code in configuration files, route files and templates` | the repository (general) |
+| `PHP code in configuration files` | the repository (general); until release B also the route files and the templates |
+| `the content of Blade, Twig and PHP templates` | the repository (general), from release B (31e) |
 | `requires whose path is not a fixed text` | the first of each file |
 | `requires of a file that the repository does not hold` | each line |
 | `the database engine that the environment chooses: the map shows the default of the configuration` | the line of the default |
 | `database packages that do not name their engine`, `environment variables with a name that is not a fixed text` | as 21a |
-| `PHP routes, views and commands`; `PHP schedules, addresses and content folders` | until release B; until release C |
+| `PHP schedules, addresses and content folders` | until release C |
 
 SQL tables stay out (D45): an Eloquent model, a Doctrine entity and a
 CakePHP table are files of the map, not tables.

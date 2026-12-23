@@ -1,0 +1,666 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 409,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 348.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 214.4,
+        "height": 28,
+        "text": "php-symfony-routes · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-symfony-routes",
+          "x": 122,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        }
+      ],
+      "contains": "M204.2 64C204.2 95 151.2 95 151.2 126L151.2 142L151.2 148",
+      "boxes": [
+        {
+          "part": "php-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 102.2,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-app:.",
+      "width": 430,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 370,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 236,
+        "height": 28,
+        "text": "Symfony app library · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-symfony-routes",
+          "x": 67.5,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "library",
+          "x": 265.9,
+          "y": 30,
+          "width": 96.6,
+          "height": 34
+        }
+      ],
+      "contains": "M314.2 64C314.2 95 162 95 162 126L162 142L162 148",
+      "boxes": [
+        {
+          "part": "php-folder:src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 113,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:src",
+      "width": 820,
+      "height": 628,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 492,
+        "heightNow": 492
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 6 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-symfony-routes",
+          "x": 218.5,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "library",
+          "x": 416.9,
+          "y": 30,
+          "width": 78.6,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src",
+          "text": "src",
+          "x": 529.5,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M565.5 64C565.5 95 129.6 95 129.6 126L129.6 142L129.6 148",
+      "boxes": [
+        {
+          "part": "php-file:src/Kernel.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:src/Command",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:src/Controller",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:src/Desk",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 189,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:src/Info",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 427,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:src/Mail",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 308,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-folder:src/Command",
+          "to": "php-folder:src/Mail",
+          "removed": false,
+          "path": "M410 298L410 344L410 456L410 495",
+          "arrow": {
+            "x": 410,
+            "y": 502,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-folder:src/Command",
+      "width": 820,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 272,
+        "height": 28,
+        "text": "Symfony commands Command · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-symfony-routes",
+          "x": 153.2,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "library",
+          "x": 351.6,
+          "y": 30,
+          "width": 78.6,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src",
+          "text": "src",
+          "x": 464.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src/Command",
+          "text": "Command",
+          "x": 570.2,
+          "y": 30,
+          "width": 96.6,
+          "height": 34
+        }
+      ],
+      "contains": "M618.5 64C618.5 95 180 95 180 126L180 142L180 148",
+      "boxes": [
+        {
+          "part": "php-file:src/Command/CountCommand.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-file:src/Command/LoanCommands.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-file:src/Command/RemindCommand.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:src/Mail",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 324,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-file:src/Command/RemindCommand.php",
+          "to": "php-folder:src/Mail",
+          "removed": false,
+          "path": "M648 298L648 318L648 334C648 361.5 410 361.5 410 389",
+          "arrow": {
+            "x": 410,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-folder:src/Controller",
+      "width": 820,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 308,
+        "height": 28,
+        "text": "Symfony controllers Controller · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-symfony-routes",
+          "x": 141.5,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "library",
+          "x": 339.9,
+          "y": 30,
+          "width": 78.6,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src",
+          "text": "src",
+          "x": 452.5,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src/Controller",
+          "text": "Controller",
+          "x": 558.5,
+          "y": 30,
+          "width": 120,
+          "height": 34
+        }
+      ],
+      "contains": "M618.5 64C618.5 95 198 95 198 126L198 142L198 148",
+      "boxes": [
+        {
+          "part": "php-file:src/Controller/BookController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-file:src/Controller/HomeController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-file:src/Controller/LegacyController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:src/Desk",
+      "width": 551,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 118.9,
+        "y": 134,
+        "width": 312.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 132.9,
+        "y": 148,
+        "width": 178.4,
+        "height": 28,
+        "text": "folder Desk · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-symfony-routes",
+          "x": 30,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "library",
+          "x": 228.4,
+          "y": 30,
+          "width": 78.6,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src",
+          "text": "src",
+          "x": 341,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src/Desk",
+          "text": "Desk",
+          "x": 447,
+          "y": 30,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M483.6 64C483.6 95 222.1 95 222.1 126L222.1 142L222.1 148",
+      "boxes": [
+        {
+          "part": "php-file:src/Desk/ReturnController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 173.1,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:src/Info",
+      "width": 551,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 118.9,
+        "y": 134,
+        "width": 312.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 132.9,
+        "y": 148,
+        "width": 178.4,
+        "height": 28,
+        "text": "folder Info · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-symfony-routes",
+          "x": 30,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "library",
+          "x": 228.4,
+          "y": 30,
+          "width": 78.6,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src",
+          "text": "src",
+          "x": 341,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src/Info",
+          "text": "Info",
+          "x": 447,
+          "y": 30,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M483.6 64C483.6 95 222.1 95 222.1 126L222.1 142L222.1 148",
+      "boxes": [
+        {
+          "part": "php-file:src/Info/OpeningHours.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 173.1,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:src/Mail",
+      "width": 551,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 118.9,
+        "y": 242,
+        "width": 312.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 132.9,
+        "y": 256,
+        "width": 178.4,
+        "height": 28,
+        "text": "folder Mail · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-symfony-routes",
+          "x": 30,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "library",
+          "x": 228.4,
+          "y": 30,
+          "width": 78.6,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src",
+          "text": "src",
+          "x": 341,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src/Mail",
+          "text": "Mail",
+          "x": 447,
+          "y": 30,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M483.6 64C483.6 87 380.9 87 380.9 110L380.9 180C380.9 207 222.1 207 222.1 234L222.1 250L222.1 256",
+      "boxes": [
+        {
+          "part": "php-folder:src/Command",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 186.3,
+          "y": 118,
+          "width": 177.6,
+          "height": 54
+        },
+        {
+          "part": "php-file:src/Mail/ReminderMailer.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 173.1,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-folder:src/Command",
+          "to": "php-file:src/Mail/ReminderMailer.php",
+          "removed": false,
+          "path": "M275.1 172C275.1 203 328.3 203 328.3 234L328.3 250L328.3 248L328.3 292C328.3 297.5 275.1 297.5 275.1 303",
+          "arrow": {
+            "x": 275.1,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

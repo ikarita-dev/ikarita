@@ -1,0 +1,1092 @@
+{
+  "format": 8,
+  "parts": [
+    {
+      "name": "php-app:.",
+      "kind": "php-app",
+      "role": "app",
+      "form": "plain",
+      "word": "CakePHP app",
+      "label": "garden",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The beds and the harvests of a shared garden.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "The beds and the harvests of a shared garden.",
+          "place": {
+            "path": "composer.json",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [
+        "cakephp/cakephp"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "composer.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "bin/cake.php",
+        "composer.json",
+        "config/routes.php",
+        "templates/Admin/Dashboard/index.php",
+        "templates/GardenBeds/edit.php",
+        "templates/GardenBeds/form.php",
+        "templates/GardenBeds/index.php",
+        "templates/GardenBeds/view_all.php",
+        "templates/Pages/home.php",
+        "templates/element/menu.php",
+        "templates/email/html/bed_free.php",
+        "templates/email/text/bed_free.php",
+        "templates/layout/default.php"
+      ]
+    },
+    {
+      "name": "php-file:plugins/Seeds/src/Command/SortCommand.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "SortCommand.php",
+      "parent": "php-folder:plugins/Seeds/src/Command",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "sort",
+          "pattern": "cakephp-command",
+          "place": {
+            "path": "plugins/Seeds/src/Command/SortCommand.php",
+            "line": 8
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "plugins/Seeds/src/Command/SortCommand.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "plugins/Seeds/src/Command/SortCommand.php"
+      ]
+    },
+    {
+      "name": "php-file:plugins/Seeds/src/Controller/PacketsController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "PacketsController.php",
+      "parent": "php-folder:plugins/Seeds/src/Controller",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "AppController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /seeds/packets",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "plugins/Seeds/src/Controller/PacketsController.php",
+            "line": 10
+          }
+        }
+      ],
+      "pages": [
+        {
+          "label": "Packets/index.php",
+          "pattern": "cakephp-template",
+          "place": {
+            "path": "plugins/Seeds/templates/Packets/index.php",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "plugins/Seeds/src/Controller/PacketsController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "plugins/Seeds/src/Controller/PacketsController.php"
+      ]
+    },
+    {
+      "name": "php-file:plugins/Seeds/src/SeedsPlugin.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "SeedsPlugin.php",
+      "parent": "php-folder:plugins/Seeds/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "plugins/Seeds/src/SeedsPlugin.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "plugins/Seeds/src/SeedsPlugin.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Application.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Application.php",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Application.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Application.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Command/CountHarvestsCommand.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "CountHarvestsCommand.php",
+      "parent": "php-folder:src/Command",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "count_harvests",
+          "pattern": "cakephp-command",
+          "place": {
+            "path": "src/Command/CountHarvestsCommand.php",
+            "line": 8
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/Command/CountHarvestsCommand.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Command/CountHarvestsCommand.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Command/SeasonCommand.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "SeasonCommand.php",
+      "parent": "php-folder:src/Command",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "season:open",
+          "pattern": "cakephp-command",
+          "place": {
+            "path": "src/Command/SeasonCommand.php",
+            "line": 8
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/Command/SeasonCommand.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Command/SeasonCommand.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Command/SecretCommand.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "SecretCommand.php",
+      "parent": "php-folder:src/Command",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "…",
+          "pattern": "cakephp-command",
+          "place": {
+            "path": "src/Command/SecretCommand.php",
+            "line": 8
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/Command/SecretCommand.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Command/SecretCommand.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Command/WaterCommand.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "WaterCommand.php",
+      "parent": "php-folder:src/Command",
+      "outputs": [],
+      "description": {
+        "summary": "Says which beds need water today.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Says which beds need water today.",
+          "place": {
+            "path": "src/Command/WaterCommand.php",
+            "line": 9
+          },
+          "lastLine": 9
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "garden water",
+          "pattern": "cakephp-command",
+          "place": {
+            "path": "src/Command/WaterCommand.php",
+            "line": 11
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/Command/WaterCommand.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Command/WaterCommand.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Controller/Admin/DashboardController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "DashboardController.php",
+      "parent": "php-folder:src/Controller/Admin",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "AppController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /admin",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/Admin/DashboardController.php",
+            "line": 10
+          }
+        }
+      ],
+      "pages": [
+        {
+          "label": "Admin/Dashboard/index.php",
+          "pattern": "cakephp-template",
+          "place": {
+            "path": "templates/Admin/Dashboard/index.php",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "src/Controller/Admin/DashboardController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Controller/Admin/DashboardController.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Controller/Admin/Logs/EntriesController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "EntriesController.php",
+      "parent": "php-folder:src/Controller/Admin/Logs",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "AppController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /admin/log/{id}",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/Admin/Logs/EntriesController.php",
+            "line": 10
+          }
+        }
+      ],
+      "pages": [
+        {
+          "label": "Admin/Dashboard/index.php",
+          "pattern": "cakephp-template",
+          "place": {
+            "path": "templates/Admin/Dashboard/index.php",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "src/Controller/Admin/Logs/EntriesController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Controller/Admin/Logs/EntriesController.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Controller/Api/HarvestsController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "HarvestsController.php",
+      "parent": "php-folder:src/Controller/Api",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "AppController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /api/…/beds",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/Api/HarvestsController.php",
+            "line": 10
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /api/harvests",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/Api/HarvestsController.php",
+            "line": 10
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "PATCH /api/harvests/{id}",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/Api/HarvestsController.php",
+            "line": 18
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /api/harvests",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/Api/HarvestsController.php",
+            "line": 14
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "PUT /api/harvests/{id}",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/Api/HarvestsController.php",
+            "line": 18
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/Controller/Api/HarvestsController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Controller/Api/HarvestsController.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Controller/AppController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "AppController.php",
+      "parent": "php-folder:src/Controller",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Controller/AppController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Controller/AppController.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Controller/GardenBedsController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "GardenBedsController.php",
+      "parent": "php-folder:src/Controller",
+      "outputs": [],
+      "description": {
+        "summary": "Shows the beds of the garden and who has them.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Shows the beds of the garden and who has them.",
+          "place": {
+            "path": "src/Controller/GardenBedsController.php",
+            "line": 7
+          },
+          "lastLine": 7
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "AppController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /garden-beds",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/GardenBedsController.php",
+            "line": 15
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /garden-beds/edit/*",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/GardenBedsController.php",
+            "line": 23
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /garden-beds/view-all/*",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/GardenBedsController.php",
+            "line": 19
+          }
+        }
+      ],
+      "pages": [
+        {
+          "label": "GardenBeds/edit.php",
+          "pattern": "cakephp-template",
+          "place": {
+            "path": "templates/GardenBeds/edit.php",
+            "line": null
+          }
+        },
+        {
+          "label": "GardenBeds/form.php",
+          "pattern": "cakephp-template",
+          "place": {
+            "path": "templates/GardenBeds/form.php",
+            "line": null
+          }
+        },
+        {
+          "label": "GardenBeds/index.php",
+          "pattern": "cakephp-template",
+          "place": {
+            "path": "templates/GardenBeds/index.php",
+            "line": null
+          }
+        },
+        {
+          "label": "GardenBeds/view_all.php",
+          "pattern": "cakephp-template",
+          "place": {
+            "path": "templates/GardenBeds/view_all.php",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "src/Controller/GardenBedsController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Controller/GardenBedsController.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Controller/PagesController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "PagesController.php",
+      "parent": "php-folder:src/Controller",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "AppController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/PagesController.php",
+            "line": 8
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /pages/*",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/PagesController.php",
+            "line": 8
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /pages/display/*",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/PagesController.php",
+            "line": 8
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/Controller/PagesController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Controller/PagesController.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Mailer/BedMailer.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "BedMailer.php",
+      "parent": "php-folder:src/Mailer",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "email/html/bed_free.php",
+          "pattern": "cakephp-template",
+          "place": {
+            "path": "templates/email/html/bed_free.php",
+            "line": null
+          }
+        },
+        {
+          "label": "email/text/bed_free.php",
+          "pattern": "cakephp-template",
+          "place": {
+            "path": "templates/email/text/bed_free.php",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "src/Mailer/BedMailer.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Mailer/BedMailer.php"
+      ]
+    },
+    {
+      "name": "php-folder:plugins",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "CakePHP plugins",
+      "label": "plugins",
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "plugins/Seeds/src/Command/SortCommand.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:plugins/Seeds",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Seeds",
+      "parent": "php-folder:plugins",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "plugins/Seeds/src/Command/SortCommand.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "plugins/Seeds/templates/Packets/index.php"
+      ]
+    },
+    {
+      "name": "php-folder:plugins/Seeds/src",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "php-folder:plugins/Seeds",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "plugins/Seeds/src/Command/SortCommand.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:plugins/Seeds/src/Command",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Command",
+      "parent": "php-folder:plugins/Seeds/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "plugins/Seeds/src/Command/SortCommand.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:plugins/Seeds/src/Controller",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Controller",
+      "parent": "php-folder:plugins/Seeds/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "plugins/Seeds/src/Controller/PacketsController.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Application.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src/Command",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "CakePHP commands",
+      "label": "Command",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Command/CountHarvestsCommand.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src/Controller",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "CakePHP controllers",
+      "label": "Controller",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Controller/Admin/DashboardController.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src/Controller/Admin",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Admin",
+      "parent": "php-folder:src/Controller",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Controller/Admin/DashboardController.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src/Controller/Admin/Logs",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Logs",
+      "parent": "php-folder:src/Controller/Admin",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Controller/Admin/Logs/EntriesController.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src/Controller/Api",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Api",
+      "parent": "php-folder:src/Controller",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Controller/Api/HarvestsController.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src/Mailer",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "CakePHP mailers",
+      "label": "Mailer",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Mailer/BedMailer.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "php-file:src/Application.php",
+      "to": "php-file:src/Command/WaterCommand.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "src/Application.php",
+            "line": 6
+          },
+          "name": "App\\Command\\WaterCommand"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "PHP code in configuration files",
+      "place": null
+    },
+    {
+      "text": "PHP schedules, addresses and content folders",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "classes and functions that a service container, a facade, a hook or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "commands with a name that is not a fixed text",
+      "place": {
+        "path": "src/Command/SecretCommand.php",
+        "line": 8
+      }
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "routes whose controller is not on the map",
+      "place": {
+        "path": "config/routes.php",
+        "line": 31
+      }
+    },
+    {
+      "text": "routes whose path is not a fixed text",
+      "place": {
+        "path": "config/routes.php",
+        "line": 30
+      }
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the content of Blade, Twig and PHP templates",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "views with a name that is not a fixed text",
+      "place": {
+        "path": "src/Controller/PagesController.php",
+        "line": 10
+      }
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "php-app:.",
+      "reason": "scripts",
+      "files": 1
+    },
+    {
+      "app": "php-app:.",
+      "reason": "configuration",
+      "files": 2
+    }
+  ],
+  "notRead": []
+}

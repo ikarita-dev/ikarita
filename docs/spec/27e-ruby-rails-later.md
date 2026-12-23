@@ -17,7 +17,7 @@ release A.
 
 **Built** on the branch `feat/ruby-b` (2026-12-19), as this section
 says, with the details of D444 to D451. The code is in
-`crates/reader-ruby/src/` (`inflect.rs`, `routes.rs`, `views.rs`,
+`crates/reader-ruby/src/` (`inflections.rs`, `routes.rs`, `views.rs`,
 `entry_points.rs`, `associations.rs`). The example
 `testdata/examples/ruby-rails-routes` shows each form of the table below.
 
@@ -134,7 +134,7 @@ the lowest line (D449).
 
 **Built** on the branch `feat/ruby-c` (2026-12-19), as this section
 says, with the details of D470 to D482. The code is in
-`crates/reader-ruby/src/` (`yaml.rs`, `jobs.rs`, `parse/address.rs`,
+`crates/reader-ruby/src/` (`jobs.rs`, `parse/address.rs`,
 `services.rs`), `crates/reader-js/src/importmap.rs` and the case `Rails
 app` of the servers of the core (`calls.rs`). The example
 `testdata/examples/ruby-rails-jobs` (made-up names) shows a task of

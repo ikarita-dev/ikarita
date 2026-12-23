@@ -22,7 +22,9 @@ Not on the map: 1 script, 3 configuration files.
 
 ## Entry points and pages
 
-None.
+- REST `ANY /Books` · [PHP file `src/Controller/BooksController.php`](@root/src/+c+ontroller/+b+ooks+c+ontroller~2ephp.md) · [`src/Controller/BooksController.php:12`](../../../src/Controller/BooksController.php#L12)
+- Page `Books/index.php` · [PHP file `src/Controller/BooksController.php`](@root/src/+c+ontroller/+b+ooks+c+ontroller~2ephp.md) · [`templates/Books/index.php`](../../../templates/Books/index.php)
+- Page `Fines/index.php` · [PHP file `plugins/Fines/src/Controller/FinesController.php`](@root/plugins/+f+ines/src/+c+ontroller/+f+ines+c+ontroller~2ephp.md) · [`plugins/Fines/templates/Fines/index.php`](../../../plugins/Fines/templates/Fines/index.php)
 
 ## Uses
 
