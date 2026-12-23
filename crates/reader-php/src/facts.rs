@@ -1,10 +1,10 @@
 use std::collections::BTreeSet;
 
-use ikarita_model::{Fact, FactName, Facts, Place, ReaderError};
+use ikarita_model::{FOLDER_NOT_FIXED, Fact, FactName, Facts, Place, ReaderError};
 
 use crate::child::PhpFiles;
 use crate::entries::{
-    self, CONTAINER, DATA, LATER, OVER_FILES, SERVER_CRON, TEMPLATES, UNREADABLE, entry,
+    self, CONTAINER, DATA, OVER_FILES, SERVER_CRON, TEMPLATES, UNREADABLE, entry,
 };
 use crate::entry_points;
 use crate::keep::{Plan, by_folder, is_built};
@@ -12,6 +12,7 @@ use crate::kinds::{PHP_APP, PHP_FILE};
 use crate::lines::lines;
 use crate::parts::{name, parts};
 use crate::paths::{folders_below, is_php};
+use crate::reads;
 use crate::run::Run;
 use crate::services::services;
 
@@ -33,6 +34,18 @@ pub(crate) fn facts(
         list.extend(entries::of_file(path, files.reply(path)));
     }
     let mut parts = parts(repo, run, &kept, files)?;
+    let mut found = Vec::new();
+    for (at, mine) in kept.iter().enumerate() {
+        for path in mine {
+            let Some(file) = files.code(path) else {
+                continue;
+            };
+            if let Some(line) = file.read_dynamic {
+                list.push(entry(FOLDER_NOT_FIXED, Some(Place::line(path, line))));
+            }
+            found.extend(reads::of_file(repo, run, at, path, file)?);
+        }
+    }
     let (entries, jobs) = entry_points::add(repo, run, &kept, files, &mut parts)?;
     list.extend(entries);
     list.extend(jobs.entries);
@@ -61,7 +74,6 @@ pub(crate) fn facts(
     );
     if !run.apps.list.is_empty() {
         list.extend([CONTAINER, DATA, TEMPLATES, SERVER_CRON].map(|text| entry(text, None)));
-        list.extend(LATER.map(|text| entry(text, None)));
     }
     // The App whose box takes the JavaScript of its folder (31a, D556).
     let hosts = run
@@ -102,6 +114,9 @@ pub(crate) fn facts(
         uses: lines.uses.into_iter().chain(jobs.uses).collect(),
         packages: services.packages,
         variables: services.variables,
+        addresses: services.addresses,
+        local_calls: services.locals,
+        reads: found,
         not_owned,
         not_looked_for: list,
         ..Facts::default()

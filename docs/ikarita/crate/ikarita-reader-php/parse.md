@@ -24,7 +24,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · 1 relation of a part inside · [`crates/reader-php/src/parse/value.rs:3`](../../../../crates/reader-php/src/parse/value.rs#L3)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · 2 relations of parts inside · [`crates/reader-php/src/parse/address.rs:3`](../../../../crates/reader-php/src/parse/address.rs#L3)
 - [module `ikarita-reader-php::jobs`](jobs.md) · approximate · 1 relation of a part inside · [`crates/reader-php/src/parse/eval/chain.rs:6`](../../../../crates/reader-php/src/parse/eval/chain.rs#L6)
 
 Indirect: 22 more parts, through the parts above.
@@ -41,9 +41,10 @@ Indirect: 22 more parts, through the parts above.
 - [module `ikarita-reader-php::entry_points`](entry_points.md) · approximate · `use` line · [`crates/reader-php/src/entry_points.rs:15`](../../../../crates/reader-php/src/entry_points.rs#L15)
 - [module `ikarita-reader-php::jobs`](jobs.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-php/src/jobs.rs:11`](../../../../crates/reader-php/src/jobs.rs#L11)
 - [module `ikarita-reader-php::lines`](lines.md) · approximate · `use` line · [`crates/reader-php/src/lines.rs:11`](../../../../crates/reader-php/src/lines.rs#L11)
+- [module `ikarita-reader-php::reads`](reads.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/reads.rs:8`](../../../../crates/reader-php/src/reads.rs#L8)
 - [module `ikarita-reader-php::require`](require.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/require.rs:2`](../../../../crates/reader-php/src/require.rs#L2)
 - [module `ikarita-reader-php::routes`](routes.md) · approximate · `use` line, path in the code, and 11 relations of parts inside · [`crates/reader-php/src/routes.rs:5`](../../../../crates/reader-php/src/routes.rs#L5)
-- [module `ikarita-reader-php::services`](services.md) · approximate · `use` line · [`crates/reader-php/src/services.rs:13`](../../../../crates/reader-php/src/services.rs#L13)
+- [module `ikarita-reader-php::services`](services.md) · approximate · `use` line · [`crates/reader-php/src/services.rs:14`](../../../../crates/reader-php/src/services.rs#L14)
 - [module `ikarita-reader-php::used`](used.md) · approximate · `use` line · [`crates/reader-php/src/used.rs:7`](../../../../crates/reader-php/src/used.rs#L7)
 - [module `ikarita-reader-php::views`](views.md) · approximate · `use` line · [`crates/reader-php/src/views.rs:6`](../../../../crates/reader-php/src/views.rs#L6)
 
@@ -55,7 +56,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 13 parts inside, 2 related parts outside and 25 relations.
+This part has 16 parts inside, 2 related parts outside and 32 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -64,7 +65,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-reader-php::parse::script`](parse/script.md) · Reads the calls of a file of routes, commands or providers in the order of the code; nothing runs. · uses 4, used by 0
-- [module `ikarita-reader-php::parse::walk`](parse/walk.md) · Walks the syntax tree of a PHP file and collects the names, calls, require lines and comments that become lines and descriptions on the map. · uses 10, used by 0
+- [module `ikarita-reader-php::parse::walk`](parse/walk.md) · Walks the syntax tree of a PHP file and collects the names, calls, require lines and comments that become lines and descriptions on the map. · uses 13, used by 0
 
 ### Row 2
 
@@ -72,19 +73,22 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 3
 
+- [module `ikarita-reader-php::parse::address`](parse/address.md) · Finds the web addresses in PHP code, which of them a request reaches, and the local addresses with a port. · uses 2, used by 2
 - [module `ikarita-reader-php::parse::eval`](parse/eval.md) · Gives the value of a PHP expression from its tree, with the constants and the properties that the class of the file declares. · uses 4, used by 3
 - [module `ikarita-reader-php::parse::members`](parse/members.md) · Takes from a PHP class its methods, its attributes, the views that it names and the texts that name a command. · uses 3, used by 2
+- [module `ikarita-reader-php::parse::reads`](parse/reads.md) · Finds the paths that PHP code reads, as far as the text of the code fixes them. · uses 2, used by 1
 
 ### Row 4
 
+- [module `ikarita-reader-php::parse::collect`](parse/collect.md) · Walks a PHP file a second time, only when it can hold an address or a read of a file, and keeps its texts, its calls and the values of its names. · uses 0, used by 3
 - [module `ikarita-reader-php::parse::convention`](parse/convention.md) · Finds the words in PHP code that CakePHP resolves by its convention: tables, associations, components and behaviors. · uses 0, used by 1
 - [module `ikarita-reader-php::parse::doc`](parse/doc.md) · Decides if a PHPDoc block is a description, and gives its text: a block with only tags, a licence or the name of the class is none. · uses 0, used by 1
 - [module `ikarita-reader-php::parse::env`](parse/env.md) · Finds the reads of environment variables in PHP code, and the engine in a PDO address. · uses 0, used by 1
 - [module `ikarita-reader-php::parse::errors`](parse/errors.md) · Says how much of a PHP file with a syntax error the map can still trust. · uses 0, used by 2
 - [module `ikarita-reader-php::parse::names`](parse/names.md) · Gives each class and function name of a PHP file its full name, by the namespace and the use lines, as PHP does. · uses 0, used by 5
-- [module `ikarita-reader-php::parse::path`](parse/path.md) · Reads the path of a require line when its text is fixed, also with __DIR__, dirname and a constant of the file. · uses 0, used by 2
 
 ### Row 5
 
+- [module `ikarita-reader-php::parse::path`](parse/path.md) · Reads the path of a require line when its text is fixed, also with __DIR__, dirname and a constant of the file. · uses 0, used by 2
 - [module `ikarita-reader-php::parse::settings`](parse/settings.md) · Reads the settings of a PHP configuration file that returns an array. · uses 0, used by 1
 - [module `ikarita-reader-php::parse::value`](parse/value.md) · The value of a PHP expression as data: a text with a mark for each part that is not fixed, a class, a list, a closure, or a chain of calls. · uses 1, used by 4

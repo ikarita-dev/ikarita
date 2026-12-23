@@ -34,7 +34,7 @@ None.
 - [module `ikarita-reader-php::index`](~69ndex.md) · approximate · `use` line · [`crates/reader-php/src/index.rs:3`](../../../../crates/reader-php/src/index.rs#L3)
 - [module `ikarita-reader-php::used`](used.md) · approximate · `use` line · [`crates/reader-php/src/used.rs:5`](../../../../crates/reader-php/src/used.rs#L5)
 
-Indirect: 21 more parts, through the parts above.
+Indirect: 22 more parts, through the parts above.
 
 ## Neighbours
 

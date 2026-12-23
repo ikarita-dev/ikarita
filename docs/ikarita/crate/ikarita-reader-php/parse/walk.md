@@ -24,16 +24,19 @@ None.
 
 ## Uses
 
+- [module `ikarita-reader-php::parse::address`](address.md) · approximate · `use` line · [`crates/reader-php/src/parse/walk.rs:6`](../../../../../crates/reader-php/src/parse/walk.rs#L6)
 - [module `ikarita-reader-php::parse::annotation`](annotation.md) · approximate · 1 relation of a part inside · [`crates/reader-php/src/parse/walk/classes.rs:3`](../../../../../crates/reader-php/src/parse/walk/classes.rs#L3)
-- [module `ikarita-reader-php::parse::convention`](convention.md) · approximate · `use` line · [`crates/reader-php/src/parse/walk.rs:6`](../../../../../crates/reader-php/src/parse/walk.rs#L6)
-- [module `ikarita-reader-php::parse::doc`](doc.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-php/src/parse/walk.rs:13`](../../../../../crates/reader-php/src/parse/walk.rs#L13)
-- [module `ikarita-reader-php::parse::env`](env.md) · approximate · path in the code · [`crates/reader-php/src/parse/walk.rs:97`](../../../../../crates/reader-php/src/parse/walk.rs#L97)
-- [module `ikarita-reader-php::parse::errors`](errors.md) · approximate · `use` line · [`crates/reader-php/src/parse/walk.rs:7`](../../../../../crates/reader-php/src/parse/walk.rs#L7)
-- [module `ikarita-reader-php::parse::eval`](eval.md) · approximate · `use` line · [`crates/reader-php/src/parse/walk.rs:8`](../../../../../crates/reader-php/src/parse/walk.rs#L8)
-- [module `ikarita-reader-php::parse::members`](members.md) · approximate · `use` line · [`crates/reader-php/src/parse/walk.rs:9`](../../../../../crates/reader-php/src/parse/walk.rs#L9)
-- [module `ikarita-reader-php::parse::names`](names.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-php/src/parse/walk.rs:10`](../../../../../crates/reader-php/src/parse/walk.rs#L10)
-- [module `ikarita-reader-php::parse::path`](path.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parse/walk.rs:11`](../../../../../crates/reader-php/src/parse/walk.rs#L11)
-- [module `ikarita-reader-php::parse::settings`](settings.md) · approximate · `use` line · [`crates/reader-php/src/parse/walk.rs:12`](../../../../../crates/reader-php/src/parse/walk.rs#L12)
+- [module `ikarita-reader-php::parse::collect`](collect.md) · approximate · `use` line · [`crates/reader-php/src/parse/walk.rs:7`](../../../../../crates/reader-php/src/parse/walk.rs#L7)
+- [module `ikarita-reader-php::parse::convention`](convention.md) · approximate · `use` line · [`crates/reader-php/src/parse/walk.rs:8`](../../../../../crates/reader-php/src/parse/walk.rs#L8)
+- [module `ikarita-reader-php::parse::doc`](doc.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-php/src/parse/walk.rs:16`](../../../../../crates/reader-php/src/parse/walk.rs#L16)
+- [module `ikarita-reader-php::parse::env`](env.md) · approximate · path in the code · [`crates/reader-php/src/parse/walk.rs:100`](../../../../../crates/reader-php/src/parse/walk.rs#L100)
+- [module `ikarita-reader-php::parse::errors`](errors.md) · approximate · `use` line · [`crates/reader-php/src/parse/walk.rs:9`](../../../../../crates/reader-php/src/parse/walk.rs#L9)
+- [module `ikarita-reader-php::parse::eval`](eval.md) · approximate · `use` line · [`crates/reader-php/src/parse/walk.rs:10`](../../../../../crates/reader-php/src/parse/walk.rs#L10)
+- [module `ikarita-reader-php::parse::members`](members.md) · approximate · `use` line · [`crates/reader-php/src/parse/walk.rs:11`](../../../../../crates/reader-php/src/parse/walk.rs#L11)
+- [module `ikarita-reader-php::parse::names`](names.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-php/src/parse/walk.rs:12`](../../../../../crates/reader-php/src/parse/walk.rs#L12)
+- [module `ikarita-reader-php::parse::path`](path.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parse/walk.rs:13`](../../../../../crates/reader-php/src/parse/walk.rs#L13)
+- [module `ikarita-reader-php::parse::reads`](reads.md) · approximate · `use` line · [`crates/reader-php/src/parse/walk.rs:14`](../../../../../crates/reader-php/src/parse/walk.rs#L14)
+- [module `ikarita-reader-php::parse::settings`](settings.md) · approximate · `use` line · [`crates/reader-php/src/parse/walk.rs:15`](../../../../../crates/reader-php/src/parse/walk.rs#L15)
 
 Indirect: 3 more parts, through the parts above.
 

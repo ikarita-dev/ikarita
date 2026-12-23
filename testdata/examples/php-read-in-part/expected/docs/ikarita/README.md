@@ -16,7 +16,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - PHP files that the map reads only in part
   - [`src/MethodError.php`](../../src/MethodError.php)
   - [`src/TopError.php`](../../src/TopError.php)
-- PHP schedules, addresses and content folders
 - SQL tables
 - UTCP entry points
 - a static folder that a configuration of the framework moves

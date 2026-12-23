@@ -36,6 +36,7 @@ Indirect: 20 more parts, through the parts above.
 - [module `ikarita-reader-php::apps`](apps.md) · approximate · `use` line · [`crates/reader-php/src/apps.rs:7`](../../../../crates/reader-php/src/apps.rs#L7)
 - [module `ikarita-reader-php::facts`](facts.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/facts.rs:10`](../../../../crates/reader-php/src/facts.rs#L10)
 - [module `ikarita-reader-php::parts`](parts.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parts.rs:12`](../../../../crates/reader-php/src/parts.rs#L12)
+- [module `ikarita-reader-php::reads`](reads.md) · approximate · `use` line · [`crates/reader-php/src/reads.rs:6`](../../../../crates/reader-php/src/reads.rs#L6)
 - [module `ikarita-reader-php::run`](run.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/run.rs:7`](../../../../crates/reader-php/src/run.rs#L7)
 
 Indirect: 20 more parts, through the parts above.
@@ -51,6 +52,7 @@ flowchart TB
   crate__ikarita_reader_php__keep["module keep"]:::this
   crate__ikarita_reader_php__parts["module parts"]
   crate__ikarita_reader_php__paths["module paths"]
+  crate__ikarita_reader_php__reads["module reads"]
   crate__ikarita_reader_php__run["module run"]
   crate__ikarita_reader_php__apps -.-> crate__ikarita_reader_php__keep
   crate__ikarita_reader_php__facts -.-> crate__ikarita_reader_php__keep
@@ -59,6 +61,7 @@ flowchart TB
   crate__ikarita_reader_php__keep -.-> crate__ikarita_reader_php__child
   crate__ikarita_reader_php__keep -.-> crate__ikarita_reader_php__paths
   crate__ikarita_reader_php__parts -.-> crate__ikarita_reader_php__keep
+  crate__ikarita_reader_php__reads -.-> crate__ikarita_reader_php__keep
   crate__ikarita_reader_php__run -.-> crate__ikarita_reader_php__keep
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

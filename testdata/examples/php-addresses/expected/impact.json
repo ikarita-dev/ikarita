@@ -1,0 +1,662 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "js-app:guide",
+        "boxes": [
+          {
+            "part": "php-app:travel",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:travel",
+            "to": "js-app:guide",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-app:desk",
+        "boxes": [
+          {
+            "part": "service:github",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:desk",
+            "to": "service:github",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-app:desk",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-app:travel",
+        "boxes": [
+          {
+            "part": "js-app:guide",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:google",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:acme.io",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:travel",
+            "to": "js-app:guide",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-app:travel",
+            "to": "service:google",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-app:travel",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-app:travel",
+            "to": "web-address:acme.io",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:github",
+        "boxes": [
+          {
+            "part": "php-app:desk",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:desk",
+            "to": "service:github",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:google",
+        "boxes": [
+          {
+            "part": "php-app:travel",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:travel",
+            "to": "service:google",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:openai",
+        "boxes": [
+          {
+            "part": "php-app:travel",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:travel",
+            "to": "service:openai",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "php-app:desk",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:desk",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "web-address:acme.io",
+        "boxes": [
+          {
+            "part": "php-app:travel",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:travel",
+            "to": "web-address:acme.io",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:guide",
+    "selected": [
+      {
+        "part": "js-app:guide",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:guide/server.js",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-app:desk",
+    "selected": [
+      {
+        "part": "php-app:desk",
+        "boxes": [
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:desk/src",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:desk/src",
+        "boxes": [
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:desk/src",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "php-folder:desk/src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:desk/src",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-app:travel",
+    "selected": [
+      {
+        "part": "js-app:guide",
+        "boxes": [
+          {
+            "part": "php-folder:travel/app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:travel/app",
+            "to": "js-app:guide",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-app:travel",
+        "boxes": [
+          {
+            "part": "js-app:guide",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:acme.io",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:travel/app",
+            "to": "js-app:guide",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:travel/app",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:travel/app",
+            "to": "web-address:acme.io",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:travel/app",
+        "boxes": [
+          {
+            "part": "js-app:guide",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:acme.io",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:travel/app",
+            "to": "js-app:guide",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:travel/app",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:travel/app",
+            "to": "web-address:acme.io",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:openai",
+        "boxes": [
+          {
+            "part": "php-folder:travel/app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:travel/app",
+            "to": "service:openai",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "web-address:acme.io",
+        "boxes": [
+          {
+            "part": "php-folder:travel/app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:travel/app",
+            "to": "web-address:acme.io",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:desk/src",
+    "selected": [
+      {
+        "part": "php-file:desk/src/Pay.php",
+        "boxes": [
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:desk/src/Pay.php",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:desk/src",
+        "boxes": [
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:desk/src/Pay.php",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "php-file:desk/src/Pay.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:desk/src/Pay.php",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:travel/app",
+    "selected": [
+      {
+        "part": "js-app:guide",
+        "boxes": [
+          {
+            "part": "php-folder:travel/app/Services",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:travel/app/Services",
+            "to": "js-app:guide",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:travel/app",
+        "boxes": [
+          {
+            "part": "js-app:guide",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:acme.io",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:travel/app/Services",
+            "to": "js-app:guide",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:travel/app/Services",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:travel/app/Services",
+            "to": "web-address:acme.io",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:travel/app/Services",
+        "boxes": [
+          {
+            "part": "js-app:guide",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:acme.io",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:travel/app/Services",
+            "to": "js-app:guide",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:travel/app/Services",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:travel/app/Services",
+            "to": "web-address:acme.io",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:openai",
+        "boxes": [
+          {
+            "part": "php-folder:travel/app/Services",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:travel/app/Services",
+            "to": "service:openai",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "web-address:acme.io",
+        "boxes": [
+          {
+            "part": "php-folder:travel/app/Services",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:travel/app/Services",
+            "to": "web-address:acme.io",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:travel/app/Services",
+    "selected": [
+      {
+        "part": "js-app:guide",
+        "boxes": [
+          {
+            "part": "php-file:travel/app/Services/Weather.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:travel/app/Services/Weather.php",
+            "to": "js-app:guide",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:travel/app/Services/Answers.php",
+        "boxes": [
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:travel/app/Services/Answers.php",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:travel/app/Services/Weather.php",
+        "boxes": [
+          {
+            "part": "js-app:guide",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:acme.io",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:travel/app/Services/Weather.php",
+            "to": "js-app:guide",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:travel/app/Services/Weather.php",
+            "to": "web-address:acme.io",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:travel/app/Services",
+        "boxes": [
+          {
+            "part": "js-app:guide",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:acme.io",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:travel/app/Services/Answers.php",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:travel/app/Services/Weather.php",
+            "to": "js-app:guide",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:travel/app/Services/Weather.php",
+            "to": "web-address:acme.io",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:openai",
+        "boxes": [
+          {
+            "part": "php-file:travel/app/Services/Answers.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:travel/app/Services/Answers.php",
+            "to": "service:openai",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "web-address:acme.io",
+        "boxes": [
+          {
+            "part": "php-file:travel/app/Services/Weather.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:travel/app/Services/Weather.php",
+            "to": "web-address:acme.io",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

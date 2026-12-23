@@ -33,7 +33,7 @@ Indirect: 3 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita-reader-php::parse::annotation`](annotation.md) · approximate · `use` line · [`crates/reader-php/src/parse/annotation.rs:1`](../../../../../crates/reader-php/src/parse/annotation.rs#L1)
-- [module `ikarita-reader-php::parse::walk`](walk.md) · approximate · `use` line · [`crates/reader-php/src/parse/walk.rs:9`](../../../../../crates/reader-php/src/parse/walk.rs#L9)
+- [module `ikarita-reader-php::parse::walk`](walk.md) · approximate · `use` line · [`crates/reader-php/src/parse/walk.rs:11`](../../../../../crates/reader-php/src/parse/walk.rs#L11)
 
 ## Neighbours
 

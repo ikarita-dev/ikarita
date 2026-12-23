@@ -43,9 +43,9 @@ Indirect: 21 more parts, through the parts above.
 - [module `ikarita-reader-php::parts`](parts.md) · approximate · `use` line · [`crates/reader-php/src/parts.rs:9`](../../../../crates/reader-php/src/parts.rs#L9)
 - [module `ikarita-reader-php::routes`](routes.md) · approximate · 4 relations of parts inside · [`crates/reader-php/src/routes/cake.rs:6`](../../../../crates/reader-php/src/routes/cake.rs#L6)
 - [module `ikarita-reader-php::run`](run.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/run.rs:6`](../../../../crates/reader-php/src/run.rs#L6)
-- [module `ikarita-reader-php::services`](services.md) · approximate · `use` line · [`crates/reader-php/src/services.rs:9`](../../../../crates/reader-php/src/services.rs#L9)
+- [module `ikarita-reader-php::services`](services.md) · approximate · `use` line · [`crates/reader-php/src/services.rs:10`](../../../../crates/reader-php/src/services.rs#L10)
 
-Indirect: 12 more parts, through the parts above.
+Indirect: 13 more parts, through the parts above.
 
 ## Neighbours
 

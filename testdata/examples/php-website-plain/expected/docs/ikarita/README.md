@@ -15,7 +15,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - Go code that build constraints exclude for linux/amd64
 - Go imports that a replace directive sends to a different module
 - PHP code in configuration files
-- PHP schedules, addresses and content folders
 - SQL tables
 - UTCP entry points
 - a static folder that a configuration of the framework moves

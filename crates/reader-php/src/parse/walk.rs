@@ -3,12 +3,15 @@ use std::ops::Range;
 
 use tree_sitter::{Node, Tree};
 
+use super::address::{addresses, has_address};
+use super::collect::collect;
 use super::convention::convention;
 use super::errors::errors;
 use super::eval::{Members, members};
 use super::members::Seen;
 use super::names::Names;
 use super::path::{Constants, constant, define, fixed};
+use super::reads::{has_read, reads};
 use super::settings::settings;
 use super::{Call, ClassRef, PhpFile, REFERENCES, Require, doc, line_of, text};
 
@@ -298,6 +301,16 @@ impl<'t> Walk<'_, 't> {
     }
 
     fn finish(mut self, tree: &Tree) -> PhpFile {
+        let (address, read) = (has_address(self.source), has_read(self.source));
+        if address || read {
+            let found = collect(tree, self.source);
+            if address {
+                addresses(&found, self.source, &mut self.file);
+            }
+            if read {
+                reads(&found, self.source, &mut self.file);
+            }
+        }
         let seen = Seen {
             source: self.source,
             names: &self.names,

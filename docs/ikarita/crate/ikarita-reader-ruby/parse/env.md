@@ -25,7 +25,7 @@ None.
 
 ## Uses
 
-None.
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · path in the code · [`crates/reader-ruby/src/parse/env.rs:40`](../../../../../crates/reader-ruby/src/parse/env.rs#L40)
 
 ## Used by
 
@@ -37,8 +37,11 @@ Indirect: 1 more part, through the parts above.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_reader_ruby__parse__env["module env"]:::this
   crate__ikarita_reader_ruby__parse__walk["module walk"]
+  crate__ikarita_reader_ruby__parse__env -.-> crate__ikarita_model
   crate__ikarita_reader_ruby__parse__walk -.-> crate__ikarita_reader_ruby__parse__env
   classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
 ```

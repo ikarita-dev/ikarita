@@ -40,7 +40,7 @@ Indirect: 17 more parts, through the parts above.
 - [module `ikarita-reader-php::parse`](parse.md) · approximate · 1 relation of a part inside · [`crates/reader-php/src/parse/eval/chain.rs:6`](../../../../crates/reader-php/src/parse/eval/chain.rs#L6)
 - [module `ikarita-reader-php::routes`](routes.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-php/src/routes.rs:4`](../../../../crates/reader-php/src/routes.rs#L4)
 
-Indirect: 21 more parts, through the parts above.
+Indirect: 22 more parts, through the parts above.
 
 ## Neighbours
 
