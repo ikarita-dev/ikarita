@@ -1,6 +1,7 @@
 //! The limits of `example-fleet`: `ikarita map --dry-run` on it ends in
 //! less than 5 seconds, the time of `cargo metadata` included (16b), and
-//! its page is at most 465 KB (12g, "The size and the speed"; D162, D261, D330).
+//! its page has at most 285 KB of data and HTML and 180 KB of style and
+//! script (12g, "The size and the speed"; D336, D338).
 
 use std::fs;
 use std::time::{Duration, Instant};
@@ -10,15 +11,56 @@ use super::open_change::before_and_after;
 
 const LIMIT: Duration = Duration::from_secs(5);
 
-/// The largest page of `example-fleet`: 465 KB, 1 KB is 1000 bytes (12g,
-/// D162, D261).
-const PAGE_LIMIT: usize = 465_000;
+/// The data and HTML of the page of `example-fleet` (12g, D338).
+const DATA_LIMIT: usize = 285_000;
+/// The style and the script of the page (12g, D336).
+const CODE_LIMIT: usize = 180_000;
+
+/// The bytes of the inline code and of the data and HTML. Each opening
+/// tag can have attributes, as in the browser test. The code has three
+/// blocks: the script of the ground, the style and the main script.
+fn page_sizes(page: &str) -> Result<(usize, usize), String> {
+    let mut code_bytes = 0;
+    let mut blocks = 0;
+    let mut rest = page;
+    while let Some((_, after_open)) = rest.split_once('<') {
+        rest = after_open;
+        let (after_name, close) = if let Some(after_name) = after_open.strip_prefix("script") {
+            (after_name, "</script>")
+        } else if let Some(after_name) = after_open.strip_prefix("style") {
+            (after_name, "</style>")
+        } else {
+            continue;
+        };
+        if !after_name.starts_with('>') && !after_name.starts_with(char::is_whitespace) {
+            continue;
+        }
+        let (attributes, body) = after_name
+            .split_once('>')
+            .ok_or("the end of an opening tag")?;
+        let (content, after_block) = body.split_once(close).ok_or("the end of a block")?;
+        rest = after_block;
+        if !attributes.contains("application/json") {
+            code_bytes += content.len();
+            blocks += 1;
+        }
+    }
+    if blocks != 3 {
+        return Err(format!("the page has {blocks} code blocks, expected 3"));
+    }
+    Ok((code_bytes, page.len() - code_bytes))
+}
 
 fn check_page_size(page: &str) -> Result<(), String> {
-    let size = page.len();
-    if size > PAGE_LIMIT {
+    let (code, data) = page_sizes(page)?;
+    if code > CODE_LIMIT {
         return Err(format!(
-            "the page of example-fleet is {size} bytes, more than {PAGE_LIMIT}"
+            "the style and the script of the page of example-fleet have {code} bytes, more than {CODE_LIMIT}"
+        ));
+    }
+    if data > DATA_LIMIT {
+        return Err(format!(
+            "the data and the HTML of the page of example-fleet have {data} bytes, more than {DATA_LIMIT}"
         ));
     }
     Ok(())
@@ -41,7 +83,7 @@ fn map_dry_run_on_example_fleet_takes_less_than_five_seconds() {
 /// point, so that the page also holds the change data (12g, "The
 /// automatic check of the page").
 #[test]
-fn the_page_of_example_fleet_is_at_most_465_kb() {
+fn the_page_of_example_fleet_is_within_the_code_and_data_limits() {
     let repo = before_and_after("example-fleet", true);
     let ran = repo.run(&["open", "--out", "../tmp/map.html", "--since", "HEAD~1"]);
     assert_eq!(ran.code, Some(0), "{}", ran.stderr);
