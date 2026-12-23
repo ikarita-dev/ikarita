@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the overview"
 description: "Says what ikarita is, what v0 contains and what it does not contain, the rules that apply to each part of the spec, and how to read the spec: the files in reading order and the words must and can."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:53:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T00:44:43+09:00" }
 ---
 
 This is the first file of the spec of ikarita v0. A builder reads it
@@ -249,6 +249,14 @@ one of them.
 | [29b](/spec/29b-description-file-command.md) | Description file | no choice, `ikarita describe`, the check, the hook and the agents, two branches |
 | [29c](/spec/29c-description-file-page.md) | Description file | Edit and Commit in the card of a served page, the local server, the size, the tests, the order of work |
 | [30a](/spec/30a-smooth-start.md) | Smooth start | The order of the ways to install, the install script, cargo binstall, `llms.txt`, the skill section "Show the map to the person", the prompt for an agent, the tests |
+| [32a](/spec/32a-python-reader.md) | Python reader (a draft, issue 10) | the releases A, B and C, the files, the Apps, the words, the tags |
+| [32b](/spec/32b-python-inside.md) | Python reader | the folders and files, `__init__.py`, what is left out, the static folders, the descriptions, the docstrings and the hash of the code |
+| [32c](/spec/32c-python-relations.md) | Python reader | the imports, the re-exports, the roots, the names in strings, the packages of the repository |
+| [32d](/spec/32d-python-services.md) | Python reader | the services, the AI and data work, the database engine, the variables, the first rows of `pypi` |
+| [32e](/spec/32e-python-examples.md) | Python reader | the parser and its measures, the limits, the examples, the tests, the slices of release A, the risks |
+| [32f](/spec/32f-python-routes-commands.md) | Python reader | release B: the routes, the templates, the commands, the tools of an MCP server |
+| [32g](/spec/32g-python-jobs-addresses.md) | Python reader | release C: the jobs, the addresses, the content folders, the notebooks, the calls of the JavaScript |
+| [32h](/spec/32h-python-decisions.md) | Python reader | the decisions for the lead, the proposed rows D610 to D640, out of scope, the sources, what is not verified |
 
 # Decisions covered
 

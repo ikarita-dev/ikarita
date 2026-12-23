@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-24
+
+- The draft of the Python reader (issue 10) is on the branch `docs/python-spec`: the specs `32a` to `32h`. Nothing is built. The plan has three small releases after PHP: A, the Apps, the parts, the imports, the descriptions, the services and the database engine; B, the routes, the templates, the commands and the tools of an MCP server; C, the schedules, the addresses, the content folders, the notebooks and the calls of the JavaScript. The measures come from public repositories: `tree-sitter-python` 0.25.0 adds 0.50 MB to the binary and reads 16 506 files with no error. An `__init__.py` with no code is no box, and the reader follows a name that it re-exports to the file that defines it. The owner gave the open decisions to the lead on this day; `32h` has 13 of them, each with a recommendation. The rows D610 to D640 are proposed in `32h` only.
+
 ## 2026-12-23
 
 - The description file (29a to 29c) is built on the branch `feat/description-file`, for `0.1.0-alpha.19`; the version is not raised and nothing is published. Each description now goes into `docs/ikarita/descriptions/`, one TOML file for each App, with no change to a code file. `ikarita describe` writes, removes, lists and imports the texts. The card names the source of each text, who wrote it, when and for which commit; one quiet line says when the code changed after the text, and no check fails on it. A page that `ikarita open` serves has `Edit`, `Save` and `Commit` on each card. An entry follows its part at a rename. The repair of the index after a commit of paths goes path by path (D547). The map data has format 7 and the snapshot version 9 (D548).
