@@ -1,7 +1,7 @@
 # {{NAME}}
 
-> {{NAME}} is a CLI tool. It reads the Rust, Go, TypeScript, JavaScript and
-> Ruby code of one git repository and draws a map of its parts. The map
+> {{NAME}} is a CLI tool. It reads the Rust, Go, TypeScript, JavaScript,
+> Ruby and PHP code of one git repository and draws a map of its parts. The map
 > answers four questions: What is the architecture now? What does each part
 > do? What changed? What does each part impact? Version {{VERSION}}, for
 > macOS and Linux. Windows is not supported yet.
@@ -29,7 +29,10 @@
 - For TypeScript, JavaScript and Ruby: each content folder that the code
   reads, with the pages that show it (`shown at`), and the static folder
   of a website. One box for each folder.
-- Not covered yet: content and static folders of Go, Rust and PHP, and the
+- For PHP: the apps of Laravel, Symfony and CakePHP, Composer packages and
+  plain PHP, with their classes, services and static folder. Not yet: the
+  routes, views, commands, schedules and content folders of PHP.
+- Not covered yet: content and static folders of Go and Rust, and the
   source folder of a Wrangler file.
 
 ## The commands for an agent

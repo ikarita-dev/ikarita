@@ -184,7 +184,7 @@ test('Install and Start say what each language needs', async ({ page }) => {
     await page.goto(at(path));
     const text = page.locator(needs).first();
     await expect(text).toContainText('git 2.31 or later');
-    await expect(text).toContainText('TypeScript, JavaScript and Ruby need nothing more');
+    await expect(text).toContainText('TypeScript, JavaScript, Ruby and PHP need nothing more');
   }
 });
 

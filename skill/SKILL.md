@@ -36,7 +36,8 @@ needed):
    check them after it. "Indirect" counts those that use it through others.
 4. Read "What the map did not look for": two parts with no line can still be
    related (a call over the network). `approximate`: a parse, no type-check;
-   `exact`: a Cargo dependency, an import, a `require` or a binding name.
+   `exact`: a Cargo dependency, an import, a `require`, a class name of PHP
+   or a binding name.
 5. A part that you change says "No description yet.": see below.
 6. For the data as JSON, run `{{NAME}} map --json --dry-run`.
    The key `data` inside `map` holds the parts and the relations.

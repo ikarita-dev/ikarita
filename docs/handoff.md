@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-23"
 description: "The state of the work on ikarita: the published version, the release that is prepared, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:53:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T02:09:10+09:00" }
 ---
 
 # Handoff — the state of 2026-12-23
@@ -76,14 +76,15 @@ The owner confirmed this order of the releases on 2026-12-23:
    its rows on 2026-12-23 and gave the permission to publish when all is
    green. There is nothing to choose: `ikarita template` is gone (D590),
    and `ikarita check` only warns by default (D594).
-2. **PHP (issue #9), from `0.1.0-alpha.20`**, probably in more than one
-   small release. PHP gets its static folder with its reader.
+2. **PHP (issue #9): `0.1.0-alpha.20`, `0.1.0-alpha.21` and
+   `0.1.0-alpha.22`** (specs `31a` to `31g`). Release A is built on
+   `feat/php-a` and not published. Its new crate `ikarita-reader-php` needs
+   a first publish by hand (`16b`, "A new crate").
 3. **Python (issue #10).**
 4. **Release B of the content folders and the static folders:** Go, Rust
    and the source folder of a Wrangler file (D510).
 
-The version numbers after `0.1.0-alpha.20` move when PHP needs more than
-one release.
+Python starts after `0.1.0-alpha.22`.
 
 ## 4. Other open items
 

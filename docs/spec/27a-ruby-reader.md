@@ -4,7 +4,7 @@ title: "ikarita spec 27a — the Ruby reader: files, Apps, words, parser and lim
 description: "How the Ruby reader of issue 8 finds its files and its Apps (a gem, a Rails app, a Rails engine, a Rack app, a Ruby program), gives their word, outputs and tags, which files it reads as data (Gemfile, gemspec, config/application.rb, config.ru, config/database.yml), its parser tree-sitter-ruby, its limits, its speed and its entries. The first of five files on the Ruby reader; accepted by the owner on 2026-12-19."
 tags: [ikarita, spec, ruby, issue-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-20T00:34:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T02:09:10+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-19T12:58:00+09:00" }
 ---
 
@@ -99,6 +99,9 @@ of its Apps only build the code of the Rails app:
   no other package that names it;
 - the folder `app/javascript` of a folder with `config/importmap.rb`, with
   no package. It is one folder with the word `browser code`.
+
+From the PHP reader (31a, D556), `vite`, `vp`, `mix` and `encore` count as
+build commands here too (example `ruby-rails-vite`).
 
 The reader gives the Rails apps and engines in the list `hosts` of its
 facts, and the JavaScript reader gives these two Apps in the list `joins`.

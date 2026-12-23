@@ -2,6 +2,7 @@
 
 ## 2026-12-24
 
+- Release A of the PHP reader (31a to 31d) is complete on the branch `feat/php-a`: slices 7 to 10. The version is not raised and nothing is published. New after slice 6: the names that CakePHP finds by its convention give dashed lines (D567, D602); a PHP app and the JavaScript that it builds are one box, and a Rails app with Vite too (D556, D604, D605); the services of 84 Composer packages, the database engine with a note when only a default names it, and the variables (D572 to D574, D606 to D608); the speed test; the README, the guide, `llms.txt` and the skill name PHP. The binary is 1.66 MB larger (the limit is 2.0 MB, D603). A server that a test starts now ends with the test, also when the test fails.
 - The PHP reader, slices 1 to 6 of release A (31a to 31d), is on the branch `feat/php-a`; the version is not raised and nothing is published. The new crate `ikarita-reader-php` finds Laravel, Symfony and CakePHP apps, Composer packages and plain PHP websites, keeps the files that Composer loads, draws an exact line for each class name, and takes the PHPDoc block of a class as its description. The map data has format 8 and the snapshot version 10 (D575). The hash of the code of a PHP file leaves out its comments (D598). The rows D552 to D571 and D575 that this part needs and the rows D597 to D601 of the build are in the decisions. Still to come: the names of CakePHP, one box with the JavaScript, the services and the database, the speed test, the guide and the README.
 
 ## 2026-12-23

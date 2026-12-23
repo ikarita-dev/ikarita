@@ -4,7 +4,7 @@ title: "ikarita spec 31d — the PHP reader: examples, tests, data, order of wor
 description: "The made-up example repositories of release A of the PHP reader (a Laravel app, a Symfony app, a CakePHP app, a plain library, a monorepo, a website with no composer.json, descriptions, class names, files with errors), the tests, the change of the map data and of the committed map, the order of work in slices with a checkpoint for the owner, the size and the speed goal, and the risks. The fourth of seven files on the PHP reader; the owner accepted the plan on 2026-12-23."
 tags: [ikarita, spec, php, issue-9]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T00:56:25+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T02:09:10+09:00" }
 ---
 
 This file is the fourth of seven files on the PHP reader (release A). All
@@ -200,12 +200,15 @@ you see what a change of a model can break?"
   2026-12-24, D603). Measured after slice 6: 1.53 MB more (17 649 344 to
   19 175 008 bytes). The tables of the grammar are 1.09 MB of it (31a), and
   no code of ours can make them smaller. So the first limit of 1.5 MB left
-  too little for the reader.
+  too little for the reader. Measured after slice 10: **1.66 MB** more
+  (17 649 344 to 19 308 688 bytes).
 - **The page:** the words of two facts, `class` and the note of the
   default: less than 300 bytes (an estimate). The limit of D162 holds.
 - **The speed** (D318): a new speed test of 1 000 files of 5 KB in one
   Laravel app that name each other: at most 1 second in the release build
   on the computer of the measures of 19a. It runs alone (D495, D496).
+  Built in `tests/speed/php.rs`. Measured on 2026-12-24: **0.87 to 0.89 s**
+  in the release build (1.10 s in the first run), 1.4 s in the debug build.
 - A large public Laravel app has 2 213 kept files; a large CakePHP app
   about 2 000. Both are far under the limit of 20 000.
 
