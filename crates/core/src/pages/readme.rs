@@ -106,7 +106,10 @@ fn descriptions(pages: &Pages, blocks: &mut Blocks) {
         missing.len(),
         code.len()
     ));
-    blocks.push("The description of a part is its doc comment in the code.");
+    blocks.push(format!(
+        "The description of a part is its entry in `{}/descriptions/`, else its doc comment in the code.",
+        super::map_folder()
+    ));
     if !missing.is_empty() {
         // The parts of the map are sorted by stable name.
         let lines: Vec<String> = missing

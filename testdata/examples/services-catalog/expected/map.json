@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "crate:api",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "The API of the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The API of the shop.",
           "place": {
@@ -60,6 +61,7 @@
       ],
       "description": {
         "summary": "The types that the API and the tools share.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The types that the API and the tools share.",
           "place": {
@@ -132,6 +134,7 @@
       "outputs": [],
       "description": {
         "summary": "Command mailer sends the mails of the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Command mailer sends the mails of the shop.",
           "place": {
@@ -168,6 +171,7 @@
       ],
       "description": {
         "summary": "Command mailer sends the mails of the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Command mailer sends the mails of the shop.",
           "place": {
@@ -204,6 +208,7 @@
       ],
       "description": {
         "summary": "Package send sends the daily mail.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package send sends the daily mail.",
           "place": {
@@ -240,6 +245,7 @@
       ],
       "description": {
         "summary": "The shop website.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The start of the shop website.",
           "place": {
@@ -294,6 +300,7 @@
       "outputs": [],
       "description": {
         "summary": "Sends the mail of an order.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Sends the mail of an order.",
           "place": {
@@ -328,6 +335,7 @@
       "outputs": [],
       "description": {
         "summary": "The start of the shop website.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The start of the shop website.",
           "place": {
@@ -362,6 +370,7 @@
       "outputs": [],
       "description": {
         "summary": "Takes the payment of an order.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Takes the payment of an order.",
           "place": {
@@ -396,6 +405,7 @@
       "outputs": [],
       "description": {
         "summary": "Counts the visits of the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Counts the visits of the shop.",
           "place": {
@@ -451,6 +461,7 @@
       "outputs": [],
       "description": {
         "summary": "The bills of the orders.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The bills of the orders.",
           "place": {
@@ -485,6 +496,7 @@
       "outputs": [],
       "description": {
         "summary": "The orders in the database.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The orders in the database.",
           "place": {

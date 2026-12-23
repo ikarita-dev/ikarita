@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "go-module:.",
@@ -12,6 +12,7 @@
       "outputs": [],
       "description": {
         "summary": "Package inventory counts the items on each shelf of the store.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package inventory counts the items on each shelf of the store.",
           "place": {
@@ -48,6 +49,7 @@
       ],
       "description": {
         "summary": "Package inventory counts the items on each shelf of the store.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package inventory counts the items on each shelf of the store.",
           "place": {
@@ -84,6 +86,7 @@
       ],
       "description": {
         "summary": "Command count prints the number of items that it gets as arguments.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Command count prints the number of items that it gets as arguments.",
           "place": {

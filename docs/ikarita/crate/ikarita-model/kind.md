@@ -29,12 +29,12 @@ None.
 
 ## Used by
 
-- [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line, path in the code · [`crates/model/src/boundary.rs:18`](../../../../crates/model/src/boundary.rs#L18)
+- [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line, path in the code · [`crates/model/src/boundary.rs:19`](../../../../crates/model/src/boundary.rs#L19)
 - [module `ikarita-model::folder_part`](folder_part.md) · approximate · `use` line, path in the code · [`crates/model/src/folder_part.rs:3`](../../../../crates/model/src/folder_part.rs#L3)
-- [module `ikarita-model::map`](map.md) · approximate · `use` line · [`crates/model/src/map.rs:10`](../../../../crates/model/src/map.rs#L10)
+- [module `ikarita-model::map`](map.md) · approximate · `use` line · [`crates/model/src/map.rs:11`](../../../../crates/model/src/map.rs#L11)
 - [module `ikarita-model::stable_name`](stable_name.md) · approximate · `use` line · [`crates/model/src/stable_name.rs:9`](../../../../crates/model/src/stable_name.rs#L9)
 
-Indirect: 7 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Neighbours
 

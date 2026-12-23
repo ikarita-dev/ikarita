@@ -39,7 +39,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 2 of 13 parts have no description in the code.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [Go module `tools`](go-module/tools.md) · [`tools/go.mod`](../../tools/go.mod)
 - [Go module `tools/a/b`](go-module/tools-a-b.md) · [`tools/a/b/go.mod`](../../tools/a/b/go.mod)

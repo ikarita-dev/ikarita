@@ -21,6 +21,7 @@ fn kind_of(stable_name: &str) -> &'static PartKind {
 pub(crate) fn described(text: &str) -> Option<Description> {
     Some(Description {
         summary: text.to_owned(),
+        description_file: None,
         doc_comment: Some(ikarita_model::Text {
             text: text.to_owned(),
             place: Place::line("src/lib.rs", 1),

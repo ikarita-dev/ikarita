@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "crate:orders",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "Takes the orders of the customers.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Takes the orders of the customers.",
           "place": {
@@ -51,6 +52,7 @@
       ],
       "description": {
         "summary": "Keeps the count of each item.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Keeps the count of each item.",
           "place": {

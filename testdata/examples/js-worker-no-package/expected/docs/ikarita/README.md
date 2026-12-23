@@ -29,7 +29,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 6 of 6 parts have no description in the code.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [website `page`](js-app/page.md) · [`page/wrangler.jsonc`](../../page/wrangler.jsonc)
 - [Worker `workers/mail`](js-app/workers-mail.md) · [`workers/mail/wrangler.jsonc`](../../workers/mail/wrangler.jsonc)

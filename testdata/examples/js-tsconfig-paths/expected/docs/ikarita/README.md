@@ -31,7 +31,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 11 of 11 parts have no description in the code.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [Node.js program `shop`](js-app/@root.md) · [`package.json`](../../package.json)
 - [JavaScript file `old/a.js`](js-app/@root/old/a~2ejs.md) · [`old/a.js`](../../old/a.js)

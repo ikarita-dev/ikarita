@@ -32,7 +32,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 11 of 17 parts have no description in the code.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [JavaScript file `app/javascript/controllers/map_controller.js`](ruby-app/@root/app/javascript/controllers/map_controller~2ejs.md) · [`app/javascript/controllers/map_controller.js`](../../app/javascript/controllers/map_controller.js)
 - [folder `agent`](ruby-app/@root/trip~2dplanner~2dagent/agent.md) · [`agent/server.js`](../../agent/server.js)

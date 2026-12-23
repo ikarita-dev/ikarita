@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "crate:solo",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "Counts the visits of one page.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Counts the visits of one page.",
           "place": {

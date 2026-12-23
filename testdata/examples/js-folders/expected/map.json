@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "js-app:web",
@@ -95,6 +95,7 @@
       "outputs": [],
       "description": {
         "summary": "Starts the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Starts the shop.",
           "place": {
@@ -152,6 +153,7 @@
       "outputs": [],
       "description": {
         "summary": "Starts the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Starts the shop.",
           "place": {

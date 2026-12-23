@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "ruby-app:app-host",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "The host app of the accounts.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The host app of the accounts.",
           "place": {
@@ -58,6 +59,7 @@
       ],
       "description": {
         "summary": "Sign-in by a magic link for Rails apps.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Sign-in by a magic link.",
           "place": {
@@ -101,6 +103,7 @@
       "outputs": [],
       "description": {
         "summary": "Signs a person in with a magic link.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Signs a person in with a magic link.",
           "place": {
@@ -135,6 +138,7 @@
       "outputs": [],
       "description": {
         "summary": "The sign-in pages of the engine.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The sign-in pages of the engine.",
           "place": {
@@ -169,6 +173,7 @@
       "outputs": [],
       "description": {
         "summary": "Sends a link that signs a person in.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Sends a link that signs a person in.",
           "place": {
@@ -203,6 +208,7 @@
       "outputs": [],
       "description": {
         "summary": "Sign-in by a magic link.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Sign-in by a magic link.",
           "place": {
@@ -237,6 +243,7 @@
       "outputs": [],
       "description": {
         "summary": "Mounts the accounts in a Rails app.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Mounts the accounts in a Rails app.",
           "place": {
@@ -439,6 +446,7 @@
       "outputs": [],
       "description": {
         "summary": "Sign-in by a magic link.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Sign-in by a magic link.",
           "place": {

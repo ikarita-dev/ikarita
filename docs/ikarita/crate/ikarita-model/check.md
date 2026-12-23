@@ -26,6 +26,7 @@ None.
 
 ## Uses
 
+- [module `ikarita-model::description`](description.md) · approximate · 1 relation of a part inside · [`crates/model/src/check/part.rs:7`](../../../../crates/model/src/check/part.rs#L7)
 - [module `ikarita-model::map`](map.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/model/src/check.rs:10`](../../../../crates/model/src/check.rs#L10)
 - [module `ikarita-model::path`](path.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/model/src/check.rs:11`](../../../../crates/model/src/check.rs#L11)
 - [module `ikarita-model::stable_name`](stable_name.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/model/src/check.rs:12`](../../../../crates/model/src/check.rs#L12)
@@ -42,11 +43,13 @@ Indirect: 1 more part, through the parts above.
 ```mermaid
 flowchart TB
   crate__ikarita_model__check["module check"]:::this
+  crate__ikarita_model__description["module description"]
   crate__ikarita_model__json["module json"]
   crate__ikarita_model__map["module map"]
   crate__ikarita_model__path["module path"]
   crate__ikarita_model__stable_Uname["module stable_name"]
   crate__ikarita_model__values["module values"]
+  crate__ikarita_model__check -.-> crate__ikarita_model__description
   crate__ikarita_model__check -.-> crate__ikarita_model__map
   crate__ikarita_model__check -.-> crate__ikarita_model__path
   crate__ikarita_model__check -.-> crate__ikarita_model__stable_Uname
@@ -57,10 +60,11 @@ flowchart TB
 
 ## Inside
 
-This part has 1 part inside, 4 related parts outside and 4 relations.
+This part has 1 part inside, 5 related parts outside and 5 relations.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_model__description["module description"]:::outside
   crate__ikarita_model__map["module map"]:::outside
   crate__ikarita_model__path["module path"]:::outside
   crate__ikarita_model__stable_Uname["module stable_name"]:::outside
@@ -68,6 +72,7 @@ flowchart TB
   subgraph crate__ikarita_model__check ["module check"]
     crate__ikarita_model__check__part["module part"]
   end
+  crate__ikarita_model__check__part -.-> crate__ikarita_model__description
   crate__ikarita_model__check__part -.-> crate__ikarita_model__map
   crate__ikarita_model__check__part -.-> crate__ikarita_model__path
   crate__ikarita_model__check__part -.-> crate__ikarita_model__stable_Uname
@@ -79,4 +84,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-model::check::part`](check/part.md) · The rules of one part of the map data (02a, 02b, 02c): its tree, its role, its description, its lists, its span and its files. · uses 4, used by 0
+- [module `ikarita-model::check::part`](check/part.md) · The rules of one part of the map data (02a, 02b, 02c): its tree, its role, its description, its lists, its span and its files. · uses 5, used by 0

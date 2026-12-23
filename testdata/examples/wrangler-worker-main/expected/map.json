@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "crate:admin-worker",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "The Worker of the administrators, deployed from deploy/admin.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The Worker of the administrators, deployed from deploy/admin.",
           "place": {
@@ -63,6 +64,7 @@
       ],
       "description": {
         "summary": "The Worker of the app.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The Worker of the app.",
           "place": {
@@ -112,6 +114,7 @@
       ],
       "description": {
         "summary": "The Worker b, made from the classic template.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The Worker b, made from the classic template.",
           "place": {
@@ -162,6 +165,7 @@
       ],
       "description": {
         "summary": "The code that only the Worker b uses.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The code that only the Worker b uses.",
           "place": {
@@ -351,6 +355,7 @@
       "outputs": [],
       "description": {
         "summary": "Reads the items from the database.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads the items from the database.",
           "place": {

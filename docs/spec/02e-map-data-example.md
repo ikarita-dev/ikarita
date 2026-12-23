@@ -31,7 +31,7 @@ the same texts.
 
 ```json
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "crate:shop-core",
@@ -46,6 +46,7 @@ the same texts.
       ],
       "description": {
         "summary": "The rules of the shop: what an order is, how a price is calculated, and when a product is in stock.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The rules of the shop: what an order is, how a price is calculated, and\nwhen a product is in stock. It has no knowledge of HTTP or of the database.",
           "place": {
@@ -83,6 +84,7 @@ the same texts.
       ],
       "description": {
         "summary": "Reads and writes orders, products and files.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads and writes orders, products and files. It is the only crate that\nknows the tables of the database.",
           "place": {
@@ -169,6 +171,7 @@ the same texts.
       "outputs": [],
       "description": {
         "summary": "Reads and writes the orders.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads and writes the orders.",
           "place": {

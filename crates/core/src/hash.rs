@@ -72,7 +72,7 @@ impl<'a> Lines<'a> {
 
     /// The SHA-256 of the lines of `range` that are in no range of
     /// `marked`, which is sorted with no overlap (see `merge_ranges`).
-    fn hash_except(&self, range: LineRange, marked: &[LineRange]) -> String {
+    pub(crate) fn hash_except(&self, range: LineRange, marked: &[LineRange]) -> String {
         let (first, last) = range;
         let mut hasher = Sha256::new();
         let mut next = first;

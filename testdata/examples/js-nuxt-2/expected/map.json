@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "js-app:.",
@@ -109,6 +109,7 @@
       "outputs": [],
       "description": {
         "summary": "The page for each path that no other page has.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The page for each path that no other page has.",
           "place": {
@@ -152,6 +153,7 @@
       "outputs": [],
       "description": {
         "summary": "The start page: the card of the person who is signed in.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The start page: the card of the person who is signed in.",
           "place": {

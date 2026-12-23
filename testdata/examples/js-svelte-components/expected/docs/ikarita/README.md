@@ -30,7 +30,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 13 of 16 parts have no description in the code.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [Svelte component `src/routes/(app)/settings/+page.svelte`](js-app/@root/src/routes/~28app~29/settings/~2bpage~2esvelte.md) · [`src/routes/(app)/settings/+page.svelte`](../../src/routes/%28app%29/settings/+page.svelte)
 - [Svelte component `src/routes/+layout.svelte`](js-app/@root/src/routes/~2blayout~2esvelte.md) · [`src/routes/+layout.svelte`](../../src/routes/+layout.svelte)

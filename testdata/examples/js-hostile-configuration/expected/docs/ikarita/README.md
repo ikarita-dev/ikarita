@@ -35,7 +35,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 2 of 2 parts have no description in the code.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [library `good`](js-app/good.md) · [`good/package.json`](../../good/package.json)
 - [TypeScript file `good/a.ts`](js-app/good/a~2ets.md) · [`good/a.ts`](../../good/a.ts)

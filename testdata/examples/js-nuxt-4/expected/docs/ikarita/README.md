@@ -32,7 +32,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 12 of 14 parts have no description in the code.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [Nuxt app `orders`](js-app/@root.md) · [`package.json`](../../package.json)
 - [Vue component `app/app.vue`](js-app/@root/app/app~2evue.md) · [`app/app.vue`](../../app/app.vue)

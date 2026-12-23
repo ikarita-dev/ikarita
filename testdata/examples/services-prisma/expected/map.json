@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "database:postgresql",
@@ -52,6 +52,7 @@
       ],
       "description": {
         "summary": "An App with one Prisma schema.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads the orders.",
           "place": {
@@ -98,6 +99,7 @@
       ],
       "description": {
         "summary": "An App with two Prisma schemas of two providers.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads the users.",
           "place": {
@@ -145,6 +147,7 @@
       ],
       "description": {
         "summary": "An App with a driver of PostgreSQL.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads the stock.",
           "place": {
@@ -188,6 +191,7 @@
       "outputs": [],
       "description": {
         "summary": "Reads the orders.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads the orders.",
           "place": {
@@ -222,6 +226,7 @@
       "outputs": [],
       "description": {
         "summary": "Reads the users.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads the users.",
           "place": {
@@ -256,6 +261,7 @@
       "outputs": [],
       "description": {
         "summary": "Reads the stock.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads the stock.",
           "place": {
@@ -290,6 +296,7 @@
       "outputs": [],
       "description": {
         "summary": "Reads the orders.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads the orders.",
           "place": {
@@ -322,6 +329,7 @@
       "outputs": [],
       "description": {
         "summary": "Reads the users.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads the users.",
           "place": {
@@ -354,6 +362,7 @@
       "outputs": [],
       "description": {
         "summary": "Reads the stock.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads the stock.",
           "place": {

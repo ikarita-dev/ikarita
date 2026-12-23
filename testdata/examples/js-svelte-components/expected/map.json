@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "js-app:.",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "The store on SvelteKit.",
+        "descriptionFile": null,
         "docComment": null,
         "manifestDescription": {
           "text": "The store on SvelteKit.",
@@ -53,6 +54,7 @@
       "outputs": [],
       "description": {
         "summary": "A button that counts the clicks of the person.",
+        "descriptionFile": null,
         "docComment": {
           "text": "A button that counts the clicks of the person.",
           "place": {
@@ -142,6 +144,7 @@
       "outputs": [],
       "description": {
         "summary": "The start page: the list of items.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The start page: the list of items.",
           "place": {

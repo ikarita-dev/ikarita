@@ -40,7 +40,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 18 of 38 parts have no description in the code.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [Ruby file `app/controllers/application_controller.rb`](ruby-app/@root/app/controllers/application_controller~2erb.md) · [`app/controllers/application_controller.rb`](../../app/controllers/application_controller.rb)
 - [Ruby file `app/mailers/application_mailer.rb`](ruby-app/@root/app/mailers/application_mailer~2erb.md) · [`app/mailers/application_mailer.rb`](../../app/mailers/application_mailer.rb)

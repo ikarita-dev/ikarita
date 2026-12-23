@@ -31,7 +31,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 6 of 6 parts have no description in the code.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [website `site`](js-app/site.md) · [`site/index.html`](../../site/index.html)
 - [JavaScript file `site/js/menu.js`](js-app/site/js/menu~2ejs.md) · [`site/js/menu.js`](../../site/js/menu.js)

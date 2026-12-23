@@ -30,7 +30,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 7 of 7 parts have no description in the code.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [Astro website `site`](js-app/@root.md) · [`package.json`](../../package.json)
 - [library `lib`](js-app/lib.md) · [`lib/package.json`](../../lib/package.json)

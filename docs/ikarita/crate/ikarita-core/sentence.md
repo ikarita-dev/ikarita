@@ -28,6 +28,7 @@ None.
 ## Used by
 
 - [module `ikarita-core::describe`](describe.md) · approximate · `use` line · [`crates/core/src/describe.rs:7`](../../../../crates/core/src/describe.rs#L7)
+- [module `ikarita-core::entries`](entries.md) · approximate · `use` line · [`crates/core/src/entries.rs:13`](../../../../crates/core/src/entries.rs#L13)
 
 Indirect: 2 more parts, through the parts above.
 
@@ -36,8 +37,10 @@ Indirect: 2 more parts, through the parts above.
 ```mermaid
 flowchart TB
   crate__ikarita_core__describe["module describe"]
+  crate__ikarita_core__entries["module entries"]
   crate__ikarita_core__sentence["module sentence"]:::this
   crate__ikarita_core__describe -.-> crate__ikarita_core__sentence
+  crate__ikarita_core__entries -.-> crate__ikarita_core__sentence
   classDef this stroke-width:3px
 ```
 

@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "content-folder:content",
@@ -51,6 +51,7 @@
       ],
       "description": {
         "summary": "The website of the school.",
+        "descriptionFile": null,
         "docComment": null,
         "manifestDescription": {
           "text": "The website of the school.",
@@ -89,6 +90,7 @@
       ],
       "description": {
         "summary": "Reads the lessons.",
+        "descriptionFile": null,
         "docComment": null,
         "manifestDescription": {
           "text": "Reads the lessons.",
@@ -123,6 +125,7 @@
       "outputs": [],
       "description": {
         "summary": "The list of the lessons.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The list of the lessons.",
           "place": {
@@ -233,6 +236,7 @@
       ],
       "description": {
         "summary": "The help desk of the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The help desk of the shop.",
           "place": {
@@ -276,6 +280,7 @@
       "outputs": [],
       "description": {
         "summary": "Shows the questions and their answers.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Shows the questions and their answers.",
           "place": {
@@ -320,6 +325,7 @@
       "outputs": [],
       "description": {
         "summary": "The questions, from the content of all Apps.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The questions, from the content of all Apps.",
           "place": {

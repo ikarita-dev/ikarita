@@ -14,9 +14,10 @@ use std::path::PathBuf;
 use crate::address::{
     AddressFact, ListenFact, LocalCallFact, PathCallFact, RouteFact, VarAddressFact,
 };
+use crate::description::Text;
 use crate::folder_part::ReadFact;
 use crate::kind::{Kind, PartKind};
-use crate::map::{EntryPoint, Fact, NotLookedFor, Page, Place, Span, Text};
+use crate::map::{EntryPoint, Fact, NotLookedFor, Page, Place, Span};
 use crate::package::{PackageFact, RunsFact, VariableFact, WorkerMainFact};
 use crate::parse::ParseServer;
 use crate::runner::{CommandRunner, ReaderError};

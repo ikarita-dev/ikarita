@@ -29,7 +29,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 7 of 7 parts have no description in the code.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [Next.js app `shop`](js-app/@root.md) · [`package.json`](../../package.json)
 - [TypeScript file `app/page.tsx`](js-app/@root/app/page~2etsx.md) · [`app/page.tsx`](../../app/page.tsx)

@@ -32,7 +32,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 12 of 18 parts have no description in the code.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [website `cli-site`](js-app/cli~2dsite.md) · [`cli-site/index.html`](../../cli-site/index.html)
 - [JavaScript file `app/views/pwa/service-worker.js`](ruby-app/@root/app/views/pwa/service~2dworker~2ejs.md) · [`app/views/pwa/service-worker.js`](../../app/views/pwa/service-worker.js)

@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "crate:limit-boxes",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "A level with 11 boxes.",
+        "descriptionFile": null,
         "docComment": {
           "text": "A level with 11 boxes.",
           "place": {
@@ -51,6 +52,7 @@
       ],
       "description": {
         "summary": "A level with exactly 10 boxes, 20 lines and 5 boxes in one rank.",
+        "descriptionFile": null,
         "docComment": {
           "text": "A level with exactly 10 boxes, 20 lines and 5 boxes in one rank.",
           "place": {
@@ -88,6 +90,7 @@
       ],
       "description": {
         "summary": "A level with 10 boxes and 21 lines.",
+        "descriptionFile": null,
         "docComment": {
           "text": "A level with 10 boxes and 21 lines.",
           "place": {
@@ -125,6 +128,7 @@
       ],
       "description": {
         "summary": "A level with 6 boxes in one rank.",
+        "descriptionFile": null,
         "docComment": {
           "text": "A level with 6 boxes in one rank.",
           "place": {
@@ -160,6 +164,7 @@
       "outputs": [],
       "description": {
         "summary": "The part a1.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part a1.",
           "place": {
@@ -196,6 +201,7 @@
       "outputs": [],
       "description": {
         "summary": "The part a2.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part a2.",
           "place": {
@@ -232,6 +238,7 @@
       "outputs": [],
       "description": {
         "summary": "The part a3.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part a3.",
           "place": {
@@ -268,6 +275,7 @@
       "outputs": [],
       "description": {
         "summary": "The part a4.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part a4.",
           "place": {
@@ -304,6 +312,7 @@
       "outputs": [],
       "description": {
         "summary": "The part m1.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part m1.",
           "place": {
@@ -340,6 +349,7 @@
       "outputs": [],
       "description": {
         "summary": "The part m2.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part m2.",
           "place": {
@@ -376,6 +386,7 @@
       "outputs": [],
       "description": {
         "summary": "The part m3.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part m3.",
           "place": {
@@ -412,6 +423,7 @@
       "outputs": [],
       "description": {
         "summary": "The part m4.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part m4.",
           "place": {
@@ -448,6 +460,7 @@
       "outputs": [],
       "description": {
         "summary": "The part z1.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part z1.",
           "place": {
@@ -484,6 +497,7 @@
       "outputs": [],
       "description": {
         "summary": "The part z2.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part z2.",
           "place": {
@@ -520,6 +534,7 @@
       "outputs": [],
       "description": {
         "summary": "The part z3.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part z3.",
           "place": {
@@ -556,6 +571,7 @@
       "outputs": [],
       "description": {
         "summary": "The part b1.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part b1.",
           "place": {
@@ -592,6 +608,7 @@
       "outputs": [],
       "description": {
         "summary": "The part b2.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part b2.",
           "place": {
@@ -628,6 +645,7 @@
       "outputs": [],
       "description": {
         "summary": "The part b3.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part b3.",
           "place": {
@@ -664,6 +682,7 @@
       "outputs": [],
       "description": {
         "summary": "The part b4.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part b4.",
           "place": {
@@ -700,6 +719,7 @@
       "outputs": [],
       "description": {
         "summary": "The part b5.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part b5.",
           "place": {
@@ -736,6 +756,7 @@
       "outputs": [],
       "description": {
         "summary": "The part t1.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part t1.",
           "place": {
@@ -772,6 +793,7 @@
       "outputs": [],
       "description": {
         "summary": "The part t2.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part t2.",
           "place": {
@@ -808,6 +830,7 @@
       "outputs": [],
       "description": {
         "summary": "The part t3.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part t3.",
           "place": {
@@ -844,6 +867,7 @@
       "outputs": [],
       "description": {
         "summary": "The part t4.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part t4.",
           "place": {
@@ -880,6 +904,7 @@
       "outputs": [],
       "description": {
         "summary": "The part t5.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part t5.",
           "place": {
@@ -916,6 +941,7 @@
       "outputs": [],
       "description": {
         "summary": "The part b1.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part b1.",
           "place": {
@@ -952,6 +978,7 @@
       "outputs": [],
       "description": {
         "summary": "The part b2.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part b2.",
           "place": {
@@ -988,6 +1015,7 @@
       "outputs": [],
       "description": {
         "summary": "The part b3.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part b3.",
           "place": {
@@ -1024,6 +1052,7 @@
       "outputs": [],
       "description": {
         "summary": "The part b4.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part b4.",
           "place": {
@@ -1060,6 +1089,7 @@
       "outputs": [],
       "description": {
         "summary": "The part b5.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part b5.",
           "place": {
@@ -1096,6 +1126,7 @@
       "outputs": [],
       "description": {
         "summary": "The part t1.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part t1.",
           "place": {
@@ -1132,6 +1163,7 @@
       "outputs": [],
       "description": {
         "summary": "The part t2.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part t2.",
           "place": {
@@ -1168,6 +1200,7 @@
       "outputs": [],
       "description": {
         "summary": "The part t3.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part t3.",
           "place": {
@@ -1204,6 +1237,7 @@
       "outputs": [],
       "description": {
         "summary": "The part t4.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part t4.",
           "place": {
@@ -1240,6 +1274,7 @@
       "outputs": [],
       "description": {
         "summary": "The part t5.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part t5.",
           "place": {
@@ -1276,6 +1311,7 @@
       "outputs": [],
       "description": {
         "summary": "The part u1.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part u1.",
           "place": {
@@ -1312,6 +1348,7 @@
       "outputs": [],
       "description": {
         "summary": "The part u2.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part u2.",
           "place": {
@@ -1348,6 +1385,7 @@
       "outputs": [],
       "description": {
         "summary": "The part u3.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part u3.",
           "place": {
@@ -1384,6 +1422,7 @@
       "outputs": [],
       "description": {
         "summary": "The part u4.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part u4.",
           "place": {
@@ -1420,6 +1459,7 @@
       "outputs": [],
       "description": {
         "summary": "The part u5.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part u5.",
           "place": {
@@ -1456,6 +1496,7 @@
       "outputs": [],
       "description": {
         "summary": "The part u6.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part u6.",
           "place": {
@@ -1492,6 +1533,7 @@
       "outputs": [],
       "description": {
         "summary": "The part z.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The part z.",
           "place": {

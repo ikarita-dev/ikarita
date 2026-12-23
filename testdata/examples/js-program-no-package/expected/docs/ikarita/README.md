@@ -29,7 +29,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 4 of 4 parts have no description in the code.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [JavaScript program `.`](js-app/@root.md) · [`server.js`](../../server.js)
 - [JavaScript file `lib/read.js`](js-app/@root/lib/read~2ejs.md) · [`lib/read.js`](../../lib/read.js)

@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "database:redis",
@@ -40,6 +40,7 @@
       ],
       "description": {
         "summary": "The clinic: patients, appointments and the notes of the staff.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The clinic: patients, appointments and the notes of the staff.",
           "place": {
@@ -98,6 +99,7 @@
       ],
       "description": {
         "summary": "The monthly reports of the clinic.",
+        "descriptionFile": null,
         "docComment": null,
         "manifestDescription": {
           "text": "The monthly reports of the clinic.",
@@ -145,6 +147,7 @@
       "outputs": [],
       "description": {
         "summary": "Shows the numbers of the clinic to an administrator.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Shows the numbers of the clinic to an administrator.",
           "place": {
@@ -194,6 +197,7 @@
       "outputs": [],
       "description": {
         "summary": "Lists all patients for an administrator.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Lists all patients for an administrator.",
           "place": {
@@ -243,6 +247,7 @@
       "outputs": [],
       "description": {
         "summary": "Gives the visits as JSON to the mobile app.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Gives the visits as JSON to the mobile app.",
           "place": {
@@ -324,6 +329,7 @@
       "outputs": [],
       "description": {
         "summary": "Books and confirms the appointments of a patient.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Books and confirms the appointments of a patient.",
           "place": {
@@ -418,6 +424,7 @@
       "outputs": [],
       "description": {
         "summary": "Keeps the comments on a member of the staff.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Keeps the comments on a member of the staff.",
           "place": {
@@ -476,6 +483,7 @@
       "outputs": [],
       "description": {
         "summary": "Keeps the notes that the staff write about a patient.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Keeps the notes that the staff write about a patient.",
           "place": {
@@ -543,6 +551,7 @@
       "outputs": [],
       "description": {
         "summary": "Shows the public pages of the clinic.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Shows the public pages of the clinic.",
           "place": {
@@ -618,6 +627,7 @@
       "outputs": [],
       "description": {
         "summary": "Lists, shows and changes the patients.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Lists, shows and changes the patients.",
           "place": {
@@ -755,6 +765,7 @@
       "outputs": [],
       "description": {
         "summary": "Receives the events of the payment service.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Receives the events of the payment service.",
           "place": {
@@ -813,6 +824,7 @@
       "outputs": [],
       "description": {
         "summary": "Shows the staff and the profile of the person who signed in.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Shows the staff and the profile of the person who signed in.",
           "place": {
@@ -912,6 +924,7 @@
       "outputs": [],
       "description": {
         "summary": "Sends the reminder of an appointment.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Sends the reminder of an appointment.",
           "place": {
@@ -983,6 +996,7 @@
       "outputs": [],
       "description": {
         "summary": "One visit of a patient at a time with a member of the staff.",
+        "descriptionFile": null,
         "docComment": {
           "text": "One visit of a patient at a time with a member of the staff.",
           "place": {
@@ -1022,6 +1036,7 @@
       "outputs": [],
       "description": {
         "summary": "When and how a patient wants a reminder of an appointment.",
+        "descriptionFile": null,
         "docComment": {
           "text": "When and how a patient wants a reminder of an appointment.",
           "place": {
@@ -1061,6 +1076,7 @@
       "outputs": [],
       "description": {
         "summary": "The bill of one appointment.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The bill of one appointment.",
           "place": {
@@ -1100,6 +1116,7 @@
       "outputs": [],
       "description": {
         "summary": "A text that a member of the staff writes.",
+        "descriptionFile": null,
         "docComment": {
           "text": "A text that a member of the staff writes.",
           "place": {
@@ -1139,6 +1156,7 @@
       "outputs": [],
       "description": {
         "summary": "A person who visits the clinic.",
+        "descriptionFile": null,
         "docComment": {
           "text": "A person who visits the clinic.",
           "place": {
@@ -1178,6 +1196,7 @@
       "outputs": [],
       "description": {
         "summary": "A doctor or a nurse of the clinic.",
+        "descriptionFile": null,
         "docComment": {
           "text": "A doctor or a nurse of the clinic.",
           "place": {
@@ -1217,6 +1236,7 @@
       "outputs": [],
       "description": {
         "summary": "Shows the summary of each month.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Shows the summary of each month.",
           "place": {

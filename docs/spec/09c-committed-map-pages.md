@@ -135,7 +135,7 @@ and also places is one item with the sub-items of the places.
    is the number of code parts of the map and n the number of them with
    no description (D52). Data stores are not counted. When n is 1:
    `1 of <m> parts has no description in the code.`
-2. The fixed line `The description of a part is its doc comment in the code.`
+2. The fixed line `The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.`
 3. When n is not 0: one line for each code part with no description,
    sorted by stable name:
 

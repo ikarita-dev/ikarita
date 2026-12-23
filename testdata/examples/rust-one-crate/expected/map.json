@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "binary:src/main.rs",
@@ -12,6 +12,7 @@
       "outputs": [],
       "description": {
         "summary": "The command that prints the notes.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The command that prints the notes.",
           "place": {
@@ -49,6 +50,7 @@
       ],
       "description": {
         "summary": "Keeps the notes of the shop staff.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The notes of the shop staff, with their dates.",
           "place": {

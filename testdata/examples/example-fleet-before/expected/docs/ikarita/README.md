@@ -38,7 +38,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 32 of 145 parts have no description in the code.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [crate `fleet-telemetry`](crate/fleet-telemetry.md) · [`crates/fleet-telemetry/src/lib.rs`](../../crates/fleet-telemetry/src/lib.rs)
 - [Go module `tools/importer`](go-module/tools-importer.md) · [`tools/importer/go.mod`](../../tools/importer/go.mod)

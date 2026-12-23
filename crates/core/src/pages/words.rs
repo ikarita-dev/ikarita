@@ -209,11 +209,9 @@ pub(crate) fn title_span(part: &Part) -> String {
 /// summary of its description on one line, the fixed text of no
 /// description, or the sentence of a part that is not code.
 pub(crate) fn summary(part: &Part) -> String {
-    if !part.needs_description() {
-        return facts_summary(part);
-    }
     match &part.description {
         Some(description) => one_line(&description.summary),
+        None if !part.needs_description() => facts_summary(part),
         None => NO_DESCRIPTION.to_owned(),
     }
 }

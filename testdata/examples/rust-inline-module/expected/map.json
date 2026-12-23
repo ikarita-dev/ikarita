@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "crate:shop-admin",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "The admin pages of the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The admin pages of the shop.",
           "place": {
@@ -74,6 +75,7 @@
       "outputs": [],
       "description": {
         "summary": "The users of the admin pages.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The users of the admin pages.",
           "place": {
@@ -108,6 +110,7 @@
       "outputs": [],
       "description": {
         "summary": "Shows the state of the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Shows the state of the shop.",
           "place": {
@@ -169,6 +172,7 @@
       "outputs": [],
       "description": {
         "summary": "The store, in a file that #[path] names.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The store, in a file that #[path] names.",
           "place": {
@@ -203,6 +207,7 @@
       "outputs": [],
       "description": {
         "summary": "The cache of the store.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The cache of the store.",
           "place": {
@@ -262,6 +267,7 @@
       "outputs": [],
       "description": {
         "summary": "Helps the tools.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Helps the tools.",
           "place": {
@@ -296,6 +302,7 @@
       "outputs": [],
       "description": {
         "summary": "The types of the admin pages.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The types of the admin pages.",
           "place": {

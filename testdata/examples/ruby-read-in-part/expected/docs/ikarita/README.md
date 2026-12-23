@@ -42,7 +42,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 6 of 7 parts have no description in the code.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [Sinatra app `.`](ruby-app/@root.md) · [`config.ru`](../../config.ru)
 - [Ruby program `extra`](ruby-app/extra.md) · [`extra/Gemfile`](../../extra/Gemfile)

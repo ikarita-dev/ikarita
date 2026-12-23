@@ -36,7 +36,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 4 of 8 parts have no description in the code.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [binary `src/bin/repair.rs`](crate/shop-parse/binary-repair.md) · [`src/bin/repair.rs`](../../src/bin/repair.rs)
 - [module `shop-parse::lexer`](crate/shop-parse/lexer.md) · [`src/lexer.rs`](../../src/lexer.rs)

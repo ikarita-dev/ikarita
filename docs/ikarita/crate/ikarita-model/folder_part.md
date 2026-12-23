@@ -27,11 +27,11 @@ None.
 - [module `ikarita-model::stable_name`](stable_name.md) · approximate · `use` line · [`crates/model/src/folder_part.rs:5`](../../../../crates/model/src/folder_part.rs#L5)
 - [module `ikarita-model::values`](values.md) · approximate · `use` line, path in the code · [`crates/model/src/folder_part.rs:6`](../../../../crates/model/src/folder_part.rs#L6)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line · [`crates/model/src/boundary.rs:17`](../../../../crates/model/src/boundary.rs#L17)
+- [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line · [`crates/model/src/boundary.rs:18`](../../../../crates/model/src/boundary.rs#L18)
 
 ## Neighbours
 

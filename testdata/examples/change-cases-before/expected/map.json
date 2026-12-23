@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "crate:app",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "The Worker of the app.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The Worker of the app. It answers the requests and runs the jobs.",
           "place": {
@@ -75,6 +76,7 @@
       ],
       "description": {
         "summary": "The data of the app: the cache of the sessions and the store of the rows.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The data of the app: the cache of the sessions and the store of the\nrows.",
           "place": {
@@ -114,6 +116,7 @@
       ],
       "description": {
         "summary": "The old export of the rows.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The old export of the rows.",
           "place": {
@@ -212,6 +215,7 @@
       ],
       "description": {
         "summary": "Package c counts the rows of an export.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package c counts the rows of an export.",
           "place": {
@@ -280,6 +284,7 @@
       "outputs": [],
       "description": {
         "summary": "The jobs that the app runs each night.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The jobs that the app runs each night.",
           "place": {
@@ -314,6 +319,7 @@
       "outputs": [],
       "description": {
         "summary": "The pages that the app shows.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The pages that the app shows.",
           "place": {
@@ -348,6 +354,7 @@
       "outputs": [],
       "description": {
         "summary": "Keeps the sessions of the users in the cache.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Keeps the sessions of the users in the cache.",
           "place": {
@@ -382,6 +389,7 @@
       "outputs": [],
       "description": {
         "summary": "Stores the rows of the app.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Stores the rows of the app.",
           "place": {
@@ -416,6 +424,7 @@
       "outputs": [],
       "description": {
         "summary": "Keeps the rows in memory.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Keeps the rows in memory.",
           "place": {
@@ -452,6 +461,7 @@
       "outputs": [],
       "description": {
         "summary": "Writes the rows to a file.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Writes the rows to a file.",
           "place": {

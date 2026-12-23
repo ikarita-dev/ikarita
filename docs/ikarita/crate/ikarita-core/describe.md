@@ -30,6 +30,7 @@ None.
 ## Used by
 
 - [module `ikarita-core::build`](build.md) · approximate · `use` line · [`crates/core/src/build.rs:14`](../../../../crates/core/src/build.rs#L14)
+- [module `ikarita-core::entries`](entries.md) · approximate · `use` line · [`crates/core/src/entries.rs:9`](../../../../crates/core/src/entries.rs#L9)
 
 Indirect: 1 more part, through the parts above.
 
@@ -40,10 +41,12 @@ flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_core__build["module build"]
   crate__ikarita_core__describe["module describe"]:::this
+  crate__ikarita_core__entries["module entries"]
   crate__ikarita_core__sentence["module sentence"]
   crate__ikarita_core__build -.-> crate__ikarita_core__describe
   crate__ikarita_core__describe -.-> crate__ikarita_model
   crate__ikarita_core__describe -.-> crate__ikarita_core__sentence
+  crate__ikarita_core__entries -.-> crate__ikarita_core__describe
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "ruby-app:.",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "The notes of the staff.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The notes of the staff.",
           "place": {
@@ -58,6 +59,7 @@
       ],
       "description": {
         "summary": "A gem with only a description.",
+        "descriptionFile": null,
         "docComment": null,
         "manifestDescription": {
           "text": "A gem with only a description.",
@@ -92,6 +94,7 @@
       "outputs": [],
       "description": {
         "summary": "The compact form of a class.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The compact form of a class.",
           "place": {
@@ -126,6 +129,7 @@
       "outputs": [],
       "description": {
         "summary": "The tools of the admin.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The tools of the admin.",
           "place": {
@@ -160,6 +164,7 @@
       "outputs": [],
       "description": {
         "summary": "The report of the admin.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The report of the admin.",
           "place": {
@@ -240,6 +245,7 @@
       "outputs": [],
       "description": {
         "summary": "A magic comment comes first; this is the description.",
+        "descriptionFile": null,
         "docComment": {
           "text": "A magic comment comes first; this is the description.",
           "place": {
@@ -320,6 +326,7 @@
       "outputs": [],
       "description": {
         "summary": "Counts the words.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Counts the words.",
           "place": {
@@ -354,6 +361,7 @@
       "outputs": [],
       "description": {
         "summary": "The money of the notes: invoices and refunds.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The money of the notes: invoices and refunds.",
           "place": {
@@ -434,6 +442,7 @@
       "outputs": [],
       "description": {
         "summary": "Exports the notes to a file.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Exports the notes to a file.",
           "place": {
@@ -552,6 +561,7 @@
       "outputs": [],
       "description": {
         "summary": "The money of the notes: invoices and refunds.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The money of the notes: invoices and refunds.",
           "place": {

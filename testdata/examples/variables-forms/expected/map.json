@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "crate:forms",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "Each form of a variable in Rust.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Each form of a variable in Rust.",
           "place": {
@@ -58,6 +59,7 @@
       "outputs": [],
       "description": {
         "summary": "Command forms reads each form of a variable in Go.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Command forms reads each form of a variable in Go.",
           "place": {
@@ -94,6 +96,7 @@
       ],
       "description": {
         "summary": "Command forms reads each form of a variable in Go.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Command forms reads each form of a variable in Go.",
           "place": {
@@ -130,6 +133,7 @@
       ],
       "description": {
         "summary": "Package report reads each form of a variable.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package report reads each form of a variable.",
           "place": {
@@ -166,6 +170,7 @@
       ],
       "description": {
         "summary": "Each form of a variable in JavaScript.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Loads each file of the forms.",
           "place": {
@@ -276,6 +281,7 @@
       "outputs": [],
       "description": {
         "summary": "Loads each file of the forms.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Loads each file of the forms.",
           "place": {
@@ -356,6 +362,7 @@
       "outputs": [],
       "description": {
         "summary": "Uses the payment service.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Uses the payment service.",
           "place": {
@@ -436,6 +443,7 @@
       "outputs": [],
       "description": {
         "summary": "Loads each file of the forms.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Loads each file of the forms.",
           "place": {
@@ -468,6 +476,7 @@
       "outputs": [],
       "description": {
         "summary": "Uses the payment service.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Uses the payment service.",
           "place": {
@@ -502,6 +511,7 @@
       "outputs": [],
       "description": {
         "summary": "The forms that count.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The forms that count.",
           "place": {
@@ -536,6 +546,7 @@
       "outputs": [],
       "description": {
         "summary": "The forms that do not count.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The forms that do not count.",
           "place": {

@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "crate:notes",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "Keeps the notes of a team:\twhat each note says, who wrote it, and when.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The notes of a team, with a heading at each level.\n\n# One\n\n## Two\n\n### Three\n\n#### Four\n\n##### Five\n\n###### Six\n\nA setext heading\n================\n\nText after the headings.",
           "place": {
@@ -56,6 +57,7 @@
       "outputs": [],
       "description": {
         "summary": "Package fmtx formats the notes of a team.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package fmtx formats the notes of a team.\n\nUse it so:\n\n\tnotes := fmtx.Format(list)\n\tfmt.Println(notes)",
           "place": {
@@ -92,6 +94,7 @@
       ],
       "description": {
         "summary": "Package fmtx formats the notes of a team.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package fmtx formats the notes of a team.\n\nUse it so:\n\n\tnotes := fmtx.Format(list)\n\tfmt.Println(notes)",
           "place": {
@@ -126,6 +129,7 @@
       "outputs": [],
       "description": {
         "summary": "Shows a note\tin a code block.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Shows a note\tin a code block.\n\n```rust\n# use notes::Note;\n# fn main() {\nlet note = Note::new(\"a\");\n# }\n```\n\n~~~text\n# Not a heading\n~~~\n\n# Usage\n\nCall it with a note.",
           "place": {
@@ -160,6 +164,7 @@
       "outputs": [],
       "description": {
         "summary": "Writes a note as HTML.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Writes a note as HTML.\n\n<pre>\na note\n</pre>\n\nText above a line\n---\n\n<!-- a comment that is not closed\n\n# After the comment",
           "place": {
@@ -194,6 +199,7 @@
       "outputs": [],
       "description": {
         "summary": "Reads a note from a block that the comment does not close.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads a note from a block that the comment does not close.\n\n````text\n# Inside the block\n```\nstill inside",
           "place": {
@@ -228,6 +234,7 @@
       "outputs": [],
       "description": {
         "summary": "Reads `a:b` and \"#x\" \\ y.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads `a:b` and \"#x\" \\ y.\n\nThe first sentence has a code span, quotes, a back slash and a colon.",
           "place": {

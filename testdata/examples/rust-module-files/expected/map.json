@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "crate:shop-files",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "The files of the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The files of the shop.",
           "place": {
@@ -49,6 +50,7 @@
       "outputs": [],
       "description": {
         "summary": "The bills, in a folder with mod.rs.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The bills, in a folder with mod.rs.",
           "place": {
@@ -83,6 +85,7 @@
       "outputs": [],
       "description": {
         "summary": "The lines of one bill.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The lines of one bill.",
           "place": {
@@ -117,6 +120,7 @@
       "outputs": [],
       "description": {
         "summary": "A module that names its own file again.",
+        "descriptionFile": null,
         "docComment": {
           "text": "A module that names its own file again.",
           "place": {
@@ -151,6 +155,7 @@
       "outputs": [],
       "description": {
         "summary": "A module that names its own file again.",
+        "descriptionFile": null,
         "docComment": {
           "text": "A module that names its own file again.",
           "place": {
@@ -183,6 +188,7 @@
       "outputs": [],
       "description": {
         "summary": "The orders, in their own file.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The orders, in their own file.",
           "place": {
@@ -218,6 +224,7 @@
       "outputs": [],
       "description": {
         "summary": "The stock: this file wins over stock/mod.rs.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The stock: this file wins over stock/mod.rs.",
           "place": {

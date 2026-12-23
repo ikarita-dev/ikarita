@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "crate:both",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "A crate with sqlx and two database features.",
+        "descriptionFile": null,
         "docComment": {
           "text": "A crate with sqlx and two database features.",
           "place": {
@@ -60,6 +61,7 @@
       ],
       "description": {
         "summary": "A crate with sqlx and no database feature.",
+        "descriptionFile": null,
         "docComment": {
           "text": "A crate with sqlx and no database feature.",
           "place": {

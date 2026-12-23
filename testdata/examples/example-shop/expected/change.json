@@ -140,6 +140,7 @@
       ],
       "description": {
         "summary": "Writes the orders in the format of the old shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Writes the orders in the format of the old shop.",
           "place": {

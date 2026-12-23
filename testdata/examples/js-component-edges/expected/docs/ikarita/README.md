@@ -36,7 +36,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 9 of 24 parts have no description in the code.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [Vue app `laravel`](js-app/laravel.md) · [`laravel/package.json`](../../laravel/package.json)
 - [Vue component `src/Cart.vue`](js-app/@root/src/+c+art~2evue.md) · [`src/Cart.vue`](../../src/Cart.vue)

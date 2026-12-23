@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "js-app:apps/web",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "The website of the shop, with its cron routes.",
+        "descriptionFile": null,
         "docComment": null,
         "manifestDescription": {
           "text": "The website of the shop, with its cron routes.",

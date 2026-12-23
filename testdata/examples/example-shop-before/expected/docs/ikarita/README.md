@@ -40,7 +40,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 4 of 29 parts have no description in the code.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [Go package `tools/sync/internal/shopapi`](go-module/tools-sync/internal-shopapi.md) · [`tools/sync/internal/shopapi/client.go`](../../tools/sync/internal/shopapi/client.go)
 - [module `shop-api::state`](crate/shop-api/state.md) · [`crates/shop-api/src/state.rs`](../../crates/shop-api/src/state.rs)

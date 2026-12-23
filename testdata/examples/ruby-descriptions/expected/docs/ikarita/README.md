@@ -30,7 +30,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 13 of 23 parts have no description in the code.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [Ruby file `app/models/divider.rb`](ruby-app/@root/app/models/divider~2erb.md) · [`app/models/divider.rb`](../../app/models/divider.rb)
 - [Ruby file `app/models/gap.rb`](ruby-app/@root/app/models/gap~2erb.md) · [`app/models/gap.rb`](../../app/models/gap.rb)

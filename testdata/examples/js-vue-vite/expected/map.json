@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "js-app:.",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "The start of the shop: it mounts the app with its router.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The start of the shop: it mounts the app with its router.",
           "place": {
@@ -64,6 +65,7 @@
       "outputs": [],
       "description": {
         "summary": "The frame of each screen: the bar and the view of the route.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The frame of each screen: the bar and the view of the route.",
           "place": {
@@ -98,6 +100,7 @@
       "outputs": [],
       "description": {
         "summary": "The cart of the person, from the shop server.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The cart of the person, from the shop server.",
           "place": {
@@ -132,6 +135,7 @@
       "outputs": [],
       "description": {
         "summary": "A small round count on an icon.",
+        "descriptionFile": null,
         "docComment": {
           "text": "A small round count on an icon.",
           "place": {
@@ -166,6 +170,7 @@
       "outputs": [],
       "description": {
         "summary": "The list of the items in the cart, with their prices.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The list of the items in the cart, with their prices.",
           "place": {
@@ -246,6 +251,7 @@
       "outputs": [],
       "description": {
         "summary": "The start of the shop: it mounts the app with its router.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The start of the shop: it mounts the app with its router.",
           "place": {
@@ -280,6 +286,7 @@
       "outputs": [],
       "description": {
         "summary": "The routes of the shop: each path and its view.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The routes of the shop: each path and its view.",
           "place": {
@@ -400,6 +407,7 @@
       "outputs": [],
       "description": {
         "summary": "The routes of the shop: each path and its view.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The routes of the shop: each path and its view.",
           "place": {

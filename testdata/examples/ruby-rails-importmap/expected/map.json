@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "js-file:app/javascript/application.js",
@@ -12,6 +12,7 @@
       "outputs": [],
       "description": {
         "summary": "The entry of the browser code.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The entry of the browser code.",
           "place": {
@@ -113,6 +114,7 @@
       ],
       "description": {
         "summary": "Short notes that a team shares.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Short notes that a team shares.",
           "place": {
@@ -203,6 +205,7 @@
       "outputs": [],
       "description": {
         "summary": "Sends the changes of a note to the other people.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Sends the changes of a note to the other people.",
           "place": {
@@ -316,6 +319,7 @@
       "outputs": [],
       "description": {
         "summary": "One note of a team.",
+        "descriptionFile": null,
         "docComment": {
           "text": "One note of a team.",
           "place": {

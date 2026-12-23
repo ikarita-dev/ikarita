@@ -32,7 +32,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 4 of 4 parts have no description in the code.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [crate `shop`](crate/shop.md) · [`src/main.rs`](../../src/main.rs)
 - [website `shop-page`](js-app/@root.md) · [`package.json`](../../package.json)

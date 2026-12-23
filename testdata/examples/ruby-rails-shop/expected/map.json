@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "database:postgresql",
@@ -72,6 +72,7 @@
       "outputs": [],
       "description": {
         "summary": "Adds a product to the cart.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Adds a product to the cart.",
           "place": {
@@ -150,6 +151,7 @@
       ],
       "description": {
         "summary": "The shop: orders, payments and receipts for small sellers.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The shop: orders, payments and receipts for small sellers.",
           "place": {
@@ -200,6 +202,7 @@
       "outputs": [],
       "description": {
         "summary": "The base of each controller of the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The base of each controller of the shop.",
           "place": {
@@ -234,6 +237,7 @@
       "outputs": [],
       "description": {
         "summary": "Shows an order and refunds it.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Shows an order and refunds it.",
           "place": {
@@ -305,6 +309,7 @@
       "outputs": [],
       "description": {
         "summary": "Writes the receipt of an order to the storage.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Writes the receipt of an order to the storage.",
           "place": {
@@ -367,6 +372,7 @@
       "outputs": [],
       "description": {
         "summary": "Gives a model a total from its lines.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Gives a model a total from its lines.",
           "place": {
@@ -429,6 +435,7 @@
       "outputs": [],
       "description": {
         "summary": "One purchase of a customer: its lines, its total and its state.",
+        "descriptionFile": null,
         "docComment": {
           "text": "One purchase of a customer: its lines, its total and its state.",
           "place": {
@@ -468,6 +475,7 @@
       "outputs": [],
       "description": {
         "summary": "Gives the money back through Stripe.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Gives the money back through Stripe.",
           "place": {
@@ -502,6 +510,7 @@
       "outputs": [],
       "description": {
         "summary": "The tax rate of each country.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The tax rate of each country.",
           "place": {

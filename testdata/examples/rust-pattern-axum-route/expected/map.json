@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "crate:api",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "The HTTP API of the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The HTTP API of the shop.",
           "place": {
@@ -51,6 +52,7 @@
       "outputs": [],
       "description": {
         "summary": "The routes of the API.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The routes of the API.",
           "place": {
@@ -113,6 +115,7 @@
       "outputs": [],
       "description": {
         "summary": "The routes of the staff of the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The routes of the staff of the shop.",
           "place": {
@@ -184,6 +187,7 @@
       "outputs": [],
       "description": {
         "summary": "The handlers of the orders.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The handlers of the orders.",
           "place": {
@@ -218,6 +222,7 @@
       "outputs": [],
       "description": {
         "summary": "The handlers of the product list.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The handlers of the product list.",
           "place": {

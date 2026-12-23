@@ -33,7 +33,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 7 of 8 parts have no description in the code.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [module `reach::age`](crate/reach/age.md) · [`src/age.rs`](../../src/age.rs)
 - [module `reach::ai`](crate/reach/ai.md) · [`src/ai.rs`](../../src/ai.rs)

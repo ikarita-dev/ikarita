@@ -52,6 +52,7 @@ Indirect: 3 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita-core::change`](change.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/change.rs:14`](../../../../crates/core/src/change.rs#L14)
+- [module `ikarita-core::entries`](entries.md) · approximate · `use` line · [`crates/core/src/entries.rs:8`](../../../../crates/core/src/entries.rs#L8)
 
 ## Neighbours
 

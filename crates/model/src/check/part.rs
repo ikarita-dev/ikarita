@@ -4,7 +4,8 @@
 use std::collections::HashMap;
 
 use super::{MapProblem, check_place, containers, strictly_sorted};
-use crate::map::{Description, Part, Span, Text};
+use crate::description::{Description, Text};
+use crate::map::{Part, Span};
 use crate::path::is_relative_path;
 use crate::stable_name::StableName;
 use crate::values::{FactName, Form, Role};
@@ -86,8 +87,8 @@ pub(super) fn check_part(
         "{name}: a code part has a fact other than base-class and module, or than files, folders and served-at"
     );
     ensure!(
-        !folder || part.description.is_none(),
-        "{name}: a folder part has a description"
+        !folder || !has_code_text(part),
+        "{name}: a folder part has a description in the code"
     );
     ensure!(
         strictly_sorted(&part.facts),
@@ -137,6 +138,15 @@ pub(super) fn check_part(
     Ok(())
 }
 
+/// True when the part has a text that comes from the code: a doc comment
+/// or the description of a manifest. Only its entry in the description
+/// file can describe a part that is not code (29a).
+fn has_code_text(part: &Part) -> bool {
+    part.description.as_ref().is_some_and(|description| {
+        description.doc_comment.is_some() || description.manifest_description.is_some()
+    })
+}
+
 fn check_description(
     part: &Part,
     description: &Description,
@@ -144,25 +154,34 @@ fn check_description(
 ) -> Result<(), MapProblem> {
     let name = &part.name;
     ensure!(
-        part.role.is_code(),
-        "{name}: only a code part has a description"
+        part.role.is_code() || !has_code_text(part),
+        "{name}: only a code part has a description in the code"
     );
     ensure!(
         !description.summary.is_empty(),
         "{name}: the summary is empty"
     );
     ensure!(
-        description.doc_comment.is_some() || description.manifest_description.is_some(),
+        description.description_file.is_some() || has_code_text(part),
         "{name}: a description has no text"
     );
     ensure!(
         part.role == Role::App || program || description.manifest_description.is_none(),
         "{name}: only an app or a program inside an app has a description in its manifest"
     );
-    if let Some(cargo) = &description.manifest_description {
+    if let (Some(cargo), None) = (
+        &description.manifest_description,
+        &description.description_file,
+    ) {
         ensure!(
             description.summary == cargo.text,
             "{name}: the summary is not the description in Cargo.toml"
+        );
+    }
+    if let Some(entry) = &description.description_file {
+        ensure!(
+            !entry.text.is_empty(),
+            "{name}: the text of the description file is empty"
         );
     }
     for text in [&description.doc_comment, &description.manifest_description]

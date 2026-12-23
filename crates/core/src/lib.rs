@@ -9,6 +9,7 @@ mod change;
 mod check;
 mod content;
 mod describe;
+mod entries;
 mod error;
 mod files;
 mod folder_parts;
@@ -41,6 +42,9 @@ pub use change::{
     PartChange, PartChangeKind, change, page_change,
 };
 pub use content::{FileHash, PartContent};
+pub use entries::{
+    DESCRIPTIONS, Entry, MOST_BYTES, code_hash, entry_files, entry_text, put_entries, revision,
+};
 pub use error::CoreError;
 pub use levels::{
     Band, FOLDER_PREFIX, Folder, Folders, Level, LevelFacts, LevelLine, LevelPicture, PathBox,
