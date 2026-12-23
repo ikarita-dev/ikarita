@@ -4,7 +4,9 @@ use tree_sitter::Node;
 use super::databases::{EngineWord, How, of_type, scheme};
 use super::doc::{self, Doc, docstring};
 use super::env::{EnvRead, is_name};
+use super::expr::{Eval, Expr};
 use super::names::Names;
+use super::web::{Function, functions};
 use super::{arguments, bare, children, fixed_text, line_of, text};
 
 /// One class of the top level of a file.
@@ -22,6 +24,9 @@ pub(crate) struct Class {
     /// True when the class is at least half of the code of its file.
     pub main: bool,
     pub doc: Option<Doc>,
+    pub methods: Vec<Function>,
+    /// The fixed values of its fields: `template_name`, `model`.
+    pub fields: Vec<(String, Expr)>,
 }
 
 /// The bases and the named arguments of a class.
@@ -70,7 +75,32 @@ fn fields(class: Node<'_>) -> Vec<Node<'_>> {
         .collect()
 }
 
-pub(super) fn class(node: Node<'_>, source: &str, names: &Names) -> Option<Class> {
+/// The fields of a class whose value a route or a template can need: a
+/// short text, a name or a list of texts.
+fn values(class: Node<'_>, source: &str, eval: &mut Eval<'_>) -> Vec<(String, Expr)> {
+    fields(class)
+        .into_iter()
+        .filter_map(|field| {
+            let left = field.child_by_field_name("left")?;
+            let right = bare(field.child_by_field_name("right")?);
+            let name = text(left, source);
+            let kept = match right.kind() {
+                "string" | "concatenated_string" => right.byte_range().len() <= 200,
+                "identifier" | "attribute" => name == "model",
+                "list" | "tuple" => name == "http_method_names",
+                _ => false,
+            };
+            kept.then(|| (name.to_owned(), eval.expr(right)))
+        })
+        .collect()
+}
+
+pub(super) fn class(
+    node: Node<'_>,
+    source: &str,
+    names: &Names,
+    eval: &mut Eval<'_>,
+) -> Option<Class> {
     let name = node.child_by_field_name("name")?;
     let (bases, named) = head(node, source, names);
     let mut class = Class {
@@ -87,6 +117,11 @@ pub(super) fn class(node: Node<'_>, source: &str, names: &Names) -> Option<Class
             .and_then(|body| docstring(body, source))
             .and_then(|node| doc::doc(node, source)),
         bases,
+        methods: node
+            .child_by_field_name("body")
+            .map(|body| functions(body, eval))
+            .unwrap_or_default(),
+        fields: values(node, source, eval),
     };
     if class.bases.iter().any(|base| base.ends_with("AppConfig")) {
         for field in fields(node) {

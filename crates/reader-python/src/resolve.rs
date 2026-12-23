@@ -29,8 +29,29 @@ pub(crate) struct Found {
     pub missing: bool,
 }
 
+/// The place of an item: its file, and its name there; no name for the
+/// module itself.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub(crate) struct Spot {
+    pub path: String,
+    pub name: Option<String>,
+}
+
+impl Spot {
+    fn module(path: String) -> Self {
+        Spot { path, name: None }
+    }
+
+    fn item(path: &str, name: &str) -> Self {
+        Spot {
+            path: path.to_owned(),
+            name: Some(name.to_owned()),
+        }
+    }
+}
+
 /// The names that a file gives, already followed.
-type Memory = HashMap<(String, String), Option<String>>;
+type Memory = HashMap<(String, String), Option<Spot>>;
 
 /// The search of the names of a run; it keeps what it found, and the files
 /// that it needs and that are not parsed yet.
@@ -86,7 +107,7 @@ impl<'r> Search<'r> {
             Module::Folder(folder) => self.inner(folder, name),
             Module::File(path) => Some(
                 self.name(app, path, name, 0)
-                    .unwrap_or_else(|| path.clone()),
+                    .map_or_else(|| path.clone(), |spot| spot.path),
             ),
         }
     }
@@ -101,7 +122,7 @@ impl<'r> Search<'r> {
 
     /// The file that defines a name of the file `path`; `None` when the
     /// file does not have the name.
-    fn name(&self, app: usize, path: &str, name: &str, step: usize) -> Option<String> {
+    fn name(&self, app: usize, path: &str, name: &str, step: usize) -> Option<Spot> {
         let key = (path.to_owned(), name.to_owned());
         if let Some(found) = self.memory.borrow().get(&key) {
             return found.clone();
@@ -113,11 +134,12 @@ impl<'r> Search<'r> {
         found
     }
 
-    fn defined(&self, app: usize, path: &str, name: &str, step: usize) -> Option<String> {
+    fn defined(&self, app: usize, path: &str, name: &str, step: usize) -> Option<Spot> {
         let inner = || {
             (file_name(path) == INIT)
                 .then(|| self.inner(folder_of(path), name))
                 .flatten()
+                .map(Spot::module)
         };
         if self.files.reply(path).is_none() {
             self.needed.borrow_mut().insert(path.to_owned());
@@ -127,33 +149,33 @@ impl<'r> Search<'r> {
         };
         let module = |at: usize| Some(self.modules.module(app, path, file.imports.get(at)?)?.0);
         match file.binds.get(name) {
-            Some(Bind::Own) => return Some(path.to_owned()),
+            Some(Bind::Own) => return Some(Spot::item(path, name)),
             Some(Bind::Import(at, original)) => {
                 let Some(module) = module(*at) else {
-                    return Some(path.to_owned());
+                    return Some(Spot::item(path, name));
                 };
                 if original.is_empty() {
                     return match module {
-                        Module::File(path) => Some(path),
-                        Module::Folder(_) => Some(path.to_owned()),
+                        Module::File(path) => Some(Spot::module(path)),
+                        Module::Folder(_) => Some(Spot::item(path, name)),
                     };
                 }
                 if step >= STEPS {
-                    return Some(path.to_owned());
+                    return Some(Spot::item(path, name));
                 }
                 let next = match &module {
-                    Module::Folder(folder) => self.inner(folder, original),
+                    Module::Folder(folder) => self.inner(folder, original).map(Spot::module),
                     Module::File(to) => Some(
                         self.name(app, to, original, step + 1)
-                            .unwrap_or_else(|| to.clone()),
+                            .unwrap_or_else(|| Spot::item(to, original)),
                     ),
                 };
-                return Some(next.unwrap_or_else(|| path.to_owned()));
+                return Some(next.unwrap_or_else(|| Spot::item(path, name)));
             }
             None => {}
         }
-        if let Some(path) = inner() {
-            return Some(path);
+        if let Some(spot) = inner() {
+            return Some(spot);
         }
         if step >= STEPS {
             return None;
@@ -178,6 +200,63 @@ impl<'r> Search<'r> {
             };
             takes.then(|| self.name(app, &to, name, step + 1)).flatten()
         })
+    }
+
+    /// The item that a full name of a file names: `shop.views.index`,
+    /// `.views.index`, or a name of the file itself. What stays after an
+    /// item is in its name: `app.cli`.
+    pub(crate) fn find(&self, app: usize, from: &str, full: &str) -> Option<Spot> {
+        let rest = full.trim_start_matches('.');
+        let level = u32::try_from(full.len() - rest.len()).ok()?;
+        let names: Vec<&str> = rest.split('.').filter(|name| !name.is_empty()).collect();
+        if level == 0 {
+            let first = names.first()?;
+            let file = self.files.code(from)?;
+            let local = matches!(file.binds.get(*first), Some(Bind::Own) | None)
+                && !file.imports.iter().any(|import| {
+                    import.level == 0 && import.module.split('.').next() == Some(first)
+                });
+            if local || file.binds.get(*first) == Some(&Bind::Own) {
+                return Some(Spot::item(from, rest));
+            }
+        }
+        (0..=names.len()).rev().find_map(|count| {
+            let import = Import {
+                module: names[..count].join("."),
+                level,
+                named: Named::Module,
+                line: 0,
+            };
+            if count == 0 && level == 0 {
+                return None;
+            }
+            let (module, _) = self.modules.module(app, from, &import)?;
+            self.below(app, module, &names[count..])
+        })
+    }
+
+    /// The item that the names name from a module.
+    fn below(&self, app: usize, module: Module, names: &[&str]) -> Option<Spot> {
+        let Some((first, rest)) = names.split_first() else {
+            return match module {
+                Module::File(path) => Some(Spot::module(path)),
+                Module::Folder(_) => None,
+            };
+        };
+        let spot = match module {
+            Module::Folder(folder) => Spot::module(self.inner(&folder, first)?),
+            Module::File(path) => self.name(app, &path, first, 0)?,
+        };
+        if rest.is_empty() {
+            return Some(spot);
+        }
+        match &spot.name {
+            None => self.below(app, Module::File(spot.path), rest),
+            Some(name) => Some(Spot::item(
+                &spot.path,
+                &format!("{name}.{}", rest.join(".")),
+            )),
+        }
     }
 }
 

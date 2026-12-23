@@ -2,8 +2,10 @@ use std::collections::HashMap;
 
 use tree_sitter::Node;
 
+use super::expr::Eval;
 use super::names::Names;
 use super::setup::texts;
+use super::web::functions;
 use super::{Bind, PyFile, bare, children, classes, doc, fixed_text, text};
 
 /// The imports of a statement, by its first byte: the place of each one in
@@ -62,11 +64,18 @@ pub(super) fn top(
     names: &Names,
     statements: &Statements,
     limit: usize,
+    left: &mut usize,
     file: &mut PyFile,
 ) {
     file.doc = doc::docstring(root, source).and_then(|node| doc::doc(node, source));
     file.quiet = true;
     let docstring = doc::docstring(root, source).map(|node| node.start_byte());
+    let mut eval = Eval {
+        source,
+        names,
+        left,
+    };
+    file.web.functions = functions(root, &mut eval);
     let mut top = Top {
         source,
         ranks: HashMap::new(),
@@ -102,7 +111,7 @@ pub(super) fn top(
                 }
             }
             "class_definition" => {
-                if let Some(mut class) = classes::class(node, source, names) {
+                if let Some(mut class) = classes::class(node, source, names, &mut eval) {
                     class.main = size(node) * 2 >= code;
                     top.bind(file, &class.name, Rank::Definition, Bind::Own);
                     file.classes.push(class);

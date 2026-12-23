@@ -24,33 +24,21 @@ None.
 
 ## Uses
 
-- [module `ikarita-reader-python::parse::classes`](classes.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/top.rs:7`](../../../../../crates/reader-python/src/parse/top.rs#L7)
-- [module `ikarita-reader-python::parse::doc`](doc.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/top.rs:7`](../../../../../crates/reader-python/src/parse/top.rs#L7)
-- [module `ikarita-reader-python::parse::names`](names.md) · approximate · `use` line · [`crates/reader-python/src/parse/top.rs:5`](../../../../../crates/reader-python/src/parse/top.rs#L5)
-- [module `ikarita-reader-python::parse::setup`](setup.md) · approximate · `use` line · [`crates/reader-python/src/parse/top.rs:6`](../../../../../crates/reader-python/src/parse/top.rs#L6)
+- [module `ikarita-reader-python::parse::classes`](classes.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/top.rs:9`](../../../../../crates/reader-python/src/parse/top.rs#L9)
+- [module `ikarita-reader-python::parse::doc`](doc.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/top.rs:9`](../../../../../crates/reader-python/src/parse/top.rs#L9)
+- [module `ikarita-reader-python::parse::expr`](expr.md) · approximate · `use` line · [`crates/reader-python/src/parse/top.rs:5`](../../../../../crates/reader-python/src/parse/top.rs#L5)
+- [module `ikarita-reader-python::parse::names`](names.md) · approximate · `use` line · [`crates/reader-python/src/parse/top.rs:6`](../../../../../crates/reader-python/src/parse/top.rs#L6)
+- [module `ikarita-reader-python::parse::setup`](setup.md) · approximate · `use` line · [`crates/reader-python/src/parse/top.rs:7`](../../../../../crates/reader-python/src/parse/top.rs#L7)
+- [module `ikarita-reader-python::parse::web`](web.md) · approximate · `use` line · [`crates/reader-python/src/parse/top.rs:8`](../../../../../crates/reader-python/src/parse/top.rs#L8)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-python::parse::walk`](walk.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/walk.rs:10`](../../../../../crates/reader-python/src/parse/walk.rs#L10)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_reader_python__parse__classes["module classes"]
-  crate__ikarita_reader_python__parse__doc["module doc"]
-  crate__ikarita_reader_python__parse__names["module names"]
-  crate__ikarita_reader_python__parse__setup["module setup"]
-  crate__ikarita_reader_python__parse__top["module top"]:::this
-  crate__ikarita_reader_python__parse__walk["module walk"]
-  crate__ikarita_reader_python__parse__top -.-> crate__ikarita_reader_python__parse__classes
-  crate__ikarita_reader_python__parse__top -.-> crate__ikarita_reader_python__parse__doc
-  crate__ikarita_reader_python__parse__top -.-> crate__ikarita_reader_python__parse__names
-  crate__ikarita_reader_python__parse__top -.-> crate__ikarita_reader_python__parse__setup
-  crate__ikarita_reader_python__parse__walk -.-> crate__ikarita_reader_python__parse__top
-  classDef this stroke-width:3px
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

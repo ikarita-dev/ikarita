@@ -10,24 +10,29 @@ mod databases;
 mod doc;
 mod env;
 mod errors;
+mod expr;
 mod names;
 mod path;
 mod refs;
 mod script;
+mod sets;
 mod settings;
 mod setup;
 mod top;
 mod walk;
+mod web;
 
 pub(crate) use classes::Class;
 pub(crate) use databases::{EngineWord, How, engine_word};
 pub(crate) use doc::{Doc, docstring};
 pub(crate) use env::EnvRead;
 pub(crate) use errors::has_error;
+pub(crate) use expr::{Call, Expr, HOLE};
 pub(crate) use path::FilePath;
 pub(crate) use refs::{RefKind, StringRef};
 pub(crate) use settings::Setting;
 pub(crate) use setup::Setup;
+pub(crate) use web::{Act, Function, Set, Web};
 
 /// The most references of one file that count (32e).
 pub(crate) const REFERENCES: usize = 10_000;
@@ -120,6 +125,8 @@ pub(crate) struct PyFile {
     pub settings_module: Option<String>,
     /// The first dynamic import whose module is not a fixed text.
     pub dynamic: Option<u32>,
+    /// What it says about routes, commands, tools and templates (32f).
+    pub web: Web,
     pub partial: bool,
     /// True when the file has more references than `REFERENCES`.
     pub over: bool,
@@ -266,3 +273,5 @@ pub(crate) fn arguments<'t, 's>(call: Node<'t>, source: &'s str) -> Arguments<'t
 mod tests;
 #[cfg(test)]
 mod value_tests;
+#[cfg(test)]
+mod web_tests;

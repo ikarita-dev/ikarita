@@ -45,7 +45,7 @@ impl Walk<'_> {
         }
     }
 
-    pub(super) fn call(&mut self, node: Node<'_>) {
+    pub(super) fn call(&mut self, node: Node<'_>, above: &[&'static str]) {
         let Some(function) = node.child_by_field_name("function") else {
             return;
         };
@@ -69,6 +69,7 @@ impl Walk<'_> {
             self.file.made.insert(made);
             self.of_app(node, made);
         }
+        self.act(node, &last, above);
         self.gradio |= GRADIO.contains(&full.as_str());
         self.launch |= last == "launch";
         match last.as_str() {

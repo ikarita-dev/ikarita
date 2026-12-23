@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Finds the files that an import reaches, and follows a name through the __init__.py files to the file that defines it.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4d469bb.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4d469bb. The code changed after this text.
 
 ## Entry points and pages
 
