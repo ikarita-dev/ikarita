@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the overview"
 description: "Says what ikarita is, what v0 contains and what it does not contain, the rules that apply to each part of the spec, and how to read the spec: the files in reading order and the words must and can."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T18:49:17+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T21:36:28+09:00" }
 ---
 
 This is the first file of the spec of ikarita v0. A builder reads it
@@ -246,6 +246,13 @@ one of them.
 | [28a](/spec/28a-content-and-static-folders.md) | Content and static folders | the rule, the parts, the lines, `shown at` and the stacks of the content folders (data, level 1) and the static folders (inside their App) |
 | [28b](/spec/28b-content-and-static-work.md) | Content and static folders | the needs, the examples, the tests, the size and the order of work; release A (JavaScript and Ruby) is built |
 | [30a](/spec/30a-smooth-start.md) | Smooth start | The order of the ways to install, the install script, cargo binstall, `llms.txt`, the skill section "Show the map to the person", the prompt for an agent, the tests |
+| [31a](/spec/31a-php-reader.md) | PHP reader (draft) | the releases A, B and C, the files, the Apps, the words, the JavaScript of the app, the parser and its measures, the limits |
+| [31b](/spec/31b-php-inside.md) | PHP reader (draft) | the folders and files, what is left out, the static folder, the descriptions, the skill |
+| [31c](/spec/31c-php-relations.md) | PHP reader (draft) | the class names, `require`, the packages, the services, the database engine, the variables |
+| [31d](/spec/31d-php-examples.md) | PHP reader (draft) | the examples, the tests, the order of work, the size, the speed, the risks |
+| [31e](/spec/31e-php-routes-views.md) | PHP reader (draft) | release B: the routes, the views and the commands |
+| [31f](/spec/31f-php-jobs-addresses.md) | PHP reader (draft) | release C: the jobs, the addresses, the content folders, the calls of the JavaScript, WordPress |
+| [31g](/spec/31g-php-decisions.md) | PHP reader (draft) | the proposed decisions D552 to D586, the open questions, out of scope, the sources |
 
 # Decisions covered
 
