@@ -9,8 +9,8 @@
 // removed gives the page `service-error`.
 
 const fs = require('node:fs');
-const net = require('node:net');
 const path = require('node:path');
+const { stripVTControlCharacters } = require('node:util');
 const { spawn, spawnSync } = require('node:child_process');
 const { NAME, ROOT } = require('./repo');
 
@@ -51,47 +51,95 @@ function testConfig(assets) {
   return lines.join('\n');
 }
 
-function freePort() {
-  return new Promise((resolve, reject) => {
-    const server = net.createServer();
-    server.once('error', reject);
-    server.listen(0, '127.0.0.1', () => {
-      const { port } = server.address();
-      server.close(() => resolve(port));
-    });
-  });
+// The port in the complete ready line of the log of wrangler.
+function readyPort(log) {
+  const ready = /(?:^|\n)(?:\[wrangler(?:-ProxyWorker)?:info\] )?Ready on http:\/\/127\.0\.0\.1:(\d+)\r?\n/
+    .exec(stripVTControlCharacters(log));
+  if (!ready) return null;
+  const port = Number(ready[1]);
+  if (port < 1 || port > 65535) throw new Error('Invalid port in the ready line');
+  return port;
 }
 
-// Starts `wrangler dev`; gives the process and the origin when it answers.
-async function start(wrangler, scratch, config, state, offset, samePort = null) {
-  if (!fs.existsSync(wrangler)) throw new Error(`No wrangler at ${wrangler}. Run "npm ci" in share-service/ first.`);
-  const port = samePort || await freePort();
-  const log = fs.openSync(path.join(scratch, `wrangler-${port}.log`), 'w');
-  const child = spawn(wrangler, ['dev', '--config', config, '--env', 'test', '--ip', '127.0.0.1',
-    '--port', String(port), '--inspector-port', String(await freePort()), '--persist-to', state,
-    '--var', `TEST_NOW_OFFSET:${offset}`], {
-    cwd: path.dirname(config),
-    detached: true,
-    stdio: ['ignore', log, log],
-    env: { ...process.env, WRANGLER_SEND_METRICS: 'false', WRANGLER_HIDE_BANNER: 'true', CI: 'true' },
-  });
-  const origin = `http://127.0.0.1:${port}`;
+// The service must serve the style of the site at its own address.
+async function cssReady(origin, until) {
+  try {
+    const answer = await fetch(`${origin}/site/site.css`, {
+      redirect: 'manual',
+      signal: AbortSignal.timeout(Math.min(1000, Math.max(1, until - Date.now()))),
+    });
+    await answer.arrayBuffer();
+    return answer.status === 200;
+  } catch (error) {
+    return false;
+  }
+}
+
+// Waits for the ready line and the style. A stopped process, a socket in
+// use or a different port at the second start fails at once.
+async function waitReady(child, logFile, samePort) {
+  let spawnError = null;
+  child.once('error', (error) => { spawnError = error; });
+  function currentPort() {
+    if (spawnError) throw spawnError;
+    const log = fs.readFileSync(logFile, 'utf8');
+    if (log.includes('Address already in use')) throw new Error('Address already in use');
+    if (child.exitCode !== null || child.signalCode !== null) {
+      throw new Error(`wrangler stopped (${child.exitCode ?? child.signalCode})`);
+    }
+    const port = readyPort(log);
+    if (samePort !== null && port !== null && port !== samePort) {
+      throw new Error(`wrangler chose port ${port}, expected ${samePort}`);
+    }
+    return port;
+  }
+
   const until = Date.now() + 90_000;
   while (Date.now() < until) {
-    try {
-      const answer = await fetch(`${origin}/site/site.css`);
-      if (answer.status === 200) return { child, origin };
-    } catch (error) {
-      // Not started yet.
+    const port = currentPort();
+    if (port !== null) {
+      const origin = `http://127.0.0.1:${port}`;
+      if (await cssReady(origin, until)) {
+        if (currentPort() !== port) throw new Error('The ready port changed');
+        return origin;
+      }
     }
-    await new Promise((resolve) => { setTimeout(resolve, 200); });
+    await new Promise((resolve) => { setTimeout(resolve, Math.min(200, Math.max(0, until - Date.now()))); });
   }
-  await stop(child);
-  throw new Error(`wrangler dev did not start: ${fs.readFileSync(path.join(scratch, `wrangler-${port}.log`), 'utf8')}`);
+  throw new Error('Not ready in 90 s');
+}
+
+// Starts wrangler on a port that it chooses, or on the port of its first
+// start. Each start has its own log.
+async function start(wrangler, scratch, config, state, offset, samePort = null) {
+  if (!fs.existsSync(wrangler)) throw new Error(`No wrangler at ${wrangler}. Run "npm ci" in share-service/ first.`);
+  const logFile = path.join(scratch, `wrangler-${offset}.log`);
+  const log = fs.openSync(logFile, 'w');
+  let child;
+  try {
+    try {
+      child = spawn(wrangler, ['dev', '--config', config, '--env', 'test', '--ip', '127.0.0.1',
+        '--port', String(samePort ?? 0), '--inspector-port', '0', '--persist-to', state,
+        '--var', `TEST_NOW_OFFSET:${offset}`], {
+        cwd: path.dirname(config),
+        detached: true,
+        stdio: ['ignore', log, log],
+        env: { ...process.env, WRANGLER_SEND_METRICS: 'false', WRANGLER_HIDE_BANNER: 'true', CI: 'true' },
+      });
+    } finally {
+      fs.closeSync(log);
+    }
+    const origin = await waitReady(child, logFile, samePort);
+    return { child, origin };
+  } catch (error) {
+    if (child) await stop(child);
+    throw new Error(`wrangler dev did not start: ${error.message}:\n${fs.readFileSync(logFile, 'utf8')}`);
+  }
 }
 
 // Stops wrangler and its workerd: the whole process group.
 async function stop(child) {
+  if (!child.pid) return;
   const exited = new Promise((resolve) => {
     if (child.exitCode !== null || child.signalCode !== null) resolve();
     else child.once('exit', resolve);
@@ -99,13 +147,16 @@ async function stop(child) {
   try {
     process.kill(-child.pid, 'SIGTERM');
   } catch (error) {
-    return;
+    if (error.code !== 'ESRCH') throw error;
   }
   const late = setTimeout(() => {
     try { process.kill(-child.pid, 'SIGKILL'); } catch (error) { /* gone */ }
   }, 10_000);
-  await exited;
-  clearTimeout(late);
+  try {
+    await exited;
+  } finally {
+    clearTimeout(late);
+  }
 }
 
 let sender = 0;
