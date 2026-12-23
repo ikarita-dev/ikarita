@@ -8,7 +8,7 @@ use super::{Failure, LIMIT, PhpFiles, PhpServer, Read, Request};
 
 fn content(bytes: &[u8]) -> Read {
     PhpServer::new(".".into())
-        .content(bytes, false)
+        .content("a.php", bytes, false)
         .0
         .expect("a reply")
 }

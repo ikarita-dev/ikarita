@@ -143,7 +143,17 @@ impl PhpParser {
         )
     }
 
+    /// The facts of a code file, and its calls from the same tree.
+    pub(crate) fn both(&mut self, source: &str, calls: bool) -> (PhpFile, Option<Script>) {
+        let Some(tree) = self.tree(source) else {
+            return (self.code(source), calls.then(|| self.script(source)));
+        };
+        let script = calls.then(|| script::script(&tree, source));
+        (walk::facts_of(&tree, source), script)
+    }
+
     /// The facts of a code file.
+    #[cfg_attr(not(test), allow(dead_code))]
     pub(crate) fn code(&mut self, source: &str) -> PhpFile {
         self.tree(source).map_or_else(
             || PhpFile {
