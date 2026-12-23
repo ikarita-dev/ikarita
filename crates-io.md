@@ -1,5 +1,7 @@
 # ikarita
 
+Maintained by adusingi. AI tools wrote much of the code.
+
 **ikarita: the map of your code.** "Ikarita" is the Kinyarwanda word for
 "map".
 

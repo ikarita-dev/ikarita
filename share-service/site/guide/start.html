@@ -20,7 +20,7 @@
 <div class="command"><code><span class="nw">curl -fsSL</span> <span class="nw">https://{{NAME}}.dev/install.sh</span> <span class="nw">| sh</span></code><button type="button" class="copy" data-copy="curl -fsSL https://{{NAME}}.dev/install.sh | sh" hidden>Copy</button></div>
 <p>The <a href="/install.sh">install script</a> downloads <span class="nw">{{NAME}} {{VERSION}}</span> from GitHub, checks its SHA-256, and puts it in <code>~/.local/bin</code>. Then it installs the skill for your coding agents. It needs no Rust and no <code>sudo</code>, and it changes no shell profile: when the folder is not in your <code>PATH</code>, it prints the line to add.</p>
 {{PLATFORMS}}
-<p class="g-see">You see: <code>Installed {{NAME}} {{VERSION}} in ~/.local/bin</code>, the folders of the skill, and a first question for your agent. In a new terminal, <code>{{NAME}} --version</code> prints <code>{{NAME}} {{VERSION}}</code>.</p>
+<p class="g-see">You see: <code>Installed {{NAME}} {{VERSION}}</code> with its folder, the folders of the skill, and a first question for your agent. In a new terminal, <code>{{NAME}} --version</code> prints <code>{{NAME}} {{VERSION}}</code>.</p>
 <p><code>{{NAME_UPPER}}_VERSION=&lt;version&gt;</code> installs another version, <code>{{NAME_UPPER}}_INSTALL_DIR=&lt;folder&gt;</code> another folder, and <code>{{NAME_UPPER}}_NO_SKILL=1</code> no skill. Put the variable before <code>sh</code>, for example <code>| {{NAME_UPPER}}_NO_SKILL=1 sh</code>.</p>
 <p>Or let your agent install it and open the map for you: copy the <a href="/guide/use-it-with-your-agent#prompt">prompt for your agent</a>.</p>
 <h3>With Rust</h3>

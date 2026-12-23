@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the shared page"
 description: "Specifies what the browser does when it opens a shared link, each message, the line of a shared page, Share position in a shared page, the safety rules of the view and the headers, and the site of the share service: its pages, its guide and its live map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T16:45:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T16:37:06+09:00" }
 ---
 
 This file specifies the shared page: what the browser does from a shared
@@ -337,8 +337,9 @@ the `Copy` buttons, which show only with the script.
    sideways scroll and nothing cut off at 360, 390, 768, 1024 and 1440 px;
    the contrast of AA (4.5, or 3 for a large text) of each text; the
    order of the ways to install, `/install.sh` and `/llms.txt` as text
-   with the version of the site, and the one prompt for an agent on the
-   home page and in the guide (30a).
+   with the version of the site, the one prompt for an agent on the
+   home page and in the guide (30a), and no inline code that breaks over
+   two lines at 360 and 390 px.
 
 # Decisions covered
 
