@@ -2,12 +2,14 @@ use crate::paths::{in_folder, upward};
 use crate::scan::Repo;
 
 /// The kind of an App of another reader whose box takes the JavaScript of
-/// its folder (27a, D423; 31a, D556).
+/// its folder (27a, D423; 31a, D556; 32a).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Host {
     Rails,
     /// A Laravel, Symfony or CakePHP app, or a PHP website.
     Php,
+    /// A Python project or a list of its packages (32a).
+    Python,
 }
 
 /// The files beside a `composer.json` that show an app of a framework
@@ -32,6 +34,19 @@ const PHP_PAGE: [&str; 6] = [
     "htdocs/index.php",
     "www/index.php",
 ];
+
+/// The files that show a Python project in a folder (32a, "The Apps").
+const PYTHON_APP: [&str; 5] = [
+    "manage.py",
+    "pyproject.toml",
+    "setup.py",
+    "requirements.txt",
+    "Pipfile",
+];
+
+/// The folders where the browser code of a Python app is, in the order of
+/// the search.
+const PYTHON_BROWSER: [&str; 5] = ["assets", "static_src", "static/src", "static/js", "client"];
 
 /// The folders that a PHP app serves.
 const WEB: [&str; 5] = ["public", "web", "webroot", "htdocs", "www"];
@@ -75,6 +90,7 @@ const PHP_FOLDERS: [&str; 22] = [
     "web",
     "webroot",
 ];
+const PYTHON_FOLDERS: [&str; 6] = ["app", "assets", "src", "static", "static_src", "templates"];
 
 impl Host {
     /// The host whose App folder is the folder.
@@ -84,6 +100,8 @@ impl Host {
             Some(Host::Rails)
         } else if has(&PHP_PAGE) || (has(&["composer.json"]) && has(&PHP_APP)) {
             Some(Host::Php)
+        } else if has(&PYTHON_APP) {
+            Some(Host::Python)
         } else {
             None
         }
@@ -113,18 +131,21 @@ impl Host {
         match self {
             Host::Rails => &RAILS_FOLDERS,
             Host::Php => &PHP_FOLDERS,
+            Host::Python => &PYTHON_FOLDERS,
         }
     }
 
     /// The folder of the browser code, from the folder of the host.
     pub(crate) fn browser_folder(self, repo: &Repo<'_>, folder: &str) -> String {
-        let found = match self {
-            Host::Rails => None,
-            Host::Php => PHP_BROWSER
-                .iter()
-                .map(|name| in_folder(folder, name))
-                .find(|path| repo.has_folder(path)),
+        let folders = match self {
+            Host::Rails => &[][..],
+            Host::Php => &PHP_BROWSER,
+            Host::Python => &PYTHON_BROWSER,
         };
+        let found = folders
+            .iter()
+            .map(|name| in_folder(folder, name))
+            .find(|path| repo.has_folder(path));
         found.unwrap_or_else(|| in_folder(folder, "app/javascript"))
     }
 }

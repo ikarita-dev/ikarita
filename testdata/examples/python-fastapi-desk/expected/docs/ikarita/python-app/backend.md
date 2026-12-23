@@ -1,0 +1,63 @@
+---
+type: Part
+title: "FastAPI app backend"
+description: "No description yet."
+x-ikarita-format: "1"
+---
+
+[Map](../README.md) › FastAPI app `backend`
+
+# FastAPI app `backend`
+
+- Kind: FastAPI app
+- Output: website
+- Code: [`backend/pyproject.toml`](../../../backend/pyproject.toml)
+- Tags: `fastapi`, `pydantic`, `sqlmodel`
+
+## What it does
+
+No description yet.
+
+Not on the map: 1 test, 2 scripts.
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [PostgreSQL database `PostgreSQL`](../data-store/database-postgresql.md) · exact · package `psycopg`, package `sqlmodel`, and 2 relations of parts inside · [`backend/pyproject.toml:3`](../../../backend/pyproject.toml#L3)
+
+## Used by
+
+None.
+
+## Neighbours
+
+```mermaid
+flowchart TB
+  data_store__database_postgresql[("PostgreSQL database PostgreSQL")]
+  python_app__backend("FastAPI app backend · website"):::this
+  python_app__backend --> data_store__database_postgresql
+  classDef this stroke-width:3px
+```
+
+## Inside
+
+This part has 1 part inside, 1 related part outside and 1 relation.
+
+```mermaid
+flowchart TB
+  data_store__database_postgresql[("PostgreSQL database PostgreSQL")]:::outside
+  subgraph python_app__backend ["FastAPI app backend · website"]
+    python_app__backend__app["folder app"]
+  end
+  python_app__backend__app --> data_store__database_postgresql
+  classDef outside stroke-dasharray:4 3
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [folder `backend/app`](backend/app.md) · No description yet. · uses 1, used by 0

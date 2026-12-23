@@ -1,10 +1,10 @@
 ---
 type: Spec
 title: "ikarita spec 32e — the Python reader: parser, limits, speed, examples, tests, order of work and risks"
-description: "The parser tree-sitter-python with its measures (licence, Rust 1.89, size, speed, new syntax), the rule for a file with an error, the limits, the speed goal, the made-up example repositories of release A (a Django project, a FastAPI app with a frontend, a Flask app, a library, a workspace, scripts with no manifest, Python in a Rust repository, an AI app), the tests, the order of work in slices that each end with a commit, and the risks. The fifth of eight files on the Python reader. A draft."
+description: "The parser tree-sitter-python with its measures (licence, Rust 1.89, size, speed, new syntax), the rule for a file with an error, the limits, the speed goal, the made-up example repositories of release A (a Django project, a FastAPI app with a frontend, a Flask app, a library, a workspace, scripts with no manifest, Python in a Rust repository, an AI app), the tests, the order of work in slices that each end with a commit, and the risks. The fifth of eight files on the Python reader. Built."
 tags: [ikarita, spec, python, issue-10]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T00:42:16+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T07:58:24+09:00" }
 ---
 
 This file is the fifth of eight files on the Python reader (release A).
@@ -80,6 +80,10 @@ linear: one parse for each file, one lookup for each imported name, and a
 memory for each followed name, so a chain of re-exports is walked once.
 The largest app of the measure has 1 398 kept files.
 
+**Measured** (release build, the computer of the parser measures): the test
+of 1 000 files takes 0.62 s for the whole command. saleor (1 017 files on
+the map) takes 1.8 s, NetBox 1.2 s, open-webui with its frontend 1.6 s.
+
 # The example repositories
 
 All are made up and public, in `testdata/examples/`, in the form of 19e:
@@ -100,7 +104,8 @@ Expected: one App `python-app:.`, `Django project`, label `shop`, output
 `website`; the word `Django app` on three folders and the words of the
 files; solid lines from `views.py` to `models.py` and `refunds.py`; dashed
 lines to `customers/models.py` and from `config/urls.py`; Stripe,
-PostgreSQL and Redis; two static folders; no migration, no test.
+PostgreSQL and Redis; two static folders; no migration, no test. Its
+`package.json` only builds: `assets/` is `browser code` inside the App.
 
 **python-fastapi-desk.** The root has a `pyproject.toml` with only tools
 and a workspace. `backend/` has `pyproject.toml`, `app/main.py`
@@ -139,16 +144,19 @@ line; Weights & Biases.
 **python-in-rust.** A crate with `pyproject.toml` (maturin,
 `python-source = "python"`), `python/quick/__init__.py` and `_quick.pyi`;
 a crate with test data that holds a `pyproject.toml`; `tools/gen.py`.
-Expected: the crate and one Python App with the line between them; the
-entry of loose files; no App for the test data.
+Expected: the crate and one Python App; two entries of loose files; no App
+for the test data.
 
 **python-ai-agent.** `anthropic`, `langchain-openai`, `qdrant-client`,
 `boto3.client("s3")`, `from_pretrained("acme/tiny-reader")`, a tool in
 `tools/search.py` that comes back, `MCPServer`. Expected: `MCP server`; the
 boxes of 32d; no box for LangChain.
 
-**python-descriptions**, **python-imports**, **python-engine**: one case for
-each step of 32b, 32c and 32d. No expected file holds a value of a secret.
+**python-read-in-part**: a file with a real error, the two gaps, Python 2,
+and generated files. **services-python**: one small App for each step of the
+engine, `sqlite3` with no manifest, and the forms of the variables. No
+expected file holds a value of a secret. The other cases of 32b and 32c are
+unit tests of the reader.
 
 # The tests
 
@@ -184,11 +192,11 @@ of a slice are in the same commit.
 | 2 | **The parse.** Imports, top-level names, docstrings, calls and strings of a file; the limits; the two gaps; a file with an error | The unit tests of each form pass |
 | 3 | **The Apps.** The manifests, the six steps, the words, the tags; `Python` leaves the table of the core | `python-workspace`, `python-scripts` and `python-in-rust` show the right Apps |
 | 4 | **The parts.** Kept and left out, `__init__.py`, the words, the static folders | The parts of the first three examples are right |
-| 5 | **The imports.** The roots, the re-exports, the packages of the repository | `python-imports` and `python-library` have their lines |
-| 6 | **The descriptions and the hash** | `python-descriptions` passes |
+| 5 | **The imports.** The roots, the re-exports, the packages of the repository | the unit tests of the search and `python-library` have their lines |
+| 6 | **The descriptions and the hash** | The unit tests of the texts and of the hash pass |
 | — | **Checkpoint: pictures** in ink, at desktop width and at 390 px, of `python-django-shop`, one public Django app, one public FastAPI app and one public library | The lead looks at them: "Do I recognise the app, and do I see what a change of a model can break?" |
 | 7 | **The names in strings** | `python-django-shop` has its dashed lines |
-| 8 | **The services.** The rows of `pypi`, the new targets, the engine, the variables | `python-engine` and `python-ai-agent` pass |
+| 8 | **The services.** The rows of `pypi`, the new targets, the engine, the variables | `services-python` and `python-ai-agent` pass |
 | 9 | **The end.** The speed test, the skill, the README, the CHANGELOG, the guide, the committed map of ikarita, the rows of 02b, 03a, 16d, 21b and 28a | All tests pass, also in the three browser engines |
 
 Release B has the slices FastAPI and Flask routes; Django and its API
@@ -197,8 +205,9 @@ content folders; notebooks; the calls of the JavaScript.
 
 # Size
 
-- **The binary:** 0.50 MB for the grammar (measured) and about 0.6 MB for
-  the code of the reader (an estimate from the Ruby reader).
+- **The binary:** 1.3 MB more in all (19 308 800 to 20 623 808 bytes, the
+  release build on macOS arm64): 0.50 MB for the grammar and 0.8 MB for the
+  code of the reader and the rows of the catalog.
 - **The page:** no new fact and no new word of the script in release A,
   because the reader gives its words. The limit of D162 holds.
 

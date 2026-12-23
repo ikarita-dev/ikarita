@@ -1,10 +1,10 @@
 ---
 type: Spec
 title: "ikarita spec 32d — the Python reader: services, AI work, the database engine and variables"
-description: "The facts of the Python reader for the catalog join: the packages of a manifest and the imports of a package, the new ecosystem pypi with the import name as lib, the services of AWS from the name in the call, the AI services and the vector databases, what AI and data code shows on the map, the one database engine of an app (Django settings, the scheme of a fixed address, one driver, .env.example, a default with a note), the variables also of pydantic settings, and the first rows. The fourth of eight files on the Python reader. A draft."
+description: "The facts of the Python reader for the catalog join: the packages of a manifest and the imports of a package, the new ecosystem pypi with the import name as lib, the services of AWS from the name in the call, the AI services and the vector databases, what AI and data code shows on the map, the one database engine of an app (Django settings, the scheme of a fixed address, one driver, .env.example, a default with a note), the variables also of pydantic settings, and the first rows. The fourth of eight files on the Python reader. Built."
 tags: [ikarita, spec, python, issue-10, catalog]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T00:41:02+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T07:58:24+09:00" }
 ---
 
 This file is the fourth of eight files on the Python reader (release A).
@@ -198,7 +198,7 @@ import; with none, it is the name of the package with `_`.
 | `snowflake` | data | Snowflake | Snowflake database | `SNOWFLAKE_` | `snowflake-connector-python` → `snowflake.connector` |
 | `bigquery` | data | BigQuery | BigQuery database | `BIGQUERY_` | `google-cloud-bigquery` → `google.cloud.bigquery` |
 | `neo4j` | data | Neo4j | Neo4j database | `NEO4J_` | `neo4j` |
-| `oracle` | data | Oracle Database | Oracle database | `ORACLE_` | `oracledb`, `cx-oracle` → `cx_Oracle`, and `django` with `oracle` |
+| `oracle` | data | Oracle | Oracle database | `ORACLE_` | `oracledb`, `cx-oracle` → `cx_Oracle`, and `django` with `oracle` |
 
 - `experiment tracking` is a new word of the closed list (21b).
 - **A vector database is data**, not a search service: the app writes its

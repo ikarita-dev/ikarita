@@ -23,6 +23,7 @@ mod speed {
     pub mod components;
     pub mod javascript;
     pub mod php;
+    pub mod python;
     pub mod ruby;
 }
 

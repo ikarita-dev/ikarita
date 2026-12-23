@@ -1,10 +1,10 @@
 ---
 type: Spec
 title: "ikarita spec 32a — the Python reader: releases, files, Apps, words"
-description: "How the Python reader of issue 10 finds its files and its Apps (a project with a pyproject.toml, a setup.py or a requirements.txt, a Django project, a folder of scripts with no manifest), what happens in a repository of another language, the label, the word, the outputs and the tags of an App, and the split into three small releases with the measures behind it. The first of eight files on the Python reader. A draft: nothing is built."
+description: "How the Python reader of issue 10 finds its files and its Apps (a project with a pyproject.toml, a setup.py or a requirements.txt, a Django project, a folder of scripts with no manifest), what happens in a repository of another language, the label, the word, the outputs and the tags of an App, and the split into three small releases with the measures behind it. The first of eight files on the Python reader. Release A is built."
 tags: [ikarita, spec, python, issue-10]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T00:37:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T07:58:24+09:00" }
 ---
 
 This file is the first of eight files on the Python reader (issue 10).
@@ -150,14 +150,16 @@ each step sees only the folders that the steps before did not take.
 | --- | --- |
 | A Rust crate with `tools/x.py` | no box; the entry of loose files |
 | A Python project that builds Rust code: `build-backend = "maturin"`, or `setuptools-rust` in `requires` | an App with the Python files of the module only: `tool.maturin.python-source`, else `python/`, `src/` or the folder with the name of the module. With no such file, no App: the Rust crate is already a box. ruff is such a case |
-| Such a project and its crate | two boxes, and a solid line `package-dependency` from the Python App to the crate that `tool.maturin.manifest-path` names, else to the `Cargo.toml` in the same folder (D613) |
-| `pyproject.toml` inside a crate, with no maturin | no App: the nearest manifest above it is a `Cargo.toml` with `[package]`, so it is data of the crate. ruff has 36 such files of test data |
+| Such a project and its crate | two boxes with no line (D661). Another Python file of that repository is in the entry of loose files |
+| `pyproject.toml` inside a crate, with no maturin | no App: the nearest manifest above it is a `Cargo.toml` with `[package]`, so it is data of the crate. ruff has 36 such files of test data. A crate in the root folder does not count: a Python app can stand beside it |
 | `backend/` in Python and `frontend/` in JavaScript | two Apps, side by side |
-| A `package.json` in the folder of a Python App that only builds browser code | its files are inside the Python App, as D423 and D556 (the reader gives the App in `hosts`) |
+| A `package.json` in the folder of a Python App whose scripts only build browser code | its files are inside the Python App, as D423 (the reader gives the App in `hosts`). The browser code is in `assets`, `static_src`, `static/src`, `static/js` or `client`; `vite`, `mix` and `encore` count as build tools (D665). Another package, for example one with only a linter, changes nothing |
 | A `package.json` there with its own website | a part inside the App (D440) |
 
 The functions that a crate gives to Python (`#[pyfunction]`) are no lines:
-a compiled module has no file. The line between the two Apps says it.
+a compiled module has no file. A line between the two Apps needs the name
+of the crate, which only the Rust reader knows: a later release can join
+the two in the core, as the served folder of 19d.
 
 # The fields of an App
 

@@ -5,7 +5,7 @@ use super::{Catalog, HostRow, PackageRow};
 use crate::values::{Ecosystem, Role};
 
 /// The kind words of an outside service (21b, "The words"; 22b adds the
-/// last four). A target of
+/// four after `realtime service`, 32d the last one). A target of
 /// the role data has the word `<name> database`.
 const OUTSIDE_WORDS: &[&str] = &[
     "payment service",
@@ -27,6 +27,7 @@ const OUTSIDE_WORDS: &[&str] = &[
     "code hosting service",
     "bot check service",
     "chat service",
+    "experiment tracking",
 ];
 
 /// The npm packages that reach a data store of Cloudflare, or a schema
@@ -89,6 +90,11 @@ impl Catalog {
             {
                 problems.push(format!(
                     "packages.txt: the row of {name} has no lib, the namespace of the package"
+                ));
+            }
+            if row.ecosystem == Ecosystem::Pypi && row.lib.is_none() {
+                problems.push(format!(
+                    "packages.txt: the row of {name} has no lib, the name of the import"
                 ));
             }
             if row.ecosystem == Ecosystem::Npm && NO_ROW.iter().any(reaches) {

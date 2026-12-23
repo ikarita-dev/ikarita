@@ -1,10 +1,10 @@
 ---
 type: Spec
 title: "ikarita spec 32b — the Python reader: the parts inside an App and their descriptions"
-description: "How the Python reader makes the folder and file parts of a Python App, when an __init__.py is a box and when it belongs to its folder, the words of the files and folders of Django and of the routers of FastAPI and Flask, what it leaves out (tests, migrations, virtual environments, generated code), the static folders, where a description comes from (the docstring of the module, else of its one class, with no title line and no licence), and why the docstrings are out of the hash of the code. The second of eight files on the Python reader. A draft."
+description: "How the Python reader makes the folder and file parts of a Python App, when an __init__.py is a box and when it belongs to its folder, the words of the files and folders of Django and of the routers of FastAPI and Flask, what it leaves out (tests, migrations, virtual environments, generated code), the static folders, where a description comes from (the docstring of the module, else of its one class, with no title line and no licence), and why the docstrings are out of the hash of the code. The second of eight files on the Python reader. Built."
 tags: [ikarita, spec, python, issue-10]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T00:38:35+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T07:58:24+09:00" }
 ---
 
 This file is the second of eight files on the Python reader (release A).
@@ -94,7 +94,7 @@ reason (D203). "Directly" means directly in the App folder.
 | third-party code | a folder with a `pyvenv.cfg`; `.venv`, `venv`, `env` with `lib/` or `Lib/` in it; `site-packages`, `node_modules`, `_vendor`, `vendor`, `__pycache__`; a name that starts with `.` (03a) |
 | tests | `test`, `tests`, `unit_test`, `unit_tests`, `testdata`, `fixtures`, a folder that starts with `test-`; `test_*.py`, `*_test.py`, `tests.py`, `conftest.py` |
 | examples | `example`, `examples`, `sample`, `samples` |
-| documents | `doc`, `docs`, `documentation` |
+| examples (the word of the quiet line, also for documents) | `doc`, `docs`, `documentation` |
 | scripts | the folder `migrations`; the folder `versions` beside an `env.py`, and that `env.py` (Alembic); `scripts`, `script`, `bin`, `tools`, `ci`, `benchmark`, `benchmarks`, directly |
 | configuration | the `setup.py` of step 2 of 32a; `noxfile.py`, `toxfile.py`, `fabfile.py`, `dodo.py`, `pavement.py`, `conanfile.py`, `hatch_build.py`, `gunicorn.conf.py`, directly; `manage.py`, `wsgi.py` and `asgi.py` of a Django project |
 | generated | `*_pb2.py`, `*_pb2_grpc.py`; `_version.py`; one of the first 5 lines holds `@generated`, `DO NOT EDIT` or `Do not edit` |
@@ -102,8 +102,10 @@ reason (D203). "Directly" means directly in the App folder.
 | templates of a project | `templates` and `cookiecutter` with `{{` in a path below them |
 
 - **A left-out file comes back** when a kept file imports it (32c), also
-  through other such files, except a test, third-party code and a
-  migration. An agent app with `tools/search.py` keeps it, because the app
+  through other such files, except a test, a generated file, third-party
+  code and a migration that Django wrote (`0001_initial.py`). Another file
+  in `migrations/` comes back: paperless-ngx keeps its own steps there
+  (D664). An agent app with `tools/search.py` keeps it, because the app
   imports it. So does `ab_test.py`, a model of an A/B test.
 - **A folder that `INSTALLED_APPS` names comes back** too. The site of
   Django has an app with the name `docs`.

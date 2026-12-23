@@ -32,12 +32,13 @@ None.
 
 ## Used by
 
-- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 83 relations of parts inside · [`Cargo.toml:77`](../../../Cargo.toml#L77)
+- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 83 relations of parts inside · [`Cargo.toml:79`](../../../Cargo.toml#L79)
 - [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, `use` line, and 50 relations of parts inside · [`crates/core/Cargo.toml:11`](../../../crates/core/Cargo.toml#L11)
 - [crate `ikarita-exec`](ikarita-exec.md) · exact · Cargo dependency, and 4 relations of parts inside · [`crates/exec/Cargo.toml:11`](../../../crates/exec/Cargo.toml#L11)
 - [crate `ikarita-reader-go`](ikarita-reader-go.md) · exact · Cargo dependency, `use` line, path in the code, and 15 relations of parts inside · [`crates/reader-go/Cargo.toml:11`](../../../crates/reader-go/Cargo.toml#L11)
 - [crate `ikarita-reader-js`](ikarita-reader-js.md) · exact · Cargo dependency, `use` line, path in the code, and 24 relations of parts inside · [`crates/reader-js/Cargo.toml:12`](../../../crates/reader-js/Cargo.toml#L12)
 - [crate `ikarita-reader-php`](ikarita-reader-php.md) · exact · Cargo dependency, `use` line, path in the code, and 19 relations of parts inside · [`crates/reader-php/Cargo.toml:12`](../../../crates/reader-php/Cargo.toml#L12)
+- [crate `ikarita-reader-python`](ikarita-reader-python.md) · exact · Cargo dependency, `use` line, path in the code, and 20 relations of parts inside · [`crates/reader-python/Cargo.toml:11`](../../../crates/reader-python/Cargo.toml#L11)
 - [crate `ikarita-reader-ruby`](ikarita-reader-ruby.md) · exact · Cargo dependency, `use` line, path in the code, and 25 relations of parts inside · [`crates/reader-ruby/Cargo.toml:11`](../../../crates/reader-ruby/Cargo.toml#L11)
 - [crate `ikarita-reader-rust`](ikarita-reader-rust.md) · exact · Cargo dependency, `use` line, path in the code, and 34 relations of parts inside · [`crates/reader-rust/Cargo.toml:11`](../../../crates/reader-rust/Cargo.toml#L11)
 - [crate `ikarita-reader-wrangler`](ikarita-reader-wrangler.md) · exact · Cargo dependency, `use` line, path in the code, and 8 relations of parts inside · [`crates/reader-wrangler/Cargo.toml:12`](../../../crates/reader-wrangler/Cargo.toml#L12)
@@ -53,7 +54,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 24 parts inside, 6 related parts outside and 59 relations.
+This part has 24 parts inside, 7 related parts outside and 62 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -62,7 +63,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-model::boundary`](ikarita-model/boundary.md) · The reader boundary (03a): what a reader receives (`Tree`), what it gives back (`Facts`), and the trait `Reader`. · uses 11, used by 0
-- [module `ikarita-model::catalog`](ikarita-model/catalog.md) · The catalog of known packages (21b, D273 to D275): the one table that maps a package of npm, crates.io or Go modules, or the host of an address (22b, D303), to an outside service or a database engine. · uses 1, used by 6
+- [module `ikarita-model::catalog`](ikarita-model/catalog.md) · The catalog of known packages (21b, D273 to D275): the one table that maps a package of npm, crates.io or Go modules, or the host of an address (22b, D303), to an outside service or a database engine. · uses 1, used by 7
 - [module `ikarita-model::code_files`](ikarita-model/code_files.md) · Parses the code files of a reader in its parse child: the limits of a file, the reply for each file, and what a language must give. · uses 4, used by 0
 - [module `ikarita-model::json`](ikarita-model/json.md) · The JSON form of the map data, byte by byte (02c): the writer and the reader. · uses 2, used by 0
 - [module `ikarita-model::name`](ikarita-model/name.md) · The one definition of the name of the product (D30, D62, D148). · uses 0, used by 0
@@ -70,7 +71,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [module `ikarita-model::repo_path`](ikarita-model/repo_path.md) · The paths of a repository for a reader: the folder and the name of a path, a path from a folder, and the folders that each reader skips. · uses 0, used by 2
+- [module `ikarita-model::repo_path`](ikarita-model/repo_path.md) · The paths of a repository for a reader: the folder and the name of a path, a path from a folder, and the folders that each reader skips. · uses 0, used by 3
 - [module `ikarita-model::route`](ikarita-model/route.md) · The match of a path with a route (22c, "The match of a path"): segment by segment, with the dynamic and the catch-all segments of the frameworks, and an open path whose end is not known. · uses 0, used by 0
 - [module `ikarita-model::stack`](ikarita-model/stack.md) · The thread with a large stack on which a reader parses and walks its files (04b, 05a). · uses 1, used by 0
 
@@ -95,7 +96,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-model::parse`](ikarita-model/parse.md) · The parse child (03e, "The parse child"; D156, D163): a reader sends the work of its parse as requests, and gets the replies. · uses 0, used by 3
 - [module `ikarita-model::parse_bound`](ikarita-model/parse_bound.md) · Splits the files of a reader into requests to its parse child: at most 64 files and 250 000 bytes in each, so that a map of many small files is fast. · uses 0, used by 1
 - [module `ikarita-model::path`](ikarita-model/path.md) · The form of a path in the model (02a, 02d, 03a): relative to the root of the repository, with `/` between the names, and never `.` or `..` as a name. · uses 0, used by 2
-- [module `ikarita-model::tokens`](ikarita-model/tokens.md) · Counts the tokens of a code file before its parse, so that the readers of JavaScript, Ruby and PHP refuse a file that would take too much time or memory. · uses 0, used by 4
+- [module `ikarita-model::tokens`](ikarita-model/tokens.md) · Counts the tokens of a code file before its parse, so that the readers of JavaScript, Ruby and PHP refuse a file that would take too much time or memory. · uses 0, used by 5
 
 ### Row 6
 

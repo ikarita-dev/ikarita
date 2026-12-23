@@ -1,0 +1,244 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 582,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 192.8,
+        "height": 28,
+        "text": "python-in-rust · 2 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-in-rust",
+          "x": 224.4,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        }
+      ],
+      "contains": "M291 64C291 95 140.4 95 140.4 126L140.4 142L140.4 148",
+      "boxes": [
+        {
+          "part": "crate:quick",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "python-app:.",
+      "width": 438,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 377.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 243.2,
+        "height": 28,
+        "text": "Python package quick · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-in-rust",
+          "x": 94.5,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "python-app:.",
+          "text": "quick",
+          "x": 261.7,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M302.2 64C302.2 95 165.6 95 165.6 126L165.6 142L165.6 148",
+      "boxes": [
+        {
+          "part": "python-folder:python",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 116.6,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "python-folder:python",
+      "width": 422,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 47.6,
+        "y": 134,
+        "width": 326.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 61.6,
+        "y": 148,
+        "width": 192.8,
+        "height": 28,
+        "text": "folder python · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-in-rust",
+          "x": 30,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "python-app:.",
+          "text": "quick",
+          "x": 197.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:python",
+          "text": "python",
+          "x": 303.2,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M347.6 64C347.6 95 158 95 158 126L158 142L158 148",
+      "boxes": [
+        {
+          "part": "python-folder:python/quick",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 109,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "python-folder:python/quick",
+      "width": 521,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 100.3,
+        "y": 134,
+        "width": 319.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 114.3,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "folder quick · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-in-rust",
+          "x": 30,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "python-app:.",
+          "text": "quick",
+          "x": 197.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:python",
+          "text": "python",
+          "x": 303.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:python/quick",
+          "text": "quick",
+          "x": 409.2,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M449.7 64C449.7 95 207.1 95 207.1 126L207.1 142L207.1 148",
+      "boxes": [
+        {
+          "part": "python-file:python/quick/text.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 158.1,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    }
+  ],
+  "compared": null
+}

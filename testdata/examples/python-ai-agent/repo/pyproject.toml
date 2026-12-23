@@ -1,0 +1,12 @@
+[project]
+name = "reading-agent"
+description = "Answers questions about the books of a library."
+dependencies = [
+    "anthropic",
+    "langchain",
+    "langchain-openai",
+    "mcp>=2",
+    "qdrant-client",
+    "boto3",
+    "transformers",
+]

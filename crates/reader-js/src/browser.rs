@@ -10,7 +10,7 @@
 //!   (importmap of Rails), or `assets` of a folder with `importmap.php`
 //!   (AssetMapper of Symfony), with no package.
 //!
-//! In or below the folder of a Rails or PHP app, the tools of a backend
+//! In or below the folder of a Rails, PHP or Python app, the tools of a backend
 //! (`vite`, `mix`, `encore`) build too, and a `vite.config.js` is no sign
 //! of a website: these two rules need the host, so that no other
 //! repository changes (31a, D556). In the folder of a PHP app itself, a
@@ -170,6 +170,14 @@ fn builds_only(repo: &Repo<'_>, folder: &str, package: &Package) -> bool {
     only_builds(&package.scripts, true)
         || (Host::of(repo, folder) == Some(Host::Php)
             && !starts_program(repo, folder, &package.scripts))
+}
+
+/// True for a package in the folder of a Python project whose scripts build
+/// the browser code of that project (32a).
+pub(crate) fn builds_for_python(repo: &Repo<'_>, folder: &str, package: &Package) -> bool {
+    Host::of(repo, folder) == Some(Host::Python)
+        && only_builds(&package.scripts, true)
+        && repo.has_folder(&Host::Python.browser_folder(repo, folder))
 }
 
 /// True when the App only builds the code of an App of another reader.

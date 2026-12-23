@@ -1,0 +1,645 @@
+{
+  "format": 8,
+  "parts": [
+    {
+      "name": "database:qdrant",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "Qdrant database",
+      "label": "Qdrant",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "qdrant-client in pyproject.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "pyproject.toml",
+        "line": 9
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "python-app:.",
+      "kind": "python-app",
+      "role": "app",
+      "form": "plain",
+      "word": "MCP server",
+      "label": "reading-agent",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "Answers questions about the books of a library.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "Answers questions about the books of a library.",
+          "place": {
+            "path": "pyproject.toml",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [
+        "langchain",
+        "mcp",
+        "transformers"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "pyproject.toml",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "pyproject.toml"
+      ]
+    },
+    {
+      "name": "python-file:agent/answer.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "answer.py",
+      "parent": "python-folder:agent",
+      "outputs": [],
+      "description": {
+        "summary": "Writes the answer with the pages that the search found.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Writes the answer with the pages that the search found.",
+          "place": {
+            "path": "agent/answer.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "agent/answer.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "agent/answer.py"
+      ]
+    },
+    {
+      "name": "python-file:agent/embed.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "embed.py",
+      "parent": "python-folder:agent",
+      "outputs": [],
+      "description": {
+        "summary": "Turns a page into numbers.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Turns a page into numbers.",
+          "place": {
+            "path": "agent/embed.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "agent/embed.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "agent/embed.py"
+      ]
+    },
+    {
+      "name": "python-file:agent/store.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "store.py",
+      "parent": "python-folder:agent",
+      "outputs": [],
+      "description": {
+        "summary": "Keeps the scans of the pages.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Keeps the scans of the pages.",
+          "place": {
+            "path": "agent/store.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "agent/store.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "agent/store.py"
+      ]
+    },
+    {
+      "name": "python-file:server.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "server.py",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": {
+        "summary": "The tools that a model can call.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The tools that a model can call.",
+          "place": {
+            "path": "server.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "server.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "server.py"
+      ]
+    },
+    {
+      "name": "python-file:tools/search.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "search.py",
+      "parent": "python-folder:tools",
+      "outputs": [],
+      "description": {
+        "summary": "Finds the pages that are near a question.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Finds the pages that are near a question.",
+          "place": {
+            "path": "tools/search.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/search.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tools/search.py"
+      ]
+    },
+    {
+      "name": "python-folder:agent",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "agent",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "agent/answer.py",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "python-folder:tools",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "tools",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/search.py",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:anthropic",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "AI service",
+      "label": "Anthropic",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "anthropic in pyproject.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "pyproject.toml",
+        "line": 5
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:hugging-face",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "AI service",
+      "label": "Hugging Face",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "transformers in pyproject.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "agent/embed.py",
+        "line": 5
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:openai",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "AI service",
+      "label": "OpenAI",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "langchain-openai in pyproject.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "pyproject.toml",
+        "line": 7
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:s3",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "object storage",
+      "label": "S3 storage",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "boto3 in pyproject.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "pyproject.toml",
+        "line": 10
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "python-app:.",
+      "to": "database:qdrant",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "pyproject.toml",
+            "line": 9
+          },
+          "name": "qdrant-client"
+        }
+      ]
+    },
+    {
+      "from": "python-app:.",
+      "to": "service:anthropic",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "pyproject.toml",
+            "line": 5
+          },
+          "name": "anthropic"
+        }
+      ]
+    },
+    {
+      "from": "python-app:.",
+      "to": "service:openai",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "pyproject.toml",
+            "line": 7
+          },
+          "name": "langchain-openai"
+        }
+      ]
+    },
+    {
+      "from": "python-app:.",
+      "to": "service:s3",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "pyproject.toml",
+            "line": 10
+          },
+          "name": "boto3"
+        }
+      ]
+    },
+    {
+      "from": "python-file:agent/answer.py",
+      "to": "service:anthropic",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "agent/answer.py",
+            "line": 3
+          },
+          "name": "anthropic"
+        }
+      ]
+    },
+    {
+      "from": "python-file:agent/answer.py",
+      "to": "service:openai",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "agent/answer.py",
+            "line": 4
+          },
+          "name": "langchain-openai"
+        }
+      ]
+    },
+    {
+      "from": "python-file:agent/embed.py",
+      "to": "service:hugging-face",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "agent/embed.py",
+            "line": 5
+          },
+          "name": "transformers"
+        }
+      ]
+    },
+    {
+      "from": "python-file:agent/store.py",
+      "to": "service:s3",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "agent/store.py",
+            "line": 5
+          },
+          "name": "boto3"
+        }
+      ]
+    },
+    {
+      "from": "python-file:server.py",
+      "to": "python-file:agent/answer.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "server.py",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:server.py",
+      "to": "python-file:tools/search.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "server.py",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:tools/search.py",
+      "to": "database:qdrant",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "tools/search.py",
+            "line": 3
+          },
+          "name": "qdrant-client"
+        }
+      ]
+    },
+    {
+      "from": "python-file:tools/search.py",
+      "to": "python-file:agent/embed.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "tools/search.py",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Python routes, templates and commands",
+      "place": null
+    },
+    {
+      "text": "Python schedules, addresses, content folders and notebooks",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "functions and classes that a signal, a plugin or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "python-app:.",
+      "reason": "scripts",
+      "files": 1
+    }
+  ],
+  "notRead": []
+}

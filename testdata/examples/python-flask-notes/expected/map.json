@@ -1,0 +1,643 @@
+{
+  "format": 8,
+  "parts": [
+    {
+      "name": "database:redis",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "Redis database",
+      "label": "Redis",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "redis ==8.2.1 in requirements.txt"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "requirements.txt",
+        "line": 3
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "database:sqlite",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "SQLite database",
+      "label": "SQLite",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "flask-sqlalchemy ==3.1.1 in requirements.txt"
+        },
+        {
+          "name": "default-of",
+          "value": "config.py"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "requirements.txt",
+        "line": 2
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "python-app:.",
+      "kind": "python-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Flask app",
+      "label": ".",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "A small app for notes.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "A small app for notes.\n\nUse it with::\n\n    app = Flask(__name__)",
+          "place": {
+            "path": "app/__init__.py",
+            "line": 1
+          },
+          "lastLine": 6
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "flask"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "requirements-dev.txt",
+        "requirements.txt"
+      ]
+    },
+    {
+      "name": "python-file:app/__init__.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "__init__.py",
+      "parent": "python-folder:app",
+      "outputs": [],
+      "description": {
+        "summary": "A small app for notes.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "A small app for notes.\n\nUse it with::\n\n    app = Flask(__name__)",
+          "place": {
+            "path": "app/__init__.py",
+            "line": 1
+          },
+          "lastLine": 6
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/__init__.py"
+      ]
+    },
+    {
+      "name": "python-file:app/cache.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "cache.py",
+      "parent": "python-folder:app",
+      "outputs": [],
+      "description": {
+        "summary": "Keeps the last notes in memory.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Keeps the last notes in memory.",
+          "place": {
+            "path": "app/cache.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/cache.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/cache.py"
+      ]
+    },
+    {
+      "name": "python-file:app/main/__init__.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Flask blueprint",
+      "label": "__init__.py",
+      "parent": "python-folder:app/main",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/main/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/main/__init__.py"
+      ]
+    },
+    {
+      "name": "python-file:app/main/routes.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "routes.py",
+      "parent": "python-folder:app/main",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/main/routes.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/main/routes.py"
+      ]
+    },
+    {
+      "name": "python-file:app/models.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "database models",
+      "label": "models.py",
+      "parent": "python-folder:app",
+      "outputs": [],
+      "description": {
+        "summary": "One note of a person.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "One note of a person.",
+          "place": {
+            "path": "app/models.py",
+            "line": 5
+          },
+          "lastLine": 5
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models.py"
+      ]
+    },
+    {
+      "name": "python-file:config.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "config.py",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config.py"
+      ]
+    },
+    {
+      "name": "python-file:notes.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "notes.py",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "notes.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "notes.py"
+      ]
+    },
+    {
+      "name": "python-folder:app",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": {
+        "summary": "A small app for notes.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "A small app for notes.\n\nUse it with::\n\n    app = Flask(__name__)",
+          "place": {
+            "path": "app/__init__.py",
+            "line": 1
+          },
+          "lastLine": 6
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "python-folder:app/main",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "main",
+      "parent": "python-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/main/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "static-folder:app/static",
+      "kind": "static-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "static folder",
+      "label": "static",
+      "parent": "python-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .css"
+        },
+        {
+          "name": "served-at",
+          "value": "/static"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/static/notes.css",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/static/notes.css"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "python-app:.",
+      "to": "database:redis",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "requirements.txt",
+            "line": 3
+          },
+          "name": "redis"
+        }
+      ]
+    },
+    {
+      "from": "python-app:.",
+      "to": "database:sqlite",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "requirements.txt",
+            "line": 2
+          },
+          "name": "flask-sqlalchemy"
+        }
+      ]
+    },
+    {
+      "from": "python-file:app/__init__.py",
+      "to": "database:sqlite",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/__init__.py",
+            "line": 9
+          },
+          "name": "flask-sqlalchemy"
+        }
+      ]
+    },
+    {
+      "from": "python-file:app/__init__.py",
+      "to": "python-file:app/main/__init__.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/__init__.py",
+            "line": 20
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:app/__init__.py",
+      "to": "python-file:config.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/__init__.py",
+            "line": 11
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:app/cache.py",
+      "to": "database:redis",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/cache.py",
+            "line": 3
+          },
+          "name": "redis"
+        }
+      ]
+    },
+    {
+      "from": "python-file:app/main/routes.py",
+      "to": "python-file:app/__init__.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/main/routes.py",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:app/main/routes.py",
+      "to": "python-file:app/main/__init__.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/main/routes.py",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:app/main/routes.py",
+      "to": "python-file:app/models.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/main/routes.py",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:app/models.py",
+      "to": "python-file:app/__init__.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/models.py",
+            "line": 1
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:notes.py",
+      "to": "python-file:app/__init__.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "notes.py",
+            "line": 1
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:notes.py",
+      "to": "python-file:app/models.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "notes.py",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Python routes, templates and commands",
+      "place": null
+    },
+    {
+      "text": "Python schedules, addresses, content folders and notebooks",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "functions and classes that a signal, a plugin or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the database engine that the environment chooses: the map shows the default of the configuration",
+      "place": {
+        "path": "config.py",
+        "line": 7
+      }
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "python-app:.",
+      "reason": "scripts",
+      "files": 2
+    }
+  ],
+  "notRead": []
+}

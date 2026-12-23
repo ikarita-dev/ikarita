@@ -1,0 +1,724 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 1058,
+      "height": 628,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 998,
+        "height": 492,
+        "heightNow": 492
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 200,
+        "height": 28,
+        "text": "python-ai-agent · 6 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-ai-agent",
+          "x": 458.5,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        }
+      ],
+      "contains": "M529 64C529 95 144 95 144 126L144 142L144 148",
+      "boxes": [
+        {
+          "part": "python-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 427,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:qdrant",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 427,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:anthropic",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 70,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:hugging-face",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 308,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:openai",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 546,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:s3",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 784,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-app:.",
+          "to": "database:qdrant",
+          "removed": false,
+          "path": "M529 298L529 345",
+          "arrow": {
+            "x": 529,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-app:.",
+          "to": "service:anthropic",
+          "removed": false,
+          "path": "M467 298C467 321 350.5 321 350.5 344L350.5 456C350.5 475.5 172 475.5 172 495",
+          "arrow": {
+            "x": 172,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-app:.",
+          "to": "service:hugging-face",
+          "removed": false,
+          "path": "M498 298C498 321 410 321 410 344L410 456L410 495",
+          "arrow": {
+            "x": 410,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-app:.",
+          "to": "service:openai",
+          "removed": false,
+          "path": "M560 298C560 321 648 321 648 344L648 456L648 495",
+          "arrow": {
+            "x": 648,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-app:.",
+          "to": "service:s3",
+          "removed": false,
+          "path": "M591 298C591 321 707.5 321 707.5 344L707.5 456C707.5 475.5 886 475.5 886 495",
+          "arrow": {
+            "x": 886,
+            "y": 502,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-app:.",
+      "width": 1112,
+      "height": 630,
+      "rowCount": 5,
+      "frame": {
+        "x": 294.9,
+        "y": 134,
+        "width": 522,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 308.9,
+        "y": 148,
+        "width": 272,
+        "height": 28,
+        "text": "MCP server reading-agent · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-ai-agent",
+          "x": 396.7,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "python-app:.",
+          "text": "reading-agent",
+          "x": 571.7,
+          "y": 30,
+          "width": 143.4,
+          "height": 34
+        }
+      ],
+      "contains": "M643.4 64C643.4 95 444.9 95 444.9 126L444.9 142L444.9 148",
+      "boxes": [
+        {
+          "part": "python-file:server.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 453.9,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-folder:tools",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 334.9,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-folder:agent",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 572.9,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:qdrant",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 30,
+          "y": 546,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "service:anthropic",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 236,
+          "y": 546,
+          "width": 180.2,
+          "height": 54
+        },
+        {
+          "part": "service:hugging-face",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 450.2,
+          "y": 546,
+          "width": 203.6,
+          "height": 54
+        },
+        {
+          "part": "service:openai",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 687.8,
+          "y": 546,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "service:s3",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 893.8,
+          "y": 546,
+          "width": 188,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-file:server.py",
+          "to": "python-folder:agent",
+          "removed": false,
+          "path": "M594.7 298C594.7 321.5 674.9 321.5 674.9 345",
+          "arrow": {
+            "x": 674.9,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:server.py",
+          "to": "python-folder:tools",
+          "removed": false,
+          "path": "M517.1 298C517.1 321.5 436.9 321.5 436.9 345",
+          "arrow": {
+            "x": 436.9,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-folder:agent",
+          "to": "service:anthropic",
+          "removed": false,
+          "path": "M616.8 448L616.8 468L616.8 484C616.8 511.5 326.1 511.5 326.1 539",
+          "arrow": {
+            "x": 326.1,
+            "y": 546,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-folder:agent",
+          "to": "service:hugging-face",
+          "removed": false,
+          "path": "M655.5 448L655.5 468L655.5 484C655.5 511.5 552 511.5 552 539",
+          "arrow": {
+            "x": 552,
+            "y": 546,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-folder:agent",
+          "to": "service:openai",
+          "removed": false,
+          "path": "M694.3 448L694.3 468L694.3 484C694.3 511.5 773.8 511.5 773.8 539",
+          "arrow": {
+            "x": 773.8,
+            "y": 546,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-folder:agent",
+          "to": "service:s3",
+          "removed": false,
+          "path": "M733 448L733 468L733 484C733 511.5 987.8 511.5 987.8 539",
+          "arrow": {
+            "x": 987.8,
+            "y": 546,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-folder:tools",
+          "to": "database:qdrant",
+          "removed": false,
+          "path": "M436.9 448L436.9 468L436.9 484C436.9 511.5 116 511.5 116 539",
+          "arrow": {
+            "x": 116,
+            "y": 546,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-folder:tools",
+          "to": "python-folder:agent",
+          "removed": false,
+          "path": "M538.9 400L565.9 400",
+          "arrow": {
+            "x": 572.9,
+            "y": 400,
+            "direction": "right"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-folder:agent",
+      "width": 906,
+      "height": 588,
+      "rowCount": 5,
+      "frame": {
+        "x": 72.9,
+        "y": 242,
+        "width": 760,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 86.9,
+        "y": 256,
+        "width": 185.6,
+        "height": 28,
+        "text": "folder agent · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-ai-agent",
+          "x": 245.2,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "python-app:.",
+          "text": "reading-agent",
+          "x": 420.2,
+          "y": 30,
+          "width": 125.4,
+          "height": 34
+        },
+        {
+          "name": "python-folder:agent",
+          "text": "agent",
+          "x": 579.6,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M620.1 64C620.1 87 457 87 457 110L457 180C457 207 179.7 207 179.7 234L179.7 250L179.7 256",
+      "boxes": [
+        {
+          "part": "python-file:server.py",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 259.8,
+          "y": 118,
+          "width": 180.2,
+          "height": 54
+        },
+        {
+          "part": "python-folder:tools",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 474,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "python-file:agent/answer.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 112.9,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:agent/embed.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 350.9,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:agent/store.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 588.9,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:anthropic",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 30,
+          "y": 504,
+          "width": 180.2,
+          "height": 54
+        },
+        {
+          "part": "service:openai",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 244.2,
+          "y": 504,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "service:hugging-face",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 450.2,
+          "y": 504,
+          "width": 203.6,
+          "height": 54
+        },
+        {
+          "part": "service:s3",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 687.8,
+          "y": 504,
+          "width": 188,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-file:agent/answer.py",
+          "to": "service:anthropic",
+          "removed": false,
+          "path": "M176.1 406L176.1 426L176.1 442C176.1 469.5 120.1 469.5 120.1 497",
+          "arrow": {
+            "x": 120.1,
+            "y": 504,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:agent/answer.py",
+          "to": "service:openai",
+          "removed": false,
+          "path": "M253.7 406L253.7 426L253.7 442C253.7 469.5 330.2 469.5 330.2 497",
+          "arrow": {
+            "x": 330.2,
+            "y": 504,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:agent/embed.py",
+          "to": "service:hugging-face",
+          "removed": false,
+          "path": "M452.9 406L452.9 426L452.9 442C452.9 469.5 552 469.5 552 497",
+          "arrow": {
+            "x": 552,
+            "y": 504,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:agent/store.py",
+          "to": "service:s3",
+          "removed": false,
+          "path": "M690.9 406L690.9 426L690.9 442C690.9 469.5 781.8 469.5 781.8 497",
+          "arrow": {
+            "x": 781.8,
+            "y": 504,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:server.py",
+          "to": "python-file:agent/answer.py",
+          "removed": false,
+          "path": "M349.9 172C349.9 203 289.5 203 289.5 234L289.5 250L289.5 248L289.5 292C289.5 297.5 214.9 297.5 214.9 303",
+          "arrow": {
+            "x": 214.9,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-folder:tools",
+          "to": "python-file:agent/embed.py",
+          "removed": false,
+          "path": "M560 172C560 203 483.9 203 483.9 234L483.9 250L483.9 248L483.9 292C483.9 297.5 452.9 297.5 452.9 303",
+          "arrow": {
+            "x": 452.9,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-folder:tools",
+      "width": 476,
+      "height": 588,
+      "rowCount": 5,
+      "frame": {
+        "x": 77.9,
+        "y": 242,
+        "width": 319.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 91.9,
+        "y": 256,
+        "width": 185.6,
+        "height": 28,
+        "text": "folder tools · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-ai-agent",
+          "x": 30,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "python-app:.",
+          "text": "reading-agent",
+          "x": 205,
+          "y": 30,
+          "width": 125.4,
+          "height": 34
+        },
+        {
+          "name": "python-folder:tools",
+          "text": "tools",
+          "x": 364.4,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M404.9 64C404.9 87 344.8 87 344.8 110L344.8 180C344.8 207 184.7 207 184.7 234L184.7 250L184.7 256",
+      "boxes": [
+        {
+          "part": "python-file:server.py",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 147.6,
+          "y": 118,
+          "width": 180.2,
+          "height": 54
+        },
+        {
+          "part": "python-file:tools/search.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 135.7,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:qdrant",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 48.7,
+          "y": 504,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "python-folder:agent",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 254.7,
+          "y": 504,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-file:server.py",
+          "to": "python-file:tools/search.py",
+          "removed": false,
+          "path": "M237.7 172C237.7 203 294.5 203 294.5 234L294.5 250L294.5 248L294.5 292C294.5 297.5 237.7 297.5 237.7 303",
+          "arrow": {
+            "x": 237.7,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:tools/search.py",
+          "to": "database:qdrant",
+          "removed": false,
+          "path": "M198.9 406L198.9 426L198.9 442C198.9 469.5 134.7 469.5 134.7 497",
+          "arrow": {
+            "x": 134.7,
+            "y": 504,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:tools/search.py",
+          "to": "python-folder:agent",
+          "removed": false,
+          "path": "M276.5 406L276.5 426L276.5 442C276.5 469.5 340.7 469.5 340.7 497",
+          "arrow": {
+            "x": 340.7,
+            "y": 504,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

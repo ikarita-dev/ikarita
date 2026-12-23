@@ -1,0 +1,5 @@
+[tool.uv.workspace]
+members = ["backend"]
+
+[tool.ruff]
+line-length = 100

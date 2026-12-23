@@ -1,0 +1,1125 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 402,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 341.2,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 207.2,
+        "height": 28,
+        "text": "python-workspace · 2 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-workspace",
+          "x": 126.2,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        }
+      ],
+      "contains": "M200.6 64C200.6 95 147.6 95 147.6 126L147.6 142L147.6 148",
+      "boxes": [
+        {
+          "part": "python-app:apps/admin",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 98.6,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "dir:packages",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 98.6,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-app:apps/admin",
+          "to": "dir:packages",
+          "removed": false,
+          "path": "M200.6 298L200.6 345",
+          "arrow": {
+            "x": 200.6,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "dir:packages",
+      "width": 358,
+      "height": 586,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 242,
+        "width": 298,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 256,
+        "width": 164,
+        "height": 28,
+        "text": "packages/ · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-workspace",
+          "x": 31.5,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "dir:packages",
+          "text": "packages/",
+          "x": 214.3,
+          "y": 30,
+          "width": 112.2,
+          "height": 34
+        }
+      ],
+      "contains": "M270.4 64C270.4 87 290 87 290 110L290 180C290 207 126 207 126 234L126 250L126 256",
+      "boxes": [
+        {
+          "part": "python-app:apps/admin",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 85,
+          "y": 118,
+          "width": 188,
+          "height": 54
+        },
+        {
+          "part": "python-app:packages/tax",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 77,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-app:packages/money",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 77,
+          "y": 460,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-app:apps/admin",
+          "to": "python-app:packages/tax",
+          "removed": false,
+          "path": "M179 172C179 203 225 203 225 234L225 250L225 248L225 292C225 297.5 179 297.5 179 303",
+          "arrow": {
+            "x": 179,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-app:packages/tax",
+          "to": "python-app:packages/money",
+          "removed": false,
+          "path": "M179 406L179 453",
+          "arrow": {
+            "x": 179,
+            "y": 460,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-app:apps/admin",
+      "width": 466,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 406,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 272,
+        "height": 28,
+        "text": "Streamlit app acme-admin · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-workspace",
+          "x": 81.6,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "python-app:apps/admin",
+          "text": "acme-admin",
+          "x": 264.4,
+          "y": 30,
+          "width": 120,
+          "height": 34
+        }
+      ],
+      "contains": "M324.4 64C324.4 95 180 95 180 126L180 142L180 148",
+      "boxes": [
+        {
+          "part": "python-file:apps/admin/main.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 131,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-app:packages/tax",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 146.8,
+          "y": 396,
+          "width": 172.4,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-file:apps/admin/main.py",
+          "to": "python-app:packages/tax",
+          "removed": false,
+          "path": "M233 298L233 318L233 334L233 389",
+          "arrow": {
+            "x": 233,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-app:packages/money",
+      "width": 491,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 38.9,
+        "y": 242,
+        "width": 413.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 52.9,
+        "y": 256,
+        "width": 279.2,
+        "height": 28,
+        "text": "Python package acme-money · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-workspace",
+          "x": 30,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "dir:packages",
+          "text": "packages/",
+          "x": 212.8,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "python-app:packages/money",
+          "text": "acme-money",
+          "x": 341,
+          "y": 30,
+          "width": 120,
+          "height": 34
+        }
+      ],
+      "contains": "M401 64C401 87 348.7 87 348.7 110L348.7 180C348.7 207 192.5 207 192.5 234L192.5 250L192.5 256",
+      "boxes": [
+        {
+          "part": "python-app:packages/tax",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 159.3,
+          "y": 118,
+          "width": 172.4,
+          "height": 54
+        },
+        {
+          "part": "python-folder:packages/money/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 143.5,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-app:packages/tax",
+          "to": "python-folder:packages/money/src",
+          "removed": false,
+          "path": "M245.5 172C245.5 203 349.1 203 349.1 234L349.1 250L349.1 248L349.1 292C349.1 297.5 245.5 297.5 245.5 303",
+          "arrow": {
+            "x": 245.5,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-app:packages/tax",
+      "width": 476,
+      "height": 588,
+      "rowCount": 5,
+      "frame": {
+        "x": 38.3,
+        "y": 242,
+        "width": 398.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 52.3,
+        "y": 256,
+        "width": 264.8,
+        "height": 28,
+        "text": "Python package acme-tax · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-workspace",
+          "x": 30,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "dir:packages",
+          "text": "packages/",
+          "x": 212.8,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "python-app:packages/tax",
+          "text": "acme-tax",
+          "x": 341,
+          "y": 30,
+          "width": 104.4,
+          "height": 34
+        }
+      ],
+      "contains": "M393.2 64C393.2 87 348.7 87 348.7 110L348.7 180C348.7 207 184.7 207 184.7 234L184.7 250L184.7 256",
+      "boxes": [
+        {
+          "part": "python-app:apps/admin",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 143.7,
+          "y": 118,
+          "width": 188,
+          "height": 54
+        },
+        {
+          "part": "python-folder:packages/tax/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 135.7,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-app:packages/money",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 143.7,
+          "y": 504,
+          "width": 188,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-app:apps/admin",
+          "to": "python-folder:packages/tax/src",
+          "removed": false,
+          "path": "M237.7 172C237.7 203 334.1 203 334.1 234L334.1 250L334.1 248L334.1 292C334.1 297.5 237.7 297.5 237.7 303",
+          "arrow": {
+            "x": 237.7,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-folder:packages/tax/src",
+          "to": "python-app:packages/money",
+          "removed": false,
+          "path": "M237.7 406L237.7 426L237.7 442L237.7 497",
+          "arrow": {
+            "x": 237.7,
+            "y": 504,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-folder:packages/money/src",
+      "width": 579,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 136.9,
+        "y": 242,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 150.9,
+        "y": 256,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-workspace",
+          "x": 30,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "dir:packages",
+          "text": "packages/",
+          "x": 212.8,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "python-app:packages/money",
+          "text": "acme-money",
+          "x": 341,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "python-folder:packages/money/src",
+          "text": "src",
+          "x": 477,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M513 64C513 87 396.4 87 396.4 110L396.4 180C396.4 207 236.5 207 236.5 234L236.5 250L236.5 256",
+      "boxes": [
+        {
+          "part": "python-app:packages/tax",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 203.3,
+          "y": 118,
+          "width": 172.4,
+          "height": 54
+        },
+        {
+          "part": "python-folder:packages/money/src/acme",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 187.5,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-app:packages/tax",
+          "to": "python-folder:packages/money/src/acme",
+          "removed": false,
+          "path": "M289.5 172C289.5 203 339.1 203 339.1 234L339.1 250L339.1 248L339.1 292C339.1 297.5 289.5 297.5 289.5 303",
+          "arrow": {
+            "x": 289.5,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-folder:packages/money/src/acme",
+      "width": 687,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 186.9,
+        "y": 242,
+        "width": 312.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 200.9,
+        "y": 256,
+        "width": 178.4,
+        "height": 28,
+        "text": "folder acme · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-workspace",
+          "x": 30,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "dir:packages",
+          "text": "packages/",
+          "x": 212.8,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "python-app:packages/money",
+          "text": "acme-money",
+          "x": 341,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "python-folder:packages/money/src",
+          "text": "src",
+          "x": 477,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:packages/money/src/acme",
+          "text": "acme",
+          "x": 583,
+          "y": 30,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M619.6 64C619.6 87 480.6 87 480.6 110L480.6 180C480.6 207 290.1 207 290.1 234L290.1 250L290.1 256",
+      "boxes": [
+        {
+          "part": "python-app:packages/tax",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 256.9,
+          "y": 118,
+          "width": 172.4,
+          "height": 54
+        },
+        {
+          "part": "python-folder:packages/money/src/acme/money",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 241.1,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-app:packages/tax",
+          "to": "python-folder:packages/money/src/acme/money",
+          "removed": false,
+          "path": "M343.1 172C343.1 203 396.3 203 396.3 234L396.3 250L396.3 248L396.3 292C396.3 297.5 343.1 297.5 343.1 303",
+          "arrow": {
+            "x": 343.1,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-folder:packages/money/src/acme/money",
+      "width": 800,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 240.2,
+        "y": 242,
+        "width": 319.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 254.2,
+        "y": 256,
+        "width": 185.6,
+        "height": 28,
+        "text": "folder money · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-workspace",
+          "x": 30,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "dir:packages",
+          "text": "packages/",
+          "x": 212.8,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "python-app:packages/money",
+          "text": "acme-money",
+          "x": 341,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "python-folder:packages/money/src",
+          "text": "src",
+          "x": 477,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:packages/money/src/acme",
+          "text": "acme",
+          "x": 583,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:packages/money/src/acme/money",
+          "text": "money",
+          "x": 689,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M729.5 64C729.5 87 568.1 87 568.1 110L568.1 180C568.1 207 347 207 347 234L347 250L347 256",
+      "boxes": [
+        {
+          "part": "python-app:packages/tax",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 313.8,
+          "y": 118,
+          "width": 172.4,
+          "height": 54
+        },
+        {
+          "part": "python-file:packages/money/src/acme/money/amount.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 298,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-app:packages/tax",
+          "to": "python-file:packages/money/src/acme/money/amount.py",
+          "removed": false,
+          "path": "M400 172C400 203 456.8 203 456.8 234L456.8 250L456.8 248L456.8 292C456.8 297.5 400 297.5 400 303",
+          "arrow": {
+            "x": 400,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-folder:packages/tax/src",
+      "width": 564,
+      "height": 588,
+      "rowCount": 5,
+      "frame": {
+        "x": 129.1,
+        "y": 242,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 143.1,
+        "y": 256,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-workspace",
+          "x": 30,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "dir:packages",
+          "text": "packages/",
+          "x": 212.8,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "python-app:packages/tax",
+          "text": "acme-tax",
+          "x": 341,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "python-folder:packages/tax/src",
+          "text": "src",
+          "x": 461.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M497.4 64C497.4 87 392.7 87 392.7 110L392.7 180C392.7 207 228.7 207 228.7 234L228.7 250L228.7 256",
+      "boxes": [
+        {
+          "part": "python-app:apps/admin",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 187.7,
+          "y": 118,
+          "width": 188,
+          "height": 54
+        },
+        {
+          "part": "python-folder:packages/tax/src/acme",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 179.7,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-app:packages/money",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 187.7,
+          "y": 504,
+          "width": 188,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-app:apps/admin",
+          "to": "python-folder:packages/tax/src/acme",
+          "removed": false,
+          "path": "M281.7 172C281.7 203 331.3 203 331.3 234L331.3 250L331.3 248L331.3 292C331.3 297.5 281.7 297.5 281.7 303",
+          "arrow": {
+            "x": 281.7,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-folder:packages/tax/src/acme",
+          "to": "python-app:packages/money",
+          "removed": false,
+          "path": "M281.7 406L281.7 426L281.7 442L281.7 497",
+          "arrow": {
+            "x": 281.7,
+            "y": 504,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-folder:packages/tax/src/acme",
+      "width": 671,
+      "height": 588,
+      "rowCount": 5,
+      "frame": {
+        "x": 179.1,
+        "y": 242,
+        "width": 312.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 193.1,
+        "y": 256,
+        "width": 178.4,
+        "height": 28,
+        "text": "folder acme · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-workspace",
+          "x": 30,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "dir:packages",
+          "text": "packages/",
+          "x": 212.8,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "python-app:packages/tax",
+          "text": "acme-tax",
+          "x": 341,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "python-folder:packages/tax/src",
+          "text": "src",
+          "x": 461.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:packages/tax/src/acme",
+          "text": "acme",
+          "x": 567.4,
+          "y": 30,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M604 64C604 87 468.3 87 468.3 110L468.3 180C468.3 207 282.3 207 282.3 234L282.3 250L282.3 256",
+      "boxes": [
+        {
+          "part": "python-app:apps/admin",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 241.3,
+          "y": 118,
+          "width": 188,
+          "height": 54
+        },
+        {
+          "part": "python-folder:packages/tax/src/acme/tax",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 233.3,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-app:packages/money",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 241.3,
+          "y": 504,
+          "width": 188,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-app:apps/admin",
+          "to": "python-folder:packages/tax/src/acme/tax",
+          "removed": false,
+          "path": "M335.3 172C335.3 203 388.5 203 388.5 234L388.5 250L388.5 248L388.5 292C388.5 297.5 335.3 297.5 335.3 303",
+          "arrow": {
+            "x": 335.3,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-folder:packages/tax/src/acme/tax",
+          "to": "python-app:packages/money",
+          "removed": false,
+          "path": "M335.3 406L335.3 426L335.3 442L335.3 497",
+          "arrow": {
+            "x": 335.3,
+            "y": 504,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-folder:packages/tax/src/acme/tax",
+      "width": 776,
+      "height": 738,
+      "rowCount": 6,
+      "frame": {
+        "x": 235.1,
+        "y": 242,
+        "width": 305.2,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 249.1,
+        "y": 256,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder tax · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-workspace",
+          "x": 30,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "dir:packages",
+          "text": "packages/",
+          "x": 212.8,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "python-app:packages/tax",
+          "text": "acme-tax",
+          "x": 341,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "python-folder:packages/tax/src",
+          "text": "src",
+          "x": 461.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:packages/tax/src/acme",
+          "text": "acme",
+          "x": 567.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:packages/tax/src/acme/tax",
+          "text": "tax",
+          "x": 673.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M709.4 64C709.4 87 551.3 87 551.3 110L551.3 180C551.3 207 334.7 207 334.7 234L334.7 250L334.7 256",
+      "boxes": [
+        {
+          "part": "python-app:apps/admin",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 293.7,
+          "y": 118,
+          "width": 188,
+          "height": 54
+        },
+        {
+          "part": "python-file:packages/tax/src/acme/tax/setup.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 285.7,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:packages/tax/src/acme/tax/rates.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 285.7,
+          "y": 460,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-app:packages/money",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 293.7,
+          "y": 654,
+          "width": 188,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-app:apps/admin",
+          "to": "python-file:packages/tax/src/acme/tax/rates.py",
+          "removed": false,
+          "path": "M387.7 172C387.7 203 437.3 203 437.3 234L437.3 250L437.3 248L437.3 292C437.3 297 268.7 297 268.7 302L268.7 414C268.7 433.5 348.9 433.5 348.9 453",
+          "arrow": {
+            "x": 348.9,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:packages/tax/src/acme/tax/rates.py",
+          "to": "python-app:packages/money",
+          "removed": false,
+          "path": "M387.7 556L387.7 576L387.7 592L387.7 647",
+          "arrow": {
+            "x": 387.7,
+            "y": 654,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:packages/tax/src/acme/tax/setup.py",
+          "to": "python-file:packages/tax/src/acme/tax/rates.py",
+          "removed": false,
+          "path": "M387.7 406C387.7 429.5 426.5 429.5 426.5 453",
+          "arrow": {
+            "x": 426.5,
+            "y": 460,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

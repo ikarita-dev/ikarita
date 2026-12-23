@@ -1,0 +1,317 @@
+{
+  "format": 8,
+  "parts": [
+    {
+      "name": "python-app:.",
+      "kind": "python-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Python program",
+      "label": "parts",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "pyproject.toml",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "pyproject.toml"
+      ]
+    },
+    {
+      "name": "python-file:parts/broken.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "broken.py",
+      "parent": "python-folder:parts",
+      "outputs": [],
+      "description": {
+        "summary": "Has one wrong line.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Has one wrong line.",
+          "place": {
+            "path": "parts/broken.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "parts/broken.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "parts/broken.py"
+      ]
+    },
+    {
+      "name": "python-file:parts/clean.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "clean.py",
+      "parent": "python-folder:parts",
+      "outputs": [],
+      "description": {
+        "summary": "Has no error.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Has no error.",
+          "place": {
+            "path": "parts/clean.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "parts/clean.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "parts/clean.py"
+      ]
+    },
+    {
+      "name": "python-file:parts/lazy.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "lazy.py",
+      "parent": "python-folder:parts",
+      "outputs": [],
+      "description": {
+        "summary": "Uses the newest words of Python.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Uses the newest words of Python.",
+          "place": {
+            "path": "parts/lazy.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "parts/lazy.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "parts/lazy.py"
+      ]
+    },
+    {
+      "name": "python-file:parts/old.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "old.py",
+      "parent": "python-folder:parts",
+      "outputs": [],
+      "description": {
+        "summary": "Uses the words of Python 2.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Uses the words of Python 2.",
+          "place": {
+            "path": "parts/old.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "parts/old.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "parts/old.py"
+      ]
+    },
+    {
+      "name": "python-folder:parts",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "parts",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "parts/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "parts/__init__.py"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "python-file:parts/broken.py",
+      "to": "python-file:parts/clean.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "parts/broken.py",
+            "line": 10
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:parts/broken.py",
+      "to": "python-file:parts/lazy.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "parts/broken.py",
+            "line": 14
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:parts/lazy.py",
+      "to": "python-file:parts/clean.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "parts/lazy.py",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Python files that the map reads only in part",
+      "place": {
+        "path": "parts/broken.py",
+        "line": null
+      }
+    },
+    {
+      "text": "Python routes, templates and commands",
+      "place": null
+    },
+    {
+      "text": "Python schedules, addresses, content folders and notebooks",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "functions and classes that a signal, a plugin or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "python-app:.",
+      "reason": "generated",
+      "files": 2
+    }
+  ],
+  "notRead": []
+}

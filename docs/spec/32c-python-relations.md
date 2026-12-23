@@ -1,10 +1,10 @@
 ---
 type: Spec
 title: "ikarita spec 32c — the Python reader: imports, re-exports and names in strings"
-description: "Which relations the Python reader gives: an import that the rules of the language resolve to a file of the repository (exact), also in a function, under TYPE_CHECKING and with importlib; how a name that an __init__.py re-exports leads to the file that defines it; the names of models and modules that Django, SQLAlchemy and Celery write in strings (approximate); the roots where a module name starts; the packages of the repository; and what gives no line. The third of eight files on the Python reader. A draft."
+description: "Which relations the Python reader gives: an import that the rules of the language resolve to a file of the repository (exact), also in a function, under TYPE_CHECKING and with importlib; how a name that an __init__.py re-exports leads to the file that defines it; the names of models and modules that Django, SQLAlchemy and Celery write in strings (approximate); the roots where a module name starts; the packages of the repository; and what gives no line. The third of eight files on the Python reader. Built."
 tags: [ikarita, spec, python, issue-10]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T00:40:02+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T07:58:24+09:00" }
 ---
 
 This file is the third of eight files on the Python reader (release A).
@@ -87,8 +87,10 @@ tries the roots of the App in this order. The first that has the name wins.
    of the script. The file can also be started from another place, so this
    line is dashed (`constant`).
 7. The roots of each App of the repository that the App names in its
-   manifest ("The packages of the repository"): the solid line goes to the
-   file in that App.
+   manifest ("The packages of the repository"), then of the one App whose
+   package has this first name (`langchain_openai` and `langchain-openai`):
+   the solid line goes to the file in that App (D663). Code often imports an
+   optional package that its manifest does not name.
 8. Else a module of Python itself (a fixed list, `sys.stdlib_module_names`
    of 3.15) or a third-party package: no relation. 32d looks at it. When
    the first part of the name **is** a folder of the App and the rest is
@@ -137,9 +139,9 @@ the answer would be false:
 | polars | 317 of 1 376 | 65 of 1 524 |
 | saleor | 1 951 of 9 505 | 1 213 of 10 051 |
 
-- The item of `found` has the name as the code writes it
-  (`shop.orders.Order`), and the place is the import. So the person can
-  see the short address too.
+- The item of `found` has the line of the import and no name, as each
+  `import` of JavaScript. So the person can open the line and see the short
+  address.
 - The JavaScript reader does not follow an `index.ts` (19c). A later
   release can give it the same rule; this spec does not change it.
 - **The line is exact.** Each step is a statement of the code. When two
@@ -211,7 +213,7 @@ only the App is known, the line goes to the App (19c).
 | --- | --- |
 | `functions and classes that a signal, a plugin or a name in a string gives` | the repository (general) |
 | `imports whose module is not a fixed text` | the first of each file |
-| `imports of a file that the repository does not hold` | each line, one for each name |
+| `imports of a file that the repository does not hold` | the first line of each name in an App |
 | `Python routes, templates and commands`; `Python schedules, addresses, content folders and notebooks` | until release B; until release C |
 
 # Related
