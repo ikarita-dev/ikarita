@@ -129,7 +129,7 @@ mod tests {
     #[test]
     fn a_wrong_range_gives_no_code() {
         let found = Comments {
-            comments: vec![1..90],
+            comments: std::iter::once(1..90).collect(),
             solid: Vec::new(),
         };
         assert!(code_text("é x", 0..4, &found).is_none());

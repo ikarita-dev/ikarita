@@ -201,3 +201,39 @@ fn an_entry_moves_and_is_never_removed() {
     assert!(!fresh.root().join(FILE).exists());
     assert_eq!(check(&fresh.repo, "HEAD~1", &[]).code, Some(0));
 }
+
+/// The name of a person leaves the computer only in git: a page in a file
+/// has `a person` in its bytes, and the committed page has the name (D596).
+#[test]
+fn a_page_in_a_file_hides_the_name_of_a_person() {
+    let fresh = with_alpha();
+    let name = "Zoé Quist-9";
+    for (part, by) in [
+        ("src/alpha.rs", format!("--by=human:{name}")),
+        ("src/lib.rs", BY.to_owned()),
+    ] {
+        let ran = fresh.tool(&["describe", part, "A text.", &by]);
+        assert_eq!(ran.code, Some(0), "{ran:?}");
+    }
+    fresh.commit("describe");
+    // A removed part is in the change data too.
+    let lib = fresh.repo.read("src/lib.rs");
+    fresh
+        .repo
+        .write("src/lib.rs", &lib.replace("pub mod alpha;\n", ""));
+    let page = |since: &str| {
+        let args = ["open", "--out", "../page.html", "--since", since];
+        assert_eq!(fresh.tool(&args).code, Some(0));
+        fs::read_to_string(fresh.repo.folder().join("page.html")).expect("the page")
+    };
+    let removed = page("HEAD");
+    fresh.repo.write("src/lib.rs", &lib);
+    for text in [removed, page("HEAD~1")] {
+        assert!(!text.contains("Quist"), "the name is in the bytes");
+        assert!(!text.contains("human:"));
+        assert!(text.contains("\"by\":\"a person\""));
+        assert!(text.contains("\"by\":\"tool/model-1\""));
+    }
+    let committed = fresh.repo.read("docs/ikarita/crate/shop-notes/alpha.md");
+    assert!(committed.contains(&format!("Written by human:{name} on ")));
+}

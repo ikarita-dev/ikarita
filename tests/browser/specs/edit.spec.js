@@ -136,7 +136,7 @@ test('Edit starts from the comment, the card shows both texts, and the keys', as
     await expect(card(page).locator('.text-from')).toHaveText(['From the description file', 'From the doc comment']);
     expect(fs.readFileSync(path.join(repo.root, 'lib/cart.ts'), 'utf8')).toBe(FILES['lib/cart.ts']);
     // The code changes: a quiet line, at the next start.
-    fs.appendFileSync(path.join(repo.root, 'lib/cart.ts'), '// more\n');
+    fs.appendFileSync(path.join(repo.root, 'lib/cart.ts'), 'export const more = 2;\n');
     const again = await serve(repo, ['open']);
     try {
       await open(page, again, 'cart.ts');
@@ -221,6 +221,43 @@ test('a file that git ignores has Save, a quiet line that says why, and no Commi
     await page.reload();
     await expect(card(page).locator('.about .doc')).toHaveText('Only here.');
   }, `docs/${NAME}/descriptions/\n`);
+});
+
+test('Share of a served page has the saved text and not the name of the person (D596)', async ({ page, context }) => {
+  const service = JSON.parse(process.env.PAGE_TESTS_SERVICE).origin;
+  const repo = repository();
+  const server = await serve(repo, ['open', '--service', service]);
+  try {
+    await page.addInitScript(() => {
+      const board = { writeText: (text) => { window.__copied = text; return Promise.resolve(); } };
+      Object.defineProperty(Navigator.prototype, 'clipboard', { configurable: true, get: () => board });
+      // What the page encodes before the lock is the snapshot that it sends.
+      const { encode } = TextEncoder.prototype;
+      TextEncoder.prototype.encode = function (text) {
+        if (String(text).startsWith('{"snapshot"')) window.__sent = text;
+        return encode.call(this, text);
+      };
+    });
+    await open(page, server, 'pay.ts');
+    await card(page).locator('.edit-open').click();
+    await card(page).locator('.edit-field').fill('Pays an order.');
+    await card(page).locator('.edit-save').click();
+    await expect(card(page).locator('.about .age')).toContainText('Written by human:Ada on');
+    await page.locator('#share').click();
+    await expect(page.locator('#tip')).toContainText('Link copied.');
+    const sent = await page.evaluate(() => window.__sent);
+    expect(sent).toContain('"text":"Pays an order."');
+    expect(sent).toContain('"by":"a person"');
+    expect(sent).not.toContain('Ada');
+    expect(sent).not.toContain('descriptions/');
+    expect(sent).toMatch(/"descriptionFiles":null,"served":false\}\n$/);
+    const shared = await context.newPage();
+    await shared.goto(await page.evaluate(() => window.__copied));
+    await expect(card(shared).locator('.about .age')).toContainText('Written by a person on 2026-01-01');
+    await expect(shared.locator('.edit-open')).toHaveCount(0);
+  } finally {
+    await stop(server);
+  }
 });
 
 test('the commit is a link when the places in the code are links', async ({ page }) => {

@@ -37,7 +37,21 @@ pub struct EntryText {
     pub code_changed: bool,
 }
 
+/// The writer of a text in a map that leaves the computer (29a, D596).
+pub const A_PERSON: &str = "a person";
+
 impl EntryText {
+    /// Takes the name of a person out of the text: only a tool and its
+    /// model (`<tool>/<model>`) and `unknown` stay (D596).
+    pub fn hide_person(&mut self) {
+        if let Some(by) = &mut self.by {
+            let tool = !by.starts_with("human") && by.contains('/');
+            if !tool && by != "unknown" {
+                A_PERSON.clone_into(by);
+            }
+        }
+    }
+
     /// The quiet line under the text (29a, "Old text"; D517, D592):
     /// `Written by <by> on <date>, for commit <short>.`, and that the code
     /// changed after the text. `None` when the entry says nothing of it.
@@ -75,4 +89,31 @@ pub struct Text {
     pub text: String,
     pub place: Place,
     pub last_line: u32,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::EntryText;
+
+    #[test]
+    fn only_the_name_of_a_person_goes() {
+        for (by, shown) in [
+            ("human:Ada L", "a person"),
+            ("human:ada/l", "a person"),
+            ("human", "a person"),
+            ("Ada", "a person"),
+            ("claude-code/claude-opus-5-5", "claude-code/claude-opus-5-5"),
+            ("unknown", "unknown"),
+        ] {
+            let mut entry = EntryText {
+                text: "A.".to_owned(),
+                by: Some(by.to_owned()),
+                at: None,
+                commit: None,
+                code_changed: false,
+            };
+            entry.hide_person();
+            assert_eq!(entry.by.as_deref(), Some(shown), "{by}");
+        }
+    }
 }

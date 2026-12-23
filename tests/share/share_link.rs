@@ -181,6 +181,36 @@ fn a_share_sends_the_locked_snapshot_of_open_and_prints_its_link() {
     assert_eq!(seconds(expires) - seconds(created), 7 * 86_400);
 }
 
+/// A share leaves the computer: the snapshot inside the locked bytes has
+/// `a person` and never the name of the person who wrote a description; a
+/// tool with its model stays (29a, D596).
+#[test]
+fn a_share_hides_the_name_of_a_person() {
+    let service = Service::start();
+    let proxy = Fake::start(Reply::Forward(service.port));
+    let address = proxy.origin();
+    let repo = tiny_repo();
+    repo.write("src/lib.rs", "pub mod one;\n");
+    repo.write("src/one.rs", "pub fn f() {}\n");
+    for (part, by) in [
+        ("src/lib.rs", "human:Zoé Quist-9"),
+        ("src/one.rs", "tool/model-1"),
+    ] {
+        let ran = run(&repo, &["describe", part, "A text.", "--by", by]);
+        assert_eq!(ran.code, Some(0), "{part}: {ran:?}");
+    }
+    let ran = run(&repo, &["share", "--service", &address, "--json"]);
+    assert_eq!(ran.code, Some(0), "{ran:?}");
+    let result = json(&ran.stdout)["share"].clone();
+    let (_, key, _) = link_parts(result["link"].as_str().expect("a link"));
+    let request = seen(&proxy.requests()[0]);
+    let plain = ikarita_share::unlock(&request.body, &key_of(&key)).expect("the key opens it");
+    let plain = String::from_utf8(plain).expect("UTF-8");
+    assert!(!plain.contains("Quist") && !plain.contains("human"));
+    assert!(plain.contains("\"by\":\"a person\""));
+    assert!(plain.contains("\"by\":\"tool/model-1\""));
+}
+
 #[test]
 fn the_text_output_and_the_list() {
     let service = Service::start();

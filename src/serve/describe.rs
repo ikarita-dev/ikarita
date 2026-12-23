@@ -18,7 +18,7 @@ use crate::messages::of_git;
 use crate::repository::Repository;
 use crate::shown::shown;
 use crate::snapshot::DescriptionFiles;
-use crate::snapshot_map::DescriptionData;
+use crate::snapshot_map::{DescriptionData, People};
 
 /// The most bytes of the body of `POST /description` and `POST /commit`
 /// (29c, "The limits"): the longest text with each character escaped,
@@ -291,7 +291,7 @@ fn described(map: &Map, name: &str) -> Value {
         .iter()
         .find(|part| part.name.as_str() == name)
         .and_then(|part| part.description.as_ref())
-        .and_then(|text| serde_json::to_value(DescriptionData::of(text)).ok())
+        .and_then(|text| serde_json::to_value(DescriptionData::of(text, People::Shown)).ok())
         .unwrap_or(Value::Null)
 }
 

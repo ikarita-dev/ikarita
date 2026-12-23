@@ -11,6 +11,13 @@ function knownSnapshot(data) {
   return Boolean(data && data.snapshot === SNAPSHOT_VERSION && data.now && data.now.format === MAP_FORMAT);
 }
 
+// The text of the snapshot, which `Share` sends: the block, or its text
+// after a Save (29c). The content policy refuses a write into the block.
+let savedData = null;
+function dataText() {
+  return savedData || byId('{{NAME}}-data').textContent;
+}
+
 // Null when the block cannot be parsed or has a version that this view
 // does not know.
 function readData() {

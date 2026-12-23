@@ -15,7 +15,7 @@ use crate::history::time::utc_time;
 use crate::history::{Compared, DescriptionAge};
 use crate::levels_json::LevelData;
 use crate::places_json::SnapshotPlaces;
-use crate::snapshot_map::MapData;
+use crate::snapshot_map::{MapData, People};
 
 /// The version of the snapshot document (14a): 9 since the description
 /// files, with the text, the writer and the date of an entry (29a, D548).
@@ -234,6 +234,12 @@ struct SnapshotLevel<'a> {
 /// end.
 #[must_use]
 pub fn snapshot_json(header: &Header, now: &Map, views: &Views) -> String {
+    // A share and a page in a file leave the computer (D596).
+    let people = if header.mode == Mode::Local {
+        People::Shown
+    } else {
+        People::Hidden
+    };
     let document = Snapshot {
         snapshot: SNAPSHOT,
         made: utc_time(header.made),
@@ -249,9 +255,12 @@ pub fn snapshot_json(header: &Header, now: &Map, views: &Views) -> String {
             .iter()
             .map(|folder| FolderData::of(folder, now))
             .collect(),
-        now: MapData::of(now),
+        now: MapData::of(now, people),
         compared: &header.compared,
-        change: views.change.as_ref().map(ChangeData::snapshot),
+        change: views
+            .change
+            .as_ref()
+            .map(|change| ChangeData::snapshot(change, people)),
         levels: views
             .levels
             .iter()

@@ -128,14 +128,19 @@ function startMap(data) {
     show: showPart,
     close: () => select(null),
   };
-  // The new description of a part after a Save (29c): in the data, on its
-  // box and in the count of its picture.
+  // The new description of a part after a Save (29c): in the data, in the
+  // snapshot that `Share` sends, on its box and in the count of its
+  // picture.
   function describe(name, description) {
-    const all = [parts.get(name), data.now.parts.find((part) => part.name === name)];
-    if (!all[0].description && isCode(all[0]) && !hasFiles(all[0])) {
-      for (const { data: level } of data.levels) if (level.parts.includes(name)) level.facts.noDescription -= 1;
+    const sent = JSON.parse(dataText());
+    const part = parts.get(name);
+    const first = !part.description && isCode(part) && !hasFiles(part);
+    for (const { now, levels: all } of [data, sent]) {
+      now.parts.find((item) => item.name === name).description = description;
+      for (const { data: level } of all) if (first && level.parts.includes(name)) level.facts.noDescription -= 1;
     }
-    for (const part of all) part.description = description;
+    part.description = description;
+    savedData = JSON.stringify(sent);
     drawMap(false);
     showSelection(svg, state.sel, state.view !== 'impact');
   }
