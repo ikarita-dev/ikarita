@@ -4,7 +4,7 @@ title: "ikarita spec 28b — content folders and static folders: the needs, the 
 description: "What the model, the core and the page need for the content folders (data parts on level 1) and the static folders (parts inside their App) of 28a, and for the fact `shown at`; the example repositories and the tests that the worker adds; the size of the page; the order of work; the decisions D500 to D512, with the answers of the owner of 2026-12-23. A draft: the spec as a whole is not accepted."
 tags: [ikarita, spec, content, static, map-every-piece]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T15:50:46+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T15:56:09+09:00" }
 ---
 
 This file is the second of two files on the pieces of an app that are
@@ -171,7 +171,7 @@ They go into [decisions](/decisions.md) when the owner accepts the spec.
 | D508 | **A content folder has the fact `shown at`: the pages (label with `/` first) and the REST routes that the core reaches from the parts that read it**, by "used by" through `import`, `use-line`, `path`, `go-import`, `constant` and `calls`, across Apps, at most 6 steps, each part one time, stopping at a part with a page or a route; nearest first, then by label in byte order (a rule, not an example); a route keeps its method (`GET /faqs`); at most 5, then `+N more`; one item on each line of the card; approximate; no fact when no page is found. A static folder has no `shown at`. **The fact `shown at` in release A confirmed by the owner on 2026-12-23**; the rules of the walk proposed by the lead and confirmed by the owner on 2026-12-23 (the worker reports `shown at` on three real apps); the order, the method word and one item on each line **confirmed by the owner on 2026-12-23**. |
 | D509 | **What the map did not look for** gets the four entries of 28a. Proposed by the lead. |
 | D510 | **Two releases**: A = JavaScript and Ruby; B = Go, Rust and the source folder of a Wrangler file. PHP gets its static folder with the PHP reader (issue 9). Proposed by the lead. |
-| D511 | **The page change is small**: no new shape, colour or legend entry; one helper for "a code part with the fact `files`", the words of two facts and of one line, no "Not known from the code" for a folder part, two groups of `files` in the box, `shown at` on lines, the folder in the line "Code", the changed files on the card; **under 2 500 bytes** (estimate: about 1 850; the first estimate of 550 bytes did not have the answers of the owner of 2026-12-23). Proposed by the lead. |
+| D511 | **The page change is small**: no new shape, colour or legend entry; one helper for "a code part with the fact `files`", the words of two facts and of one line, no "Not known from the code" for a folder part, two groups of `files` in the box, `shown at` on lines, the folder in the line "Code", the changed files on the card; **under 2 500 bytes** (estimate: about 1 850; the first estimate of 550 bytes did not have the answers of the owner of 2026-12-23). **The limit of 2 500 bytes confirmed by the owner on 2026-12-23.** |
 | D512 | **Two new words in the glossary**: "Content folder" and "Static folder". "Data store" stays for a place declared in configuration; the role `data` holds both. "Description" gets one sentence: a folder part has facts in its place. Proposed by the lead. |
 
 # Open questions for the owner
