@@ -39,6 +39,7 @@ Indirect: 8 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita-reader-php::entry_points`](entry_points.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/reader-php/src/entry_points.rs:13`](../../../../crates/reader-php/src/entry_points.rs#L13)
+- [module `ikarita-reader-php::views`](views.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-php/src/views.rs:8`](../../../../crates/reader-php/src/views.rs#L8)
 
 Indirect: 1 more part, through the parts above.
 
@@ -48,7 +49,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 3 parts inside, 10 related parts outside and 25 relations.
+This part has 3 parts inside, 11 related parts outside and 26 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -56,6 +57,6 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-reader-php::routes::cake`](routes/cake.md) · Finds the routes of a CakePHP app and of its plugins: the calls of the route builder, and the fallbacks for each action. · uses 8, used by 1
+- [module `ikarita-reader-php::routes::cake`](routes/cake.md) · Finds the routes of a CakePHP app and of its plugins: the calls of the route builder, and the fallbacks for each action. · uses 8, used by 2
 - [module `ikarita-reader-php::routes::laravel`](routes/laravel.md) · Finds the routes of a Laravel app: it follows the route files that the bootstrap file and the providers load. · uses 7, used by 1
 - [module `ikarita-reader-php::routes::symfony`](routes/symfony.md) · Finds the routes of a Symfony app: its route files in YAML and PHP, and the folders whose controllers they load. · uses 7, used by 1

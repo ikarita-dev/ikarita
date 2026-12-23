@@ -22,6 +22,8 @@ No description yet.
 - REST `DELETE /line-items/{line_item}` · [`app/Http/Controllers/OrderController.php:19`](../../../../../../../app/Http/Controllers/OrderController.php#L19)
 - REST `GET /orders` · [`app/Http/Controllers/OrderController.php:9`](../../../../../../../app/Http/Controllers/OrderController.php#L9)
 - REST `GET /orders/{order}` · [`app/Http/Controllers/OrderController.php:14`](../../../../../../../app/Http/Controllers/OrderController.php#L14)
+- Page `orders/index.blade.php` · [`resources/views/orders/index.blade.php`](../../../../../../../resources/views/orders/index.blade.php)
+- Page `orders/show.blade.php` · [`resources/views/orders/show.blade.php`](../../../../../../../resources/views/orders/show.blade.php)
 
 ## Uses
 

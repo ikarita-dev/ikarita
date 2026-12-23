@@ -1,6 +1,6 @@
 use std::collections::{BTreeSet, HashMap};
 
-use ikarita_model::{EntryPoint, Interface, NotLookedFor, PartFact, Place, ReaderError};
+use ikarita_model::{EntryPoint, Interface, NotLookedFor, Page, PartFact, Place, ReaderError};
 
 use crate::apps::Source;
 use crate::cake::is_cake;
@@ -12,6 +12,7 @@ use crate::lines::{declared, packages};
 use crate::parts::name;
 use crate::routes::{Drawn, Target, cake, laravel, symfony};
 use crate::run::Run;
+use crate::views::{self, Views};
 
 /// What finds the file of a class for each App.
 struct Classes<'r> {
@@ -53,6 +54,14 @@ struct Items<'p> {
 }
 
 impl Items<'_> {
+    fn page(&mut self, part: &str, page: Page) {
+        if let Some(at) = self.at.get(part).copied()
+            && self.seen.insert((at, page.label.clone()))
+        {
+            self.parts[at].pages.push(page);
+        }
+    }
+
     fn entry_point(&mut self, part: &str, point: EntryPoint) {
         if let Some(at) = self.at.get(part).copied()
             && self.seen.insert((at, point.label.clone()))
@@ -81,6 +90,29 @@ fn place_of(files: &PhpFiles, path: &str, class: &str, method: Option<&str>) -> 
     Place::line(path, line)
 }
 
+/// The packages that say what an App is for.
+struct Stack {
+    laravel: bool,
+    cake: bool,
+    mcp: bool,
+}
+
+impl Stack {
+    fn of(run: &Run, at: usize) -> Self {
+        let names = |package: &str| run.apps.composer(at).is_some_and(|c| c.names(package));
+        let packages = [
+            "illuminate/support",
+            "illuminate/routing",
+            "laravel/framework",
+        ];
+        Stack {
+            laravel: packages.iter().any(|package| names(package)),
+            cake: is_cake(&run.apps, at),
+            mcp: names("laravel/mcp"),
+        }
+    }
+}
+
 /// Adds the routes of each App to the parts that answer them (31e); gives
 /// the entries.
 ///
@@ -97,18 +129,18 @@ pub(crate) fn add(
     let mut drawn: Vec<(&str, Drawn)> = Vec::with_capacity(kept.len());
     for (at, mine) in kept.iter().enumerate() {
         let app = &run.apps.list[at];
-        let names = |package: &str| run.apps.composer(at).is_some_and(|c| c.names(package));
-        let mcp = names("laravel/mcp");
-        let for_laravel = names("illuminate/support")
-            || names("laravel/framework")
-            || names("illuminate/routing");
+        let stack = Stack::of(run, at);
         drawn.push(match app.source {
-            Source::Laravel => (laravel::ROUTE, laravel::draw(repo, app, mine, mcp, files)?),
-            Source::Package if for_laravel => {
-                (laravel::ROUTE, laravel::draw(repo, app, mine, mcp, files)?)
-            }
+            Source::Laravel => (
+                laravel::ROUTE,
+                laravel::draw(repo, app, mine, stack.mcp, files)?,
+            ),
+            Source::Package if stack.laravel => (
+                laravel::ROUTE,
+                laravel::draw(repo, app, mine, stack.mcp, files)?,
+            ),
             Source::Symfony => (symfony::ROUTE, symfony::draw(repo, app, mine, files)?),
-            _ if is_cake(&run.apps, at) => (cake::ROUTE, cake::draw(repo, run, at, mine, files)?),
+            _ if stack.cake => (cake::ROUTE, cake::draw(repo, run, at, mine, files)?),
             // The routes of a bundle, or of the controllers of a package.
             Source::Package => (symfony::ROUTE, symfony::draw(repo, app, mine, files)?),
             _ => ("", Drawn::default()),
@@ -131,6 +163,24 @@ pub(crate) fn add(
         list.extend(drawn.entries);
         let unit = app.manifest.as_deref().unwrap_or(&app.folder);
         list.extend(drawn.budget.entry(pattern, Place::file(unit)));
+        let stack = Stack::of(run, at);
+        if let Some(kind) = views::kind(app, stack.laravel, stack.cake) {
+            let views = Views { repo, app, kind };
+            for page in drawn.views.iter().filter_map(|view| views.of_name(view)) {
+                items.page(app_name.as_str(), page);
+            }
+            for path in &kept[at] {
+                let Some(file) = files.code(path) else {
+                    continue;
+                };
+                let (pages, open) = views.of_file(path, file);
+                list.extend(open);
+                let part = name(&PHP_FILE, path)?;
+                for page in pages {
+                    items.page(part.as_str(), page);
+                }
+            }
+        }
         for route in drawn.routes {
             let (part, place) = match &route.target {
                 Target::App => (app_name.clone(), route.place),

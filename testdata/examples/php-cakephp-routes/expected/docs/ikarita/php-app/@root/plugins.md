@@ -19,6 +19,7 @@ No description yet.
 ## Entry points and pages
 
 - REST `ANY /seeds/packets` · [PHP file `plugins/Seeds/src/Controller/PacketsController.php`](plugins/+s+eeds/src/+c+ontroller/+p+ackets+c+ontroller~2ephp.md) · [`plugins/Seeds/src/Controller/PacketsController.php:10`](../../../../plugins/Seeds/src/Controller/PacketsController.php#L10)
+- Page `Packets/index.php` · [PHP file `plugins/Seeds/src/Controller/PacketsController.php`](plugins/+s+eeds/src/+c+ontroller/+p+ackets+c+ontroller~2ephp.md) · [`plugins/Seeds/templates/Packets/index.php`](../../../../plugins/Seeds/templates/Packets/index.php)
 
 ## Uses
 

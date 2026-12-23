@@ -18,7 +18,8 @@ x-ikarita-format: "1"
 
 ## Entry points and pages
 
-None.
+- Page `mail/paid-text.blade.php` · [`resources/views/mail/paid-text.blade.php`](../../../../../../resources/views/mail/paid-text.blade.php)
+- Page `mail/paid.blade.php` · [`resources/views/mail/paid.blade.php`](../../../../../../resources/views/mail/paid.blade.php)
 
 ## Uses
 

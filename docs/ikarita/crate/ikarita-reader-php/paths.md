@@ -43,6 +43,7 @@ None.
 - [module `ikarita-reader-php::routes`](routes.md) · approximate · 4 relations of parts inside · [`crates/reader-php/src/routes/cake.rs:9`](../../../../crates/reader-php/src/routes/cake.rs#L9)
 - [module `ikarita-reader-php::run`](run.md) · approximate · `use` line · [`crates/reader-php/src/run.rs:8`](../../../../crates/reader-php/src/run.rs#L8)
 - [module `ikarita-reader-php::services`](services.md) · approximate · `use` line · [`crates/reader-php/src/services.rs:14`](../../../../crates/reader-php/src/services.rs#L14)
+- [module `ikarita-reader-php::views`](views.md) · approximate · `use` line · [`crates/reader-php/src/views.rs:7`](../../../../crates/reader-php/src/views.rs#L7)
 
 Indirect: 3 more parts, through the parts above.
 

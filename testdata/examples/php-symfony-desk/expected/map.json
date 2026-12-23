@@ -209,7 +209,16 @@
           }
         }
       ],
-      "pages": [],
+      "pages": [
+        {
+          "label": "ticket/show.html.twig",
+          "pattern": "symfony-template",
+          "place": {
+            "path": "api/templates/ticket/show.html.twig",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "api/src/Controller/TicketController.php",
         "line": null

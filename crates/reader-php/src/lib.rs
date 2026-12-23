@@ -26,6 +26,7 @@ mod stack;
 #[cfg(test)]
 mod token_tests;
 mod used;
+mod views;
 mod word;
 
 pub use entries::not_looked_for_texts;

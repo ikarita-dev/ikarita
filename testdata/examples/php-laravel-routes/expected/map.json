@@ -267,7 +267,32 @@
           }
         }
       ],
-      "pages": [],
+      "pages": [
+        {
+          "label": "Team.vue",
+          "pattern": "inertia-page",
+          "place": {
+            "path": "resources/js/Pages/Team.vue",
+            "line": null
+          }
+        },
+        {
+          "label": "home.blade.php",
+          "pattern": "laravel-view",
+          "place": {
+            "path": "resources/views/home.blade.php",
+            "line": null
+          }
+        },
+        {
+          "label": "pages/about.blade.php",
+          "pattern": "laravel-view",
+          "place": {
+            "path": "resources/views/pages/about.blade.php",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "composer.json",
         "line": null
@@ -641,7 +666,48 @@
           }
         }
       ],
-      "pages": [],
+      "pages": [
+        {
+          "label": "Cakes/Index.vue",
+          "pattern": "inertia-page",
+          "place": {
+            "path": "resources/js/Pages/Cakes/Index.vue",
+            "line": null
+          }
+        },
+        {
+          "label": "cakes/form.blade.php",
+          "pattern": "laravel-view",
+          "place": {
+            "path": "resources/views/cakes/form.blade.php",
+            "line": null
+          }
+        },
+        {
+          "label": "cakes/gone.blade.php",
+          "pattern": "laravel-view",
+          "place": {
+            "path": "resources/views/cakes/gone.blade.php",
+            "line": null
+          }
+        },
+        {
+          "label": "cakes/old.blade.php",
+          "pattern": "laravel-view",
+          "place": {
+            "path": "resources/views/cakes/old.blade.php",
+            "line": null
+          }
+        },
+        {
+          "label": "cakes/show.blade.php",
+          "pattern": "laravel-view",
+          "place": {
+            "path": "resources/views/cakes/show.blade.php",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "app/Http/Controllers/CakeController.php",
         "line": null
@@ -720,7 +786,24 @@
           }
         }
       ],
-      "pages": [],
+      "pages": [
+        {
+          "label": "orders/index.blade.php",
+          "pattern": "laravel-view",
+          "place": {
+            "path": "resources/views/orders/index.blade.php",
+            "line": null
+          }
+        },
+        {
+          "label": "orders/show.blade.php",
+          "pattern": "laravel-view",
+          "place": {
+            "path": "resources/views/orders/show.blade.php",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "app/Http/Controllers/OrderController.php",
         "line": null
@@ -823,7 +906,24 @@
       "facts": [],
       "tags": [],
       "entryPoints": [],
-      "pages": [],
+      "pages": [
+        {
+          "label": "mail/paid-text.blade.php",
+          "pattern": "laravel-view",
+          "place": {
+            "path": "resources/views/mail/paid-text.blade.php",
+            "line": null
+          }
+        },
+        {
+          "label": "mail/paid.blade.php",
+          "pattern": "laravel-view",
+          "place": {
+            "path": "resources/views/mail/paid.blade.php",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "app/Mail/OrderPaid.php",
         "line": null
@@ -1380,6 +1480,13 @@
     {
       "text": "the difference between a read and a write",
       "place": null
+    },
+    {
+      "text": "views with a name that is not a fixed text",
+      "place": {
+        "path": "app/Http/Controllers/CakeController.php",
+        "line": 42
+      }
     }
   ],
   "leftOut": [

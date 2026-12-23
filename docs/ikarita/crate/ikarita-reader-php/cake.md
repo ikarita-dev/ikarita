@@ -35,6 +35,7 @@ Indirect: 6 more parts, through the parts above.
 - [module `ikarita-reader-php::entry_points`](entry_points.md) · approximate · `use` line · [`crates/reader-php/src/entry_points.rs:6`](../../../../crates/reader-php/src/entry_points.rs#L6)
 - [module `ikarita-reader-php::lines`](lines.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/lines.rs:6`](../../../../crates/reader-php/src/lines.rs#L6)
 - [module `ikarita-reader-php::routes`](routes.md) · approximate · 3 relations of parts inside · [`crates/reader-php/src/routes/cake.rs:5`](../../../../crates/reader-php/src/routes/cake.rs#L5)
+- [module `ikarita-reader-php::views`](views.md) · approximate · `use` line · [`crates/reader-php/src/views.rs:4`](../../../../crates/reader-php/src/views.rs#L4)
 
 Indirect: 1 more part, through the parts above.
 
@@ -49,11 +50,13 @@ flowchart TB
   crate__ikarita_reader_php__parse["module parse"]
   crate__ikarita_reader_php__paths["module paths"]
   crate__ikarita_reader_php__routes["module routes"]
+  crate__ikarita_reader_php__views["module views"]
   crate__ikarita_reader_php__cake -.-> crate__ikarita_reader_php__apps
   crate__ikarita_reader_php__cake -.-> crate__ikarita_reader_php__parse
   crate__ikarita_reader_php__cake -.-> crate__ikarita_reader_php__paths
   crate__ikarita_reader_php__entry_Upoints -.-> crate__ikarita_reader_php__cake
   crate__ikarita_reader_php__lines -.-> crate__ikarita_reader_php__cake
   crate__ikarita_reader_php__routes -.-> crate__ikarita_reader_php__cake
+  crate__ikarita_reader_php__views -.-> crate__ikarita_reader_php__cake
   classDef this stroke-width:3px
 ```

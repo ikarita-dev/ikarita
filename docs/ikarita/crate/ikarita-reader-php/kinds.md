@@ -34,7 +34,7 @@ None.
 - [module `ikarita-reader-php::parts`](parts.md) · approximate · `use` line · [`crates/reader-php/src/parts.rs:13`](../../../../crates/reader-php/src/parts.rs#L13)
 - [module `ikarita-reader-php::services`](services.md) · approximate · `use` line · [`crates/reader-php/src/services.rs:12`](../../../../crates/reader-php/src/services.rs#L12)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Neighbours
 

@@ -18,7 +18,8 @@ No description yet.
 
 ## Entry points and pages
 
-None.
+- Page `mail/reminder.html.twig` · [PHP file `src/Mail/ReminderMailer.php`](+m+ail/+r+eminder+m+ailer~2ephp.md) · [`templates/mail/reminder.html.twig`](../../../../../templates/mail/reminder.html.twig)
+- Page `mail/reminder.txt.twig` · [PHP file `src/Mail/ReminderMailer.php`](+m+ail/+r+eminder+m+ailer~2ephp.md) · [`templates/mail/reminder.txt.twig`](../../../../../templates/mail/reminder.txt.twig)
 
 ## Uses
 

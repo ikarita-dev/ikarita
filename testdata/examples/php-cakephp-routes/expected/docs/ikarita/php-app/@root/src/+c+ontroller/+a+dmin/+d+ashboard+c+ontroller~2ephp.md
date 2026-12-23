@@ -20,6 +20,7 @@ No description yet.
 ## Entry points and pages
 
 - REST `GET /admin` · [`src/Controller/Admin/DashboardController.php:10`](../../../../../../../src/Controller/Admin/DashboardController.php#L10)
+- Page `Admin/Dashboard/index.php` · [`templates/Admin/Dashboard/index.php`](../../../../../../../templates/Admin/Dashboard/index.php)
 
 ## Uses
 

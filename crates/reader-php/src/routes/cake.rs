@@ -14,6 +14,7 @@ mod resources;
 mod scope;
 
 use controllers::Controller;
+pub(crate) use controllers::{actions, controller};
 use scope::{Class, Goal, Scope};
 
 /// The pattern of a route of CakePHP (03c).

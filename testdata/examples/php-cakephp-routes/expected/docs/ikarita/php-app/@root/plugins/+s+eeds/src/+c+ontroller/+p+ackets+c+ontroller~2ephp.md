@@ -20,6 +20,7 @@ No description yet.
 ## Entry points and pages
 
 - REST `ANY /seeds/packets` · [`plugins/Seeds/src/Controller/PacketsController.php:10`](../../../../../../../../plugins/Seeds/src/Controller/PacketsController.php#L10)
+- Page `Packets/index.php` · [`plugins/Seeds/templates/Packets/index.php`](../../../../../../../../plugins/Seeds/templates/Packets/index.php)
 
 ## Uses
 

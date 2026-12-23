@@ -92,7 +92,16 @@
       ],
       "tags": [],
       "entryPoints": [],
-      "pages": [],
+      "pages": [
+        {
+          "label": "Fines/index.php",
+          "pattern": "cakephp-template",
+          "place": {
+            "path": "plugins/Fines/templates/Fines/index.php",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "plugins/Fines/src/Controller/FinesController.php",
         "line": null
@@ -235,7 +244,16 @@
           }
         }
       ],
-      "pages": [],
+      "pages": [
+        {
+          "label": "Books/index.php",
+          "pattern": "cakephp-template",
+          "place": {
+            "path": "templates/Books/index.php",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "src/Controller/BooksController.php",
         "line": null

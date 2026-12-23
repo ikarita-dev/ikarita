@@ -66,9 +66,9 @@ code = "sha256:c0a8e0c197571e83"
 ["module:ikarita-reader-php::entry_points"]
 text = "Puts the routes of a PHP app on the files that answer them, at the line of the method."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T07:49:00+09:00
-commit = "61079ffbd51c25f48f21ed2d4545947d7f96f232"
-code = "sha256:8ecd56f5e59a19c1"
+at = 2026-12-24T07:50:39+09:00
+commit = "e0f4249c2b4faa6106b1b2379843898bcc5c0db1"
+code = "sha256:848ba1706d2e9498"
 
 ["module:ikarita-reader-php::facts"]
 text = "Puts together what the PHP reader gives to the map: the parts, the files that no part owns, and what the map did not look for."
@@ -269,9 +269,9 @@ code = "sha256:ef5812fc44679df7"
 ["module:ikarita-reader-php::routes::cake"]
 text = "Finds the routes of a CakePHP app and of its plugins: the calls of the route builder, and the fallbacks for each action."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T07:49:02+09:00
-commit = "61079ffbd51c25f48f21ed2d4545947d7f96f232"
-code = "sha256:15d42d4aa416b1af"
+at = 2026-12-24T07:50:42+09:00
+commit = "e0f4249c2b4faa6106b1b2379843898bcc5c0db1"
+code = "sha256:5632b403b5373419"
 
 ["module:ikarita-reader-php::routes::cake::controllers"]
 text = "Lists the controllers of a CakePHP app with the actions that a fallback route can reach."
@@ -370,6 +370,13 @@ by = "claude-code/claude-opus-5-6"
 at = 2026-12-24T01:22:33+09:00
 commit = "f30c41becb7eddf96f54658f1e235e3ad79271db"
 code = "sha256:f27afad9cf3891dc"
+
+["module:ikarita-reader-php::views"]
+text = "Finds the templates and the Inertia pages that a PHP file shows, by the name in its code and the folders of the framework."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:50:45+09:00
+commit = "e0f4249c2b4faa6106b1b2379843898bcc5c0db1"
+code = "sha256:59ebb91634ede720"
 
 ["module:ikarita-reader-php::word"]
 text = "Gives each PHP App its word, for example Laravel app, its output and its tags."

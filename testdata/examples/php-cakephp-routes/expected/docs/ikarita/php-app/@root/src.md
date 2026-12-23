@@ -31,6 +31,14 @@ No description yet.
 - REST `PATCH /api/harvests/{id}` · [PHP file `src/Controller/Api/HarvestsController.php`](src/+c+ontroller/+a+pi/+h+arvests+c+ontroller~2ephp.md) · [`src/Controller/Api/HarvestsController.php:18`](../../../../src/Controller/Api/HarvestsController.php#L18)
 - REST `POST /api/harvests` · [PHP file `src/Controller/Api/HarvestsController.php`](src/+c+ontroller/+a+pi/+h+arvests+c+ontroller~2ephp.md) · [`src/Controller/Api/HarvestsController.php:14`](../../../../src/Controller/Api/HarvestsController.php#L14)
 - REST `PUT /api/harvests/{id}` · [PHP file `src/Controller/Api/HarvestsController.php`](src/+c+ontroller/+a+pi/+h+arvests+c+ontroller~2ephp.md) · [`src/Controller/Api/HarvestsController.php:18`](../../../../src/Controller/Api/HarvestsController.php#L18)
+- Page `Admin/Dashboard/index.php` · [PHP file `src/Controller/Admin/DashboardController.php`](src/+c+ontroller/+a+dmin/+d+ashboard+c+ontroller~2ephp.md) · [`templates/Admin/Dashboard/index.php`](../../../../templates/Admin/Dashboard/index.php)
+- Page `Admin/Dashboard/index.php` · [PHP file `src/Controller/Admin/Logs/EntriesController.php`](src/+c+ontroller/+a+dmin/+l+ogs/+e+ntries+c+ontroller~2ephp.md) · [`templates/Admin/Dashboard/index.php`](../../../../templates/Admin/Dashboard/index.php)
+- Page `GardenBeds/edit.php` · [PHP file `src/Controller/GardenBedsController.php`](src/+c+ontroller/+g+arden+b+eds+c+ontroller~2ephp.md) · [`templates/GardenBeds/edit.php`](../../../../templates/GardenBeds/edit.php)
+- Page `GardenBeds/form.php` · [PHP file `src/Controller/GardenBedsController.php`](src/+c+ontroller/+g+arden+b+eds+c+ontroller~2ephp.md) · [`templates/GardenBeds/form.php`](../../../../templates/GardenBeds/form.php)
+- Page `GardenBeds/index.php` · [PHP file `src/Controller/GardenBedsController.php`](src/+c+ontroller/+g+arden+b+eds+c+ontroller~2ephp.md) · [`templates/GardenBeds/index.php`](../../../../templates/GardenBeds/index.php)
+- Page `GardenBeds/view_all.php` · [PHP file `src/Controller/GardenBedsController.php`](src/+c+ontroller/+g+arden+b+eds+c+ontroller~2ephp.md) · [`templates/GardenBeds/view_all.php`](../../../../templates/GardenBeds/view_all.php)
+- Page `email/html/bed_free.php` · [PHP file `src/Mailer/BedMailer.php`](src/+m+ailer/+b+ed+m+ailer~2ephp.md) · [`templates/email/html/bed_free.php`](../../../../templates/email/html/bed_free.php)
+- Page `email/text/bed_free.php` · [PHP file `src/Mailer/BedMailer.php`](src/+m+ailer/+b+ed+m+ailer~2ephp.md) · [`templates/email/text/bed_free.php`](../../../../templates/email/text/bed_free.php)
 
 ## Uses
 

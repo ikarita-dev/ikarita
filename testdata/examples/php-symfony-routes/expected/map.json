@@ -49,7 +49,16 @@
           }
         }
       ],
-      "pages": [],
+      "pages": [
+        {
+          "label": "page/about.html.twig",
+          "pattern": "symfony-template",
+          "place": {
+            "path": "templates/page/about.html.twig",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "composer.json",
         "line": null
@@ -214,7 +223,24 @@
           }
         }
       ],
-      "pages": [],
+      "pages": [
+        {
+          "label": "book/list.html.twig",
+          "pattern": "symfony-template",
+          "place": {
+            "path": "templates/book/list.html.twig",
+            "line": null
+          }
+        },
+        {
+          "label": "book/show.html.twig",
+          "pattern": "symfony-template",
+          "place": {
+            "path": "templates/book/show.html.twig",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "src/Controller/BookController.php",
         "line": null
@@ -247,7 +273,16 @@
           }
         }
       ],
-      "pages": [],
+      "pages": [
+        {
+          "label": "home.html.twig",
+          "pattern": "symfony-template",
+          "place": {
+            "path": "templates/home.html.twig",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "src/Controller/HomeController.php",
         "line": null
@@ -303,7 +338,16 @@
           }
         }
       ],
-      "pages": [],
+      "pages": [
+        {
+          "label": "desk/returns.html.twig",
+          "pattern": "symfony-template",
+          "place": {
+            "path": "templates/desk/returns.html.twig",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "src/Desk/ReturnController.php",
         "line": null
@@ -424,7 +468,24 @@
       "facts": [],
       "tags": [],
       "entryPoints": [],
-      "pages": [],
+      "pages": [
+        {
+          "label": "mail/reminder.html.twig",
+          "pattern": "symfony-template",
+          "place": {
+            "path": "templates/mail/reminder.html.twig",
+            "line": null
+          }
+        },
+        {
+          "label": "mail/reminder.txt.twig",
+          "pattern": "symfony-template",
+          "place": {
+            "path": "templates/mail/reminder.txt.twig",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "src/Mail/ReminderMailer.php",
         "line": null
@@ -663,6 +724,13 @@
     {
       "text": "the difference between a read and a write",
       "place": null
+    },
+    {
+      "text": "views with a name that is not a fixed text",
+      "place": {
+        "path": "src/Controller/BookController.php",
+        "line": 36
+      }
     }
   ],
   "leftOut": [

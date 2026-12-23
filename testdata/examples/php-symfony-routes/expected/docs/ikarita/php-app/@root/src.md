@@ -28,6 +28,12 @@ No description yet.
 - REST `HEAD /opening/{day?}` · [PHP file `src/Info/OpeningHours.php`](src/+i+nfo/+o+pening+h+ours~2ephp.md) · [`src/Info/OpeningHours.php:12`](../../../../src/Info/OpeningHours.php#L12)
 - REST `POST /books/{id}/loan` · [PHP file `src/Controller/BookController.php`](src/+c+ontroller/+b+ook+c+ontroller~2ephp.md) · [`src/Controller/BookController.php:32`](../../../../src/Controller/BookController.php#L32)
 - REST `POST /check` · [PHP file `src/Info/OpeningHours.php`](src/+i+nfo/+o+pening+h+ours~2ephp.md) · [`src/Info/OpeningHours.php:17`](../../../../src/Info/OpeningHours.php#L17)
+- Page `book/list.html.twig` · [PHP file `src/Controller/BookController.php`](src/+c+ontroller/+b+ook+c+ontroller~2ephp.md) · [`templates/book/list.html.twig`](../../../../templates/book/list.html.twig)
+- Page `book/show.html.twig` · [PHP file `src/Controller/BookController.php`](src/+c+ontroller/+b+ook+c+ontroller~2ephp.md) · [`templates/book/show.html.twig`](../../../../templates/book/show.html.twig)
+- Page `desk/returns.html.twig` · [PHP file `src/Desk/ReturnController.php`](src/+d+esk/+r+eturn+c+ontroller~2ephp.md) · [`templates/desk/returns.html.twig`](../../../../templates/desk/returns.html.twig)
+- Page `home.html.twig` · [PHP file `src/Controller/HomeController.php`](src/+c+ontroller/+h+ome+c+ontroller~2ephp.md) · [`templates/home.html.twig`](../../../../templates/home.html.twig)
+- Page `mail/reminder.html.twig` · [PHP file `src/Mail/ReminderMailer.php`](src/+m+ail/+r+eminder+m+ailer~2ephp.md) · [`templates/mail/reminder.html.twig`](../../../../templates/mail/reminder.html.twig)
+- Page `mail/reminder.txt.twig` · [PHP file `src/Mail/ReminderMailer.php`](src/+m+ail/+r+eminder+m+ailer~2ephp.md) · [`templates/mail/reminder.txt.twig`](../../../../templates/mail/reminder.txt.twig)
 
 ## Uses
 

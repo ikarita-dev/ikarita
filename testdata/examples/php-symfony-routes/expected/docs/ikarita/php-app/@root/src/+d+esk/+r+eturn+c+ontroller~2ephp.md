@@ -19,6 +19,7 @@ No description yet.
 ## Entry points and pages
 
 - REST `GET /desk/returns` · [`src/Desk/ReturnController.php:12`](../../../../../../src/Desk/ReturnController.php#L12)
+- Page `desk/returns.html.twig` · [`templates/desk/returns.html.twig`](../../../../../../templates/desk/returns.html.twig)
 
 ## Uses
 

@@ -45,6 +45,7 @@ Indirect: 3 more parts, through the parts above.
 - [module `ikarita-reader-php::routes`](routes.md) · approximate · 2 relations of parts inside · [`crates/reader-php/src/routes/laravel.rs:7`](../../../../crates/reader-php/src/routes/laravel.rs#L7)
 - [module `ikarita-reader-php::run`](run.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/run.rs:5`](../../../../crates/reader-php/src/run.rs#L5)
 - [module `ikarita-reader-php::services`](services.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/services.rs:8`](../../../../crates/reader-php/src/services.rs#L8)
+- [module `ikarita-reader-php::views`](views.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/views.rs:3`](../../../../crates/reader-php/src/views.rs#L3)
 - [module `ikarita-reader-php::word`](word.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/word.rs:3`](../../../../crates/reader-php/src/word.rs#L3)
 
 Indirect: 3 more parts, through the parts above.

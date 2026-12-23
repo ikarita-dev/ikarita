@@ -19,6 +19,7 @@ No description yet.
 ## Entry points and pages
 
 - REST `ANY /` · [`src/Controller/HomeController.php:12`](../../../../../../src/Controller/HomeController.php#L12)
+- Page `home.html.twig` · [`templates/home.html.twig`](../../../../../../templates/home.html.twig)
 
 ## Uses
 

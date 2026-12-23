@@ -24,6 +24,7 @@ Not on the map: 1 test, 2 scripts, 6 configuration files.
 
 - REST `GET /orders/{order}` · [PHP file `app/Http/Controllers/OrderController.php`](@root/app/+h+ttp/+c+ontrollers/+o+rder+c+ontroller~2ephp.md) · [`app/Http/Controllers/OrderController.php:14`](../../../app/Http/Controllers/OrderController.php#L14)
 - REST `POST /orders/{order}/refund` · [PHP file `app/Http/Controllers/OrderController.php`](@root/app/+h+ttp/+c+ontrollers/+o+rder+c+ontroller~2ephp.md) · [`app/Http/Controllers/OrderController.php:19`](../../../app/Http/Controllers/OrderController.php#L19)
+- Page `orders/show.blade.php` · [PHP file `app/Http/Controllers/OrderController.php`](@root/app/+h+ttp/+c+ontrollers/+o+rder+c+ontroller~2ephp.md) · [`resources/views/orders/show.blade.php`](../../../resources/views/orders/show.blade.php)
 
 ## Uses
 

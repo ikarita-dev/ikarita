@@ -18,7 +18,8 @@ No description yet.
 
 ## Entry points and pages
 
-None.
+- Page `email/html/bed_free.php` · [PHP file `src/Mailer/BedMailer.php`](+m+ailer/+b+ed+m+ailer~2ephp.md) · [`templates/email/html/bed_free.php`](../../../../../templates/email/html/bed_free.php)
+- Page `email/text/bed_free.php` · [PHP file `src/Mailer/BedMailer.php`](+m+ailer/+b+ed+m+ailer~2ephp.md) · [`templates/email/text/bed_free.php`](../../../../../templates/email/text/bed_free.php)
 
 ## Uses
 

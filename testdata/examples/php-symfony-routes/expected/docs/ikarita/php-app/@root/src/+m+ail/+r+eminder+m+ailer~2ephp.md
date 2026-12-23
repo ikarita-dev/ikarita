@@ -18,7 +18,8 @@ x-ikarita-format: "1"
 
 ## Entry points and pages
 
-None.
+- Page `mail/reminder.html.twig` · [`templates/mail/reminder.html.twig`](../../../../../../templates/mail/reminder.html.twig)
+- Page `mail/reminder.txt.twig` · [`templates/mail/reminder.txt.twig`](../../../../../../templates/mail/reminder.txt.twig)
 
 ## Uses
 

@@ -20,6 +20,8 @@ No description yet.
 
 - REST `GET /admin` · [PHP file `src/Controller/Admin/DashboardController.php`](+a+dmin/+d+ashboard+c+ontroller~2ephp.md) · [`src/Controller/Admin/DashboardController.php:10`](../../../../../../src/Controller/Admin/DashboardController.php#L10)
 - REST `GET /admin/log/{id}` · [PHP file `src/Controller/Admin/Logs/EntriesController.php`](+a+dmin/+l+ogs/+e+ntries+c+ontroller~2ephp.md) · [`src/Controller/Admin/Logs/EntriesController.php:10`](../../../../../../src/Controller/Admin/Logs/EntriesController.php#L10)
+- Page `Admin/Dashboard/index.php` · [PHP file `src/Controller/Admin/DashboardController.php`](+a+dmin/+d+ashboard+c+ontroller~2ephp.md) · [`templates/Admin/Dashboard/index.php`](../../../../../../templates/Admin/Dashboard/index.php)
+- Page `Admin/Dashboard/index.php` · [PHP file `src/Controller/Admin/Logs/EntriesController.php`](+a+dmin/+l+ogs/+e+ntries+c+ontroller~2ephp.md) · [`templates/Admin/Dashboard/index.php`](../../../../../../templates/Admin/Dashboard/index.php)
 
 ## Uses
 

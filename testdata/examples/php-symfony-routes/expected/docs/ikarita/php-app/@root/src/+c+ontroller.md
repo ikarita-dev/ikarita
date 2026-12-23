@@ -24,6 +24,9 @@ No description yet.
 - REST `GET /books/page/{page}` · [PHP file `src/Controller/BookController.php`](+c+ontroller/+b+ook+c+ontroller~2ephp.md) · [`src/Controller/BookController.php:20`](../../../../../src/Controller/BookController.php#L20)
 - REST `GET /books/{slug}` · [PHP file `src/Controller/BookController.php`](+c+ontroller/+b+ook+c+ontroller~2ephp.md) · [`src/Controller/BookController.php:26`](../../../../../src/Controller/BookController.php#L26)
 - REST `POST /books/{id}/loan` · [PHP file `src/Controller/BookController.php`](+c+ontroller/+b+ook+c+ontroller~2ephp.md) · [`src/Controller/BookController.php:32`](../../../../../src/Controller/BookController.php#L32)
+- Page `book/list.html.twig` · [PHP file `src/Controller/BookController.php`](+c+ontroller/+b+ook+c+ontroller~2ephp.md) · [`templates/book/list.html.twig`](../../../../../templates/book/list.html.twig)
+- Page `book/show.html.twig` · [PHP file `src/Controller/BookController.php`](+c+ontroller/+b+ook+c+ontroller~2ephp.md) · [`templates/book/show.html.twig`](../../../../../templates/book/show.html.twig)
+- Page `home.html.twig` · [PHP file `src/Controller/HomeController.php`](+c+ontroller/+h+ome+c+ontroller~2ephp.md) · [`templates/home.html.twig`](../../../../../templates/home.html.twig)
 
 ## Uses
 

@@ -18,7 +18,8 @@ No description yet.
 
 ## Entry points and pages
 
-None.
+- Page `mail/paid-text.blade.php` · [PHP file `app/Mail/OrderPaid.php`](+m+ail/+o+rder+p+aid~2ephp.md) · [`resources/views/mail/paid-text.blade.php`](../../../../../resources/views/mail/paid-text.blade.php)
+- Page `mail/paid.blade.php` · [PHP file `app/Mail/OrderPaid.php`](+m+ail/+o+rder+p+aid~2ephp.md) · [`resources/views/mail/paid.blade.php`](../../../../../resources/views/mail/paid.blade.php)
 
 ## Uses
 

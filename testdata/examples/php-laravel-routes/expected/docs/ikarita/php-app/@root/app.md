@@ -43,6 +43,15 @@ No description yet.
 - REST `POST /pay/{order}/{step?}` · [PHP file `app/Http/Controllers/PayController.php`](app/+h+ttp/+c+ontrollers/+p+ay+c+ontroller~2ephp.md) · [`app/Http/Controllers/PayController.php:13`](../../../../app/Http/Controllers/PayController.php#L13)
 - REST `PUT /admin/oven` · [PHP file `app/Http/Controllers/Admin/OvenController.php`](app/+h+ttp/+c+ontrollers/+a+dmin/+o+ven+c+ontroller~2ephp.md) · [`app/Http/Controllers/Admin/OvenController.php:19`](../../../../app/Http/Controllers/Admin/OvenController.php#L19)
 - REST `PUT /cakes/{cake}` · [PHP file `app/Http/Controllers/CakeController.php`](app/+h+ttp/+c+ontrollers/+c+ake+c+ontroller~2ephp.md) · [`app/Http/Controllers/CakeController.php:38`](../../../../app/Http/Controllers/CakeController.php#L38)
+- Page `Cakes/Index.vue` · [PHP file `app/Http/Controllers/CakeController.php`](app/+h+ttp/+c+ontrollers/+c+ake+c+ontroller~2ephp.md) · [`resources/js/Pages/Cakes/Index.vue`](../../../../resources/js/Pages/Cakes/Index.vue)
+- Page `cakes/form.blade.php` · [PHP file `app/Http/Controllers/CakeController.php`](app/+h+ttp/+c+ontrollers/+c+ake+c+ontroller~2ephp.md) · [`resources/views/cakes/form.blade.php`](../../../../resources/views/cakes/form.blade.php)
+- Page `cakes/gone.blade.php` · [PHP file `app/Http/Controllers/CakeController.php`](app/+h+ttp/+c+ontrollers/+c+ake+c+ontroller~2ephp.md) · [`resources/views/cakes/gone.blade.php`](../../../../resources/views/cakes/gone.blade.php)
+- Page `cakes/old.blade.php` · [PHP file `app/Http/Controllers/CakeController.php`](app/+h+ttp/+c+ontrollers/+c+ake+c+ontroller~2ephp.md) · [`resources/views/cakes/old.blade.php`](../../../../resources/views/cakes/old.blade.php)
+- Page `cakes/show.blade.php` · [PHP file `app/Http/Controllers/CakeController.php`](app/+h+ttp/+c+ontrollers/+c+ake+c+ontroller~2ephp.md) · [`resources/views/cakes/show.blade.php`](../../../../resources/views/cakes/show.blade.php)
+- Page `mail/paid-text.blade.php` · [PHP file `app/Mail/OrderPaid.php`](app/+m+ail/+o+rder+p+aid~2ephp.md) · [`resources/views/mail/paid-text.blade.php`](../../../../resources/views/mail/paid-text.blade.php)
+- Page `mail/paid.blade.php` · [PHP file `app/Mail/OrderPaid.php`](app/+m+ail/+o+rder+p+aid~2ephp.md) · [`resources/views/mail/paid.blade.php`](../../../../resources/views/mail/paid.blade.php)
+- Page `orders/index.blade.php` · [PHP file `app/Http/Controllers/OrderController.php`](app/+h+ttp/+c+ontrollers/+o+rder+c+ontroller~2ephp.md) · [`resources/views/orders/index.blade.php`](../../../../resources/views/orders/index.blade.php)
+- Page `orders/show.blade.php` · [PHP file `app/Http/Controllers/OrderController.php`](app/+h+ttp/+c+ontrollers/+o+rder+c+ontroller~2ephp.md) · [`resources/views/orders/show.blade.php`](../../../../resources/views/orders/show.blade.php)
 
 ## Uses
 

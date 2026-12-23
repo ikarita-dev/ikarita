@@ -310,7 +310,16 @@
           }
         }
       ],
-      "pages": [],
+      "pages": [
+        {
+          "label": "orders/show.blade.php",
+          "pattern": "laravel-view",
+          "place": {
+            "path": "resources/views/orders/show.blade.php",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "app/Http/Controllers/OrderController.php",
         "line": null

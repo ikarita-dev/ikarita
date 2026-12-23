@@ -39,6 +39,8 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - the database engine that the environment chooses: the map shows the default of the configuration
   - [`.env.example:1`](../../.env.example#L1)
 - the difference between a read and a write
+- views with a name that is not a fixed text
+  - [`app/Http/Controllers/CakeController.php:42`](../../app/Http/Controllers/CakeController.php#L42)
 
 ## Descriptions
 

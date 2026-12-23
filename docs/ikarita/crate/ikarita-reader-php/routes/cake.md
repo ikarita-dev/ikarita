@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Finds the routes of a CakePHP app and of its plugins: the calls of the route builder, and the fallbacks for each action.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 61079ff.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit e0f4249.
 
 ## Entry points and pages
 
@@ -36,6 +36,7 @@ None.
 ## Used by
 
 - [module `ikarita-reader-php::entry_points`](../entry_points.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/entry_points.rs:13`](../../../../../crates/reader-php/src/entry_points.rs#L13)
+- [module `ikarita-reader-php::views`](../views.md) · approximate · `use` line · [`crates/reader-php/src/views.rs:9`](../../../../../crates/reader-php/src/views.rs#L9)
 
 ## Neighbours
 

@@ -31,6 +31,11 @@ x-ikarita-format: "1"
 - REST `PATCH /cakes/{cake}` · [`app/Http/Controllers/CakeController.php:38`](../../../../../../../app/Http/Controllers/CakeController.php#L38)
 - REST `POST /cakes` · [`app/Http/Controllers/CakeController.php:23`](../../../../../../../app/Http/Controllers/CakeController.php#L23)
 - REST `PUT /cakes/{cake}` · [`app/Http/Controllers/CakeController.php:38`](../../../../../../../app/Http/Controllers/CakeController.php#L38)
+- Page `Cakes/Index.vue` · [`resources/js/Pages/Cakes/Index.vue`](../../../../../../../resources/js/Pages/Cakes/Index.vue)
+- Page `cakes/form.blade.php` · [`resources/views/cakes/form.blade.php`](../../../../../../../resources/views/cakes/form.blade.php)
+- Page `cakes/gone.blade.php` · [`resources/views/cakes/gone.blade.php`](../../../../../../../resources/views/cakes/gone.blade.php)
+- Page `cakes/old.blade.php` · [`resources/views/cakes/old.blade.php`](../../../../../../../resources/views/cakes/old.blade.php)
+- Page `cakes/show.blade.php` · [`resources/views/cakes/show.blade.php`](../../../../../../../resources/views/cakes/show.blade.php)
 
 ## Uses
 

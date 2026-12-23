@@ -22,6 +22,10 @@ x-ikarita-format: "1"
 - REST `ANY /garden-beds` · [`src/Controller/GardenBedsController.php:15`](../../../../../../src/Controller/GardenBedsController.php#L15)
 - REST `ANY /garden-beds/edit/*` · [`src/Controller/GardenBedsController.php:23`](../../../../../../src/Controller/GardenBedsController.php#L23)
 - REST `ANY /garden-beds/view-all/*` · [`src/Controller/GardenBedsController.php:19`](../../../../../../src/Controller/GardenBedsController.php#L19)
+- Page `GardenBeds/edit.php` · [`templates/GardenBeds/edit.php`](../../../../../../templates/GardenBeds/edit.php)
+- Page `GardenBeds/form.php` · [`templates/GardenBeds/form.php`](../../../../../../templates/GardenBeds/form.php)
+- Page `GardenBeds/index.php` · [`templates/GardenBeds/index.php`](../../../../../../templates/GardenBeds/index.php)
+- Page `GardenBeds/view_all.php` · [`templates/GardenBeds/view_all.php`](../../../../../../templates/GardenBeds/view_all.php)
 
 ## Uses
 

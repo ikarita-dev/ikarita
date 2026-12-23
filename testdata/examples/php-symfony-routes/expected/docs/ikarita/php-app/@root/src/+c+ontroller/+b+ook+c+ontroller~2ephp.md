@@ -23,6 +23,8 @@ x-ikarita-format: "1"
 - REST `GET /books/page/{page}` · [`src/Controller/BookController.php:20`](../../../../../../src/Controller/BookController.php#L20)
 - REST `GET /books/{slug}` · [`src/Controller/BookController.php:26`](../../../../../../src/Controller/BookController.php#L26)
 - REST `POST /books/{id}/loan` · [`src/Controller/BookController.php:32`](../../../../../../src/Controller/BookController.php#L32)
+- Page `book/list.html.twig` · [`templates/book/list.html.twig`](../../../../../../templates/book/list.html.twig)
+- Page `book/show.html.twig` · [`templates/book/show.html.twig`](../../../../../../templates/book/show.html.twig)
 
 ## Uses
 

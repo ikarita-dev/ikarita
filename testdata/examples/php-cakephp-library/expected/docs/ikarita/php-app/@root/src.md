@@ -19,6 +19,7 @@ No description yet.
 ## Entry points and pages
 
 - REST `ANY /Books` · [PHP file `src/Controller/BooksController.php`](src/+c+ontroller/+b+ooks+c+ontroller~2ephp.md) · [`src/Controller/BooksController.php:12`](../../../../src/Controller/BooksController.php#L12)
+- Page `Books/index.php` · [PHP file `src/Controller/BooksController.php`](src/+c+ontroller/+b+ooks+c+ontroller~2ephp.md) · [`templates/Books/index.php`](../../../../templates/Books/index.php)
 
 ## Uses
 

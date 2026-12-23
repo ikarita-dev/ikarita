@@ -36,28 +36,10 @@ Indirect: 2 more parts, through the parts above.
 - [module `ikarita-reader-php::lines`](lines.md) · approximate · `use` line · [`crates/reader-php/src/lines.rs:8`](../../../../crates/reader-php/src/lines.rs#L8)
 - [module `ikarita-reader-php::routes`](routes.md) · approximate · `use` line, and 6 relations of parts inside · [`crates/reader-php/src/routes.rs:3`](../../../../crates/reader-php/src/routes.rs#L3)
 - [module `ikarita-reader-php::services`](services.md) · approximate · `use` line · [`crates/reader-php/src/services.rs:11`](../../../../crates/reader-php/src/services.rs#L11)
+- [module `ikarita-reader-php::views`](views.md) · approximate · `use` line · [`crates/reader-php/src/views.rs:5`](../../../../crates/reader-php/src/views.rs#L5)
 
 Indirect: 5 more parts, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_model("crate ikarita-model · library"):::outside
-  crate__ikarita_reader_php__child["module child"]
-  crate__ikarita_reader_php__entries["module entries"]:::this
-  crate__ikarita_reader_php__entry_Upoints["module entry_points"]
-  crate__ikarita_reader_php__facts["module facts"]
-  crate__ikarita_reader_php__lines["module lines"]
-  crate__ikarita_reader_php__routes["module routes"]
-  crate__ikarita_reader_php__services["module services"]
-  crate__ikarita_reader_php__entries -.-> crate__ikarita_model
-  crate__ikarita_reader_php__entries -.-> crate__ikarita_reader_php__child
-  crate__ikarita_reader_php__entry_Upoints -.-> crate__ikarita_reader_php__entries
-  crate__ikarita_reader_php__facts -.-> crate__ikarita_reader_php__entries
-  crate__ikarita_reader_php__lines -.-> crate__ikarita_reader_php__entries
-  crate__ikarita_reader_php__routes -.-> crate__ikarita_reader_php__entries
-  crate__ikarita_reader_php__services -.-> crate__ikarita_reader_php__entries
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

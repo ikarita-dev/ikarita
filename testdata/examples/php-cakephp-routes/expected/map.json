@@ -103,7 +103,16 @@
           }
         }
       ],
-      "pages": [],
+      "pages": [
+        {
+          "label": "Packets/index.php",
+          "pattern": "cakephp-template",
+          "place": {
+            "path": "plugins/Seeds/templates/Packets/index.php",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "plugins/Seeds/src/Controller/PacketsController.php",
         "line": null
@@ -291,7 +300,16 @@
           }
         }
       ],
-      "pages": [],
+      "pages": [
+        {
+          "label": "Admin/Dashboard/index.php",
+          "pattern": "cakephp-template",
+          "place": {
+            "path": "templates/Admin/Dashboard/index.php",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "src/Controller/Admin/DashboardController.php",
         "line": null
@@ -329,7 +347,16 @@
           }
         }
       ],
-      "pages": [],
+      "pages": [
+        {
+          "label": "Admin/Dashboard/index.php",
+          "pattern": "cakephp-template",
+          "place": {
+            "path": "templates/Admin/Dashboard/index.php",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "src/Controller/Admin/Logs/EntriesController.php",
         "line": null
@@ -494,7 +521,40 @@
           }
         }
       ],
-      "pages": [],
+      "pages": [
+        {
+          "label": "GardenBeds/edit.php",
+          "pattern": "cakephp-template",
+          "place": {
+            "path": "templates/GardenBeds/edit.php",
+            "line": null
+          }
+        },
+        {
+          "label": "GardenBeds/form.php",
+          "pattern": "cakephp-template",
+          "place": {
+            "path": "templates/GardenBeds/form.php",
+            "line": null
+          }
+        },
+        {
+          "label": "GardenBeds/index.php",
+          "pattern": "cakephp-template",
+          "place": {
+            "path": "templates/GardenBeds/index.php",
+            "line": null
+          }
+        },
+        {
+          "label": "GardenBeds/view_all.php",
+          "pattern": "cakephp-template",
+          "place": {
+            "path": "templates/GardenBeds/view_all.php",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "src/Controller/GardenBedsController.php",
         "line": null
@@ -573,7 +633,24 @@
       "facts": [],
       "tags": [],
       "entryPoints": [],
-      "pages": [],
+      "pages": [
+        {
+          "label": "email/html/bed_free.php",
+          "pattern": "cakephp-template",
+          "place": {
+            "path": "templates/email/html/bed_free.php",
+            "line": null
+          }
+        },
+        {
+          "label": "email/text/bed_free.php",
+          "pattern": "cakephp-template",
+          "place": {
+            "path": "templates/email/text/bed_free.php",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "src/Mailer/BedMailer.php",
         "line": null
@@ -933,6 +1010,13 @@
     {
       "text": "the difference between a read and a write",
       "place": null
+    },
+    {
+      "text": "views with a name that is not a fixed text",
+      "place": {
+        "path": "src/Controller/PagesController.php",
+        "line": 10
+      }
     }
   ],
   "leftOut": [

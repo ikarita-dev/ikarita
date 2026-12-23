@@ -19,6 +19,7 @@ No description yet.
 ## Entry points and pages
 
 - REST `GET /admin/log/{id}` · [PHP file `src/Controller/Admin/Logs/EntriesController.php`](+l+ogs/+e+ntries+c+ontroller~2ephp.md) · [`src/Controller/Admin/Logs/EntriesController.php:10`](../../../../../../../src/Controller/Admin/Logs/EntriesController.php#L10)
+- Page `Admin/Dashboard/index.php` · [PHP file `src/Controller/Admin/Logs/EntriesController.php`](+l+ogs/+e+ntries+c+ontroller~2ephp.md) · [`templates/Admin/Dashboard/index.php`](../../../../../../../templates/Admin/Dashboard/index.php)
 
 ## Uses
 
