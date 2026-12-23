@@ -1,0 +1,225 @@
+---
+type: Spec
+title: "ikarita spec 31b — the PHP reader: the parts inside an App and their descriptions"
+description: "How the PHP reader makes the folder and file parts of a PHP App, the words of the known folders of Laravel, Symfony and CakePHP, what it keeps (the folders that Composer loads) and what it leaves out (tests, migrations, views, configuration, generated code, vendor), the static folder, where a description comes from (the PHPDoc block above the class, but not a block that only repeats the name), and the PHP rule of the description templates, the hook and the skill. The second of seven files on the PHP reader; a draft."
+tags: [ikarita, spec, php, issue-9]
+status: draft
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T21:31:53+09:00" }
+---
+
+This file is the second of seven files on the PHP reader (release A).
+[31a](/spec/31a-php-reader.md) gives the words "App", "App folder" and
+"code file".
+
+# Folders and files
+
+Each kept code file is a part. Each folder between the App folder and a
+kept file is a part (D205, D222).
+
+| Field | Folder | File |
+| --- | --- | --- |
+| kind | `php-folder` | `php-file` |
+| role | `inside` | `inside` |
+| word | `folder`, or the word of a known folder (below) | `PHP file` |
+| stable name | `php-folder:<path>` | `php-file:<path>` |
+| label | the name of the folder | the name of the file, with `.php` |
+| parent | the folder that contains it, else the App | the same |
+| `code` | its first kept file in byte order; line null | the file, line null |
+
+- **A class, an interface, a trait and an enum are no parts of their
+  own.** PSR-4 puts one class in one file: in the public apps of the
+  measure (31a), no file of `app/` or `src/` declares two. The file is the
+  part.
+- The reader joins no folder with another (D222). A folder with no kept
+  code file in it is no part.
+
+**The known folders** (D559). In an App of the framework, these folders,
+from the App folder, have a word of their own in place of `folder`. The
+word says the kind of the folder, never what it does (D52). The names are
+those of the documentation of each framework (31g, "The sources").
+
+| Laravel | Word | Symfony | Word | CakePHP | Word |
+| --- | --- | --- | --- | --- | --- |
+| `app/Models` | `Eloquent models` | `src/Entity` | `Doctrine entities` | `src/Model/Table` | `CakePHP tables` |
+| `app/Http/Controllers` | `Laravel controllers` | `src/Controller` | `Symfony controllers` | `src/Model/Entity` | `CakePHP entities` |
+| `app/Http/Middleware` | `Laravel middleware` | `src/Repository` | `Doctrine repositories` | `src/Model/Behavior` | `CakePHP behaviors` |
+| `app/Http/Requests` | `form requests` | `src/Form` | `Symfony forms` | `src/Controller` | `CakePHP controllers` |
+| `app/Jobs` | `queued jobs` | `src/Command` | `Symfony commands` | `src/Controller/Component` | `CakePHP components` |
+| `app/Events` | `Laravel events` | `src/EventSubscriber`, `src/EventListener` | `event listeners` | `src/Command` | `CakePHP commands` |
+| `app/Listeners` | `event listeners` | `src/Message` | `Messenger messages` | `src/Mailer` | `CakePHP mailers` |
+| `app/Mail` | `Laravel mails` | `src/MessageHandler` | `message handlers` | `src/Middleware` | `CakePHP middleware` |
+| `app/Notifications` | `Laravel notifications` | `src/Security` | `Symfony security` | `src/Form` | `CakePHP forms` |
+| `app/Policies` | `Laravel policies` | `src/Twig` | `Twig extensions` | `src/View/Helper` | `view helpers` |
+| `app/Providers` | `service providers` | | | `src/View/Cell` | `view cells` |
+| `app/Console/Commands` | `Artisan commands` | | | `plugins` | `CakePHP plugins` |
+| `app/View/Components` | `Blade components` | | | | |
+| `app/Livewire` | `Livewire components` | | | | |
+
+A folder with the word `queued jobs` holds code files. It is not a job of
+the map (role `job`): that needs a declared schedule (31f, D206).
+
+# What the reader keeps
+
+**Composer says which folders are the code of the app** (D560). This is a
+better sign than a fixed list for each framework: a Laravel app can put
+its code in `src/` or `modules/`, and its `composer.json` says it.
+
+| App | Kept |
+| --- | --- |
+| `Laravel app`, `Symfony app`, `CakePHP app`, a package, `Slim app` | each code file in a folder or file of `autoload` (`psr-4`, `psr-0`, `classmap` without `exclude-from-classmap`, `files`), and each file of `bin` of the `composer.json`. `autoload-dev` does not count |
+| `PHP website`, `PHP program` | each code file of the App folder |
+
+- **A file comes back** when a kept file reaches it with a `require` that
+  finds it (31c), also through other such files, unless it is a test.
+- An App with no `autoload` and a framework (rare) uses the folder of the
+  framework: `app/` or `src/`.
+- `src/Kernel.php` and `src/Application.php` are kept: the app names them.
+
+# What is left out
+
+A left-out file is no box and gives no relation. The quiet line counts
+each reason (D203). Folder names compare in lowercase, at any depth below
+the App folder, except where the table says "directly" (in the App folder).
+
+| Reason | Folders and files |
+| --- | --- |
+| third-party code | `vendor`, `node_modules`, a name that starts with `.` (03a); `wp-admin`, `wp-includes` and the files `wp-*.php` beside them (WordPress itself) |
+| tests | `test`, `tests`, `spec`, `fixtures`, `datafixtures`, `testdata` |
+| examples | `example`, `examples`, `sample`, `samples` |
+| scripts | `database/migrations`, `database/seeders`, `database/seeds`, `database/factories`; `migrations`, `src/Migrations`, `config/Migrations`, `config/Seeds`; `bin` and `scripts`, directly, except the files of `bin` of the `composer.json` |
+| configuration | `config`, `routes`, `bootstrap`, `lang`, `translations`, directly; `.php-cs-fixer*.php`, `rector.php`, `ecs.php`, `deploy.php`; `public/index.php` and `webroot/index.php` of steps 1 to 3 |
+| generated | `stubs`; `_ide_helper*.php`, `.phpstorm.meta.php`; one of the first 5 lines holds `@generated`, `DO NOT EDIT` or `Do not edit` |
+| built | `var`, `tmp`, `logs`, `storage`, `bootstrap/cache`, directly |
+
+- **`Factories` counts only in `database/`.** In PHP a folder
+  `app/Factories` is code of the app (the pattern "factory"), unlike the
+  test factories of Ruby (27b).
+- **A name such as `LabTest.php` is not a sign of a test.** The folder
+  is. A model of a laboratory test must stay on the map.
+- **`config/` inside a kept folder stays:** a Laravel app can hold
+  `app/Config/`.
+- **Views** (`resources/views`, `templates`, `src/Template`, `views`, and
+  the `templates` of each CakePHP plugin) hold templates, not code files.
+  They give no count and no box: they are files of the deepest part that
+  contains them, as the `.erb` files of Rails (27b). They become items of
+  the controllers in release B (31e).
+
+# The static folder
+
+The rules of 28a apply (D561). The static folder takes its place inside
+the App, with `files`, `folders` and `served-at` = `/`.
+
+| App | Static folder |
+| --- | --- |
+| `Laravel app` | `public/` |
+| `Symfony app` | `extra.public-dir` of `composer.json`; else `public/`; else `web/` (before Symfony 4) |
+| `CakePHP app` | `webroot/` |
+| `Slim app`, `PHP website` | the first of `public/`, `web/`, `webroot/`, `htdocs/`, `www/` with an `index.php` |
+
+- **Not counted in it:** the built files `public/build`, `public/bundles`,
+  `public/assets` of a Symfony app, `public/storage`, `public/vendor`,
+  `public/hot` and `public/mix-manifest.json`. A tool writes them.
+- `index.php` of a `PHP website` is a kept code file. It is then inside
+  the static folder part, as a script in `public/` of a JavaScript App.
+- When the App folder itself is the web root (`index.php` directly in it),
+  there is no static folder: its files are files of the App.
+- The entry `a static folder that a configuration of the framework moves`
+  (28a) covers `usePublicPath` of Laravel and `App.wwwRoot` of CakePHP.
+
+# Descriptions
+
+| Part | Text of the manifest | Doc comment |
+| --- | --- | --- |
+| App with a `composer.json` | its `description`, but not a text of a skeleton (31a, D555) | none |
+| `PHP website` with no `composer.json` | none | the description of its `index.php` |
+| folder | none | the description of the kept file `<Folder>.php` beside it (`Services/Billing.php` for `Services/Billing/`) |
+| file | none | below |
+
+**The description of a file** (D562). The **doc comment** of a declaration
+is the last `/** … */` before it, as in `ReflectionClass::getDocComment`
+of PHP. Between the two there can be only spaces, attributes (`#[…]`) and
+the words `final`, `abstract` and `readonly`.
+
+1. **The own declaration** is the class, interface, trait or enum with the
+   name of the file (`Order` in `Order.php`). Its doc comment is the
+   description.
+2. Else, the doc comment of the first such declaration of the file.
+3. Else, when the file declares none (`helpers.php`), the first
+   `/** … */` of the file, before any code except `declare`.
+4. The text is the comment without `/**`, `*/` and the `*` of each line.
+   It stops at the first line that starts with `@`. `{@see X}` gives `X`.
+5. **These texts are no description:** an empty text (a block with only
+   `@property` or `@package`), `{@inheritdoc}`, a text with `@license`,
+   `copyright` or `SPDX` before it stops, and a section divider (D396).
+6. **A text that only repeats the name is no description** (D563): after
+   the removal of spaces, `_` and case, it is equal to the name of the
+   class, alone or with one of these words before or after it: `Class`,
+   `Interface`, `Trait`, `Enum`, `Controller`, `Model`, `Table`, `Entity`,
+   `Component`, `Helper`, `Behavior`, `Command`. The suffix of the class
+   can be missing (`Orders Controller`, `Orders Model` for `OrdersTable`).
+
+**Why step 6.** Editors and `bin/cake bake` write such blocks: `Class
+Order`, `Articles Controller`. In one public CakePHP app, 168 of 519
+blocks above a class only repeat the name. Such a text answers nothing of
+question 2, and it would hide the missing description from the person and
+from the agent (open question 4).
+
+A comment with `//`, `#` or `/* … */` above a class is no description: PHP
+itself does not give it as a doc comment. The core cuts the first sentence
+(02b). With no text, the map says "no description in the code" (D52).
+
+Example (made up), `app/Models/Order.php`:
+
+```php
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+/**
+ * One purchase of a customer: its lines, its total and its state.
+ *
+ * @property int $total
+ */
+#[ObservedBy([OrderObserver::class])]
+final class Order extends Model
+```
+
+The description is `One purchase of a customer: its lines, its total and
+its state.`
+
+# The description template, the hook and CI
+
+**One form for each template** (D564), as Rust, Go and Ruby (D352): the
+PHPDoc block. A custom template (D353) does not apply to PHP.
+
+| Part | Place of the new text | Line of D354 |
+| --- | --- | --- |
+| a PHP file with a class | a `/** {description} */` block above the attributes of the own declaration; when a block with only tags is there, its first line | `ikarita: no description: app/Models/Order.php. Write a /** … */ comment directly above its class, as ikarita.toml says.` |
+| a PHP file with no class | a block after `<?php` and `declare` | `… Write a /** … */ comment at the top of the file, after <?php.` |
+| an App with a `composer.json` | `description` in `composer.json` | `ikarita: no description: shop. Write the description in composer.json.` |
+
+- `GET /top/<stable name>` (23b) gives `form` = `php`, with `above` and
+  `from` as for Ruby (D397).
+- The block of `AGENTS.md` (D355) gets one sentence: `In a PHP file, write
+  it as a /** … */ comment directly above the class of the file.`
+
+# The skill
+
+One bullet after the bullet of Ruby in "Write a missing description" (15):
+
+```markdown
+- PHP: a `/** … */` block directly above the class of the file, before its
+  attributes; say what it does, not its name (`Class Order` counts as none).
+  A file with no class: after `<?php`. An App: `description` in `composer.json`.
+```
+
+The sentence on the languages that the map does not read then names only
+Python. The build worker keeps the limit of D344 and removes no rule.
+
+# Related
+
+- [The Apps](/spec/31a-php-reader.md), [the relations](/spec/31c-php-relations.md)
+- [Content and static folders](/spec/28a-content-and-static-folders.md)
+- [Description templates](/spec/23a-description-templates.md), [the skill](/spec/15-skill.md)
