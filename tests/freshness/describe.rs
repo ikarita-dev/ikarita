@@ -142,7 +142,7 @@ fn the_text_of_standard_input_and_the_writer_in_a_terminal() {
             .repo
             .write("src/alpha.rs", &format!("{alpha}\nfn new() {{}}\n"));
         let list = fresh.tool(&["describe", "--stale"]).stdout;
-        assert!(list.contains(&format!("by {words}")), "{list}");
+        assert!(list.contains(&format!("  {words}\n")), "{list}");
         assert!(!list.contains("human"), "{list}");
         let list = json(&fresh.tool(&["describe", "--stale", "--json"]));
         assert_eq!(list["stale"][0]["by"], by);

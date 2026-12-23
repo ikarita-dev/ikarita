@@ -230,7 +230,7 @@ fn a_page_in_a_file_hides_the_name_of_a_person() {
     fresh.repo.write("src/lib.rs", &lib);
     for text in [removed, page("HEAD~1")] {
         assert!(!text.contains("Quist"), "the name is in the bytes");
-        assert!(!text.contains("human:"));
+        assert!(!text.contains("\"by\":\"human"));
         assert!(text.contains("\"by\":\"a person\""));
         assert!(text.contains("\"by\":\"tool/model-1\""));
     }

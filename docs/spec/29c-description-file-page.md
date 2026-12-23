@@ -162,15 +162,15 @@ Measured in bytes, with no minification:
 
 | Files | Before (alpha.18) | After | Limit |
 | --- | --- | --- | --- |
-| `local` | 176 526 | 177 055 | 180 000 |
-| `file` | 164 401 | 164 986 | 180 000 |
+| `local` | 176 526 | 177 166 | 180 000 |
+| `file` | 164 401 | 165 097 | 180 000 |
 | `/template.js` and `/template.css` | 17 418 | none (D590) | |
 | `/edit.js` and `/edit.css` | none | 8 163 | 24 000 |
 
 - The edit part is a pair of files of its own, with the rules of D391:
   public, only the Host check, loaded with the served page. It was over the
   limit together with the template view; without that view, `local` has
-  2 945 bytes free, so the pair stays.
+  2 834 bytes free, so the pair stays.
 - The data of `example-fleet` (D338) does not change: its map has no
   description file.
 
