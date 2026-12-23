@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-23
+
+- The draft of the specs `29a` and `29b` (the description file) is on the branch `docs/description-file-spec`. The owner asked for descriptions outside the code files, for two reasons: a team must not be forced to accept a comment in each file, and an old comment from a weaker model can mislead a stronger model. Each App gets one TOML file in `docs/ikarita/descriptions/`; each entry has the text, who wrote it, when, and a hash of the code. The card shows one quiet line when the code changed after the text; nobody must check a description, and the check never fails on it. The template view gets the choice `Description file` for each language. The new command `ikarita describe` writes, removes and lists the entries. A person can edit a description in the card of `ikarita open` (a plain text field), save it through the local server and commit only that file. The rows D513 to D527 are proposed in `29b`; the owner has not confirmed them, so they are not in the decisions.
+
 ## 2026-12-21
 
 - The release `0.1.0-alpha.16` is published: the run 50653384769 of `release` passed (the tag on bbfb8be6, the run 50651155675 of `ci`). `https://ikarita.dev` serves the white site and the view of `0.1.0-alpha.16` with the grid of dots; crates.io has the thirteen crates of `0.1.0-alpha.16`; the GitHub Release has the binaries. The lead approved the environment `release` two times, because the owner asked for it for this release only. In the run 50651205142 of `ci` on `development`, the job `browser` failed once because `wrangler dev` did not start (`Address already in use`, socket `direct:1:default`): `tests/browser/support/service.js` gives wrangler a port of the inspector that it found free and then released, which is the race that `16b` fixed for `tests/share`. The second run of the job passed. The fix is proposed to the owner.
