@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Decides which Python files are on the map, and why each other one is left out: tests, migrations, virtual environments, scripts, generated code.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4d469bb.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4d469bb. The code changed after this text.
 
 ## Entry points and pages
 

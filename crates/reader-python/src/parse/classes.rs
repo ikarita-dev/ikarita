@@ -19,6 +19,8 @@ pub(crate) struct Class {
     /// `name` and `label` of an `AppConfig` of Django.
     pub app_name: Option<String>,
     pub app_label: Option<String>,
+    /// True when the class is at least half of the code of its file.
+    pub main: bool,
     pub doc: Option<Doc>,
 }
 
@@ -79,6 +81,7 @@ pub(super) fn class(node: Node<'_>, source: &str, names: &Names) -> Option<Class
             .any(|(name, value)| *name == "table" && text(*value, source) == "True"),
         app_name: None,
         app_label: None,
+        main: false,
         doc: node
             .child_by_field_name("body")
             .and_then(|body| docstring(body, source))

@@ -574,6 +574,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D664 | 2026-12-24 | **A file in `migrations/` comes back when kept code imports it, unless its name starts with four digits:** then Django wrote it. A file `x_test.py` outside a folder of tests comes back too, but not `test_x.py` (32b). Decided by the worker; the owner has not confirmed it. |
 | D665 | 2026-12-24 | **A `package.json` in the folder of a Python project joins it only when its scripts build browser code** (`vite`, `webpack`, `esbuild`, …) and the folder of that code is there. The wider rule of D604 is not used: many Python repositories have a `package.json` with only a linter (32a, 19a). Decided by the worker; the owner has not confirmed it. |
 | D666 | 2026-12-24 | **The quiet line counts the folder of documents of a Python repository as `examples`:** a new reason would change the map data for a word that helps nobody (32b). Decided by the worker; the owner has not confirmed it. |
+| D667 | 2026-12-24 | **The docstring of the one public class describes a Python file only when the class is at least half of the code,** and a paragraph that starts with `NOTE:`, `WARNING:`, `TODO:`, `FIXME:` or `DEPRECATED:` is no description. In a public app, a file of settings had the text of its small class for log lines (32b; it completes D618). Decided by the worker; the owner has not confirmed it. |
 
 # Notes
 

@@ -17,6 +17,7 @@ fn each_reason_of_a_path() {
         ("shop/test_a.py", LeftOutReason::Tests),
         ("shop/a_test.py", LeftOutReason::Tests),
         ("shop/tests.py", LeftOutReason::Tests),
+        ("shop/test.py", LeftOutReason::Tests),
         ("examples/a.py", LeftOutReason::Examples),
         ("docs/conf.py", LeftOutReason::Examples),
         ("{{cookiecutter.name}}/a.py", LeftOutReason::Examples),

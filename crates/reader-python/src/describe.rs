@@ -67,13 +67,21 @@ fn repeats(text: &str, path: &str) -> bool {
         || (text.len() > 3 && dotted.ends_with(&text) && words.len() == 1)
 }
 
+/// True for a paragraph that warns the developer: it does not say what the
+/// file does (D667).
+fn is_note(text: &str) -> bool {
+    ["NOTE:", "WARNING:", "TODO:", "FIXME:", "DEPRECATED:"]
+        .iter()
+        .any(|word| text.starts_with(word))
+}
+
 /// The text of a docstring that says something about the file: a first
 /// paragraph that only repeats a name goes.
 fn text(path: &str, name: &str, doc: &Doc) -> Option<Text> {
     let mut rest = doc.text.as_str();
     loop {
         let (first, after) = rest.split_once("\n\n").unwrap_or((rest, ""));
-        if !repeats(first, path) && bare(first) != bare(name) {
+        if !repeats(first, path) && bare(first) != bare(name) && !is_note(first) {
             break;
         }
         rest = after.trim_start();
@@ -102,7 +110,9 @@ pub(crate) fn of_file(path: &str, file: &PyFile) -> Option<Text> {
             .iter()
             .filter(|class| !class.name.starts_with('_'));
         let class = public.next()?;
-        if public.next().is_some() {
+        // The text of a small class beside other code does not describe
+        // the file (D667).
+        if public.next().is_some() || !class.main {
             return None;
         }
         text(path, &class.name, class.doc.as_ref()?)
@@ -134,6 +144,8 @@ mod tests {
             description("shop/order.py", &both).as_deref(),
             Some("Orders and refunds.")
         );
+        let small = format!("{class}{}", "NAME = 'a value of the settings'\n".repeat(9));
+        assert_eq!(description("shop/env.py", &small), None);
         let two = format!("{class}class Line: pass\n");
         assert_eq!(description("shop/order.py", &two), None);
     }
@@ -145,6 +157,7 @@ mod tests {
             ("core/chat_loaders.py", "core.chat_loaders"),
             ("core/chat_loaders.py", "The chat loader module."),
             ("shop/orders/__init__.py", "Orders package."),
+            ("core/qdrant.py", "NOTE: The community keeps this file."),
         ] {
             assert_eq!(
                 description(path, &format!("\"\"\"{text}\"\"\"\n")),

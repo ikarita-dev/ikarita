@@ -92,7 +92,7 @@ reason (D203). "Directly" means directly in the App folder.
 | Reason | Folders and files |
 | --- | --- |
 | third-party code | a folder with a `pyvenv.cfg`; `.venv`, `venv`, `env` with `lib/` or `Lib/` in it; `site-packages`, `node_modules`, `_vendor`, `vendor`, `__pycache__`; a name that starts with `.` (03a) |
-| tests | `test`, `tests`, `unit_test`, `unit_tests`, `testdata`, `fixtures`, a folder that starts with `test-`; `test_*.py`, `*_test.py`, `tests.py`, `conftest.py` |
+| tests | `test`, `tests`, `unit_test`, `unit_tests`, `testdata`, `fixtures`, a folder that starts with `test-`; `test_*.py`, `*_test.py`, `test.py`, `tests.py`, `conftest.py` |
 | examples | `example`, `examples`, `sample`, `samples` |
 | examples (the word of the quiet line, also for documents) | `doc`, `docs`, `documentation` |
 | scripts | the folder `migrations`; the folder `versions` beside an `env.py`, and that `env.py` (Alembic); `scripts`, `script`, `bin`, `tools`, `ci`, `benchmark`, `benchmarks`, directly |
@@ -164,9 +164,10 @@ texts of the code count when there is no entry, and what `ikarita describe
    it is a string literal. A string with `f` or `b` is no docstring. Comments
    above it do not count.
 2. Else, when the file has exactly one top-level class with a name that
-   does not start with `_`, the docstring of this class. With two classes
-   there is no answer: the docstring of the first model of a `models.py`
-   would be false for the file.
+   does not start with `_`, and this class is at least half of the code of
+   the file, the docstring of this class (D667). With two classes, or with
+   one small class beside other code, there is no answer: `Formats a log
+   line as JSON.` would be false for a file of settings.
 3. The indentation goes as `inspect.cleandoc` does it.
 4. **A title goes:** a first paragraph that is one line with a line of
    `=`, `-` or `~` below it, or that only repeats the name of the module
@@ -176,6 +177,8 @@ texts of the code count when there is no entry, and what `ikarita describe
    it, `:param`, `>>>`, `.. `. `` :class:`X` `` gives `X`.
 6. **These texts are no description:** an empty text; a text whose first
    paragraph holds `copyright`, `SPDX` or `licensed under`; a coding line.
+   A paragraph that starts with `NOTE:`, `WARNING:`, `TODO:`, `FIXME:` or
+   `DEPRECATED:` goes, and the next one is the text.
 
 **A text that only repeats the name is no description** (as D563): after
 the removal of case, spaces, `_`, `.` and a last `s`, it is equal to the

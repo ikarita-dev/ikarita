@@ -124,7 +124,7 @@ fn is_alembic(repo: &Repo<'_>, path: &str) -> bool {
 fn by_name(name: &str) -> Option<LeftOutReason> {
     let test = (name.starts_with("test_") && name.ends_with(".py"))
         || name.ends_with("_test.py")
-        || matches!(name, "tests.py" | "conftest.py");
+        || matches!(name, "test.py" | "tests.py" | "conftest.py");
     if test {
         Some(LeftOutReason::Tests)
     } else if name.ends_with("_pb2.py") || name.ends_with("_pb2_grpc.py") || name == "_version.py" {

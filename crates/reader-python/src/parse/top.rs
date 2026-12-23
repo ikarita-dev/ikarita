@@ -71,6 +71,16 @@ pub(super) fn top(
         source,
         ranks: HashMap::new(),
     };
+    // The size of the code, without the docstring and the imports.
+    let size = |node: Node<'_>| node.byte_range().len();
+    let code: usize = children(root)
+        .into_iter()
+        .filter(|node| {
+            !node.kind().starts_with("import") && node.kind() != "future_import_statement"
+        })
+        .map(size)
+        .sum::<usize>()
+        .saturating_sub(doc::docstring(root, source).map_or(0, size));
     let mut todo: Vec<Node<'_>> = children(root);
     todo.reverse();
     while let Some(node) = todo.pop() {
@@ -92,7 +102,8 @@ pub(super) fn top(
                 }
             }
             "class_definition" => {
-                if let Some(class) = classes::class(node, source, names) {
+                if let Some(mut class) = classes::class(node, source, names) {
+                    class.main = size(node) * 2 >= code;
                     top.bind(file, &class.name, Rank::Definition, Bind::Own);
                     file.classes.push(class);
                 }

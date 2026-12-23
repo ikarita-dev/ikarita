@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Reads the classes of a file, and the variables and the engine that the fields of a settings class of pydantic name.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4d469bb.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4d469bb. The code changed after this text.
 
 ## Entry points and pages
 
