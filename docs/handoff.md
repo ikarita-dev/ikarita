@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-23"
 description: "The state of the work on ikarita: the published version, the release that is prepared, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T20:41:46+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T21:23:01+09:00" }
 ---
 
 # Handoff — the state of 2026-12-23
@@ -68,16 +68,31 @@ The owner's rule (2026-12-20): **the map shows each piece that makes the
 running app, not only its code.** It leaves out what does not run in the
 app and what a person does not need to understand it.
 
-1. **The description file (spec 29)** comes next. It is only a spec, on
-   the branch `docs/description-file-spec` (`29a`, `29b` and `29c`).
-2. **Release B of the folders** comes after it, on its own branch: Go,
-   Rust and the source folder of a Wrangler file (D510). PHP gets its
-   static folder with the PHP reader (issue #9).
+The owner confirmed this order of the releases on 2026-12-23:
+
+1. **`0.1.0-alpha.19`: the description file (spec 29) and the new prompt
+   for an agent** (D551). The spec is `29a`, `29b` and `29c`.
+2. **PHP (issue #9), from `0.1.0-alpha.20`**, probably in more than one
+   small release. PHP gets its static folder with its reader.
+3. **Python (issue #10).**
+4. **Release B of the content folders and the static folders:** Go, Rust
+   and the source folder of a Wrangler file (D510).
+
+The version numbers after `0.1.0-alpha.20` move when PHP needs more than
+one release.
 
 ## 4. Other open items
 
-- **Languages:** PHP (issue #9), then Python (issue #10). Each starts with
-  a spec that the owner accepts, and tests on real projects.
+- **Languages:** PHP, then Python (section 3). Each starts with a spec
+  that the owner accepts, and tests on real projects.
+- **A command `ikarita uninstall`**, in a later release (the owner,
+  2026-12-23): the steps by hand are too many. It needs a spec first. It
+  removes from the computer the binary (of the install script or of
+  cargo), the skill in `~/.claude/skills/ikarita` and
+  `~/.agents/skills/ikarita`, the cache, and the record of the shares.
+  The record holds what deletes a link early, so the command asks before
+  it goes. It removes from a repository the hooks, the merge driver, the
+  CI file, the block of `AGENTS.md` and `docs/ikarita/`.
 - **Open issues:** #11 (a copied third-party library in a static folder is
   shown as a website), #17 (no line for a call to an address held in a
   configuration variable), #18 (keep the facts that the readers read and

@@ -82,6 +82,15 @@ jobs:
         if: matrix.runner == 'ubuntu-24.04'
         run: pipx install lefthook==2.3.3
       - run: cargo test --locked
+      # The install script on macOS arm64 (30a, "Tests", 2; D550): here and
+      # not in the job `install`, so that a run of CI needs one macOS runner
+      # less. It is the last step, so a failure of the network does not stop
+      # the tests, and it also runs after a failed test.
+      - name: Run the install script against the last release
+        if: ${{ !cancelled() && matrix.runner == 'macos-15' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/ci/check-install.sh
 
   # The tests of the commands with the oldest git that the tool supports
   # (10a: git 2.31, the first with --path-format=absolute). The build of
@@ -234,16 +243,10 @@ jobs:
 
   # The install script of the site against the last GitHub Release (30a,
   # "Tests", 2): a real install in a temporary HOME, and a run with a
-  # changed SHA256SUMS that must install nothing. It is the only job that
-  # downloads the archives of a release.
+  # changed SHA256SUMS that must install nothing. This job is for Linux
+  # x86-64; the job `test` does the same on macOS arm64 (D550).
   install:
-    strategy:
-      fail-fast: false
-      matrix:
-        runner:
-          - ubuntu-24.04 # Linux x86-64
-          - macos-15 # macOS arm64
-    runs-on: ${{ matrix.runner }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

@@ -315,8 +315,8 @@ ikarita has no command that removes the hooks. In each clone:
 3. Remove the merge driver:
    `git config --local --remove-section merge.ikarita`.
 
-The next `ikarita map`, `check` or `open` installs the hooks and the
-merge driver again while the repository has `docs/ikarita/`. No option
+The next `ikarita map`, `check`, `open` or `share` installs the hooks and
+the merge driver again while the repository has `docs/ikarita/`. No option
 of ikarita stops this.
 
 The hooks that `ikarita hooks` added to a shared folder, such as
