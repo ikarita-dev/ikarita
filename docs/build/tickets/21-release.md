@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T00:26:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T02:15:23+09:00" }
 ---
 
 ## Question
@@ -416,8 +416,13 @@ do not change. The map data has format 6 and the snapshot is version 8
 
 The release `0.1.0-alpha.19` (the descriptions outside the code, `29a` to
 `29c`, D513 to D527, D547 to D549 and D590 to D596; the prompt for an
-agent, D551) is prepared, and nothing is published. The branch starts from
-the merge of `feat/description-file` into `development` (b12b110a).
+agent, D551) was followed on 2026-12-24 (run 51378677051), with the tag on
+f0aa92c1 (run 51373908400 of `ci`); each job passed, the build of macOS
+arm64 at the fourth attempt, because GitHub had no free runner. The lead
+pushed the tag and approved the environment `release` two times: the owner
+gave the lead this permission until the Python reader is published. After
+step 9 the public install script installed `0.1.0-alpha.19` on macOS
+arm64, in a temporary folder. The branch starts from the merge of `feat/description-file` into `development` (b12b110a).
 It adds no crate: the list of `.github/release/publish-new-crates.sh` is
 empty (its dry run says "nothing to publish"), and the thirteen crates
 are the thirteen of `0.1.0-alpha.18`, so the job `crates` publishes the
