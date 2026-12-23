@@ -46,6 +46,10 @@ Run each command in a folder of the git repository.
 - `{{NAME}} map`: writes the map to docs/{{NAME}}/, installs git hooks, and
   writes a CI job and a block of rules in AGENTS.md. Run it only when the
   person asks to set up the map in the repository.
+- `{{NAME}} describe <path> "<what it does>" --by <tool>/<model>`: writes the
+  description of a part to docs/{{NAME}}/descriptions/. It changes no code
+  file. Do it for each part that you change and that has none, in a
+  repository that has docs/{{NAME}}/.
 - `{{NAME}} check`: fails when the committed map is not the map of the code
   (for CI).
 - `{{NAME}} skill`: installs the skill that tells an agent how to read and

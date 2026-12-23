@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: the common rules"
 description: "Specifies the rules that apply to each command of ikarita: the repository, git, input, network, standard output and standard error, colour, exit codes, the form of the JSON output, options and usage errors, help and version, time limits, and the position text that open and share take."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T16:10:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T00:22:19+09:00" }
 ---
 
 This file is the first of five files on the commands of the tool. It
@@ -285,8 +285,8 @@ Options:
   --version          Show the version
 
 Each command takes --json: one JSON document on standard output.
-Exit codes: 0 success, 1 check found an old map or a changed part with
-no description, or hooks found a hook that you must change, 2 an error.
+Exit codes: 0 success, 1 check found an old map or a changed part that
+needs a description, or hooks found a hook that you must change, 2 an error.
 
 Examples:
   ikarita map                      write the map; commit docs/ikarita/
