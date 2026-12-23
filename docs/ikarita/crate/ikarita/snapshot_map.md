@@ -18,6 +18,8 @@ x-ikarita-format: "1"
 > the map data of 02c, in its key order, without the keys that the page
 > never reads: `kind`, `span` and `files` of a part, `place` and `lastLine` of a
 > text of a description, and `pattern` of an entry point and of a page.
+> An entry of `notLookedFor` with no place is left out too: the card shows
+> only the entries of a place, and the README of the map shows all.
 > `now` and the removed parts of the change data have this form.
 
 ## Entry points and pages
@@ -26,7 +28,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/snapshot_map.rs:10`](../../../../src/snapshot_map.rs#L10)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/snapshot_map.rs:12`](../../../../src/snapshot_map.rs#L12)
 
 ## Used by
 

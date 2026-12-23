@@ -79,7 +79,7 @@ snapshot; a new run makes a new one.
 
 ## The top level
 
-**From the content folders and the static folders** the snapshot is version 8: its `now` is map data of format 6, and the change of a changed folder part has the key `files` ([28a](/spec/28a-content-and-static-folders.md), D543). Only that part has the key: the one exception to "each key always present", so that the page of `example-fleet` does not grow.
+**From the content folders and the static folders** the snapshot is version 8: its `now` is map data of format 6, and the change of a changed folder part has the key `files` ([28a](/spec/28a-content-and-static-folders.md), D543). Only that part has the key: the one exception to "each key always present", so that the page of `example-fleet` does not grow. For the same reason `now.notLookedFor` holds only the entries with a place: the page shows no other one (12e), and the README of the committed map shows all.
 
 **From `0.1.0-alpha.8`** the snapshot is version 6: its `now` is map data of format 4 ([22d](/spec/22d-addresses-view.md), "The data", D316).
 
