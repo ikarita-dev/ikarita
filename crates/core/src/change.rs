@@ -99,6 +99,9 @@ pub struct PartChange {
     pub description_not_updated: bool,
     pub entry_points: Vec<ItemChange<EntryPoint>>,
     pub pages: Vec<ItemChange<Page>>,
+    /// The new, changed and removed files of a changed folder part (28a,
+    /// D507), in byte order; empty for each other part.
+    pub files: Vec<String>,
 }
 
 impl PartChange {

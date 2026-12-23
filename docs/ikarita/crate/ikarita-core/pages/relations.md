@@ -24,7 +24,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`crates/core/src/pages/relations.rs:7`](../../../../../crates/core/src/pages/relations.rs#L7)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/pages/relations.rs:7`](../../../../../crates/core/src/pages/relations.rs#L7)
 - [module `ikarita-core::levels`](../levels.md) · approximate · `use` line · [`crates/core/src/pages/relations.rs:14`](../../../../../crates/core/src/pages/relations.rs#L14)
 - [module `ikarita-core::neighbours`](../neighbours.md) · approximate · `use` line · [`crates/core/src/pages/relations.rs:15`](../../../../../crates/core/src/pages/relations.rs#L15)
 - [module `ikarita-core::pages::mermaid`](mermaid.md) · approximate · `use` line, path in the code · [`crates/core/src/pages/relations.rs:9`](../../../../../crates/core/src/pages/relations.rs#L9)

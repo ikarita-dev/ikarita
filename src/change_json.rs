@@ -106,6 +106,9 @@ struct PartData<'a> {
     description_not_updated: bool,
     entry_points: Vec<ItemData<Form<&'a EntryPoint, EntryData<'a>>>>,
     pages: Vec<ItemData<Form<&'a Page, PageData<'a>>>>,
+    /// Only for a changed folder part (28a, D507).
+    #[serde(skip_serializing_if = "<[String]>::is_empty")]
+    files: &'a [String],
 }
 
 impl<'a> PartData<'a> {
@@ -139,6 +142,7 @@ impl<'a> PartData<'a> {
                 .iter()
                 .map(|item| ItemData::of(item, page))
                 .collect(),
+            files: &part.files,
         }
     }
 }

@@ -5,10 +5,10 @@ use ikarita_model::NotLookedFor;
 
 use crate::run::ReaderFacts;
 
-/// The general entries (02b; 21a; 22a). No reader gives them; they are always
+/// The general entries (02b; 21a; 22a; 28a). No reader gives them; they are always
 /// present, also when a reader did not run. The guide of the site lists
 /// each one (D186), and a test checks it.
-pub const GENERAL: [&str; 9] = [
+pub const GENERAL: [&str; 12] = [
     "calls over the network with no fixed address or path in the code",
     "calls through a trait",
     "SQL tables",
@@ -18,6 +18,9 @@ pub const GENERAL: [&str; 9] = [
     "outside services and databases that no package of the catalog names",
     "services that the code reaches by an address from configuration or a variable",
     "tests, examples, benchmarks and build scripts",
+    "a static folder that a configuration of the framework moves",
+    "pages that show a content folder through more than 6 steps, or with no line of the map",
+    "static and content folders of Go and Rust code",
 ];
 
 /// One list: sorted by text in byte order, then by place (a null place
@@ -52,6 +55,7 @@ pub fn not_looked_for_texts() -> Vec<String> {
             crate::served::NO_WEBSITE,
             crate::runs::NO_CODE,
             crate::calls::NO_SERVER,
+            ikarita_model::FOLDER_NOT_FIXED,
         ])
         .map(str::to_owned)
         .collect()

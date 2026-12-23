@@ -26,7 +26,8 @@ None.
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/check.rs:8`](../../../../crates/core/src/check.rs#L8)
 - [module `ikarita-core::error`](error.md) · approximate · `use` line · [`crates/core/src/check.rs:11`](../../../../crates/core/src/check.rs#L11)
-- [module `ikarita-core::run`](run.md) · approximate · `use` line · [`crates/core/src/check.rs:12`](../../../../crates/core/src/check.rs#L12)
+- [module `ikarita-core::folder_parts`](folder_parts.md) · approximate · `use` line · [`crates/core/src/check.rs:12`](../../../../crates/core/src/check.rs#L12)
+- [module `ikarita-core::run`](run.md) · approximate · `use` line · [`crates/core/src/check.rs:13`](../../../../crates/core/src/check.rs#L13)
 
 Indirect: 6 more parts, through the parts above.
 
@@ -44,10 +45,12 @@ flowchart TB
   crate__ikarita_core__build["module build"]
   crate__ikarita_core__check["module check"]:::this
   crate__ikarita_core__error["module error"]
+  crate__ikarita_core__folder_Uparts["module folder_parts"]
   crate__ikarita_core__run["module run"]
   crate__ikarita_core__build -.-> crate__ikarita_core__check
   crate__ikarita_core__check -.-> crate__ikarita_model
   crate__ikarita_core__check -.-> crate__ikarita_core__error
+  crate__ikarita_core__check -.-> crate__ikarita_core__folder_Uparts
   crate__ikarita_core__check -.-> crate__ikarita_core__run
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

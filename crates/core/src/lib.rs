@@ -11,6 +11,7 @@ mod content;
 mod describe;
 mod error;
 mod files;
+mod folder_parts;
 mod hash;
 mod hosted;
 #[cfg(any(test, feature = "reference"))]
@@ -29,6 +30,7 @@ mod runs;
 mod sentence;
 mod served;
 mod services;
+mod shown_at;
 mod source;
 
 use ikarita_model::{CommandRunner, Reader, Tree};

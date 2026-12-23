@@ -9,6 +9,7 @@ use ikarita_model::{
 };
 
 use crate::error::{CoreError, defect};
+use crate::folder_parts::is_static;
 use crate::run::ReaderFacts;
 
 /// Checks the facts of each reader against the tree.
@@ -22,7 +23,11 @@ pub(crate) fn check_facts(tree: &Tree, all: &[ReaderFacts]) -> Result<(), CoreEr
     for ReaderFacts { reader, facts } in all {
         let reader = *reader;
         for part in &facts.parts {
-            if let Some(first) = givers.insert(&part.name, reader) {
+            // Two readers can give one static folder; the core joins them
+            // (28a).
+            if let Some(first) = givers.insert(&part.name, reader)
+                && (first == reader || !is_static(part))
+            {
                 let name = &part.name;
                 let message = if first == reader {
                     format!("the stable name {name} two times")
@@ -176,6 +181,10 @@ fn check_reader_facts(
         code(&fact.from, "a path call")?;
         paths.place(&fact.place, &|| format!("a path call of {}", fact.from))?;
     }
+    for fact in &facts.reads {
+        code(&fact.from, "a read")?;
+        paths.place(&fact.place, &|| format!("a read of {}", fact.from))?;
+    }
     for place in facts
         .routes
         .iter()
@@ -239,10 +248,12 @@ fn check_uses(
         ));
     }
     let shared = matches!(fact.target, UsesTarget::Shared(_));
-    // The core gives `package` and the served folders itself (21a, 19d);
+    // The core gives `package`, the served folders and the folders that the
+    // code reads itself (21a, 19d, 28a);
     // only `consumes` and `runs` (21c) and `constant` (27c) of a reader
     // have a name.
-    let core = fact.fact == FactKind::Package || fact.fact.is_served();
+    let core =
+        matches!(fact.fact, FactKind::Package | FactKind::ReadsFolder) || fact.fact.is_served();
     let named = matches!(
         fact.fact,
         FactKind::Consumes | FactKind::Runs | FactKind::Constant

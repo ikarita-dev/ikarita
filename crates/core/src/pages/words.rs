@@ -98,6 +98,11 @@ pub(crate) fn relation_fact_word(fact: FactKind, name: Option<&str>) -> String {
             Some(name) => format!("serves {}", code_span(name)),
             None => "serves".to_owned(),
         },
+        // 28a: "reads `public`".
+        FactKind::ReadsFolder => match name {
+            Some(name) => format!("reads {}", code_span(name)),
+            None => "reads".to_owned(),
+        },
         // 21d, "Uses, Used by": "package `stripe`".
         FactKind::Package
         | FactKind::Consumes
@@ -157,6 +162,10 @@ pub(crate) const fn store_fact_word(name: FactName) -> &'static str {
         FactName::WranglerFile => "Wrangler file",
         FactName::BaseClass => "Base class",
         FactName::Module => "Module",
+        FactName::Files => "Files",
+        FactName::Folders => "Folders",
+        FactName::ShownAt => "Shown at (approximate)",
+        FactName::ServedAt => "Served at",
     }
 }
 
@@ -200,7 +209,7 @@ pub(crate) fn title_span(part: &Part) -> String {
 /// summary of its description on one line, the fixed text of no
 /// description, or the sentence of a part that is not code.
 pub(crate) fn summary(part: &Part) -> String {
-    if !part.role.is_code() {
+    if !part.needs_description() {
         return facts_summary(part);
     }
     match &part.description {
@@ -210,7 +219,7 @@ pub(crate) fn summary(part: &Part) -> String {
 }
 
 /// The sentence of a part that is not code: its word with an upper case first
-/// letter, then its facts `binding` and of its resource name.
+/// letter, then its facts `binding` and of its resource name, or its files.
 fn facts_summary(part: &Part) -> String {
     let mut text = String::with_capacity(64);
     let mut chars = part.word.chars();
@@ -229,6 +238,7 @@ fn facts_summary(part: &Part) -> String {
                     | FactName::BucketName
                     | FactName::QueueName
                     | FactName::ClassName
+                    | FactName::Files
             )
         })
         .map(|fact| {
