@@ -31,7 +31,7 @@ None.
 
 ## Used by
 
-- [crate `ikarita-reader-php`](../ikarita-reader-php.md) · approximate · 1 relation of a part inside · [`crates/reader-php/src/routes/laravel.rs:3`](../../../../crates/reader-php/src/routes/laravel.rs#L3)
+- [crate `ikarita-reader-php`](../ikarita-reader-php.md) · approximate · 2 relations of parts inside · [`crates/reader-php/src/routes/cake.rs:1`](../../../../crates/reader-php/src/routes/cake.rs#L1)
 - [crate `ikarita-reader-ruby`](../ikarita-reader-ruby.md) · approximate · 5 relations of parts inside · [`crates/reader-ruby/src/associations.rs:12`](../../../../crates/reader-ruby/src/associations.rs#L12)
 
 ## Neighbours

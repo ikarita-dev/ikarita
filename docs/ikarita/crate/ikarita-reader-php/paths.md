@@ -40,7 +40,7 @@ None.
 - [module `ikarita-reader-php::lines`](lines.md) · approximate · `use` line · [`crates/reader-php/src/lines.rs:13`](../../../../crates/reader-php/src/lines.rs#L13)
 - [module `ikarita-reader-php::parts`](parts.md) · approximate · `use` line · [`crates/reader-php/src/parts.rs:14`](../../../../crates/reader-php/src/parts.rs#L14)
 - [module `ikarita-reader-php::require`](require.md) · approximate · `use` line · [`crates/reader-php/src/require.rs:3`](../../../../crates/reader-php/src/require.rs#L3)
-- [module `ikarita-reader-php::routes`](routes.md) · approximate · 3 relations of parts inside · [`crates/reader-php/src/routes/laravel.rs:11`](../../../../crates/reader-php/src/routes/laravel.rs#L11)
+- [module `ikarita-reader-php::routes`](routes.md) · approximate · 4 relations of parts inside · [`crates/reader-php/src/routes/cake.rs:9`](../../../../crates/reader-php/src/routes/cake.rs#L9)
 - [module `ikarita-reader-php::run`](run.md) · approximate · `use` line · [`crates/reader-php/src/run.rs:8`](../../../../crates/reader-php/src/run.rs#L8)
 - [module `ikarita-reader-php::services`](services.md) · approximate · `use` line · [`crates/reader-php/src/services.rs:14`](../../../../crates/reader-php/src/services.rs#L14)
 

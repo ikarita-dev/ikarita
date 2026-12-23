@@ -23,8 +23,8 @@ None.
 
 ## Uses
 
-- [crate `ikarita-jsonc`](ikarita-jsonc.md) · exact · Cargo dependency, and 4 relations of parts inside · [`crates/reader-php/Cargo.toml:11`](../../../crates/reader-php/Cargo.toml#L11)
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 28 relations of parts inside · [`crates/reader-php/Cargo.toml:12`](../../../crates/reader-php/Cargo.toml#L12)
+- [crate `ikarita-jsonc`](ikarita-jsonc.md) · exact · Cargo dependency, and 5 relations of parts inside · [`crates/reader-php/Cargo.toml:11`](../../../crates/reader-php/Cargo.toml#L11)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 30 relations of parts inside · [`crates/reader-php/Cargo.toml:12`](../../../crates/reader-php/Cargo.toml#L12)
 
 ## Used by
 
@@ -46,7 +46,7 @@ flowchart TB
 
 ## Inside
 
-This part has 25 parts inside, 2 related parts outside and 113 relations.
+This part has 25 parts inside, 2 related parts outside and 116 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -59,22 +59,22 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [module `ikarita-reader-php::entry_points`](ikarita-reader-php/entry_points.md) · Puts the routes of a PHP app on the files that answer them, at the line of the method. · uses 10, used by 1
-- [module `ikarita-reader-php::lines`](ikarita-reader-php/lines.md) · Draws the lines between PHP files: class names, function calls, require lines and the packages of the repository. · uses 11, used by 2
+- [module `ikarita-reader-php::entry_points`](ikarita-reader-php/entry_points.md) · Puts the routes of a PHP app on the files that answer them, at the line of the method. · uses 11, used by 1
 
 ### Row 3
 
 - [module `ikarita-reader-php::engine`](ikarita-reader-php/engine.md) · Finds the engine of the database of a PHP app: from its configuration, its extensions, the example of the environment, or a default. · uses 6, used by 2
 - [module `ikarita-reader-php::index`](ikarita-reader-php/~69ndex.md) · Finds the file of a PHP class or function by its name, in the order in which Composer looks. · uses 3, used by 2
+- [module `ikarita-reader-php::lines`](ikarita-reader-php/lines.md) · Draws the lines between PHP files: class names, function calls, require lines and the packages of the repository. · uses 11, used by 2
 - [module `ikarita-reader-php::parts`](ikarita-reader-php/parts.md) · Makes the parts of the map from the PHP Apps: each App, its folders, its files and its static folder. · uses 10, used by 3
-- [module `ikarita-reader-php::run`](ikarita-reader-php/run.md) · Runs the PHP reader up to the kept files: finds the Apps, parses their files, and drops an App that keeps none. · uses 7, used by 7
+- [module `ikarita-reader-php::routes`](ikarita-reader-php/routes.md) · What a route of PHP is: its method, its path and the code that answers it, for the three frameworks. · uses 9, used by 1
 
 ### Row 4
 
-- [module `ikarita-reader-php::cake`](ikarita-reader-php/cake.md) · Turns a word such as fetchTable('Orders') into the class that CakePHP finds for it. · uses 3, used by 1
+- [module `ikarita-reader-php::cake`](ikarita-reader-php/cake.md) · Turns a word such as fetchTable('Orders') into the class that CakePHP finds for it. · uses 3, used by 3
 - [module `ikarita-reader-php::frameworks`](ikarita-reader-php/frameworks.md) · The known folders of Laravel, Symfony and CakePHP with the word that a developer of the framework uses. · uses 2, used by 1
 - [module `ikarita-reader-php::require`](ikarita-reader-php/require.md) · Finds the file that a require line of PHP reaches. · uses 3, used by 1
-- [module `ikarita-reader-php::routes`](ikarita-reader-php/routes.md) · What a route of PHP is: its method, its path and the code that answers it, for the three frameworks. · uses 7, used by 1
+- [module `ikarita-reader-php::run`](ikarita-reader-php/run.md) · Runs the PHP reader up to the kept files: finds the Apps, parses their files, and drops an App that keeps none. · uses 7, used by 8
 - [module `ikarita-reader-php::services`](ikarita-reader-php/services.md) · Gives the outside services, databases and environment variables of the PHP apps to the catalog join. · uses 10, used by 3
 - [module `ikarita-reader-php::word`](ikarita-reader-php/word.md) · Gives each PHP App its word, for example Laravel app, its output and its tags. · uses 2, used by 1
 

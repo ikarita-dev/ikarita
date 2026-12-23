@@ -3,6 +3,7 @@ use ikarita_model::{Budget, NotLookedFor, Place};
 use crate::entries::{PATH_NOT_FIXED, entry};
 use crate::parse::{HOLE, Value};
 
+pub(crate) mod cake;
 pub(crate) mod laravel;
 pub(crate) mod symfony;
 

@@ -66,9 +66,9 @@ code = "sha256:c0a8e0c197571e83"
 ["module:ikarita-reader-php::entry_points"]
 text = "Puts the routes of a PHP app on the files that answer them, at the line of the method."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T07:45:42+09:00
-commit = "b2d7cb5d79d66db5bde17fced64e007827bc4784"
-code = "sha256:c86a22c872488e15"
+at = 2026-12-24T07:49:00+09:00
+commit = "61079ffbd51c25f48f21ed2d4545947d7f96f232"
+code = "sha256:8ecd56f5e59a19c1"
 
 ["module:ikarita-reader-php::facts"]
 text = "Puts together what the PHP reader gives to the map: the parts, the files that no part owns, and what the map did not look for."
@@ -262,9 +262,37 @@ code = "sha256:643b783c103b3fbd"
 ["module:ikarita-reader-php::routes"]
 text = "What a route of PHP is: its method, its path and the code that answers it, for the three frameworks."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T07:45:39+09:00
-commit = "b2d7cb5d79d66db5bde17fced64e007827bc4784"
-code = "sha256:59d4b28763707119"
+at = 2026-12-24T07:48:57+09:00
+commit = "61079ffbd51c25f48f21ed2d4545947d7f96f232"
+code = "sha256:ef5812fc44679df7"
+
+["module:ikarita-reader-php::routes::cake"]
+text = "Finds the routes of a CakePHP app and of its plugins: the calls of the route builder, and the fallbacks for each action."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:49:02+09:00
+commit = "61079ffbd51c25f48f21ed2d4545947d7f96f232"
+code = "sha256:15d42d4aa416b1af"
+
+["module:ikarita-reader-php::routes::cake::controllers"]
+text = "Lists the controllers of a CakePHP app with the actions that a fallback route can reach."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:49:02+09:00
+commit = "61079ffbd51c25f48f21ed2d4545947d7f96f232"
+code = "sha256:6cce7904492ab41e"
+
+["module:ikarita-reader-php::routes::cake::resources"]
+text = "Gives the routes of a resource of CakePHP, with its options and the routes inside one item."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:49:03+09:00
+commit = "61079ffbd51c25f48f21ed2d4545947d7f96f232"
+code = "sha256:6e2c4096db7f5b89"
+
+["module:ikarita-reader-php::routes::cake::scope"]
+text = "Holds what the scopes, prefixes and plugins around a route of CakePHP give it, and how its route class writes a name."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:49:03+09:00
+commit = "61079ffbd51c25f48f21ed2d4545947d7f96f232"
+code = "sha256:59a081ed25f86e12"
 
 ["module:ikarita-reader-php::routes::laravel"]
 text = "Finds the routes of a Laravel app: it follows the route files that the bootstrap file and the providers load."

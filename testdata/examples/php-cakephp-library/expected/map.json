@@ -224,7 +224,17 @@
         }
       ],
       "tags": [],
-      "entryPoints": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /Books",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/BooksController.php",
+            "line": 12
+          }
+        }
+      ],
       "pages": [],
       "code": {
         "path": "src/Controller/BooksController.php",

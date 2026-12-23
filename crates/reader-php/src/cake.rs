@@ -38,7 +38,8 @@ pub(crate) fn class_of(
     Some(format!("{space}\\{folder}\\{name}{end}"))
 }
 
-fn is_cake(apps: &Apps, at: usize) -> bool {
+/// True for a CakePHP app or plugin.
+pub(crate) fn is_cake(apps: &Apps, at: usize) -> bool {
     apps.list[at].source == Source::Cake
         || apps
             .composer(at)
@@ -46,7 +47,7 @@ fn is_cake(apps: &Apps, at: usize) -> bool {
 }
 
 /// The namespace of `src/`, where CakePHP looks for a word with no plugin.
-fn namespace(apps: &Apps, at: usize, app: &App) -> Option<String> {
+pub(crate) fn namespace(apps: &Apps, at: usize, app: &App) -> Option<String> {
     let src = in_folder(&app.folder, "src");
     apps.composer(at)?
         .autoload
@@ -54,4 +55,20 @@ fn namespace(apps: &Apps, at: usize, app: &App) -> Option<String> {
         .iter()
         .find(|(_, folders)| folders.contains(&src))
         .map(|(prefix, _)| prefix.trim_end_matches('\\').to_owned())
+}
+
+/// The words of a name in lowercase with a sign between them, as the
+/// `Inflector` of CakePHP: `OrderItems` is `order-items`.
+pub(crate) fn delimited(name: &str, sign: char) -> String {
+    let mut out = String::with_capacity(name.len() + 4);
+    let mut before = ' ';
+    for c in name.chars() {
+        let c = if matches!(c, '_' | '-') { sign } else { c };
+        if c.is_ascii_uppercase() && before.is_alphanumeric() {
+            out.push(sign);
+        }
+        out.extend(c.to_lowercase());
+        before = c;
+    }
+    out
 }

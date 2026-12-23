@@ -19,7 +19,7 @@ No description yet.
 
 ## Entry points and pages
 
-None.
+- REST `ANY /Books` · [`src/Controller/BooksController.php:12`](../../../../../../src/Controller/BooksController.php#L12)
 
 ## Uses
 

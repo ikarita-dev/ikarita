@@ -3,13 +3,14 @@ use std::collections::{BTreeSet, HashMap};
 use ikarita_model::{EntryPoint, Interface, NotLookedFor, PartFact, Place, ReaderError};
 
 use crate::apps::Source;
+use crate::cake::is_cake;
 use crate::child::PhpFiles;
 use crate::entries::{NOT_ON_MAP, entry};
 use crate::index::{Declared, Index};
 use crate::kinds::{PHP_APP, PHP_FILE};
 use crate::lines::{declared, packages};
 use crate::parts::name;
-use crate::routes::{Drawn, Target, laravel, symfony};
+use crate::routes::{Drawn, Target, cake, laravel, symfony};
 use crate::run::Run;
 
 /// What finds the file of a class for each App.
@@ -107,6 +108,7 @@ pub(crate) fn add(
                 (laravel::ROUTE, laravel::draw(repo, app, mine, mcp, files)?)
             }
             Source::Symfony => (symfony::ROUTE, symfony::draw(repo, app, mine, files)?),
+            _ if is_cake(&run.apps, at) => (cake::ROUTE, cake::draw(repo, run, at, mine, files)?),
             // The routes of a bundle, or of the controllers of a package.
             Source::Package => (symfony::ROUTE, symfony::draw(repo, app, mine, files)?),
             _ => ("", Drawn::default()),
