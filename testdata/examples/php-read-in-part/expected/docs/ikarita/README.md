@@ -1,0 +1,55 @@
+---
+type: Map
+title: "Map of this repository"
+description: "The map of the architecture of this repository, made from its code by ikarita."
+x-ikarita-format: "1"
+x-ikarita-version: "0.0.0"
+---
+
+# Map of this repository
+
+ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows the parts at the top of the repository.
+
+## What the map did not look for
+
+- PHP files that the map reads only in part
+  - [`src/MethodError.php`](../../src/MethodError.php)
+  - [`src/TopError.php`](../../src/TopError.php)
+- PHP routes, views and commands
+- PHP schedules, addresses and content folders
+- SQL tables
+- UTCP entry points
+- a static folder that a configuration of the framework moves
+- calls over the network with no fixed address or path in the code
+- calls through a trait
+- entry points of frameworks with no pattern
+- outside services and databases that no package of the catalog names
+- pages that show a content folder through more than 6 steps, or with no line of the map
+- services that the code reaches by an address from configuration or a variable
+- static and content folders of Go and Rust code
+- tests, examples, benchmarks and build scripts
+- the difference between a read and a write
+
+## Descriptions
+
+2 of 6 parts have no description.
+
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
+
+- [PHP file `src/TopError.php`](php-app/@root/src/+t+op+e+rror~2ephp.md) · [`src/TopError.php`](../../src/TopError.php)
+- [folder `src`](php-app/@root/src.md) · [`src/Clean.php`](../../src/Clean.php)
+
+## The top of the repository
+
+The top of the repository has 1 part and 0 relations.
+
+```mermaid
+flowchart TB
+  php_app___Aroot("Composer package acme/parts · library")
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
+
+### Row 1
+
+- [Composer package `acme/parts`](php-app/@root.md) · library · Shows which code the map reads when a file has an error. · uses 0, used by 0

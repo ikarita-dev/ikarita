@@ -95,13 +95,18 @@ the App folder, except where the table says "directly" (in the App folder).
   `app/Factories` is code of the app (the pattern "factory"), unlike the
   test factories of Ruby (27b).
 - **A name such as `LabTest.php` is not a sign of a test.** The folder
-  is. A model of a laboratory test must stay on the map.
+  is. A model of a laboratory test must stay on the map. For the same
+  reason, only `tests`, `fixtures`, `datafixtures` and `testdata` count
+  inside the folders that Composer loads; `test`, `spec`, `example` and
+  `sample` count outside them (D599).
 - **`config/` inside a kept folder stays:** a Laravel app can hold
   `app/Config/`.
 - **Views** (`resources/views`, `templates`, `src/Template`, `views`, and
   the `templates` of each CakePHP plugin) hold templates, not code files.
   They give no count and no box: they are files of the deepest part that
-  contains them, as the `.erb` files of Rails (27b). They become items of
+  contains them, as the `.erb` files of Rails (27b). A plain PHP website
+  has no view folder: its pages reach a template with `require`, so the
+  template is a code file (D600). They become items of
   the controllers in release B (31e).
 
 # The static folder

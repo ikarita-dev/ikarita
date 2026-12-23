@@ -1,0 +1,57 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "php-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-app:.",
+    "selected": [
+      {
+        "part": "php-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src",
+    "selected": [
+      {
+        "part": "php-file:src/Clean.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:src/ListArgument.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:src/MethodError.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:src/TopError.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

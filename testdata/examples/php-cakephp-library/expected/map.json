@@ -1,0 +1,656 @@
+{
+  "format": 7,
+  "parts": [
+    {
+      "name": "php-app:.",
+      "kind": "php-app",
+      "role": "app",
+      "form": "plain",
+      "word": "CakePHP app",
+      "label": ".",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "cakephp/cakephp"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "composer.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "bin/cake.php",
+        "composer.json",
+        "config/app.php",
+        "config/routes.php",
+        "templates/Books/index.php"
+      ]
+    },
+    {
+      "name": "php-file:plugins/Fines/src/Controller/FinesController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "FinesController.php",
+      "parent": "php-folder:plugins/Fines/src/Controller",
+      "outputs": [],
+      "description": {
+        "summary": "Shows the fines of a reader.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Shows the fines of a reader.",
+          "place": {
+            "path": "plugins/Fines/src/Controller/FinesController.php",
+            "line": 8
+          },
+          "lastLine": 8
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "plugins/Fines/src/Controller/FinesController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "plugins/Fines/src/Controller/FinesController.php"
+      ]
+    },
+    {
+      "name": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "FinesTable.php",
+      "parent": "php-folder:plugins/Fines/src/Model/Table",
+      "outputs": [],
+      "description": {
+        "summary": "The money that a reader owes for a late book.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The money that a reader owes for a late book.",
+          "place": {
+            "path": "plugins/Fines/src/Model/Table/FinesTable.php",
+            "line": 8
+          },
+          "lastLine": 8
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "plugins/Fines/src/Model/Table/FinesTable.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "plugins/Fines/src/Model/Table/FinesTable.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Application.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Application.php",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": {
+        "summary": "Application setup class.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Application setup class.\n\nThis defines the bootstrapping logic of the library.",
+          "place": {
+            "path": "src/Application.php",
+            "line": 8
+          },
+          "lastLine": 10
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Application.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Application.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Controller/AppController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "AppController.php",
+      "parent": "php-folder:src/Controller",
+      "outputs": [],
+      "description": {
+        "summary": "Application Controller",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Application Controller",
+          "place": {
+            "path": "src/Controller/AppController.php",
+            "line": 8
+          },
+          "lastLine": 8
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Controller/AppController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Controller/AppController.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Controller/BooksController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "BooksController.php",
+      "parent": "php-folder:src/Controller",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Controller/BooksController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Controller/BooksController.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Model/Entity/Book.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Book.php",
+      "parent": "php-folder:src/Model/Entity",
+      "outputs": [],
+      "description": {
+        "summary": "One book, with the number of its copies.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "One book, with the number of its copies.",
+          "place": {
+            "path": "src/Model/Entity/Book.php",
+            "line": 8
+          },
+          "lastLine": 8
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Model/Entity/Book.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Model/Entity/Book.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Model/Table/AuthorsTable.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "AuthorsTable.php",
+      "parent": "php-folder:src/Model/Table",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Model/Table/AuthorsTable.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Model/Table/AuthorsTable.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Model/Table/BooksTable.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "BooksTable.php",
+      "parent": "php-folder:src/Model/Table",
+      "outputs": [],
+      "description": {
+        "summary": "The books of the library, with their authors and their loans.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The books of the library, with their authors and their loans.",
+          "place": {
+            "path": "src/Model/Table/BooksTable.php",
+            "line": 8
+          },
+          "lastLine": 8
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Model/Table/BooksTable.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Model/Table/BooksTable.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Model/Table/LoansTable.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "LoansTable.php",
+      "parent": "php-folder:src/Model/Table",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Model/Table/LoansTable.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Model/Table/LoansTable.php"
+      ]
+    },
+    {
+      "name": "php-folder:plugins",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "CakePHP plugins",
+      "label": "plugins",
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "plugins/Fines/src/Controller/FinesController.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:plugins/Fines",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Fines",
+      "parent": "php-folder:plugins",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "plugins/Fines/src/Controller/FinesController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "plugins/Fines/templates/Fines/index.php"
+      ]
+    },
+    {
+      "name": "php-folder:plugins/Fines/src",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "php-folder:plugins/Fines",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "plugins/Fines/src/Controller/FinesController.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:plugins/Fines/src/Controller",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Controller",
+      "parent": "php-folder:plugins/Fines/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "plugins/Fines/src/Controller/FinesController.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:plugins/Fines/src/Model",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Model",
+      "parent": "php-folder:plugins/Fines/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "plugins/Fines/src/Model/Table/FinesTable.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:plugins/Fines/src/Model/Table",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Table",
+      "parent": "php-folder:plugins/Fines/src/Model",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "plugins/Fines/src/Model/Table/FinesTable.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Application.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src/Controller",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "CakePHP controllers",
+      "label": "Controller",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Controller/AppController.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src/Model",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Model",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Model/Entity/Book.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src/Model/Entity",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "CakePHP entities",
+      "label": "Entity",
+      "parent": "php-folder:src/Model",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Model/Entity/Book.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src/Model/Table",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "CakePHP tables",
+      "label": "Table",
+      "parent": "php-folder:src/Model",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Model/Table/AuthorsTable.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "static-folder:webroot",
+      "kind": "static-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "static folder",
+      "label": "webroot",
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .css"
+        },
+        {
+          "name": "folders",
+          "value": "css"
+        },
+        {
+          "name": "served-at",
+          "value": "/"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "webroot/css/main.css",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "webroot/css/main.css"
+      ]
+    }
+  ],
+  "relations": [],
+  "notLookedFor": [
+    {
+      "text": "PHP routes, views and commands",
+      "place": null
+    },
+    {
+      "text": "PHP schedules, addresses and content folders",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "php-app:.",
+      "reason": "scripts",
+      "files": 1
+    },
+    {
+      "app": "php-app:.",
+      "reason": "configuration",
+      "files": 3
+    }
+  ],
+  "notRead": []
+}

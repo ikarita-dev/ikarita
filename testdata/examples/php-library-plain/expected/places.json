@@ -1,0 +1,349 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 402,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 341.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 207.2,
+        "height": 28,
+        "text": "php-library-plain · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-library-plain",
+          "x": 122.3,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        }
+      ],
+      "contains": "M200.6 64C200.6 95 147.6 95 147.6 126L147.6 142L147.6 148",
+      "boxes": [
+        {
+          "part": "php-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 98.6,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-app:.",
+      "width": 582,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 308,
+        "height": 28,
+        "text": "command-line program acme/invoices · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-library-plain",
+          "x": 124,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "acme/invoices",
+          "x": 314.6,
+          "y": 30,
+          "width": 143.4,
+          "height": 34
+        }
+      ],
+      "contains": "M386.3 64C386.3 95 198 95 198 126L198 142L198 148",
+      "boxes": [
+        {
+          "part": "php-folder:bin",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:bin",
+      "width": 482,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 88.4,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 102.4,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder bin · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-library-plain",
+          "x": 30,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "acme/invoices",
+          "x": 220.6,
+          "y": 30,
+          "width": 125.4,
+          "height": 34
+        },
+        {
+          "name": "php-folder:bin",
+          "text": "bin",
+          "x": 380,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M416 64C416 95 188 95 188 126L188 142L188 148",
+      "boxes": [
+        {
+          "part": "php-file:bin/invoices",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 139,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:src",
+      "width": 820,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 5 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-library-plain",
+          "x": 199,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "acme/invoices",
+          "x": 389.6,
+          "y": 30,
+          "width": 125.4,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src",
+          "text": "src",
+          "x": 549,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M585 64C585 95 129.6 95 129.6 126L129.6 142L129.6 148",
+      "boxes": [
+        {
+          "part": "php-file:src/Invoice.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-file:src/Line.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-file:src/Money.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-file:src/Writer.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 189,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:src/Writer",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 427,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:src/Writer",
+      "width": 605,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 139,
+        "y": 134,
+        "width": 326.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 153,
+        "y": 148,
+        "width": 192.8,
+        "height": 28,
+        "text": "folder Writer · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-library-plain",
+          "x": 30,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "acme/invoices",
+          "x": 220.6,
+          "y": 30,
+          "width": 125.4,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src",
+          "text": "src",
+          "x": 380,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src/Writer",
+          "text": "Writer",
+          "x": 486,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M530.4 64C530.4 95 249.4 95 249.4 126L249.4 142L249.4 148",
+      "boxes": [
+        {
+          "part": "php-file:src/Writer/TextWriter.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 200.4,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    }
+  ],
+  "compared": null
+}

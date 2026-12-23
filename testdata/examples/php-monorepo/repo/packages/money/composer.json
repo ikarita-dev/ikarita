@@ -1,0 +1,5 @@
+{
+    "name": "acme/money",
+    "description": "Amounts of money with their currency.",
+    "autoload": { "psr-4": { "Acme\\Money\\": "src/" } }
+}

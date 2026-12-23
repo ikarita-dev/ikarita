@@ -1,0 +1,112 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "go-module:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "go-module:.",
+    "selected": [
+      {
+        "part": "go-module:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-app:.",
+    "selected": [
+      {
+        "part": "php-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:lib",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:tools",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "static-folder:web",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:lib",
+    "selected": [
+      {
+        "part": "php-file:lib/config.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:lib/db.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:lib/format.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:lib",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:tools",
+    "selected": [
+      {
+        "part": "php-file:tools/check.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:tools",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "static-folder:web",
+    "selected": [
+      {
+        "part": "php-file:web/index.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "static-folder:web",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

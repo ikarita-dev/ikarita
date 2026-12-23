@@ -151,6 +151,7 @@ label and no description:
 | Laravel | `laravel/laravel` | `The skeleton application for the Laravel framework.`, `The Laravel Framework.` |
 | Symfony | `symfony/skeleton`, `symfony/website-skeleton` | `A minimal Symfony project recommended to create bare bones applications` |
 | CakePHP | `cakephp/app` | `CakePHP skeleton app` |
+| Slim | `slim/slim-skeleton` | `A Slim Framework skeleton application for rapid development` |
 
 # One box for the app and its JavaScript
 

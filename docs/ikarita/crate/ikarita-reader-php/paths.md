@@ -28,8 +28,18 @@ None.
 
 ## Used by
 
-None.
+- [module `ikarita-reader-php::apps`](apps.md) · approximate · `use` line · [`crates/reader-php/src/apps.rs:8`](../../../../crates/reader-php/src/apps.rs#L8)
+- [module `ikarita-reader-php::composer`](composer.md) · approximate · `use` line · [`crates/reader-php/src/composer.rs:3`](../../../../crates/reader-php/src/composer.rs#L3)
+- [module `ikarita-reader-php::describe`](describe.md) · approximate · `use` line · [`crates/reader-php/src/describe.rs:5`](../../../../crates/reader-php/src/describe.rs#L5)
+- [module `ikarita-reader-php::facts`](facts.md) · approximate · `use` line · [`crates/reader-php/src/facts.rs:9`](../../../../crates/reader-php/src/facts.rs#L9)
+- [module `ikarita-reader-php::frameworks`](frameworks.md) · approximate · `use` line · [`crates/reader-php/src/frameworks.rs:2`](../../../../crates/reader-php/src/frameworks.rs#L2)
+- [module `ikarita-reader-php::keep`](keep.md) · approximate · `use` line · [`crates/reader-php/src/keep.rs:7`](../../../../crates/reader-php/src/keep.rs#L7)
+- [module `ikarita-reader-php::parts`](parts.md) · approximate · `use` line · [`crates/reader-php/src/parts.rs:14`](../../../../crates/reader-php/src/parts.rs#L14)
+- [module `ikarita-reader-php::require`](require.md) · approximate · `use` line · [`crates/reader-php/src/require.rs:3`](../../../../crates/reader-php/src/require.rs#L3)
+- [module `ikarita-reader-php::run`](run.md) · approximate · `use` line · [`crates/reader-php/src/run.rs:8`](../../../../crates/reader-php/src/run.rs#L8)
+
+Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 
-None.
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

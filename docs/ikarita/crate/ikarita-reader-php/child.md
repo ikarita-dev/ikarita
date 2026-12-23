@@ -30,22 +30,18 @@ None.
 
 ## Used by
 
-None.
+- [module `ikarita-reader-php::apps`](apps.md) · approximate · `use` line · [`crates/reader-php/src/apps.rs:5`](../../../../crates/reader-php/src/apps.rs#L5)
+- [module `ikarita-reader-php::entries`](entries.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/entries.rs:5`](../../../../crates/reader-php/src/entries.rs#L5)
+- [module `ikarita-reader-php::facts`](facts.md) · approximate · `use` line · [`crates/reader-php/src/facts.rs:5`](../../../../crates/reader-php/src/facts.rs#L5)
+- [module `ikarita-reader-php::keep`](keep.md) · approximate · `use` line · [`crates/reader-php/src/keep.rs:6`](../../../../crates/reader-php/src/keep.rs#L6)
+- [module `ikarita-reader-php::parts`](parts.md) · approximate · `use` line · [`crates/reader-php/src/parts.rs:9`](../../../../crates/reader-php/src/parts.rs#L9)
+- [module `ikarita-reader-php::run`](run.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/run.rs:6`](../../../../crates/reader-php/src/run.rs#L6)
+
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_model("crate ikarita-model · library"):::outside
-  crate__ikarita_reader_php__child["module child"]:::this
-  crate__ikarita_reader_php__parse["module parse"]
-  crate__ikarita_reader_php__stack["module stack"]
-  crate__ikarita_reader_php__child -.-> crate__ikarita_model
-  crate__ikarita_reader_php__child -.-> crate__ikarita_reader_php__parse
-  crate__ikarita_reader_php__child -.-> crate__ikarita_reader_php__stack
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.
 
 ## Inside
 

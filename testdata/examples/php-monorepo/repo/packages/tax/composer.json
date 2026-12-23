@@ -1,0 +1,8 @@
+{
+    "name": "acme/tax-rules",
+    "description": "The tax rules of each country.",
+    "require": {
+        "acme/money": "self.version"
+    },
+    "autoload": { "psr-4": { "Acme\\Tax\\": "src/" } }
+}

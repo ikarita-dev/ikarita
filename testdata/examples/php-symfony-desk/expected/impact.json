@@ -1,0 +1,147 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "php-app:api",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-app:api",
+    "selected": [
+      {
+        "part": "php-app:api",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:api/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:api/src",
+    "selected": [
+      {
+        "part": "php-file:api/src/Kernel.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:api/src",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:api/src/Controller",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:api/src/Entity",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:api/src/Message",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:api/src/MessageHandler",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:api/src/Repository",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:api/src/Controller",
+    "selected": [
+      {
+        "part": "php-file:api/src/Controller/TicketController.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:api/src/Controller",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:api/src/Entity",
+    "selected": [
+      {
+        "part": "php-file:api/src/Entity/Agent.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:api/src/Entity/Ticket.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:api/src/Entity",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:api/src/Message",
+    "selected": [
+      {
+        "part": "php-file:api/src/Message/CloseTicket.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:api/src/Message",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:api/src/MessageHandler",
+    "selected": [
+      {
+        "part": "php-file:api/src/MessageHandler/CloseTicketHandler.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:api/src/MessageHandler",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:api/src/Repository",
+    "selected": [
+      {
+        "part": "php-file:api/src/Repository/TicketRepository.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:api/src/Repository",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

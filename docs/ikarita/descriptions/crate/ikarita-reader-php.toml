@@ -1,5 +1,12 @@
 # The descriptions of the parts of ikarita-reader-php. Write them with: ikarita describe
 
+["module:ikarita-reader-php::apps"]
+text = "Finds the PHP Apps of a repository: Laravel, Symfony and CakePHP apps, Composer packages, and websites with no composer.json."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T00:39:09+09:00
+commit = "f1bf27a492110c599ed6bf427e1c420b7b2d0c4b"
+code = "sha256:0e0584f4a68c251a"
+
 ["module:ikarita-reader-php::child"]
 text = "Parses the PHP files in the parse child and refuses a file over a limit, so that one bad file never stops the map."
 by = "claude-code/claude-opus-5-6"
@@ -20,6 +27,48 @@ by = "claude-code/claude-opus-5-6"
 at = 2026-12-24T00:29:58+09:00
 commit = "92004a06055310e6f76255b33d4013d5595b4b4e"
 code = "sha256:40c7c803cde9f184"
+
+["module:ikarita-reader-php::composer"]
+text = "Reads a composer.json: the name, the description, the packages, and the autoload map that says in which file each class is."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T00:39:09+09:00
+commit = "f1bf27a492110c599ed6bf427e1c420b7b2d0c4b"
+code = "sha256:4289df2f653e5b86"
+
+["module:ikarita-reader-php::describe"]
+text = "Takes the description of a PHP file or App from its code, and refuses the texts of a framework skeleton."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T00:39:27+09:00
+commit = "f1bf27a492110c599ed6bf427e1c420b7b2d0c4b"
+code = "sha256:95b1456d621361a6"
+
+["module:ikarita-reader-php::entries"]
+text = "The texts of what the PHP reader did not look for, or could not read, with their places."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T00:39:20+09:00
+commit = "f1bf27a492110c599ed6bf427e1c420b7b2d0c4b"
+code = "sha256:2c81c83333c3ae78"
+
+["module:ikarita-reader-php::facts"]
+text = "Puts together what the PHP reader gives to the map: the parts, the files that no part owns, and what the map did not look for."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T00:39:32+09:00
+commit = "f1bf27a492110c599ed6bf427e1c420b7b2d0c4b"
+code = "sha256:2489408781be0b34"
+
+["module:ikarita-reader-php::frameworks"]
+text = "The known folders of Laravel, Symfony and CakePHP with the word that a developer of the framework uses."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T00:39:24+09:00
+commit = "f1bf27a492110c599ed6bf427e1c420b7b2d0c4b"
+code = "sha256:3fd44ba6aa46fcbf"
+
+["module:ikarita-reader-php::keep"]
+text = "Decides which PHP files are on the map: the code that Composer loads, without tests, migrations, configuration and built files."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T00:39:12+09:00
+commit = "f1bf27a492110c599ed6bf427e1c420b7b2d0c4b"
+code = "sha256:08196ec33c797a74"
 
 ["module:ikarita-reader-php::kinds"]
 text = "Names the kinds of part of the PHP reader: an App, a folder and a file."
@@ -84,6 +133,13 @@ at = 2026-12-24T00:30:03+09:00
 commit = "92004a06055310e6f76255b33d4013d5595b4b4e"
 code = "sha256:d384c066760eae44"
 
+["module:ikarita-reader-php::parts"]
+text = "Makes the parts of the map from the PHP Apps: each App, its folders, its files and its static folder."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T00:39:30+09:00
+commit = "f1bf27a492110c599ed6bf427e1c420b7b2d0c4b"
+code = "sha256:75f18ffe9757cabc"
+
 ["module:ikarita-reader-php::paths"]
 text = "The path helpers of the PHP reader: the folder and the name of a file, a path from a folder, and which files are PHP code."
 by = "claude-code/claude-opus-5-6"
@@ -91,9 +147,30 @@ at = 2026-12-24T00:30:04+09:00
 commit = "92004a06055310e6f76255b33d4013d5595b4b4e"
 code = "sha256:ebf1a60546208054"
 
+["module:ikarita-reader-php::require"]
+text = "Finds the file that a require line of PHP reaches."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T00:39:18+09:00
+commit = "f1bf27a492110c599ed6bf427e1c420b7b2d0c4b"
+code = "sha256:643b783c103b3fbd"
+
+["module:ikarita-reader-php::run"]
+text = "Runs the PHP reader up to the kept files: finds the Apps, parses their files, and drops an App that keeps none."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T00:39:15+09:00
+commit = "f1bf27a492110c599ed6bf427e1c420b7b2d0c4b"
+code = "sha256:9f96cfb9c8dafec4"
+
 ["module:ikarita-reader-php::stack"]
 text = "The size of the stack for the parse of PHP files."
 by = "claude-code/claude-opus-5-6"
 at = 2026-12-24T00:30:04+09:00
 commit = "92004a06055310e6f76255b33d4013d5595b4b4e"
 code = "sha256:33e248d12ee4695b"
+
+["module:ikarita-reader-php::word"]
+text = "Gives each PHP App its word, for example Laravel app, its output and its tags."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T00:39:10+09:00
+commit = "f1bf27a492110c599ed6bf427e1c420b7b2d0c4b"
+code = "sha256:1e82189cb8f523c1"

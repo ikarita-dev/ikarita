@@ -1,0 +1,157 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "dir:packages",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-app:apps/admin",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "dir:packages",
+    "selected": [
+      {
+        "part": "dir:packages",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-app:packages/money",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-app:packages/tax",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-app:apps/admin",
+    "selected": [
+      {
+        "part": "php-app:apps/admin",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:apps/admin/app",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-app:packages/money",
+    "selected": [
+      {
+        "part": "php-app:packages/money",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:packages/money/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-app:packages/tax",
+    "selected": [
+      {
+        "part": "php-app:packages/tax",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:packages/tax/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:apps/admin/app",
+    "selected": [
+      {
+        "part": "php-folder:apps/admin/app",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:apps/admin/app/Http",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:apps/admin/app/Http",
+    "selected": [
+      {
+        "part": "php-folder:apps/admin/app/Http",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:apps/admin/app/Http/Controllers",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:apps/admin/app/Http/Controllers",
+    "selected": [
+      {
+        "part": "php-file:apps/admin/app/Http/Controllers/RuleController.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:apps/admin/app/Http/Controllers",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:packages/money/src",
+    "selected": [
+      {
+        "part": "php-file:packages/money/src/Amount.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:packages/money/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:packages/tax/src",
+    "selected": [
+      {
+        "part": "php-file:packages/tax/src/Rule.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:packages/tax/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

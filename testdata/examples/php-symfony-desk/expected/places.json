@@ -1,0 +1,575 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 394,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 334,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 200,
+        "height": 28,
+        "text": "php-symfony-desk · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-symfony-desk",
+          "x": 122.6,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        }
+      ],
+      "contains": "M197 64C197 95 144 95 144 126L144 142L144 148",
+      "boxes": [
+        {
+          "part": "php-app:api",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 95,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-app:api",
+      "width": 409,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 348.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 214.4,
+        "height": 28,
+        "text": "Symfony app desk · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-symfony-desk",
+          "x": 76.2,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "php-app:api",
+          "text": "desk",
+          "x": 259,
+          "y": 30,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M295.6 64C295.6 95 151.2 95 151.2 126L151.2 142L151.2 148",
+      "boxes": [
+        {
+          "part": "php-folder:api/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 102.2,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:api/src",
+      "width": 820,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 6 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-symfony-desk",
+          "x": 229.6,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "php-app:api",
+          "text": "desk",
+          "x": 412.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:api/src",
+          "text": "src",
+          "x": 518.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M554.4 64C554.4 95 129.6 95 129.6 126L129.6 142L129.6 148",
+      "boxes": [
+        {
+          "part": "php-file:api/src/Kernel.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:api/src/Controller",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:api/src/Entity",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:api/src/Message",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:api/src/MessageHandler",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:api/src/Repository",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 546,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:api/src/Controller",
+      "width": 575,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 66.4,
+        "y": 134,
+        "width": 442,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 80.4,
+        "y": 148,
+        "width": 308,
+        "height": 28,
+        "text": "Symfony controllers Controller · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-symfony-desk",
+          "x": 30,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "php-app:api",
+          "text": "desk",
+          "x": 212.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:api/src",
+          "text": "src",
+          "x": 318.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:api/src/Controller",
+          "text": "Controller",
+          "x": 424.8,
+          "y": 30,
+          "width": 120,
+          "height": 34
+        }
+      ],
+      "contains": "M484.8 64C484.8 95 234.4 95 234.4 126L234.4 142L234.4 148",
+      "boxes": [
+        {
+          "part": "php-file:api/src/Controller/TicketController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 185.4,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:api/src/Entity",
+      "width": 582,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 272,
+        "height": 28,
+        "text": "Doctrine entities Entity · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-symfony-desk",
+          "x": 49.2,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "php-app:api",
+          "text": "desk",
+          "x": 232,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:api/src",
+          "text": "src",
+          "x": 338,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:api/src/Entity",
+          "text": "Entity",
+          "x": 444,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M488.4 64C488.4 95 180 95 180 126L180 142L180 148",
+      "boxes": [
+        {
+          "part": "php-file:api/src/Entity/Agent.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-file:api/src/Entity/Ticket.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:api/src/Message",
+      "width": 552,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 65.5,
+        "y": 134,
+        "width": 420.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 79.5,
+        "y": 148,
+        "width": 286.4,
+        "height": 28,
+        "text": "Messenger messages Message · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-symfony-desk",
+          "x": 30,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "php-app:api",
+          "text": "desk",
+          "x": 212.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:api/src",
+          "text": "src",
+          "x": 318.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:api/src/Message",
+          "text": "Message",
+          "x": 424.8,
+          "y": 30,
+          "width": 96.6,
+          "height": 34
+        }
+      ],
+      "contains": "M473.1 64C473.1 95 222.7 95 222.7 126L222.7 142L222.7 148",
+      "boxes": [
+        {
+          "part": "php-file:api/src/Message/CloseTicket.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 173.7,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:api/src/MessageHandler",
+      "width": 606,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 82,
+        "y": 134,
+        "width": 442,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 96,
+        "y": 148,
+        "width": 308,
+        "height": 28,
+        "text": "message handlers MessageHandler · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-symfony-desk",
+          "x": 30,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "php-app:api",
+          "text": "desk",
+          "x": 212.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:api/src",
+          "text": "src",
+          "x": 318.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:api/src/MessageHandler",
+          "text": "MessageHandler",
+          "x": 424.8,
+          "y": 30,
+          "width": 151.2,
+          "height": 34
+        }
+      ],
+      "contains": "M500.4 64C500.4 95 250 95 250 126L250 142L250 148",
+      "boxes": [
+        {
+          "part": "php-file:api/src/MessageHandler/CloseTicketHandler.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 201,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:api/src/Repository",
+      "width": 575,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 66.4,
+        "y": 134,
+        "width": 442,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 80.4,
+        "y": 148,
+        "width": 308,
+        "height": 28,
+        "text": "Doctrine repositories Repository · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-symfony-desk",
+          "x": 30,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "php-app:api",
+          "text": "desk",
+          "x": 212.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:api/src",
+          "text": "src",
+          "x": 318.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:api/src/Repository",
+          "text": "Repository",
+          "x": 424.8,
+          "y": 30,
+          "width": 120,
+          "height": 34
+        }
+      ],
+      "contains": "M484.8 64C484.8 95 234.4 95 234.4 126L234.4 142L234.4 148",
+      "boxes": [
+        {
+          "part": "php-file:api/src/Repository/TicketRepository.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 185.4,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    }
+  ],
+  "compared": null
+}

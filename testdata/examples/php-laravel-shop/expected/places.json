@@ -1,0 +1,1310 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 582,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 207.2,
+        "height": 28,
+        "text": "php-laravel-shop · 2 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-shop",
+          "x": 216.6,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        }
+      ],
+      "contains": "M291 64C291 95 147.6 95 147.6 126L147.6 142L147.6 148",
+      "boxes": [
+        {
+          "part": "js-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-app:.",
+      "width": 416,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 355.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 221.6,
+        "height": 28,
+        "text": "Node.js program . · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-shop",
+          "x": 80.4,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": ".",
+          "x": 263.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M299.2 64C299.2 95 154.8 95 154.8 126L154.8 142L154.8 148",
+      "boxes": [
+        {
+          "part": "js-folder:resources",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 105.8,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-folder:resources",
+      "width": 461,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 56.3,
+        "y": 134,
+        "width": 348.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 70.3,
+        "y": 148,
+        "width": 214.4,
+        "height": 28,
+        "text": "folder resources · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-shop",
+          "x": 30,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": ".",
+          "x": 212.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:resources",
+          "text": "resources",
+          "x": 318.8,
+          "y": 30,
+          "width": 112.2,
+          "height": 34
+        }
+      ],
+      "contains": "M374.9 64C374.9 95 177.5 95 177.5 126L177.5 142L177.5 148",
+      "boxes": [
+        {
+          "part": "js-folder:resources/js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 128.5,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-folder:resources/js",
+      "width": 549,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 125.5,
+        "y": 134,
+        "width": 298,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 139.5,
+        "y": 148,
+        "width": 164,
+        "height": 28,
+        "text": "folder js · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-shop",
+          "x": 30,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": ".",
+          "x": 212.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:resources",
+          "text": "resources",
+          "x": 318.8,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "js-folder:resources/js",
+          "text": "js",
+          "x": 447,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M483 64C483 95 221.5 95 221.5 126L221.5 142L221.5 148",
+      "boxes": [
+        {
+          "part": "js-file:resources/js/app.js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 172.5,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:resources/js/cart.js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 172.5,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:resources/js/app.js",
+          "to": "js-file:resources/js/cart.js",
+          "removed": false,
+          "path": "M274.5 298L274.5 345",
+          "arrow": {
+            "x": 274.5,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-app:.",
+      "width": 582,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 214.4,
+        "height": 28,
+        "text": "Laravel app shop · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-shop",
+          "x": 163,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "shop",
+          "x": 345.8,
+          "y": 30,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M382.4 64C382.4 95 151.2 95 151.2 126L151.2 142L151.2 148",
+      "boxes": [
+        {
+          "part": "php-folder:app",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "static-folder:public",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:app",
+      "width": 1058,
+      "height": 628,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 998,
+        "height": 492,
+        "heightNow": 492
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 178.4,
+        "height": 28,
+        "text": "folder app · 10 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-shop",
+          "x": 348.6,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "shop",
+          "x": 531.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app",
+          "text": "app",
+          "x": 637.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M673.4 64C673.4 95 133.2 95 133.2 126L133.2 142L133.2 148",
+      "boxes": [
+        {
+          "part": "php-file:app/helpers.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:app/Contracts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:app/Events",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:app/Http",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 784,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:app/Jobs",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:app/Listeners",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:app/Models",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 546,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:app/Observers",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 784,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:app/Providers",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 308,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:app/Services",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 546,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:app/Contracts",
+      "width": 567,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 109.3,
+        "y": 134,
+        "width": 348.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 123.3,
+        "y": 148,
+        "width": 214.4,
+        "height": 28,
+        "text": "folder Contracts · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-shop",
+          "x": 30,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "shop",
+          "x": 212.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app",
+          "text": "app",
+          "x": 318.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app/Contracts",
+          "text": "Contracts",
+          "x": 424.8,
+          "y": 30,
+          "width": 112.2,
+          "height": 34
+        }
+      ],
+      "contains": "M480.9 64C480.9 95 230.5 95 230.5 126L230.5 142L230.5 148",
+      "boxes": [
+        {
+          "part": "php-file:app/Contracts/Gateway.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 181.5,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:app/Events",
+      "width": 544,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 104.8,
+        "y": 134,
+        "width": 334,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 118.8,
+        "y": 148,
+        "width": 200,
+        "height": 28,
+        "text": "Laravel events · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-shop",
+          "x": 30,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "shop",
+          "x": 212.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app",
+          "text": "app",
+          "x": 318.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app/Events",
+          "text": "Events",
+          "x": 424.8,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M469.2 64C469.2 95 218.8 95 218.8 126L218.8 142L218.8 148",
+      "boxes": [
+        {
+          "part": "php-file:app/Events/OrderPaid.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 169.8,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:app/Http",
+      "width": 528,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 107.8,
+        "y": 134,
+        "width": 312.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 121.8,
+        "y": 148,
+        "width": 178.4,
+        "height": 28,
+        "text": "folder Http · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-shop",
+          "x": 30,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "shop",
+          "x": 212.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app",
+          "text": "app",
+          "x": 318.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app/Http",
+          "text": "Http",
+          "x": 424.8,
+          "y": 30,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M461.4 64C461.4 95 211 95 211 126L211 142L211 148",
+      "boxes": [
+        {
+          "part": "php-folder:app/Http/Controllers",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 162,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:app/Http/Controllers",
+      "width": 689,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 83.3,
+        "y": 134,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 97.3,
+        "y": 148,
+        "width": 236,
+        "height": 28,
+        "text": "Laravel controllers · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-shop",
+          "x": 30,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "shop",
+          "x": 212.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app",
+          "text": "app",
+          "x": 318.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app/Http",
+          "text": "Http",
+          "x": 424.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app/Http/Controllers",
+          "text": "Controllers",
+          "x": 530.8,
+          "y": 30,
+          "width": 127.8,
+          "height": 34
+        }
+      ],
+      "contains": "M594.7 64C594.7 95 215.3 95 215.3 126L215.3 142L215.3 148",
+      "boxes": [
+        {
+          "part": "php-file:app/Http/Controllers/Controller.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 123.3,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-file:app/Http/Controllers/OrderController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 361.3,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:app/Jobs",
+      "width": 528,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 107.8,
+        "y": 134,
+        "width": 312.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 121.8,
+        "y": 148,
+        "width": 178.4,
+        "height": 28,
+        "text": "queued jobs · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-shop",
+          "x": 30,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "shop",
+          "x": 212.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app",
+          "text": "app",
+          "x": 318.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app/Jobs",
+          "text": "Jobs",
+          "x": 424.8,
+          "y": 30,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M461.4 64C461.4 95 211 95 211 126L211 142L211 148",
+      "boxes": [
+        {
+          "part": "php-file:app/Jobs/StoreReceipt.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 162,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:app/Listeners",
+      "width": 567,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 112.9,
+        "y": 134,
+        "width": 341.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 126.9,
+        "y": 148,
+        "width": 207.2,
+        "height": 28,
+        "text": "event listeners · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-shop",
+          "x": 30,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "shop",
+          "x": 212.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app",
+          "text": "app",
+          "x": 318.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app/Listeners",
+          "text": "Listeners",
+          "x": 424.8,
+          "y": 30,
+          "width": 112.2,
+          "height": 34
+        }
+      ],
+      "contains": "M480.9 64C480.9 95 230.5 95 230.5 126L230.5 142L230.5 148",
+      "boxes": [
+        {
+          "part": "php-file:app/Listeners/SendReceipt.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 181.5,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:app/Models",
+      "width": 582,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 207.2,
+        "height": 28,
+        "text": "Eloquent models · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-shop",
+          "x": 49.2,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "shop",
+          "x": 232,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app",
+          "text": "app",
+          "x": 338,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app/Models",
+          "text": "Models",
+          "x": 444,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M488.4 64C488.4 95 147.6 95 147.6 126L147.6 142L147.6 148",
+      "boxes": [
+        {
+          "part": "php-file:app/Models/Customer.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-file:app/Models/Order.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:app/Observers",
+      "width": 567,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 109.3,
+        "y": 134,
+        "width": 348.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 123.3,
+        "y": 148,
+        "width": 214.4,
+        "height": 28,
+        "text": "folder Observers · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-shop",
+          "x": 30,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "shop",
+          "x": 212.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app",
+          "text": "app",
+          "x": 318.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app/Observers",
+          "text": "Observers",
+          "x": 424.8,
+          "y": 30,
+          "width": 112.2,
+          "height": 34
+        }
+      ],
+      "contains": "M480.9 64C480.9 95 230.5 95 230.5 126L230.5 142L230.5 148",
+      "boxes": [
+        {
+          "part": "php-file:app/Observers/OrderObserver.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 181.5,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:app/Providers",
+      "width": 567,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 105.7,
+        "y": 134,
+        "width": 355.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 119.7,
+        "y": 148,
+        "width": 221.6,
+        "height": 28,
+        "text": "service providers · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-shop",
+          "x": 30,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "shop",
+          "x": 212.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app",
+          "text": "app",
+          "x": 318.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app/Providers",
+          "text": "Providers",
+          "x": 424.8,
+          "y": 30,
+          "width": 112.2,
+          "height": 34
+        }
+      ],
+      "contains": "M480.9 64C480.9 95 230.5 95 230.5 126L230.5 142L230.5 148",
+      "boxes": [
+        {
+          "part": "php-file:app/Providers/AppServiceProvider.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 181.5,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:app/Services",
+      "width": 560,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 109,
+        "y": 134,
+        "width": 341.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 123,
+        "y": 148,
+        "width": 207.2,
+        "height": 28,
+        "text": "folder Services · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-shop",
+          "x": 30,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "shop",
+          "x": 212.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app",
+          "text": "app",
+          "x": 318.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app/Services",
+          "text": "Services",
+          "x": 424.8,
+          "y": 30,
+          "width": 104.4,
+          "height": 34
+        }
+      ],
+      "contains": "M477 64C477 95 226.6 95 226.6 126L226.6 142L226.6 148",
+      "boxes": [
+        {
+          "part": "php-folder:app/Services/Billing",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 177.6,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-folder:app/Services/Billing",
+      "width": 820,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 200,
+        "height": 28,
+        "text": "folder Billing · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-shop",
+          "x": 104.1,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "shop",
+          "x": 286.9,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app",
+          "text": "app",
+          "x": 392.9,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app/Services",
+          "text": "Services",
+          "x": 498.9,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app/Services/Billing",
+          "text": "Billing",
+          "x": 619.3,
+          "y": 30,
+          "width": 96.6,
+          "height": 34
+        }
+      ],
+      "contains": "M667.6 64C667.6 95 144 95 144 126L144 142L144 148",
+      "boxes": [
+        {
+          "part": "php-file:app/Services/Billing/Receipt.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-file:app/Services/Billing/RefundOrder.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-file:app/Services/Billing/StripeGateway.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    }
+  ],
+  "compared": null
+}

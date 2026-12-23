@@ -1,0 +1,237 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "php-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-app:.",
+    "selected": [
+      {
+        "part": "php-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:plugins",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "static-folder:webroot",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:plugins",
+    "selected": [
+      {
+        "part": "php-folder:plugins",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:plugins/Fines",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:plugins/Fines",
+    "selected": [
+      {
+        "part": "php-folder:plugins/Fines",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:plugins/Fines/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:plugins/Fines/src",
+    "selected": [
+      {
+        "part": "php-folder:plugins/Fines/src",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:plugins/Fines/src/Controller",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:plugins/Fines/src/Model",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:plugins/Fines/src/Controller",
+    "selected": [
+      {
+        "part": "php-file:plugins/Fines/src/Controller/FinesController.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:plugins/Fines/src/Controller",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:plugins/Fines/src/Model",
+    "selected": [
+      {
+        "part": "php-folder:plugins/Fines/src/Model",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:plugins/Fines/src/Model/Table",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:plugins/Fines/src/Model/Table",
+    "selected": [
+      {
+        "part": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:plugins/Fines/src/Model/Table",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src",
+    "selected": [
+      {
+        "part": "php-file:src/Application.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src/Controller",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src/Model",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src/Controller",
+    "selected": [
+      {
+        "part": "php-file:src/Controller/AppController.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:src/Controller/BooksController.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src/Controller",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src/Model",
+    "selected": [
+      {
+        "part": "php-folder:src/Model",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src/Model/Entity",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src/Model/Table",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src/Model/Entity",
+    "selected": [
+      {
+        "part": "php-file:src/Model/Entity/Book.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src/Model/Entity",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src/Model/Table",
+    "selected": [
+      {
+        "part": "php-file:src/Model/Table/AuthorsTable.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:src/Model/Table/BooksTable.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:src/Model/Table/LoansTable.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src/Model/Table",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

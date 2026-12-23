@@ -30,6 +30,10 @@ None.
 
 - [module `ikarita-reader-php::child`](child.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/child.rs:7`](../../../../crates/reader-php/src/child.rs#L7)
 - [module `ikarita-reader-php::comments`](comments.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/comments.rs:3`](../../../../crates/reader-php/src/comments.rs#L3)
+- [module `ikarita-reader-php::describe`](describe.md) · approximate · `use` line · [`crates/reader-php/src/describe.rs:4`](../../../../crates/reader-php/src/describe.rs#L4)
+- [module `ikarita-reader-php::require`](require.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/require.rs:2`](../../../../crates/reader-php/src/require.rs#L2)
+
+Indirect: 8 more parts, through the parts above.
 
 ## Neighbours
 
@@ -37,9 +41,13 @@ None.
 flowchart TB
   crate__ikarita_reader_php__child["module child"]
   crate__ikarita_reader_php__comments["module comments"]
+  crate__ikarita_reader_php__describe["module describe"]
   crate__ikarita_reader_php__parse["module parse"]:::this
+  crate__ikarita_reader_php__require["module require"]
   crate__ikarita_reader_php__child -.-> crate__ikarita_reader_php__parse
   crate__ikarita_reader_php__comments -.-> crate__ikarita_reader_php__parse
+  crate__ikarita_reader_php__describe -.-> crate__ikarita_reader_php__parse
+  crate__ikarita_reader_php__require -.-> crate__ikarita_reader_php__parse
   classDef this stroke-width:3px
 ```
 

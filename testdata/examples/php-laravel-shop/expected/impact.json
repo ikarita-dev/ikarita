@@ -1,0 +1,354 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:.",
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:resources",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:resources",
+    "selected": [
+      {
+        "part": "js-folder:resources",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:resources/js",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:resources/js",
+    "selected": [
+      {
+        "part": "js-file:resources/js/app.js",
+        "boxes": [
+          {
+            "part": "js-file:resources/js/cart.js",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:resources/js/app.js",
+            "to": "js-file:resources/js/cart.js",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:resources/js/cart.js",
+        "boxes": [
+          {
+            "part": "js-file:resources/js/app.js",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:resources/js/app.js",
+            "to": "js-file:resources/js/cart.js",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:resources/js",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-app:.",
+    "selected": [
+      {
+        "part": "php-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:app",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "static-folder:public",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app",
+    "selected": [
+      {
+        "part": "php-file:app/helpers.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:app",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:app/Contracts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:app/Events",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:app/Http",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:app/Jobs",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:app/Listeners",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:app/Models",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:app/Observers",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:app/Providers",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:app/Services",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Contracts",
+    "selected": [
+      {
+        "part": "php-file:app/Contracts/Gateway.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:app/Contracts",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Events",
+    "selected": [
+      {
+        "part": "php-file:app/Events/OrderPaid.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:app/Events",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Http",
+    "selected": [
+      {
+        "part": "php-folder:app/Http",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:app/Http/Controllers",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Http/Controllers",
+    "selected": [
+      {
+        "part": "php-file:app/Http/Controllers/Controller.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:app/Http/Controllers/OrderController.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:app/Http/Controllers",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Jobs",
+    "selected": [
+      {
+        "part": "php-file:app/Jobs/StoreReceipt.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:app/Jobs",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Listeners",
+    "selected": [
+      {
+        "part": "php-file:app/Listeners/SendReceipt.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:app/Listeners",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Models",
+    "selected": [
+      {
+        "part": "php-file:app/Models/Customer.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:app/Models/Order.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:app/Models",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Observers",
+    "selected": [
+      {
+        "part": "php-file:app/Observers/OrderObserver.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:app/Observers",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Providers",
+    "selected": [
+      {
+        "part": "php-file:app/Providers/AppServiceProvider.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:app/Providers",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Services",
+    "selected": [
+      {
+        "part": "php-folder:app/Services",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:app/Services/Billing",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Services/Billing",
+    "selected": [
+      {
+        "part": "php-file:app/Services/Billing/Receipt.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:app/Services/Billing/RefundOrder.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:app/Services/Billing/StripeGateway.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:app/Services/Billing",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

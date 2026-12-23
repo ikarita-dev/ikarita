@@ -1,0 +1,46 @@
+---
+type: Part
+title: "module ikarita-reader-php::parts"
+description: "Makes the parts of the map from the PHP Apps: each App, its folders, its files and its static folder."
+x-ikarita-format: "1"
+---
+
+[Map](../../README.md) › [crate `ikarita-reader-php`](../ikarita-reader-php.md) › module `ikarita-reader-php::parts`
+
+# module `ikarita-reader-php::parts`
+
+- Kind: module
+- Code: [`crates/reader-php/src/parts.rs`](../../../../crates/reader-php/src/parts.rs)
+
+## What it does
+
+> Makes the parts of the map from the PHP Apps: each App, its folders, its files and its static folder.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit f1bf27a.
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parts.rs:4`](../../../../crates/reader-php/src/parts.rs#L4)
+- [module `ikarita-reader-php::apps`](apps.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parts.rs:8`](../../../../crates/reader-php/src/parts.rs#L8)
+- [module `ikarita-reader-php::child`](child.md) · approximate · `use` line · [`crates/reader-php/src/parts.rs:9`](../../../../crates/reader-php/src/parts.rs#L9)
+- [module `ikarita-reader-php::describe`](describe.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parts.rs:10`](../../../../crates/reader-php/src/parts.rs#L10)
+- [module `ikarita-reader-php::frameworks`](frameworks.md) · approximate · `use` line · [`crates/reader-php/src/parts.rs:11`](../../../../crates/reader-php/src/parts.rs#L11)
+- [module `ikarita-reader-php::keep`](keep.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parts.rs:12`](../../../../crates/reader-php/src/parts.rs#L12)
+- [module `ikarita-reader-php::kinds`](kinds.md) · approximate · `use` line · [`crates/reader-php/src/parts.rs:13`](../../../../crates/reader-php/src/parts.rs#L13)
+- [module `ikarita-reader-php::paths`](paths.md) · approximate · `use` line · [`crates/reader-php/src/parts.rs:14`](../../../../crates/reader-php/src/parts.rs#L14)
+- [module `ikarita-reader-php::run`](run.md) · approximate · `use` line · [`crates/reader-php/src/parts.rs:15`](../../../../crates/reader-php/src/parts.rs#L15)
+- [module `ikarita-reader-php::word`](word.md) · approximate · `use` line · [`crates/reader-php/src/parts.rs:16`](../../../../crates/reader-php/src/parts.rs#L16)
+
+Indirect: 5 more parts, through the parts above.
+
+## Used by
+
+- [module `ikarita-reader-php::facts`](facts.md) · approximate · `use` line · [`crates/reader-php/src/facts.rs:8`](../../../../crates/reader-php/src/facts.rs#L8)
+
+## Neighbours
+
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

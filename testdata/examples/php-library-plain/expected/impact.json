@@ -1,0 +1,97 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "php-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-app:.",
+    "selected": [
+      {
+        "part": "php-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:bin",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:bin",
+    "selected": [
+      {
+        "part": "php-file:bin/invoices",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:bin",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src",
+    "selected": [
+      {
+        "part": "php-file:src/Invoice.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:src/Line.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:src/Money.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:src/Writer.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src/Writer",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src/Writer",
+    "selected": [
+      {
+        "part": "php-file:src/Writer/TextWriter.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src/Writer",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

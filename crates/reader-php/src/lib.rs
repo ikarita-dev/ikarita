@@ -1,21 +1,37 @@
 #![forbid(unsafe_code)]
-// The Apps use the parse from the next slice.
-#![allow(dead_code, unused_imports)]
+// The lines between the files use the rest from the next slice.
+#![allow(dead_code)]
 
+mod apps;
 mod child;
 mod comments;
+mod composer;
+mod describe;
+mod entries;
+mod facts;
+mod frameworks;
+mod keep;
 mod kinds;
 mod parse;
+mod parts;
 mod paths;
+mod require;
+mod run;
 mod stack;
 #[cfg(test)]
 mod token_tests;
+mod word;
 
+pub use entries::not_looked_for_texts;
 pub use kinds::{PHP_APP, PHP_FILE, PHP_FOLDER};
 
 use ikarita_model::{
     CommandRunner, Facts, ParseServer, PartKind, Reader, ReaderError, ReaderId, Tree,
+    on_large_stack,
 };
+
+use crate::child::PhpFiles;
+use crate::stack::STACK;
 
 /// The PHP reader (31a). Its identifier is `php`.
 #[derive(Clone, Copy, Debug, Default)]
@@ -30,8 +46,11 @@ impl Reader for PhpReader {
         kinds::KINDS
     }
 
-    fn recognises(&self, _files: &[String]) -> bool {
-        false
+    fn recognises(&self, files: &[String]) -> bool {
+        files.iter().any(|path| {
+            !paths::is_skipped(path)
+                && (paths::is_php(path) || paths::file_name(path) == "composer.json")
+        })
     }
 
     fn parse_server(&self) -> Option<Box<dyn ParseServer>> {
@@ -47,7 +66,13 @@ impl Reader for PhpReader {
             .then(|| comments::comments(text))?
     }
 
-    fn read(&self, _tree: &Tree, _run: &dyn CommandRunner) -> Result<Facts, ReaderError> {
-        Ok(Facts::default())
+    fn read(&self, tree: &Tree, run: &dyn CommandRunner) -> Result<Facts, ReaderError> {
+        let root = tree.root.clone();
+        let channel = run.parse_channel(ReaderId::Php);
+        on_large_stack("php-reader", STACK, move || {
+            let mut files = PhpFiles::new(root, channel);
+            let found = run::run(&tree.files, &mut files)?;
+            facts::facts(&tree.files, &found, &files)
+        })?
     }
 }
