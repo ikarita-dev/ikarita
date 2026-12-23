@@ -73,8 +73,8 @@ The full baseline `cargo xtask ci` passed. The test harnesses reported
 
 | Item of 1f | State | Branch and next step |
 | --- | --- | --- |
-| F1 | Running | `fix/fleet-size-check`. Show the two limits in the Rust test. |
-| F2 | Running | `fix/browser-service-ports`. Test the [service start](2026-12-notes/1e-browser-start.md) in `012d2e5a`. |
+| F1 | Running | `fix/fleet-size-check`. Test `27f934d0` accepts both one-byte overruns on the base. Check the repair. |
+| F2 | Running | `fix/browser-service-ports`. [Start failure](2026-12-notes/1e-browser-start.md) in `012d2e5a`. Test `049f5c95` shows three port selections and one log. Check the repair. |
 | F3 | Running | `perf/reuse-map-lines`. Test the repeated drawing of equal lines. |
 | Report | Not started | Link the repairs, measurements, risks and limits. |
 
