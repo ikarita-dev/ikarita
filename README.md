@@ -56,8 +56,7 @@ small releases for PHP.
 - the schedules, the services that the code reaches by an address, and the
   content folders: the release after it;
 - the class that a service container, a facade or a hook gives. So a
-  WordPress site or plugin gets boxes for its files, but no line for its
-  hooks.
+  WordPress site gets boxes for its files, but no line for its hooks.
 
 "Known limits" has the complete list.
 
@@ -70,7 +69,8 @@ time:
   `ikarita map`, or commit, one time. Commit `docs/ikarita/`, `AGENTS.md`
   and the CI job file together.
 - **With no PHP code and no Rails app that builds with Vite,** most
-  repositories change only their version.
+  repositories change only their version. The page of a database whose
+  engine a file sets now says `engine set in <file>`.
 - **With PHP code,** the map gets a page for each app, folder and file of
   PHP. Before, the first page only said `PHP: 23 files` under "Languages
   that the map cannot read". The JavaScript of the app had a box of its own;

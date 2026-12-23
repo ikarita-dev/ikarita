@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T02:09:10+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T02:34:37+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -467,7 +467,7 @@ succeeded:
    no person can send a share that the service cannot show (D84).
 8. **Publish the crates.** `cargo publish --locked` for each crate of the
    tool, in the order of their dependencies: `ikarita-model`,
-   `ikarita-jsonc`, the four readers, `ikarita-core`, `ikarita-exec`,
+   `ikarita-jsonc`, the six readers, `ikarita-core`, `ikarita-exec`,
    `ikarita-git`, `ikarita-view`, `ikarita-share`, `ikarita`. A crate that
    crates.io does not have yet needs "A new crate" (below) first: before
    the first publish, the job checks that the sparse index has a file for
@@ -518,8 +518,10 @@ environment `release`) and adds the other owners of the crates, as for
 `ikarita-reader-js`.
 
 **The release of the PHP reader** (31a, `0.1.0-alpha.20`) is such a
-release too: the list is `ikarita-model ikarita-reader-php`, with the same
-steps for `ikarita-reader-php`.
+release too: the list is `ikarita-model ikarita-jsonc ikarita-reader-php`,
+because the reader needs the two other crates at the same version (its
+`composer.json` is JSON). The token of step 1 is for these three crates.
+The steps for `ikarita-reader-php` are the same.
 
 **The target folder.** On a computer, `cargo publish` (also with
 `--dry-run`) puts the build of the package in `target/debug/ikarita`.
