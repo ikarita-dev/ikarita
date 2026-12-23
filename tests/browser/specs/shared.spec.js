@@ -191,13 +191,13 @@ test('the HTML of a snapshot is drawn as text', async ({ page }) => {
 });
 
 // The view of a version never changes, so a share of an older version still
-// opens after the format of the map data went from 1 to 2, to 3, to 4 and
-// to 5 (D84, D214, D291, D316, D412). From 0.1.0-alpha.6 the first box can be a
-// folder. A share of 0.1.0-alpha.8 or 0.1.0-alpha.9 holds a snapshot 6,
+// opens after the format of the map data went from 1 to 2, to 3, to 4, to 5
+// and to 6 (D84, D214, D291, D316, D412, D543). From 0.1.0-alpha.6 the first
+// box can be a folder. A share of 0.1.0-alpha.8 or 0.1.0-alpha.9 holds a snapshot 6,
 // and a share of 0.1.0-alpha.10, 0.1.0-alpha.11 or 0.1.0-alpha.12 a
 // snapshot 7 with map data of format 4 (D360, D368); a share of
-// 0.1.0-alpha.13, 0.1.0-alpha.14, 0.1.0-alpha.15 or 0.1.0-alpha.16 holds
-// a snapshot 7 with map data of format 5 (D412), as this version writes.
+// 0.1.0-alpha.13 to 0.1.0-alpha.17 holds a snapshot 7 with map data of
+// format 5 (D412). This version writes a snapshot 8 with format 6 (D543).
 // Each share still opens with the view of its own version: the legend of
 // 0.1.0-alpha.8 and older has no line `Version:`, and from 0.1.0-alpha.9
 // the line names the version of the share (D345).
