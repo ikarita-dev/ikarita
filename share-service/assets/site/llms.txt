@@ -1,16 +1,16 @@
 # ikarita
 
-> ikarita is a CLI tool. It reads the Rust, Go, TypeScript, JavaScript and
-> Ruby code of one git repository and draws a map of its parts. The map
+> ikarita is a CLI tool. It reads the Rust, Go, TypeScript, JavaScript,
+> Ruby and PHP code of one git repository and draws a map of its parts. The map
 > answers four questions: What is the architecture now? What does each part
-> do? What changed? What does each part impact? Version 0.1.0-alpha.19, for
+> do? What changed? What does each part impact? Version 0.1.0-alpha.20, for
 > macOS and Linux. Windows is not supported yet.
 
 ## Install
 
     curl -fsSL https://ikarita.dev/install.sh | sh
 
-- The script installs ikarita 0.1.0-alpha.19 in ~/.local/bin after it checks
+- The script installs ikarita 0.1.0-alpha.20 in ~/.local/bin after it checks
   the SHA-256 of the download. Then it runs `ikarita skill`, which installs
   the skill for coding agents. It needs no Rust.
 - IKARITA_VERSION=<version> installs another version.
@@ -18,8 +18,8 @@
   IKARITA_NO_SKILL=1 does not install the skill.
 - When the folder is not in PATH, the script prints the line to add. Until
   a new shell reads it, run ~/.local/bin/ikarita.
-- With Rust: `cargo binstall ikarita@0.1.0-alpha.19` (no build), or
-  `cargo install ikarita --locked --version 0.1.0-alpha.19` (it needs Rust
+- With Rust: `cargo binstall ikarita@0.1.0-alpha.20` (no build), or
+  `cargo install ikarita --locked --version 0.1.0-alpha.20` (it needs Rust
   1.89 or later and a C compiler).
 
 ## What the map shows
@@ -29,7 +29,10 @@
 - For TypeScript, JavaScript and Ruby: each content folder that the code
   reads, with the pages that show it (`shown at`), and the static folder
   of a website. One box for each folder.
-- Not covered yet: content and static folders of Go, Rust and PHP, and the
+- For PHP: the apps of Laravel, Symfony and CakePHP, Composer packages and
+  plain PHP, with their classes, services and static folder. Not yet: the
+  routes, views, commands, schedules and content folders of PHP.
+- Not covered yet: content and static folders of Go and Rust, and the
   source folder of a Wrangler file.
 
 ## The commands for an agent
