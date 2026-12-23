@@ -95,4 +95,7 @@ position text for 6,290 pictures on the examples and 280 pictures on
 the apps. A separate check with motion showed why a fixed wait can
 give a picture during a fade. Check the times in separate groups.
 
-No stop for a usage limit.
+The first full local browser process of F2 stopped with signal 15
+after 116 reported passes. It gave no test failure and no final result.
+The test service stopped during cleanup. A new full browser run uses
+the same commit and options. No stop for a usage limit.
