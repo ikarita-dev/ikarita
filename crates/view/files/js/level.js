@@ -10,7 +10,7 @@ function directOf(line, relations) {
   return line && line.direct !== null ? relations[line.direct] : null;
 }
 
-function lineGroup(place, line, parts, relations) {
+function lineGroup(place, line, parts, relations, old) {
   const from = parts.get(place.from);
   const to = parts.get(place.to);
   const exact = line ? line.exact : true;
@@ -22,15 +22,32 @@ function lineGroup(place, line, parts, relations) {
     const how = line ? foundWords(line, directOf(line, relations)).split('`').join('') : '';
     if (how) title += `, ${how}`;
   }
+  const cls = exact ? 'line' : 'line approximate';
+  const arrow = arrowHead(place.arrow);
+  // On the same level, keep a line if its drawing stays the same. Clear
+  // the old look and any attributes of a motion that the reader stopped.
+  if (old && old.d === place.path && old.head === arrow) {
+    const group = old.group;
+    const [label, hit, path, head, sign] = group.children;
+    if (group.isConnected && group.dataset.from === place.from && group.dataset.to === place.to
+      && label.textContent === title && hit.getAttribute('d') === place.path) {
+      if (group.getAttribute('class') !== cls) group.setAttribute('class', cls);
+      if (sign) sign.remove();
+      path.removeAttribute('style');
+      head.removeAttribute('style');
+      head.removeAttribute('transform');
+      return group;
+    }
+  }
   return svgElement('g', {
-    class: exact ? 'line' : 'line approximate',
+    class: cls,
     'data-from': place.from,
     'data-to': place.to,
   }, [
     svgElement('title', {}, title),
     svgElement('path', { class: 'hit', d: place.path }),
     svgElement('path', { class: 'path', d: place.path }),
-    svgElement('path', { class: 'head', d: arrowHead(place.arrow) }),
+    svgElement('path', { class: 'head', d: arrow }),
   ]);
 }
 
@@ -142,7 +159,7 @@ function pathGroup(places, all, open, go, texts) {
 
 // Only the change view shows a box with `changeOnly` and a line with
 // `removed` (12b).
-function drawLevel(svg, view, entering) {
+function drawLevel(svg, view, entering, oldLines) {
   const { level, parts, levels, relations } = view;
   const { data } = level;
   const all = view.view === 'change';
@@ -151,7 +168,8 @@ function drawLevel(svg, view, entering) {
   const lines = svgElement('g', { class: 'lines' });
   places.lines.forEach((place, at) => {
     if (place.removed && !all) return;
-    lines.appendChild(lineGroup(place, data.lines[at], parts, relations));
+    const old = oldLines?.get(lineKey(place.from, place.to));
+    lines.appendChild(lineGroup(place, data.lines[at], parts, relations, old));
   });
   const shown = places.boxes.filter((place) => all || !place.changeOnly);
   shown.sort((a, b) => a.y - b.y || a.x - b.x);

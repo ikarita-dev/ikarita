@@ -153,11 +153,11 @@ function startMap(data) {
   });
   const pathActions = { go: (name, keyboard) => (name === null ? levelOne() : openLevel(name, keyboard, true)), keep: () => select(null) };
 
-  function drawMap(entering) {
+  function drawMap(entering, oldLines) {
     const level = levelOf(state.open);
     const focused = document.activeElement && document.activeElement.closest ? document.activeElement.closest('.box') : null;
     const texts = level.places.path.map((item) => pathLabel(item, drawn, data.repository));
-    drawLevel(svg, { level, parts: drawn, levels, relations: data.now.relations, view: state.view, counts, texts, open: openLevel, go: pathActions.go }, entering);
+    drawLevel(svg, { level, parts: drawn, levels, relations: data.now.relations, view: state.view, counts, texts, open: openLevel, go: pathActions.go }, entering, oldLines);
     document.title = `{{NAME}} — ${texts.join(' › ')}`;
     // A part that the view does not show is not selected (12f).
     if (state.sel !== null && boxesOf(svg, state.sel).length === 0) state.sel = null;
@@ -200,7 +200,7 @@ function startMap(data) {
     const before = level || view ? motionBefore(svg) : null;
     Object.assign(state, next);
     if (level) clicked = how.clicked || null;
-    if (level || view) drawMap(level && !how.first);
+    if (level || view) drawMap(level && !how.first, level ? null : before.lines);
     showTabs(state.view);
     impact = state.view === 'impact' && state.sel !== null ? impactMarks(levelOf(state.open), state.sel) : null;
     if (state.view === 'impact') paintImpact(svg, impact);

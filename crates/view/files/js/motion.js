@@ -33,7 +33,9 @@ function motionBefore(svg) {
   for (const box of svg.querySelectorAll('.boxes > .box')) boxes.set(box.dataset.part, box.getAttribute('transform'));
   const lines = new Map();
   for (const line of svg.querySelectorAll('.lines > .line')) {
-    lines.set(keyOf(line), { d: line.querySelector('.path').getAttribute('d'), head: line.querySelector('.head').getAttribute('d') });
+    lines.set(keyOf(line), {
+      group: line, d: line.querySelector('.path').getAttribute('d'), head: line.querySelector('.head').getAttribute('d'),
+    });
   }
   const frame = svg.querySelector('.frame');
   return { boxes, lines, frame: frame && frame.getAttribute('height'), view: svg.getAttribute('viewBox') };
