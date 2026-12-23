@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the content of a part"
 description: "Specifies the entry points and pages, the descriptions and the first sentence, the relation \"uses\", what the map did not look for, and the files of a part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T17:31:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T00:56:25+09:00" }
 ---
 
 This file is the second of five files on the model of ikarita v0. It
@@ -189,7 +189,8 @@ v0 has one relation: A uses B (D45). It comes only from these facts:
 | `runs` | a job runs the handler or the route of its code, from `0.1.0-alpha.7` ([21c](/spec/21c-jobs.md)) | job → code part | yes |
 | `address` | an address of the code whose host is an own host, a host of the catalog or a web address, from `0.1.0-alpha.8` ([22a](/spec/22a-addresses.md)) | code part → code part, service or web address | no |
 | `calls` | a call of a website to a path that a part serves, from `0.1.0-alpha.8` ([22c](/spec/22c-website-api-pages.md)) | code part → code part | no |
-| `constant` | a constant name in Ruby code that names a class or module of another file, by the naming rule of Rails; its item of `found` has the name as the code writes it ([27c](/spec/27c-ruby-relations.md), D403) | Ruby file → Ruby file | no |
+| `constant` | a constant name in Ruby code that names a class or module of another file, by the naming rule of Rails; its item of `found` has the name as the code writes it ([27c](/spec/27c-ruby-relations.md), D403). Also a name that PHP code gives in place of a class name: a function (`function format_price`), a plain path (`require lib/db.php`) ([31c](/spec/31c-php-relations.md), D568, D569) | Ruby file → Ruby file, PHP file → PHP file | no |
+| `class-name` | a class name in PHP code; the name rules of PHP and the autoload map of Composer give its one file; its item of `found` has the full name ([31c](/spec/31c-php-relations.md), D565) | PHP file → PHP file | yes |
 | `reads-folder` | a call that reads a file or a folder by a fixed path; its item of `found` has the label of the folder as its name ([28a](/spec/28a-content-and-static-folders.md), D505) | code part → content folder or static folder | no |
 | `use-line` | a `use` line in Rust code | module or crate → module or crate | no |
 | `path` | a path in Rust code, outside a `use` line | module or crate → module or crate | no |

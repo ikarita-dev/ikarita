@@ -1,0 +1,557 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 582,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "content-astro · 3 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-astro",
+          "x": 228.3,
+          "y": 30,
+          "width": 125.4,
+          "height": 34
+        }
+      ],
+      "contains": "M291 64C291 95 136.8 95 136.8 126L136.8 142L136.8 148",
+      "boxes": [
+        {
+          "part": "js-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 189,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "content-folder:src/data",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "content-folder:src/notes",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-app:.",
+          "to": "content-folder:src/data",
+          "removed": false,
+          "path": "M252.2 298C252.2 321.5 172 321.5 172 345",
+          "arrow": {
+            "x": 172,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-app:.",
+          "to": "content-folder:src/notes",
+          "removed": false,
+          "path": "M329.8 298C329.8 321.5 410 321.5 410 345",
+          "arrow": {
+            "x": 410,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-app:.",
+      "width": 582,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 243.2,
+        "height": 28,
+        "text": "Astro website garden · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-astro",
+          "x": 166.9,
+          "y": 30,
+          "width": 125.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "garden",
+          "x": 326.3,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M370.7 64C370.7 95 165.6 95 165.6 126L165.6 142L165.6 148",
+      "boxes": [
+        {
+          "part": "js-folder:src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "static-folder:public",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "content-folder:src/data",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 97.7,
+          "y": 396,
+          "width": 172.4,
+          "height": 54
+        },
+        {
+          "part": "content-folder:src/notes",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 304.1,
+          "y": 396,
+          "width": 180.2,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-folder:src",
+          "to": "content-folder:src/data",
+          "removed": false,
+          "path": "M133.2 298L133.2 318L133.2 334C133.2 361.5 183.9 361.5 183.9 389",
+          "arrow": {
+            "x": 183.9,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-folder:src",
+          "to": "content-folder:src/notes",
+          "removed": false,
+          "path": "M210.8 298L210.8 318L210.8 334C210.8 361.5 394.2 361.5 394.2 389",
+          "arrow": {
+            "x": 394.2,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:src",
+      "width": 447,
+      "height": 630,
+      "rowCount": 5,
+      "frame": {
+        "x": 70.7,
+        "y": 134,
+        "width": 305.2,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 84.7,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-astro",
+          "x": 54.6,
+          "y": 30,
+          "width": 125.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "garden",
+          "x": 214,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src",
+          "text": "src",
+          "x": 320,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M356 64C356 95 170.3 95 170.3 126L170.3 142L170.3 148",
+      "boxes": [
+        {
+          "part": "js-folder:src/pages",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 121.3,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:src/content.config.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 121.3,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "content-folder:src/data",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 30,
+          "y": 546,
+          "width": 172.4,
+          "height": 54
+        },
+        {
+          "part": "content-folder:src/notes",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 236.4,
+          "y": 546,
+          "width": 180.2,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:src/content.config.ts",
+          "to": "content-folder:src/data",
+          "removed": false,
+          "path": "M223.3 448L223.3 468L223.3 484C223.3 511.5 116.2 511.5 116.2 539",
+          "arrow": {
+            "x": 116.2,
+            "y": 546,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-folder:src/pages",
+          "to": "content-folder:src/notes",
+          "removed": false,
+          "path": "M262.1 298C262.1 321 342.3 321 342.3 344L342.3 456L342.3 468L342.3 484C342.3 511.5 326.5 511.5 326.5 539",
+          "arrow": {
+            "x": 326.5,
+            "y": 546,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-folder:src/pages",
+          "to": "js-file:src/content.config.ts",
+          "removed": false,
+          "path": "M184.5 298C184.5 321.5 223.3 321.5 223.3 345",
+          "arrow": {
+            "x": 223.3,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:src/pages",
+      "width": 582,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "folder pages · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-astro",
+          "x": 64.8,
+          "y": 30,
+          "width": 125.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "garden",
+          "x": 224.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src",
+          "text": "src",
+          "x": 330.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src/pages",
+          "text": "pages",
+          "x": 436.2,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M476.7 64C476.7 95 136.8 95 136.8 126L136.8 142L136.8 148",
+      "boxes": [
+        {
+          "part": "js-file:src/pages/notes.astro",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:src/pages/blog",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "content-folder:src/notes",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 62.6,
+          "y": 396,
+          "width": 180.2,
+          "height": 54
+        },
+        {
+          "part": "js-file:src/content.config.ts",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 276.8,
+          "y": 396,
+          "width": 242.6,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:src/pages/notes.astro",
+          "to": "content-folder:src/notes",
+          "removed": false,
+          "path": "M172 298L172 318L172 334C172 361.5 152.7 361.5 152.7 389",
+          "arrow": {
+            "x": 152.7,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-folder:src/pages/blog",
+          "to": "js-file:src/content.config.ts",
+          "removed": false,
+          "path": "M410 298L410 318L410 334C410 361.5 398.1 361.5 398.1 389",
+          "arrow": {
+            "x": 398.1,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:src/pages/blog",
+      "width": 611,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 149.1,
+        "y": 134,
+        "width": 312.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 163.1,
+        "y": 148,
+        "width": 178.4,
+        "height": 28,
+        "text": "folder blog · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-astro",
+          "x": 30,
+          "y": 30,
+          "width": 125.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "garden",
+          "x": 189.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src",
+          "text": "src",
+          "x": 295.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src/pages",
+          "text": "pages",
+          "x": 401.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src/pages/blog",
+          "text": "blog",
+          "x": 507.4,
+          "y": 30,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M544 64C544 95 252.3 95 252.3 126L252.3 142L252.3 148",
+      "boxes": [
+        {
+          "part": "js-file:src/pages/blog/[slug].astro",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 203.3,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:src/content.config.ts",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 184,
+          "y": 396,
+          "width": 242.6,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:src/pages/blog/[slug].astro",
+          "to": "js-file:src/content.config.ts",
+          "removed": false,
+          "path": "M305.3 298L305.3 318L305.3 334L305.3 389",
+          "arrow": {
+            "x": 305.3,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T20:41:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T02:15:23+09:00" }
 ---
 
 ## Destination
@@ -115,7 +115,10 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
   release A of the content folders and the static folders (`28a`, `28b`,
   D500 to D512 and D541 to D546), for JavaScript, TypeScript and Ruby,
   with map data format 6 and snapshot 8: it is released, with no new
-  crate.
+  crate. `0.1.0-alpha.19` is the descriptions outside the code (`29a`,
+  `29b`, `29c`, D513 to D527, D547 to D549 and D590 to D596) and the new
+  prompt for an agent (D551), with map data format 7 and snapshot 9: it is
+  released, with no new crate.
 
 ## Decisions so far
 

@@ -45,6 +45,7 @@ fn each_list_has_the_machine_values_of_the_spec_in_its_order() {
             "address",
             "calls",
             "constant",
+            "class-name",
             "reads-folder"
         ]
     );
@@ -74,6 +75,7 @@ fn each_list_has_the_machine_values_of_the_spec_in_its_order() {
             "host",
             "package",
             "schema",
+            "default-of",
             "variable",
             "variable-by-name",
             "base-class",
@@ -86,7 +88,7 @@ fn each_list_has_the_machine_values_of_the_spec_in_its_order() {
     );
     assert_eq!(
         texts(ReaderId::ALL, ReaderId::as_str),
-        ["rust", "go", "wrangler", "js", "ruby"]
+        ["rust", "go", "wrangler", "js", "ruby", "php"]
     );
     assert_eq!(
         texts(LeftOutReason::ALL, LeftOutReason::as_str),
@@ -181,7 +183,8 @@ fn a_manifest_an_import_and_a_binding_are_exact() {
             FactKind::ServedFolder,
             FactKind::Package,
             FactKind::Consumes,
-            FactKind::Runs
+            FactKind::Runs,
+            FactKind::ClassName
         ]
     );
 }
@@ -205,6 +208,7 @@ fn the_facts_with_a_name() {
             FactKind::Address,
             FactKind::Calls,
             FactKind::Constant,
+            FactKind::ClassName,
             FactKind::ReadsFolder
         ]
     );

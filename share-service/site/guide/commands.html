@@ -36,8 +36,8 @@ Options:
   --version          Show the version
 
 Each command takes --json: one JSON document on standard output.
-Exit codes: 0 success, 1 check found an old map or a changed part with
-no description, or hooks found a hook that you must change, 2 an error.
+Exit codes: 0 success, 1 check found an old map or a changed part that
+needs a description, or hooks found a hook that you must change, 2 an error.
 
 Examples:
   {{NAME}} map                      write the map; commit docs/{{NAME}}/
@@ -83,7 +83,7 @@ Examples:
 </section>
 <section aria-labelledby="check">
 <h2 id="check"><a href="#check">{{NAME}} check</a></h2>
-<p>Fails when the map is old, or when a changed part has no description.</p>
+<p>Fails when the map is old. It also names each changed part with no description: that is a warning, or an error when your <code>{{NAME}}.toml</code> says so.</p>
 <pre class="g-out g-help" tabindex="0" aria-label="The help of {{NAME}} check"><code>Fail when docs/{{NAME}}/ is not the map of the code, and name each changed
 part with no description.
 

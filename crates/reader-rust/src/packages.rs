@@ -182,6 +182,7 @@ fn fact(
         version: dep.version.clone(),
         manifest: item.manifest.clone(),
         schema: None,
+        by_default: false,
     }
 }
 

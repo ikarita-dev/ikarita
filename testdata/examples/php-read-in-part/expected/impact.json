@@ -1,0 +1,127 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "php-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-app:.",
+    "selected": [
+      {
+        "part": "php-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src",
+    "selected": [
+      {
+        "part": "php-file:src/Clean.php",
+        "boxes": [
+          {
+            "part": "php-file:src/ListArgument.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:src/MethodError.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/ListArgument.php",
+            "to": "php-file:src/Clean.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/ListArgument.php",
+            "to": "php-file:src/MethodError.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:src/MethodError.php",
+            "to": "php-file:src/Clean.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/ListArgument.php",
+        "boxes": [
+          {
+            "part": "php-file:src/Clean.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/MethodError.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/ListArgument.php",
+            "to": "php-file:src/Clean.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/ListArgument.php",
+            "to": "php-file:src/MethodError.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/MethodError.php",
+            "to": "php-file:src/Clean.php",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/MethodError.php",
+        "boxes": [
+          {
+            "part": "php-file:src/Clean.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/ListArgument.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/ListArgument.php",
+            "to": "php-file:src/MethodError.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/MethodError.php",
+            "to": "php-file:src/Clean.php",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/TopError.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

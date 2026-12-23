@@ -1,0 +1,9 @@
+#!/usr/bin/env php
+<?php
+
+use Acme\Invoices\Invoice;
+use Acme\Invoices\Writer\TextWriter;
+
+require __DIR__.'/../vendor/autoload.php';
+
+echo (new TextWriter())->write(new Invoice([]));

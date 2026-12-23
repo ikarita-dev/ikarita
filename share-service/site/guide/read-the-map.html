@@ -15,10 +15,10 @@
 <p class="g-lede">A box is a part of the code. A line says that one part uses another. Open a box to see the parts inside it.</p>
 <section aria-labelledby="boxes">
 <h2 id="boxes"><a href="#boxes">Boxes and lines</a></h2>
-<p>The first picture shows the top of the repository. A frame holds its parts, and the head of the frame gives the name and the number of parts, for example <code>shop · 4 parts</code>. The parts are the crates, the Go modules, the TypeScript, JavaScript and Ruby apps, the databases, buckets and queues of Cloudflare that the code uses, the outside services, databases and jobs, and the folders of content that the code reads.</p>
+<p>The first picture shows the top of the repository. A frame holds its parts, and the head of the frame gives the name and the number of parts, for example <code>shop · 4 parts</code>. The parts are the crates, the Go modules, the TypeScript, JavaScript, Ruby and PHP apps, the databases, buckets and queues of Cloudflare that the code uses, the outside services, databases and jobs, and the folders of content that the code reads.</p>
 <p>A folder of the repository that holds two or more apps is one box on the first picture, for example <code>crates/</code>. It lists the names of its parts and has the button <code>6 inside ›</code>. Open it to see its parts and the lines between them.</p>
 <ul class="g-list">
-<li>The shape says the kind: a round box is a crate or an app in TypeScript, JavaScript or Ruby, a box with cut corners is a Go module, a cylinder holds data (a database, a bucket, a queue or a content folder), and a box with a tab is a folder of the repository.</li>
+<li>The shape says the kind: a round box is a crate or an app in TypeScript, JavaScript, Ruby or PHP, a box with cut corners is a Go module, a cylinder holds data (a database, a bucket, a queue or a content folder), and a box with a tab is a folder of the repository.</li>
 <li>The text on a box is the first sentence of its description: from the description file, or from its doc comment. {{NAME}} never writes a description itself: with none, the box says so. A <a href="#folders">content folder or a static folder</a> shows its files in place of a description.</li>
 <li>A line goes from a part to a part that it uses. So a part is above the parts that it uses, except in a cycle.</li>
 </ul>
@@ -37,12 +37,12 @@
 </section>
 <section aria-labelledby="card">
 <h2 id="card"><a href="#card">Read what a part does</a></h2>
-<p>Click a box. Its card shows the name of the part, its kind under the name, what the part does, from its code, and where its code is.</p>
+<p>Click a box. Its card shows the name of the part, its kind under the name, what the part does, and where its code is.</p>
 <figure class="shot g-shot g-card"><img src="/site/img/card.webp" width="380" height="564" loading="lazy" alt="The card of shop-core: its doc comment, when the description last changed, and the parts that use it."></figure>
 <ul class="g-list">
-<li><strong>What it does</strong>: the description from the description file and from the doc comment, who wrote it or when it last changed. In a terminal, <code>{{NAME}} open</code> also has <code>Edit</code>.</li>
+<li><strong>What it does</strong>: the description from the description file, with who wrote it, when and for which commit, and the doc comment in the code when there is one. When you run <code>{{NAME}} open</code> in a terminal, the card also has <code>Edit</code> or <code>Add a description</code>: see <a href="/guide/use-it-with-your-agent#describe">how to write a description</a>.</li>
 <li><strong>Uses</strong> and <strong>Used by</strong>: the relations, each with its place in the code.</li>
-<li><code>exact</code>: the relation comes from a Cargo dependency, an import in Go, TypeScript or JavaScript, a <code>require</code> in Ruby, or a binding name. <code>approximate</code>: it comes from the text of the code, with no type-check, for example a constant name in Ruby.</li>
+<li><code>exact</code>: the relation comes from a Cargo dependency, an import in Go, TypeScript or JavaScript, a <code>require</code> in Ruby, a class name in PHP, or a binding name. <code>approximate</code>: it comes from the text of the code, with no type-check, for example a constant name in Ruby.</li>
 </ul>
 </section>
 <section aria-labelledby="impact">
@@ -59,7 +59,7 @@
 <li>Each package that runs or is built, and each website, is an app with its own box. A <code>package.json</code> that only holds tools, such as a linter, gives no box.</li>
 <li>Open an app to see a box for each folder and each code file. A line between two files is an import.</li>
 <li>Each <code>.vue</code>, <code>.svelte</code> and <code>.astro</code> file is a box too, for example <code>Vue component</code>. The map reads its script blocks, not its template. So a component that a template uses with no import line has no line to it.</li>
-<li>The description of an app comes from its <code>package.json</code> or from the comment at the start of its first file. The description of a file is the comment at its start. In a component file, it is the comment at the start of its first script block (Astro: the <code>---</code> block).</li>
+<li>When a part has no text in the description file, the map reads the code. The description of an app comes from its <code>package.json</code> or from the comment at the start of its first file. The description of a file is the comment at its start. In a component file, it is the comment at the start of its first script block (Astro: the <code>---</code> block).</li>
 <li>Tests, scripts, configuration files and one-time helpers that only a script uses have no box. The card of the app gives their numbers, for example <code>Not on the map: 50 tests, 4 helpers.</code></li>
 <li>When a Cloudflare Worker serves a website, a line goes from the Worker to the website. It comes from the Wrangler file. The line is dashed when another website could have made the served folder.</li>
 </ul>
@@ -71,7 +71,7 @@
 <li>A Rails app is one box: its browser code in <code>app/javascript</code> and a <code>package.json</code> that only builds it are inside. A program with its own <code>package.json</code> in the folder of the Rails app is a part inside it. A website in its own subfolder, outside the folders of Rails, is its own box.</li>
 <li>The folders of Rails have their own words, for example <code>Rails models</code>, <code>Rails controllers</code> and <code>browser code</code>.</li>
 <li><code>require</code> and <code>require_relative</code> give a line. A constant name, for example <code>Order</code>, gives a dashed line to the file that owns it by the naming rule of Zeitwerk, for example <code>app/models/order.rb</code>. A base class of the app, such as <code>ApplicationRecord</code>, gives no line.</li>
-<li>The description of a file is the block of <code>#</code> lines directly above its class or module. A gem uses the <code>summary</code> of its gemspec.</li>
+<li>When a file has no text in the description file, its description is the block of <code>#</code> lines directly above its class or module. A gem uses the <code>summary</code> of its gemspec.</li>
 <li>A gem of the catalog gives the box of its service or database, for example <code>stripe</code> or <code>sidekiq</code> to Redis. Active Record gives the database of <code>config/database.yml</code>. The card shows the names of the variables of <code>ENV</code>, never their values.</li>
 <li>A local address such as <code>http://127.0.0.1:4100</code> in Ruby code gives a dashed line to the program of the repository that listens on that port.</li>
 <li>Each route of <code>config/routes.rb</code> is an entry point of its controller file, for example <code>GET /orders/:id</code> on <code>orders_controller.rb</code>, at the line of <code>def show</code>. The card of the controller lists its routes under <strong>Entry points and pages</strong>. A route that a gem adds with a method, such as <code>devise_for</code>, is not read: the first page of the map names it.</li>
@@ -112,17 +112,28 @@
 <li>When a file of a website calls a path of its own site, for example <code>fetch('/api/orders')</code>, a dashed line goes to the part that serves that path.</li>
 </ul>
 </section>
+<section aria-labelledby="php">
+<h2 id="php"><a href="#php">PHP</a></h2>
+<ul class="g-list">
+<li>A Laravel, Symfony or CakePHP app, another PHP program with a <code>composer.json</code>, a Composer package and a plain PHP website are apps with their own box. {{NAME}} runs no PHP code and needs no <code>php</code> and no <code>composer</code>.</li>
+<li>The app is one box: the JavaScript that it builds, for example <code>resources/js</code> or <code>assets/</code>, is inside. A program or a website with its own <code>package.json</code> in the folder of the app is a part of its own.</li>
+<li>The files are those that Composer loads. The known folders have their own words, for example <code>Laravel controllers</code>, <code>Doctrine entities</code> and <code>CakePHP tables</code>. The migrations, the tests, the templates and <code>vendor/</code> have no box.</li>
+<li>A class name gives a line to the file of the class, by the rules of PHP and of Composer. In CakePHP, a name that the framework finds by its convention, for example <code>belongsTo('Members')</code>, gives a dashed line. A base class of the app gives no line.</li>
+<li>The description of a file is the <code>/** … */</code> block of its class. A block that only repeats the name, such as <code>Class Order</code>, counts as no description.</li>
+<li>A Composer package of the catalog gives the box of its service, for example <code>stripe/stripe-php</code>. The database engine comes from the configuration. When only a default names it, the card says so: the server can use another engine. {{NAME}} reads the name of the engine from <code>.env.example</code> and never opens <code>.env</code>.</li>
+</ul>
+</section>
 <section aria-labelledby="folders">
 <h2 id="folders"><a href="#folders">Content and static folders</a></h2>
 <p>An app is more than its code. For TypeScript, JavaScript and Ruby, the map also shows two kinds of folder. Each folder is one box, never one box for each file.</p>
 <ul class="g-list">
 <li>A <strong>content folder</strong> holds files that the code reads while the app runs, for example the lessons in <code>content/</code>. Its box is on the first picture, with a dashed line from the app that reads it. The path must be a fixed text in the code, for example <code>path.join(process.cwd(), "content")</code> or <code>Rails.root.join("content")</code>.</li>
-<li>A <strong>static folder</strong> holds files that a website sends to the browser as they are, for example fonts and pictures. Its box is inside the app. It is <code>public/</code> of Next.js, Astro, Nuxt, React Router, Vite, Vue, Svelte and Rails, and <code>static/</code> of SvelteKit.</li>
+<li>A <strong>static folder</strong> holds files that a website sends to the browser as they are, for example fonts and pictures. Its box is inside the app. It is <code>public/</code> of Next.js, Astro, Nuxt, React Router, Vite, Vue, Svelte, Rails, Laravel and Symfony, <code>static/</code> of SvelteKit, and <code>webroot/</code> of CakePHP.</li>
 <li>The box counts the files, for example <code>files 92 .mdx, 15 .md</code>. The card also gives the folders inside, and <strong>served at</strong> for a static folder.</li>
 <li><strong>shown at</strong>, on the card of a content folder, lists the pages and the routes that show the content, for example <code>/learn/[slug]</code> or <code>GET /api/search</code>. It is approximate: it follows the lines of the map from the file that reads the folder. It lists at most 5.</li>
 <li>These folders need no description, and the map never asks for one.</li>
 </ul>
-<p>Not covered yet: the folders that Go or Rust code reads or serves, the source folder of a Wrangler file, and PHP. A folder that only a test or a script reads has no box.</p>
+<p>Not covered yet: the folders that Go or Rust code reads or serves, the source folder of a Wrangler file, and the folders that PHP code reads. A folder that only a test or a script reads has no box.</p>
 </section>
 <section aria-labelledby="not-there">
 <h2 id="not-there"><a href="#not-there">What is not on the map</a></h2>
@@ -141,10 +152,12 @@
 <li>a static folder that a configuration of the framework moves</li>
 <li>pages that show a content folder through more than 6 steps, or with no line of the map</li>
 <li>static and content folders of Go and Rust code</li>
+<li>content folders of PHP code</li>
 </ul>
 <p>For Rust, it also does not look for code inside macro calls, relations through a re-export, a glob import or a method call, and code that a <code>cfg</code> condition or a feature turns off.</p>
 <p>For TypeScript and JavaScript, it does not find yet the routes of Express, Hono, Fastify, Remix and React Router, the server routes of Nuxt, the code that uses a database of Cloudflare, and the template of a Vue, Svelte or Astro component.</p>
 <p>For Ruby, it does not find yet the routes that a gem adds with a method, the content of a template, the tables and the queries of Active Record, a schedule in code, and a constant that Ruby finds through an ancestor or by a name in a string.</p>
+<p>For PHP, it does not find yet the routes, the views, the commands, the schedules, the services by address, the content of a template, and a class that a service container, a facade, a hook of WordPress or a name in a string gives.</p>
 <p>The line at the bottom of the first picture names the languages that {{NAME}} cannot read, for example <code>not read: Shell 10 files</code>.</p>
 <p>When a limit applies to one place in the code, for example a file with a syntax error, the card of that part shows it under <strong>Not looked for here</strong>. The first page of the map, <code>docs/{{NAME}}/README.md</code>, lists each limit of your map.</p>
 </section>

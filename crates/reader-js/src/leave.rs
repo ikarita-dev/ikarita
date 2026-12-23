@@ -150,8 +150,8 @@ pub(crate) fn by_name(name: &str, configuration: bool) -> Option<LeftOutReason> 
         return reason;
     }
     let stem = (pieces.len() == 2).then(|| pieces[0]);
-    (configuration && matches!(stem, Some("gulpfile" | "gruntfile")))
-        .then_some(LeftOutReason::Configuration)
+    let tool = matches!(stem, Some("gulpfile" | "gruntfile")) || lower == "webpack.mix.js";
+    (configuration && tool).then_some(LeftOutReason::Configuration)
 }
 
 /// True for the reasons whose file an import of kept code brings back

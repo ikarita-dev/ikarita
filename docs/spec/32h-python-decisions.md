@@ -11,9 +11,9 @@ This file is the last of eight files on the Python reader (issue 10).
 
 # Decisions for the lead
 
-The owner gave the open decisions to the lead on 2026-12-24. The spec
-already has the recommended choice of each row. "The other choice" says
-what changes when the lead decides differently.
+The owner gave the open decisions to the lead on 2026-12-24. **The lead
+accepted each recommendation below on 2026-12-24.** The spec has these
+choices. "The other choice" says what it would have changed.
 
 | # | Question | Recommended, and written in the spec | The other choice |
 | --- | --- | --- | --- |
@@ -33,9 +33,9 @@ what changes when the lead decides differently.
 
 # The rows
 
-All are proposals of the lead's worker. They go to
-[decisions](/decisions.md) with the marks of the lead when the build of
-their release starts.
+Each row is **decided by the lead on 2026-12-24; the owner gave the lead the
+decision**. The rows go to [decisions](/decisions.md), with this mark, when
+their release is built.
 
 | # | Decision | Where |
 | --- | --- | --- |

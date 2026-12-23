@@ -259,7 +259,7 @@ the `Copy` buttons, which show only with the script.
   codebase at a glance.` (the one `<h1>`). Under it, the subtitle `The map
   of your code` is a paragraph, not a heading: smaller, in the accent
   colour. The lede names the languages that ikarita reads (D246):
-  `ikarita reads Rust, Go, TypeScript, JavaScript and Ruby code and draws
+  `ikarita reads Rust, Go, TypeScript, JavaScript, Ruby and PHP code and draws
   a map of its parts. Git hooks and CI keep it current.` (Ruby since
   `0.1.0-alpha.13`.) The description of the
   page has the same text. The line of the platforms follows, then the buttons

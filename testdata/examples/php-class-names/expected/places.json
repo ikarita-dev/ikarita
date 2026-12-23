@@ -1,0 +1,1149 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 387,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 326.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 192.8,
+        "height": 28,
+        "text": "php-class-names · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-class-names",
+          "x": 122.9,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        }
+      ],
+      "contains": "M193.4 64C193.4 95 140.4 95 140.4 126L140.4 142L140.4 148",
+      "boxes": [
+        {
+          "part": "php-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 91.4,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-app:.",
+      "width": 820,
+      "height": 628,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 492,
+        "heightNow": 492
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 293.6,
+        "height": 28,
+        "text": "Composer package acme/names · 5 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-class-names",
+          "x": 262.5,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "acme/names",
+          "x": 437.5,
+          "y": 30,
+          "width": 120,
+          "height": 34
+        }
+      ],
+      "contains": "M497.5 64C497.5 95 190.8 95 190.8 126L190.8 142L190.8 148",
+      "boxes": [
+        {
+          "part": "php-folder:mapped",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:admin",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 70,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:legacy",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 308,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:more",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 546,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-folder:mapped",
+          "to": "php-folder:src",
+          "removed": false,
+          "path": "M371.2 298L371.2 345",
+          "arrow": {
+            "x": 371.2,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:src",
+          "to": "php-folder:admin",
+          "removed": false,
+          "path": "M358.3 448C358.3 471.5 172 471.5 172 495",
+          "arrow": {
+            "x": 172,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:src",
+          "to": "php-folder:legacy",
+          "removed": false,
+          "path": "M410 448L410 495",
+          "arrow": {
+            "x": 410,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:src",
+          "to": "php-folder:mapped",
+          "removed": false,
+          "path": "M448.8 305L448.8 352",
+          "arrow": {
+            "x": 448.8,
+            "y": 298,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "php-folder:src",
+          "to": "php-folder:more",
+          "removed": false,
+          "path": "M461.7 448C461.7 471.5 648 471.5 648 495",
+          "arrow": {
+            "x": 648,
+            "y": 502,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-folder:admin",
+      "width": 452,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 66.2,
+        "y": 242,
+        "width": 319.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 80.2,
+        "y": 256,
+        "width": 185.6,
+        "height": 28,
+        "text": "folder admin · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-class-names",
+          "x": 30,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "acme/names",
+          "x": 205,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "php-folder:admin",
+          "text": "admin",
+          "x": 341,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M381.5 64C381.5 87 329 87 329 110L329 180C329 207 173 207 173 234L173 250L173 256",
+      "boxes": [
+        {
+          "part": "php-folder:src",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 140,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "php-file:admin/User.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 124,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-folder:src",
+          "to": "php-file:admin/User.php",
+          "removed": false,
+          "path": "M226 172C226 203 282.8 203 282.8 234L282.8 250L282.8 248L282.8 292C282.8 297.5 226 297.5 226 303",
+          "arrow": {
+            "x": 226,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-folder:legacy",
+      "width": 460,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 66.5,
+        "y": 242,
+        "width": 326.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 80.5,
+        "y": 256,
+        "width": 192.8,
+        "height": 28,
+        "text": "folder legacy · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-class-names",
+          "x": 30,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "acme/names",
+          "x": 205,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "php-folder:legacy",
+          "text": "legacy",
+          "x": 341,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M385.4 64C385.4 87 332.9 87 332.9 110L332.9 180C332.9 207 176.9 207 176.9 234L176.9 250L176.9 256",
+      "boxes": [
+        {
+          "part": "php-folder:src",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 143.9,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "php-folder:legacy/Old",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 127.9,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-folder:src",
+          "to": "php-folder:legacy/Old",
+          "removed": false,
+          "path": "M229.9 172C229.9 203 290.3 203 290.3 234L290.3 250L290.3 248L290.3 292C290.3 297.5 229.9 297.5 229.9 303",
+          "arrow": {
+            "x": 229.9,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-folder:legacy/Old",
+      "width": 549,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 121.9,
+        "y": 242,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 135.9,
+        "y": 256,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder Old · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-class-names",
+          "x": 30,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "acme/names",
+          "x": 205,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "php-folder:legacy",
+          "text": "legacy",
+          "x": 341,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:legacy/Old",
+          "text": "Old",
+          "x": 447,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M483 64C483 87 372.7 87 372.7 110L372.7 180C372.7 207 221.5 207 221.5 234L221.5 250L221.5 256",
+      "boxes": [
+        {
+          "part": "php-folder:src",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 188.5,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "php-folder:legacy/Old/Mail",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 172.5,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-folder:src",
+          "to": "php-folder:legacy/Old/Mail",
+          "removed": false,
+          "path": "M274.5 172C274.5 203 324.1 203 324.1 234L324.1 250L324.1 248L324.1 292C324.1 297.5 274.5 297.5 274.5 303",
+          "arrow": {
+            "x": 274.5,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-folder:legacy/Old/Mail",
+      "width": 657,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 171.9,
+        "y": 242,
+        "width": 312.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 185.9,
+        "y": 256,
+        "width": 178.4,
+        "height": 28,
+        "text": "folder Mail · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-class-names",
+          "x": 30,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "acme/names",
+          "x": 205,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "php-folder:legacy",
+          "text": "legacy",
+          "x": 341,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:legacy/Old",
+          "text": "Old",
+          "x": 447,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:legacy/Old/Mail",
+          "text": "Mail",
+          "x": 553,
+          "y": 30,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M589.6 64C589.6 87 456.9 87 456.9 110L456.9 180C456.9 207 275.1 207 275.1 234L275.1 250L275.1 256",
+      "boxes": [
+        {
+          "part": "php-folder:src",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 242.1,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "php-file:legacy/Old/Mail/Sender.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 226.1,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-folder:src",
+          "to": "php-file:legacy/Old/Mail/Sender.php",
+          "removed": false,
+          "path": "M328.1 172C328.1 203 381.3 203 381.3 234L381.3 250L381.3 248L381.3 292C381.3 297.5 328.1 297.5 328.1 303",
+          "arrow": {
+            "x": 328.1,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-folder:mapped",
+      "width": 460,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 66.5,
+        "y": 242,
+        "width": 326.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 80.5,
+        "y": 256,
+        "width": 192.8,
+        "height": 28,
+        "text": "folder mapped · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-class-names",
+          "x": 30,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "acme/names",
+          "x": 205,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "php-folder:mapped",
+          "text": "mapped",
+          "x": 341,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M385.4 64C385.4 87 332.9 87 332.9 110L332.9 180C332.9 207 176.9 207 176.9 234L176.9 250L176.9 256",
+      "boxes": [
+        {
+          "part": "php-folder:src",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 143.9,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "php-file:mapped/things.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 127.9,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-file:mapped/things.php",
+          "to": "php-folder:src",
+          "removed": false,
+          "path": "M197.2 179C197.2 206.5 288.7 206.5 288.7 234L288.7 250L288.7 248L288.7 292C288.7 301 191.1 301 191.1 310",
+          "arrow": {
+            "x": 197.2,
+            "y": 172,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "php-folder:src",
+          "to": "php-file:mapped/things.php",
+          "removed": false,
+          "path": "M262.6 172C262.6 203 291.9 203 291.9 234L291.9 250L291.9 248L291.9 292C291.9 297.5 268.7 297.5 268.7 303",
+          "arrow": {
+            "x": 268.7,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-folder:more",
+      "width": 445,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 65.9,
+        "y": 242,
+        "width": 312.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 79.9,
+        "y": 256,
+        "width": 178.4,
+        "height": 28,
+        "text": "folder more · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-class-names",
+          "x": 30,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "acme/names",
+          "x": 205,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "php-folder:more",
+          "text": "more",
+          "x": 341,
+          "y": 30,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M377.6 64C377.6 87 325.1 87 325.1 110L325.1 180C325.1 207 169.1 207 169.1 234L169.1 250L169.1 256",
+      "boxes": [
+        {
+          "part": "php-folder:src",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 136.1,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "php-file:more/Extra.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 120.1,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-folder:src",
+          "to": "php-file:more/Extra.php",
+          "removed": false,
+          "path": "M222.1 172C222.1 203 275.3 203 275.3 234L275.3 250L275.3 248L275.3 292C275.3 297.5 222.1 297.5 222.1 303",
+          "arrow": {
+            "x": 222.1,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-folder:src",
+      "width": 1296,
+      "height": 888,
+      "rowCount": 7,
+      "frame": {
+        "x": 30,
+        "y": 242,
+        "width": 1236,
+        "height": 492,
+        "heightNow": 492
+      },
+      "head": {
+        "x": 44,
+        "y": 256,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 7 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-class-names",
+          "x": 456.5,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "acme/names",
+          "x": 631.5,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src",
+          "text": "src",
+          "x": 767.5,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M803.5 64C803.5 87 519.2 87 519.2 110L519.2 180C519.2 207 129.6 207 129.6 234L129.6 250L129.6 256",
+      "boxes": [
+        {
+          "part": "php-folder:mapped",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 562,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "php-file:src/Everything.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 546,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-file:src/Base.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 70,
+          "y": 460,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-file:src/Contract.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 308,
+          "y": 460,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-file:src/Helper.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 546,
+          "y": 460,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-file:src/Level.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 784,
+          "y": 460,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-file:src/Near.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 1022,
+          "y": 460,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:src/Model",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 546,
+          "y": 610,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:admin",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 6,
+          "x": 356,
+          "y": 804,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "php-folder:legacy",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 6,
+          "x": 562,
+          "y": 804,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "php-folder:more",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 6,
+          "x": 768,
+          "y": 804,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-file:src/Everything.php",
+          "to": "php-file:src/Base.php",
+          "removed": false,
+          "path": "M579.1 406C579.1 429.5 172 429.5 172 453",
+          "arrow": {
+            "x": 172,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:src/Everything.php",
+          "to": "php-file:src/Contract.php",
+          "removed": false,
+          "path": "M596.3 406C596.3 429.5 410 429.5 410 453",
+          "arrow": {
+            "x": 410,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:src/Everything.php",
+          "to": "php-file:src/Helper.php",
+          "removed": false,
+          "path": "M665.2 406C665.2 429.5 648 429.5 648 453",
+          "arrow": {
+            "x": 648,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:src/Everything.php",
+          "to": "php-file:src/Level.php",
+          "removed": false,
+          "path": "M699.7 406C699.7 429.5 847.2 429.5 847.2 453",
+          "arrow": {
+            "x": 847.2,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:src/Everything.php",
+          "to": "php-file:src/Near.php",
+          "removed": false,
+          "path": "M716.9 406C716.9 429.5 1124 429.5 1124 453",
+          "arrow": {
+            "x": 1124,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:src/Everything.php",
+          "to": "php-folder:admin",
+          "removed": false,
+          "path": "M613.5 406C613.5 429 525.8 429 525.8 452L525.8 564C525.8 583 517.6 583 517.6 602L517.6 714L517.6 726L517.6 742C517.6 769.5 442 769.5 442 797",
+          "arrow": {
+            "x": 442,
+            "y": 804,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:src/Everything.php",
+          "to": "php-folder:legacy",
+          "removed": false,
+          "path": "M630.8 406C630.8 429 529 429 529 452L529 564L529 602L529 714L529 726L529 742C529 769.5 648 769.5 648 797",
+          "arrow": {
+            "x": 648,
+            "y": 804,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:src/Everything.php",
+          "to": "php-folder:mapped",
+          "removed": false,
+          "path": "M615.3 179C615.3 206.5 648 206.5 648 234L648 250L648 248L648 292L648 310",
+          "arrow": {
+            "x": 615.3,
+            "y": 172,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "php-file:src/Everything.php",
+          "to": "php-folder:more",
+          "removed": false,
+          "path": "M682.5 406C682.5 429 767 429 767 452L767 564C767 583 778.4 583 778.4 602L778.4 714L778.4 726L778.4 742C778.4 769.5 854 769.5 854 797",
+          "arrow": {
+            "x": 854,
+            "y": 804,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:src/Everything.php",
+          "to": "php-folder:src/Model",
+          "removed": false,
+          "path": "M648 406C648 429 532.2 429 532.2 452L532.2 564C532.2 583.5 648 583.5 648 603",
+          "arrow": {
+            "x": 648,
+            "y": 610,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:mapped",
+          "to": "php-file:src/Level.php",
+          "removed": false,
+          "path": "M680.7 172C680.7 203 729 203 729 234L729 250L729 248L729 292C729 297 801.7 297 801.7 302L801.7 414C801.7 433.5 924.8 433.5 924.8 453",
+          "arrow": {
+            "x": 924.8,
+            "y": 460,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-folder:src/Model",
+      "width": 582,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 242,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 256,
+        "width": 185.6,
+        "height": 28,
+        "text": "folder Model · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-class-names",
+          "x": 42,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "acme/names",
+          "x": 217,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src",
+          "text": "src",
+          "x": 353,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src/Model",
+          "text": "Model",
+          "x": 459,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M499.5 64C499.5 87 417.6 87 417.6 110L417.6 180C417.6 207 136.8 207 136.8 234L136.8 250L136.8 256",
+      "boxes": [
+        {
+          "part": "php-file:src/Everything.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 181.4,
+          "y": 118,
+          "width": 219.2,
+          "height": 54
+        },
+        {
+          "part": "php-file:src/Model/Customer.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-file:src/Model/Order.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-file:src/Everything.php",
+          "to": "php-file:src/Model/Customer.php",
+          "removed": false,
+          "path": "M249.4 172C249.4 203 246.6 203 246.6 234L246.6 250L246.6 248L246.6 292C246.6 297.5 172 297.5 172 303",
+          "arrow": {
+            "x": 172,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:src/Everything.php",
+          "to": "php-file:src/Model/Order.php",
+          "removed": false,
+          "path": "M332.6 172C332.6 203 375.5 203 375.5 234L375.5 250L375.5 248L375.5 292C375.5 297.5 410 297.5 410 303",
+          "arrow": {
+            "x": 410,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

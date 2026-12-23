@@ -1,0 +1,3301 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "database:mysql",
+        "boxes": [
+          {
+            "part": "php-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:.",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-app:.",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:s3",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:.",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-app:.",
+            "to": "service:s3",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-app:.",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:s3",
+        "boxes": [
+          {
+            "part": "php-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:.",
+            "to": "service:s3",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "php-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:.",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:resources",
+    "selected": [
+      {
+        "part": "js-folder:resources",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:resources/js",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:resources/js",
+    "selected": [
+      {
+        "part": "js-file:resources/js/app.js",
+        "boxes": [
+          {
+            "part": "js-file:resources/js/cart.js",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:resources/js/app.js",
+            "to": "js-file:resources/js/cart.js",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:resources/js/cart.js",
+        "boxes": [
+          {
+            "part": "js-file:resources/js/app.js",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:resources/js/app.js",
+            "to": "js-file:resources/js/cart.js",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:resources/js",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-app:.",
+    "selected": [
+      {
+        "part": "database:mysql",
+        "boxes": [
+          {
+            "part": "php-folder:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:resources",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-app:.",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:s3",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app",
+            "to": "service:s3",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:s3",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app",
+            "to": "service:s3",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:s3",
+        "boxes": [
+          {
+            "part": "php-folder:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app",
+            "to": "service:s3",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "php-folder:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "static-folder:public",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app",
+    "selected": [
+      {
+        "part": "database:mysql",
+        "boxes": [
+          {
+            "part": "php-folder:app/Events",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Listeners",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Observers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Providers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Services",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Events",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Events",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Services",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Listeners",
+            "to": "php-folder:app/Events",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "php-folder:app/Observers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Observers",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Providers",
+            "to": "php-folder:app/Services",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/helpers.php",
+        "boxes": [
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Providers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Services",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Services",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Providers",
+            "to": "php-folder:app/Services",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "php-file:app/helpers.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:s3",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Jobs",
+            "to": "service:s3",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Contracts",
+        "boxes": [
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Providers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Services",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Services",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Providers",
+            "to": "php-folder:app/Contracts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Providers",
+            "to": "php-folder:app/Services",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "php-folder:app/Contracts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Events",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Listeners",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Observers",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Events",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Events",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Listeners",
+            "to": "php-folder:app/Events",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "php-folder:app/Observers",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Observers",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Http",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/helpers.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Contracts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Events",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Observers",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Services",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Events",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Events",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Services",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "php-folder:app/Observers",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Observers",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "php-file:app/helpers.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "php-folder:app/Contracts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Jobs",
+        "boxes": [
+          {
+            "part": "php-folder:app/Listeners",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "service:s3",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Jobs",
+            "to": "service:s3",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Listeners",
+            "to": "php-folder:app/Jobs",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Listeners",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Events",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Jobs",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Observers",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:s3",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Events",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Jobs",
+            "to": "service:s3",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Listeners",
+            "to": "php-folder:app/Events",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Listeners",
+            "to": "php-folder:app/Jobs",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "php-folder:app/Observers",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Observers",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Models",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Events",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Listeners",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Observers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Providers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Services",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Events",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Events",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Services",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Listeners",
+            "to": "php-folder:app/Events",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "php-folder:app/Observers",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Observers",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Providers",
+            "to": "php-folder:app/Services",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Observers",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Events",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Listeners",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Providers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Services",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Events",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Events",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Services",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Listeners",
+            "to": "php-folder:app/Events",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "php-folder:app/Observers",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Observers",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Providers",
+            "to": "php-folder:app/Services",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Providers",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/helpers.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Contracts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Observers",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Services",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "php-folder:app/Observers",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Observers",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Providers",
+            "to": "php-folder:app/Contracts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Providers",
+            "to": "php-folder:app/Services",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "php-file:app/helpers.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "php-folder:app/Contracts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Services",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/helpers.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Contracts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Observers",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Providers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Services",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "php-folder:app/Observers",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Observers",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Providers",
+            "to": "php-folder:app/Services",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "php-file:app/helpers.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "php-folder:app/Contracts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:s3",
+        "boxes": [
+          {
+            "part": "php-folder:app/Jobs",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Listeners",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Jobs",
+            "to": "service:s3",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Listeners",
+            "to": "php-folder:app/Jobs",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Providers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Services",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Services",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Providers",
+            "to": "php-folder:app/Services",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Contracts",
+    "selected": [
+      {
+        "part": "php-file:app/Contracts/Gateway.php",
+        "boxes": [
+          {
+            "part": "php-folder:app/Providers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Services",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Providers",
+            "to": "php-file:app/Contracts/Gateway.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "php-file:app/Contracts/Gateway.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Contracts",
+        "boxes": [
+          {
+            "part": "php-folder:app/Providers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Services",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Providers",
+            "to": "php-file:app/Contracts/Gateway.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "php-file:app/Contracts/Gateway.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Providers",
+        "boxes": [
+          {
+            "part": "php-file:app/Contracts/Gateway.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Providers",
+            "to": "php-file:app/Contracts/Gateway.php",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Services",
+        "boxes": [
+          {
+            "part": "php-file:app/Contracts/Gateway.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Services",
+            "to": "php-file:app/Contracts/Gateway.php",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Events",
+    "selected": [
+      {
+        "part": "php-file:app/Events/OrderPaid.php",
+        "boxes": [
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Listeners",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Events/OrderPaid.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Events/OrderPaid.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Listeners",
+            "to": "php-file:app/Events/OrderPaid.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Events",
+        "boxes": [
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Listeners",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Events/OrderPaid.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Events/OrderPaid.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Listeners",
+            "to": "php-file:app/Events/OrderPaid.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Http",
+        "boxes": [
+          {
+            "part": "php-file:app/Events/OrderPaid.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Events/OrderPaid.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Events/OrderPaid.php",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Listeners",
+        "boxes": [
+          {
+            "part": "php-file:app/Events/OrderPaid.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Events/OrderPaid.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Listeners",
+            "to": "php-file:app/Events/OrderPaid.php",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Models",
+        "boxes": [
+          {
+            "part": "php-file:app/Events/OrderPaid.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Listeners",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Events/OrderPaid.php",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Events/OrderPaid.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Listeners",
+            "to": "php-file:app/Events/OrderPaid.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Http",
+    "selected": [
+      {
+        "part": "php-folder:app/Events",
+        "boxes": [
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Events",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Http",
+        "boxes": [
+          {
+            "part": "php-folder:app/Events",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Services",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Events",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Services",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Http/Controllers",
+        "boxes": [
+          {
+            "part": "php-folder:app/Events",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Services",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Events",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Services",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Models",
+        "boxes": [
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Services",
+        "boxes": [
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Services",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Http/Controllers",
+    "selected": [
+      {
+        "part": "php-file:app/Http/Controllers/Controller.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:app/Http/Controllers/OrderController.php",
+        "boxes": [
+          {
+            "part": "php-folder:app/Events",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Services",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/OrderController.php",
+            "to": "php-folder:app/Events",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/OrderController.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/OrderController.php",
+            "to": "php-folder:app/Services",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Events",
+        "boxes": [
+          {
+            "part": "php-file:app/Http/Controllers/OrderController.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/OrderController.php",
+            "to": "php-folder:app/Events",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Http/Controllers",
+        "boxes": [
+          {
+            "part": "php-folder:app/Events",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Services",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/OrderController.php",
+            "to": "php-folder:app/Events",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/OrderController.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/OrderController.php",
+            "to": "php-folder:app/Services",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Models",
+        "boxes": [
+          {
+            "part": "php-file:app/Http/Controllers/OrderController.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/OrderController.php",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Services",
+        "boxes": [
+          {
+            "part": "php-file:app/Http/Controllers/OrderController.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/OrderController.php",
+            "to": "php-folder:app/Services",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Jobs",
+    "selected": [
+      {
+        "part": "php-file:app/Jobs/StoreReceipt.php",
+        "boxes": [
+          {
+            "part": "php-folder:app/Listeners",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "service:s3",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Jobs/StoreReceipt.php",
+            "to": "service:s3",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Listeners",
+            "to": "php-file:app/Jobs/StoreReceipt.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Jobs",
+        "boxes": [
+          {
+            "part": "php-folder:app/Listeners",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "service:s3",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Jobs/StoreReceipt.php",
+            "to": "service:s3",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Listeners",
+            "to": "php-file:app/Jobs/StoreReceipt.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Listeners",
+        "boxes": [
+          {
+            "part": "php-file:app/Jobs/StoreReceipt.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:s3",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Jobs/StoreReceipt.php",
+            "to": "service:s3",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Listeners",
+            "to": "php-file:app/Jobs/StoreReceipt.php",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:s3",
+        "boxes": [
+          {
+            "part": "php-file:app/Jobs/StoreReceipt.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Listeners",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Jobs/StoreReceipt.php",
+            "to": "service:s3",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Listeners",
+            "to": "php-file:app/Jobs/StoreReceipt.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Listeners",
+    "selected": [
+      {
+        "part": "php-file:app/Listeners/SendReceipt.php",
+        "boxes": [
+          {
+            "part": "php-folder:app/Events",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Jobs",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Listeners/SendReceipt.php",
+            "to": "php-folder:app/Events",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Listeners/SendReceipt.php",
+            "to": "php-folder:app/Jobs",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Events",
+        "boxes": [
+          {
+            "part": "php-file:app/Listeners/SendReceipt.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Listeners/SendReceipt.php",
+            "to": "php-folder:app/Events",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Jobs",
+        "boxes": [
+          {
+            "part": "php-file:app/Listeners/SendReceipt.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Listeners/SendReceipt.php",
+            "to": "php-folder:app/Jobs",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Listeners",
+        "boxes": [
+          {
+            "part": "php-folder:app/Events",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Jobs",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Listeners/SendReceipt.php",
+            "to": "php-folder:app/Events",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Listeners/SendReceipt.php",
+            "to": "php-folder:app/Jobs",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Models",
+    "selected": [
+      {
+        "part": "database:mysql",
+        "boxes": [
+          {
+            "part": "php-file:app/Models/Customer.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:app/Models/Order.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Events",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Observers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Services",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Models/Customer.php",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Models/Customer.php",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Order.php",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Models/Order.php",
+            "to": "php-file:app/Models/Customer.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Order.php",
+            "to": "php-folder:app/Observers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Events",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Observers",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Models/Customer.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Models/Order.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Events",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Observers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Services",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Models/Customer.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Models/Customer.php",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Models/Order.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Order.php",
+            "to": "php-file:app/Models/Customer.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Models/Order.php",
+            "to": "php-folder:app/Observers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Events",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Observers",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Models/Order.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Models/Customer.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Events",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Observers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Services",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Models/Customer.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Customer.php",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Models/Order.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Models/Order.php",
+            "to": "php-file:app/Models/Customer.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Models/Order.php",
+            "to": "php-folder:app/Observers",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Events",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Observers",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Events",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Customer.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Order.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Observers",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Models/Customer.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Customer.php",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Order.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Order.php",
+            "to": "php-file:app/Models/Customer.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Order.php",
+            "to": "php-folder:app/Observers",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Events",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Observers",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Http",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Customer.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Order.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Observers",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Models/Customer.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Customer.php",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Order.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Order.php",
+            "to": "php-file:app/Models/Customer.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Order.php",
+            "to": "php-folder:app/Observers",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Observers",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Models",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Events",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Observers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Services",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Models/Customer.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Models/Order.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Models/Order.php",
+            "to": "php-folder:app/Observers",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Events",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Observers",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Observers",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Customer.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Order.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Events",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Services",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Models/Customer.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Customer.php",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Order.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Order.php",
+            "to": "php-file:app/Models/Customer.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Order.php",
+            "to": "php-folder:app/Observers",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Events",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Observers",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Services",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Customer.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Order.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Observers",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Models/Customer.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Customer.php",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Order.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Order.php",
+            "to": "php-file:app/Models/Customer.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Order.php",
+            "to": "php-folder:app/Observers",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Observers",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Observers",
+    "selected": [
+      {
+        "part": "php-file:app/Observers/OrderObserver.php",
+        "boxes": [
+          {
+            "part": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Observers/OrderObserver.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "php-file:app/Observers/OrderObserver.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Models",
+        "boxes": [
+          {
+            "part": "php-file:app/Observers/OrderObserver.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Observers/OrderObserver.php",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "php-file:app/Observers/OrderObserver.php",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Observers",
+        "boxes": [
+          {
+            "part": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Observers/OrderObserver.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "php-file:app/Observers/OrderObserver.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Providers",
+    "selected": [
+      {
+        "part": "php-file:app/Providers/AppServiceProvider.php",
+        "boxes": [
+          {
+            "part": "php-folder:app/Contracts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Services",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Providers/AppServiceProvider.php",
+            "to": "php-folder:app/Contracts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Providers/AppServiceProvider.php",
+            "to": "php-folder:app/Services",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Contracts",
+        "boxes": [
+          {
+            "part": "php-file:app/Providers/AppServiceProvider.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Providers/AppServiceProvider.php",
+            "to": "php-folder:app/Contracts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Providers",
+        "boxes": [
+          {
+            "part": "php-folder:app/Contracts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Services",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Providers/AppServiceProvider.php",
+            "to": "php-folder:app/Contracts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Providers/AppServiceProvider.php",
+            "to": "php-folder:app/Services",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Services",
+        "boxes": [
+          {
+            "part": "php-file:app/Providers/AppServiceProvider.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Providers/AppServiceProvider.php",
+            "to": "php-folder:app/Services",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Services",
+    "selected": [
+      {
+        "part": "php-file:app/helpers.php",
+        "boxes": [
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Providers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Services/Billing",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Services/Billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Providers",
+            "to": "php-folder:app/Services/Billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Services/Billing",
+            "to": "php-file:app/helpers.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Contracts",
+        "boxes": [
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Providers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Services/Billing",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Services/Billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Providers",
+            "to": "php-folder:app/Services/Billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Services/Billing",
+            "to": "php-folder:app/Contracts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Http",
+        "boxes": [
+          {
+            "part": "php-file:app/helpers.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Contracts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Services/Billing",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Services/Billing",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Services/Billing",
+            "to": "php-file:app/helpers.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Services/Billing",
+            "to": "php-folder:app/Contracts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Services/Billing",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Services/Billing",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Models",
+        "boxes": [
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Providers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Services/Billing",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Services/Billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Providers",
+            "to": "php-folder:app/Services/Billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Services/Billing",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Providers",
+        "boxes": [
+          {
+            "part": "php-file:app/helpers.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Contracts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Services/Billing",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Providers",
+            "to": "php-folder:app/Services/Billing",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Services/Billing",
+            "to": "php-file:app/helpers.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Services/Billing",
+            "to": "php-folder:app/Contracts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Services/Billing",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Services/Billing",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Services",
+        "boxes": [
+          {
+            "part": "php-file:app/helpers.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Contracts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Providers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Services/Billing",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Providers",
+            "to": "php-folder:app/Services/Billing",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Services/Billing",
+            "to": "php-file:app/helpers.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Services/Billing",
+            "to": "php-folder:app/Contracts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Services/Billing",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Services/Billing",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Services/Billing",
+        "boxes": [
+          {
+            "part": "php-file:app/helpers.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Contracts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Providers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Services/Billing",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Providers",
+            "to": "php-folder:app/Services/Billing",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Services/Billing",
+            "to": "php-file:app/helpers.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Services/Billing",
+            "to": "php-folder:app/Contracts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Services/Billing",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Services/Billing",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Providers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Services/Billing",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Services/Billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Providers",
+            "to": "php-folder:app/Services/Billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Services/Billing",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Services/Billing",
+    "selected": [
+      {
+        "part": "php-file:app/Services/Billing/Receipt.php",
+        "boxes": [
+          {
+            "part": "php-file:app/Services/Billing/RefundOrder.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:app/helpers.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Services/Billing/Receipt.php",
+            "to": "php-file:app/helpers.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Services/Billing/Receipt.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Services/Billing/RefundOrder.php",
+            "to": "php-file:app/Services/Billing/Receipt.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Services/Billing/RefundOrder.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Services/Billing/RefundOrder.php",
+        "boxes": [
+          {
+            "part": "php-file:app/Services/Billing/Receipt.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/helpers.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Contracts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Services/Billing/Receipt.php",
+            "to": "php-file:app/helpers.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Services/Billing/Receipt.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Services/Billing/RefundOrder.php",
+            "to": "php-file:app/Services/Billing/Receipt.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Services/Billing/RefundOrder.php",
+            "to": "php-folder:app/Contracts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Services/Billing/RefundOrder.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Services/Billing/RefundOrder.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Services/Billing/StripeGateway.php",
+        "boxes": [
+          {
+            "part": "php-folder:app/Contracts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Providers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Services/Billing/StripeGateway.php",
+            "to": "php-folder:app/Contracts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Services/Billing/StripeGateway.php",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Providers",
+            "to": "php-file:app/Services/Billing/StripeGateway.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/helpers.php",
+        "boxes": [
+          {
+            "part": "php-file:app/Services/Billing/Receipt.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:app/Services/Billing/RefundOrder.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Services/Billing/Receipt.php",
+            "to": "php-file:app/helpers.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Services/Billing/RefundOrder.php",
+            "to": "php-file:app/Services/Billing/Receipt.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Services/Billing/RefundOrder.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Contracts",
+        "boxes": [
+          {
+            "part": "php-file:app/Services/Billing/RefundOrder.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:app/Services/Billing/StripeGateway.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Providers",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Services/Billing/RefundOrder.php",
+            "to": "php-folder:app/Contracts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Services/Billing/StripeGateway.php",
+            "to": "php-folder:app/Contracts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Services/Billing/RefundOrder.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Providers",
+            "to": "php-file:app/Services/Billing/StripeGateway.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Http",
+        "boxes": [
+          {
+            "part": "php-file:app/Services/Billing/Receipt.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Services/Billing/RefundOrder.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/helpers.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Contracts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Services/Billing/Receipt.php",
+            "to": "php-file:app/helpers.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Services/Billing/Receipt.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Services/Billing/RefundOrder.php",
+            "to": "php-file:app/Services/Billing/Receipt.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Services/Billing/RefundOrder.php",
+            "to": "php-folder:app/Contracts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Services/Billing/RefundOrder.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Services/Billing/RefundOrder.php",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Models",
+        "boxes": [
+          {
+            "part": "php-file:app/Services/Billing/Receipt.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:app/Services/Billing/RefundOrder.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Services/Billing/Receipt.php",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Services/Billing/RefundOrder.php",
+            "to": "php-file:app/Services/Billing/Receipt.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:app/Services/Billing/RefundOrder.php",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Services/Billing/RefundOrder.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Providers",
+        "boxes": [
+          {
+            "part": "php-file:app/Services/Billing/StripeGateway.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Contracts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Services/Billing/StripeGateway.php",
+            "to": "php-folder:app/Contracts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Services/Billing/StripeGateway.php",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Providers",
+            "to": "php-file:app/Services/Billing/StripeGateway.php",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Services/Billing",
+        "boxes": [
+          {
+            "part": "php-file:app/helpers.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Contracts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Providers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Services/Billing/Receipt.php",
+            "to": "php-file:app/helpers.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Services/Billing/Receipt.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Services/Billing/RefundOrder.php",
+            "to": "php-folder:app/Contracts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Services/Billing/RefundOrder.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Services/Billing/StripeGateway.php",
+            "to": "php-folder:app/Contracts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Services/Billing/StripeGateway.php",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Services/Billing/RefundOrder.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Providers",
+            "to": "php-file:app/Services/Billing/StripeGateway.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "php-file:app/Services/Billing/StripeGateway.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Providers",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Services/Billing/StripeGateway.php",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Providers",
+            "to": "php-file:app/Services/Billing/StripeGateway.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      }
+    ]
+  }
+]

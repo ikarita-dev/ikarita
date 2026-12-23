@@ -22,7 +22,7 @@ x-ikarita-format: "1"
 
 - Package: `activerecord in api/Gemfile`
 - Package: `pg ~> 1.5 in api/Gemfile`
-- Prisma schema: [`api/config/database.yml`](../../../api/config/database.yml)
+- engine set in: [`api/config/database.yml`](../../../api/config/database.yml)
 
 ## Not known from the code
 

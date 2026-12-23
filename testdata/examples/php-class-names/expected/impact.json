@@ -1,0 +1,962 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "php-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-app:.",
+    "selected": [
+      {
+        "part": "php-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:admin",
+        "boxes": [
+          {
+            "part": "php-folder:mapped",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:mapped",
+            "to": "php-folder:src",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:mapped",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:legacy",
+        "boxes": [
+          {
+            "part": "php-folder:mapped",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:mapped",
+            "to": "php-folder:src",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:legacy",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:mapped",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:mapped",
+        "boxes": [
+          {
+            "part": "php-folder:admin",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:legacy",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:more",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:mapped",
+            "to": "php-folder:src",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:admin",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:legacy",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:mapped",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:more",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:more",
+        "boxes": [
+          {
+            "part": "php-folder:mapped",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:mapped",
+            "to": "php-folder:src",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:mapped",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:more",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [
+          {
+            "part": "php-folder:admin",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:legacy",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:mapped",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:more",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:mapped",
+            "to": "php-folder:src",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:admin",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:legacy",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:mapped",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:more",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:admin",
+    "selected": [
+      {
+        "part": "php-file:admin/User.php",
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:src",
+            "to": "php-file:admin/User.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:admin",
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:src",
+            "to": "php-file:admin/User.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [
+          {
+            "part": "php-file:admin/User.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:src",
+            "to": "php-file:admin/User.php",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:legacy",
+    "selected": [
+      {
+        "part": "php-folder:legacy",
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:legacy/Old",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:legacy/Old",
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:legacy/Old",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [
+          {
+            "part": "php-folder:legacy/Old",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:legacy/Old",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:legacy/Old",
+    "selected": [
+      {
+        "part": "php-folder:legacy/Old",
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:legacy/Old/Mail",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:legacy/Old/Mail",
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:legacy/Old/Mail",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [
+          {
+            "part": "php-folder:legacy/Old/Mail",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:legacy/Old/Mail",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:legacy/Old/Mail",
+    "selected": [
+      {
+        "part": "php-file:legacy/Old/Mail/Sender.php",
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:src",
+            "to": "php-file:legacy/Old/Mail/Sender.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:legacy/Old/Mail",
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:src",
+            "to": "php-file:legacy/Old/Mail/Sender.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [
+          {
+            "part": "php-file:legacy/Old/Mail/Sender.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:src",
+            "to": "php-file:legacy/Old/Mail/Sender.php",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:mapped",
+    "selected": [
+      {
+        "part": "php-file:mapped/things.php",
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:mapped/things.php",
+            "to": "php-folder:src",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "php-file:mapped/things.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:mapped",
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:mapped/things.php",
+            "to": "php-folder:src",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "php-file:mapped/things.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [
+          {
+            "part": "php-file:mapped/things.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:mapped/things.php",
+            "to": "php-folder:src",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "php-file:mapped/things.php",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:more",
+    "selected": [
+      {
+        "part": "php-file:more/Extra.php",
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:src",
+            "to": "php-file:more/Extra.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:more",
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:src",
+            "to": "php-file:more/Extra.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [
+          {
+            "part": "php-file:more/Extra.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:src",
+            "to": "php-file:more/Extra.php",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src",
+    "selected": [
+      {
+        "part": "php-file:src/Base.php",
+        "boxes": [
+          {
+            "part": "php-file:src/Everything.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Everything.php",
+            "to": "php-file:src/Base.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Contract.php",
+        "boxes": [
+          {
+            "part": "php-file:src/Everything.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Everything.php",
+            "to": "php-file:src/Contract.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Everything.php",
+        "boxes": [
+          {
+            "part": "php-file:src/Base.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Contract.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Helper.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Level.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Near.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:admin",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:legacy",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:mapped",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:more",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:src/Model",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Everything.php",
+            "to": "php-file:src/Base.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Everything.php",
+            "to": "php-file:src/Contract.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Everything.php",
+            "to": "php-file:src/Helper.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Everything.php",
+            "to": "php-file:src/Level.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Everything.php",
+            "to": "php-file:src/Near.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Everything.php",
+            "to": "php-folder:admin",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Everything.php",
+            "to": "php-folder:legacy",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Everything.php",
+            "to": "php-folder:mapped",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Everything.php",
+            "to": "php-folder:more",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Everything.php",
+            "to": "php-folder:src/Model",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:mapped",
+            "to": "php-file:src/Level.php",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Helper.php",
+        "boxes": [
+          {
+            "part": "php-file:src/Everything.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Everything.php",
+            "to": "php-file:src/Helper.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Level.php",
+        "boxes": [
+          {
+            "part": "php-file:src/Everything.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:mapped",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Everything.php",
+            "to": "php-file:src/Level.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Everything.php",
+            "to": "php-folder:mapped",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:mapped",
+            "to": "php-file:src/Level.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Near.php",
+        "boxes": [
+          {
+            "part": "php-file:src/Everything.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Everything.php",
+            "to": "php-file:src/Near.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:admin",
+        "boxes": [
+          {
+            "part": "php-file:src/Everything.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Everything.php",
+            "to": "php-folder:admin",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:legacy",
+        "boxes": [
+          {
+            "part": "php-file:src/Everything.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Everything.php",
+            "to": "php-folder:legacy",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:mapped",
+        "boxes": [
+          {
+            "part": "php-file:src/Everything.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:src/Level.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Everything.php",
+            "to": "php-folder:mapped",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:mapped",
+            "to": "php-file:src/Level.php",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:more",
+        "boxes": [
+          {
+            "part": "php-file:src/Everything.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Everything.php",
+            "to": "php-folder:more",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [
+          {
+            "part": "php-folder:admin",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:legacy",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:mapped",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:more",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Everything.php",
+            "to": "php-folder:admin",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Everything.php",
+            "to": "php-folder:legacy",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Everything.php",
+            "to": "php-folder:mapped",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Everything.php",
+            "to": "php-folder:more",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:mapped",
+            "to": "php-file:src/Level.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src/Model",
+        "boxes": [
+          {
+            "part": "php-file:src/Everything.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Everything.php",
+            "to": "php-folder:src/Model",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src/Model",
+    "selected": [
+      {
+        "part": "php-file:src/Everything.php",
+        "boxes": [
+          {
+            "part": "php-file:src/Model/Customer.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Model/Order.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Everything.php",
+            "to": "php-file:src/Model/Customer.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Everything.php",
+            "to": "php-file:src/Model/Order.php",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Model/Customer.php",
+        "boxes": [
+          {
+            "part": "php-file:src/Everything.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Everything.php",
+            "to": "php-file:src/Model/Customer.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Model/Order.php",
+        "boxes": [
+          {
+            "part": "php-file:src/Everything.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Everything.php",
+            "to": "php-file:src/Model/Order.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src/Model",
+        "boxes": [
+          {
+            "part": "php-file:src/Everything.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Everything.php",
+            "to": "php-file:src/Model/Customer.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Everything.php",
+            "to": "php-file:src/Model/Order.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

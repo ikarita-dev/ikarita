@@ -186,8 +186,12 @@ machine_values! {
         Host = "host",
         /// A package of the catalog of a service or a database (21a).
         Package = "package",
-        /// The Prisma schema that gives the engine of a database (21a).
+        /// The file that sets the engine of a database: a Prisma schema or a
+        /// configuration file (21a).
         Schema = "schema",
+        /// A file that holds only the default engine of a database: the
+        /// environment can choose another one (31c, D573).
+        DefaultOf = "default-of",
         /// A variable that a file of a service or a database reads (21a).
         Variable = "variable",
         /// A variable with a prefix of a service or a database (21a).
@@ -239,8 +243,12 @@ machine_values! {
         /// (D321): approximate.
         Calls = "calls",
         /// A Ruby file names a constant that the used file owns (27c,
-        /// D403): approximate.
+        /// D403), or a PHP file names a function, a plain path or a table
+        /// of a framework (31c): approximate.
         Constant = "constant",
+        /// A PHP file names a class of the used file, and the rules of PHP
+        /// and of Composer give that one file (31c, D565): exact.
+        ClassName = "class-name",
         /// A file reads a content folder or a static folder (28a, D505):
         /// approximate.
         ReadsFolder = "reads-folder",
@@ -254,6 +262,7 @@ machine_values! {
         Crates = "crates",
         Go = "go",
         Rubygems = "rubygems",
+        Packagist = "packagist",
     }
 }
 
@@ -265,6 +274,7 @@ machine_values! {
         Wrangler = "wrangler",
         Js = "js",
         Ruby = "ruby",
+        Php = "php",
     }
 }
 

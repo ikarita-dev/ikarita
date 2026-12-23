@@ -1,0 +1,513 @@
+{
+  "format": 8,
+  "parts": [
+    {
+      "name": "js-app:chat",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Node.js program",
+      "label": "chat",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "Sends the messages of a guest to the reception.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "Sends the messages of a guest to the reception.",
+          "place": {
+            "path": "chat/package.json",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "chat/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "chat/package.json"
+      ]
+    },
+    {
+      "name": "js-file:chat/server.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "server.js",
+      "parent": "js-app:chat",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "chat/server.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "chat/server.js"
+      ]
+    },
+    {
+      "name": "js-file:public/js/menu.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "menu.js",
+      "parent": "js-folder:public/js",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "public/js/menu.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "public/js/menu.js"
+      ]
+    },
+    {
+      "name": "js-file:public/libs/picker/picker.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "picker.js",
+      "parent": "js-folder:public/libs/picker",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "public/libs/picker/picker.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "public/libs/picker/picker.js"
+      ]
+    },
+    {
+      "name": "js-file:resources/js/app.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "app.js",
+      "parent": "js-folder:resources/js",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "resources/js/app.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "resources/js/app.js"
+      ]
+    },
+    {
+      "name": "js-file:resources/js/calendar.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "calendar.js",
+      "parent": "js-folder:resources/js",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "resources/js/calendar.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "resources/js/calendar.js"
+      ]
+    },
+    {
+      "name": "js-folder:public/js",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "js",
+      "parent": "static-folder:public",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "public/js/menu.js",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:public/libs",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "libs",
+      "parent": "static-folder:public",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "public/libs/picker/picker.js",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:public/libs/picker",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "picker",
+      "parent": "js-folder:public/libs",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "public/libs/picker/index.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "public/libs/picker/index.html",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "public/libs/picker/picker.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "public/libs/picker/index.html"
+      ]
+    },
+    {
+      "name": "js-folder:resources",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "resources",
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "resources/js/app.js",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:resources/js",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "browser code",
+      "label": "js",
+      "parent": "js-folder:resources",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "resources/js/app.js",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-app:.",
+      "kind": "php-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Laravel app",
+      "label": "bookings",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "Rooms and bookings of a small hotel.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "Rooms and bookings of a small hotel.",
+          "place": {
+            "path": "composer.json",
+            "line": 4
+          },
+          "lastLine": 4
+        }
+      },
+      "facts": [],
+      "tags": [
+        "laravel/framework"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "composer.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "artisan",
+        "composer.json",
+        "package.json",
+        "webpack.mix.js"
+      ]
+    },
+    {
+      "name": "php-file:app/Models/Room.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Room.php",
+      "parent": "php-folder:app/Models",
+      "outputs": [],
+      "description": {
+        "summary": "A room that a guest can book.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "A room that a guest can book.",
+          "place": {
+            "path": "app/Models/Room.php",
+            "line": 6
+          },
+          "lastLine": 6
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Models/Room.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/Models/Room.php"
+      ]
+    },
+    {
+      "name": "php-folder:app",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Models/Room.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:app/Models",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Eloquent models",
+      "label": "Models",
+      "parent": "php-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Models/Room.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "static-folder:public",
+      "kind": "static-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "static folder",
+      "label": "public",
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "0"
+        },
+        {
+          "name": "served-at",
+          "value": "/"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "public/js/menu.js",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "js-file:resources/js/app.js",
+      "to": "js-file:resources/js/calendar.js",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "resources/js/app.js",
+            "line": 1
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "PHP code in configuration files, route files and templates",
+      "place": null
+    },
+    {
+      "text": "PHP routes, views and commands",
+      "place": null
+    },
+    {
+      "text": "PHP schedules, addresses and content folders",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "classes and functions that a service container, a facade, a hook or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "php-app:.",
+      "reason": "configuration",
+      "files": 1
+    }
+  ],
+  "notRead": []
+}

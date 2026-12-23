@@ -35,8 +35,12 @@ pub struct PackageFact {
     pub version: Option<String>,
     /// The path of the manifest that declares the package.
     pub manifest: String,
-    /// npm: the Prisma schema that gives the provider of `variants`.
+    /// The file that names the engine of `variants`: a Prisma schema, or a
+    /// configuration file.
     pub schema: Option<String>,
+    /// True when `schema` holds only a default, and the environment can
+    /// choose another engine (31c, D573).
+    pub by_default: bool,
 }
 
 /// A code part reads an environment variable with a fixed name (21a,

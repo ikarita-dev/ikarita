@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the libraries"
 description: "Specifies the libraries of the tool and of the share service, the licences that deny.toml allows, the content of deny.toml, and the rule for a new library."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T02:09:10+09:00" }
 ---
 
 This file is the fourth of four files on the repository of ikarita. It
@@ -76,6 +76,8 @@ licence of the version in `Cargo.lock` counts.
 | `toml_edit` | reader-rust, reader-wrangler, reader-js | TOML with the line of each key | `MIT OR Apache-2.0` |
 | `tree-sitter` 0.26 (with `tree-sitter-language` 0.1.7), `tree-sitter-go` 0.25 | reader-go, reader-js | Go files; 0.27 of `tree-sitter` and 0.1.8 of `tree-sitter-language` need Rust 1.90, and the minimum is 1.89 (`16a`) | `MIT` |
 | `tree-sitter-typescript` 0.23.2, `tree-sitter-javascript` 0.25.0 (from `0.1.0-alpha.5`) | reader-js | TypeScript, TSX and JavaScript files; both need only `tree-sitter-language` 0.1; about 3.3 MB more in the binary (`19a`, D229) | `MIT` |
+| `tree-sitter-ruby` 0.23.1 (from `0.1.0-alpha.13`) | reader-ruby | Ruby files (`27a`) | `MIT` |
+| `tree-sitter-php` 0.25.2 (from `0.1.0-alpha.20`) | reader-php | PHP files; its tables are 1.09 MB of the binary (`31a`, D557) | `MIT` |
 | `sha2` | core, share, view, service | the hash of a file, a page name, the delete token, the hashes of the content policy of the local page (`12g`) | `MIT OR Apache-2.0` |
 | `flate2` 1.1 (back end `miniz_oxide`) | share (`lock`) | raw DEFLATE | `MIT OR Apache-2.0` |
 | `aes-gcm` 0.11 (features `aes`, `alloc` only) | share (`lock`) | AES-256-GCM | `Apache-2.0 OR MIT` |

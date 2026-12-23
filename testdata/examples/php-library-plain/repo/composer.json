@@ -1,0 +1,9 @@
+{
+    "name": "acme/invoices",
+    "description": "Makes the invoices of a small company from a list of lines.",
+    "require": { "php": ">=8.2" },
+    "bin": ["bin/invoices"],
+    "autoload": {
+        "psr-4": { "Acme\\Invoices\\": "src/" }
+    }
+}

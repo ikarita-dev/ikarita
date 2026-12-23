@@ -29,14 +29,14 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-js::browser`](browser.md) · approximate · `use` line · [`crates/reader-js/src/browser.rs:16`](../../../../crates/reader-js/src/browser.rs#L16)
+- [module `ikarita-reader-js::browser`](browser.md) · approximate · `use` line · [`crates/reader-js/src/browser.rs:24`](../../../../crates/reader-js/src/browser.rs#L24)
 - [module `ikarita-reader-js::scan`](scan.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/scan.rs:11`](../../../../crates/reader-js/src/scan.rs#L11)
 - [module `ikarita-reader-js::tsconfig`](tsconfig.md) · approximate · `use` line · [`crates/reader-js/src/tsconfig.rs:12`](../../../../crates/reader-js/src/tsconfig.rs#L12)
 - [module `ikarita-reader-js::vercel`](vercel.md) · approximate · `use` line · [`crates/reader-js/src/vercel.rs:16`](../../../../crates/reader-js/src/vercel.rs#L16)
 - [module `ikarita-reader-js::word`](word.md) · approximate · `use` line · [`crates/reader-js/src/word.rs:10`](../../../../crates/reader-js/src/word.rs#L10)
 - [module `ikarita-reader-js::workers`](workers.md) · approximate · `use` line · [`crates/reader-js/src/workers.rs:10`](../../../../crates/reader-js/src/workers.rs#L10)
 
-Indirect: 16 more parts, through the parts above.
+Indirect: 17 more parts, through the parts above.
 
 ## Neighbours
 

@@ -4,9 +4,11 @@
 use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
 
-use ikarita_model::{ParseChannel, ParseServer as _, ParseStop, ReaderError, time_limit};
+use ikarita_model::{
+    ParseBound, ParseChannel, ParseServer as _, ParseStop, ReaderError, time_limit,
+};
 
-use super::{Bound, Failure, Kind, LIMIT, RbFile, RbServer, Read, Request};
+use super::{Failure, Kind, LIMIT, RbFile, RbServer, Read, Request};
 
 /// The parse of the files of one run of the reader; each file one time.
 pub(crate) struct RbFiles {
@@ -16,7 +18,7 @@ pub(crate) struct RbFiles {
     memory: Option<HashMap<String, Vec<u8>>>,
     done: HashMap<(String, Kind), Read>,
     /// The most files and bytes of one request.
-    pub(crate) bound: Bound,
+    pub(crate) bound: ParseBound,
 }
 
 impl RbFiles {
@@ -26,7 +28,7 @@ impl RbFiles {
             here: RbServer::new(root),
             memory: None,
             done: HashMap::new(),
-            bound: Bound::DEFAULT,
+            bound: ParseBound::DEFAULT,
         }
     }
 

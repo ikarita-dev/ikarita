@@ -1,0 +1,209 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "js-app:chat",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:chat",
+    "selected": [
+      {
+        "part": "js-app:chat",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:chat/server.js",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:public/js",
+    "selected": [
+      {
+        "part": "js-file:public/js/menu.js",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:public/js",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:public/libs",
+    "selected": [
+      {
+        "part": "js-folder:public/libs",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:public/libs/picker",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:public/libs/picker",
+    "selected": [
+      {
+        "part": "js-file:public/libs/picker/picker.js",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:public/libs/picker",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:resources",
+    "selected": [
+      {
+        "part": "js-folder:resources",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:resources/js",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:resources/js",
+    "selected": [
+      {
+        "part": "js-file:resources/js/app.js",
+        "boxes": [
+          {
+            "part": "js-file:resources/js/calendar.js",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:resources/js/app.js",
+            "to": "js-file:resources/js/calendar.js",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:resources/js/calendar.js",
+        "boxes": [
+          {
+            "part": "js-file:resources/js/app.js",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:resources/js/app.js",
+            "to": "js-file:resources/js/calendar.js",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:resources/js",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-app:.",
+    "selected": [
+      {
+        "part": "js-folder:resources",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:app",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "static-folder:public",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app",
+    "selected": [
+      {
+        "part": "php-folder:app",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:app/Models",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Models",
+    "selected": [
+      {
+        "part": "php-file:app/Models/Room.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:app/Models",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "static-folder:public",
+    "selected": [
+      {
+        "part": "js-folder:public/js",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:public/libs",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "static-folder:public",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

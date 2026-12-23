@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the skill"
 description: "Specifies the skill of ikarita: what it is, its complete text and header, where the command ikarita skill installs it, how the first ikarita map installs it and a later map updates it, and how a new version of the tool updates it."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:53:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T02:20:00+09:00" }
 ---
 
 This file specifies the skill, the text that tells an agent how to use
@@ -134,7 +134,8 @@ needed):
    check them after it. "Indirect" counts those that use it through others.
 4. Read "What the map did not look for": two parts with no line can still be
    related (a call over the network). `approximate`: a parse, no type-check;
-   `exact`: a Cargo dependency, an import, a `require` or a binding name.
+   `exact`: a Cargo dependency, an import, a `require`, a class name of PHP
+   or a binding name.
 5. A part that you change says "No description yet.": see below.
 6. For the data as JSON, run `ikarita map --json --dry-run`.
    The key `data` inside `map` holds the parts and the relations.

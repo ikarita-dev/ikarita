@@ -1,0 +1,75 @@
+---
+type: Map
+title: "Map of this repository"
+description: "The map of the architecture of this repository, made from its code by ikarita."
+x-ikarita-format: "1"
+x-ikarita-version: "0.0.0"
+---
+
+# Map of this repository
+
+ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows the parts at the top of the repository.
+
+## What the map did not look for
+
+- PHP code in configuration files, route files and templates
+- PHP routes, views and commands
+- PHP schedules, addresses and content folders
+- SQL tables
+- UTCP entry points
+- a static folder that a configuration of the framework moves
+- calls over the network with no fixed address or path in the code
+- calls through a trait
+- classes and functions that a service container, a facade, a hook or a name in a string gives
+- entry points of frameworks with no pattern
+- outside services and databases that no package of the catalog names
+- pages that show a content folder through more than 6 steps, or with no line of the map
+- services that the code reaches by an address from configuration or a variable
+- static and content folders of Go and Rust code
+- tests, examples, benchmarks and build scripts
+- the database engine that the environment chooses: the map shows the default of the configuration
+  - [`config/app.php:8`](../../config/app.php#L8)
+- the difference between a read and a write
+
+## Descriptions
+
+15 of 21 parts have no description.
+
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
+
+- [CakePHP app `.`](php-app/@root.md) · [`composer.json`](../../composer.json)
+- [PHP file `src/Controller/BooksController.php`](php-app/@root/src/+c+ontroller/+b+ooks+c+ontroller~2ephp.md) · [`src/Controller/BooksController.php`](../../src/Controller/BooksController.php)
+- [PHP file `src/Model/Table/AuthorsTable.php`](php-app/@root/src/+m+odel/+t+able/+a+uthors+t+able~2ephp.md) · [`src/Model/Table/AuthorsTable.php`](../../src/Model/Table/AuthorsTable.php)
+- [PHP file `src/Model/Table/LoansTable.php`](php-app/@root/src/+m+odel/+t+able/+l+oans+t+able~2ephp.md) · [`src/Model/Table/LoansTable.php`](../../src/Model/Table/LoansTable.php)
+- [CakePHP plugins `plugins`](php-app/@root/plugins.md) · [`plugins/Fines/src/Controller/FinesController.php`](../../plugins/Fines/src/Controller/FinesController.php)
+- [folder `plugins/Fines`](php-app/@root/plugins/+f+ines.md) · [`plugins/Fines/src/Controller/FinesController.php`](../../plugins/Fines/src/Controller/FinesController.php)
+- [folder `plugins/Fines/src`](php-app/@root/plugins/+f+ines/src.md) · [`plugins/Fines/src/Controller/FinesController.php`](../../plugins/Fines/src/Controller/FinesController.php)
+- [folder `plugins/Fines/src/Controller`](php-app/@root/plugins/+f+ines/src/+c+ontroller.md) · [`plugins/Fines/src/Controller/FinesController.php`](../../plugins/Fines/src/Controller/FinesController.php)
+- [folder `plugins/Fines/src/Model`](php-app/@root/plugins/+f+ines/src/+m+odel.md) · [`plugins/Fines/src/Model/Table/FinesTable.php`](../../plugins/Fines/src/Model/Table/FinesTable.php)
+- [folder `plugins/Fines/src/Model/Table`](php-app/@root/plugins/+f+ines/src/+m+odel/+t+able.md) · [`plugins/Fines/src/Model/Table/FinesTable.php`](../../plugins/Fines/src/Model/Table/FinesTable.php)
+- [folder `src`](php-app/@root/src.md) · [`src/Application.php`](../../src/Application.php)
+- [CakePHP controllers `src/Controller`](php-app/@root/src/+c+ontroller.md) · [`src/Controller/AppController.php`](../../src/Controller/AppController.php)
+- [folder `src/Model`](php-app/@root/src/+m+odel.md) · [`src/Model/Entity/Book.php`](../../src/Model/Entity/Book.php)
+- [CakePHP entities `src/Model/Entity`](php-app/@root/src/+m+odel/+e+ntity.md) · [`src/Model/Entity/Book.php`](../../src/Model/Entity/Book.php)
+- [CakePHP tables `src/Model/Table`](php-app/@root/src/+m+odel/+t+able.md) · [`src/Model/Table/AuthorsTable.php`](../../src/Model/Table/AuthorsTable.php)
+
+## The top of the repository
+
+The top of the repository has 2 parts and 1 relation.
+
+```mermaid
+flowchart TB
+  data_store__database_mysql[("MySQL database MySQL")]
+  php_app___Aroot("CakePHP app . · website")
+  php_app___Aroot --> data_store__database_mysql
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
+
+### Row 1
+
+- [CakePHP app `.`](php-app/@root.md) · website · No description yet. · uses 1, used by 0
+
+### Row 2
+
+- [MySQL database `MySQL`](data-store/database-mysql.md) · MySQL database. · uses 0, used by 1

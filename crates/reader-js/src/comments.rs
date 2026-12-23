@@ -5,7 +5,7 @@ use tree_sitter::Tree;
 
 use crate::component::{Flavor, mask};
 use crate::parse::{Grammar, JsParser};
-use crate::tokens;
+use ikarita_model::tokens;
 
 /// The comments and the tokens on more than one line; `None` when the file
 /// does not parse. In a component file, only the script blocks have

@@ -10,12 +10,11 @@
 use std::io::Read as _;
 use std::path::{Path, PathBuf};
 
-use ikarita_model::{ParseServer, ReaderError, Served};
+use ikarita_model::{ParseServer, ReaderError, Served, tokens};
 use serde::{Deserialize, Serialize};
 
 use crate::parse::{DslFile, Gemfile, Gemspec, RbFile, RbParser};
 use crate::stack::STACK;
-use crate::tokens;
 
 /// The largest file that the reader reads: 4 MiB (27a).
 pub(crate) const LIMIT: u64 = 4 << 20;
@@ -213,10 +212,8 @@ pub(crate) fn child_server() -> RbServer {
     RbServer::new(Path::new(".").to_owned())
 }
 
-mod batch;
 mod files;
 
-pub(crate) use batch::Bound;
 pub(crate) use files::RbFiles;
 
 #[cfg(test)]

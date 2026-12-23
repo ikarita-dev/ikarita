@@ -1,12 +1,12 @@
 ---
 type: Handoff
-title: "Handoff — the state of 2026-12-23"
+title: "Handoff — the state of 2026-12-24"
 description: "The state of the work on ikarita: the published version, the release that is prepared, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:53:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T02:35:00+09:00" }
 ---
 
-# Handoff — the state of 2026-12-23
+# Handoff — the state of 2026-12-24
 
 Read this first when the work resumes. Then read the
 [brief](/brief.md) (the four questions), the [build map](/build/map.md)
@@ -14,8 +14,8 @@ and the newest entries of the [log](/log.md).
 
 ## 1. State
 
-- **Published:** `0.1.0-alpha.18` (2026-12-23), tag `v0.1.0-alpha.18` on
-  `0db0ec8b`. Thirteen crates on crates.io, the GitHub Release with the
+- **Published:** `0.1.0-alpha.19` (2026-12-24), tag `v0.1.0-alpha.19` on
+  `f0aa92c1`. Thirteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
 - **Ruby is complete:** releases A, B and C (specs `27a` to `27e`) are in
   `0.1.0-alpha.13`, `0.1.0-alpha.14` and `0.1.0-alpha.15`. Issue #8 is
@@ -23,8 +23,9 @@ and the newest entries of the [log](/log.md).
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `feat/description-file`
-  (section 3), and the branches of the audit (below). `feat/folders-a` and `docs/content-static-spec` are merged into
+- **Branches with work on them:** `feat/php-a` and `docs/python-spec`
+  (section 3), and the branches of the audit (below).
+  `feat/description-file` and `chore/ci-macos-and-prompt` are merged into
   `development`; delete them only with the owner's yes.
 - **The audit of December** runs on its own branches. Its reports are on
   `audit/2026-12-reports`. Its repairs are on `fix/fleet-size-check`
@@ -37,30 +38,39 @@ and the newest entries of the [log](/log.md).
   flaky start of `wrangler dev` (see the log of 2026-12-21); its repair
   is on `fix/browser-service-ports`.
 
-## 2. The release `0.1.0-alpha.18`
+## 2. The release `0.1.0-alpha.19`
 
-It is published (2026-12-23, run 51320148895): the site, the thirteen
-crates and the GitHub Release. It carries release A of the content folders and the static
-folders ([28a](/spec/28a-content-and-static-folders.md),
-[28b](/spec/28b-content-and-static-work.md), D500 to D512 and D541 to
-D546), for JavaScript, TypeScript and Ruby:
+It is published (2026-12-24, run 51378677051): the site, the thirteen
+crates and the GitHub Release. It carries the descriptions outside the code
+([29a](/spec/29a-description-file.md),
+[29b](/spec/29b-description-file-command.md),
+[29c](/spec/29c-description-file-page.md), D513 to D527, D547 to D549 and
+D590 to D596) and the new prompt for an agent (D551):
 
-- One box for a folder of content that the code reads, with `shown at`:
-  the pages and the routes that show the content.
-- One box for the static folder that a website serves, inside its App.
-- The changed files of a folder, on its card in the change view.
+- Each description goes into `docs/ikarita/descriptions/`, with its
+  writer, date and commit. No code file changes.
+- The command `ikarita describe`, and `Edit`, `Save` and `Commit` on a card
+  of `ikarita open`.
+- There is nothing to choose: `ikarita template` is gone (D590).
+- `ikarita check` only warns on a missing description, unless
+  `ikarita.toml` has `required = true` (D594).
+- A folder that git ignores keeps the texts on the computer (D593), and a
+  shared map says "a person" (D596).
+- The first page of `ikarita open` comes at once in Safari (23b).
 
-The map data is format 6 and the snapshot is version 8 (D543). A share of
-an older version opens with the view of its version (D84). The committed
-map of a repository gets one larger change at the update; the README says
-it.
+The map data is format 7 and the snapshot is version 9 (D548). A share of
+an older version opens with the view of its version (D84). The README says
+what the update changes in a repository.
 
 The record of the release is in
-[ticket 21](/build/tickets/21-release.md); no new crate.
+[ticket 21](/build/tickets/21-release.md); no new crate. The owner gave the
+lead the open decisions and the publication of each finished release until
+the Python reader is published (2026-12-24).
 
-The release before it, `0.1.0-alpha.17`, is the smooth start
-([30a](/spec/30a-smooth-start.md), D530 to D540). There is no Windows and
-no Homebrew yet.
+The release before it, `0.1.0-alpha.18`, is release A of the content
+folders and the static folders ([28a](/spec/28a-content-and-static-folders.md),
+[28b](/spec/28b-content-and-static-work.md)). There is no Windows and no
+Homebrew yet.
 
 ## 3. Next: each piece that makes the app
 
@@ -68,22 +78,16 @@ The owner's rule (2026-12-20): **the map shows each piece that makes the
 running app, not only its code.** It leaves out what does not run in the
 app and what a person does not need to understand it.
 
-The owner confirmed this order of the releases on 2026-12-23:
+The order of the next releases (the owner, 2026-12-23):
 
-1. **`0.1.0-alpha.19`: the description file (spec 29) and the new prompt
-   for an agent** (D551). Spec 29 (`29a`, `29b`, `29c`) is built on
-   `feat/description-file` and waits for its release. The owner confirmed
-   its rows on 2026-12-23 and gave the permission to publish when all is
-   green. There is nothing to choose: `ikarita template` is gone (D590),
-   and `ikarita check` only warns by default (D594).
-2. **PHP (issue #9), from `0.1.0-alpha.20`**, probably in more than one
-   small release. PHP gets its static folder with its reader.
-3. **Python (issue #10).**
-4. **Release B of the content folders and the static folders:** Go, Rust
+1. **PHP (issue #9), in three small releases** (specs `31a` to `31g`, on
+   the branch `feat/php-a`): release A is `0.1.0-alpha.20`, release B
+   `0.1.0-alpha.21` and release C `0.1.0-alpha.22`. Release A is built and
+   waits for its release. Its new crate `ikarita-reader-php` needs a first
+   publish by hand (`16b`, "A new crate").
+2. **Python (issue #10).**
+3. **Release B of the content folders and the static folders:** Go, Rust
    and the source folder of a Wrangler file (D510).
-
-The version numbers after `0.1.0-alpha.20` move when PHP needs more than
-one release.
 
 ## 4. Other open items
 
@@ -103,11 +107,18 @@ one release.
   drop today), #19 (test the component files on real Vue, Nuxt and Svelte
   repositories), #20 (polish the grid of dots; it waits for the end of the
   holidays).
-- **Sizes:** the page `example-fleet` is 283 480 of 285 000 bytes. The page
-  script and style in mode `local` are 176 526 of 180 000 bytes.
+- **Sizes:** the page `example-fleet` is 283 420 of 285 000 bytes. The page
+  script and style in mode `local` are 177 166 of 180 000 bytes.
 - **Known points of the map from the Ruby tests:** dense model folders,
   a long list of entry points on the card of a Rails app, no phone layout
   of the map.
+- **Dense pictures of a large folder**, in each language. The PHP tests
+  show it best: in a public Laravel app, `app/Models` has 109 files and
+  1 061 lines, and `app/` has 19 folders and 97 lines. The lines are right,
+  but the picture is hard to read. Two ideas: in the impact view, draw only
+  the parts that relate to the chosen part; in the structure view, fold what
+  has no line to the rest, or start from the list for a large folder. This
+  is work on the view, not on a reader.
 - **D331** (the zoom stays when the card opens): the owner asked for an
   explanation; it is still owed.
 - **`cargo package` warns** "ignoring test … not included in the

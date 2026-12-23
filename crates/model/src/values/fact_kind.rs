@@ -12,6 +12,7 @@ impl FactKind {
                 | FactKind::GoImport
                 | FactKind::PackageDependency
                 | FactKind::Import
+                | FactKind::ClassName
                 | FactKind::Binding
                 | FactKind::ServedFolder
                 | FactKind::Package
@@ -35,6 +36,7 @@ impl FactKind {
                 | FactKind::Address
                 | FactKind::Calls
                 | FactKind::Constant
+                | FactKind::ClassName
                 | FactKind::ReadsFolder
         )
     }

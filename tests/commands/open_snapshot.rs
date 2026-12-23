@@ -78,7 +78,7 @@ fn the_snapshot_follows_14a() {
             "served"
         ]
     );
-    assert_eq!(snapshot["snapshot"], 9);
+    assert_eq!(snapshot["snapshot"], 10);
     // 29c: only the page of the local server names the description files.
     assert_eq!(snapshot["descriptionFiles"], Value::Null);
     assert_eq!(snapshot["served"], false);

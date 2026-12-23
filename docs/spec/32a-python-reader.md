@@ -8,9 +8,9 @@ generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T00:37:54+09:00" 
 ---
 
 This file is the first of eight files on the Python reader (issue 10).
-Nothing is built. The owner gave the open decisions of this reader to the
-lead on 2026-12-24. The rows D610 to D649 are proposals: they are in 32h,
-not in [decisions](/decisions.md).
+The owner gave the open decisions of this reader to the lead on 2026-12-24,
+and the lead decided them on the same day. The rows D610 to D640 are in 32h;
+those of release A go to [decisions](/decisions.md) with its build.
 
 | File | What it specifies | Release |
 | --- | --- | --- |

@@ -67,7 +67,7 @@ fn the_first_catalog_has_its_counts() {
         .iter()
         .filter(|p| p.target.is_none())
         .count();
-    assert_eq!((catalog.packages().len(), none), (249, 6));
+    assert_eq!((catalog.packages().len(), none), (352, 10));
     let never = catalog
         .hosts()
         .iter()
@@ -236,7 +236,9 @@ fn each_form_of_a_field_is_checked() {
     );
     assert_eq!(
         problems(ONE_TARGET, "pip | stripe | - | - | stripe\n"),
-        ["packages.txt line 1: the ecosystem \"pip\" is not `npm`, `crates`, `go` or `rubygems`"]
+        [
+            "packages.txt line 1: the ecosystem \"pip\" is not `npm`, `crates`, `go`, `rubygems` or `packagist`"
+        ]
     );
 }
 

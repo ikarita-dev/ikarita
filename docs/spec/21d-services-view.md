@@ -34,7 +34,8 @@ words; 12e, "Facts"):
 | `name` | Word | Example of a line |
 | --- | --- | --- |
 | `package` | `package` | `package stripe ^14.2.0 in web/package.json` |
-| `schema` | `Prisma schema` | `Prisma schema prisma/schema.prisma` |
+| `schema` | `engine set in` | `engine set in prisma/schema.prisma`, `engine set in config/database.yml` (D608) |
+| `default-of` | `engine by default (the environment can change it)` | `engine by default (the environment can change it) config/database.php` (31c, D573) |
 | `variable` | `variable that these files read` | `variable that these files read STRIPE_SECRET_KEY` |
 | `variable-by-name` | `variable with its name` | `variable with its name STRIPE_WEBHOOK_SECRET` |
 | `schedule` | `schedule (UTC)` | `schedule (UTC) 17 3 * * *` |

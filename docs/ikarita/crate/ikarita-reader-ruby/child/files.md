@@ -23,7 +23,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/child/files.rs:7`](../../../../../crates/reader-ruby/src/child/files.rs#L7)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/child/files.rs:8`](../../../../../crates/reader-ruby/src/child/files.rs#L8)
 
 ## Used by
 

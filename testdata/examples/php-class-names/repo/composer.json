@@ -1,0 +1,12 @@
+{
+    "name": "acme/names",
+    "description": "Shows each way in which PHP code names a class of another file.",
+    "autoload": {
+        "psr-4": {
+            "Acme\\": ["src/", "more/"],
+            "Acme\\Admin\\": "admin/"
+        },
+        "psr-0": { "Old_": "legacy/" },
+        "classmap": ["mapped/"]
+    }
+}

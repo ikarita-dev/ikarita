@@ -1,0 +1,73 @@
+---
+type: Part
+title: "CakePHP app ."
+description: "No description yet."
+x-ikarita-format: "1"
+---
+
+[Map](../README.md) › CakePHP app `.`
+
+# CakePHP app `.`
+
+- Kind: CakePHP app
+- Output: website
+- Code: [`composer.json`](../../../composer.json)
+- Tags: `cakephp/cakephp`
+
+## What it does
+
+No description yet.
+
+Not on the map: 1 script, 3 configuration files.
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [MySQL database `MySQL`](../data-store/database-mysql.md) · exact · 5 relations of parts inside · [`plugins/Fines/src/Model/Table/FinesTable.php:5`](../../../plugins/Fines/src/Model/Table/FinesTable.php#L5)
+
+## Used by
+
+None.
+
+## Neighbours
+
+```mermaid
+flowchart TB
+  data_store__database_mysql[("MySQL database MySQL")]
+  php_app___Aroot("CakePHP app . · website"):::this
+  php_app___Aroot --> data_store__database_mysql
+  classDef this stroke-width:3px
+```
+
+## Inside
+
+This part has 3 parts inside, 1 related part outside and 4 relations.
+
+```mermaid
+flowchart TB
+  data_store__database_mysql[("MySQL database MySQL")]:::outside
+  subgraph php_app___Aroot ["CakePHP app . · website"]
+    php_app___Aroot__plugins["CakePHP plugins plugins"]
+    php_app___Aroot__src["folder src"]
+    php_app___Aroot__webroot["static folder webroot"]
+  end
+  php_app___Aroot__plugins --> data_store__database_mysql
+  php_app___Aroot__plugins -.-> php_app___Aroot__src
+  php_app___Aroot__src --> data_store__database_mysql
+  php_app___Aroot__src -.-> php_app___Aroot__plugins
+  classDef outside stroke-dasharray:4 3
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [CakePHP plugins `plugins`](@root/plugins.md) · No description yet. · uses 2, used by 1
+- [static folder `webroot`](@root/webroot.md) · Static folder: files `1 .css`. · uses 0, used by 0
+
+### Row 2
+
+- [folder `src`](@root/src.md) · No description yet. · uses 2, used by 1

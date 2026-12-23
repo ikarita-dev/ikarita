@@ -29,7 +29,6 @@ const LANGUAGES: &[(&str, &[&str])] = &[
     ("Lua", &["lua"]),
     ("OCaml", &["ml", "mli"]),
     ("Objective-C", &["mm"]),
-    ("PHP", &["php"]),
     ("Perl", &["pl", "pm"]),
     ("PowerShell", &["ps1"]),
     ("Python", &["py"]),

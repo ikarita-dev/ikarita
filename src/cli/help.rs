@@ -101,8 +101,8 @@ Options:
   --version          Show the version
 
 Each command takes --json: one JSON document on standard output.
-Exit codes: 0 success, 1 check found an old map or a changed part with
-no description, or hooks found a hook that you must change, 2 an error.
+Exit codes: 0 success, 1 check found an old map or a changed part that
+needs a description, or hooks found a hook that you must change, 2 an error.
 
 Examples:
 {examples}"
