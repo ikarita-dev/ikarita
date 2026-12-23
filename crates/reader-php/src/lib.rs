@@ -8,6 +8,7 @@ mod composer;
 mod describe;
 mod engine;
 mod entries;
+mod entry_points;
 mod facts;
 mod frameworks;
 mod index;
@@ -18,6 +19,7 @@ mod parse;
 mod parts;
 mod paths;
 mod require;
+mod routes;
 mod run;
 mod services;
 mod stack;
@@ -76,7 +78,7 @@ impl Reader for PhpReader {
         on_large_stack("php-reader", STACK, move || {
             let mut files = PhpFiles::new(root, channel);
             let found = run::run(&tree.files, &mut files)?;
-            facts::facts(&tree.files, &found, &files)
+            facts::facts(&tree.files, &found, &mut files)
         })?
     }
 }

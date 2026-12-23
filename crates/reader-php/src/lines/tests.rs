@@ -8,7 +8,7 @@ fn facts_of(files: &[(&str, &str)]) -> Facts {
     repo.sort();
     let mut memory = PhpFiles::in_memory(files);
     let found = run::run(&repo, &mut memory).expect("a run");
-    facts::facts(&repo, &found, &memory).expect("the facts")
+    facts::facts(&repo, &found, &mut memory).expect("the facts")
 }
 
 /// The lines of a repository: `from > to (fact name) line`.

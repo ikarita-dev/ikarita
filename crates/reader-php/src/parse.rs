@@ -5,17 +5,24 @@ mod convention;
 mod doc;
 mod env;
 mod errors;
+mod eval;
+mod members;
 mod names;
 mod path;
+mod script;
 mod settings;
+mod value;
 mod walk;
 
 pub(crate) use convention::{Convention, Named};
 pub(crate) use doc::Doc;
 pub(crate) use env::EnvRead;
 pub(crate) use errors::has_error;
+pub(crate) use members::{Attribute, Method, ViewCall};
 pub(crate) use path::Start;
+pub(crate) use script::Script;
 pub(crate) use settings::{Keyed, Setting};
+pub(crate) use value::{Base, Chain, HOLE, Link, Root, Value};
 
 /// The most references of one file that count (31a).
 pub(crate) const REFERENCES: usize = 10_000;
@@ -26,10 +33,17 @@ pub(crate) struct Decl {
     /// The full name, with no leading `\`: `App\Models\Order`.
     pub name: String,
     pub line: u32,
+    /// True for an abstract class, and for each declaration that is no
+    /// class: it answers no route and is no command.
+    pub is_abstract: bool,
     /// The full names of `extends`.
     pub extends: Vec<String>,
     /// The PHPDoc block of the declaration (31b, D562).
     pub doc: Option<Doc>,
+    pub methods: Vec<Method>,
+    pub attributes: Vec<Attribute>,
+    /// The texts that name a command, with their member (31e, D579).
+    pub texts: Vec<(String, String)>,
 }
 
 /// One class name of the file, with its full name (31c, D565).
@@ -81,6 +95,11 @@ pub(crate) struct PhpFile {
     pub pdo: Vec<(String, u32)>,
     /// The settings of a file that returns an array (31c, D573).
     pub settings: Vec<Keyed>,
+    pub views: Vec<ViewCall>,
+    /// The words and the classes of `$commands->add('x', X::class)`.
+    pub added: Vec<(String, String)>,
+    /// The line of the first comment with `@Route(`.
+    pub comment_route: Option<u32>,
     /// The first line of a `require` whose path is not a fixed text.
     pub dynamic: Option<u32>,
     /// The first PHPDoc block of the file before any code (31b, step 3).
@@ -112,6 +131,17 @@ impl PhpParser {
 
     pub(crate) fn tree(&mut self, source: &str) -> Option<Tree> {
         self.parser.parse(source, None)
+    }
+
+    /// The calls of a file of routes, commands or providers.
+    pub(crate) fn script(&mut self, source: &str) -> Script {
+        self.tree(source).map_or_else(
+            || Script {
+                partial: true,
+                ..Script::default()
+            },
+            |tree| script::script(&tree, source),
+        )
     }
 
     /// The facts of a code file.
@@ -155,3 +185,6 @@ pub(crate) fn fixed_text(node: Node<'_>, source: &str) -> Option<String> {
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+mod script_tests;

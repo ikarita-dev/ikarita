@@ -18,6 +18,14 @@ pub(crate) const ENV_DYNAMIC: &str = "environment variables with a name that is 
 pub(crate) const DEFAULT_ENGINE: &str = "the database engine that the environment chooses: the map shows the default of the configuration";
 pub(crate) const REFUSED: &str = "files too large or too deeply nested to read";
 pub(crate) const OVER_FILES: &str = "code files over the limit of the map";
+pub(crate) const NOT_ON_MAP: &str = "routes whose controller is not on the map";
+pub(crate) const PATH_NOT_FIXED: &str = "routes whose path is not a fixed text";
+pub(crate) const PACKAGE_ROUTES: &str = "routes that a package adds with a method";
+pub(crate) const NOT_LOADED: &str = "route files that no code loads by a fixed path";
+pub(crate) const UNREADABLE_ROUTES: &str = "route files that cannot be read";
+pub(crate) const COMMENT_ROUTES: &str = "routes in comments";
+pub(crate) const VIEW_NOT_FIXED: &str = "views with a name that is not a fixed text";
+pub(crate) const COMMAND_NOT_FIXED: &str = "commands with a name that is not a fixed text";
 pub(crate) const LATER: [&str; 2] = [
     "PHP routes, views and commands",
     "PHP schedules, addresses and content folders",
@@ -41,6 +49,14 @@ pub fn not_looked_for_texts() -> Vec<String> {
         DEFAULT_ENGINE,
         REFUSED,
         OVER_FILES,
+        NOT_ON_MAP,
+        PATH_NOT_FIXED,
+        PACKAGE_ROUTES,
+        NOT_LOADED,
+        UNREADABLE_ROUTES,
+        COMMENT_ROUTES,
+        VIEW_NOT_FIXED,
+        COMMAND_NOT_FIXED,
     ]
     .into_iter()
     .chain(LATER)
@@ -67,7 +83,7 @@ pub(crate) fn of_file(path: &str, read: Option<&Read>) -> Vec<NotLookedFor> {
         .into_iter()
         .flatten()
         .collect(),
-        None => Vec::new(),
+        Some(Read::Script(_)) | None => Vec::new(),
     }
 }
 

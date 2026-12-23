@@ -290,7 +290,26 @@
         }
       ],
       "tags": [],
-      "entryPoints": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /orders/{order}",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/OrderController.php",
+            "line": 14
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /orders/{order}/refund",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/OrderController.php",
+            "line": 19
+          }
+        }
+      ],
       "pages": [],
       "code": {
         "path": "app/Http/Controllers/OrderController.php",

@@ -6,7 +6,7 @@ use ikarita_model::{
     ParseBound, ParseChannel, ParseServer as _, ParseStop, ReaderError, time_limit,
 };
 
-use super::{Failure, LIMIT, PhpFile, PhpServer, Read, Request};
+use super::{Failure, LIMIT, PhpFile, PhpServer, Read, Request, Script};
 
 /// The files of one run of the reader: each code file is parsed one time,
 /// with many files in each request to the parse child (D490).
@@ -16,6 +16,7 @@ pub(crate) struct PhpFiles {
     /// The texts of the files of a unit test, in place of the disk.
     memory: Option<HashMap<String, Vec<u8>>>,
     done: HashMap<String, Read>,
+    scripts: HashMap<String, Read>,
     /// The most files and bytes of one request.
     pub(crate) bound: ParseBound,
 }
@@ -27,6 +28,7 @@ impl PhpFiles {
             here: PhpServer::new(root),
             memory: None,
             done: HashMap::new(),
+            scripts: HashMap::new(),
             bound: ParseBound::DEFAULT,
         }
     }
@@ -75,15 +77,41 @@ impl PhpFiles {
         &mut self,
         paths: impl IntoIterator<Item = &'p String>,
     ) -> Result<(), ReaderError> {
+        self.read(paths, false)
+    }
+
+    /// The calls of a file of routes, commands or providers; `None` when a
+    /// limit refuses the file.
+    ///
+    /// # Errors
+    ///
+    /// As `read_all`.
+    pub(crate) fn script(&mut self, path: &String) -> Result<Option<&Script>, ReaderError> {
+        self.read([path], true)?;
+        Ok(match self.scripts.get(path) {
+            Some(Read::Script(script)) => Some(script),
+            _ => None,
+        })
+    }
+
+    fn done(&self, scripts: bool) -> &HashMap<String, Read> {
+        if scripts { &self.scripts } else { &self.done }
+    }
+
+    fn read<'p>(
+        &mut self,
+        paths: impl IntoIterator<Item = &'p String>,
+        scripts: bool,
+    ) -> Result<(), ReaderError> {
         let mut todo: Vec<String> = paths
             .into_iter()
-            .filter(|path| !self.done.contains_key(*path))
+            .filter(|path| !self.done(scripts).contains_key(*path))
             .cloned()
             .collect();
         todo.dedup();
         let sizes: Vec<u64> = todo.iter().map(|path| self.size(path)).collect();
         for range in self.bound.split(&sizes) {
-            self.parse(&todo[range])?;
+            self.parse(&todo[range], scripts)?;
         }
         Ok(())
     }
@@ -112,13 +140,13 @@ impl PhpFiles {
 
     /// Parses the files of one request. When the child stops, each file
     /// goes again alone: a file that stops a child alone is refused (D163).
-    fn parse(&mut self, files: &[String]) -> Result<(), ReaderError> {
-        let reads = match self.ask(files)? {
+    fn parse(&mut self, files: &[String], scripts: bool) -> Result<(), ReaderError> {
+        let reads = match self.ask(files, scripts)? {
             Some(reads) => reads,
             None if files.len() == 1 => vec![Read::Refused],
             None => {
                 for file in files {
-                    self.parse(std::slice::from_ref(file))?;
+                    self.parse(std::slice::from_ref(file), scripts)?;
                 }
                 return Ok(());
             }
@@ -128,22 +156,28 @@ impl PhpFiles {
                 "the parse child of the PHP reader gave a reply with another count of files",
             ));
         }
-        self.done.extend(files.iter().cloned().zip(reads));
+        let done = if scripts {
+            &mut self.scripts
+        } else {
+            &mut self.done
+        };
+        done.extend(files.iter().cloned().zip(reads));
         Ok(())
     }
 
     /// One request; `None` when its child stopped.
-    fn ask(&mut self, files: &[String]) -> Result<Option<Vec<Read>>, ReaderError> {
+    fn ask(&mut self, files: &[String], scripts: bool) -> Result<Option<Vec<Read>>, ReaderError> {
         if let Some(memory) = &self.memory {
             let mut reads = Vec::with_capacity(files.len());
             for path in files {
                 let bytes = memory.get(path).cloned().unwrap_or_default();
-                reads.push(self.here.content(&bytes).0?);
+                reads.push(self.here.content(&bytes, scripts).0?);
             }
             return Ok(Some(reads));
         }
         let request = serde_json::to_vec(&Request {
             files: files.to_vec(),
+            scripts,
         })
         .map_err(internal)?;
         let reply = match &mut self.channel {

@@ -1,0 +1,46 @@
+---
+type: Part
+title: "module ikarita-reader-php::entry_points"
+description: "Puts the routes of a PHP app on the files that answer them, at the line of the method."
+x-ikarita-format: "1"
+---
+
+[Map](../../README.md) › [crate `ikarita-reader-php`](../ikarita-reader-php.md) › module `ikarita-reader-php::entry_points`
+
+# module `ikarita-reader-php::entry_points`
+
+- Kind: module
+- Code: [`crates/reader-php/src/entry_points.rs`](../../../../crates/reader-php/src/entry_points.rs)
+
+## What it does
+
+> Puts the routes of a PHP app on the files that answer them, at the line of the method.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 5cf9771.
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/entry_points.rs:3`](../../../../crates/reader-php/src/entry_points.rs#L3)
+- [module `ikarita-reader-php::apps`](apps.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/entry_points.rs:5`](../../../../crates/reader-php/src/entry_points.rs#L5)
+- [module `ikarita-reader-php::child`](child.md) · approximate · `use` line · [`crates/reader-php/src/entry_points.rs:6`](../../../../crates/reader-php/src/entry_points.rs#L6)
+- [module `ikarita-reader-php::entries`](entries.md) · approximate · `use` line · [`crates/reader-php/src/entry_points.rs:7`](../../../../crates/reader-php/src/entry_points.rs#L7)
+- [module `ikarita-reader-php::index`](~69ndex.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/entry_points.rs:8`](../../../../crates/reader-php/src/entry_points.rs#L8)
+- [module `ikarita-reader-php::kinds`](kinds.md) · approximate · `use` line · [`crates/reader-php/src/entry_points.rs:9`](../../../../crates/reader-php/src/entry_points.rs#L9)
+- [module `ikarita-reader-php::lines`](lines.md) · approximate · `use` line · [`crates/reader-php/src/entry_points.rs:10`](../../../../crates/reader-php/src/entry_points.rs#L10)
+- [module `ikarita-reader-php::parts`](parts.md) · approximate · `use` line · [`crates/reader-php/src/entry_points.rs:11`](../../../../crates/reader-php/src/entry_points.rs#L11)
+- [module `ikarita-reader-php::routes`](routes.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-php/src/entry_points.rs:12`](../../../../crates/reader-php/src/entry_points.rs#L12)
+- [module `ikarita-reader-php::run`](run.md) · approximate · `use` line · [`crates/reader-php/src/entry_points.rs:13`](../../../../crates/reader-php/src/entry_points.rs#L13)
+
+Indirect: 14 more parts, through the parts above.
+
+## Used by
+
+- [module `ikarita-reader-php::facts`](facts.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/facts.rs:7`](../../../../crates/reader-php/src/facts.rs#L7)
+
+## Neighbours
+
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

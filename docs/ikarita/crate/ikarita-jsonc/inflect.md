@@ -31,14 +31,17 @@ None.
 
 ## Used by
 
+- [crate `ikarita-reader-php`](../ikarita-reader-php.md) · approximate · 1 relation of a part inside · [`crates/reader-php/src/routes/laravel.rs:3`](../../../../crates/reader-php/src/routes/laravel.rs#L3)
 - [crate `ikarita-reader-ruby`](../ikarita-reader-ruby.md) · approximate · 5 relations of parts inside · [`crates/reader-ruby/src/associations.rs:12`](../../../../crates/reader-ruby/src/associations.rs#L12)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  crate__ikarita_reader_php("crate ikarita-reader-php · library"):::outside
   crate__ikarita_reader_ruby("crate ikarita-reader-ruby · library"):::outside
   crate__ikarita_jsonc__inflect["module inflect"]:::this
+  crate__ikarita_reader_php -.-> crate__ikarita_jsonc__inflect
   crate__ikarita_reader_ruby -.-> crate__ikarita_jsonc__inflect
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

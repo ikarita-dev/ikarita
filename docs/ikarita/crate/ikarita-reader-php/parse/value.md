@@ -1,0 +1,49 @@
+---
+type: Part
+title: "module ikarita-reader-php::parse::value"
+description: "The value of a PHP expression as data: a text with a mark for each part that is not fixed, a class, a list, a closure, or a chain of calls."
+x-ikarita-format: "1"
+---
+
+[Map](../../../README.md) › [crate `ikarita-reader-php`](../../ikarita-reader-php.md) › [module `ikarita-reader-php::parse`](../parse.md) › module `ikarita-reader-php::parse::value`
+
+# module `ikarita-reader-php::parse::value`
+
+- Kind: module
+- Code: [`crates/reader-php/src/parse/value.rs`](../../../../../crates/reader-php/src/parse/value.rs)
+
+## What it does
+
+> The value of a PHP expression as data: a text with a mark for each part that is not fixed, a class, a list, a closure, or a chain of calls.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 5cf9771.
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+None.
+
+## Used by
+
+- [module `ikarita-reader-php::parse::eval`](eval.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`crates/reader-php/src/parse/eval.rs:6`](../../../../../crates/reader-php/src/parse/eval.rs#L6)
+- [module `ikarita-reader-php::parse::members`](members.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parse/members.rs:6`](../../../../../crates/reader-php/src/parse/members.rs#L6)
+- [module `ikarita-reader-php::parse::script`](script.md) · approximate · `use` line · [`crates/reader-php/src/parse/script.rs:8`](../../../../../crates/reader-php/src/parse/script.rs#L8)
+
+Indirect: 1 more part, through the parts above.
+
+## Neighbours
+
+```mermaid
+flowchart TB
+  crate__ikarita_reader_php__parse__eval["module eval"]
+  crate__ikarita_reader_php__parse__members["module members"]
+  crate__ikarita_reader_php__parse__script["module script"]
+  crate__ikarita_reader_php__parse__value["module value"]:::this
+  crate__ikarita_reader_php__parse__eval -.-> crate__ikarita_reader_php__parse__value
+  crate__ikarita_reader_php__parse__members -.-> crate__ikarita_reader_php__parse__value
+  crate__ikarita_reader_php__parse__script -.-> crate__ikarita_reader_php__parse__value
+  classDef this stroke-width:3px
+```

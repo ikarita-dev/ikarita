@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Asks the parse child for the facts of the PHP files, many files in each request, and keeps each answer.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 92004a0.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 92004a0. The code changed after this text.
 
 ## Entry points and pages
 

@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Draws the lines between PHP files: class names, function calls, require lines and the packages of the repository.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 9cd5cf9.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 9cd5cf9. The code changed after this text.
 
 ## Entry points and pages
 
@@ -40,7 +40,8 @@ Indirect: 11 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-php::facts`](facts.md) · approximate · `use` line · [`crates/reader-php/src/facts.rs:9`](../../../../crates/reader-php/src/facts.rs#L9)
+- [module `ikarita-reader-php::entry_points`](entry_points.md) · approximate · `use` line · [`crates/reader-php/src/entry_points.rs:10`](../../../../crates/reader-php/src/entry_points.rs#L10)
+- [module `ikarita-reader-php::facts`](facts.md) · approximate · `use` line · [`crates/reader-php/src/facts.rs:10`](../../../../crates/reader-php/src/facts.rs#L10)
 
 ## Neighbours
 

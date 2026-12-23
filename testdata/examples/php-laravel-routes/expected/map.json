@@ -1,0 +1,1398 @@
+{
+  "format": 8,
+  "parts": [
+    {
+      "name": "database:postgresql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "PostgreSQL database",
+      "label": "PostgreSQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "laravel/framework in composer.json"
+        },
+        {
+          "name": "default-of",
+          "value": ".env.example"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Models/Cake.php",
+        "line": 5
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-file:resources/js/Pages/Cakes/Index.vue",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Vue component",
+      "label": "Index.vue",
+      "parent": "js-folder:resources/js/Pages/Cakes",
+      "outputs": [],
+      "description": {
+        "summary": "The list of the cakes.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The list of the cakes.",
+          "place": {
+            "path": "resources/js/Pages/Cakes/Index.vue",
+            "line": 2
+          },
+          "lastLine": 2
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "resources/js/Pages/Cakes/Index.vue",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "resources/js/Pages/Cakes/Index.vue"
+      ]
+    },
+    {
+      "name": "js-file:resources/js/Pages/Team.vue",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Vue component",
+      "label": "Team.vue",
+      "parent": "js-folder:resources/js/Pages",
+      "outputs": [],
+      "description": {
+        "summary": "The people of the bakery.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The people of the bakery.",
+          "place": {
+            "path": "resources/js/Pages/Team.vue",
+            "line": 2
+          },
+          "lastLine": 2
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "resources/js/Pages/Team.vue",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "resources/js/Pages/Team.vue"
+      ]
+    },
+    {
+      "name": "js-folder:resources",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "resources",
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "resources/js/Pages/Cakes/Index.vue",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "resources/views/cakes/_row.blade.php",
+        "resources/views/cakes/form.blade.php",
+        "resources/views/cakes/gone.blade.php",
+        "resources/views/cakes/old.blade.php",
+        "resources/views/cakes/show.blade.php",
+        "resources/views/home.blade.php",
+        "resources/views/layouts/app.blade.php",
+        "resources/views/mail/paid-text.blade.php",
+        "resources/views/mail/paid.blade.php",
+        "resources/views/orders/index.blade.php",
+        "resources/views/orders/show.blade.php",
+        "resources/views/pages/about.blade.php"
+      ]
+    },
+    {
+      "name": "js-folder:resources/js",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "browser code",
+      "label": "js",
+      "parent": "js-folder:resources",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "resources/js/Pages/Cakes/Index.vue",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:resources/js/Pages",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Pages",
+      "parent": "js-folder:resources/js",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "resources/js/Pages/Cakes/Index.vue",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:resources/js/Pages/Cakes",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Cakes",
+      "parent": "js-folder:resources/js/Pages",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "resources/js/Pages/Cakes/Index.vue",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-app:.",
+      "kind": "php-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Laravel app",
+      "label": "bakery",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The orders of a bakery: the shop, its API and the oven.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "The orders of a bakery: the shop, its API and the oven.",
+          "place": {
+            "path": "composer.json",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [
+        "inertiajs/inertia-laravel",
+        "laravel/framework",
+        "vite",
+        "vue"
+      ],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "routes/web.php",
+            "line": 11
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /about",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "routes/web.php",
+            "line": 12
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /team",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "routes/web.php",
+            "line": 13
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /up",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "bootstrap/app.php",
+            "line": 7
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "composer.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "artisan",
+        "bootstrap/app.php",
+        "composer.json",
+        "package.json",
+        "routes/api.php",
+        "routes/console.php",
+        "routes/kitchen.php",
+        "routes/old.php",
+        "routes/web.php"
+      ]
+    },
+    {
+      "name": "php-app:packages/loyalty",
+      "kind": "php-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Composer package",
+      "label": "acme/loyalty",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "The points that a customer gets for each cake.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "The points that a customer gets for each cake.",
+          "place": {
+            "path": "packages/loyalty/composer.json",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "packages/loyalty/composer.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "packages/loyalty/composer.json",
+        "packages/loyalty/routes/points.php"
+      ]
+    },
+    {
+      "name": "php-file:app/Console/Commands/CloseOrders.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "CloseOrders.php",
+      "parent": "php-folder:app/Console/Commands",
+      "outputs": [],
+      "description": {
+        "summary": "Closes each order that nobody paid for a week.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Closes each order that nobody paid for a week.",
+          "place": {
+            "path": "app/Console/Commands/CloseOrders.php",
+            "line": 9
+          },
+          "lastLine": 9
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Console/Commands/CloseOrders.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/Console/Commands/CloseOrders.php"
+      ]
+    },
+    {
+      "name": "php-file:app/Console/Commands/HeatOven.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "HeatOven.php",
+      "parent": "php-folder:app/Console/Commands",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Console/Commands/HeatOven.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/Console/Commands/HeatOven.php"
+      ]
+    },
+    {
+      "name": "php-file:app/Http/Controllers/Admin/OrderController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "OrderController.php",
+      "parent": "php-folder:app/Http/Controllers/Admin",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "Controller"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /admin/orders",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/Admin/OrderController.php",
+            "line": 10
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "PATCH /admin/orders/{order}",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/Admin/OrderController.php",
+            "line": 15
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "app/Http/Controllers/Admin/OrderController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/Http/Controllers/Admin/OrderController.php"
+      ]
+    },
+    {
+      "name": "php-file:app/Http/Controllers/Admin/OvenController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "OvenController.php",
+      "parent": "php-folder:app/Http/Controllers/Admin",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "Controller"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /admin/oven",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/Admin/OvenController.php",
+            "line": 9
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /admin/oven/edit",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/Admin/OvenController.php",
+            "line": 14
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "PATCH /admin/oven",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/Admin/OvenController.php",
+            "line": 19
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /kitchen/oven/{oven}/open",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/Admin/OvenController.php",
+            "line": 24
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "PUT /admin/oven",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/Admin/OvenController.php",
+            "line": 19
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "app/Http/Controllers/Admin/OvenController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/Http/Controllers/Admin/OvenController.php"
+      ]
+    },
+    {
+      "name": "php-file:app/Http/Controllers/CakeController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "CakeController.php",
+      "parent": "php-folder:app/Http/Controllers",
+      "outputs": [],
+      "description": {
+        "summary": "Shows the cakes of the bakery and changes them.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Shows the cakes of the bakery and changes them.",
+          "place": {
+            "path": "app/Http/Controllers/CakeController.php",
+            "line": 9
+          },
+          "lastLine": 9
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "Controller"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "DELETE /cakes/{cake}",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/CakeController.php",
+            "line": 45
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /*",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/CakeController.php",
+            "line": 55
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /api/cakes",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/CakeController.php",
+            "line": 13
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /api/cakes/{cake}",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/CakeController.php",
+            "line": 28
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /cakes",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/CakeController.php",
+            "line": 13
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /cakes/create",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/CakeController.php",
+            "line": 18
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /cakes/{cake}",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/CakeController.php",
+            "line": 28
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /cakes/{cake}/edit",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/CakeController.php",
+            "line": 33
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /…/map",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/CakeController.php",
+            "line": 50
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "PATCH /cakes/{cake}",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/CakeController.php",
+            "line": 38
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /cakes",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/CakeController.php",
+            "line": 23
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "PUT /cakes/{cake}",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/CakeController.php",
+            "line": 38
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "app/Http/Controllers/CakeController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/Http/Controllers/CakeController.php"
+      ]
+    },
+    {
+      "name": "php-file:app/Http/Controllers/Controller.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Controller.php",
+      "parent": "php-folder:app/Http/Controllers",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Http/Controllers/Controller.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/Http/Controllers/Controller.php"
+      ]
+    },
+    {
+      "name": "php-file:app/Http/Controllers/OrderController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "OrderController.php",
+      "parent": "php-folder:app/Http/Controllers",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "Controller"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "DELETE /line-items/{line_item}",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/OrderController.php",
+            "line": 19
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /orders",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/OrderController.php",
+            "line": 9
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /orders/{order}",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/OrderController.php",
+            "line": 14
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "app/Http/Controllers/OrderController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/Http/Controllers/OrderController.php"
+      ]
+    },
+    {
+      "name": "php-file:app/Http/Controllers/PayController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "PayController.php",
+      "parent": "php-folder:app/Http/Controllers",
+      "outputs": [],
+      "description": {
+        "summary": "Takes the payment of one order and sends its receipt.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Takes the payment of one order and sends its receipt.",
+          "place": {
+            "path": "app/Http/Controllers/PayController.php",
+            "line": 9
+          },
+          "lastLine": 9
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "Controller"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /debug",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/PayController.php",
+            "line": 18
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /pay/{order}/{step?}",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/PayController.php",
+            "line": 13
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /pay/{order}/{step?}",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/PayController.php",
+            "line": 13
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "app/Http/Controllers/PayController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/Http/Controllers/PayController.php"
+      ]
+    },
+    {
+      "name": "php-file:app/Mail/OrderPaid.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "OrderPaid.php",
+      "parent": "php-folder:app/Mail",
+      "outputs": [],
+      "description": {
+        "summary": "The receipt that a customer gets after the payment.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The receipt that a customer gets after the payment.",
+          "place": {
+            "path": "app/Mail/OrderPaid.php",
+            "line": 10
+          },
+          "lastLine": 10
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Mail/OrderPaid.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/Mail/OrderPaid.php"
+      ]
+    },
+    {
+      "name": "php-file:app/Models/Cake.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Cake.php",
+      "parent": "php-folder:app/Models",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Models/Cake.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/Models/Cake.php"
+      ]
+    },
+    {
+      "name": "php-file:app/Models/Order.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Order.php",
+      "parent": "php-folder:app/Models",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Models/Order.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/Models/Order.php"
+      ]
+    },
+    {
+      "name": "php-file:packages/loyalty/src/LoyaltyServiceProvider.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "LoyaltyServiceProvider.php",
+      "parent": "php-folder:packages/loyalty/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "packages/loyalty/src/LoyaltyServiceProvider.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "packages/loyalty/src/LoyaltyServiceProvider.php"
+      ]
+    },
+    {
+      "name": "php-file:packages/loyalty/src/PointsController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "PointsController.php",
+      "parent": "php-folder:packages/loyalty/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /points/{customer}",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "packages/loyalty/src/PointsController.php",
+            "line": 7
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "packages/loyalty/src/PointsController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "packages/loyalty/src/PointsController.php"
+      ]
+    },
+    {
+      "name": "php-folder:app",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Console/Commands/CloseOrders.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:app/Console",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Console",
+      "parent": "php-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Console/Commands/CloseOrders.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:app/Console/Commands",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Artisan commands",
+      "label": "Commands",
+      "parent": "php-folder:app/Console",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Console/Commands/CloseOrders.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:app/Http",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Http",
+      "parent": "php-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Http/Controllers/Admin/OrderController.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:app/Http/Controllers",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Laravel controllers",
+      "label": "Controllers",
+      "parent": "php-folder:app/Http",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Http/Controllers/Admin/OrderController.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:app/Http/Controllers/Admin",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Admin",
+      "parent": "php-folder:app/Http/Controllers",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Http/Controllers/Admin/OrderController.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:app/Mail",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Laravel mails",
+      "label": "Mail",
+      "parent": "php-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Mail/OrderPaid.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:app/Models",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Eloquent models",
+      "label": "Models",
+      "parent": "php-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Models/Cake.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:packages/loyalty/src",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "php-app:packages/loyalty",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "packages/loyalty/src/LoyaltyServiceProvider.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "php-app:.",
+      "to": "php-app:packages/loyalty",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package-dependency",
+          "place": {
+            "path": "composer.json",
+            "line": 7
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Console/Commands/CloseOrders.php",
+      "to": "php-file:app/Models/Order.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Console/Commands/CloseOrders.php",
+            "line": 5
+          },
+          "name": "App\\Models\\Order"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Http/Controllers/Admin/OrderController.php",
+      "to": "php-file:app/Models/Order.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Http/Controllers/Admin/OrderController.php",
+            "line": 6
+          },
+          "name": "App\\Models\\Order"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Http/Controllers/CakeController.php",
+      "to": "php-file:app/Models/Cake.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Http/Controllers/CakeController.php",
+            "line": 5
+          },
+          "name": "App\\Models\\Cake"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Http/Controllers/OrderController.php",
+      "to": "php-file:app/Models/Order.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Http/Controllers/OrderController.php",
+            "line": 5
+          },
+          "name": "App\\Models\\Order"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Http/Controllers/PayController.php",
+      "to": "php-file:app/Mail/OrderPaid.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Http/Controllers/PayController.php",
+            "line": 5
+          },
+          "name": "App\\Mail\\OrderPaid"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Http/Controllers/PayController.php",
+      "to": "php-file:app/Models/Order.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Http/Controllers/PayController.php",
+            "line": 6
+          },
+          "name": "App\\Models\\Order"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Mail/OrderPaid.php",
+      "to": "php-file:app/Models/Order.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Mail/OrderPaid.php",
+            "line": 5
+          },
+          "name": "App\\Models\\Order"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Models/Cake.php",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/Models/Cake.php",
+            "line": 5
+          },
+          "name": "laravel/framework"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Models/Order.php",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/Models/Order.php",
+            "line": 5
+          },
+          "name": "laravel/framework"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "PHP code in configuration files, route files and templates",
+      "place": null
+    },
+    {
+      "text": "PHP routes, views and commands",
+      "place": null
+    },
+    {
+      "text": "PHP schedules, addresses and content folders",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "classes and functions that a service container, a facade, a hook or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "components that a template uses with no import line",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "route files that no code loads by a fixed path",
+      "place": {
+        "path": "routes/old.php",
+        "line": null
+      }
+    },
+    {
+      "text": "routes that a package adds with a method",
+      "place": {
+        "path": "routes/web.php",
+        "line": 36
+      }
+    },
+    {
+      "text": "routes whose controller is not on the map",
+      "place": {
+        "path": "routes/web.php",
+        "line": 35
+      }
+    },
+    {
+      "text": "routes whose path is not a fixed text",
+      "place": {
+        "path": "routes/web.php",
+        "line": 34
+      }
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the database engine that the environment chooses: the map shows the default of the configuration",
+      "place": {
+        "path": ".env.example",
+        "line": 1
+      }
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "php-app:.",
+      "reason": "configuration",
+      "files": 6
+    },
+    {
+      "app": "php-app:packages/loyalty",
+      "reason": "configuration",
+      "files": 1
+    }
+  ],
+  "notRead": []
+}

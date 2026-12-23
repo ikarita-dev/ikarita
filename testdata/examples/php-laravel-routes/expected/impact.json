@@ -1,0 +1,1252 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "php-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:.",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-app:.",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-app:packages/loyalty",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:.",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-app:.",
+            "to": "php-app:packages/loyalty",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-app:packages/loyalty",
+        "boxes": [
+          {
+            "part": "php-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:.",
+            "to": "php-app:packages/loyalty",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:resources",
+    "selected": [
+      {
+        "part": "js-folder:resources",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:resources/js",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:resources/js",
+    "selected": [
+      {
+        "part": "js-folder:resources/js",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:resources/js/Pages",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:resources/js/Pages",
+    "selected": [
+      {
+        "part": "js-file:resources/js/Pages/Team.vue",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:resources/js/Pages",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:resources/js/Pages/Cakes",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:resources/js/Pages/Cakes",
+    "selected": [
+      {
+        "part": "js-file:resources/js/Pages/Cakes/Index.vue",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:resources/js/Pages/Cakes",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-app:.",
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "php-folder:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:resources",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-app:.",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-app:packages/loyalty",
+    "selected": [
+      {
+        "part": "php-app:packages/loyalty",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:packages/loyalty/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app",
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "php-folder:app/Console",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Mail",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Console",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Mail",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Console",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Console",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Http",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Mail",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Mail",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Mail",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Mail",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Models",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Console",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Mail",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Console",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Mail",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Console",
+    "selected": [
+      {
+        "part": "php-folder:app/Console",
+        "boxes": [
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Console/Commands",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Console/Commands",
+        "boxes": [
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Console/Commands",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Models",
+        "boxes": [
+          {
+            "part": "php-folder:app/Console/Commands",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Console/Commands",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Console/Commands",
+    "selected": [
+      {
+        "part": "php-file:app/Console/Commands/CloseOrders.php",
+        "boxes": [
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Console/Commands/CloseOrders.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Console/Commands/HeatOven.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:app/Console/Commands",
+        "boxes": [
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Console/Commands/CloseOrders.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Models",
+        "boxes": [
+          {
+            "part": "php-file:app/Console/Commands/CloseOrders.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Console/Commands/CloseOrders.php",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Http",
+    "selected": [
+      {
+        "part": "php-folder:app/Http",
+        "boxes": [
+          {
+            "part": "php-folder:app/Mail",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Mail",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Http/Controllers",
+        "boxes": [
+          {
+            "part": "php-folder:app/Mail",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Mail",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Mail",
+        "boxes": [
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Mail",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Models",
+        "boxes": [
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Http/Controllers",
+    "selected": [
+      {
+        "part": "php-file:app/Http/Controllers/CakeController.php",
+        "boxes": [
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/CakeController.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Http/Controllers/Controller.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:app/Http/Controllers/OrderController.php",
+        "boxes": [
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/OrderController.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Http/Controllers/PayController.php",
+        "boxes": [
+          {
+            "part": "php-folder:app/Mail",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/PayController.php",
+            "to": "php-folder:app/Mail",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/PayController.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Http/Controllers",
+        "boxes": [
+          {
+            "part": "php-folder:app/Mail",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/CakeController.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/OrderController.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/PayController.php",
+            "to": "php-folder:app/Mail",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/PayController.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers/Admin",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Http/Controllers/Admin",
+        "boxes": [
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http/Controllers/Admin",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Mail",
+        "boxes": [
+          {
+            "part": "php-file:app/Http/Controllers/PayController.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/PayController.php",
+            "to": "php-folder:app/Mail",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Models",
+        "boxes": [
+          {
+            "part": "php-file:app/Http/Controllers/CakeController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:app/Http/Controllers/OrderController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:app/Http/Controllers/PayController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Http/Controllers/Admin",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/CakeController.php",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/OrderController.php",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/PayController.php",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers/Admin",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Http/Controllers/Admin",
+    "selected": [
+      {
+        "part": "php-file:app/Http/Controllers/Admin/OrderController.php",
+        "boxes": [
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/Admin/OrderController.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Http/Controllers/Admin/OvenController.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:app/Http/Controllers/Admin",
+        "boxes": [
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/Admin/OrderController.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Models",
+        "boxes": [
+          {
+            "part": "php-file:app/Http/Controllers/Admin/OrderController.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/Admin/OrderController.php",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Mail",
+    "selected": [
+      {
+        "part": "php-file:app/Mail/OrderPaid.php",
+        "boxes": [
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Mail/OrderPaid.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Mail/OrderPaid.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Http",
+        "boxes": [
+          {
+            "part": "php-file:app/Mail/OrderPaid.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Mail/OrderPaid.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Mail/OrderPaid.php",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Mail",
+        "boxes": [
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Mail/OrderPaid.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Mail/OrderPaid.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Models",
+        "boxes": [
+          {
+            "part": "php-file:app/Mail/OrderPaid.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Mail/OrderPaid.php",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Mail/OrderPaid.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Models",
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "php-file:app/Models/Cake.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:app/Models/Order.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Console",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Mail",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Models/Cake.php",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Models/Order.php",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Console",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Cake.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Models/Cake.php",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Models/Cake.php",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Cake.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Models/Order.php",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Console",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Mail",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Models/Order.php",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Console",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Console",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Order.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Models/Order.php",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Console",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Http",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Cake.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Models/Order.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Models/Cake.php",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Order.php",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Cake.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Mail",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Order.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Models/Order.php",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Models",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Console",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Mail",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Models/Cake.php",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Models/Order.php",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Console",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Cake.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "php-file:app/Models/Order.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:packages/loyalty/src",
+    "selected": [
+      {
+        "part": "php-file:packages/loyalty/src/LoyaltyServiceProvider.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:packages/loyalty/src/PointsController.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:packages/loyalty/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

@@ -8,7 +8,7 @@ use super::{Failure, LIMIT, PhpFiles, PhpServer, Read, Request};
 
 fn content(bytes: &[u8]) -> Read {
     PhpServer::new(".".into())
-        .content(bytes)
+        .content(bytes, false)
         .0
         .expect("a reply")
 }
@@ -37,7 +37,7 @@ fn a_bad_request_or_a_missing_file_gives_an_error() {
         serde_json::from_slice(&server.serve(request).reply).expect("a reply")
     };
     assert!(matches!(
-        reply(br#"{"files":["a.php"]}"#),
+        reply(br#"{"files":["a.php"],"scripts":false}"#),
         Err(Failure::ReadFailed { .. })
     ));
     assert!(matches!(reply(b"not json"), Err(Failure::Internal { .. })));

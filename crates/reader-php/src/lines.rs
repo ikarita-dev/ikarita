@@ -191,7 +191,7 @@ pub(crate) fn lines(
     Ok(lines)
 }
 
-fn declared(mine: &[&str], files: &PhpFiles) -> Declared {
+pub(crate) fn declared(mine: &[&str], files: &PhpFiles) -> Declared {
     let mut declared = Declared::default();
     for path in mine {
         let Some(file) = files.code(path) else {
