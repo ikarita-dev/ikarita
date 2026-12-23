@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: the tests of the change"
 description: "Specifies the tests of the change data: the pairs of example repositories, the expected change data of example-shop, and the cases that the tests must cover."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T19:15:49+09:00" }
 ---
 
 This file gives the tests of
@@ -86,6 +86,8 @@ the places.
 6. "description not updated": not for a new part, not for a part only
    "changed inside", not for a part with no description;
 7. "may be affected" on an outside box; never on a part with a change mark;
+   a changed reader of a content folder or a static folder: no mark on
+   the folder, on each level, and the mark on a database (D546);
 8. the counts with outside boxes and with the open part;
 9. an entry point new on a part of both maps; an entry point removed, and
    a page new, on a part of both maps.

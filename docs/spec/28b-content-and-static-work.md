@@ -4,7 +4,7 @@ title: "ikarita spec 28b — content folders and static folders: the needs, the 
 description: "What the model, the core and the page need for the content folders (data parts on level 1) and the static folders (parts inside their App) of 28a, and for the fact `shown at`; the example repositories and the tests that the worker adds; the size of the page; the order of work; the places of the decisions. The owner accepted the design on 2026-12-23; release A (JavaScript and Ruby) is built."
 tags: [ikarita, spec, content, static, map-every-piece]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T17:30:47+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T19:15:49+09:00" }
 ---
 
 This file is the second of two files on the pieces of an app that are
@@ -114,7 +114,8 @@ browser tests see both kinds in `content-next` and `content-cases`.
   each App word, the static folder in the place of `js-folder:public`.
 - **Rust, core:** need 6 (two readers, one part); need 7 (a changed
   lesson changes only the content folder, and the reading part gets "may
-  be affected"); need 9 (each case of `shown-at`: the order, the limit of
+  be affected"; a changed reader marks no folder, also on level 1 and in
+  another App, and marks a database, D546); need 9 (each case of `shown-at`: the order, the limit of
   5, the 6 steps, a cycle, across Apps, a relation to an App, a Rails
   route, no page, the relations that the walk does not follow); need 10.
 - **Rust, model:** the checks of need 5; the rule of need 2.
@@ -161,7 +162,7 @@ browser tests see both kinds in `content-next` and `content-cases`.
 
 # The decisions
 
-The rows D500 to D512, and the rows D541 to D545 of the build, are in
+The rows D500 to D512, and the rows D541 to D546 of the build, are in
 [decisions](/decisions.md).
 
 # Open questions for the owner

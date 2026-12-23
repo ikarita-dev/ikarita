@@ -3,7 +3,7 @@ type: Glossary
 title: ikarita glossary
 description: The words ikarita uses for the things on its map. Each term is added when the owner confirms it.
 tags: [ikarita, glossary]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T17:31:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T19:15:49+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -103,7 +103,8 @@ _Avoid_: Transitive, upstream, downstream
 
 **May be affected**:
 The mark in the change view on a part that directly uses a changed part, and
-on a data store that a changed part uses.
+on a data store that a changed part uses. A content folder and a static
+folder do not get it from the code that reads them.
 _Avoid_: Impacted, broken, at risk
 
 **Neighbour**:

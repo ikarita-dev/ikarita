@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-23"
 description: "The state of the work on ikarita: the published version, the release that is prepared, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T18:49:17+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T19:15:49+09:00" }
 ---
 
 # Handoff — the state of 2026-12-23
@@ -69,9 +69,8 @@ app and what a person does not need to understand it.
   serves ([28a](/spec/28a-content-and-static-folders.md),
   [28b](/spec/28b-content-and-static-work.md), D500 to D512). Release A
   covers JavaScript, TypeScript and Ruby. The owner accepted the pictures.
-- **Open for the owner:** the rows D541 to D545, and one question: does a
-  change of the code that only reads a content folder mark the folder as
-  "may be affected"? Today it does, as for each data store.
+  He also confirmed D541 to D546: a change of the code that only reads a
+  folder does not mark the folder (D546).
 - **At the release of the folders:** the map data is format 6 and the
   snapshot is version 8, so the views of `0.1.0-alpha.17` and before refuse
   them. Raise the version first, then make the new view with

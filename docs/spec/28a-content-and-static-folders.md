@@ -4,12 +4,12 @@ title: "ikarita spec 28a — content folders and static folders: the rule, the p
 description: "How the map shows the pieces of an app that are not code: a folder of content that the code reads (lessons, articles, data files) as a data part on level 1, and the static folder that a website serves (fonts, pictures, text files) as a part inside its App. One box for each folder, with facts in place of a description, a line from the parts that read it, and the fact `shown at`: the pages and routes that show the content. The stacks of the first release and of the second release. The owner accepted the design on 2026-12-23; release A (JavaScript and Ruby) is built."
 tags: [ikarita, spec, content, static, map-every-piece]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T17:30:47+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T19:15:49+09:00" }
 ---
 
 This file is the first of two files on the pieces of an app that are not
 code. The owner accepted the design on 2026-12-23. The rows D500 to
-D512, and D541 to D545 of the build, are in [decisions](/decisions.md).
+D512, and D541 to D546 of the build, are in [decisions](/decisions.md).
 
 | File | What it specifies |
 | --- | --- |
@@ -337,12 +337,17 @@ document of the project: the rule of D126 stays for each other part.
 Hidden files stay never owned. So:
 
 - A change of a lesson marks the content folder as changed (D126). Each
-  part that reads it gets "may be affected", by the general rule (the
-  owner, 2026-12-23). The App no longer changes for it.
+  part that reads it gets "may be affected" (the owner, 2026-12-23). The App no longer changes for it.
 - A change of a font marks the static folder as changed. No part uses a
   static folder by a line, except a part that reads it, which gets "may
   be affected". The App shows a change inside it, as for each part
   inside it.
+- **A change of the code that reads or serves a folder does not mark the
+  folder** (the owner, 2026-12-23, D546): code that only reads cannot
+  change it. So `content` has no "may be affected" when only
+  `lib/content.ts` changed. The fact of the relation decides it
+  (`reads-folder`, `served-folder`), not the kind of the part: a database
+  keeps its mark (07c).
 - The impact view of a content folder shows each part that reads it.
 - **The card of a changed folder part lists its changed files** (the
   owner, 2026-12-23): "1 file changed: `content/lessons/lesson-07.mdx`",
