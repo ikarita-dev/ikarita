@@ -20,7 +20,6 @@ mod paths;
 mod require;
 mod run;
 mod services;
-mod stack;
 #[cfg(test)]
 mod token_tests;
 mod used;
@@ -30,12 +29,11 @@ pub use entries::not_looked_for_texts;
 pub use kinds::{PHP_APP, PHP_FILE, PHP_FOLDER};
 
 use ikarita_model::{
-    CommandRunner, Facts, ParseServer, PartKind, Reader, ReaderError, ReaderId, Tree,
+    CommandRunner, Facts, PARSE_STACK, ParseServer, PartKind, Reader, ReaderError, ReaderId, Tree,
     on_large_stack,
 };
 
 use crate::child::PhpFiles;
-use crate::stack::STACK;
 
 /// The PHP reader (31a). Its identifier is `php`.
 #[derive(Clone, Copy, Debug, Default)]
@@ -58,7 +56,7 @@ impl Reader for PhpReader {
     }
 
     fn parse_server(&self) -> Option<Box<dyn ParseServer>> {
-        Some(Box::new(child::child_server()))
+        Some(Box::new(child::PhpServer::default()))
     }
 
     fn finds_comments(&self, path: &str) -> bool {
@@ -73,7 +71,7 @@ impl Reader for PhpReader {
     fn read(&self, tree: &Tree, run: &dyn CommandRunner) -> Result<Facts, ReaderError> {
         let root = tree.root.clone();
         let channel = run.parse_channel(ReaderId::Php);
-        on_large_stack("php-reader", STACK, move || {
+        on_large_stack("php-reader", PARSE_STACK, move || {
             let mut files = PhpFiles::new(root, channel);
             let found = run::run(&tree.files, &mut files)?;
             facts::facts(&tree.files, &found, &files)

@@ -1,0 +1,178 @@
+use std::io::Read as _;
+use std::path::{Path, PathBuf};
+
+use serde::de::DeserializeOwned;
+use serde::{Deserialize, Serialize};
+
+use crate::parse::{ParseServer, Served};
+use crate::runner::ReaderError;
+use crate::tokens;
+
+mod files;
+
+pub use files::CodeFiles;
+
+/// The largest code file that a reader reads: 4 MiB (27a).
+pub const CODE_LIMIT: u64 = 4 << 20;
+
+/// The size of the stack on which a reader parses: a margin for the code
+/// of the libraries, because a reader itself does not walk by recursion.
+pub const PARSE_STACK: usize = 256 << 20;
+
+/// The parser of one language, as its reader gives it.
+pub trait CodeParser: Sized + Send {
+    /// The facts of one code file.
+    type File: Clone + std::fmt::Debug + PartialEq + Serialize + DeserializeOwned;
+
+    /// The name of the language in a message.
+    const LANGUAGE: &'static str;
+
+    /// The parser with its grammar.
+    ///
+    /// # Errors
+    ///
+    /// A text when the grammar does not fit the library: a defect.
+    fn new() -> Result<Self, String>;
+
+    /// The facts of a code file within the limits.
+    fn code(&mut self, source: &str) -> Self::File;
+}
+
+/// One request to the parse child (03e): the paths of its files, in order.
+#[derive(Debug, Serialize, Deserialize)]
+struct Request {
+    files: Vec<String>,
+}
+
+/// What the parse gives for one file.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum CodeRead<F> {
+    /// A limit refuses the file, or it is not UTF-8: no fact from its
+    /// content.
+    Refused,
+    /// The facts of a code file; `generated` when one of its first 5 lines
+    /// says that a tool wrote it (27b).
+    Code { generated: bool, file: Box<F> },
+}
+
+/// Why a request has no reply: the error of the reader.
+#[derive(Debug, Serialize, Deserialize)]
+enum Failure {
+    ReadFailed { path: String, message: String },
+    Internal { message: String },
+}
+
+impl From<Failure> for ReaderError {
+    fn from(failure: Failure) -> Self {
+        match failure {
+            Failure::ReadFailed { path, message } => ReaderError::ReadFailed { path, message },
+            Failure::Internal { message } => ReaderError::Internal { message },
+        }
+    }
+}
+
+/// The facts of the files of one request, in their order.
+type Reply<F> = Result<Vec<CodeRead<F>>, Failure>;
+
+/// The side of the reader in its parse child.
+pub struct CodeServer<P> {
+    root: PathBuf,
+    parser: Option<P>,
+}
+
+impl<P: CodeParser> CodeServer<P> {
+    /// The server of the files below the folder.
+    #[must_use]
+    pub fn new(root: PathBuf) -> Self {
+        CodeServer { root, parser: None }
+    }
+
+    /// The facts of the files of one request, in order, and their tokens;
+    /// the first file that cannot be read ends the request.
+    fn files(&mut self, files: &[String]) -> (Reply<P::File>, usize) {
+        let mut reads = Vec::with_capacity(files.len());
+        let mut work = 0_usize;
+        for path in files {
+            let mut bytes = Vec::new();
+            let read = std::fs::File::open(self.root.join(path))
+                .and_then(|file| file.take(CODE_LIMIT + 1).read_to_end(&mut bytes));
+            if let Err(error) = read {
+                let failure = Failure::ReadFailed {
+                    path: path.clone(),
+                    message: error.to_string(),
+                };
+                return (Err(failure), work);
+            }
+            let (read, tokens) = self.content(&bytes);
+            work = work.saturating_add(tokens);
+            match read {
+                Ok(read) => reads.push(read),
+                Err(failure) => return (Err(failure), work),
+            }
+        }
+        (Ok(reads), work)
+    }
+
+    /// The facts of the bytes of one file, and its tokens.
+    fn content(&mut self, bytes: &[u8]) -> (Result<CodeRead<P::File>, Failure>, usize) {
+        if bytes.len() as u64 > CODE_LIMIT {
+            return (Ok(CodeRead::Refused), 0);
+        }
+        let Ok(source) = std::str::from_utf8(bytes) else {
+            return (Ok(CodeRead::Refused), 0);
+        };
+        let count = tokens::count(bytes);
+        if count > tokens::TOKENS {
+            return (Ok(CodeRead::Refused), 0);
+        }
+        let parser = match self.parser.take() {
+            Some(parser) => parser,
+            None => match P::new() {
+                Ok(parser) => parser,
+                Err(message) => return (Err(Failure::Internal { message }), 0),
+            },
+        };
+        let file = Box::new(self.parser.insert(parser).code(source));
+        let generated = is_generated(source);
+        (Ok(CodeRead::Code { generated, file }), count)
+    }
+}
+
+/// True when one of the first 5 lines says that a tool made the file (27b).
+fn is_generated(source: &str) -> bool {
+    source.lines().take(5).any(|line| {
+        ["@generated", "DO NOT EDIT", "Do not edit"]
+            .iter()
+            .any(|words| line.contains(words))
+    })
+}
+
+impl<P: CodeParser> ParseServer for CodeServer<P> {
+    fn stack(&self) -> usize {
+        PARSE_STACK
+    }
+
+    fn serve(&mut self, request: &[u8]) -> Served {
+        let (reply, work) = match serde_json::from_slice::<Request>(request) {
+            Ok(request) => self.files(&request.files),
+            Err(error) => {
+                let message = format!("a request that is not valid: {error}");
+                (Err(Failure::Internal { message }), 0)
+            }
+        };
+        Served {
+            reply: serde_json::to_vec(&reply).unwrap_or_default(),
+            work,
+        }
+    }
+}
+
+impl<P: CodeParser> Default for CodeServer<P> {
+    /// The server of the parse child: the files are relative to its folder.
+    fn default() -> Self {
+        CodeServer::new(Path::new(".").to_owned())
+    }
+}
+
+#[cfg(test)]
+mod tests;

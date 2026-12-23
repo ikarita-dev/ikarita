@@ -29,7 +29,7 @@ None.
 ## Used by
 
 - [module `ikarita-reader-php::cake`](cake.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/cake.rs:2`](../../../../crates/reader-php/src/cake.rs#L2)
-- [module `ikarita-reader-php::child`](child.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/child.rs:7`](../../../../crates/reader-php/src/child.rs#L7)
+- [module `ikarita-reader-php::child`](child.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/child.rs:3`](../../../../crates/reader-php/src/child.rs#L3)
 - [module `ikarita-reader-php::comments`](comments.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/comments.rs:3`](../../../../crates/reader-php/src/comments.rs#L3)
 - [module `ikarita-reader-php::describe`](describe.md) · approximate · `use` line · [`crates/reader-php/src/describe.rs:4`](../../../../crates/reader-php/src/describe.rs#L4)
 - [module `ikarita-reader-php::engine`](engine.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/engine.rs:5`](../../../../crates/reader-php/src/engine.rs#L5)

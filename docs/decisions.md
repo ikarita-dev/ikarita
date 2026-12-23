@@ -546,6 +546,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D606 | 2026-12-24 | **Plain PHP names its database by the call that opens it:** `mysqli`, `pg_connect`, `SQLite3`, and the word before the first `:` of a fixed text in `new PDO(…)`. The reader keeps nothing else of that text, so D301 holds: no host, no name, no password (31c). Decided by the worker; the owner has not confirmed it. |
 | D607 | 2026-12-24 | **A class of a service that the App does not name in `require` counts when another package of the App reaches the same service:** `laravel/cashier` brings `stripe/stripe-php`, so `Stripe\Charge` is a use of Stripe (31c). Decided by the worker; the owner has not confirmed it. |
 | D608 | 2026-12-24 | **The card says `engine set in <file>` and no more `Prisma schema <file>`:** for a Rails app the old words named `config/database.yml` a Prisma schema, which is false (21d). Decided by the worker; the owner has not confirmed it. |
+| D660 | 2026-12-24 | **The files of a run, their parse in the parse child and the paths of a reader are in `ikarita-model`** (`code_files.rs`, `repo_path.rs`), and the readers of PHP and Python share them: before, Ruby and PHP each had a copy, and Python would be the third. The Ruby reader keeps its own requests, because they ask for more than code files; it shares the paths. Decided by the worker; the owner has not confirmed it. |
 
 # Notes
 

@@ -2,39 +2,42 @@ use std::collections::HashMap;
 use std::io::Read as _;
 use std::path::PathBuf;
 
-use ikarita_model::{
-    ParseBound, ParseChannel, ParseServer as _, ParseStop, ReaderError, time_limit,
-};
-
-use super::{Failure, LIMIT, PhpFile, PhpServer, Read, Request};
+use super::{CODE_LIMIT, CodeParser, CodeRead, CodeServer, Failure, Request};
+use crate::parse::{ParseChannel, ParseServer as _, ParseStop, time_limit};
+use crate::parse_bound::ParseBound;
+use crate::runner::ReaderError;
 
 /// The files of one run of the reader: each code file is parsed one time,
 /// with many files in each request to the parse child (D490).
-pub(crate) struct PhpFiles {
+pub struct CodeFiles<P: CodeParser> {
     channel: Option<Box<dyn ParseChannel>>,
-    here: PhpServer,
+    here: CodeServer<P>,
     /// The texts of the files of a unit test, in place of the disk.
     memory: Option<HashMap<String, Vec<u8>>>,
-    done: HashMap<String, Read>,
+    done: HashMap<String, CodeRead<P::File>>,
     /// The most files and bytes of one request.
-    pub(crate) bound: ParseBound,
+    pub bound: ParseBound,
 }
 
-impl PhpFiles {
-    pub(crate) fn new(root: PathBuf, channel: Option<Box<dyn ParseChannel>>) -> Self {
-        PhpFiles {
+impl<P: CodeParser> CodeFiles<P> {
+    /// The files below the folder, parsed by the child of the channel; with
+    /// no channel, here.
+    #[must_use]
+    pub fn new(root: PathBuf, channel: Option<Box<dyn ParseChannel>>) -> Self {
+        CodeFiles {
             channel,
-            here: PhpServer::new(root),
+            here: CodeServer::new(root),
             memory: None,
             done: HashMap::new(),
             bound: ParseBound::DEFAULT,
         }
     }
 
-    /// The files of a unit test: the texts in memory, parsed here.
-    #[cfg(test)]
-    pub(crate) fn in_memory(files: &[(&str, &str)]) -> Self {
-        let mut this = PhpFiles::new(PathBuf::from("."), None);
+    /// The files of a unit test of a reader: the texts in memory, parsed
+    /// here.
+    #[must_use]
+    pub fn in_memory(files: &[(&str, &str)]) -> Self {
+        let mut this = CodeFiles::new(PathBuf::from("."), None);
         this.memory = Some(
             files
                 .iter()
@@ -50,7 +53,7 @@ impl PhpFiles {
     /// # Errors
     ///
     /// `ReadFailed` when the system does not give the file.
-    pub(crate) fn bytes(&self, path: &str, limit: usize) -> Result<Vec<u8>, ReaderError> {
+    pub fn bytes(&self, path: &str, limit: usize) -> Result<Vec<u8>, ReaderError> {
         if let Some(memory) = &self.memory {
             return Ok(memory.get(path).cloned().unwrap_or_default());
         }
@@ -71,7 +74,7 @@ impl PhpFiles {
     ///
     /// `ReadFailed` for the first file that cannot be read; `Internal` when
     /// a child fails.
-    pub(crate) fn read_all<'p>(
+    pub fn read_all<'p>(
         &mut self,
         paths: impl IntoIterator<Item = &'p String>,
     ) -> Result<(), ReaderError> {
@@ -89,14 +92,16 @@ impl PhpFiles {
     }
 
     /// The reply of a code file that is already parsed.
-    pub(crate) fn reply(&self, path: &str) -> Option<&Read> {
+    #[must_use]
+    pub fn reply(&self, path: &str) -> Option<&CodeRead<P::File>> {
         self.done.get(path)
     }
 
     /// The facts of a code file that is already parsed.
-    pub(crate) fn code(&self, path: &str) -> Option<&PhpFile> {
+    #[must_use]
+    pub fn code(&self, path: &str) -> Option<&P::File> {
         match self.reply(path) {
-            Some(Read::Code { file, .. }) => Some(file),
+            Some(CodeRead::Code { file, .. }) => Some(file),
             _ => None,
         }
     }
@@ -107,7 +112,8 @@ impl PhpFiles {
         if self.memory.is_some() {
             return 0;
         }
-        std::fs::metadata(self.here.root.join(path)).map_or(0, |meta| meta.len().min(LIMIT + 1))
+        std::fs::metadata(self.here.root.join(path))
+            .map_or(0, |meta| meta.len().min(CODE_LIMIT + 1))
     }
 
     /// Parses the files of one request. When the child stops, each file
@@ -115,7 +121,7 @@ impl PhpFiles {
     fn parse(&mut self, files: &[String]) -> Result<(), ReaderError> {
         let reads = match self.ask(files)? {
             Some(reads) => reads,
-            None if files.len() == 1 => vec![Read::Refused],
+            None if files.len() == 1 => vec![CodeRead::Refused],
             None => {
                 for file in files {
                     self.parse(std::slice::from_ref(file))?;
@@ -124,16 +130,17 @@ impl PhpFiles {
             }
         };
         if reads.len() != files.len() {
-            return Err(internal(
-                "the parse child of the PHP reader gave a reply with another count of files",
-            ));
+            return Err(internal(format!(
+                "the parse child of the {} reader gave a reply with another count of files",
+                P::LANGUAGE
+            )));
         }
         self.done.extend(files.iter().cloned().zip(reads));
         Ok(())
     }
 
     /// One request; `None` when its child stopped.
-    fn ask(&mut self, files: &[String]) -> Result<Option<Vec<Read>>, ReaderError> {
+    fn ask(&mut self, files: &[String]) -> Result<Option<Vec<CodeRead<P::File>>>, ReaderError> {
         if let Some(memory) = &self.memory {
             let mut reads = Vec::with_capacity(files.len());
             for path in files {
@@ -156,10 +163,11 @@ impl PhpFiles {
                 }
             },
         };
-        let reply: Result<Vec<Read>, Failure> =
-            serde_json::from_slice(&reply).map_err(|error| {
+        let reply: Result<Vec<CodeRead<P::File>>, Failure> = serde_json::from_slice(&reply)
+            .map_err(|error| {
                 internal(format!(
-                    "the parse child of the PHP reader gave a reply that is not valid: {error}"
+                    "the parse child of the {} reader gave a reply that is not valid: {error}",
+                    P::LANGUAGE
                 ))
             })?;
         reply.map(Some).map_err(ReaderError::from)

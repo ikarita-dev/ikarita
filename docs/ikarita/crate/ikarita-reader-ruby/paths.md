@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-ruby::paths"
-description: "The paths of the repository (27a, \"Rules for the whole reader\"): the folder and the name of a path, a path from a folder, and the code files."
+description: "The paths of the repository (27a, \"Rules for the whole reader\"), and the code files of Ruby."
 x-ikarita-format: "1"
 ---
 
@@ -14,10 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-> The paths of the repository (27a, "Rules for the whole reader"): the
-> folder and the name of a path, a path from a folder, and the code
-> files. Each path is a text of the list of the tree, compared byte for
-> byte, so the case rule of the file system never counts.
+> The paths of the repository (27a, "Rules for the whole reader"), and the code files of Ruby.
 
 ## Entry points and pages
 
@@ -25,7 +22,7 @@ None.
 
 ## Uses
 
-None.
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · 1 relation of a part inside · [`crates/reader-ruby/src/paths.rs:4`](../../../../crates/reader-ruby/src/paths.rs#L4)
 
 ## Used by
 
