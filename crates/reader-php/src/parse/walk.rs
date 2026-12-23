@@ -92,7 +92,9 @@ pub(super) fn facts_of(tree: &Tree, source: &str) -> PhpFile {
 impl<'t> Walk<'_, 't> {
     /// Takes the facts of one node; false when its children give no more.
     fn node(&mut self, node: Node<'t>, field: Option<&str>, above: &[Node<'t>]) -> bool {
-        if let Some(read) = super::env::read(node, self.source)
+        // The name of a kind has a cost: one call for each node.
+        let kind = node.kind();
+        if let Some(read) = super::env::read(kind, node, self.source)
             && !self.full()
         {
             self.file.env.push(read);
@@ -103,9 +105,9 @@ impl<'t> Walk<'_, 't> {
             members: &self.members,
             above,
         };
-        let seen_in_class = seen.in_class();
-        seen.take(node, &mut self.file);
-        match node.kind() {
+        let in_class = kind == "method_declaration" && seen.in_class();
+        seen.take(kind, node, &mut self.file);
+        match kind {
             "name" | "qualified_name" | "relative_name" => {
                 self.name(node, field, above);
                 return false;
@@ -114,7 +116,7 @@ impl<'t> Walk<'_, 't> {
                 range: node.byte_range(),
                 row: node.start_position().row,
             }),
-            "method_declaration" if self.annotated && seen_in_class => self.annotations(node, true),
+            "method_declaration" if self.annotated && in_class => self.annotations(node, true),
             "namespace_definition" => {
                 let name = node.child_by_field_name("name");
                 self.names

@@ -13,14 +13,14 @@ pub(crate) struct EnvRead {
 
 /// `env('X')`, `getenv('X')`, `Env::get('X')`, `$_ENV['X']` and
 /// `#[Autowire(env: 'X')]`.
-pub(super) fn read(node: Node<'_>, source: &str) -> Option<EnvRead> {
+pub(super) fn read(kind: &str, node: Node<'_>, source: &str) -> Option<EnvRead> {
     let of = |value: Node<'_>| {
         Some(EnvRead {
             name: fixed_text(value, source).filter(|name| is_name(name)),
             line: line_of(node),
         })
     };
-    match node.kind() {
+    match kind {
         "function_call_expression" => {
             let function = text(node.child_by_field_name("function")?, source);
             let name = function.trim_start_matches('\\');

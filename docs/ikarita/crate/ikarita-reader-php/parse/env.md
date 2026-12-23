@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Finds the reads of environment variables in PHP code, and the engine in a PDO address.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit f30c41b.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit f30c41b. The code changed after this text.
 
 ## Entry points and pages
 
@@ -28,7 +28,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-php::parse::walk`](walk.md) · approximate · path in the code · [`crates/reader-php/src/parse/walk.rs:95`](../../../../../crates/reader-php/src/parse/walk.rs#L95)
+- [module `ikarita-reader-php::parse::walk`](walk.md) · approximate · path in the code · [`crates/reader-php/src/parse/walk.rs:97`](../../../../../crates/reader-php/src/parse/walk.rs#L97)
 
 ## Neighbours
 

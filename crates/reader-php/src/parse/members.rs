@@ -82,8 +82,8 @@ impl Seen<'_, '_> {
     }
 
     /// Takes the facts of one node.
-    pub(super) fn take(&self, node: Node<'_>, file: &mut PhpFile) {
-        match node.kind() {
+    pub(super) fn take(&self, kind: &str, node: Node<'_>, file: &mut PhpFile) {
+        match kind {
             "method_declaration" => self.declared(node, file),
             "attribute" => self.attribute(node, file),
             "return_statement" => self.default_name(node, file),
