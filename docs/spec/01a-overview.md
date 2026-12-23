@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the overview"
 description: "Says what ikarita is, what v0 contains and what it does not contain, the rules that apply to each part of the spec, and how to read the spec: the files in reading order and the words must and can."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T14:47:48+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T15:30:00+09:00" }
 ---
 
 This is the first file of the spec of ikarita v0. A builder reads it
@@ -243,8 +243,9 @@ one of them.
 | [27c](/spec/27c-ruby-relations.md) | Ruby reader | the Ruby reader: relations, gems, services, databases and variables |
 | [27d](/spec/27d-ruby-examples.md) | Ruby reader | the Ruby reader: examples, tests, data, order of work, size and speed |
 | [27e](/spec/27e-ruby-rails-later.md) | Ruby reader | the Ruby reader after release A: routes, views and associations (B); jobs, addresses and the import map (C) |
-| [29a](/spec/29a-description-file.md) | Description file (draft) | descriptions outside the code: the file of each App in `docs/ikarita/descriptions/`, the entry, the hash of the code, the sources, the template view, `ikarita describe`, the check, the agents, the moves, the merges |
-| [29b](/spec/29b-description-file-page.md) | Description file (draft) | Edit and Commit in the card of a served page, the local server, the size, the tests, the order of work, the proposed decisions, the open questions |
+| [29a](/spec/29a-description-file.md) | Description file (draft) | descriptions outside the code: the file of each App in `docs/ikarita/descriptions/`, the entry, the hash of the code, the sources, old text, the map folder, moves and removals |
+| [29b](/spec/29b-description-file-command.md) | Description file (draft) | the choice in the template view, `ikarita describe`, the check, the hook and the agents, two branches |
+| [29c](/spec/29c-description-file-page.md) | Description file (draft) | Edit and Commit in the card of a served page, the local server, the size, the tests, the order of work, the proposed decisions |
 
 # Decisions covered
 
