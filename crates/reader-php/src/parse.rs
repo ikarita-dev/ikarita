@@ -19,7 +19,7 @@ pub(crate) use convention::{Convention, Named};
 pub(crate) use doc::Doc;
 pub(crate) use env::EnvRead;
 pub(crate) use errors::has_error;
-pub(crate) use members::{Attribute, Method, REST_BUNDLE, ViewCall};
+pub(crate) use members::{Attribute, Method, REST_BUNDLE, Recurring, ViewCall};
 pub(crate) use path::Start;
 pub(crate) use script::Script;
 pub(crate) use settings::{Keyed, Setting};
@@ -99,6 +99,8 @@ pub(crate) struct PhpFile {
     pub views: Vec<ViewCall>,
     /// The words and the classes of `$commands->add('x', X::class)`.
     pub added: Vec<(String, String)>,
+    /// The recurring messages of a schedule of Symfony (31f).
+    pub recurring: Vec<Recurring>,
     /// The first line of a `require` whose path is not a fixed text.
     pub dynamic: Option<u32>,
     /// The first PHPDoc block of the file before any code (31b, step 3).

@@ -1023,6 +1023,10 @@
       }
     },
     {
+      "text": "cron jobs of the server: no file of the repository declares them",
+      "place": null
+    },
+    {
       "text": "entry points of frameworks with no pattern",
       "place": null
     },

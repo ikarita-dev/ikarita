@@ -22,6 +22,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - classes and functions that a service container, a facade, a hook or a name in a string gives
 - commands with a name that is not a fixed text
   - [`src/Command/SecretCommand.php:8`](../../src/Command/SecretCommand.php#L8)
+- cron jobs of the server: no file of the repository declares them
 - entry points of frameworks with no pattern
 - outside services and databases that no package of the catalog names
 - pages that show a content folder through more than 6 steps, or with no line of the map

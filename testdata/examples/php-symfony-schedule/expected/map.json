@@ -1,0 +1,551 @@
+{
+  "format": 8,
+  "parts": [
+    {
+      "name": "php-app:.",
+      "kind": "php-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Symfony app",
+      "label": "bikes",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The bikes of a town: where they are and who repairs them.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "The bikes of a town: where they are and who repairs them.",
+          "place": {
+            "path": "composer.json",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [
+        "symfony/framework-bundle",
+        "symfony/messenger",
+        "symfony/scheduler"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "composer.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "bin/console",
+        "composer.json"
+      ]
+    },
+    {
+      "name": "php-file:src/Command/RepairCommand.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "RepairCommand.php",
+      "parent": "php-folder:src/Command",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "bikes:repair",
+          "pattern": "symfony-command",
+          "place": {
+            "path": "src/Command/RepairCommand.php",
+            "line": 11
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/Command/RepairCommand.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Command/RepairCommand.php"
+      ]
+    },
+    {
+      "name": "php-file:src/MainSchedule.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "MainSchedule.php",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/MainSchedule.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/MainSchedule.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Message/CountBikes.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "CountBikes.php",
+      "parent": "php-folder:src/Message",
+      "outputs": [],
+      "description": {
+        "summary": "Asks for the number of the bikes at each place.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Asks for the number of the bikes at each place.",
+          "place": {
+            "path": "src/Message/CountBikes.php",
+            "line": 6
+          },
+          "lastLine": 6
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Message/CountBikes.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Message/CountBikes.php"
+      ]
+    },
+    {
+      "name": "php-file:src/MessageHandler/CountBikesHandler.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "CountBikesHandler.php",
+      "parent": "php-folder:src/MessageHandler",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/MessageHandler/CountBikesHandler.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/MessageHandler/CountBikesHandler.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Task/Cleaner.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Cleaner.php",
+      "parent": "php-folder:src/Task",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Task/Cleaner.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Task/Cleaner.php"
+      ]
+    },
+    {
+      "name": "php-folder:src",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Command/RepairCommand.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src/Command",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Symfony commands",
+      "label": "Command",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Command/RepairCommand.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src/Message",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Messenger messages",
+      "label": "Message",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Message/CountBikes.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src/MessageHandler",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "message handlers",
+      "label": "MessageHandler",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/MessageHandler/CountBikesHandler.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src/Task",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Task",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Task/Cleaner.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "symfony-schedule:Cleaner::clean",
+      "kind": "symfony-schedule",
+      "role": "job",
+      "form": "plain",
+      "word": "Symfony schedule",
+      "label": "Cleaner::clean",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "local-schedule",
+          "value": "1 day"
+        },
+        {
+          "name": "class",
+          "value": "App\\Task\\Cleaner"
+        },
+        {
+          "name": "schedule-file",
+          "value": "src/Task/Cleaner.php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Task/Cleaner.php",
+        "line": 9
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "symfony-schedule:CountBikes",
+      "kind": "symfony-schedule",
+      "role": "job",
+      "form": "plain",
+      "word": "Symfony schedule",
+      "label": "CountBikes",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "local-schedule",
+          "value": "0 5 * * 1"
+        },
+        {
+          "name": "local-schedule",
+          "value": "10 minutes"
+        },
+        {
+          "name": "class",
+          "value": "App\\Message\\CountBikes"
+        },
+        {
+          "name": "schedule-file",
+          "value": "src/MainSchedule.php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/MainSchedule.php",
+        "line": 22
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "symfony-schedule:bikes:repair",
+      "kind": "symfony-schedule",
+      "role": "job",
+      "form": "plain",
+      "word": "Symfony schedule",
+      "label": "bikes:repair",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "local-schedule",
+          "value": "30 6 * * *"
+        },
+        {
+          "name": "class",
+          "value": "App\\Command\\RepairCommand"
+        },
+        {
+          "name": "schedule-file",
+          "value": "src/Command/RepairCommand.php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Command/RepairCommand.php",
+        "line": 10
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "php-file:src/MainSchedule.php",
+      "to": "php-file:src/Message/CountBikes.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "src/MainSchedule.php",
+            "line": 5
+          },
+          "name": "App\\Message\\CountBikes"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/MessageHandler/CountBikesHandler.php",
+      "to": "php-file:src/Message/CountBikes.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "src/MessageHandler/CountBikesHandler.php",
+            "line": 5
+          },
+          "name": "App\\Message\\CountBikes"
+        }
+      ]
+    },
+    {
+      "from": "symfony-schedule:Cleaner::clean",
+      "to": "php-file:src/Task/Cleaner.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs",
+          "place": {
+            "path": "src/Task/Cleaner.php",
+            "line": 9
+          },
+          "name": "App\\Task\\Cleaner"
+        }
+      ]
+    },
+    {
+      "from": "symfony-schedule:CountBikes",
+      "to": "php-file:src/Message/CountBikes.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs",
+          "place": {
+            "path": "src/MainSchedule.php",
+            "line": 22
+          },
+          "name": "App\\Message\\CountBikes"
+        }
+      ]
+    },
+    {
+      "from": "symfony-schedule:bikes:repair",
+      "to": "php-file:src/Command/RepairCommand.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs",
+          "place": {
+            "path": "src/Command/RepairCommand.php",
+            "line": 10
+          },
+          "name": "App\\Command\\RepairCommand"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "PHP code in configuration files",
+      "place": null
+    },
+    {
+      "text": "PHP schedules, addresses and content folders",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "classes and functions that a service container, a facade, a hook or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "cron jobs of the server: no file of the repository declares them",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "job schedules in code",
+      "place": {
+        "path": "src/MainSchedule.php",
+        "line": 24
+      }
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the content of Blade, Twig and PHP templates",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

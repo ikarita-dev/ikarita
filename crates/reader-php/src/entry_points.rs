@@ -1,82 +1,22 @@
 use std::collections::{BTreeSet, HashMap};
 
-use ikarita_model::{EntryPoint, Interface, NotLookedFor, Page, PartFact, Place, ReaderError};
+use ikarita_model::{
+    EntryPoint, Interface, NotLookedFor, Page, PartFact, Place, ReaderError, StableName,
+};
 
 use crate::apps::Source;
 use crate::cake::is_cake;
 use crate::child::PhpFiles;
+use crate::classes::Classes;
 use crate::commands;
 use crate::entries::{COMMAND_NOT_FIXED, NOT_ON_MAP, entry};
-use crate::index::{Declared, Index};
+use crate::jobs::{self, Jobs, Task};
 use crate::kinds::{PHP_APP, PHP_FILE};
-use crate::lines::{declared, packages};
 use crate::parse::{Decl, HOLE};
 use crate::parts::name;
 use crate::routes::{Drawn, Target, cake, laravel, symfony};
 use crate::run::Run;
 use crate::views::{self, Views};
-
-/// What finds the file of a class for each App.
-struct Classes<'r> {
-    repo: &'r [String],
-    indexes: Vec<Index<'r>>,
-    declared: Vec<Declared>,
-    kept: BTreeSet<&'r str>,
-}
-
-impl<'r> Classes<'r> {
-    fn new(repo: &'r [String], run: &'r Run, kept: &[Vec<&'r str>], files: &PhpFiles) -> Self {
-        let deps: Vec<Vec<usize>> = packages(run)
-            .iter()
-            .map(|list| list.iter().map(|(to, _)| *to).collect())
-            .collect();
-        Classes {
-            repo,
-            indexes: (0..kept.len())
-                .map(|at| Index::new(run, at, &deps))
-                .collect(),
-            declared: kept.iter().map(|mine| declared(mine, files)).collect(),
-            kept: kept.iter().flatten().copied().collect(),
-        }
-    }
-
-    /// The kept file of a class.
-    fn file(&self, at: usize, class: &str) -> Option<String> {
-        self.indexes[at]
-            .class(self.repo, &self.declared, class)
-            .filter(|path| self.kept.contains(path.as_str()))
-    }
-}
-
-/// The most base classes above a class that count.
-const BASES: usize = 16;
-
-impl Classes<'_> {
-    /// True when a base class of the repository gives the name of a command
-    /// of CakePHP.
-    fn gives_name(&self, files: &PhpFiles, at: usize, decl: &Decl) -> bool {
-        let mut base = decl.extends.first().cloned();
-        for _ in 0..BASES {
-            let Some(class) = base else { return false };
-            let file = self.file(at, &class);
-            let Some(file) = file.and_then(|path| files.code(&path)) else {
-                return false;
-            };
-            let Some(found) = file.decls.iter().find(|decl| decl.name == class) else {
-                return false;
-            };
-            if found
-                .methods
-                .iter()
-                .any(|method| method.name == "defaultName")
-            {
-                return true;
-            }
-            base = found.extends.first().cloned();
-        }
-        false
-    }
-}
 
 /// Adds each item one time to its part.
 struct Items<'p> {
@@ -158,8 +98,8 @@ impl Stack {
     }
 }
 
-/// Adds the routes of each App to the parts that answer them (31e); gives
-/// the entries.
+/// Adds the routes, the views and the commands of each App to the parts that
+/// hold them (31e); gives the entries, and the jobs of the schedules (31f).
 ///
 /// # Errors
 ///
@@ -170,7 +110,7 @@ pub(crate) fn add(
     kept: &[Vec<&str>],
     files: &mut PhpFiles,
     parts: &mut [PartFact],
-) -> Result<Vec<NotLookedFor>, ReaderError> {
+) -> Result<(Vec<NotLookedFor>, Jobs), ReaderError> {
     let mut drawn: Vec<(&str, Drawn)> = Vec::with_capacity(kept.len());
     for (at, mine) in kept.iter().enumerate() {
         let app = &run.apps.list[at];
@@ -202,10 +142,13 @@ pub(crate) fn add(
         seen: BTreeSet::new(),
     };
     let mut list = BTreeSet::new();
+    let mut tasks: Vec<(usize, Task)> = Vec::new();
+    let mut names: HashMap<(usize, String), StableName> = HashMap::new();
     for (at, (pattern, drawn)) in drawn.into_iter().enumerate() {
         let app = &run.apps.list[at];
         let app_name = name(&PHP_APP, &app.folder)?;
         list.extend(drawn.entries);
+        tasks.extend(drawn.tasks.into_iter().map(|task| (at, task)));
         let unit = app.manifest.as_deref().unwrap_or(&app.folder);
         list.extend(drawn.budget.entry(pattern, Place::file(unit)));
         let stack = Stack::of(run, at);
@@ -217,6 +160,9 @@ pub(crate) fn add(
             let pattern = commands::pattern(kind);
             for (text, place) in &drawn.commands {
                 let label = commands::name(text);
+                if let Some(label) = &label {
+                    names.insert((at, label.clone()), app_name.clone());
+                }
                 if label.is_none() {
                     list.insert(entry(COMMAND_NOT_FIXED, Some(place.clone())));
                 }
@@ -233,6 +179,7 @@ pub(crate) fn add(
                 for page in pages {
                     items.page(part.as_str(), page);
                 }
+                let mut own: Vec<(&str, String)> = Vec::new();
                 for decl in &file.decls {
                     let base = |decl: &Decl| classes.gives_name(files, at, decl);
                     for command in commands::of_class(kind, path, decl, &added, base) {
@@ -243,9 +190,20 @@ pub(crate) fn add(
                         if command.name.is_none() {
                             list.insert(entry(COMMAND_NOT_FIXED, Some(place.clone())));
                         }
+                        if let Some(label) = &command.name {
+                            names.insert((at, label.clone()), part.clone());
+                            own.push((&decl.name, label.clone()));
+                        }
                         items.command(part.as_str(), command.name, pattern, place);
                     }
                 }
+                let command = |class: &str| {
+                    let mut own = own.iter();
+                    Some(own.find(|(name, _)| *name == class)?.1.clone())
+                };
+                let (found, open) = jobs::of_file(path, file, command);
+                tasks.extend(found.into_iter().map(|task| (at, task)));
+                list.extend(open);
             }
         }
         for route in drawn.routes {
@@ -275,5 +233,6 @@ pub(crate) fn add(
             );
         }
     }
-    Ok(list.into_iter().collect())
+    let jobs = jobs::build(run, &classes, &names, tasks)?;
+    Ok((list.into_iter().collect(), jobs))
 }

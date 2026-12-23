@@ -26,6 +26,10 @@ pub(crate) const NOT_LOADED: &str = "route files that no code loads by a fixed p
 pub(crate) const UNREADABLE_ROUTES: &str = "route files that cannot be read";
 pub(crate) const VIEW_NOT_FIXED: &str = "views with a name that is not a fixed text";
 pub(crate) const COMMAND_NOT_FIXED: &str = "commands with a name that is not a fixed text";
+pub(crate) const NO_CODE: &str = "jobs whose code is not on the map";
+pub(crate) const IN_CODE_JOBS: &str = "job schedules in code";
+pub(crate) const SERVER_CRON: &str =
+    "cron jobs of the server: no file of the repository declares them";
 pub(crate) const LATER: [&str; 1] = ["PHP schedules, addresses and content folders"];
 
 /// Each fixed text of `notLookedFor` that the reader gives (09c): a test
@@ -54,6 +58,9 @@ pub fn not_looked_for_texts() -> Vec<String> {
         UNREADABLE_ROUTES,
         VIEW_NOT_FIXED,
         COMMAND_NOT_FIXED,
+        NO_CODE,
+        IN_CODE_JOBS,
+        SERVER_CRON,
     ]
     .into_iter()
     .chain(LATER)

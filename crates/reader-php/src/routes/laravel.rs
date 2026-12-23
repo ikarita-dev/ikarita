@@ -6,7 +6,8 @@ use ikarita_model::{Place, ReaderError};
 use super::{Drawn, Target, plain_parameters, slashed};
 use crate::apps::App;
 use crate::child::PhpFiles;
-use crate::entries::{NOT_LOADED, PACKAGE_ROUTES, PARTIAL, REFUSED, entry};
+use crate::entries::{IN_CODE_JOBS, NOT_LOADED, PACKAGE_ROUTES, PARTIAL, REFUSED, entry};
+use crate::jobs::laravel::{Times, task};
 use crate::parse::{Base, Chain, HOLE, Link, Root, Script, Value};
 use crate::paths::{at_or_below, file_name, folder_of, in_folder, is_php, is_skipped, join};
 
@@ -59,7 +60,9 @@ pub(crate) fn draw(
     let bootstrap = in_folder(&app.folder, "bootstrap/app.php");
     let providers = mine
         .iter()
-        .filter(|path| file_name(path).ends_with("ServiceProvider.php"))
+        .filter(|path| {
+            file_name(path).ends_with("ServiceProvider.php") || path.ends_with("Console/Kernel.php")
+        })
         .map(|path| (*path).to_owned());
     for path in std::iter::once(bootstrap).chain(providers) {
         work.file(&path, &Scope::default())?;
@@ -68,7 +71,9 @@ pub(crate) fn draw(
     work.loaded = sources
         .into_iter()
         .filter(|path| {
-            !path.ends_with("ServiceProvider.php") && !path.ends_with("bootstrap/app.php")
+            !path.ends_with("ServiceProvider.php")
+                && !path.ends_with("Console/Kernel.php")
+                && !path.ends_with("bootstrap/app.php")
         })
         .collect();
     let folder = in_folder(&app.folder, "routes");
@@ -205,10 +210,12 @@ impl Laravel<'_> {
         let class = match &chain.base {
             Base::Class(name) => name.rsplit('\\').next().unwrap_or(name),
             Base::Var(name) if name == "router" || name == "route" => "Route",
+            Base::Var(name) if name == "schedule" => "Schedule",
             _ => "",
         };
         match class {
             "Route" => return self.registrar(file, &chain.links, scope),
+            "Schedule" => return self.schedule(file, &chain.links, &Times::default()),
             "Volt" if first.is("route") => {
                 let path = first.arg(0, "uri").map_or(HOLE.to_string(), Value::open);
                 let path = scope::joined(&scope.prefix, &path);
@@ -218,6 +225,10 @@ impl Laravel<'_> {
             "Artisan" if first.is("command") => {
                 if let Some(name) = first.arg(0, "signature") {
                     self.out.commands.push((name.open(), place));
+                }
+                // `Artisan::command(…)->daily()` is a schedule too.
+                if chain.links.iter().any(|link| link.written.is_some()) {
+                    self.schedule(file, &chain.links, &Times::default())?;
                 }
                 return Ok(());
             }
@@ -253,6 +264,40 @@ impl Laravel<'_> {
                         self.body(file, body, scope)?;
                     }
                 }
+            }
+        }
+        Ok(())
+    }
+
+    /// `Schedule::command('x')->daily()`; `around` is the time of the groups
+    /// around it.
+    fn schedule(&mut self, file: &str, links: &[Link], around: &Times) -> Result<(), ReaderError> {
+        let mut times = around.clone();
+        for link in links {
+            times.add(link);
+        }
+        for link in links {
+            if link.is("group") {
+                let Some(Value::Closure(body)) = link.args.first().map(|arg| &arg.value) else {
+                    return Ok(());
+                };
+                for value in body {
+                    if let Value::Chain(chain) = value {
+                        self.schedule(file, &chain.links, &times)?;
+                    }
+                }
+                return Ok(());
+            }
+            match task(link, &times, Place::line(file, link.line)) {
+                Some(Ok(task)) => {
+                    self.out.tasks.push(task);
+                    return Ok(());
+                }
+                Some(Err(place)) => {
+                    self.entry(IN_CODE_JOBS, place);
+                    return Ok(());
+                }
+                None => {}
             }
         }
         Ok(())

@@ -1,0 +1,682 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 820,
+      "height": 628,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 492,
+        "heightNow": 492
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 236,
+        "height": 28,
+        "text": "php-laravel-schedule · 7 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-schedule",
+          "x": 320,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        }
+      ],
+      "contains": "M410 64C410 95 162 95 162 126L162 142L162 148",
+      "boxes": [
+        {
+          "part": "laravel-schedule:MeasureTowns",
+          "band": "job",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "laravel-schedule:closure at line 16",
+          "band": "job",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "laravel-schedule:node",
+          "band": "job",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "laravel-schedule:prune old measures",
+          "band": "job",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "laravel-schedule:storms:warn",
+          "band": "job",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "laravel-schedule:towns:count",
+          "band": "job",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 546,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 308,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "laravel-schedule:MeasureTowns",
+          "to": "php-app:.",
+          "removed": false,
+          "path": "M172 298C172 321 289.4 321 289.4 344L289.4 456C289.4 475.5 371.2 475.5 371.2 495",
+          "arrow": {
+            "x": 371.2,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "laravel-schedule:closure at line 16",
+          "to": "php-app:.",
+          "removed": false,
+          "path": "M410 298C410 321 292.6 321 292.6 344L292.6 456C292.6 475.5 397.1 475.5 397.1 495",
+          "arrow": {
+            "x": 397.1,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "laravel-schedule:node",
+          "to": "php-app:.",
+          "removed": false,
+          "path": "M648 298C648 321 529 321 529 344L529 456C529 475.5 448.8 475.5 448.8 495",
+          "arrow": {
+            "x": 448.8,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "laravel-schedule:prune old measures",
+          "to": "php-app:.",
+          "removed": false,
+          "path": "M172 448C172 471.5 345.4 471.5 345.4 495",
+          "arrow": {
+            "x": 345.4,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "laravel-schedule:storms:warn",
+          "to": "php-app:.",
+          "removed": false,
+          "path": "M410 448C410 471.5 422.9 471.5 422.9 495",
+          "arrow": {
+            "x": 422.9,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "laravel-schedule:towns:count",
+          "to": "php-app:.",
+          "removed": false,
+          "path": "M648 448C648 471.5 474.6 471.5 474.6 495",
+          "arrow": {
+            "x": 474.6,
+            "y": 502,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-app:.",
+      "width": 494,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 61.7,
+        "y": 242,
+        "width": 370,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 75.7,
+        "y": 256,
+        "width": 236,
+        "height": 28,
+        "text": "Laravel app weather · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-schedule",
+          "x": 91.4,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "weather",
+          "x": 305.4,
+          "y": 30,
+          "width": 96.6,
+          "height": 34
+        }
+      ],
+      "contains": "M353.7 64C353.7 87 250.6 87 250.6 110L250.6 180C250.6 207 193.7 207 193.7 234L193.7 250L193.7 256",
+      "boxes": [
+        {
+          "part": "laravel-schedule:MeasureTowns",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 30,
+          "y": 118,
+          "width": 203.6,
+          "height": 54
+        },
+        {
+          "part": "laravel-schedule:storms:warn",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 267.6,
+          "y": 118,
+          "width": 195.8,
+          "height": 54
+        },
+        {
+          "part": "php-folder:app",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 144.7,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "laravel-schedule:MeasureTowns",
+          "to": "php-folder:app",
+          "removed": false,
+          "path": "M131.8 172C131.8 203 327.1 203 327.1 234L327.1 250L327.1 248L327.1 292C327.1 297.5 207.9 297.5 207.9 303",
+          "arrow": {
+            "x": 207.9,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "laravel-schedule:storms:warn",
+          "to": "php-folder:app",
+          "removed": false,
+          "path": "M365.5 172C365.5 203 330.3 203 330.3 234L330.3 250L330.3 248L330.3 292C330.3 297.5 285.5 297.5 285.5 303",
+          "arrow": {
+            "x": 285.5,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-folder:app",
+      "width": 582,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 242,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 256,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder app · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-schedule",
+          "x": 91.7,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "weather",
+          "x": 305.7,
+          "y": 30,
+          "width": 78.6,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app",
+          "text": "app",
+          "x": 418.3,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M454.3 64C454.3 87 287.1 87 287.1 110L287.1 180C287.1 207 129.6 207 129.6 234L129.6 250L129.6 256",
+      "boxes": [
+        {
+          "part": "laravel-schedule:storms:warn",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 74.3,
+          "y": 118,
+          "width": 195.8,
+          "height": 54
+        },
+        {
+          "part": "laravel-schedule:MeasureTowns",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 304.1,
+          "y": 118,
+          "width": 203.6,
+          "height": 54
+        },
+        {
+          "part": "php-folder:app/Console",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:app/Jobs",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "laravel-schedule:MeasureTowns",
+          "to": "php-folder:app/Jobs",
+          "removed": false,
+          "path": "M405.9 172C405.9 203 408.8 203 408.8 234L408.8 250L408.8 248L408.8 292C408.8 297.5 410 297.5 410 303",
+          "arrow": {
+            "x": 410,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "laravel-schedule:storms:warn",
+          "to": "php-folder:app/Console",
+          "removed": false,
+          "path": "M172.2 172C172.2 203 232.2 203 232.2 234L232.2 250L232.2 248L232.2 292C232.2 297.5 172 297.5 172 303",
+          "arrow": {
+            "x": 172,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-folder:app/Console",
+      "width": 590,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 127.6,
+        "y": 242,
+        "width": 334,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 141.6,
+        "y": 256,
+        "width": 200,
+        "height": 28,
+        "text": "folder Console · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-schedule",
+          "x": 30,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "weather",
+          "x": 244,
+          "y": 30,
+          "width": 78.6,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app",
+          "text": "app",
+          "x": 356.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app/Console",
+          "text": "Console",
+          "x": 462.6,
+          "y": 30,
+          "width": 96.6,
+          "height": 34
+        }
+      ],
+      "contains": "M510.9 64C510.9 87 409.5 87 409.5 110L409.5 180C409.5 207 241.6 207 241.6 234L241.6 250L241.6 256",
+      "boxes": [
+        {
+          "part": "laravel-schedule:storms:warn",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 196.7,
+          "y": 118,
+          "width": 195.8,
+          "height": 54
+        },
+        {
+          "part": "php-folder:app/Console/Commands",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 192.6,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "laravel-schedule:storms:warn",
+          "to": "php-folder:app/Console/Commands",
+          "removed": false,
+          "path": "M294.6 172C294.6 203 358.6 203 358.6 234L358.6 250L358.6 248L358.6 292C358.6 297.5 294.6 297.5 294.6 303",
+          "arrow": {
+            "x": 294.6,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-folder:app/Console/Commands",
+      "width": 710,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 180.6,
+        "y": 242,
+        "width": 348.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 194.6,
+        "y": 256,
+        "width": 214.4,
+        "height": 28,
+        "text": "Artisan commands · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-schedule",
+          "x": 30,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "weather",
+          "x": 244,
+          "y": 30,
+          "width": 78.6,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app",
+          "text": "app",
+          "x": 356.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app/Console",
+          "text": "Console",
+          "x": 462.6,
+          "y": 30,
+          "width": 78.6,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app/Console/Commands",
+          "text": "Commands",
+          "x": 575.2,
+          "y": 30,
+          "width": 104.4,
+          "height": 34
+        }
+      ],
+      "contains": "M627.4 64C627.4 87 490 87 490 110L490 180C490 207 301.8 207 301.8 234L301.8 250L301.8 256",
+      "boxes": [
+        {
+          "part": "laravel-schedule:storms:warn",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 256.9,
+          "y": 118,
+          "width": 195.8,
+          "height": 54
+        },
+        {
+          "part": "php-file:app/Console/Commands/WarnOfStorms.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 252.8,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "laravel-schedule:storms:warn",
+          "to": "php-file:app/Console/Commands/WarnOfStorms.php",
+          "removed": false,
+          "path": "M354.8 172C354.8 203 426 203 426 234L426 250L426 248L426 292C426 297.5 354.8 297.5 354.8 303",
+          "arrow": {
+            "x": 354.8,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-folder:app/Jobs",
+      "width": 566,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 126.7,
+        "y": 242,
+        "width": 312.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 140.7,
+        "y": 256,
+        "width": 178.4,
+        "height": 28,
+        "text": "queued jobs · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-schedule",
+          "x": 30,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "weather",
+          "x": 244,
+          "y": 30,
+          "width": 78.6,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app",
+          "text": "app",
+          "x": 356.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app/Jobs",
+          "text": "Jobs",
+          "x": 462.6,
+          "y": 30,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M499.2 64C499.2 87 401.7 87 401.7 110L401.7 180C401.7 207 229.9 207 229.9 234L229.9 250L229.9 256",
+      "boxes": [
+        {
+          "part": "laravel-schedule:MeasureTowns",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 181.1,
+          "y": 118,
+          "width": 203.6,
+          "height": 54
+        },
+        {
+          "part": "php-file:app/Jobs/MeasureTowns.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 180.9,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "laravel-schedule:MeasureTowns",
+          "to": "php-file:app/Jobs/MeasureTowns.php",
+          "removed": false,
+          "path": "M282.9 172C282.9 203 336.1 203 336.1 234L336.1 250L336.1 248L336.1 292C336.1 297.5 282.9 297.5 282.9 303",
+          "arrow": {
+            "x": 282.9,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

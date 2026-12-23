@@ -1,6 +1,7 @@
 use ikarita_model::{Budget, NotLookedFor, Place};
 
 use crate::entries::{PATH_NOT_FIXED, entry};
+use crate::jobs::Task;
 use crate::parse::{HOLE, Value};
 
 pub(crate) mod cake;
@@ -40,6 +41,7 @@ pub(crate) struct Drawn {
     pub views: Vec<ViewName>,
     /// The commands with their code in a route file.
     pub commands: Vec<(String, Place)>,
+    pub tasks: Vec<Task>,
     pub budget: Budget,
 }
 

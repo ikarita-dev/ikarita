@@ -62,6 +62,8 @@ pub(crate) struct Link {
     pub name: String,
     pub args: Vec<Arg>,
     pub line: u32,
+    /// The call as the code writes it, when it sets the time of a schedule.
+    pub written: Option<String>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]

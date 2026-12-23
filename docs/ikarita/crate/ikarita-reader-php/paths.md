@@ -34,7 +34,7 @@ None.
 - [module `ikarita-reader-php::composer`](composer.md) · approximate · `use` line · [`crates/reader-php/src/composer.rs:3`](../../../../crates/reader-php/src/composer.rs#L3)
 - [module `ikarita-reader-php::describe`](describe.md) · approximate · `use` line · [`crates/reader-php/src/describe.rs:5`](../../../../crates/reader-php/src/describe.rs#L5)
 - [module `ikarita-reader-php::engine`](engine.md) · approximate · `use` line · [`crates/reader-php/src/engine.rs:6`](../../../../crates/reader-php/src/engine.rs#L6)
-- [module `ikarita-reader-php::facts`](facts.md) · approximate · `use` line · [`crates/reader-php/src/facts.rs:12`](../../../../crates/reader-php/src/facts.rs#L12)
+- [module `ikarita-reader-php::facts`](facts.md) · approximate · `use` line · [`crates/reader-php/src/facts.rs:14`](../../../../crates/reader-php/src/facts.rs#L14)
 - [module `ikarita-reader-php::frameworks`](frameworks.md) · approximate · `use` line · [`crates/reader-php/src/frameworks.rs:2`](../../../../crates/reader-php/src/frameworks.rs#L2)
 - [module `ikarita-reader-php::index`](~69ndex.md) · approximate · `use` line · [`crates/reader-php/src/index.rs:4`](../../../../crates/reader-php/src/index.rs#L4)
 - [module `ikarita-reader-php::keep`](keep.md) · approximate · `use` line · [`crates/reader-php/src/keep.rs:7`](../../../../crates/reader-php/src/keep.rs#L7)
@@ -46,7 +46,7 @@ None.
 - [module `ikarita-reader-php::services`](services.md) · approximate · `use` line · [`crates/reader-php/src/services.rs:14`](../../../../crates/reader-php/src/services.rs#L14)
 - [module `ikarita-reader-php::views`](views.md) · approximate · `use` line · [`crates/reader-php/src/views.rs:7`](../../../../crates/reader-php/src/views.rs#L7)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 9 more parts, through the parts above.
 
 ## Neighbours
 

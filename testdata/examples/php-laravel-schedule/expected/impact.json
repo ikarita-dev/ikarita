@@ -1,0 +1,504 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "laravel-schedule:MeasureTowns",
+        "boxes": [
+          {
+            "part": "php-app:.",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "laravel-schedule:MeasureTowns",
+            "to": "php-app:.",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "laravel-schedule:closure at line 16",
+        "boxes": [
+          {
+            "part": "php-app:.",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "laravel-schedule:closure at line 16",
+            "to": "php-app:.",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "laravel-schedule:node",
+        "boxes": [
+          {
+            "part": "php-app:.",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "laravel-schedule:node",
+            "to": "php-app:.",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "laravel-schedule:prune old measures",
+        "boxes": [
+          {
+            "part": "php-app:.",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "laravel-schedule:prune old measures",
+            "to": "php-app:.",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "laravel-schedule:storms:warn",
+        "boxes": [
+          {
+            "part": "php-app:.",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "laravel-schedule:storms:warn",
+            "to": "php-app:.",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "laravel-schedule:towns:count",
+        "boxes": [
+          {
+            "part": "php-app:.",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "laravel-schedule:towns:count",
+            "to": "php-app:.",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-app:.",
+        "boxes": [
+          {
+            "part": "laravel-schedule:MeasureTowns",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "laravel-schedule:closure at line 16",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "laravel-schedule:node",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "laravel-schedule:prune old measures",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "laravel-schedule:storms:warn",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "laravel-schedule:towns:count",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "laravel-schedule:MeasureTowns",
+            "to": "php-app:.",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "laravel-schedule:closure at line 16",
+            "to": "php-app:.",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "laravel-schedule:node",
+            "to": "php-app:.",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "laravel-schedule:prune old measures",
+            "to": "php-app:.",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "laravel-schedule:storms:warn",
+            "to": "php-app:.",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "laravel-schedule:towns:count",
+            "to": "php-app:.",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-app:.",
+    "selected": [
+      {
+        "part": "laravel-schedule:MeasureTowns",
+        "boxes": [
+          {
+            "part": "php-folder:app",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "laravel-schedule:MeasureTowns",
+            "to": "php-folder:app",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "laravel-schedule:storms:warn",
+        "boxes": [
+          {
+            "part": "php-folder:app",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "laravel-schedule:storms:warn",
+            "to": "php-folder:app",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-app:.",
+        "boxes": [
+          {
+            "part": "laravel-schedule:MeasureTowns",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "laravel-schedule:storms:warn",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "laravel-schedule:MeasureTowns",
+            "to": "php-folder:app",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "laravel-schedule:storms:warn",
+            "to": "php-folder:app",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app",
+        "boxes": [
+          {
+            "part": "laravel-schedule:MeasureTowns",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "laravel-schedule:storms:warn",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "laravel-schedule:MeasureTowns",
+            "to": "php-folder:app",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "laravel-schedule:storms:warn",
+            "to": "php-folder:app",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app",
+    "selected": [
+      {
+        "part": "laravel-schedule:MeasureTowns",
+        "boxes": [
+          {
+            "part": "php-folder:app/Jobs",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "laravel-schedule:MeasureTowns",
+            "to": "php-folder:app/Jobs",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "laravel-schedule:storms:warn",
+        "boxes": [
+          {
+            "part": "php-folder:app/Console",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "laravel-schedule:storms:warn",
+            "to": "php-folder:app/Console",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app",
+        "boxes": [
+          {
+            "part": "laravel-schedule:MeasureTowns",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "laravel-schedule:storms:warn",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "laravel-schedule:MeasureTowns",
+            "to": "php-folder:app/Jobs",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "laravel-schedule:storms:warn",
+            "to": "php-folder:app/Console",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Console",
+        "boxes": [
+          {
+            "part": "laravel-schedule:storms:warn",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "laravel-schedule:storms:warn",
+            "to": "php-folder:app/Console",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Jobs",
+        "boxes": [
+          {
+            "part": "laravel-schedule:MeasureTowns",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "laravel-schedule:MeasureTowns",
+            "to": "php-folder:app/Jobs",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Console",
+    "selected": [
+      {
+        "part": "laravel-schedule:storms:warn",
+        "boxes": [
+          {
+            "part": "php-folder:app/Console/Commands",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "laravel-schedule:storms:warn",
+            "to": "php-folder:app/Console/Commands",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Console",
+        "boxes": [
+          {
+            "part": "laravel-schedule:storms:warn",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "laravel-schedule:storms:warn",
+            "to": "php-folder:app/Console/Commands",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Console/Commands",
+        "boxes": [
+          {
+            "part": "laravel-schedule:storms:warn",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "laravel-schedule:storms:warn",
+            "to": "php-folder:app/Console/Commands",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Console/Commands",
+    "selected": [
+      {
+        "part": "laravel-schedule:storms:warn",
+        "boxes": [
+          {
+            "part": "php-file:app/Console/Commands/WarnOfStorms.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "laravel-schedule:storms:warn",
+            "to": "php-file:app/Console/Commands/WarnOfStorms.php",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Console/Commands/WarnOfStorms.php",
+        "boxes": [
+          {
+            "part": "laravel-schedule:storms:warn",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "laravel-schedule:storms:warn",
+            "to": "php-file:app/Console/Commands/WarnOfStorms.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Console/Commands",
+        "boxes": [
+          {
+            "part": "laravel-schedule:storms:warn",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "laravel-schedule:storms:warn",
+            "to": "php-file:app/Console/Commands/WarnOfStorms.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Jobs",
+    "selected": [
+      {
+        "part": "laravel-schedule:MeasureTowns",
+        "boxes": [
+          {
+            "part": "php-file:app/Jobs/MeasureTowns.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "laravel-schedule:MeasureTowns",
+            "to": "php-file:app/Jobs/MeasureTowns.php",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Jobs/MeasureTowns.php",
+        "boxes": [
+          {
+            "part": "laravel-schedule:MeasureTowns",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "laravel-schedule:MeasureTowns",
+            "to": "php-file:app/Jobs/MeasureTowns.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Jobs",
+        "boxes": [
+          {
+            "part": "laravel-schedule:MeasureTowns",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "laravel-schedule:MeasureTowns",
+            "to": "php-file:app/Jobs/MeasureTowns.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1058,6 +1058,10 @@
       "place": null
     },
     {
+      "text": "cron jobs of the server: no file of the repository declares them",
+      "place": null
+    },
+    {
       "text": "database packages that do not name their engine",
       "place": {
         "path": "unknown/src/Entity/Port.php",

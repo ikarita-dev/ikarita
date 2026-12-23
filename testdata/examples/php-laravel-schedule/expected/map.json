@@ -1,0 +1,618 @@
+{
+  "format": 8,
+  "parts": [
+    {
+      "name": "laravel-schedule:MeasureTowns",
+      "kind": "laravel-schedule",
+      "role": "job",
+      "form": "plain",
+      "word": "Laravel schedule",
+      "label": "MeasureTowns",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "local-schedule",
+          "value": "everyTenMinutes()"
+        },
+        {
+          "name": "local-schedule",
+          "value": "hourlyAt(15)"
+        },
+        {
+          "name": "class",
+          "value": "App\\Jobs\\MeasureTowns"
+        },
+        {
+          "name": "schedule-file",
+          "value": "bootstrap/app.php"
+        },
+        {
+          "name": "schedule-file",
+          "value": "routes/console.php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "bootstrap/app.php",
+        "line": 10
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "laravel-schedule:closure at line 16",
+      "kind": "laravel-schedule",
+      "role": "job",
+      "form": "plain",
+      "word": "Laravel schedule",
+      "label": "closure at line 16",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "local-schedule",
+          "value": "cron('0 2 * * *')"
+        },
+        {
+          "name": "schedule-file",
+          "value": "routes/console.php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "routes/console.php",
+        "line": 16
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "laravel-schedule:node",
+      "kind": "laravel-schedule",
+      "role": "job",
+      "form": "plain",
+      "word": "Laravel schedule",
+      "label": "node",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "local-schedule",
+          "value": "quarterly()"
+        },
+        {
+          "name": "command",
+          "value": "node bin/chart.js"
+        },
+        {
+          "name": "schedule-file",
+          "value": "routes/console.php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "routes/console.php",
+        "line": 18
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "laravel-schedule:prune old measures",
+      "kind": "laravel-schedule",
+      "role": "job",
+      "form": "plain",
+      "word": "Laravel schedule",
+      "label": "prune old measures",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "local-schedule",
+          "value": "daily()"
+        },
+        {
+          "name": "command",
+          "value": "model:prune"
+        },
+        {
+          "name": "schedule-file",
+          "value": "routes/console.php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "routes/console.php",
+        "line": 15
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "laravel-schedule:storms:warn",
+      "kind": "laravel-schedule",
+      "role": "job",
+      "form": "plain",
+      "word": "Laravel schedule",
+      "label": "storms:warn",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "local-schedule",
+          "value": "dailyAt('03:10')"
+        },
+        {
+          "name": "local-schedule",
+          "value": "weekly()->mondays()->at('13:00')"
+        },
+        {
+          "name": "command",
+          "value": "storms:warn"
+        },
+        {
+          "name": "command",
+          "value": "storms:warn --loud"
+        },
+        {
+          "name": "environment",
+          "value": "production"
+        },
+        {
+          "name": "schedule-file",
+          "value": "routes/console.php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "routes/console.php",
+        "line": 11
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "laravel-schedule:towns:count",
+      "kind": "laravel-schedule",
+      "role": "job",
+      "form": "plain",
+      "word": "Laravel schedule",
+      "label": "towns:count",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "local-schedule",
+          "value": "daily()"
+        },
+        {
+          "name": "command",
+          "value": "towns:count"
+        },
+        {
+          "name": "schedule-file",
+          "value": "routes/console.php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "routes/console.php",
+        "line": 7
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-app:.",
+      "kind": "php-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Laravel app",
+      "label": "weather",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The weather of ten towns, measured each hour.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "The weather of ten towns, measured each hour.",
+          "place": {
+            "path": "composer.json",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [
+        "laravel/framework"
+      ],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "towns:count",
+          "pattern": "laravel-command",
+          "place": {
+            "path": "routes/console.php",
+            "line": 7
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "composer.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "artisan",
+        "bootstrap/app.php",
+        "composer.json",
+        "routes/console.php"
+      ]
+    },
+    {
+      "name": "php-file:app/Console/Commands/WarnOfStorms.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "WarnOfStorms.php",
+      "parent": "php-folder:app/Console/Commands",
+      "outputs": [],
+      "description": {
+        "summary": "Sends a warning to each town before a storm.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Sends a warning to each town before a storm.",
+          "place": {
+            "path": "app/Console/Commands/WarnOfStorms.php",
+            "line": 8
+          },
+          "lastLine": 8
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "storms:warn",
+          "pattern": "laravel-command",
+          "place": {
+            "path": "app/Console/Commands/WarnOfStorms.php",
+            "line": 10
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "app/Console/Commands/WarnOfStorms.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/Console/Commands/WarnOfStorms.php"
+      ]
+    },
+    {
+      "name": "php-file:app/Jobs/MeasureTowns.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "MeasureTowns.php",
+      "parent": "php-folder:app/Jobs",
+      "outputs": [],
+      "description": {
+        "summary": "Asks each town for its temperature.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Asks each town for its temperature.",
+          "place": {
+            "path": "app/Jobs/MeasureTowns.php",
+            "line": 8
+          },
+          "lastLine": 8
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Jobs/MeasureTowns.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/Jobs/MeasureTowns.php"
+      ]
+    },
+    {
+      "name": "php-folder:app",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Console/Commands/WarnOfStorms.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:app/Console",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Console",
+      "parent": "php-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Console/Commands/WarnOfStorms.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:app/Console/Commands",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Artisan commands",
+      "label": "Commands",
+      "parent": "php-folder:app/Console",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Console/Commands/WarnOfStorms.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:app/Jobs",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "queued jobs",
+      "label": "Jobs",
+      "parent": "php-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Jobs/MeasureTowns.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "laravel-schedule:MeasureTowns",
+      "to": "php-file:app/Jobs/MeasureTowns.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs",
+          "place": {
+            "path": "bootstrap/app.php",
+            "line": 10
+          },
+          "name": "App\\Jobs\\MeasureTowns"
+        }
+      ]
+    },
+    {
+      "from": "laravel-schedule:closure at line 16",
+      "to": "php-app:.",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs",
+          "place": {
+            "path": "routes/console.php",
+            "line": 16
+          },
+          "name": "closure at line 16"
+        }
+      ]
+    },
+    {
+      "from": "laravel-schedule:node",
+      "to": "php-app:.",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs",
+          "place": {
+            "path": "routes/console.php",
+            "line": 18
+          },
+          "name": "node bin/chart.js"
+        }
+      ]
+    },
+    {
+      "from": "laravel-schedule:prune old measures",
+      "to": "php-app:.",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs",
+          "place": {
+            "path": "routes/console.php",
+            "line": 15
+          },
+          "name": "model:prune"
+        }
+      ]
+    },
+    {
+      "from": "laravel-schedule:storms:warn",
+      "to": "php-file:app/Console/Commands/WarnOfStorms.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs",
+          "place": {
+            "path": "routes/console.php",
+            "line": 11
+          },
+          "name": "storms:warn --loud"
+        }
+      ]
+    },
+    {
+      "from": "laravel-schedule:towns:count",
+      "to": "php-app:.",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs",
+          "place": {
+            "path": "routes/console.php",
+            "line": 7
+          },
+          "name": "towns:count"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "PHP code in configuration files",
+      "place": null
+    },
+    {
+      "text": "PHP schedules, addresses and content folders",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "classes and functions that a service container, a facade, a hook or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "cron jobs of the server: no file of the repository declares them",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "job schedules in code",
+      "place": {
+        "path": "routes/console.php",
+        "line": 21
+      }
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the content of Blade, Twig and PHP templates",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "php-app:.",
+      "reason": "configuration",
+      "files": 2
+    }
+  ],
+  "notRead": []
+}
