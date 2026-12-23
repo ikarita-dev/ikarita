@@ -10,7 +10,7 @@ use super::tests::{Folder, env, setup};
 use super::{Git, ReplaceError, Source};
 
 /// Git with the temporary folder of the system in `tmp/` of the folder.
-fn git(folder: &Path) -> Git {
+pub(super) fn git(folder: &Path) -> Git {
     let mut env = env(folder);
     let tmp = folder.join("tmp");
     fs::create_dir_all(&tmp).expect("a folder");
@@ -21,7 +21,7 @@ fn git(folder: &Path) -> Git {
 }
 
 /// A repository with two files, a symbolic link and a commit.
-fn repository(folder: &Folder) -> std::path::PathBuf {
+pub(super) fn repository(folder: &Folder) -> std::path::PathBuf {
     let repo = folder.0.join("repo");
     fs::create_dir_all(repo.join("src")).expect("a folder");
     fs::write(repo.join("a.txt"), "a\n").expect("a file");
@@ -313,9 +313,9 @@ fn repairs_the_index_when_the_working_folder_is_head() {
     setup(&repo, &["add", "src/b.rs"]);
     fs::write(repo.join("src/b.rs"), "fn b() {}\n").expect("a file");
     let git = git(&folder.0);
-    assert!(git.repair_index(&repo, "src").expect("a run"));
+    assert!(git.repair_index(&repo, "src", "src/notes/").expect("a run"));
     assert_eq!(setup_output(&repo, &["status", "--porcelain"]), "");
-    assert!(!git.repair_index(&repo, "src").expect("a run"));
+    assert!(!git.repair_index(&repo, "src", "src/notes/").expect("a run"));
 }
 
 /// The standard output of git in the repository.
