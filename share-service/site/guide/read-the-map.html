@@ -19,7 +19,7 @@
 <p>A folder of the repository that holds two or more apps is one box on the first picture, for example <code>crates/</code>. It lists the names of its parts and has the button <code>6 inside ›</code>. Open it to see its parts and the lines between them.</p>
 <ul class="g-list">
 <li>The shape says the kind: a round box is a crate or an app in TypeScript, JavaScript or Ruby, a box with cut corners is a Go module, a cylinder holds data (a database, a bucket, a queue or a content folder), and a box with a tab is a folder of the repository.</li>
-<li>The text on a box is the first sentence of its doc comment. {{NAME}} never writes a description itself: with no doc comment, the box says so. A <a href="#folders">content folder or a static folder</a> shows its files in place of a description.</li>
+<li>The text on a box is the first sentence of its description: from the description file, or from its doc comment. {{NAME}} never writes a description itself: with none, the box says so. A <a href="#folders">content folder or a static folder</a> shows its files in place of a description.</li>
 <li>A line goes from a part to a part that it uses. So a part is above the parts that it uses, except in a cycle.</li>
 </ul>
 <p><code>Legend</code>, at the bottom, explains each sign of the view.</p>
@@ -40,7 +40,7 @@
 <p>Click a box. Its card shows the name of the part, its kind under the name, what the part does, from its code, and where its code is.</p>
 <figure class="shot g-shot g-card"><img src="/site/img/card.webp" width="380" height="564" loading="lazy" alt="The card of shop-core: its doc comment, when the description last changed, and the parts that use it."></figure>
 <ul class="g-list">
-<li><strong>What it does</strong>: the doc comment, and when it last changed.</li>
+<li><strong>What it does</strong>: the description from the description file and from the doc comment, who wrote it or when it last changed. In a terminal, <code>{{NAME}} open</code> also has <code>Edit</code>.</li>
 <li><strong>Uses</strong> and <strong>Used by</strong>: the relations, each with its place in the code.</li>
 <li><code>exact</code>: the relation comes from a Cargo dependency, an import in Go, TypeScript or JavaScript, a <code>require</code> in Ruby, or a binding name. <code>approximate</code>: it comes from the text of the code, with no type-check, for example a constant name in Ruby.</li>
 </ul>

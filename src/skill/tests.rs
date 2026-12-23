@@ -90,6 +90,7 @@ fn each_command_of_the_text_is_accepted() {
         spans,
         [
             "ikarita check",
+            "ikarita describe <path> '<what it does>' --by <tool>/<model>",
             "ikarita hooks",
             "ikarita map",
             "ikarita map --json --dry-run",
@@ -99,6 +100,8 @@ fn each_command_of_the_text_is_accepted() {
         ]
     );
     for span in spans {
+        // The text of `describe` is one word in quotes.
+        let span = span.replace("'<what it does>'", "<text>");
         let words: Vec<String> = span.split(' ').skip(1).map(str::to_owned).collect();
         // `open` comes with build step 17 (16c); until then the binary
         // does not have it.
@@ -112,8 +115,9 @@ fn each_command_of_the_text_is_accepted() {
 #[test]
 fn the_length() {
     let text = text("0.1.0");
-    // 115 lines since the section "Show the map to the person" (D537).
-    assert!(text.lines().count() <= 115);
+    // 115 lines since the section "Show the map to the person" (D537),
+    // 120 since the case of the description file (29b, D520).
+    assert!(text.lines().count() <= 120);
     for line in text
         .lines()
         .filter(|line| !line.starts_with("description:"))

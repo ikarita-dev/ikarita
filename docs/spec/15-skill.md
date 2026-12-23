@@ -142,13 +142,19 @@ needed):
 ## Write a missing description
 
 First read `ikarita.toml` at the root. With no `template` in it, add no
-description comments that nobody asked for; when the person asks about them,
-tell them to run `ikarita template`. Never choose the template. With a
-template, write the description of each part that you change and that has none
-("Descriptions" in the README), in the same change, at the "Code" of its page.
-Its first sentence must stand alone (the map box shows only it) and say what
-the part does for the app; for an outside service, what the user gets ("The
-receipt, sent with Resend"). Read the code first. The rule of each language:
+description that nobody asked for; when the person asks about them, tell them
+to run `ikarita template`. Never choose the template. With a template,
+describe each part that you change and that has no description, or whose
+description is no longer true, in the same change. The first sentence must
+stand alone (the map box shows only it) and say what the part does for the
+app; for an outside service, what the user gets ("The receipt, sent with
+Resend"). Read the code first.
+
+With `template = "file"`, add no description comment to a code file and skip
+the rules below. Run, with your tool and model (`-` reads standard input):
+`ikarita describe <path> '<what it does>' --by <tool>/<model>`.
+When the text is still true for the new code, run it again with that text.
+With another template, write it at the "Code" of its page, by its language:
 
 - Rust: `//!` lines at the top (a crate: `src/lib.rs`, `src/main.rs` or
   `description` in `Cargo.toml`); in `mod name { … }`, first in its braces.
@@ -170,20 +176,19 @@ receipt, sent with Resend"). Read the code first. The rule of each language:
 - Ruby: `#` lines directly above the class or module of the file, with no
   empty line; a Rails app: above `module <App>`; a gem: its gemspec `summary`.
 
-Folders that only group parts (such as `crates/`) and languages that
-`ikarita` does not read yet get no description. With a template, a commit
-prints `ikarita: no description:` for each part that it changes with none,
-and `ikarita check` in CI fails on it: write each description that it names,
-then commit. Do not make the rule a warning unless the person asks.
+Folders that only group parts and languages that `ikarita` does not read yet
+get none. With a template, a commit names each changed part with none, and
+`ikarita check` in CI fails on it. Never make this a warning by yourself.
 
 ## The map folder
 
 - `ikarita` owns `docs/ikarita/` and the block from `<!-- ikarita:start`
   to `<!-- ikarita:end -->` in `AGENTS.md`. Never edit them by hand, and
-  never add a file in `docs/ikarita/`.
+  never add a file in `docs/ikarita/`; `describe` writes `descriptions/`.
 - A commit updates the map: run no `ikarita map` before a commit.
 - After a merge conflict in `docs/ikarita/`: resolve the conflicts in the
-  code, run `ikarita map` (it resolves `docs/ikarita/`), then `git commit`.
+  code and in `descriptions/` (keep the text that is true now), run
+  `ikarita map` (it resolves the rest), then `git commit`.
 - To undo a merge or a pick that the hook replaced, reset to `ORIG_HEAD`
   (after a merge) or `HEAD@{2}`, never to `HEAD@{1}`: the replaced commit.
 - When CI says that the map is not current, or after a rebase, run
@@ -199,7 +204,7 @@ then commit. Do not make the rule a warning unless the person asks.
     `git reset -q -- docs/ikarita`, with
     `.github/workflows/ikarita.yml` too when the line names it.
   - `ikarita: docs/ikarita/`: move the file that it names out of there.
-  - `ikarita: no description:`: write the description of that part.
+  - `ikarita: no description:`: describe that part, with your own command.
   - `ikarita: wrote the block of ikarita in`: commit that file.
 - A line `ikarita: the map does not update at each commit` says that a git
   hook does not run ikarita. Tell the person. Run `ikarita hooks` only when
