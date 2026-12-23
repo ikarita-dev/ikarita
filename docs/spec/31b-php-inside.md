@@ -1,10 +1,10 @@
 ---
 type: Spec
 title: "ikarita spec 31b — the PHP reader: the parts inside an App and their descriptions"
-description: "How the PHP reader makes the folder and file parts of a PHP App, the words of the known folders of Laravel, Symfony and CakePHP, what it keeps (the folders that Composer loads) and what it leaves out (tests, migrations, views, configuration, generated code, vendor), the static folder, where a description comes from (the PHPDoc block above the class, but not a block that only repeats the name), and the PHP rule of the description templates, the hook and the skill. The second of seven files on the PHP reader; a draft."
+description: "How the PHP reader makes the folder and file parts of a PHP App, the words of the known folders of Laravel, Symfony and CakePHP, what it keeps (the folders that Composer loads) and what it leaves out (tests, migrations, views, configuration, generated code, vendor), the static folder, where a description comes from (the PHPDoc block above the class, but not a block that only repeats the name), and how the hash of the code of a PHP part leaves out the comments. The second of seven files on the PHP reader; the owner accepted the plan on 2026-12-23."
 tags: [ikarita, spec, php, issue-9]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T21:31:53+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:29:34+09:00" }
 ---
 
 This file is the second of seven files on the PHP reader (release A).
@@ -128,6 +128,12 @@ the App, with `files`, `folders` and `served-at` = `/`.
 
 # Descriptions
 
+From `0.1.0-alpha.19` (29a to 29c), the text of a part comes first from
+its entry in `docs/ikarita/descriptions/`, which `ikarita describe` writes
+for each language in the same way. This section says only which **existing**
+texts of the code the PHP reader gives. They count when the part has no
+entry, and `ikarita describe --import` can copy them.
+
 | Part | Text of the manifest | Doc comment |
 | --- | --- | --- |
 | App with a `composer.json` | its `description`, but not a text of a skeleton (31a, D555) | none |
@@ -161,8 +167,8 @@ the words `final`, `abstract` and `readonly`.
 **Why step 6.** Editors and `bin/cake bake` write such blocks: `Class
 Order`, `Articles Controller`. In one public CakePHP app, 168 of 519
 blocks above a class only repeat the name. Such a text answers nothing of
-question 2, and it would hide the missing description from the person and
-from the agent (open question 4).
+question 2, and it would hide from the person that the part has no
+description (confirmed by the owner on 2026-12-23).
 
 A comment with `//`, `#` or `/* … */` above a class is no description: PHP
 itself does not give it as a doc comment. The core cuts the first sentence
@@ -189,37 +195,44 @@ final class Order extends Model
 The description is `One purchase of a customer: its lines, its total and
 its state.`
 
-# The description template, the hook and CI
+**Nothing else is special for PHP** (D564). There is no template, no line
+of the hook and no rule of the skill for PHP: the skill tells no agent to
+write a PHPDoc block. An agent runs `ikarita describe
+app/Models/Order.php '<what it does>' --by <tool>/<model>`, as for each
+language. A missing description does not make CI fail by default (29b). In
+the skill, only two sentences change: the languages that the map does not
+read then name only Python, and `exact` also names a class name of PHP.
 
-**One form for each template** (D564), as Rust, Go and Ruby (D352): the
-PHPDoc block. A custom template (D353) does not apply to PHP.
+# The hash of the code
 
-| Part | Place of the new text | Line of D354 |
-| --- | --- | --- |
-| a PHP file with a class | a `/** {description} */` block above the attributes of the own declaration; when a block with only tags is there, its first line | `ikarita: no description: app/Models/Order.php. Write a /** … */ comment directly above its class, as ikarita.toml says.` |
-| a PHP file with no class | a block after `<?php` and `declare` | `… Write a /** … */ comment at the top of the file, after <?php.` |
-| an App with a `composer.json` | `description` in `composer.json` | `ikarita: no description: shop. Write the description in composer.json.` |
+An entry holds the hash of the code that its text describes (29a). From
+`0.1.0-alpha.19` this hash leaves out the comments, from the parsed tree,
+so a new comment does not say "The code changed after this text". The PHP
+reader does it like this (D564):
 
-- `GET /top/<stable name>` (23b) gives `form` = `php`, with `above` and
-  `from` as for Ruby (D397).
-- The block of `AGENTS.md` (D355) gets one sentence: `In a PHP file, write
-  it as a /** … */ comment directly above the class of the file.`
+| In the file | In the hash |
+| --- | --- |
+| `//`, `#`, `/* … */`, `/** … */`: each node `comment` of the tree | **out**. A line that is empty after it goes too |
+| An attribute `#[Route('/orders')]` | **in**: it is code, and its node is `attribute_list`, not `comment`. A search for `#` in the text would be wrong |
+| `declare(strict_types=1);`, `<?php`, `<?=`, `?>` | in |
+| `//` or `#` in a string, a heredoc or a nowdoc | in: it is text of the program |
+| HTML around the PHP code (nodes `text`), also `<!-- … -->` | in, byte for byte: the app sends it to the browser |
+| A comment that a tool reads as code: `@ORM\Column(…)`, `@Route(…)` (before PHP 8) | out, as each comment. A change of only such a line does not show the quiet line of 29a: a known limit |
 
-# The skill
-
-One bullet after the bullet of Ruby in "Write a missing description" (15):
-
-```markdown
-- PHP: a `/** … */` block directly above the class of the file, before its
-  attributes; say what it does, not its name (`Class Order` counts as none).
-  A file with no class: after `<?php`. An App: `description` in `composer.json`.
-```
-
-The sentence on the languages that the map does not read then names only
-Python. The build worker keeps the limit of D344 and removes no rule.
+- **A file with an error node** (not the gap `list:`, D558), a file that
+  the reader refuses and a file that is not UTF-8 use all their bytes: the
+  tree does not prove where a comment ends.
+- **A file that is no code part uses all its bytes:** a Blade file, a
+  Twig file, a `.phtml` file, a PHP template of CakePHP, a file of
+  `config/`. The reader does not parse templates, so `{{-- … --}}` and
+  `{# … #}` are in the hash. These files belong to the App or to the
+  deepest part that contains them, so only the text of that part gets the
+  quiet line.
+- The line ends follow 29a. When 29a gives a general rule for the spaces,
+  that rule holds here too.
 
 # Related
 
 - [The Apps](/spec/31a-php-reader.md), [the relations](/spec/31c-php-relations.md)
 - [Content and static folders](/spec/28a-content-and-static-folders.md)
-- [Description templates](/spec/23a-description-templates.md), [the skill](/spec/15-skill.md)
+- 29a to 29c, the description file (on the branch of `0.1.0-alpha.19`)
