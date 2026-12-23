@@ -59,3 +59,43 @@ test('a long box label breaks only at a natural point', async ({ page }) => {
     }
   }
 });
+
+// The button of the size covers no text of a scrolled card (31f): the text
+// goes under the ground at the top of the card.
+test('the button of the size stands on a ground of its own in a scrolled card', async ({ page }) => {
+  await open(page, pages().railsRoutes, 'open=ruby-folder:app/controllers&sel=ruby-file:app/controllers/appointments_controller.rb');
+  const card = page.locator('.card');
+  // The text that shows at a place of the button, or nothing.
+  const covered = () => card.evaluate((node) => {
+    const button = node.querySelector('.card-size');
+    const { left, right, top, bottom } = button.getBoundingClientRect();
+    button.style.visibility = 'hidden';
+    const found = [];
+    for (const x of [left + 2, (left + right) / 2, right - 2]) {
+      for (const y of [top + 2, (top + bottom) / 2, bottom - 2]) {
+        const seen = document.elementFromPoint(x, y);
+        if (!seen.matches('.card, .card-body, .card-content, .card-head')) found.push(seen.className || seen.tagName);
+      }
+    }
+    button.style.visibility = '';
+    return found;
+  });
+  for (const large of [false, true]) {
+    if (large) {
+      await page.setViewportSize({ width: 1440, height: 420 });
+      await card.locator('.card-size').click();
+    }
+    // The head stays readable: its name is above the ground.
+    await card.locator('.card-body').evaluate((body) => { body.scrollTop = 0; });
+    expect(await card.locator('.card-label').evaluate((label) => {
+      const box = label.getBoundingClientRect();
+      return document.elementFromPoint(box.left + 4, box.top + box.height / 2) === label;
+    })).toBe(true);
+    const most = await card.locator('.card-body').evaluate((body) => body.scrollHeight - body.clientHeight);
+    expect(most).toBeGreaterThan(60);
+    for (let top = 0; top <= Math.min(most, 600); top += 7) {
+      await card.locator('.card-body').evaluate((body, to) => { body.scrollTop = to; }, top);
+      expect(await covered(), `${large ? 'large' : 'small'}, scrolled ${top}`).toEqual([]);
+    }
+  }
+});

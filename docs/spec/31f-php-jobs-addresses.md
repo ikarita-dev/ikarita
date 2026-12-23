@@ -4,7 +4,7 @@ title: "ikarita spec 31f — the PHP reader, release C: jobs, addresses, content
 description: "What release C of the PHP reader adds: the declared schedules of Laravel and Symfony as jobs (CakePHP declares none), why a queue and an event are no job, the services that PHP code reaches by an address, the content folders that PHP code reads with the fact shown at, the dashed line from the JavaScript of an app to its PHP route, and the import map of Symfony. The sixth of seven files on the PHP reader; the owner accepted the plan on 2026-12-23."
 tags: [ikarita, spec, php, issue-9]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:29:34+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T08:35:19+09:00" }
 ---
 
 This file is the sixth of seven files on the PHP reader (release C,
@@ -109,6 +109,21 @@ files, class names, functions, `require` lines, packages and descriptions.
 It gets no routes (each file is its own address), no views and no jobs.
 Release C adds its services by address and its content folders. WordPress
 gets only these rules (31g, "Out of scope").
+
+# The order of work
+
+Each slice ends with a commit and with passing tests.
+
+| # | Slice | Its proof |
+| --- | --- | --- |
+| 1 | **The button of the card** covers no text when the card is scrolled | A browser test in three engines |
+| 2 | **One parse for each file:** the calls of a provider, a kernel and a configuration file come with its facts | The speed, before and after |
+| 3 | **Rails shows `…`** for a part of a path that is not fixed, as PHP (it changes D445) | `ruby-rails-routes` |
+| 4 | **The jobs** of Laravel and Symfony | `php-laravel-schedule`, `php-symfony-schedule` |
+| 5 | **The services by address,** and the local addresses | `php-addresses` |
+| 6 | **The content folders** with `shown at` | `content-laravel` |
+| 7 | **The calls of the JavaScript** and `importmap.php` | the three examples of release B |
+| 8 | **The end:** the speed test, the real apps, the pictures 40 and later, the README, the guide, `llms.txt`, 31g and the rows of the other specs | All tests, also the browser suite in three engines |
 
 # Examples and tests
 
