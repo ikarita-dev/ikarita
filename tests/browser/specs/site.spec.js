@@ -156,12 +156,6 @@ test('Copy copies the command, and a Copy button shows only with the script', as
   }
 });
 
-test('the install command names the version of the site', async ({ page }) => {
-  await page.goto(at('/'));
-  const command = await page.locator('#install .copy').getAttribute('data-copy');
-  expect(command).toMatch(/^cargo install [a-z]+ --locked --version \d+\.\d+\.\d+/);
-});
-
 test('the hero says the platforms under its main sentence', async ({ page }) => {
   await page.goto(at('/'));
   await expect(page.locator('.hero .lede + p')).toHaveText('For macOS and Linux. Windows is not supported yet.');
@@ -306,7 +300,7 @@ test.describe('without JavaScript', () => {
     await page.goto(at('/'));
     await expect(page.locator('#panel-1 img')).toBeVisible();
     await expect(page.locator('.copy').first()).toBeHidden();
-    await expect(page.locator('#install .command code')).toContainText('cargo install');
+    await expect(page.locator('#install .command code').first()).toContainText('/install.sh | sh');
     await page.goto(at('/guide/'));
     const menu = page.locator('.g-menu-small');
     await expect(menu.locator('a').first()).toBeHidden();

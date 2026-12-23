@@ -1,0 +1,58 @@
+# {{NAME}}
+
+> {{NAME}} is a CLI tool. It reads the Rust, Go, TypeScript, JavaScript and
+> Ruby code of one git repository and draws a map of its parts. The map
+> answers four questions: What is the architecture now? What does each part
+> do? What changed? What does each part impact? Version {{VERSION}}, for
+> macOS and Linux. Windows is not supported yet.
+
+## Install
+
+    curl -fsSL https://{{NAME}}.dev/install.sh | sh
+
+- The script installs {{NAME}} {{VERSION}} in ~/.local/bin after it checks
+  the SHA-256 of the download. Then it runs `{{NAME}} skill`, which installs
+  the skill for coding agents. It needs no Rust.
+- {{NAME_UPPER}}_VERSION=<version> installs another version.
+  {{NAME_UPPER}}_INSTALL_DIR=<folder> installs in another folder.
+  {{NAME_UPPER}}_NO_SKILL=1 does not install the skill.
+- When the folder is not in PATH, the script prints the line to add. Until
+  a new shell reads it, run ~/.local/bin/{{NAME}}.
+- With Rust: `cargo binstall {{NAME}}@{{VERSION}}` (no build), or
+  `cargo install {{NAME}} --locked --version {{VERSION}}` (it needs Rust
+  1.89 or later and a C compiler).
+
+## The commands for an agent
+
+Run each command in a folder of the git repository.
+
+- `{{NAME}} open`: opens the map in the browser of this computer.
+- `{{NAME}} share --days 7 --json`: sends a locked map to
+  https://{{NAME}}.dev and prints one JSON document. Its key `link` opens
+  the map for 7 days.
+- `{{NAME}} map`: writes the map to docs/{{NAME}}/, installs git hooks, and
+  writes a CI job and a block of rules in AGENTS.md. Run it only when the
+  person asks to set up the map in the repository.
+- `{{NAME}} check`: fails when the committed map is not the map of the code
+  (for CI).
+- `{{NAME}} skill`: installs the skill that tells an agent how to read and
+  keep the map.
+- `{{NAME}} <command> --help`: the help of a command.
+
+## Show the map to the person
+
+- The person is at this computer: run `{{NAME}} open`.
+- The person wants a link to copy, is at another computer, or you run in
+  the cloud: also run `{{NAME}} share --days 7 --json` and write its `link`
+  in your reply.
+- Do not run `{{NAME}} map` when the person only wants to see the map: it
+  changes the repository. `open` and `share` need no map, and they change
+  no file of the repository.
+- Give the link only to the person who asked. Each person with the
+  complete link can open the map until the link stops.
+
+## More
+
+- The guide: https://{{NAME}}.dev/guide/
+- Use it with your agent: https://{{NAME}}.dev/guide/use-it-with-your-agent
+- The source: https://github.com/{{NAME}}-dev/{{NAME}}

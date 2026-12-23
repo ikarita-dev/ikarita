@@ -1,6 +1,6 @@
 ---
 name: {{NAME}}
-description: Read and keep the {{NAME}} map of a repository. Use in a repository that has docs/{{NAME}}/ before you change code, to see what the change can break and to write the missing descriptions; when the map says "No description in the code."; when git reports a merge conflict in docs/{{NAME}}/; when the CI check of the map or of the descriptions fails; when {{NAME}} says that the map does not update at each commit.
+description: Read and keep the {{NAME}} map of a repository. Use in a repository that has docs/{{NAME}}/ before you change code, to see what the change can break and to write the missing descriptions; when the map says "No description in the code."; when git reports a merge conflict in docs/{{NAME}}/; when the CI check of the map or of the descriptions fails; when {{NAME}} says that the map does not update at each commit; when the person asks to see or to share the map of a repository.
 license: MIT OR Apache-2.0
 metadata:
   {{NAME}}-version: "{{VERSION}}"
@@ -11,6 +11,21 @@ metadata:
 `docs/{{NAME}}/` is the map of the architecture of this repository. The tool
 `{{NAME}}` writes it from the code. A git hook writes it again at each commit,
 and CI runs `{{NAME}} check`. It does not show changes that are not committed.
+
+## Show the map to the person
+
+When the person asks to see the map of a repository (no `docs/{{NAME}}/`
+needed):
+
+- The person is at this computer: run `{{NAME}} open`. It opens the map
+  in the browser.
+- The person wants a link to copy, is somewhere else, or you run in the
+  cloud: also run `{{NAME}} share --days 7 --json`, and write its `link` in
+  your reply. Give the link only to the person who asked: each person
+  with the complete link can open the map until the link stops.
+- Never run `{{NAME}} map` only to show the map: it writes `docs/{{NAME}}/`,
+  git hooks, a CI file and `AGENTS.md`. `open` and `share` need no map
+  and change no file of the repository.
 
 ## Before you change code
 
@@ -97,4 +112,4 @@ then commit. Do not make the rule a warning unless the person asks.
   Replace an older {{NAME}} item only. Commit it for a person to review.
 - Run `{{NAME}} map` in a repository with no `docs/{{NAME}}/` only when the
   person asks: it sets up the map, the hooks, a CI job and this skill.
-- `{{NAME}} open` and `{{NAME}} template` open a browser, for a person.
+- `{{NAME}} template` opens a browser, for a person.

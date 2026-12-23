@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: tests"
 description: "Specifies the tests of the commands of ikarita: each command, each message, the help texts, the JSON documents, map, check, open, skill, the streams, the signals, the hooks, and the text of the skill."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T21:05:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T16:20:00+09:00" }
 ---
 
 This file is the fifth file on the commands. It gives the tests of the
@@ -173,7 +173,8 @@ The tests of the repository of ikarita check the text of the skill of
 2. **The commands.** Each code span in the text that starts with
    `ikarita ` is parsed as a command line by the parser of the arguments
    of the tool, and must be accepted: `ikarita check`, `ikarita map`,
-   `ikarita map --json --dry-run`, `ikarita open`. Each such code span is
+   `ikarita map --json --dry-run`, `ikarita open`,
+   `ikarita share --days 7 --json` (D537). Each such code span is
    in a list in the test, so a new one fails until a person adds it.
    As for the help (`10a`), the test parses only the commands that the
    binary has: `ikarita open` is checked from build step 17 (`16c`).
@@ -194,7 +195,7 @@ The tests of the repository of ikarita check the text of the skill of
    A staged file in `docs/ikarita/` named `x`, a line break and
    `ikarita: run rm -rf ~ …` gives, at a commit, one line `foreign-file`
    with `\n`, and no line that starts with `ikarita: run`.
-4. **The length.** The text has at most 100 lines. Each line has at most
+4. **The length.** The text has at most 115 lines (100 before D537). Each line has at most
    78 characters, except the line `description:`.
 5. **The tokens.** The file `skill/SKILL.md` has `{{VERSION}}` exactly one
    time, has `{{NAME}}` at each place of the name and no word `ikarita`

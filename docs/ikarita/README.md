@@ -3,7 +3,7 @@ type: Map
 title: "Map of this repository"
 description: "The map of the architecture of this repository, made from its code by ikarita."
 x-ikarita-format: "1"
-x-ikarita-version: "0.1.0-alpha.16"
+x-ikarita-version: "0.1.0-alpha.17"
 ---
 
 # Map of this repository
@@ -43,6 +43,10 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`share-service/wrangler.toml:69`](../../share-service/wrangler.toml#L69)
 - which Rust code a cfg condition or a feature turns off
 - worker::Router routes that are not in one chain from Router::new
+
+## Languages that the map cannot read
+
+- Shell: 2 files
 
 ## Descriptions
 

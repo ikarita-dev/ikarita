@@ -19,6 +19,8 @@ pub fn site() -> Fake {
         ("example.html", "example page"),
         ("fonts/dm-sans.woff2", "font"),
         ("robots.txt", "robots"),
+        ("install.sh", "install script"),
+        ("llms.txt", "llms"),
         ("not-found.html", "not-found page"),
         ("no-page.html", "no-page page"),
         ("stopped.html", "stopped on {{DATE}} UTC"),
