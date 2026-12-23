@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: layout and rules of the c
 description: "Specifies the Cargo workspace of ikarita, the crates and their responsibilities, the tree of folders, the view files, the share service, the skill file, the one definition of the name, and the rules of the code: size of a file, Rust, Go, Node.js, git and systems."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T12:39:06+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T00:56:25+09:00" }
 ---
 
 This file is the first of four files on the repository of ikarita itself:

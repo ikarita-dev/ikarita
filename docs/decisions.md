@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:51:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T00:56:25+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -512,6 +512,9 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D559 | 2026-12-24 | **The known folders of Laravel, Symfony and CakePHP have the words of their framework** (31b). Decided by the lead on 2026-12-24; the owner gave the lead the decision. |
 | D560 | 2026-12-24 | **The kept files of a PHP App are those that `autoload` of its `composer.json` names,** not a list for each framework (31b). Decided by the lead on 2026-12-24; the owner gave the lead the decision. |
 | D561 | 2026-12-24 | **The static folder of a PHP App** is `public/`, `webroot/`, `extra.public-dir` or `web/`, without the files that a tool builds (31b). Decided by the lead on 2026-12-24; the owner gave the lead the decision. |
+| D562 | 2026-12-24 | **The description of a PHP file is the PHPDoc block of its own class,** also with attributes between the two; `//` does not count (31b). Decided by the lead on 2026-12-24; the owner gave the lead the decision. |
+| D563 | 2026-12-23 | **A PHPDoc text that only repeats the name of the class is no description** (`Class Order`, `Orders Controller`). The rule only decides if an existing comment counts (31b). Confirmed by the owner on 2026-12-23. |
+| D564 | 2026-12-24 | **PHP has no rule of its own for writing a description:** `ikarita describe` writes it, as for each language. The hash of the code of a PHP file leaves out its comments, as D595 says; D598 names the comments that stay (31b). Decided by the lead on 2026-12-24; the owner gave the lead the decision. |
 | D565 | 2026-12-24 | **A class name in PHP gives an exact line,** with the new fact `class-name`: the name rules of PHP give one full name, and the autoload map of Composer gives one file (31c). It is different from Ruby, where a constant name is approximate (D403). Decided by the lead on 2026-12-24; the owner gave the lead the decision. |
 | D566 | 2026-12-24 | **The order of the resolution of a PHP class name:** the autoload map of the App, the maps of the packages of the repository that it names (also through another package), the maps of the folders above, then the one kept file that declares the name (31c). Decided by the lead on 2026-12-24; the owner gave the lead the decision. |
 | D568 | 2026-12-24 | **A call of a PHP function that exactly one kept file declares gives a dashed line** (`function format_price`), with the fact `constant` (31c). Decided by the lead on 2026-12-24; the owner gave the lead the decision. |
@@ -530,6 +533,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D598 | 2026-12-24 | **A PHP comment that a tool reads stays code in the hash of the code** (it completes D595): an annotation of Doctrine or Symfony from before PHP 8 (a tag with a capital letter, `@ORM\Column`), and the header `Plugin Name:`, `Theme Name:` or `Template Name:` of WordPress. The comments of each `.php` file that parses are left out, also in a template of CakePHP and a file of `config/`; a Blade file keeps the hash of its bytes (31b). Decided by the worker; the owner has not confirmed it. |
 | D599 | 2026-12-24 | **Inside the code that Composer loads, only `Tests`, `Fixtures`, `DataFixtures` and `testdata` are folders of tests.** `Test`, `Spec`, `Example` and `Sample` can be words of the app there (the tests of a laboratory, the questions of a quiz); outside that code they are tests and examples as in the other languages (31b). Decided by the worker; the owner has not confirmed it. |
 | D600 | 2026-12-24 | **The templates of a plain PHP website are code files.** With no framework, a page reaches `templates/page.php` with a `require` line, so the map shows it. Only the view folders of a framework or a package are no code (31b). Decided by the worker; the owner has not confirmed it. |
+| D601 | 2026-12-24 | **When a PHPDoc text starts with a line that only says a name, the line goes and the text after it is the description** (it completes D563). A line `Class X` goes also when `X` is not the name of the class now: in public apps, a class with a new name often keeps the old one in its comment (31b). Decided by the worker; the owner has not confirmed it. |
 
 # Notes
 

@@ -4,7 +4,7 @@ title: "ikarita spec 31c — the PHP reader: relations, packages, services, data
 description: "Which relations the PHP reader gives: a class name that the name rules of PHP and the autoload map of composer.json resolve to a file (exact), a require of a fixed path (exact with __DIR__), the names that CakePHP resolves by its convention and function calls (approximate), the packages of the repository; what facades, container bindings and configuration give and do not give; and the facts for the catalog join: the packages of composer.json, the engine of the database, the environment variables, the new ecosystem packagist and its first rows. The third of seven files on the PHP reader; the owner accepted the plan on 2026-12-23."
 tags: [ikarita, spec, php, issue-9]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:29:34+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T00:56:25+09:00" }
 ---
 
 This file is the third of seven files on the PHP reader (release A).
@@ -83,7 +83,7 @@ The full name of a reference goes through these steps. The first file wins.
    the name with `/` in place of `\`, and `.php`. A shorter prefix is next,
    as in Composer. Then `psr-0` (an `_` in the last part is also a `/`).
 2. **The maps of the packages of the repository** that the App names
-   (below), then the map of a `composer.json` in a folder above it.
+   (below), also through another package, then the map of a `composer.json` in a folder above it.
 3. **The declarations.** Exactly one kept file of the App declares the
    name: this gives `classmap`, `files` and an App with no `composer.json`.
 4. Else nothing: a class of PHP, of the framework or of a package.

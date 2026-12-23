@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Decides if a PHPDoc block is a description, and gives its text: a block with only tags, a licence or the name of the class is none.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 92004a0.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 10bb69a.
 
 ## Entry points and pages
 

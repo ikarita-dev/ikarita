@@ -4,14 +4,15 @@ title: "ikarita spec 31g — the PHP reader: the decisions, out of scope and the
 description: "The decision rows D552 to D586 of the PHP reader, each with its mark (confirmed by the owner on 2026-12-23, or a proposal of the lead), what stays out of all three releases and which platforms are not covered, the pages of the official documentation that each rule comes from with their versions, and what the author did not verify. The last of seven files on the PHP reader."
 tags: [ikarita, spec, php, issue-9]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:29:34+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T00:56:25+09:00" }
 ---
 
 This file is the last of seven files on the PHP reader (issue 9).
 
 # The decisions
 
-The owner accepted the plan on 2026-12-23. **Owner** marks a row that the
+The rows that are built are in [decisions](/decisions.md), with D597 and the
+next rows of the build; that file wins. The owner accepted the plan on 2026-12-23. **Owner** marks a row that the
 owner confirmed. **Lead** marks a detail that the lead proposes and that
 the owner did not confirm one by one. The rows go to
 [decisions](/decisions.md), with the same numbers and marks, when the build

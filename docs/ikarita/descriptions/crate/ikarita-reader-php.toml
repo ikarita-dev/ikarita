@@ -101,9 +101,9 @@ code = "sha256:8a9ae785e461eb04"
 ["module:ikarita-reader-php::parse::doc"]
 text = "Decides if a PHPDoc block is a description, and gives its text: a block with only tags, a licence or the name of the class is none."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T00:30:00+09:00
-commit = "92004a06055310e6f76255b33d4013d5595b4b4e"
-code = "sha256:0e76c1381d4ffd95"
+at = 2026-12-24T00:56:29+09:00
+commit = "10bb69a852d46bfa2abf2f5f1f3d3f0a7bd418a6"
+code = "sha256:b20055919eb53c62"
 
 ["module:ikarita-reader-php::parse::errors"]
 text = "Says how much of a PHP file with a syntax error the map can still trust."

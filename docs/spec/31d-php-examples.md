@@ -4,7 +4,7 @@ title: "ikarita spec 31d — the PHP reader: examples, tests, data, order of wor
 description: "The made-up example repositories of release A of the PHP reader (a Laravel app, a Symfony app, a CakePHP app, a plain library, a monorepo, a website with no composer.json, descriptions, class names, files with errors), the tests, the change of the map data and of the committed map, the order of work in slices with a checkpoint for the owner, the size and the speed goal, and the risks. The fourth of seven files on the PHP reader; the owner accepted the plan on 2026-12-23."
 tags: [ikarita, spec, php, issue-9]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:29:34+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T00:56:25+09:00" }
 ---
 
 This file is the fourth of seven files on the PHP reader (release A). All
@@ -165,7 +165,7 @@ are in the same commit; no slice leaves a test for a later one.
 | 4 | **The parts.** Folders and files, kept and left out, the quiet line, the known folders, the static folder | The parts of `php-library-plain` and `php-website-plain` are right |
 | 5 | **The class lines.** The fact `class-name` with the next `format`, the resolution, the base classes, `require`, the functions, the packages of the repository | `php-class-names`, `php-laravel-shop` and `php-symfony-desk` have their lines |
 | 6 | **The descriptions.** The PHPDoc rules, the name that repeats, the hash of the code without comments | `php-descriptions` and the tests of the hash pass |
-| — | **Checkpoint 1: pictures for the owner** (below) | The owner says yes. The work stops until then |
+| — | **Checkpoint 1: pictures** (below) | The lead looked at them, in place of the owner (the owner, 2026-12-24) |
 | 7 | **The names of CakePHP** | `php-cakephp-library` has its dashed lines |
 | 8 | **One box with the JavaScript** (31a, D556) | The Laravel and Symfony examples have one box; each `ruby-rails-*` example is as before |
 | 9 | **The services.** The catalog rows, the engine with its note, `.env.example`, the variables | `services-php` passes |
@@ -173,7 +173,7 @@ are in the same commit; no slice leaves a test for a later one.
 
 **Checkpoint 1.** The worker makes PNG pictures **in ink only**, at desktop
 width and at 390 px, and looks at each one first. They are saved outside
-the repository. The owner sees:
+the repository. They show:
 
 1. `php-laravel-shop`: the first picture, the App opened, `app/Http/Controllers`
    opened, and the card of `Order.php` with its description
@@ -184,7 +184,7 @@ the repository. The owner sees:
 
 At this point the pictures have no service, no database and no dashed line
 of CakePHP, and the JavaScript is still a box beside the App. The report
-says so. The question for the owner is: "Do you recognise the app, and can
+says so. The question is: "Do you recognise the app, and can
 you see what a change of a model can break?"
 
 # Size and speed

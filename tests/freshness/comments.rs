@@ -87,6 +87,37 @@ fn each_language_leaves_out_its_comments() {
     }
 }
 
+/// PHP (31b, D598): the open tag comes before a comment, an attribute and
+/// an annotation are code, and a Blade file has the hash of its bytes.
+#[test]
+fn a_php_file_leaves_out_its_comments() {
+    let repo = TestRepo::with_example("php-laravel-shop");
+    let path = "app/Models/Order.php";
+    let old = repo.read(path);
+    let ran = repo.run(&["describe", path, "What it does.", BY]);
+    assert_eq!(ran.code, Some(0), "{ran:?}");
+    let start = "/**\n * One purchase";
+    for text in [
+        old.replace(start, "// a\n# b\n/**\n * Another purchase"),
+        old.replace("final class", "/* c */\nfinal class"),
+        old.replace('\n', "\r\n"),
+    ] {
+        assert_ne!(text, old);
+        repo.write(path, &text);
+        assert_eq!(stale(&repo), NONE, "{text}");
+    }
+    for text in [
+        old.replace("#[ObservedBy", "#[Observed"),
+        old.replace(start, "/**\n * @ORM\\Entity\n * One purchase"),
+        old.replace("<?php\n", "<?php\ndeclare(strict_types=1);\n"),
+        format!("<!-- a -->\n{old}"),
+    ] {
+        assert_ne!(text, old);
+        repo.write(path, &text);
+        assert_ne!(stale(&repo), NONE, "{text}");
+    }
+}
+
 /// A comment that the language reads is code, and a file that does not
 /// parse has the hash of its bytes.
 #[test]

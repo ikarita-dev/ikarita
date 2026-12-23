@@ -1,0 +1,117 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "php-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-app:.",
+    "selected": [
+      {
+        "part": "php-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src",
+    "selected": [
+      {
+        "part": "php-file:src/Attributes.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:src/Billing.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:src/Inherited.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:src/Licence.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:src/OnlyTags.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:src/OrdersTable.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:src/Renamed.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:src/Repeated.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:src/Slashes.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:src/Two.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:src/helpers.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:src/legal.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src/Billing",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src/Billing",
+    "selected": [
+      {
+        "part": "php-file:src/Billing/Bill.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:src/Billing",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

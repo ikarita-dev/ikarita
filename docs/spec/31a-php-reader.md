@@ -4,7 +4,7 @@ title: "ikarita spec 31a — the PHP reader: releases, files, Apps, words, parse
 description: "How the PHP reader of issue 9 finds its files and its Apps (a Laravel app, a Symfony app, a CakePHP app, a Composer package, a PHP website or program), gives their label, word, outputs and tags, which files it reads as data (composer.json and the configuration of the frameworks), how the JavaScript of such an app goes into its box, the parser tree-sitter-php with its measures, the limits and the speed. The first of seven files on the PHP reader. The owner accepted the plan on 2026-12-23; nothing is built."
 tags: [ikarita, spec, php, issue-9]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:29:34+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T00:56:25+09:00" }
 ---
 
 This file is the first of seven files on the PHP reader (issue 9). The

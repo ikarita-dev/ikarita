@@ -4,7 +4,7 @@ title: "ikarita spec 31b — the PHP reader: the parts inside an App and their d
 description: "How the PHP reader makes the folder and file parts of a PHP App, the words of the known folders of Laravel, Symfony and CakePHP, what it keeps (the folders that Composer loads) and what it leaves out (tests, migrations, views, configuration, generated code, vendor), the static folder, where a description comes from (the PHPDoc block above the class, but not a block that only repeats the name), and how the hash of the code of a PHP part leaves out the comments. The second of seven files on the PHP reader; the owner accepted the plan on 2026-12-23."
 tags: [ikarita, spec, php, issue-9]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:29:34+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T00:56:25+09:00" }
 ---
 
 This file is the second of seven files on the PHP reader (release A).
@@ -170,6 +170,10 @@ the words `final`, `abstract` and `readonly`.
    `Interface`, `Trait`, `Enum`, `Controller`, `Model`, `Table`, `Entity`,
    `Component`, `Helper`, `Behavior`, `Command`. The suffix of the class
    can be missing (`Orders Controller`, `Orders Model` for `OrdersTable`).
+   When such a line comes first and other text comes after it, only the
+   line goes: `Class Entity`, then `The base class of a book.` gives the
+   second text. A first line `Class X` with one name also goes when `X` is
+   an old name of the class (D601).
 
 **Why step 6.** Editors and `bin/cake bake` write such blocks: `Class
 Order`, `Articles Controller`. In one public CakePHP app, 168 of 519

@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-24
+
+- The PHP reader, slices 1 to 6 of release A (31a to 31d), is on the branch `feat/php-a`; the version is not raised and nothing is published. The new crate `ikarita-reader-php` finds Laravel, Symfony and CakePHP apps, Composer packages and plain PHP websites, keeps the files that Composer loads, draws an exact line for each class name, and takes the PHPDoc block of a class as its description. The map data has format 8 and the snapshot version 10 (D575). The hash of the code of a PHP file leaves out its comments (D598). The rows D552 to D571 and D575 that this part needs and the rows D597 to D601 of the build are in the decisions. Still to come: the names of CakePHP, one box with the JavaScript, the services and the database, the speed test, the guide and the README.
+
 ## 2026-12-23
 
 - The owner accepted the plan of the PHP reader (`31a` to `31g`): release A is `0.1.0-alpha.20`, B is `0.1.0-alpha.21` and C is `0.1.0-alpha.22`, and Python comes after them. The build starts when `0.1.0-alpha.19` is merged. The reader takes only the name of the database engine from `.env.example` and never opens `.env`; a default engine shows with a note; the views stay a list on the card of their controller; a comment that only repeats the name of the class is no description; WordPress is out of the plan, because the map cannot show its hooks. The specs also follow `0.1.0-alpha.19`: no PHP rule for writing a description, and a hash of the code without comments. `31d` has the slices of release A, with pictures for the owner after the parts, the class lines and the descriptions. `31g` marks each row D552 to D586 as confirmed by the owner or as a proposal of the lead.

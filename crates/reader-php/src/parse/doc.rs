@@ -46,8 +46,37 @@ pub(super) fn is_block(comment: &str) -> bool {
 /// The description of the PHPDoc block above the class `name` (31b, D562,
 /// D563), at the row `row` (from 0).
 pub(super) fn of_class(block: &str, row: usize, name: &str) -> Option<Doc> {
-    let doc = read(block, row)?;
-    (!has_licence(&doc.text) && !repeats(&doc.text, name)).then_some(doc)
+    let doc = without_name(read(block, row)?, name)?;
+    (!has_licence(&doc.text)).then_some(doc)
+}
+
+/// The text with no line at its start that only says the name (D601):
+/// `Class Entity`, then `The base class of a book.`.
+fn without_name(mut doc: Doc, name: &str) -> Option<Doc> {
+    loop {
+        let (first, rest) = doc.text.split_once('\n').unwrap_or((&doc.text, ""));
+        if !first.trim().is_empty() && !repeats(first, name) && !names_a_class(first) {
+            return Some(doc);
+        }
+        if rest.is_empty() {
+            return None;
+        }
+        doc.text = rest.to_owned();
+        doc.first_line += 1;
+    }
+}
+
+/// True for `Class Order.`: one word after the kind. It can be an old name
+/// of the class, so the name does not count.
+fn names_a_class(line: &str) -> bool {
+    let mut words = line.trim().trim_end_matches('.').split_whitespace();
+    let kind = words
+        .next()
+        .is_some_and(|word| matches!(word, "Class" | "Interface" | "Trait" | "Enum"));
+    let one = words
+        .next()
+        .is_some_and(|word| word.starts_with(|c: char| c.is_ascii_uppercase() || c == '\\'));
+    kind && one && words.next().is_none()
 }
 
 /// The description of the first PHPDoc block of a file with no class.
@@ -212,6 +241,16 @@ mod tests {
         ] {
             assert!(class(&format!("/** {text} */"), name).is_some(), "{text}");
         }
+    }
+
+    #[test]
+    fn a_first_line_that_only_says_a_name_goes() {
+        let block = "/**\n * Class OldName\n *\n * The base of a book.\n */";
+        let doc = of_class(block, 0, "App\\Entity").expect("a doc");
+        assert_eq!(doc.text, "The base of a book.");
+        assert_eq!((doc.first_line, doc.last_line), (4, 4));
+        assert_eq!(class("/** Class OldName. */", "Entity"), None);
+        assert!(class("/** Class of a ship. */", "Ship").is_some());
     }
 
     #[test]
