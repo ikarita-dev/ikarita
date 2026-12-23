@@ -24,7 +24,7 @@ None.
 
 ## Uses
 
-None.
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · 1 relation of a part inside · [`crates/reader-php/src/parse/value.rs:3`](../../../../crates/reader-php/src/parse/value.rs#L3)
 
 ## Used by
 
@@ -50,7 +50,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 13 parts inside, 0 related parts outside and 23 relations.
+This part has 13 parts inside, 1 related part outside and 24 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -82,4 +82,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 5
 
 - [module `ikarita-reader-php::parse::settings`](parse/settings.md) · Reads the settings of a PHP configuration file that returns an array. · uses 0, used by 1
-- [module `ikarita-reader-php::parse::value`](parse/value.md) · The value of a PHP expression as data: a text with a mark for each part that is not fixed, a class, a list, a closure, or a chain of calls. · uses 0, used by 4
+- [module `ikarita-reader-php::parse::value`](parse/value.md) · The value of a PHP expression as data: a text with a mark for each part that is not fixed, a class, a list, a closure, or a chain of calls. · uses 1, used by 4

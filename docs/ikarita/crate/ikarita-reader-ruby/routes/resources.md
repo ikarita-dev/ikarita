@@ -28,6 +28,8 @@ None.
 - [module `ikarita-reader-ruby::parse`](../parse.md) · approximate · `use` line · [`crates/reader-ruby/src/routes/resources.rs:8`](../../../../../crates/reader-ruby/src/routes/resources.rs#L8)
 - [module `ikarita-reader-ruby::routes::scope`](scope.md) · approximate · `use` line · [`crates/reader-ruby/src/routes/resources.rs:6`](../../../../../crates/reader-ruby/src/routes/resources.rs#L6)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
 None.

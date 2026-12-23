@@ -2,6 +2,11 @@
 //! by segment, with the dynamic and the catch-all segments of the
 //! frameworks, and an open path whose end is not known.
 
+/// A part of a route path that the code gives only when it runs: the map
+/// shows the route with this sign, never with a wrong path (31e, D650;
+/// 27e, D656).
+pub const HOLE: char = '…';
+
 /// How a route matches a path: `Some(true)` when each segment is equal,
 /// `Some(false)` when a dynamic or a catch-all segment matched or the
 /// path is open, `None` when it does not match.

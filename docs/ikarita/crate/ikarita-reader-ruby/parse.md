@@ -26,7 +26,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · 1 relation of a part inside · [`crates/reader-ruby/src/parse/address.rs:9`](../../../../crates/reader-ruby/src/parse/address.rs#L9)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · 2 relations of parts inside · [`crates/reader-ruby/src/parse/address.rs:9`](../../../../crates/reader-ruby/src/parse/address.rs#L9)
 
 ## Used by
 
@@ -50,7 +50,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 9 parts inside, 1 related part outside and 8 relations.
+This part has 9 parts inside, 1 related part outside and 9 relations.
 
 ```mermaid
 flowchart TB
@@ -68,6 +68,7 @@ flowchart TB
   end
   crate__ikarita_reader_ruby__parse__address -.-> crate__ikarita_model
   crate__ikarita_reader_ruby__parse__address -.-> crate__ikarita_reader_ruby__parse__collect
+  crate__ikarita_reader_ruby__parse__dsl -.-> crate__ikarita_model
   crate__ikarita_reader_ruby__parse__dsl -.-> crate__ikarita_reader_ruby__parse__walk
   crate__ikarita_reader_ruby__parse__reads -.-> crate__ikarita_reader_ruby__parse__address
   crate__ikarita_reader_ruby__parse__reads -.-> crate__ikarita_reader_ruby__parse__collect
@@ -81,7 +82,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-reader-ruby::parse::dsl`](parse/dsl.md) · A Ruby file of calls as data (27e, "The routes", "The inflection rules"): `config/routes.rb`, `config/routes/<name>.rb` and `config/initializers/inflections.rb`. · uses 1, used by 0
+- [module `ikarita-reader-ruby::parse::dsl`](parse/dsl.md) · A Ruby file of calls as data (27e, "The routes", "The inflection rules"): `config/routes.rb`, `config/routes/<name>.rb` and `config/initializers/inflections.rb`. · uses 2, used by 0
 - [module `ikarita-reader-ruby::parse::gemfile`](parse/gemfile.md) · The `Gemfile` and the `.gemspec` as data (27a, "The files that the reader reads as data"): only their literal forms, from the tree. · uses 0, used by 0
 - [module `ikarita-reader-ruby::parse::reads`](parse/reads.md) · The calls of one Ruby file that read files (28a, "How a reader finds a content folder"; D505): the path of each call, as far as it is a fixed text. · uses 2, used by 0
 

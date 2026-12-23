@@ -231,3 +231,46 @@ fn a_drawn_file_and_a_loop_of_concerns() {
     );
     assert_eq!(routes(&looped), ["GET /b/:b_id/x -> x#y"]);
 }
+
+#[test]
+fn a_part_of_a_path_that_is_not_fixed_shows_as_an_ellipsis() {
+    let drawn = of(r##"Rails.application.routes.draw do
+  %w[about terms].each do |page|
+    get page, to: "pages##{page}"
+    get "#{page}/print", to: "pages#print"
+    get page
+  end
+  scope ENV["ROOT"] do
+    resources :orders, only: [:index, :show]
+  end
+  namespace :admin, path: "#{prefix}-admin" do
+    root to: "home#show"
+  end
+  get "x", to: "y#z", path: name
+  get "#{old}", to: redirect("/")
+  mount Sidekiq::Web => Settings.path
+end
+"##);
+    assert_eq!(
+        routes(&drawn),
+        [
+            "GET /… -> pages#?",
+            "GET /…/print -> pages#print",
+            "GET /…/orders -> orders#index",
+            "GET /…/orders/:id -> orders#show",
+            "GET /…-admin -> admin/home#show",
+            "GET /… -> y#z",
+        ]
+    );
+    assert_eq!(drawn.mounts[0].path, "/…/*");
+    let lines: Vec<Option<u32>> = drawn
+        .entries
+        .iter()
+        .map(|e| e.place.as_ref().and_then(|p| p.line))
+        .collect();
+    assert_eq!(
+        lines,
+        [3, 4, 5, 8, 11, 13, 15].map(Some),
+        "one entry for each line"
+    );
+}

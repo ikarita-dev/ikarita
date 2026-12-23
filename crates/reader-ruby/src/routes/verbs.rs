@@ -2,9 +2,9 @@
 //! `put`, `delete`, `match`, `root` and `mount`.
 
 use super::scope::Scope;
-use super::{Draw, Mount, Route, option, word, words};
-use crate::entries::PATH_NOT_FIXED;
+use super::{Draw, Mount, Route, option, path_text, word, words};
 use crate::parse::Arg;
+use ikarita_model::HOLE;
 
 /// The method of a verb call.
 pub(super) fn verb(method: &str) -> Option<&'static str> {
@@ -41,21 +41,16 @@ impl Draw<'_> {
     ) {
         let (path, to) = match args.first() {
             Some(Arg::Pair(key, value)) if !matches!(&**key, Arg::Sym(_)) => {
-                (word(key), Some(&**value))
+                (path_text(key), Some(&**value))
             }
-            Some(first @ (Arg::Sym(_) | Arg::Str(_))) => (word(first), option(args, "to")),
             Some(Arg::Pair(..)) | None => return,
-            Some(_) => (None, None),
-        };
-        let Some(path) = path else {
-            self.entry(PATH_NOT_FIXED, source, index);
-            return;
+            Some(first) => (path_text(first), option(args, "to")),
         };
         let Some((controller, action)) = scope.target(&path, to, args) else {
             return;
         };
         // `post :x, path: "y"`: the action of `x` on the path `y`.
-        let written = option(args, "path").and_then(word).unwrap_or(path);
+        let written = option(args, "path").map_or(path, path_text);
         let full = scope.route_path(&written, option(args, "on").and_then(word).as_deref());
         let methods: Vec<&'static str> = if verb == "ANY" {
             via(option(args, "via"))
@@ -63,6 +58,11 @@ impl Draw<'_> {
             vec![verb]
         };
         let place = self.place(source, index);
+        if controller.is_none() && full.contains(HOLE) {
+            // No controller to name: only the entry of the path.
+            self.not_fixed(&full, &place);
+            return;
+        }
         for method in methods {
             self.push(Route {
                 method,
@@ -96,8 +96,8 @@ impl Draw<'_> {
     /// `mount X => "/p"`, `mount X, at: "/p"`.
     pub(super) fn mount(&mut self, source: usize, index: usize, args: &[Arg], scope: &Scope) {
         let (target, at) = match args.first() {
-            Some(Arg::Pair(key, value)) => (&**key, word(value)),
-            Some(first) => (first, option(args, "at").and_then(word)),
+            Some(Arg::Pair(key, value)) => (&**key, Some(path_text(value))),
+            Some(first) => (first, option(args, "at").map(path_text)),
             None => return,
         };
         let Some(at) = at else {
@@ -110,6 +110,7 @@ impl Draw<'_> {
             format!("{base}/*")
         };
         let place = self.place(source, index);
+        self.not_fixed(&path, &place);
         self.out.mounts.push(Mount {
             target: match target {
                 Arg::Const(name) => Some(name.clone()),

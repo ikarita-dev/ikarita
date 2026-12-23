@@ -28,6 +28,8 @@ None.
 - [module `ikarita-reader-php::parse::path`](path.md) · approximate · 1 relation of a part inside · [`crates/reader-php/src/parse/eval/texts.rs:3`](../../../../../crates/reader-php/src/parse/eval/texts.rs#L3)
 - [module `ikarita-reader-php::parse::value`](value.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`crates/reader-php/src/parse/eval.rs:6`](../../../../../crates/reader-php/src/parse/eval.rs#L6)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
 - [module `ikarita-reader-php::parse::members`](members.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parse/members.rs:4`](../../../../../crates/reader-php/src/parse/members.rs#L4)

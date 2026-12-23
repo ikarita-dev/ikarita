@@ -24,7 +24,7 @@ None.
 ## Uses
 
 - [crate `ikarita-jsonc`](ikarita-jsonc.md) · exact · Cargo dependency, and 5 relations of parts inside · [`crates/reader-php/Cargo.toml:11`](../../../crates/reader-php/Cargo.toml#L11)
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 31 relations of parts inside · [`crates/reader-php/Cargo.toml:12`](../../../crates/reader-php/Cargo.toml#L12)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 32 relations of parts inside · [`crates/reader-php/Cargo.toml:12`](../../../crates/reader-php/Cargo.toml#L12)
 
 ## Used by
 
@@ -46,7 +46,7 @@ flowchart TB
 
 ## Inside
 
-This part has 27 parts inside, 2 related parts outside and 130 relations.
+This part has 27 parts inside, 2 related parts outside and 131 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -96,6 +96,6 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-reader-php::child`](ikarita-reader-php/child.md) · Parses the PHP files in the parse child and refuses a file over a limit, so that one bad file never stops the map. · uses 3, used by 11
 - [module `ikarita-reader-php::composer`](ikarita-reader-php/composer.md) · Reads a composer.json: the name, the description, the packages, and the autoload map that says in which file each class is. · uses 2, used by 4
 - [module `ikarita-reader-php::kinds`](ikarita-reader-php/kinds.md) · Names the kinds of part of the PHP reader: an App, a folder and a file. · uses 1, used by 5
-- [module `ikarita-reader-php::parse`](ikarita-reader-php/parse.md) · Gives what the map takes from one PHP file: its classes with their descriptions, the class names and functions that it uses, and its require lines. · uses 0, used by 13
+- [module `ikarita-reader-php::parse`](ikarita-reader-php/parse.md) · Gives what the map takes from one PHP file: its classes with their descriptions, the class names and functions that it uses, and its require lines. · uses 1, used by 13
 - [module `ikarita-reader-php::paths`](ikarita-reader-php/paths.md) · The path helpers of the PHP reader: the folder and the name of a file, a path from a folder, and which files are PHP code. · uses 0, used by 17
 - [module `ikarita-reader-php::stack`](ikarita-reader-php/stack.md) · The size of the stack for the parse of PHP files. · uses 0, used by 1
