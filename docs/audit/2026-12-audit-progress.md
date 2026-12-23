@@ -78,6 +78,10 @@ The full baseline `cargo xtask ci` passed. The test harnesses reported
 | F3 | Running | `perf/reuse-map-lines`. Test `6a65d184` showed zero retained groups. At `0601f633` all 12 motion and line tests pass. Check the times and all gates. |
 | Report | Not started | Link the repairs, measurements, risks and limits. |
 
+See the [test repairs](2026-12-notes/1f-test-repairs.md) in
+`2f76de3d` and `5a02898c`, and the
+[drawing comparisons](2026-12-notes/1f-drawings.md) in `eb59614e`.
+
 Each test failed on its branch before the repair. The three builds
 produced the same map files and snapshot data on all 14 apps, apart
 from the generation time. F1 and F2 have the same release binary as
