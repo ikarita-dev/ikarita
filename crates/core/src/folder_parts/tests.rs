@@ -11,7 +11,7 @@ use crate::run::ReaderFacts;
 use crate::tests::kinds::{CRATE, MODULE};
 use crate::tests::{MemoryFiles, folder, name, part, strings, tree};
 
-const APP_FILES: [&str; 11] = [
+pub(super) const APP_FILES: [&str; 11] = [
     "app/lib/a.ts",
     "app/lib/terms.json",
     "app/package.json",
@@ -25,7 +25,7 @@ const APP_FILES: [&str; 11] = [
     "content/readme.MD",
 ];
 
-fn child(stable_name: &str, kind: &PartKind, parent: &str, path: &str) -> PartFact {
+pub(super) fn child(stable_name: &str, kind: &PartKind, parent: &str, path: &str) -> PartFact {
     let mut part = part(stable_name, kind, path);
     part.parent = Some(name(parent));
     part.own_files = strings(&[path]);
@@ -58,7 +58,7 @@ pub(super) fn read(path: &str, open: bool) -> ReadFact {
 }
 
 /// The website `app` with its static folder and one file that reads.
-fn website(reads: Vec<ReadFact>) -> Facts {
+pub(super) fn website(reads: Vec<ReadFact>) -> Facts {
     let mut app = part("crate:app", &CRATE, "app/package.json");
     app.folder = Some(folder("app"));
     app.own_files = strings(&["app/package.json"]);
@@ -84,7 +84,7 @@ fn website(reads: Vec<ReadFact>) -> Facts {
     }
 }
 
-fn made(files: &[&str], all: Vec<(ReaderId, Facts)>) -> CoreMap {
+pub(super) fn made(files: &[&str], all: Vec<(ReaderId, Facts)>) -> CoreMap {
     let bytes = files.iter().fold(MemoryFiles::default(), |bytes, path| {
         bytes.with(path, path.as_bytes())
     });

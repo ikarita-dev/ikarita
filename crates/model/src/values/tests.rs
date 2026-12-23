@@ -209,3 +209,20 @@ fn the_facts_with_a_name() {
         ]
     );
 }
+
+#[test]
+fn only_the_facts_of_a_folder_of_files_only_read() {
+    let facts: Vec<FactKind> = FactKind::ALL
+        .iter()
+        .copied()
+        .filter(|fact| fact.only_reads())
+        .collect();
+    assert_eq!(
+        facts,
+        [
+            FactKind::ServedFolder,
+            FactKind::ServedFolderAbove,
+            FactKind::ReadsFolder
+        ]
+    );
+}

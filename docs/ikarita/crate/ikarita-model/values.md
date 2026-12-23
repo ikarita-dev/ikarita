@@ -62,4 +62,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-model::values::fact_kind`](values/fact_kind.md) · The rules of the facts of a relation (02b): which are exact, which have a name, and which are a dependency of a manifest. · uses 0, used by 0
+- [module `ikarita-model::values::fact_kind`](values/fact_kind.md) · The rules of the facts of a relation (02b): which are exact, which have a name, which only read, and which are a dependency of a manifest. · uses 0, used by 0

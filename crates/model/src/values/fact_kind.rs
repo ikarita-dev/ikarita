@@ -1,4 +1,4 @@
-//! The rules of the facts of a relation (02b): which are exact, which have a name, and which are a dependency of a manifest.
+//! The rules of the facts of a relation (02b): which are exact, which have a name, which only read, and which are a dependency of a manifest.
 
 use super::FactKind;
 
@@ -44,6 +44,13 @@ impl FactKind {
     #[must_use]
     pub const fn is_served(self) -> bool {
         matches!(self, FactKind::ServedFolder | FactKind::ServedFolderAbove)
+    }
+
+    /// True when the code of `from` only takes what is in `to`, a folder of
+    /// files: a change of the code cannot change the folder (07c, D546).
+    #[must_use]
+    pub const fn only_reads(self) -> bool {
+        self.is_served() || matches!(self, FactKind::ReadsFolder)
     }
 
     /// True when the fact is a dependency in a manifest: the code of the
