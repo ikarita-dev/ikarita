@@ -105,8 +105,9 @@ The HTTP port must stay the same so that links from the first start
 still open. There is still a time interval when another process could
 take this port between the two starts. The repair removes the separate
 first HTTP port selection and both inspector port selections. The old
-CI log establishes an address conflict. It gives no proof of the exact
-socket that was in conflict.
+CI log names the socket `direct:1:default`. The [project log](../../log.md)
+identifies it as the inspector proxy. The logs do not establish which
+other process held the port.
 
 # Comparison of product output
 

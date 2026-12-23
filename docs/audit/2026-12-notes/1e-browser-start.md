@@ -13,7 +13,9 @@ The [CI job of December 21 JST (December 20 UTC)](https://github.com/ikarita-dev
 failed during the global setup of the browser tests. The log gives
 `Address already in use` for the socket `direct:1:default`. The error
 comes from `start` at `tests/browser/support/service.js:90`, on the
-first call at line 155. The [log](../../log.md) of that day records the
+first call at line 155. The earlier service test entry in the
+[project log](../../log.md) identifies this socket as the inspector
+proxy of Wrangler. The CI log does not identify the other process. The [log](../../log.md) of that day records the
 failure, the successful second run and the proposed repair. The
 [handoff](../../handoff.md) also lists this open item.
 
