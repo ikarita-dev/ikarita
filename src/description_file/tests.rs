@@ -233,6 +233,26 @@ fn a_part_is_named_by_its_path_or_its_name() {
     );
 }
 
+/// A folder with no index file has its first file as its code: the path
+/// names the file, and the path of the folder the folder.
+#[test]
+fn the_path_of_a_file_is_not_the_path_of_its_folder() {
+    for example in [
+        "js-imports",
+        "js-folders",
+        "content-next",
+        "ruby-rails-routes",
+    ] {
+        let map = map(example);
+        for part in map.parts.iter().filter(|part| part.name.key_is_path()) {
+            if part.role.is_code() {
+                let found = find(&map, part.name.key()).map(|found| &found.name);
+                assert_eq!(found, Ok(&part.name), "{example}");
+            }
+        }
+    }
+}
+
 /// The map with a new name and a new path for a module.
 fn renamed(map: &Map, from: &str, to: &str, path: &str) -> Map {
     let json = map

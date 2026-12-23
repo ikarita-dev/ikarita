@@ -156,15 +156,19 @@ fn hash_of(
                 message: error.to_string(),
             })
     };
-    let mut list = String::new();
+    // The bytes count, not their place: a file that only moves, or a
+    // module that only goes down in its file, is the same code (D549).
+    let mut hashes = Vec::with_capacity(part.files.len());
     for path in &part.files {
-        list.push_str(&format!("file {path} {}\n", content_hash(&bytes(path)?)));
+        hashes.push(content_hash(&bytes(path)?));
     }
+    hashes.sort();
+    let mut list: String = hashes.iter().map(|hash| format!("file {hash}\n")).collect();
     if let Some(span) = &part.span {
         let text = unix(&bytes(&span.path)?);
         let lines = Lines::new(&text);
         let hash = lines.hash_except((span.first_line, span.last_line), &[]);
-        list.push_str(&format!("lines {} {hash}\n", span.path));
+        list.push_str(&format!("lines {hash}\n"));
     }
     for name in inside {
         list.push_str(&format!("part {name}\n"));

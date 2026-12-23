@@ -88,6 +88,11 @@ fn the_hash_follows_each_kind_of_line() {
     }
     let other = files(&[("x.rs", b"//! X.\nfn y() {}\nmod in {\n}\n")]);
     assert_ne!(hash(&map, "module:a::x", &other), first);
+    // The place of a file does not count: a rename is the same code.
+    let renamed = MapMaker { map: map.clone() }
+        .with("module:a::x", |part| part.files = vec!["y.rs".to_owned()])
+        .build();
+    assert_eq!(hash(&renamed, "module:a::x", &files(&[("y.rs", X)])), first);
     // The span: only its lines count, also when they move down.
     let span = hash(&map, "module:a::x::in", &disk);
     assert_eq!(hash(&map, "module:a::x::in", &other), span);

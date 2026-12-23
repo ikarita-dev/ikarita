@@ -6,12 +6,12 @@ use std::sync::{Mutex, PoisonError};
 
 use ikarita_core::{entry_text, revision};
 use ikarita_git::{CommitError, Committed};
-use ikarita_model::{Map, NAME, Part, Role};
+use ikarita_model::{Map, NAME, Role};
 use serde_json::{Value, json};
 
 use super::http::Answer;
 use super::routes::error;
-use crate::description_file::{EntryFiles, Homes, Working, person, written_at};
+use crate::description_file::{EntryFiles, Homes, Working, label_of, person, written_at};
 use crate::errors::ErrorMessage;
 use crate::messages::of_git;
 use crate::repository::Repository;
@@ -74,16 +74,6 @@ fn failed(failure: &ErrorMessage) -> Answer {
         500
     };
     error(status, failure.code, &failure.message)
-}
-
-/// The label of a part as a person reads it: the name of the repository
-/// for an App in the root folder.
-fn label<'a>(part: &'a Part, root: &'a Path) -> std::borrow::Cow<'a, str> {
-    if part.label == "." {
-        root.file_name().unwrap_or_default().to_string_lossy()
-    } else {
-        part.label.as_str().into()
-    }
 }
 
 impl Editor {
@@ -209,7 +199,7 @@ impl Editor {
             return Answer::empty(404);
         };
         let _turn = self.turn.lock().unwrap_or_else(PoisonError::into_inner);
-        match self.commit_file(&label(part, &self.root), &file) {
+        match self.commit_file(&label_of(part, &self.root), &file) {
             Ok(answer) => answer,
             Err(failure) => failed(&failure),
         }

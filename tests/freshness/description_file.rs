@@ -96,6 +96,12 @@ fn an_entry_follows_git_mv_and_goes_with_its_part() {
     assert_eq!(fresh.status(), format!(" M {FILE}\n"));
     assert!(fresh.right("HEAD"));
     fresh.git(&["checkout", "-q", "--", "."]);
+    // A file that only moves is the same code: no quiet line.
+    let stale = fresh.tool(&["describe", "--stale"]);
+    assert_eq!(
+        stale.stdout,
+        "ikarita: no code changed after its description.\n"
+    );
     // The part goes: the entry goes, and the file with it.
     fresh.git(&["rm", "-q", "src/omega.rs"]);
     fresh

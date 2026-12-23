@@ -25,7 +25,7 @@ pub use edit::{Working, person, written_at};
 pub use format::{DescriptionFile, FileEntry, HEADER, by_rule};
 pub use keep::{Kept, keep, warn_orphans};
 pub use moves::{Head, Moved, settle};
-pub use part::{NotFound, argument_of, find};
+pub use part::{NotFound, argument_of, find, label_of};
 
 /// The folder of the description files, from the root, with a final `/`.
 #[must_use]

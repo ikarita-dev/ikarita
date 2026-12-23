@@ -8,7 +8,9 @@ use serde::Serialize;
 
 use super::Run;
 use crate::cli::args::{Act, Describe};
-use crate::description_file::{Homes, NotFound, Working, by_rule, find, person, written_at};
+use crate::description_file::{
+    Homes, NotFound, Working, by_rule, find, label_of, person, written_at,
+};
 use crate::errors::{ErrorMessage, read_failed};
 use crate::history::time::utc_time;
 use crate::history::{AgeState, History};
@@ -105,13 +107,16 @@ pub fn describe(run: &mut Run, options: &Describe, terminal: bool) -> Result<i32
                 Vec::new()
             };
             let file = homes.file(part.name.as_str()).unwrap_or_default();
-            (items, describe_words::wrote(&part.label, file, changed))
+            (
+                items,
+                describe_words::wrote(&label_of(part, &repository.root), file, changed),
+            )
         }
         (Act::Remove, Some(part)) => {
             let items = items_of(&working, &homes, &[part]);
             working.all.remove(part.name.as_str());
             let file = items.first().map(|item| item.file.as_str());
-            let line = describe_words::removed(&part.label, file);
+            let line = describe_words::removed(&label_of(part, &repository.root), file);
             (items, line)
         }
         (Act::Import, _) => import(run, &repository, &mut working, &homes)?,

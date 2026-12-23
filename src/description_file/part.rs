@@ -1,5 +1,8 @@
 //! The part that a person or an agent names (29b, `<part>`): a stable name, or a path from the root of the repository.
 
+use std::borrow::Cow;
+use std::path::Path;
+
 use ikarita_core::part_folder;
 use ikarita_model::{Map, Part, Role};
 
@@ -40,7 +43,13 @@ pub fn find<'m>(map: &'m Map, text: &str) -> Result<&'m Part, NotFound> {
         "" => ".",
         path => path,
     };
-    let found: Vec<&Part> = map.parts.iter().filter(|part| is_at(part, path)).collect();
+    // A folder with no index file has the path of its first file as its
+    // code: the part with the path as its own name comes first.
+    let own = |part: &&Part| part.name.key_is_path() && part.name.key() == path;
+    let mut found: Vec<&Part> = map.parts.iter().filter(own).collect();
+    if found.is_empty() {
+        found = map.parts.iter().filter(|part| is_at(part, path)).collect();
+    }
     match found.as_slice() {
         [] => Err(NotFound::Unknown),
         [part] => Ok(part),
@@ -49,6 +58,17 @@ pub fn find<'m>(map: &'m Map, text: &str) -> Result<&'m Part, NotFound> {
                 .map(|part| part.name.as_str().to_owned())
                 .collect(),
         )),
+    }
+}
+
+/// The label of a part as a person reads it: the name of the folder of
+/// the repository for an App in the root folder.
+#[must_use]
+pub fn label_of<'a>(part: &'a Part, root: &'a Path) -> Cow<'a, str> {
+    if part.label == "." {
+        root.file_name().unwrap_or_default().to_string_lossy()
+    } else {
+        part.label.as_str().into()
     }
 }
 

@@ -29,7 +29,7 @@ None.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · 7 relations of parts inside · [`src/commands/describe.rs:21`](../../../../src/commands/describe.rs#L21)
+- [module `ikarita::commands`](commands.md) · approximate · 7 relations of parts inside · [`src/commands/describe.rs:23`](../../../../src/commands/describe.rs#L23)
 - [module `ikarita::description_file`](description_file.md) · approximate · path in the code · [`src/description_file.rs:66`](../../../../src/description_file.rs#L66)
 - [module `ikarita::descriptions`](descriptions.md) · approximate · `use` line · [`src/descriptions.rs:29`](../../../../src/descriptions.rs#L29)
 - [module `ikarita::errors`](errors.md) · approximate · `use` line · [`src/errors.rs:8`](../../../../src/errors.rs#L8)
