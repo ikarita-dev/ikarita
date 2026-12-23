@@ -201,7 +201,7 @@ fn header(text: &str, readme: bool, summary: Option<&str>) -> Result<(), String>
 }
 
 /// Check 3: each relative link of a page names a file that exists: a map
-/// file, or a file of `repo/`. The lines of a quote are text from the
+/// file, or a file or a folder of `repo/`. The lines of a quote are text from the
 /// code, so their links are not the links of the tool.
 fn links(text: &str, page: &str, paths: &HashSet<&str>, repo: &Path) -> Vec<String> {
     let mut found = Vec::new();
@@ -220,6 +220,8 @@ fn links(text: &str, page: &str, paths: &HashSet<&str>, repo: &Path) -> Vec<Stri
             };
             let exists = match resolved.strip_prefix(&format!("{folder}/")) {
                 Some(inside) => paths.contains(inside),
+                // The code of a folder part is its folder (28a).
+                None if path.ends_with('/') => repo.join(&resolved).is_dir(),
                 None => repo.join(&resolved).is_file(),
             };
             if !exists {

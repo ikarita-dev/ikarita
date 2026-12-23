@@ -131,7 +131,7 @@ pub(crate) fn level(
             .iter()
             .filter(|&&at| !index.is_folder(at))
             .map(|&at| index.part(at))
-            .filter(|part| part.role.is_code() && part.description.is_none())
+            .filter(|part| part.needs_description() && part.description.is_none())
             .count(),
     };
     let mut all_boxes: BTreeMap<StableName, PictureBox> = now_boxes

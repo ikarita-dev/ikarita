@@ -3,7 +3,7 @@ type: Map
 title: "Map of this repository"
 description: "The map of the architecture of this repository, made from its code by ikarita."
 x-ikarita-format: "1"
-x-ikarita-version: "0.1.0-alpha.16"
+x-ikarita-version: "0.1.0-alpha.18"
 ---
 
 # Map of this repository
@@ -19,6 +19,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - Rust relations through a re-export, a glob import or a method call
 - SQL tables
 - UTCP entry points
+- a static folder that a configuration of the framework moves
 - addresses whose host is not a fixed text
   - [`src/commands/open/served.rs:54`](../../src/commands/open/served.rs#L54)
   - [`src/serve/routes.rs:128`](../../src/serve/routes.rs#L128)
@@ -32,7 +33,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`share-service/wrangler.toml:28`](../../share-service/wrangler.toml#L28)
   - [`share-service/wrangler.toml:78`](../../share-service/wrangler.toml#L78)
 - outside services and databases that no package of the catalog names
+- pages that show a content folder through more than 6 steps, or with no line of the map
 - services that the code reaches by an address from configuration or a variable
+- static and content folders of Go and Rust code
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 - variables and secrets of a Worker
@@ -41,9 +44,13 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - which Rust code a cfg condition or a feature turns off
 - worker::Router routes that are not in one chain from Router::new
 
+## Languages that the map cannot read
+
+- Shell: 2 files
+
 ## Descriptions
 
-0 of 450 parts have no description in the code.
+0 of 462 parts have no description in the code.
 
 The description of a part is its doc comment in the code.
 

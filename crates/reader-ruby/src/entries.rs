@@ -53,6 +53,7 @@ pub fn not_looked_for_texts() -> Vec<String> {
         NO_CODE,
         IN_CODE_JOBS,
         ikarita_model::HOST_NOT_FIXED,
+        ikarita_model::FOLDER_NOT_FIXED,
     ]
     .map(str::to_owned)
     .into_iter()
@@ -76,6 +77,12 @@ pub(crate) fn of_file(path: &str, read: Option<&Read>) -> Vec<NotLookedFor> {
             let mut list = Vec::new();
             if let Some(line) = file.dynamic {
                 list.push(entry(DYNAMIC, Some(Place::line(path, line))));
+            }
+            if let Some(line) = file.read_dynamic {
+                list.push(entry(
+                    ikarita_model::FOLDER_NOT_FIXED,
+                    Some(Place::line(path, line)),
+                ));
             }
             if file.partial {
                 list.push(entry(PARTIAL, Some(Place::file(path))));

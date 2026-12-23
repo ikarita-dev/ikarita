@@ -3,10 +3,11 @@ type: Readme
 title: ikarita
 description: "ikarita: the map of your code. A CLI tool that writes an always-current map of the Rust, Go, TypeScript, JavaScript and Ruby code of one repository into the repository, and checks in CI that the map is current. Alpha."
 tags: [ikarita, readme]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-21T01:24:51+09:00" }
 ---
 
 # ikarita
+
+Maintained by adusingi. AI tools wrote much of the code.
 
 **ikarita: the map of your code.** "Ikarita" is the Kinyarwanda word for
 "map".
@@ -20,33 +21,54 @@ always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.16`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.18`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.15`:
+New since `0.1.0-alpha.17`: the map shows more of the app than its code.
 
-- **`ikarita open` says when the committed map is old.** When an older
-  ikarita made the map files in `docs/ikarita/`, `open` prints the note
-  `map-older`, the same note as `ikarita check`. The legend of the page
-  has one more line that names the version of the map files, and the
-  button `Legend` has a small dot. `open` does not write the map: run
-  `ikarita map` or commit to update it. A shared page never shows the
-  line or the dot.
-- **A grid of dots on the map.** Each page of a map (the page of `open`,
-  a page of `open --out`, a shared page and the live map of the site)
-  has a grid of dots behind the picture. The dots move with the picture,
-  so you see where you are when you move or zoom. The frame of a group
-  is a soft panel with round corners, and the dots show through it.
-- **A new look for the site.** `https://ikarita.dev` has a white ground
-  and a flat look. The terminal windows stay dark. The live map of the
-  home page keeps its dark ground.
+- **Content folders.** A folder of files that the code reads, for example
+  the lessons in `content/`, is one box on the first picture. A dashed
+  line goes to it from each part that reads it. The box counts the files,
+  for example `92 .mdx, 15 .md`.
+- **`shown at`.** The card of a content folder lists the pages and the
+  routes that show the content, for example `/learn/[slug]`. The list is
+  approximate.
+- **Static folders.** The folder of files that a website serves as they
+  are, for example `public/` with fonts and pictures, is one box inside
+  its app.
+- **The changed files of a folder.** In the change view, a folder is
+  changed when a file in it changed, and its card lists the changed
+  files. The parts that read the folder may be affected.
+- **No description needed.** The facts of a folder take the place of a
+  description, so no command asks for one.
 
-The map data keeps format 5. The first `ikarita map` after the update
-changes only the version: in the committed map, in the block of
-`AGENTS.md` and in the CI job file. Commit them.
+The folders are for TypeScript, JavaScript and Ruby. The static folder is
+`public/` of Next.js, Astro, Nuxt, React Router, Vite, Vue, Svelte and
+Rails, and `static/` of SvelteKit. The content and static folders of Go,
+Rust and PHP, and the source folder of a Wrangler file, are not covered
+yet.
+
+**When you update from `0.1.0-alpha.17`,** the committed map changes one
+time, more than at the last updates:
+
+- With `0.1.0-alpha.18`, `ikarita check` fails until you run
+  `ikarita map`, or commit, one time. Commit `docs/ikarita/`,
+  `AGENTS.md` and the CI job file together.
+- A new page comes for each content folder and each static folder. The
+  pages of the parts around them change. The first page has new lines in
+  "What the map did not look for". A repository with no such folder
+  changes only in its first page.
+- The CI job of a repository installs the version that its file names. So
+  CI stays on `0.1.0-alpha.17` and stays green until you commit the new
+  map, and that commit moves the CI job too.
+- Then each person of the team needs `0.1.0-alpha.18`: an older ikarita
+  never writes over the map of a newer one, and its `ikarita check` says
+  which version to install.
+- A link that an older ikarita shared still opens, with the view of its
+  own version. The map data has format 6 now (`ikarita map --json`).
 
 ikarita reads Rust, Go, TypeScript, JavaScript and Ruby, Wrangler files
 and `vercel.json`, on any host: the catalog has 66 services and database
@@ -71,14 +93,45 @@ What ikarita does not find yet is in "Known limits".
 ikarita runs on macOS and Linux, on arm64 and x86-64. Windows is not
 supported yet.
 
+On macOS and Linux, with no Rust:
+
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.16
+curl -fsSL https://ikarita.dev/install.sh | sh
 ```
+
+The [install script](https://ikarita.dev/install.sh) downloads the binary
+of the release from GitHub, checks its SHA-256 against `SHA256SUMS`, and
+puts it in `~/.local/bin`. A wrong checksum stops it, and it installs
+nothing. Then it runs `ikarita skill`, which installs the skill for your
+coding agents. It needs no `sudo` and changes no shell profile: when the
+folder is not in your `PATH`, it prints the line to add.
+`IKARITA_VERSION=<version>` installs another version,
+`IKARITA_INSTALL_DIR=<folder>` another folder, and `IKARITA_NO_SKILL=1`
+no skill (`curl -fsSL https://ikarita.dev/install.sh | IKARITA_NO_SKILL=1 sh`).
+
+With Rust and [cargo-binstall](https://github.com/cargo-bins/cargo-binstall),
+cargo downloads the same binary, with no build:
+
+```sh
+cargo binstall ikarita@0.1.0-alpha.18
+```
+
+Or build it from source. `cargo install` needs Rust 1.89 or later and a C
+compiler:
+
+```sh
+cargo install ikarita --locked --version 0.1.0-alpha.18
+```
+
+Each version is a pre-release for now, so both cargo commands name it.
 
 ikarita needs git 2.31 or later. To read Rust code it also needs `cargo`,
 and to read Go code it needs `go`. TypeScript, JavaScript and Ruby need
-nothing more, not even Node.js or Ruby. `cargo install` needs Rust 1.89 or later and a C
-compiler.
+nothing more, not even Node.js or Ruby.
+
+To let a coding agent install ikarita and open the map for you, give it
+the [prompt for your agent](https://ikarita.dev/guide/use-it-with-your-agent#prompt).
+The page for agents is [llms.txt](https://ikarita.dev/llms.txt).
 
 ### Binaries
 
@@ -293,7 +346,10 @@ code uses; the Ruby reader gives the gems, the variables and the
 addresses. The TypeScript and JavaScript reader also reads the import map
 of a Rails app. The core finds in them the packages and the hosts of the
 catalog of outside services and databases (`crates/model/catalog/`). A reader only reads files; the Rust reader also runs `cargo metadata`, and
-the Go reader `go list`. No reader builds or runs your code. The core
+the Go reader `go list`. No reader builds or runs your code. The TypeScript and
+JavaScript reader and the Ruby reader also give the static folder of a
+website and the paths of the files that the code reads; the core finds
+the content folders from these paths. The core
 turns the facts of the readers into the map data: the parts, their
 relations, the parts inside each part and the place of each box. The same map data gives
 the committed map in `docs/ikarita/` (markdown pages with Mermaid
@@ -356,6 +412,7 @@ The details are in
 
 This alpha has these known limits:
 
+- There is no version for Windows and no Homebrew formula yet.
 - The readers of code parse in a child process. On macOS this child
   has no memory limit, because macOS does not enforce one: a hostile
   file can make it use some hundreds of megabytes. The child gives its
@@ -393,6 +450,19 @@ schedule files of Solid Queue, sidekiq-cron, sidekiq-scheduler and
 whenever. A cron of a server, a timer in code, another scheduler package
 and the jobs of other hosts are not on the map. A schedule of GitHub Actions is CI, not a job of the app. The first page
 of the map lists what the map did not look for.
+
+The map shows the content folders that TypeScript, JavaScript and Ruby
+code reads, and the static folders of their websites. It does not show
+yet:
+
+- the content and static folders of Go and Rust code, and the source
+  folder of a Wrangler file;
+- a content folder whose path is not a fixed text in the code. The first
+  page of the map names the call;
+- a static folder that a configuration moves, for example `publicDir` of
+  Vite;
+- in `shown at`, a page that is more than 6 steps from the file that
+  reads the folder.
 
 For TypeScript and JavaScript, the map shows the apps, their folders and
 code files, and the imports between them. It does not find yet:
@@ -441,7 +511,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.16+source`). The first release
+with `+source` (for example `0.1.0-alpha.18+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that

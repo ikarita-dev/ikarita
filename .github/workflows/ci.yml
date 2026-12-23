@@ -232,6 +232,28 @@ jobs:
         working-directory: share-service
       - run: cargo test --locked --test share
 
+  # The install script of the site against the last GitHub Release (30a,
+  # "Tests", 2): a real install in a temporary HOME, and a run with a
+  # changed SHA256SUMS that must install nothing. It is the only job that
+  # downloads the archives of a release.
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner:
+          - ubuntu-24.04 # Linux x86-64
+          - macos-15 # macOS arm64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run the install script against the last release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/ci/check-install.sh
+
   # A released view of the share service never changes (D84, 16b): the
   # folder of a version with a tag v<version> has the bytes of that tag; the
   # folder of a version with no tag yet is the view that this build makes;

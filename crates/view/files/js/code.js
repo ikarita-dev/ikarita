@@ -22,13 +22,14 @@ function readLinks(data) {
 }
 
 // `<path>:<line>` or `<path>`, a link only to that exact place; `before`
-// has no test of `notCommitted` (D146).
+// has no test of `notCommitted` (D146). A folder ends with `/` (28a).
 function placeNode(links, place, before) {
   const text = breakable(place.line === null ? place.path : `${place.path}:${place.line}`);
   const base = before ? links.before : links.now;
-  if (base === null || (!before && links.notCommitted.has(place.path))) return element('span', 'place', text);
+  const folder = place.path.endsWith('/');
+  if (base === null || (!before && (links.notCommitted.has(place.path) || (folder && [...links.notCommitted].some((file) => file.startsWith(place.path)))))) return element('span', 'place', text);
   const path = place.path.split('/').map((name) => percent(name, /[A-Za-z0-9\-._~]/)).join('/');
-  const href = `${base}${path}${place.line === null ? '' : `#L${place.line}`}`;
+  const href = `${folder ? base.replace('/blob/', '/tree/') : base}${path}${place.line === null ? '' : `#L${place.line}`}`;
   return element('a', 'place link', text, { href, target: '_blank', rel: 'noopener noreferrer' });
 }
 

@@ -4,7 +4,7 @@ title: "ikarita spec — the line from a website to its API, and the pages and r
 description: "How 0.1.0-alpha.8 draws a dashed line from a file of a website that calls a path of its own site (fetch('/api/…')) to the part that serves that path, exactly when the line is drawn and when it is not; and how the TypeScript and JavaScript reader lists the pages and the route handlers of Next.js (app router and pages router), Astro and SvelteKit from their file names, with the route path as label, so that a Vercel cron also reaches its route file. The third of four files on 0.1.0-alpha.8."
 tags: [ikarita, spec, alpha-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T22:38:33+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T17:31:23+09:00" }
 ---
 
 This file is the third of four files on `0.1.0-alpha.8`. It has two
@@ -105,6 +105,8 @@ path of the file.
 | `SvelteKit app` | `static/` | `static/help/faq.html` | `/help/faq.html` |
 | `Nuxt app`, `React Router app`, `Vite website` | `public/` | `public/terms.html` | `/terms.html` |
 
+- The static folder is a part inside the App, and the page is on it, not
+  on the App ([28a](/spec/28a-content-and-static-folders.md), D506).
 - The static folder is in the App folder. Another HTML page keeps the
   path from the App folder (19b): `index.html`, `app/index.html`.
 - The reader does not read a configuration that changes the folder

@@ -39,7 +39,12 @@ pub(crate) fn page(pages: &Pages, part: &Part) -> String {
     if let Some(line) = left_out_line(&left_out) {
         blocks.push(line);
     }
-    let mut not_known: Vec<&str> = not_known(part.role).to_vec();
+    // The files of a content folder are in the repository (28b, need 17).
+    let mut not_known: Vec<&str> = if part.is_folder_part() {
+        Vec::new()
+    } else {
+        not_known(part.role).to_vec()
+    };
     if part.facts.iter().any(|fact| fact.name == FactName::Host) {
         not_known.push(NOT_KNOWN_HOST);
     }
@@ -96,14 +101,20 @@ fn facts(part: &Part, path: &str) -> Vec<String> {
     if !outputs.is_empty() {
         lines.push(format!("- Output: {outputs}"));
     }
-    lines.push(format!("- Code: {}", code_link(path, &part.code)));
+    // The code of a folder part is its folder, not a file of it (28a).
+    let code = if part.is_folder_part() {
+        ikarita_model::Place::file(&format!("{}/", part.name.key()))
+    } else {
+        part.code.clone()
+    };
+    lines.push(format!("- Code: {}", code_link(path, &code)));
     if !part.tags.is_empty() {
         let tags: Vec<String> = part.tags.iter().map(|tag| code_span(tag)).collect();
         lines.push(format!("- Tags: {}", tags.join(", ")));
     }
     // A code part has facts only from the Ruby reader: its base class and
     // the module of a Rails app (D424, D426).
-    if part.role.is_code() {
+    if part.needs_description() {
         lines.extend(part.facts.iter().map(|fact| {
             format!(
                 "- {}: {}",
@@ -117,7 +128,7 @@ fn facts(part: &Part, path: &str) -> Vec<String> {
 
 /// The blocks of "What it does" (D43, D52, D117).
 fn what_it_does(part: &Part, path: &str, blocks: &mut Blocks) {
-    if !part.role.is_code() {
+    if !part.needs_description() {
         let lines: Vec<String> = part
             .facts
             .iter()

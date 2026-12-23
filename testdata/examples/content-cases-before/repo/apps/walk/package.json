@@ -1,0 +1,7 @@
+{
+  "name": "walk",
+  "description": "The website walk.",
+  "dependencies": {
+    "next": "^16.0.0"
+  }
+}

@@ -308,6 +308,7 @@ fn rename(facts: &mut Facts, renamed: &HashMap<StableName, StableName>) {
         .path_calls
         .iter_mut()
         .for_each(|fact| swap(&mut fact.from));
+    facts.reads.iter_mut().for_each(|fact| swap(&mut fact.from));
     facts.runs.iter_mut().for_each(|fact| swap(&mut fact.job));
 }
 

@@ -1,0 +1,448 @@
+{
+  "parts": [
+    {
+      "part": "content-folder:apps/lessons/content",
+      "change": "changed",
+      "changedInside": false,
+      "descriptionNotUpdated": false,
+      "entryPoints": [],
+      "pages": [],
+      "files": [
+        "apps/lessons/content/lessons/lesson-01.mdx",
+        "apps/lessons/content/lessons/lesson-02.mdx",
+        "apps/lessons/content/lessons/lesson-03.mdx",
+        "apps/lessons/content/lessons/lesson-04.mdx",
+        "apps/lessons/content/lessons/lesson-05.mdx",
+        "apps/lessons/content/lessons/lesson-07.mdx",
+        "apps/lessons/content/lessons/lesson-10.mdx"
+      ]
+    }
+  ],
+  "removedParts": [],
+  "levels": [
+    {
+      "open": null,
+      "boxes": [
+        {
+          "part": "content-folder:apps/lessons/content",
+          "mark": "changed"
+        },
+        {
+          "part": "js-app:apps/lessons",
+          "mark": "may-be-affected"
+        }
+      ],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 1,
+        "removed": 0,
+        "mayBeAffected": 1
+      }
+    },
+    {
+      "open": "js-app:apps/guide",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "js-app:apps/lessons",
+      "boxes": [
+        {
+          "part": "content-folder:apps/lessons/content",
+          "mark": "changed"
+        },
+        {
+          "part": "js-folder:apps/lessons/lib",
+          "mark": "may-be-affected"
+        }
+      ],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 1,
+        "removed": 0,
+        "mayBeAffected": 1
+      }
+    },
+    {
+      "open": "js-app:apps/menu",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "js-app:apps/pages",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "js-app:apps/paths",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "js-app:apps/shop",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "js-app:apps/tool",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "js-app:apps/walk",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "js-app:apps/web",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "js-folder:apps/guide/app",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "js-folder:apps/guide/app/docs",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "js-folder:apps/lessons/app",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "js-folder:apps/lessons/app/learn",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "js-folder:apps/lessons/lib",
+      "boxes": [
+        {
+          "part": "content-folder:apps/lessons/content",
+          "mark": "changed"
+        },
+        {
+          "part": "js-file:apps/lessons/lib/content.ts",
+          "mark": "may-be-affected"
+        }
+      ],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 1,
+        "removed": 0,
+        "mayBeAffected": 1
+      }
+    },
+    {
+      "open": "js-folder:apps/menu/app",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "js-folder:apps/menu/public/js",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "js-folder:apps/pages/app",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "js-folder:apps/pages/app/a",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "js-folder:apps/pages/app/b",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "js-folder:apps/pages/app/c",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "js-folder:apps/pages/app/d",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "js-folder:apps/pages/app/e",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "js-folder:apps/pages/app/f",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "js-folder:apps/pages/app/g",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "js-folder:apps/pages/lib",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "js-folder:apps/paths/app",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "js-folder:apps/paths/src",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "js-folder:apps/shop/app",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "js-folder:apps/shop/lib",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "js-folder:apps/walk/app",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "js-folder:apps/walk/app/far",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "js-folder:apps/walk/lib",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "js-folder:apps/web/app",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "js-folder:apps/web/lib",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "static-folder:apps/menu/public",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    }
+  ],
+  "folders": []
+}

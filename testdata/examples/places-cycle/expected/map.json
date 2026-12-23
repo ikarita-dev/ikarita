@@ -1,5 +1,5 @@
 {
-  "format": 5,
+  "format": 6,
   "parts": [
     {
       "name": "crate:loops",
@@ -157,6 +157,10 @@
       "place": null
     },
     {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
       "text": "calls over the network with no fixed address or path in the code",
       "place": null
     },
@@ -173,7 +177,15 @@
       "place": null
     },
     {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
       "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
       "place": null
     },
     {

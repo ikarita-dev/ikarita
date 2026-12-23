@@ -35,11 +35,22 @@ function cardHead(part, removed, box, world) {
   return head;
 }
 
+// Each item on its line (28a).
+const itemLines = (items) => items.map((item) => element('div', null, item[0] === '+' ? item : element('code', null, item)));
+
+// At most 5 changed files (D507).
+function changedFiles(part, world) {
+  const { files } = (world.view === 'change' && world.change && world.change.part(part.name)) || {};
+  return files && element('li', 'fact', [`${plural(files.length, 'file', 'files')} changed:`,
+    itemLines(files.length > 5 ? [...files.slice(0, 5), `+${files.length - 5} more`] : files)]);
+}
+
 // "Facts" of a part that is not code, or "What it does" with the age of
 // the description (12e, D52, D117, D147).
 function aboutSection(part, removed, world) {
-  const facts = part.facts.length > 0 && element('ul', 'facts-list', storeFacts(part).map(([word, value]) => element('li', 'fact', [`${word} `, element('code', null, value)])));
-  if (!isCode(part)) return section('about', 'Facts', null, facts || element('p', 'none-here', 'None.'));
+  const code = (word, value) => (word === FACT_WORDS['shown-at'] ? itemLines(value.split(', ')) : element('code', null, value));
+  const facts = part.facts.length > 0 && element('ul', 'facts-list', [changedFiles(part, world), ...storeFacts(part).map(([word, value]) => element('li', 'fact', [`${word} `, code(word, value)]))]);
+  if (!isCode(part) || hasFiles(part)) return section('about', 'Facts', null, facts || element('p', 'none-here', 'None.'));
   const text = part.description;
   const content = [];
   // An app with an output has a manifest that can have a text, so the card
@@ -79,7 +90,7 @@ function cardSections(part, removed, world) {
   const left = [part.folder ? insideSection(part, world) : aboutSection(part, removed, world)];
   // "Used for" comes first: what the app uses the service for (D322).
   if (!removed && (part.role === 'outside' || part.role === 'data')) left.unshift(usedForSection(part, world));
-  const unknown = NOT_KNOWN[part.role];
+  const unknown = !hasFiles(part) && NOT_KNOWN[part.role];
   if (unknown) {
     // A host in the code does not prove a call in production (D308).
     const lines = part.facts.some((fact) => fact.name === 'host') ? [...unknown, NOT_KNOWN_HOST] : unknown;
@@ -90,12 +101,12 @@ function cardSections(part, removed, world) {
   }
   if (!removed) left.push(entrySection(part, world));
   left.push(section('code', 'Code', null, [
-    element('div', null, placeNode(world.links, part.code, removed)),
+    element('div', null, placeNode(world.links, hasFiles(part) ? { path: `${part.name.replace(/.*?:/, '')}/`, line: null } : part.code, removed)),
     element('p', 'stable-name', [part.folder ? 'Name: ' : 'Stable name: ', element('code', null, part.name)]),
   ]));
   if (!removed) left.push(limitSection(world.limits.get(part.name), world.links));
   // A removed part has no neighbours of now (12e).
-  const near = removed ? { uses: [], usedBy: [] } : neighboursOf(part, world.levels, world.relations);
+  const near = removed ? { uses: [], usedBy: [] } : neighboursOf(part, world);
   return element('div', 'card-columns', [element('div', 'column-a', left), element('div', 'column-b', [
     neighbourSection('uses', 'Uses', near.uses, near.indirectUses, world),
     neighbourSection('used-by', 'Used by', near.usedBy, near.indirectUsedBy, world),

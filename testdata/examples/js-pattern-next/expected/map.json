@@ -1,5 +1,5 @@
 {
-  "format": 5,
+  "format": 6,
   "parts": [
     {
       "name": "js-app:.",
@@ -30,16 +30,7 @@
         "react"
       ],
       "entryPoints": [],
-      "pages": [
-        {
-          "label": "/help/forms/contact.html",
-          "pattern": "html-page",
-          "place": {
-            "path": "public/help/forms/contact.html",
-            "line": null
-          }
-        }
-      ],
+      "pages": [],
       "code": {
         "path": "package.json",
         "line": null
@@ -47,7 +38,6 @@
       "span": null,
       "files": [
         "package.json",
-        "public/help/forms/contact.html",
         "vercel.json"
       ]
     },
@@ -961,6 +951,51 @@
       "files": []
     },
     {
+      "name": "static-folder:public",
+      "kind": "static-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "static folder",
+      "label": "public",
+      "parent": "js-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .html"
+        },
+        {
+          "name": "folders",
+          "value": "help"
+        },
+        {
+          "name": "served-at",
+          "value": "/"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/help/forms/contact.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "public/help/forms/contact.html",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "public/help/forms/contact.html",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "public/help/forms/contact.html"
+      ]
+    },
+    {
       "name": "vercel-cron:/api/orders",
       "kind": "vercel-cron",
       "role": "job",
@@ -1131,6 +1166,10 @@
       "place": null
     },
     {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
       "text": "calls over the network with no fixed address or path in the code",
       "place": null
     },
@@ -1147,6 +1186,10 @@
       "place": null
     },
     {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
       "text": "route files whose methods the map cannot read",
       "place": {
         "path": "app/api/broken/route.ts",
@@ -1155,6 +1198,10 @@
     },
     {
       "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
       "place": null
     },
     {

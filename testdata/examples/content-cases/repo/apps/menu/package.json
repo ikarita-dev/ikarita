@@ -1,0 +1,7 @@
+{
+  "name": "menu",
+  "description": "The website menu.",
+  "dependencies": {
+    "next": "^16.0.0"
+  }
+}

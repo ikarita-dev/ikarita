@@ -112,3 +112,28 @@ fn the_home_page_and_the_page_start_show_the_same_platforms() {
         assert!(!page.contains("{{PLATFORMS}}"), "{path}");
     }
 }
+
+/// The install script and the page for agents name the version of the
+/// site and have no token left (30a, D531).
+#[test]
+fn the_install_script_and_llms_txt_name_the_version_of_the_site() {
+    let files = site_files(&root(), VERSION).expect("the site");
+    let text = |name: &str| {
+        let (_, bytes) = files
+            .iter()
+            .find(|(path, _)| path == &format!("site/{name}"))
+            .expect(name);
+        String::from_utf8(bytes.clone()).expect("UTF-8")
+    };
+    let script = text("install.sh");
+    assert!(script.starts_with("#!/bin/sh\n"));
+    assert!(script.contains(&format!("SITE_VERSION=\"{VERSION}\"\n")));
+    let upper = ikarita_model::NAME.to_ascii_uppercase();
+    assert!(script.contains(&format!("version=${{{upper}_VERSION:-$SITE_VERSION}}\n")));
+    let llms = text("llms.txt");
+    assert!(llms.contains("/install.sh | sh\n"));
+    assert!(llms.contains(&format!("Version {VERSION},")));
+    for (name, body) in [("install.sh", &script), ("llms.txt", &llms)] {
+        assert!(!body.contains("{{"), "{name}");
+    }
+}

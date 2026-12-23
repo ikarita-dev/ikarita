@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-21T02:10:07+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T20:41:46+09:00" }
 ---
 
 ## Question
@@ -330,6 +330,89 @@ says what is new. The first run of the job `browser` of `ci` on the
 merge of the release into `development` (run 50651205142) failed
 because `wrangler dev` did not start (`Address already in use`, the
 socket of the inspector); the second run of the job passed.
+
+The release `0.1.0-alpha.17` (the smooth start, `30a`, D530 to D540: the
+install script, `cargo binstall`, `/llms.txt`, the prompt for an agent
+and the section "Show the map to the person" of the skill) was followed
+on 2026-12-23 (run 51293281077), with the tag on 20aa701d (run
+51288831082 of `ci`); each job passed. The lead pushed the tag and
+approved the environment `release` two times, because the owner asked for
+it for this release only. After step 9 the public install script
+installed `0.1.0-alpha.17` on macOS arm64, in a temporary folder;
+`cargo binstall` was not run after the release. In the run 51283435547
+of `ci` on `development`, the job `install (macos-15)` got no runner of
+GitHub; the second run of the job passed. The branch starts from the merge of
+`feat/smooth-start` into `development`. It adds no crate: the list of
+`.github/release/publish-new-crates.sh` is empty (its dry run says
+"nothing to publish"), and the thirteen crates are the thirteen of
+`0.1.0-alpha.16`, so the job `crates` publishes the thirteen with
+Trusted Publishing. `cargo xtask view --check 0.1.0-alpha.17` passes;
+the views of `0.1.0-alpha.2` to `0.1.0-alpha.16` do not change. The map
+data keeps format 5 and the snapshot 7: the test of the older shares
+gives a share of `0.1.0-alpha.16` the live map of `0.1.0-alpha.13`
+(`snapshot-7-format-5.json`; the one of `0.1.0-alpha.16` differs only in
+`made`), and it opens with the view of its version. The committed map
+of a repository changes only in its version at the upgrade. The README
+says what is new.
+
+It is the first release whose site has `install.sh` and `llms.txt`:
+
+- **The job `install` of `ci`** never uses the version of the commit. It
+  runs the script of the commit with the version of the newest GitHub
+  Release that is not a draft (`gh release list`). So on the push of the
+  release commit, and until step 9 ends, it installs `0.1.0-alpha.16`.
+  `gh release create` keeps the release a draft until each file is
+  uploaded, so a run during step 9 does not find a release with no
+  archives. After step 9 a new run installs `0.1.0-alpha.17`.
+- **Step 7** compares `/site/install.sh` and `/site/llms.txt` with the
+  commit, and `/install.sh` and `/llms.txt` must answer `200`. It does
+  not run the script, because the archives come only at step 9.
+- **Between step 6 and the end of step 9**, `install.sh` of the site
+  names `0.1.0-alpha.17`, which has no archives yet, so it stops with the
+  address and installs nothing. Approve step 8 soon after step 7.
+- **After step 9**, check it by hand, in a temporary folder:
+  `curl -fsSL https://ikarita.dev/install.sh | HOME=$(mktemp -d) sh`,
+  and `cargo binstall ikarita@0.1.0-alpha.17 --dry-run`.
+
+The release `0.1.0-alpha.18` (release A of the content folders and the
+static folders, `28a` and `28b`, D500 to D512 and D541 to D546: one box
+for each folder, `shown at`, and the changed files of a folder, for
+JavaScript, TypeScript and Ruby) was followed on 2026-12-23 (run
+51320148895), with the tag on 0db0ec8b (run 51313229145 of `ci`, third
+attempt); each job passed. The lead pushed the tag and approved the
+environment `release` two times, because the owner asked for it for this
+release only. After step 9 the public install script installed
+`0.1.0-alpha.18` on macOS arm64, in a temporary folder. In the runs of
+`ci` on this day, GitHub often had no free runner for the jobs on
+`macos-15`: the job is cancelled after 15 minutes with no step and the
+message "not acquired by Runner"; `gh run rerun <id> --failed` runs it
+again. The branch starts from the merge of `feat/folders-a` into
+`development`.
+It adds no crate: the list of `.github/release/publish-new-crates.sh` is
+empty (its dry run says "nothing to publish"), and the thirteen crates
+are the thirteen of `0.1.0-alpha.17`, so the job `crates` publishes the
+thirteen with Trusted Publishing. `cargo xtask view --check
+0.1.0-alpha.18` passes; the views of `0.1.0-alpha.2` to `0.1.0-alpha.17`
+do not change. The map data has format 6 and the snapshot is version 8
+(D543), so what was the same at the last releases is different here:
+
+- **An older share.** A share of `0.1.0-alpha.17` holds a snapshot 7 with
+  map data of format 5, and opens with the view of its version. The test
+  of the older shares gives it the live map of `0.1.0-alpha.13`
+  (`snapshot-7-format-5.json`; the one of `0.1.0-alpha.17` differs only in
+  `made`). A real share that the published `0.1.0-alpha.17` sent to a
+  local service with this commit also opened with its view.
+- **The committed map of a repository** changes in more than its version
+  at the update: one new page for each content folder and each static
+  folder, the pages around them, and the first page. `check` of the new
+  tool on the old map gives `map-older` and exit 1; `open` gives the same
+  note and exit 0 (D497). The first `map` or commit raises the version,
+  also in the CI job file and in `AGENTS.md`. Until then the CI job
+  installs `0.1.0-alpha.17`, as its file says, and does not change. After
+  it, `check` of `0.1.0-alpha.17` gives `tool-older` and exit 2. The
+  README tells the user.
+- **The cache of the compared map** has one folder for each version, and
+  a file of format 5 in the folder of this version is made again (13a).
 
 **What is built.** `.github/workflows/release.yml`, as
 [16b](/spec/16b-tests-release.md) says ("The release" and "The workflow

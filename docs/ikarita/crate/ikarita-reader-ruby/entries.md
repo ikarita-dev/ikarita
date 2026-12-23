@@ -25,9 +25,9 @@ None.
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/entries.rs:6`](../../../../crates/reader-ruby/src/entries.rs#L6)
 - [module `ikarita-reader-ruby::child`](child.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/entries.rs:8`](../../../../crates/reader-ruby/src/entries.rs#L8)
-- [module `ikarita-reader-ruby::routes`](routes.md) · approximate · path in the code · [`crates/reader-ruby/src/entries.rs:59`](../../../../crates/reader-ruby/src/entries.rs#L59)
+- [module `ikarita-reader-ruby::routes`](routes.md) · approximate · path in the code · [`crates/reader-ruby/src/entries.rs:60`](../../../../crates/reader-ruby/src/entries.rs#L60)
 
-Indirect: 14 more parts, through the parts above.
+Indirect: 19 more parts, through the parts above.
 
 ## Used by
 
@@ -38,7 +38,7 @@ Indirect: 14 more parts, through the parts above.
 - [module `ikarita-reader-ruby::routes`](routes.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-ruby/src/routes.rs:16`](../../../../crates/reader-ruby/src/routes.rs#L16)
 - [module `ikarita-reader-ruby::services`](services.md) · approximate · `use` line · [`crates/reader-ruby/src/services.rs:14`](../../../../crates/reader-ruby/src/services.rs#L14)
 
-Indirect: 10 more parts, through the parts above.
+Indirect: 11 more parts, through the parts above.
 
 ## Neighbours
 

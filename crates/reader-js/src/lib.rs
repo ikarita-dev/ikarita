@@ -43,6 +43,8 @@ mod parse;
 mod parts;
 mod paths;
 mod prisma;
+mod read_calls;
+mod reads;
 mod resolve;
 mod run;
 mod scan;

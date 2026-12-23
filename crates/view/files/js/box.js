@@ -41,6 +41,8 @@ function levelText(part, ending, width, readers) {
   }
   if (part.description) {
     lines.push(element('div', 'summary', withCode(part.description.summary)));
+  } else if (hasFiles(part)) {
+    lines.push(element('div', 'summary', boxFacts(part, width, 2, readers)));
   } else {
     lines.push(element('div', 'summary none', 'no description in the code'));
   }
@@ -52,16 +54,19 @@ function levelText(part, ending, width, readers) {
   return lines;
 }
 
-// One package (D438), or the first fact of a data store, with no word
-// when it does not fit (D442), or each fact. An outside service has 17 px
-// padding on each side.
+// One package (D438), or the first fact of a data store or a folder, with
+// no word when it does not fit (D442), or each fact. An outside service has
+// 17 px padding on each side.
 function boxFacts(part, width, lines, readers) {
   const room = width - (part.role === 'outside' ? 34 : 22);
   const words = packageWords(part, room, lines, readers);
   if (words) return words;
   const facts = storeFacts(part);
-  if (part.role === 'data' && facts.length > 0) {
-    const [word, value] = facts[0];
+  if ((part.role === 'data' || hasFiles(part)) && facts.length > 0) {
+    let [word, value] = facts[0];
+    // Two groups of files; the card has all (D503).
+    const [one, two, ...rest] = value.split(', ');
+    if (hasFiles(part) && rest.length > 0) value = `${one}, ${two}, ${rest.reduce((sum, item) => sum + parseInt(item, 10), 0)}\u00a0other`;
     return [(word.length + value.length + 2) * 6.6 > room * lines ? '' : `${word} `, element('code', null, value)];
   }
   return facts.flatMap(([word, value], index) => [index > 0 ? ' · ' : '', `${word} `, element('code', null, value)]);

@@ -3,7 +3,7 @@ type: Glossary
 title: ikarita glossary
 description: The words ikarita uses for the things on its map. Each term is added when the owner confirms it.
 tags: [ikarita, glossary]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T17:43:39+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T19:15:49+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -103,7 +103,8 @@ _Avoid_: Transitive, upstream, downstream
 
 **May be affected**:
 The mark in the change view on a part that directly uses a changed part, and
-on a data store that a changed part uses.
+on a data store that a changed part uses. A content folder and a static
+folder do not get it from the code that reads them.
 _Avoid_: Impacted, broken, at risk
 
 **Neighbour**:
@@ -119,13 +120,24 @@ _Avoid_: Area, cluster, layer, domain
 **Description**:
 The text that says what a part does. In v0 it is the doc comment of the part
 in the code. For a Go module it is the doc comment of the package in its
-root folder.
+root folder. A content folder and a static folder have facts in its place.
 _Avoid_: Summary, explanation, docstring, documentation
 
 **Data store**:
 A part that holds data and is declared in configuration, not in Rust or Go
 code. For example a D1 database or an R2 bucket.
 _Avoid_: Database (a database is one kind of data store), resource
+
+**Content folder**:
+A folder of files that the code reads while the app runs: lessons, articles,
+data files. It is a part that holds data, on the first picture. A data store
+is a place declared in configuration; a content folder is not.
+_Avoid_: Data store, assets, documents
+
+**Static folder**:
+A folder that a website sends to the browser as it is: fonts, pictures, text
+files. It is a part inside the app that serves it.
+_Avoid_: Public folder, assets
 
 **Entry point**:
 One place where a request from outside enters a part: a REST route, an MCP

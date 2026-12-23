@@ -94,6 +94,7 @@ fn each_command_of_the_text_is_accepted() {
             "ikarita map",
             "ikarita map --json --dry-run",
             "ikarita open",
+            "ikarita share --days 7 --json",
             "ikarita template",
         ]
     );
@@ -111,7 +112,8 @@ fn each_command_of_the_text_is_accepted() {
 #[test]
 fn the_length() {
     let text = text("0.1.0");
-    assert!(text.lines().count() <= 100);
+    // 115 lines since the section "Show the map to the person" (D537).
+    assert!(text.lines().count() <= 115);
     for line in text
         .lines()
         .filter(|line| !line.starts_with("description:"))

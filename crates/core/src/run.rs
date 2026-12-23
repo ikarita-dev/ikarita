@@ -99,10 +99,11 @@ fn check_kinds(reader: ReaderId, kinds: &[PartKind], facts: &Facts) -> Result<()
                 ),
             ));
         }
-        // The kinds of the catalog join and of the address join belong to
-        // the core (21a, 22a).
+        // The kinds of the catalog join, of the address join and of the
+        // folders that the code reads belong to the core (21a, 22a, 28a).
         if crate::services::KINDS.contains(&part.kind.as_str())
             || part.kind.as_str() == crate::addresses::KIND
+            || crate::folder_parts::is_content(part)
         {
             return Err(defect(
                 reader,

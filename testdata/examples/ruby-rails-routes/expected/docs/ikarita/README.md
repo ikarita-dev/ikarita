@@ -14,6 +14,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 - SQL tables
 - UTCP entry points
+- a static folder that a configuration of the framework moves
 - calls over the network with no fixed address or path in the code
 - calls through a trait
 - constants that Ruby finds through an ancestor or by a name in a string
@@ -23,6 +24,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - inflection rules that the map cannot read
   - [`config/initializers/inflections.rb:4`](../../config/initializers/inflections.rb#L4)
 - outside services and databases that no package of the catalog names
+- pages that show a content folder through more than 6 steps, or with no line of the map
 - routes that a gem adds with a method
   - [`config/routes.rb:2`](../../config/routes.rb#L2)
 - routes whose controller is not on the map
@@ -30,6 +32,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - routes whose path is not a fixed text
   - [`config/routes.rb:32`](../../config/routes.rb#L32)
 - services that the code reaches by an address from configuration or a variable
+- static and content folders of Go and Rust code
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 

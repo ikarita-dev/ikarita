@@ -1,6 +1,6 @@
 //! The map data of one tree from the facts of the readers (07a): the
 //! check, the join of the hosted Apps (D423), the join (07e), the join of the jobs (21c), the address join
-//! (22a), the path join (22c), the catalog join (21a), the merge, the descriptions, the files and their hashes, what
+//! (22a), the path join (22c), the catalog join (21a), the folders that the code reads (28a), the merge, the descriptions, the files and their hashes, what
 //! the map did not look for, and the final sort.
 
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -14,6 +14,7 @@ use crate::content::{PartContent, contents};
 use crate::describe::description;
 use crate::error::CoreError;
 use crate::files::owned_files;
+use crate::folder_parts;
 use crate::hosted::join_hosted;
 use crate::join::joined_uses;
 use crate::merge::merge;
@@ -23,6 +24,7 @@ use crate::run::ReaderFacts;
 use crate::runs::runs_uses;
 use crate::served::served_uses;
 use crate::services::catalog_join;
+use crate::shown_at::add_shown_at;
 use crate::source::FileBytes;
 
 /// The map data of a tree, and the content of each part, which the core
@@ -56,6 +58,7 @@ pub fn build_map(
     // The Apps that only build the code of another App go into it (D423).
     join_hosted(&mut all);
     crate::local::join_local(&mut all);
+    folder_parts::join_static(&mut all);
     let (mut uses, mut joined) = joined_uses(&all, &tree.files);
     let (served, entries, servers) = served_uses(&all, &tree.files);
     uses.extend(served);
@@ -76,23 +79,33 @@ pub fn build_map(
     uses.extend(packages);
     uses.extend(addresses.own);
     uses.extend(addresses.web_uses);
-    let parts: Vec<&PartFact> = all
+    // The folders that the code reads (28a).
+    let reads = folder_parts::reads(&all, &tree.files);
+    uses.extend(reads.uses);
+    joined.extend(reads.entries);
+    let mut parts: Vec<&PartFact> = all
         .iter()
         .flat_map(|facts| &facts.facts.parts)
         .chain(&services)
         .chain(&addresses.web_parts)
+        .chain(&reads.parts)
         .collect();
-    let parents: HashMap<StableName, Option<StableName>> = parts
-        .iter()
-        .map(|part| (part.name.clone(), part.parent.clone()))
-        .collect();
-    let relations = merge(uses, &parents);
     let not_owned: HashSet<&str> = all
         .iter()
         .flat_map(|facts| &facts.facts.not_owned)
         .map(String::as_str)
         .collect();
-    let owned = owned_files(&tree.files, &parts, &not_owned);
+    let mut owned = owned_files(&tree.files, &parts, &not_owned);
+    // A folder with nothing in it is no part, with no line (28a).
+    let empty = folder_parts::empty(&parts, &owned);
+    parts.retain(|part| !empty.contains(&part.name));
+    uses.retain(|fact| !empty.contains(&fact.to));
+    owned.retain(|name, _| !empty.contains(name));
+    let parents: HashMap<StableName, Option<StableName>> = parts
+        .iter()
+        .map(|part| (part.name.clone(), part.parent.clone()))
+        .collect();
+    let relations = merge(uses, &parents);
     let contents = contents(&parts, &owned, files)?;
     let mut map = Map {
         format: FORMAT,
@@ -102,6 +115,7 @@ pub fn build_map(
         left_out: left_out(&parts),
         not_read: not_read(&tree.files),
     };
+    add_shown_at(&mut map);
     map.sort();
     map.check().map_err(|problem| CoreError::Internal {
         message: format!("the map data breaks a rule of the model: {problem}"),
@@ -110,9 +124,10 @@ pub fn build_map(
 }
 
 /// The `Part` of a `PartFact`: its fields, without `ownFiles`, `folder`
-/// and `sharedNames`, with its description and its files.
+/// and `sharedNames`, with its description and its files. A folder part
+/// gets its facts from its files (28a).
 pub(crate) fn map_part(part: &PartFact, owned: &BTreeMap<StableName, Vec<String>>) -> Part {
-    Part {
+    let mut made = Part {
         name: part.name.clone(),
         kind: part.kind.clone(),
         role: part.role,
@@ -129,7 +144,9 @@ pub(crate) fn map_part(part: &PartFact, owned: &BTreeMap<StableName, Vec<String>
         code: part.code.clone(),
         span: part.span.clone(),
         files: owned.get(&part.name).cloned().unwrap_or_default(),
-    }
+    };
+    folder_parts::describe(&mut made, part);
+    made
 }
 
 #[cfg(test)]

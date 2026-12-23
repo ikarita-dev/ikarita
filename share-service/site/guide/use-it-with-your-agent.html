@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <title>Use it with your agent: the guide of {{NAME}}</title>
-<meta name="description" content="Give a coding agent the {{NAME}} map: the first map installs the skill, then ask what a change can break before the agent writes code.">
+<meta name="description" content="Let a coding agent install {{NAME}} and open the map for you, then ask it what a change can break before it writes code.">
 {{HEAD}}
 </head>
 <body>
@@ -12,10 +12,17 @@
 {{GUIDE_MENU}}
 <main id="main" class="g-text">
 <h1>Use it with your agent</h1>
-<p class="g-lede">The map is text in the repository, so a coding agent can read it before it changes the code.</p>
+<p class="g-lede">A coding agent can install {{NAME}} and open the map for you. The map is also text in the repository, so the agent can read it before it changes the code.</p>
+<section aria-labelledby="prompt">
+<h2 id="prompt"><a href="#prompt">Prompt for your agent</a></h2>
+<p>Copy this prompt into your coding agent, for example Claude Code or Codex. The agent reads the <a href="/llms.txt">page for agents</a>, installs {{NAME}} when it is missing, and gives you a link to the map of each repository that you name.</p>
+{{PROMPT}}
+<p>When you are at the same computer, the agent runs <code>{{NAME}} open</code>, and the map opens in your browser. For a link that you can copy, or when the agent runs in the cloud, it also runs <code>{{NAME}} share <span class="nw">--days 7</span> <span class="nw">--json</span></code>: the link stops after 7 days. Each person with the complete link can open the map, so the agent gives the link only to you.</p>
+<p>The agent does not run <code>{{NAME}} map</code>: <code>open</code> and <code>share</code> need no map, and they write no file in your repositories. Run <code>{{NAME}} map</code> yourself when you want the map in the repository, kept current at each commit.</p>
+</section>
 <section aria-labelledby="skill">
 <h2 id="skill"><a href="#skill">Install the skill</a></h2>
-<p>The skill tells an agent how to read the map, how to keep it, and how to write a missing description in each language that {{NAME}} reads. The first <code>{{NAME}} map</code> in a repository installs it for you, as it installs the git hooks:</p>
+<p>The skill tells an agent how to show you the map, how to read it, how to keep it, and how to write a missing description in each language that {{NAME}} reads. The <a href="/guide/#install">install script</a> installs it. The first <code>{{NAME}} map</code> in a repository also installs it for you, as it installs the git hooks:</p>
 <div class="command"><code>{{NAME}} map</code><button type="button" class="copy" data-copy="{{NAME}} map" hidden>Copy</button></div>
 <p>It writes <code>~/.claude/skills/{{NAME}}/SKILL.md</code> when you have <code>~/.claude</code>, and <code>~/.agents/skills/{{NAME}}/SKILL.md</code> when you have <code>~/.agents</code>, which other agent tools read. It never writes over a skill that {{NAME}} did not write, and it prints where it wrote. After an update of {{NAME}}, the next <code>{{NAME}} map</code> updates the skill. It does nothing in CI, with <code>{{NAME}} map --no-skill</code>, or when <code>{{NAME_UPPER}}_NO_SKILL=1</code> is set.</p>
 <p>To install it again, or in the folder of another agent tool, run <code>{{NAME}} skill</code> or <code>{{NAME}} skill --dir &lt;folder&gt;</code>.</p>

@@ -216,6 +216,11 @@
         "part": "js-folder:nuxt/src",
         "boxes": [],
         "lines": []
+      },
+      {
+        "part": "static-folder:nuxt/public",
+        "boxes": [],
+        "lines": []
       }
     ]
   },
@@ -244,6 +249,11 @@
       },
       {
         "part": "js-folder:react-router/src",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "static-folder:react-router/public",
         "boxes": [],
         "lines": []
       }
@@ -321,6 +331,11 @@
         "part": "js-folder:vite/src",
         "boxes": [],
         "lines": []
+      },
+      {
+        "part": "static-folder:vite/public",
+        "boxes": [],
+        "lines": []
       }
     ]
   },
@@ -334,6 +349,11 @@
       },
       {
         "part": "js-folder:vue-cli/src",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "static-folder:vue-cli/public",
         "boxes": [],
         "lines": []
       }

@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-share-service::site"
-description: "The pages and the files of the site (D180, 14e \"The pages of the service\"): `/`, `/privacy`, the guide at `/guide/` and `/guide/<page>`, the live map at `/example`, `/robots.txt`, and the files at `/site/<path>`."
+description: "The pages and the files of the site (D180, 14e \"The pages of the service\"): `/`, `/privacy`, the guide at `/guide/` and `/guide/<page>`, the live map at `/example`, `/robots.txt`, the install script at `/install.sh`, the page for agents at `/llms.txt`, and the files at `/site/<path>`."
 x-ikarita-format: "1"
 ---
 
@@ -16,8 +16,9 @@ x-ikarita-format: "1"
 
 > The pages and the files of the site (D180, 14e "The pages of the
 > service"): `/`, `/privacy`, the guide at `/guide/` and
-> `/guide/<page>`, the live map at `/example`, `/robots.txt`, and the
-> files at `/site/<path>`. A page of the site is a file of
+> `/guide/<page>`, the live map at `/example`, `/robots.txt`, the
+> install script at `/install.sh`, the page for agents at `/llms.txt`,
+> and the files at `/site/<path>`. A page of the site is a file of
 > `assets/site/`; its route is its only address.
 
 ## Entry points and pages
@@ -26,9 +27,9 @@ None.
 
 ## Uses
 
-- [module `ikarita-share-service::answer`](answer.md) · approximate · `use` line, path in the code · [`share-service/src/site.rs:7`](../../../../share-service/src/site.rs#L7)
-- [module `ikarita-share-service::pages`](pages.md) · approximate · `use` line · [`share-service/src/site.rs:8`](../../../../share-service/src/site.rs#L8)
-- [module `ikarita-share-service::platform`](platform.md) · approximate · `use` line · [`share-service/src/site.rs:9`](../../../../share-service/src/site.rs#L9)
+- [module `ikarita-share-service::answer`](answer.md) · approximate · `use` line, path in the code · [`share-service/src/site.rs:8`](../../../../share-service/src/site.rs#L8)
+- [module `ikarita-share-service::pages`](pages.md) · approximate · `use` line · [`share-service/src/site.rs:9`](../../../../share-service/src/site.rs#L9)
+- [module `ikarita-share-service::platform`](platform.md) · approximate · `use` line · [`share-service/src/site.rs:10`](../../../../share-service/src/site.rs#L10)
 
 Indirect: 4 more parts, through the parts above.
 

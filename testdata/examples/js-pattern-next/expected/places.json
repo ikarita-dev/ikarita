@@ -103,13 +103,13 @@
     },
     {
       "open": "js-app:.",
-      "width": 409,
+      "width": 582,
       "height": 586,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 242,
-        "width": 348.4,
+        "width": 522,
         "height": 342,
         "heightNow": 342
       },
@@ -118,13 +118,13 @@
         "y": 256,
         "width": 214.4,
         "height": 28,
-        "text": "Next.js app shop · 2 inside"
+        "text": "Next.js app shop · 3 inside"
       },
       "path": [
         {
           "name": null,
           "text": "js-pattern-next",
-          "x": 80.1,
+          "x": 166.9,
           "y": 30,
           "width": 141,
           "height": 34
@@ -132,13 +132,13 @@
         {
           "name": "js-app:.",
           "text": "shop",
-          "x": 255.1,
+          "x": 341.9,
           "y": 30,
           "width": 73.2,
           "height": 34
         }
       ],
-      "contains": "M291.7 64C291.7 87 319.1 87 319.1 110L319.1 180C319.1 207 151.2 207 151.2 234L151.2 250L151.2 256",
+      "contains": "M378.5 64C378.5 87 176.1 87 176.1 110L176.1 180C176.1 207 151.2 207 151.2 234L151.2 250L151.2 256",
       "boxes": [
         {
           "part": "vercel-cron:/api/orders",
@@ -146,7 +146,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 106.3,
+          "x": 193.1,
           "y": 118,
           "width": 195.8,
           "height": 54
@@ -157,7 +157,18 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 102.2,
+          "x": 70,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "static-folder:public",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
           "y": 310,
           "width": 204,
           "height": 96
@@ -168,7 +179,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 102.2,
+          "x": 189,
           "y": 460,
           "width": 204,
           "height": 96
@@ -179,9 +190,9 @@
           "from": "js-folder:app",
           "to": "js-folder:components",
           "removed": false,
-          "path": "M165.4 406L165.4 453",
+          "path": "M133.2 406C133.2 429.5 252.2 429.5 252.2 453",
           "arrow": {
-            "x": 165.4,
+            "x": 252.2,
             "y": 460,
             "direction": "down"
           }
@@ -190,9 +201,9 @@
           "from": "js-folder:components",
           "to": "js-folder:app",
           "removed": false,
-          "path": "M243 413L243 460",
+          "path": "M210.8 413C210.8 436.5 329.8 436.5 329.8 460",
           "arrow": {
-            "x": 243,
+            "x": 210.8,
             "y": 406,
             "direction": "up"
           }
@@ -201,9 +212,9 @@
           "from": "vercel-cron:/api/orders",
           "to": "js-folder:app",
           "removed": false,
-          "path": "M204.2 172C204.2 203 275.4 203 275.4 234L275.4 250L275.4 248L275.4 292C275.4 297.5 204.2 297.5 204.2 303",
+          "path": "M291 172C291 203 275.4 203 275.4 234L275.4 250L275.4 248L275.4 292C275.4 297.5 172 297.5 172 303",
           "arrow": {
-            "x": 204.2,
+            "x": 172,
             "y": 310,
             "direction": "down"
           }

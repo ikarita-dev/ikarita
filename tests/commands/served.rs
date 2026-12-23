@@ -82,7 +82,7 @@ fn open_in_a_terminal_serves_the_page_and_saves_the_template() {
         &page[..200.min(page.len())]
     );
     assert!(page.contains("connect-src 'self'"));
-    assert!(page.contains("\"snapshot\":7"));
+    assert!(page.contains("\"snapshot\":8"));
     assert!(page.contains("\"served\":true"));
     assert!(
         page.contains(

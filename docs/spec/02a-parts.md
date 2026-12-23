@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the parts"
 description: "Specifies the tree of parts, the roles, the kinds, the labels, the outputs, the tags, the link to the code, the span of a module written inside a file, the facts of a data store, and the rules of sameness."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T13:22:46+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T17:31:23+09:00" }
 ---
 
 This file is the first of five files on the model of ikarita v0. It
@@ -96,6 +96,8 @@ map data too, and it is on the box and on the card (D32).
 | `kv` | `data` | `plain` | KV namespace | Wrangler |
 | `queue` | `data` | `plain` | queue | Wrangler |
 | `durable-object` | `data` | `plain` | Durable Object | Wrangler |
+| `content-folder` | `data` | `plain` | content folder | the core, from the paths that the code reads ([28a](/spec/28a-content-and-static-folders.md)) |
+| `static-folder` | `inside` | `plain` | static folder | the reader of its website ([28a](/spec/28a-content-and-static-folders.md)) |
 
 - **The form.** `form` is `plain` or `cut`. `cut` is the second form of the
   shape of an app and of a part inside an app, with cut corners. It keeps
@@ -224,7 +226,8 @@ Fact { name, value }
 
 Only a part that is not code has facts. A code part has an empty list, with
 one exception: the Ruby reader gives a code file the fact `base-class` and a
-Rails app the fact `module` (D424, D426). The facts of a data store
+Rails app the fact `module` (D424, D426), and a static folder has the facts
+of its files ([28a](/spec/28a-content-and-static-folders.md), D503). The facts of a data store
 describe it (D52). They have these names, in this order. Each value is a string.
 [The Wrangler reader: data stores](/spec/06b-wrangler-stores.md) says when
 each fact is present and how each value is read.
@@ -240,6 +243,7 @@ each fact is present and how each value is read.
 | `consumer` | consumer | the Worker that takes the messages of a queue |
 | `worker` | Worker | the name of a Worker whose Wrangler file declares the data store |
 | `wrangler-file` | Wrangler file | the path of a Wrangler file that declares the data store |
+| `files`, `folders`, `shown-at`, `served-at` | files, folders, shown at (approximate), served at | the facts of a content folder and of a static folder ([28a](/spec/28a-content-and-static-folders.md)). A part with `files` has facts in place of a description (D503). They are the last names of the list. |
 
 Order: by name in the order of the table, then by value in byte order. Two
 equal facts are one fact.

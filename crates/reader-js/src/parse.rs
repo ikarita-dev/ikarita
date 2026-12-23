@@ -71,6 +71,10 @@ pub(crate) struct JsFile {
     /// The line of the tag of the first script block of a component file
     /// in a language that the map cannot read (D378).
     pub unread: Option<u32>,
+    /// The paths that its calls read (28a), in the order of the file.
+    pub reads: Vec<crate::read_calls::FoundRead>,
+    /// The first line of a read whose path is not a fixed text.
+    pub read_dynamic: Option<u32>,
 }
 
 /// The line (from 1) of a node.
@@ -101,6 +105,7 @@ pub(super) fn facts_of(tree: &Tree, source: &str) -> JsFile {
     } else {
         let mut collector = Collector::new(root);
         walk(tree, source, &mut file, &mut collector);
+        crate::read_calls::reads(&top, source, &collector, &mut file);
         collector.finish(source, &mut file);
         file.handlers = handlers(&top, source);
         (file.named, file.default_export) = crate::named::named(&top, source);
@@ -140,7 +145,7 @@ fn add(file: &mut JsFile, name: Option<String>, line: u32) {
 }
 
 /// The module name of an `import` or `export … from` statement.
-fn source_of(node: Node<'_>) -> Option<Node<'_>> {
+pub(crate) fn source_of(node: Node<'_>) -> Option<Node<'_>> {
     node.child_by_field_name("source").or_else(|| {
         let mut cursor = node.walk();
         node.named_children(&mut cursor)
@@ -210,7 +215,7 @@ fn call(node: Node<'_>, source: &str, file: &mut JsFile) {
 }
 
 /// True for `import.meta.<property>`.
-fn is_meta(node: Node<'_>, source: &str, property: &str) -> bool {
+pub(crate) fn is_meta(node: Node<'_>, source: &str, property: &str) -> bool {
     node.child_by_field_name("object")
         .is_some_and(|object| object.kind() == "meta_property")
         && node

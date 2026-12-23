@@ -31,7 +31,7 @@ the same texts.
 
 ```json
 {
-  "format": 5,
+  "format": 6,
   "parts": [
     {
       "name": "crate:shop-core",

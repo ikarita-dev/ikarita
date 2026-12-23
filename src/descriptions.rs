@@ -152,11 +152,11 @@ impl<'g> Change<'g> {
 }
 
 /// True when a part can carry a description in the code: a code part
-/// that is not a folder (D342). The other parts (outside services,
+/// that is not a folder (D342, D503). The other parts (outside services,
 /// databases, jobs, web addresses) are described by their facts.
 #[must_use]
 pub fn can_have_description(part: &Part) -> bool {
-    part.role.is_code() && part.kind.as_str() != JS_FOLDER.value
+    part.needs_description() && part.kind.as_str() != JS_FOLDER.value
 }
 
 /// The parts of the map that the change touches and that have no

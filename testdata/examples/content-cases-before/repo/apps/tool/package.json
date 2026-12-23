@@ -1,0 +1,5 @@
+{
+  "name": "tool",
+  "description": "Prints the words.",
+  "bin": "cli.ts"
+}

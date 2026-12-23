@@ -94,7 +94,10 @@ function snapshotSevenBinary() {
 // from this one only in `made`, and it opens with the view of
 // 0.1.0-alpha.14. A share of 0.1.0-alpha.15 holds the same snapshot too
 // (its live map differs from this one only in `made`), and it opens with
-// the view of 0.1.0-alpha.15.
+// the view of 0.1.0-alpha.15. The same is true for a share of
+// 0.1.0-alpha.16 or 0.1.0-alpha.17. 0.1.0-alpha.18 writes a snapshot 8
+// with map data of format 6 (D543), so its view refuses this snapshot, and
+// the view of 0.1.0-alpha.17 opens it.
 function snapshotSevenFormatFive() {
   return keptSnapshot('snapshot-7-format-5.json');
 }
@@ -109,9 +112,9 @@ function keptSnapshot(file) {
 // 0.1.0-alpha.6, a snapshot 5 in 0.1.0-alpha.7, a snapshot 6 in
 // 0.1.0-alpha.8 and 0.1.0-alpha.9, a snapshot 7 in 0.1.0-alpha.10, and a
 // snapshot 7 with a binary part in 0.1.0-alpha.11 and 0.1.0-alpha.12, and a
-// snapshot 7 with map data of format 5 in 0.1.0-alpha.13, 0.1.0-alpha.14
-// and 0.1.0-alpha.15. A release that adds a view to share-service/assets/v/ adds the form of its
-// shares here.
+// snapshot 7 with map data of format 5 in 0.1.0-alpha.13, 0.1.0-alpha.14,
+// 0.1.0-alpha.15, 0.1.0-alpha.16 and 0.1.0-alpha.17. A release that adds a
+// view to share-service/assets/v/ adds the form of its shares here.
 const OLDER_FORMS = {
   '0.1.0-alpha.2': 'older',
   '0.1.0-alpha.3': 'older',
@@ -127,6 +130,8 @@ const OLDER_FORMS = {
   '0.1.0-alpha.13': 'older-seven-five',
   '0.1.0-alpha.14': 'older-seven-five',
   '0.1.0-alpha.15': 'older-seven-five',
+  '0.1.0-alpha.16': 'older-seven-five',
+  '0.1.0-alpha.17': 'older-seven-five',
 };
 
 function olderForm(version) {

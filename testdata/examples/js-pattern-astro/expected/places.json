@@ -47,13 +47,13 @@
     },
     {
       "open": "js-app:.",
-      "width": 423,
+      "width": 582,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 362.8,
+        "width": 522,
         "height": 192,
         "heightNow": 192
       },
@@ -62,13 +62,13 @@
         "y": 148,
         "width": 228.8,
         "height": 28,
-        "text": "Astro website blog · 1 inside"
+        "text": "Astro website blog · 2 inside"
       },
       "path": [
         {
           "name": null,
           "text": "js-pattern-astro",
-          "x": 83.4,
+          "x": 163,
           "y": 30,
           "width": 148.8,
           "height": 34
@@ -76,13 +76,13 @@
         {
           "name": "js-app:.",
           "text": "blog",
-          "x": 266.2,
+          "x": 345.8,
           "y": 30,
           "width": 73.2,
           "height": 34
         }
       ],
-      "contains": "M302.8 64C302.8 95 158.4 95 158.4 126L158.4 142L158.4 148",
+      "contains": "M382.4 64C382.4 95 158.4 95 158.4 126L158.4 142L158.4 148",
       "boxes": [
         {
           "part": "js-folder:src",
@@ -90,7 +90,18 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 109.4,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "static-folder:public",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
           "y": 202,
           "width": 204,
           "height": 96

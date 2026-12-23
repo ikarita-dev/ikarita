@@ -25,6 +25,9 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/files.rs:7`](../../../../crates/core/src/files.rs#L7)
+- [module `ikarita-core::folder_parts`](folder_parts.md) · approximate · `use` line · [`crates/core/src/files.rs:9`](../../../../crates/core/src/files.rs#L9)
+
+Indirect: 8 more parts, through the parts above.
 
 ## Used by
 
@@ -39,8 +42,10 @@ flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_core__build["module build"]
   crate__ikarita_core__files["module files"]:::this
+  crate__ikarita_core__folder_Uparts["module folder_parts"]
   crate__ikarita_core__build -.-> crate__ikarita_core__files
   crate__ikarita_core__files -.-> crate__ikarita_model
+  crate__ikarita_core__files -.-> crate__ikarita_core__folder_Uparts
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

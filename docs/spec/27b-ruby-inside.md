@@ -4,7 +4,7 @@ title: "ikarita spec 27b — the Ruby reader: the parts inside an App and their 
 description: "How the Ruby reader makes the folder and file parts of a gem, a Rails app, a Rails engine, a Rack app and a Ruby program, what it keeps (the autoload folders of Rails, lib, the executables) and what it leaves out (tests, migrations, configuration, scripts, generator templates, Homebrew formulas), where a description comes from (the # comment directly above the class or module that the file is named after; the summary of a gemspec), and the Ruby rule of the description templates, the hook, CI, AGENTS.md and the skill. The second of five files on the Ruby reader."
 tags: [ikarita, spec, ruby, issue-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T13:56:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T17:31:23+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-19T12:58:00+09:00" }
 ---
 
@@ -105,7 +105,7 @@ At any depth below the App folder, compared in lowercase:
 | scripts | `db/migrate`, `db/seeds`, and `db/` of a Rails app; `bin`, `script`, `scripts`, directly in the App folder, except the executables of a gem; `lib/generators` |
 | generated | `templates` and `template` below `lib/generators` or `lib/rails` |
 | configuration | `config/` of a Rails app, a Rails engine and a Rack app |
-| built | `tmp`, `log`, `public`, `coverage`, `pkg` directly in the App folder |
+| built | `tmp`, `log`, `public`, `coverage`, `pkg` directly in the App folder; `public` of a Rails app is its static folder, not a built folder (28a, D504) |
 | packaging (new) | `Formula`, `HomebrewFormula`, `Casks`, at any depth (D406) |
 
 ## By the name or the text of a file

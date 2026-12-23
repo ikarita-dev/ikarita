@@ -2,7 +2,7 @@
 //! App, its folders and its code files; and the jobs of the declared
 //! schedules (27e, D418).
 
-use ikarita_model::{PartKind, Role};
+use ikarita_model::{PartKind, Role, STATIC_FOLDER};
 
 /// An App: a gem, a Rails app, a Rack app or a Ruby program (27a). Its
 /// reader gives each App a more exact word ("The word").
@@ -19,7 +19,8 @@ pub const SIDEKIQ_CRON: PartKind = PartKind::new("sidekiq-cron", Role::Job, "Sid
 /// An `every` block of `config/schedule.rb` of whenever (27e).
 pub const WHENEVER_JOB: PartKind = PartKind::new("whenever-job", Role::Job, "whenever job");
 
-/// Each kind of the reader.
+/// Each kind of the reader; the static folder is a kind of the model, which
+/// each reader of a website shares (28a).
 pub(crate) const KINDS: &[PartKind] = &[
     RUBY_APP,
     RUBY_FOLDER,
@@ -27,4 +28,5 @@ pub(crate) const KINDS: &[PartKind] = &[
     RECURRING_TASK,
     SIDEKIQ_CRON,
     WHENEVER_JOB,
+    STATIC_FOLDER,
 ];

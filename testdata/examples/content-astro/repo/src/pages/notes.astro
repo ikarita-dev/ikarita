@@ -1,0 +1,5 @@
+---
+// All notes on one page.
+const notes = import.meta.glob("/src/notes/*.md");
+---
+<p>{Object.keys(notes).length}</p>

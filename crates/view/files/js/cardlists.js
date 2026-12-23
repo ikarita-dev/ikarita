@@ -8,14 +8,14 @@ function section(cls, title, count, content) {
 
 // The lines of now of the level of the parent, and the parts at depth 2
 // or more of the impact walk (07b).
-function neighboursOf(part, levels, relations) {
+function neighboursOf(part, { levels, relations, parts }) {
   const level = levels.get(part.parent === null ? '' : part.parent);
   const lines = [];
   (level ? level.places.lines : []).forEach((place, at) => {
     if (!place.removed) lines.push({ from: place.from, to: place.to, line: level.data.lines[at] });
   });
   const items = (mine, other) => lines.filter((item) => item[mine] === part.name)
-    .map((item) => ({ part: item[other], line: item.line, direct: directOf(item.line, relations) }))
+    .map((item) => ({ part: item[other], line: item.line, direct: directOf(item.line, relations), reads: folderReads(item.from, item.to, parts, relations) }))
     .sort((a, b) => codeOrder(a.part, b.part));
   const indirect = (forward) => [...walkFrom([part.name], lines, forward).values()].filter((depth) => depth > 1).length;
   return { uses: items('from', 'to'), usedBy: items('to', 'from'), indirectUses: indirect(true), indirectUsedBy: indirect(false) };
@@ -28,14 +28,14 @@ function partLink(part, cls, go) {
 // A sample of the line, the other part, how the relation was found (D48),
 // and its places (D28).
 function neighbourSection(cls, title, items, indirect, world) {
-  const rows = items.map(({ part, line, direct }) => {
+  const rows = items.map(({ part, line, direct, reads }) => {
     const how = line.exact ? 'exact' : 'approximate';
     return element('li', 'neighbour', [
       element('div', 'neighbour-head', [
         element('span', line.exact ? 'line-sample' : 'line-sample approximate', null, { title: how }),
         partLink(world.parts.get(part), 'neighbour-part', world.go),
       ]),
-      element('div', 'how', withCode(`${how}: ${foundWords(line, direct)}`)),
+      element('div', 'how', withCode(`${how}: ${foundWords(line, direct, reads)}`)),
       element('div', 'places', (direct ? direct.found : []).map((found) => placeNode(world.links, found.place, false))),
     ]);
   });

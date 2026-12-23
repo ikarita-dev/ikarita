@@ -1,0 +1,7 @@
+{
+  "name": "pages",
+  "description": "The website pages.",
+  "dependencies": {
+    "next": "^16.0.0"
+  }
+}

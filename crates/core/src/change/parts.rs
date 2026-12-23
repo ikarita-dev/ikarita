@@ -2,7 +2,7 @@
 //! an entry point and of a page", "Description not updated"; D34, D44,
 //! D53, D139).
 
-use std::collections::{BTreeMap, HashMap, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 use ikarita_model::{Description, Part, StableName};
 
@@ -44,6 +44,12 @@ pub(crate) fn part_changes(now: &CoreMap, before: &CoreMap) -> (Vec<PartChange>,
         item.pages = item_changes(&old.pages, &part.pages, |page| {
             (page.label.clone(), page.pattern.clone())
         });
+        if part.is_folder_part() {
+            item.files = changed_files(
+                before_contents.get(&part.name).copied(),
+                now_contents.get(&part.name).copied(),
+            );
+        }
         changes.insert(&part.name, item);
     }
     let mut removed_parts = Vec::new();
@@ -101,6 +107,7 @@ impl PartChange {
             description_not_updated: false,
             entry_points: Vec::new(),
             pages: Vec::new(),
+            files: Vec::new(),
         }
     }
 }
@@ -110,6 +117,24 @@ fn contents(list: &[PartContent]) -> HashMap<&StableName, &PartContent> {
     list.iter()
         .map(|content| (&content.part, content))
         .collect()
+}
+
+/// The paths of the files that only one of the two contents has, or that
+/// have another hash, in byte order.
+fn changed_files(old: Option<&PartContent>, new: Option<&PartContent>) -> Vec<String> {
+    let files = |content: Option<&PartContent>| -> BTreeSet<(String, String)> {
+        content
+            .iter()
+            .flat_map(|content| &content.files)
+            .map(|file| (file.path.clone(), file.sha256.clone()))
+            .collect()
+    };
+    let (old, new) = (files(old), files(new));
+    let paths: BTreeSet<&String> = old
+        .symmetric_difference(&new)
+        .map(|(path, _)| path)
+        .collect();
+    paths.into_iter().cloned().collect()
 }
 
 /// The texts of a description that 07c compares.

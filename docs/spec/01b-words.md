@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the words"
 description: "Gives each word that the spec uses for the things on the map and for the things that a developer installs, with its exact meaning, the words to avoid, and the other words that one spec file defines."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T19:15:49+09:00" }
 ---
 
 This file gives the words of the spec. Each spec file uses these words
@@ -37,7 +37,7 @@ a "Mermaid node", a CSS property, a field name of the map data.
 | Exact relation | A relation that comes from a fact with no doubt, such as a Cargo dependency or a Go import. The view draws it as a solid line. | confirmed, verified, hard |
 | Approximate relation | A relation found by a parse of the text of the code, without a type-check. The view draws it as a dashed line. | inferred, guessed, soft, heuristic |
 | Direct, indirect | A uses B directly when the code of A names B. A uses C indirectly when A uses a part that uses C, through one step or more. | transitive, upstream, downstream |
-| May be affected | The mark in the change view on a part that directly uses a changed part, and on a data store that a changed part uses. | impacted, broken, at risk |
+| May be affected | The mark in the change view on a part that directly uses a changed part, and on a data store that a changed part uses; not on a folder of files that a changed part only reads (D546). | impacted, broken, at risk |
 | Neighbour | A part that a given part uses, or a part that uses it. | dependency (one direction only), related part |
 | Group | A set of parts with a name that is not in the code. A person or a language model chooses the name. Groups are not in v0. A part that contains parts is not a group. | area, cluster, layer, domain |
 | Description | The text that says what a part does. In v0 it is the doc comment of the part in the code. For a Go module it is the doc comment of the package in its root folder. | summary, explanation, docstring, documentation |

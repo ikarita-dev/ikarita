@@ -1,0 +1,6 @@
+---
+// One article of the blog.
+import { getCollection } from "astro:content";
+const articles = await getCollection("blog");
+---
+<p>{articles.length}</p>
