@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T02:34:37+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T08:42:37+09:00" }
 ---
 
 ## Destination
@@ -122,6 +122,9 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
   reader (issue #9, `31a` to `31d`, D552 to D575 and D597 to D608), with
   map data format 8 and snapshot 10: it is built, and its release is
   prepared, with the new crate `ikarita-reader-php`.
+  `0.1.0-alpha.21` is release B of the PHP reader (`31e`, D576 to D579 and
+  D650 to D655), with the same map data format 8 and snapshot 10: it is
+  built, and its release is prepared, with no new crate.
 
 ## Decisions so far
 
