@@ -196,10 +196,11 @@ test('the HTML of a snapshot is drawn as text', async ({ page }) => {
 // folder. A share of 0.1.0-alpha.8 or 0.1.0-alpha.9 holds a snapshot 6,
 // and a share of 0.1.0-alpha.10, 0.1.0-alpha.11 or 0.1.0-alpha.12 a
 // snapshot 7 with map data of format 4 (D360, D368); a share of
-// 0.1.0-alpha.13, 0.1.0-alpha.14 or 0.1.0-alpha.15 holds a snapshot 7
-// with map data of format 5 (D412), as this version writes. Each share still opens with the view of its own version:
-// the legend of 0.1.0-alpha.8 and older has no line `Version:`, and from
-// 0.1.0-alpha.9 the line names the version of the share (D345).
+// 0.1.0-alpha.13, 0.1.0-alpha.14, 0.1.0-alpha.15 or 0.1.0-alpha.16 holds
+// a snapshot 7 with map data of format 5 (D412), as this version writes.
+// Each share still opens with the view of its own version: the legend of
+// 0.1.0-alpha.8 and older has no line `Version:`, and from 0.1.0-alpha.9
+// the line names the version of the share (D345).
 for (const version of olderVersions()) {
   test(`a share of ${version} opens with the view of its version`, async ({ page }) => {
     const problems = await watch(page);

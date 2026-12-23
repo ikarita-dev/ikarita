@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-21T02:10:07+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T17:17:46+09:00" }
 ---
 
 ## Destination
@@ -108,7 +108,11 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
   D418 to D421 and D470 to D482): it is released, with no new crate.
   `0.1.0-alpha.16` is the note of an older committed map in `open`
   (D497) and the grid of dots of the map and the new look of the site
-  (D499): it is released, with no new crate.
+  (D499): it is released, with no new crate. `0.1.0-alpha.17` is the
+  smooth start (`30a`, D530 to D540): the install script, cargo binstall,
+  `llms.txt`, the prompt for an agent and the section of the skill that
+  shows the map; it is built, and its release is prepared, with no new
+  crate.
 
 ## Decisions so far
 

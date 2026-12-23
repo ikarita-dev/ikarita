@@ -14,29 +14,38 @@ always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.16`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.17`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.15`:
+New since `0.1.0-alpha.16`, from nothing to a map with no Rust toolchain:
 
-- **`ikarita open` says when the committed map is old.** When an older
-  ikarita made the map files in `docs/ikarita/`, `open` prints the note
-  `map-older`, the same note as `ikarita check`. The legend of the page
-  has one more line that names the version of the map files, and the
-  button `Legend` has a small dot. `open` does not write the map: run
-  `ikarita map` or commit to update it. A shared page never shows the
-  line or the dot.
-- **A grid of dots on the map.** Each page of a map (the page of `open`,
-  a page of `open --out`, a shared page and the live map of the site)
-  has a grid of dots behind the picture. The dots move with the picture,
-  so you see where you are when you move or zoom. The frame of a group
-  is a soft panel with round corners, and the dots show through it.
-- **A new look for the site.** `https://ikarita.dev` has a white ground
-  and a flat look. The terminal windows stay dark. The live map of the
-  home page keeps its dark ground.
+- **An install script.** `curl -fsSL https://ikarita.dev/install.sh | sh`
+  downloads the binary of the release for your system, checks its
+  SHA-256, and puts it in `~/.local/bin`. A wrong checksum stops it, and
+  it installs nothing. Then it installs the skill for your coding agents.
+  It needs no `sudo`, and it changes no shell profile.
+- **`cargo binstall`.** With cargo-binstall, cargo downloads the same
+  binary, with no build. On Linux it is the static binary, also on a
+  system with glibc.
+- **A page for agents.** `https://ikarita.dev/llms.txt` tells a coding
+  agent in plain text what ikarita is, how to install it, and which
+  command to run.
+- **A prompt for your agent.** The home page and the guide page
+  [Use it with your agent](https://ikarita.dev/guide/use-it-with-your-agent)
+  have a text to copy. With it, your agent installs ikarita, opens the
+  map of each repository that you name, and gives you a link.
+- **The skill can show you the map.** Its new section "Show the map to
+  the person" tells an agent to run `ikarita open`, or
+  `ikarita share --days 7 --json` when you want a link. An agent does not
+  run `ikarita map` only to show the map, because `map` changes the
+  repository.
+
+The script and `cargo binstall` install a binary on macOS and Linux, on
+arm64 and x86-64. Windows is not supported yet, and there is no Homebrew
+formula yet.
 
 The map data keeps format 5. The first `ikarita map` after the update
 changes only the version: in the committed map, in the block of
@@ -85,14 +94,14 @@ With Rust and [cargo-binstall](https://github.com/cargo-bins/cargo-binstall),
 cargo downloads the same binary, with no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.16
+cargo binstall ikarita@0.1.0-alpha.17
 ```
 
 Or build it from source. `cargo install` needs Rust 1.89 or later and a C
 compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.16
+cargo install ikarita --locked --version 0.1.0-alpha.17
 ```
 
 Each version is a pre-release for now, so both cargo commands name it.
@@ -466,7 +475,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.16+source`). The first release
+with `+source` (for example `0.1.0-alpha.17+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that
