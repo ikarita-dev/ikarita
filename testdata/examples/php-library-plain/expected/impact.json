@@ -1,0 +1,672 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "php-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-app:.",
+    "selected": [
+      {
+        "part": "php-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:bin",
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:bin",
+            "to": "php-folder:src",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [
+          {
+            "part": "php-folder:bin",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:bin",
+            "to": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:bin",
+    "selected": [
+      {
+        "part": "php-file:bin/invoices",
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:bin/invoices",
+            "to": "php-folder:src",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:bin",
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:bin/invoices",
+            "to": "php-folder:src",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [
+          {
+            "part": "php-file:bin/invoices",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:bin/invoices",
+            "to": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src",
+    "selected": [
+      {
+        "part": "php-file:src/Invoice.php",
+        "boxes": [
+          {
+            "part": "php-file:src/Line.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Money.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Writer.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:bin",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:src/Writer",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Invoice.php",
+            "to": "php-file:src/Line.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Invoice.php",
+            "to": "php-file:src/Money.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Line.php",
+            "to": "php-file:src/Money.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Writer.php",
+            "to": "php-file:src/Invoice.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:bin",
+            "to": "php-file:src/Invoice.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:bin",
+            "to": "php-folder:src/Writer",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:src/Writer",
+            "to": "php-file:src/Invoice.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/Writer",
+            "to": "php-file:src/Writer.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Line.php",
+        "boxes": [
+          {
+            "part": "php-file:src/Invoice.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:src/Money.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Writer.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:bin",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:src/Writer",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Invoice.php",
+            "to": "php-file:src/Line.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Line.php",
+            "to": "php-file:src/Money.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Writer.php",
+            "to": "php-file:src/Invoice.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:bin",
+            "to": "php-file:src/Invoice.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:bin",
+            "to": "php-folder:src/Writer",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:src/Writer",
+            "to": "php-file:src/Invoice.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:src/Writer",
+            "to": "php-file:src/Writer.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Money.php",
+        "boxes": [
+          {
+            "part": "php-file:src/Invoice.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:src/Line.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:src/Writer.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:bin",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:src/Writer",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Invoice.php",
+            "to": "php-file:src/Line.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:src/Invoice.php",
+            "to": "php-file:src/Money.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Line.php",
+            "to": "php-file:src/Money.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Writer.php",
+            "to": "php-file:src/Invoice.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:bin",
+            "to": "php-file:src/Invoice.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:bin",
+            "to": "php-folder:src/Writer",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:src/Writer",
+            "to": "php-file:src/Invoice.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:src/Writer",
+            "to": "php-file:src/Writer.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Writer.php",
+        "boxes": [
+          {
+            "part": "php-file:src/Invoice.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Line.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:src/Money.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:bin",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:src/Writer",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Invoice.php",
+            "to": "php-file:src/Line.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Invoice.php",
+            "to": "php-file:src/Money.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Line.php",
+            "to": "php-file:src/Money.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Writer.php",
+            "to": "php-file:src/Invoice.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:bin",
+            "to": "php-folder:src/Writer",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:src/Writer",
+            "to": "php-file:src/Writer.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:bin",
+        "boxes": [
+          {
+            "part": "php-file:src/Invoice.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Line.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:src/Money.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:src/Writer.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:src/Writer",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Invoice.php",
+            "to": "php-file:src/Line.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Invoice.php",
+            "to": "php-file:src/Money.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Line.php",
+            "to": "php-file:src/Money.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Writer.php",
+            "to": "php-file:src/Invoice.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:bin",
+            "to": "php-file:src/Invoice.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:bin",
+            "to": "php-folder:src/Writer",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src/Writer",
+            "to": "php-file:src/Invoice.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:src/Writer",
+            "to": "php-file:src/Writer.php",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [
+          {
+            "part": "php-folder:bin",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:bin",
+            "to": "php-file:src/Invoice.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:bin",
+            "to": "php-folder:src/Writer",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src/Writer",
+        "boxes": [
+          {
+            "part": "php-file:src/Invoice.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Line.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:src/Money.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:src/Writer.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:bin",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Invoice.php",
+            "to": "php-file:src/Line.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Invoice.php",
+            "to": "php-file:src/Money.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Line.php",
+            "to": "php-file:src/Money.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Writer.php",
+            "to": "php-file:src/Invoice.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:bin",
+            "to": "php-folder:src/Writer",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/Writer",
+            "to": "php-file:src/Invoice.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src/Writer",
+            "to": "php-file:src/Writer.php",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src/Writer",
+    "selected": [
+      {
+        "part": "php-file:src/Invoice.php",
+        "boxes": [
+          {
+            "part": "php-file:src/Writer/TextWriter.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:bin",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Writer/TextWriter.php",
+            "to": "php-file:src/Invoice.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:bin",
+            "to": "php-file:src/Writer/TextWriter.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Writer.php",
+        "boxes": [
+          {
+            "part": "php-file:src/Writer/TextWriter.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:bin",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Writer/TextWriter.php",
+            "to": "php-file:src/Writer.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:bin",
+            "to": "php-file:src/Writer/TextWriter.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Writer/TextWriter.php",
+        "boxes": [
+          {
+            "part": "php-file:src/Invoice.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Writer.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:bin",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Writer/TextWriter.php",
+            "to": "php-file:src/Invoice.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Writer/TextWriter.php",
+            "to": "php-file:src/Writer.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:bin",
+            "to": "php-file:src/Writer/TextWriter.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:bin",
+        "boxes": [
+          {
+            "part": "php-file:src/Invoice.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:src/Writer.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:src/Writer/TextWriter.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Writer/TextWriter.php",
+            "to": "php-file:src/Invoice.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Writer/TextWriter.php",
+            "to": "php-file:src/Writer.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:bin",
+            "to": "php-file:src/Writer/TextWriter.php",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src/Writer",
+        "boxes": [
+          {
+            "part": "php-file:src/Invoice.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Writer.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:bin",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Writer/TextWriter.php",
+            "to": "php-file:src/Invoice.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Writer/TextWriter.php",
+            "to": "php-file:src/Writer.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:bin",
+            "to": "php-file:src/Writer/TextWriter.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

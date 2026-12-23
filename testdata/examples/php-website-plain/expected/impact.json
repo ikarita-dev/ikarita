@@ -1,0 +1,273 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "go-module:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "go-module:.",
+    "selected": [
+      {
+        "part": "go-module:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "php-app:.",
+    "selected": [
+      {
+        "part": "php-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:lib",
+        "boxes": [
+          {
+            "part": "static-folder:web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "static-folder:web",
+            "to": "php-folder:lib",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:tools",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "static-folder:web",
+        "boxes": [
+          {
+            "part": "php-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "static-folder:web",
+            "to": "php-folder:lib",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:lib",
+    "selected": [
+      {
+        "part": "php-file:lib/config.php",
+        "boxes": [
+          {
+            "part": "php-file:lib/db.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "static-folder:web",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:lib/db.php",
+            "to": "php-file:lib/config.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "static-folder:web",
+            "to": "php-file:lib/db.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:lib/db.php",
+        "boxes": [
+          {
+            "part": "php-file:lib/config.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "static-folder:web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:lib/db.php",
+            "to": "php-file:lib/config.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "static-folder:web",
+            "to": "php-file:lib/db.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:lib/format.php",
+        "boxes": [
+          {
+            "part": "static-folder:web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "static-folder:web",
+            "to": "php-file:lib/format.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:lib",
+        "boxes": [
+          {
+            "part": "static-folder:web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "static-folder:web",
+            "to": "php-file:lib/db.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "static-folder:web",
+            "to": "php-file:lib/format.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "static-folder:web",
+        "boxes": [
+          {
+            "part": "php-file:lib/config.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:lib/db.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:lib/format.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:lib/db.php",
+            "to": "php-file:lib/config.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "static-folder:web",
+            "to": "php-file:lib/db.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "static-folder:web",
+            "to": "php-file:lib/format.php",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:tools",
+    "selected": [
+      {
+        "part": "php-file:tools/check.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:tools",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "static-folder:web",
+    "selected": [
+      {
+        "part": "php-file:web/index.php",
+        "boxes": [
+          {
+            "part": "php-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:web/index.php",
+            "to": "php-folder:lib",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:lib",
+        "boxes": [
+          {
+            "part": "php-file:web/index.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:web/index.php",
+            "to": "php-folder:lib",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "static-folder:web",
+        "boxes": [
+          {
+            "part": "php-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:web/index.php",
+            "to": "php-folder:lib",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

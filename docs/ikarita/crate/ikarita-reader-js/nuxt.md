@@ -28,14 +28,14 @@ None.
 - [module `ikarita-reader-js::paths`](paths.md) · approximate · `use` line · [`crates/reader-js/src/nuxt.rs:6`](../../../../crates/reader-js/src/nuxt.rs#L6)
 - [module `ikarita-reader-js::scan`](scan.md) · approximate · `use` line · [`crates/reader-js/src/nuxt.rs:7`](../../../../crates/reader-js/src/nuxt.rs#L7)
 
-Indirect: 18 more parts, through the parts above.
+Indirect: 19 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-js::alias`](alias.md) · approximate · path in the code · [`crates/reader-js/src/alias.rs:51`](../../../../crates/reader-js/src/alias.rs#L51)
-- [module `ikarita-reader-js::parts`](parts.md) · approximate · path in the code · [`crates/reader-js/src/parts.rs:193`](../../../../crates/reader-js/src/parts.rs#L193)
+- [module `ikarita-reader-js::parts`](parts.md) · approximate · path in the code · [`crates/reader-js/src/parts.rs:190`](../../../../crates/reader-js/src/parts.rs#L190)
 
-Indirect: 18 more parts, through the parts above.
+Indirect: 19 more parts, through the parts above.
 
 ## Neighbours
 

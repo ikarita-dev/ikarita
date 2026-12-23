@@ -22,6 +22,7 @@ use harness::{Ran, TestRepo};
 mod speed {
     pub mod components;
     pub mod javascript;
+    pub mod php;
     pub mod ruby;
 }
 

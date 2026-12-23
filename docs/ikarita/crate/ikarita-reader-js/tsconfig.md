@@ -31,7 +31,7 @@ None.
 - [module `ikarita-reader-js::paths`](paths.md) · approximate · `use` line · [`crates/reader-js/src/tsconfig.rs:13`](../../../../crates/reader-js/src/tsconfig.rs#L13)
 - [module `ikarita-reader-js::scan`](scan.md) · approximate · `use` line · [`crates/reader-js/src/tsconfig.rs:14`](../../../../crates/reader-js/src/tsconfig.rs#L14)
 
-Indirect: 15 more parts, through the parts above.
+Indirect: 16 more parts, through the parts above.
 
 ## Used by
 
@@ -39,7 +39,7 @@ Indirect: 15 more parts, through the parts above.
 - [module `ikarita-reader-js::resolve`](resolve.md) · approximate · `use` line · [`crates/reader-js/src/resolve.rs:12`](../../../../crates/reader-js/src/resolve.rs#L12)
 - [module `ikarita-reader-js::run`](run.md) · approximate · `use` line · [`crates/reader-js/src/run.rs:17`](../../../../crates/reader-js/src/run.rs#L17)
 
-Indirect: 17 more parts, through the parts above.
+Indirect: 18 more parts, through the parts above.
 
 ## Neighbours
 

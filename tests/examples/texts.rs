@@ -13,6 +13,7 @@ pub fn all_texts() -> Vec<String> {
     texts.extend(ikarita_reader_wrangler::not_looked_for_texts());
     texts.extend(ikarita_reader_js::not_looked_for_texts());
     texts.extend(ikarita_reader_ruby::not_looked_for_texts());
+    texts.extend(ikarita_reader_php::not_looked_for_texts());
     texts.sort();
     texts.dedup();
     texts

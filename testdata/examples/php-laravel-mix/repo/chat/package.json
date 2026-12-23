@@ -1,0 +1,5 @@
+{
+    "name": "chat",
+    "description": "Sends the messages of a guest to the reception.",
+    "scripts": { "start": "node server.js" }
+}

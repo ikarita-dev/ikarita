@@ -1,0 +1,5 @@
+{
+    "name": "acme/parts",
+    "description": "Shows which code the map reads when a file has an error.",
+    "autoload": { "psr-4": { "Acme\\Parts\\": "src/" } }
+}

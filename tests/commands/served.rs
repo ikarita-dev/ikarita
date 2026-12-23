@@ -9,17 +9,30 @@ use std::process::{Child, Command, Stdio};
 
 use super::harness::TestRepo;
 
+/// A served command. It ends with the test, also when an assertion fails:
+/// else the server waits for ever with no parent.
+struct Server(Child);
+
+impl Drop for Server {
+    fn drop(&mut self) {
+        // After `stop` the child is gone, and both calls do nothing.
+        let _ = self.0.kill();
+        let _ = self.0.wait();
+    }
+}
+
 /// The served command, started; gives the child and its first two lines.
-fn start(repo: &TestRepo, args: &[&str]) -> (Child, String, String) {
-    let mut child = repo
-        .command(args)
-        .env("IKARITA_TEST_TERMINAL", "1")
-        .env("CI", "true")
-        .stdout(Stdio::piped())
-        .stderr(Stdio::null())
-        .spawn()
-        .expect("the binary starts");
-    let mut out = BufReader::new(child.stdout.take().expect("stdout"));
+fn start(repo: &TestRepo, args: &[&str]) -> (Server, String, String) {
+    let mut child = Server(
+        repo.command(args)
+            .env("IKARITA_TEST_TERMINAL", "1")
+            .env("CI", "true")
+            .stdout(Stdio::piped())
+            .stderr(Stdio::null())
+            .spawn()
+            .expect("the binary starts"),
+    );
+    let mut out = BufReader::new(child.0.stdout.take().expect("stdout"));
     let mut first = String::new();
     let mut second = String::new();
     out.read_line(&mut first).expect("a line");
@@ -37,13 +50,13 @@ fn ask(port: &str, request: &str) -> String {
 }
 
 /// Stops the child with SIGTERM; gives its exit code.
-fn stop(mut child: Child) -> Option<i32> {
+fn stop(mut child: Server) -> Option<i32> {
     let status = Command::new("/bin/kill")
-        .args(["-TERM", &child.id().to_string()])
+        .args(["-TERM", &child.0.id().to_string()])
         .status()
         .expect("kill runs");
     assert!(status.success());
-    child.wait().expect("the exit").code()
+    child.0.wait().expect("the exit").code()
 }
 
 #[test]
@@ -82,7 +95,7 @@ fn open_in_a_terminal_serves_the_page_and_saves_a_description() {
         &page[..200.min(page.len())]
     );
     assert!(page.contains("connect-src 'self'"));
-    assert!(page.contains("\"snapshot\":9"));
+    assert!(page.contains("\"snapshot\":10"));
     assert!(page.contains("\"served\":true"));
     assert!(page.contains(
         "\"descriptionFiles\":{\"js-app:.\":[\"docs/ikarita/descriptions/js-app/@root.toml\",\"none\",false]}"
@@ -128,16 +141,17 @@ fn the_served_page_of_an_older_map_names_its_version_and_the_note_is_printed() {
     );
     repo.write("docs/ikarita/README.md", &readme);
     repo.commit_all();
-    let mut child = repo
-        .command(&["open"])
-        .env("IKARITA_TEST_TERMINAL", "1")
-        .env("CI", "true")
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        .spawn()
-        .expect("the binary starts");
+    let mut child = Server(
+        repo.command(&["open"])
+            .env("IKARITA_TEST_TERMINAL", "1")
+            .env("CI", "true")
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()
+            .expect("the binary starts"),
+    );
     let mut first = String::new();
-    BufReader::new(child.stdout.take().expect("stdout"))
+    BufReader::new(child.0.stdout.take().expect("stdout"))
         .read_line(&mut first)
         .expect("a line");
     let port = first.trim_end().rsplit(':').next().expect("a port");
@@ -147,7 +161,7 @@ fn the_served_page_of_an_older_map_names_its_version_and_the_note_is_printed() {
         &format!("GET / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n"),
     );
     assert!(page.contains("<meta name=\"ikarita-map-older\" content=\"0.0.1\">"));
-    let mut stderr = child.stderr.take().expect("stderr");
+    let mut stderr = child.0.stderr.take().expect("stderr");
     assert_eq!(stop(child), Some(0));
     let mut errors = String::new();
     stderr.read_to_string(&mut errors).expect("stderr");

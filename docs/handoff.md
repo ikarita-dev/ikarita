@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-24"
 description: "The state of the work on ikarita: the published version, the release that is prepared, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T02:15:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T02:35:00+09:00" }
 ---
 
 # Handoff — the state of 2026-12-24
@@ -82,8 +82,9 @@ The order of the next releases (the owner, 2026-12-23):
 
 1. **PHP (issue #9), in three small releases** (specs `31a` to `31g`, on
    the branch `feat/php-a`): release A is `0.1.0-alpha.20`, release B
-   `0.1.0-alpha.21` and release C `0.1.0-alpha.22`. Release A is in build.
-   PHP gets its static folder with its reader.
+   `0.1.0-alpha.21` and release C `0.1.0-alpha.22`. Release A is built and
+   waits for its release. Its new crate `ikarita-reader-php` needs a first
+   publish by hand (`16b`, "A new crate").
 2. **Python (issue #10).**
 3. **Release B of the content folders and the static folders:** Go, Rust
    and the source folder of a Wrangler file (D510).
@@ -111,6 +112,13 @@ The order of the next releases (the owner, 2026-12-23):
 - **Known points of the map from the Ruby tests:** dense model folders,
   a long list of entry points on the card of a Rails app, no phone layout
   of the map.
+- **Dense pictures of a large folder**, in each language. The PHP tests
+  show it best: in a public Laravel app, `app/Models` has 109 files and
+  1 061 lines, and `app/` has 19 folders and 97 lines. The lines are right,
+  but the picture is hard to read. Two ideas: in the impact view, draw only
+  the parts that relate to the chosen part; in the structure view, fold what
+  has no line to the rest, or start from the list for a large folder. This
+  is work on the view, not on a reader.
 - **D331** (the zoom stays when the card opens): the owner asked for an
   explanation; it is still owed.
 - **`cargo package` warns** "ignoring test … not included in the

@@ -1,0 +1,247 @@
+{
+  "format": 8,
+  "parts": [
+    {
+      "name": "js-file:app/javascript/entrypoints/application.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "application.js",
+      "parent": "js-folder:app/javascript/entrypoints",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/javascript/entrypoints/application.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/javascript/entrypoints/application.js"
+      ]
+    },
+    {
+      "name": "js-folder:app/javascript",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "browser code",
+      "label": "javascript",
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/javascript/entrypoints/application.js",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/javascript/entrypoints",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "entrypoints",
+      "parent": "js-folder:app/javascript",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/javascript/entrypoints/application.js",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-app:.",
+      "kind": "ruby-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Rails app",
+      "label": ".",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": null,
+      "facts": [
+        {
+          "name": "module",
+          "value": "Garden"
+        }
+      ],
+      "tags": [
+        "@hotwired/stimulus",
+        "rails",
+        "vite"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/application.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "Gemfile",
+        "config/application.rb",
+        "package.json",
+        "vite.config.ts"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/plant.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "plant.rb",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": {
+        "summary": "A plant in the garden.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "A plant in the garden.",
+          "place": {
+            "path": "app/models/plant.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/plant.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/plant.rb"
+      ]
+    },
+    {
+      "name": "ruby-folder:app",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "parent": "ruby-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/plant.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/models",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Rails models",
+      "label": "models",
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/plant.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "constants that Ruby finds through an ancestor or by a name in a string",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "ruby-app:.",
+      "reason": "configuration",
+      "files": 2
+    }
+  ],
+  "notRead": []
+}

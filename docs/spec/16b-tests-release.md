@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T21:19:50+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T02:09:10+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -177,8 +177,8 @@ test can pass the time limit of the parse child (D163, D200).
 
 Each speed test makes a tree of 1 000 files, runs `ikarita map --json
 --dry-run` of the debug build on it, and checks the time and the counts
-of the map: TypeScript files (19e, 21d, 22d), component files (25b) and
-Ruby files (27d). The time limit is 15 seconds on any runner (D496).
+of the map: TypeScript files (19e, 21d, 22d), component files (25b),
+Ruby files (27d) and PHP files (31d). The time limit is 15 seconds on any runner (D496).
 The limit only finds work that grows much faster than the files. The goal of 1
 second (D318) is measured with the release build. In four CI runs after
 D495, the slowest test took at most 6.5 seconds on the shared runner
@@ -516,6 +516,10 @@ adds the trusted publisher of `ikarita-reader-ruby` (the owner
 `ikarita-dev`, the repository `ikarita`, the workflow `release.yml`, the
 environment `release`) and adds the other owners of the crates, as for
 `ikarita-reader-js`.
+
+**The release of the PHP reader** (31a, `0.1.0-alpha.20`) is such a
+release too: the list is `ikarita-model ikarita-reader-php`, with the same
+steps for `ikarita-reader-php`.
 
 **The target folder.** On a computer, `cargo publish` (also with
 `--dry-run`) puts the build of the package in `target/debug/ikarita`.

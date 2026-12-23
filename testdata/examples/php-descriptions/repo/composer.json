@@ -1,0 +1,8 @@
+{
+    "name": "acme/texts",
+    "description": "Shows which comments of PHP code are a description.",
+    "autoload": {
+        "psr-4": { "Acme\\Texts\\": "src/" },
+        "files": ["src/helpers.php", "src/legal.php"]
+    }
+}

@@ -1,0 +1,930 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 373,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 312.4,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 178.4,
+        "height": 28,
+        "text": "php-monorepo · 2 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-monorepo",
+          "x": 127.4,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        }
+      ],
+      "contains": "M186.2 64C186.2 95 133.2 95 133.2 126L133.2 142L133.2 148",
+      "boxes": [
+        {
+          "part": "php-app:apps/admin",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 84.2,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "dir:packages",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 84.2,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-app:apps/admin",
+          "to": "dir:packages",
+          "removed": false,
+          "path": "M186.2 298L186.2 345",
+          "arrow": {
+            "x": 186.2,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "dir:packages",
+      "width": 358,
+      "height": 586,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 242,
+        "width": 298,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 256,
+        "width": 164,
+        "height": 28,
+        "text": "packages/ · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-monorepo",
+          "x": 47.1,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "dir:packages",
+          "text": "packages/",
+          "x": 198.7,
+          "y": 30,
+          "width": 112.2,
+          "height": 34
+        }
+      ],
+      "contains": "M254.8 64C254.8 87 282 87 282 110L282 180C282 207 126 207 126 234L126 250L126 256",
+      "boxes": [
+        {
+          "part": "php-app:apps/admin",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 93,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "php-app:packages/tax",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 77,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-app:packages/money",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 77,
+          "y": 460,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-app:apps/admin",
+          "to": "php-app:packages/money",
+          "removed": false,
+          "path": "M146.3 172C146.3 203 223.4 203 223.4 234L223.4 250L223.4 248L223.4 292C223.4 297 60 297 60 302L60 414C60 433.5 140.2 433.5 140.2 453",
+          "arrow": {
+            "x": 140.2,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-app:apps/admin",
+          "to": "php-app:packages/tax",
+          "removed": false,
+          "path": "M211.7 172C211.7 203 226.6 203 226.6 234L226.6 250L226.6 248L226.6 292C226.6 297.5 179 297.5 179 303",
+          "arrow": {
+            "x": 179,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-app:packages/tax",
+          "to": "php-app:packages/money",
+          "removed": false,
+          "path": "M179 406C179 429.5 217.8 429.5 217.8 453",
+          "arrow": {
+            "x": 217.8,
+            "y": 460,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-app:apps/admin",
+      "width": 416,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 355.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 221.6,
+        "height": 28,
+        "text": "Laravel app admin · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-monorepo",
+          "x": 91.5,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "php-app:apps/admin",
+          "text": "admin",
+          "x": 243.1,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M283.6 64C283.6 95 154.8 95 154.8 126L154.8 142L154.8 148",
+      "boxes": [
+        {
+          "part": "php-folder:apps/admin/app",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 105.8,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-app:packages/tax",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 98.2,
+          "y": 396,
+          "width": 219.2,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-folder:apps/admin/app",
+          "to": "php-app:packages/tax",
+          "removed": false,
+          "path": "M207.8 298L207.8 318L207.8 334L207.8 389",
+          "arrow": {
+            "x": 207.8,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-app:packages/money",
+      "width": 488,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 242,
+        "width": 427.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 256,
+        "width": 293.6,
+        "height": 28,
+        "text": "Composer package acme/money · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-monorepo",
+          "x": 43.9,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "dir:packages",
+          "text": "packages/",
+          "x": 195.5,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "php-app:packages/money",
+          "text": "acme/money",
+          "x": 323.7,
+          "y": 30,
+          "width": 120,
+          "height": 34
+        }
+      ],
+      "contains": "M383.7 64C383.7 87 370.4 87 370.4 110L370.4 180C370.4 207 190.8 207 190.8 234L190.8 250L190.8 256",
+      "boxes": [
+        {
+          "part": "php-app:packages/tax",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 134.2,
+          "y": 118,
+          "width": 219.2,
+          "height": 54
+        },
+        {
+          "part": "php-folder:packages/money/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 141.8,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-app:packages/tax",
+          "to": "php-folder:packages/money/src",
+          "removed": false,
+          "path": "M243.8 172C243.8 203 354.6 203 354.6 234L354.6 250L354.6 248L354.6 292C354.6 297.5 243.8 297.5 243.8 303",
+          "arrow": {
+            "x": 243.8,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-app:packages/tax",
+      "width": 502,
+      "height": 588,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 242,
+        "width": 442,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 256,
+        "width": 308,
+        "height": 28,
+        "text": "Composer package acme/tax-rules · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-monorepo",
+          "x": 35.5,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "dir:packages",
+          "text": "packages/",
+          "x": 187.1,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "php-app:packages/tax",
+          "text": "acme/tax-rules",
+          "x": 315.3,
+          "y": 30,
+          "width": 151.2,
+          "height": 34
+        }
+      ],
+      "contains": "M390.9 64C390.9 87 354 87 354 110L354 180C354 207 198 207 198 234L198 250L198 256",
+      "boxes": [
+        {
+          "part": "php-app:apps/admin",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 165,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "php-folder:packages/tax/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 149,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-app:packages/money",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 157,
+          "y": 504,
+          "width": 188,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-app:apps/admin",
+          "to": "php-folder:packages/tax/src",
+          "removed": false,
+          "path": "M251 172C251 203 369 203 369 234L369 250L369 248L369 292C369 297.5 251 297.5 251 303",
+          "arrow": {
+            "x": 251,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:packages/tax/src",
+          "to": "php-app:packages/money",
+          "removed": false,
+          "path": "M251 406L251 426L251 442L251 497",
+          "arrow": {
+            "x": 251,
+            "y": 504,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-folder:apps/admin/app",
+      "width": 390,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 42.2,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 56.2,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder app · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-monorepo",
+          "x": 30,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "php-app:apps/admin",
+          "text": "admin",
+          "x": 181.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:apps/admin/app",
+          "text": "app",
+          "x": 287.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M323.6 64C323.6 95 141.8 95 141.8 126L141.8 142L141.8 148",
+      "boxes": [
+        {
+          "part": "php-folder:apps/admin/app/Http",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 92.8,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-app:packages/tax",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 85.2,
+          "y": 396,
+          "width": 219.2,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-folder:apps/admin/app/Http",
+          "to": "php-app:packages/tax",
+          "removed": false,
+          "path": "M194.8 298L194.8 318L194.8 334L194.8 389",
+          "arrow": {
+            "x": 194.8,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-folder:apps/admin/app/Http",
+      "width": 497,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 92.2,
+        "y": 134,
+        "width": 312.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 106.2,
+        "y": 148,
+        "width": 178.4,
+        "height": 28,
+        "text": "folder Http · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-monorepo",
+          "x": 30,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "php-app:apps/admin",
+          "text": "admin",
+          "x": 181.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:apps/admin/app",
+          "text": "app",
+          "x": 287.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:apps/admin/app/Http",
+          "text": "Http",
+          "x": 393.6,
+          "y": 30,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M430.2 64C430.2 95 195.4 95 195.4 126L195.4 142L195.4 148",
+      "boxes": [
+        {
+          "part": "php-folder:apps/admin/app/Http/Controllers",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 146.4,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-app:packages/tax",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 138.8,
+          "y": 396,
+          "width": 219.2,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-folder:apps/admin/app/Http/Controllers",
+          "to": "php-app:packages/tax",
+          "removed": false,
+          "path": "M248.4 298L248.4 318L248.4 334L248.4 389",
+          "arrow": {
+            "x": 248.4,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-folder:apps/admin/app/Http/Controllers",
+      "width": 658,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 143.7,
+        "y": 134,
+        "width": 370,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 157.7,
+        "y": 148,
+        "width": 236,
+        "height": 28,
+        "text": "Laravel controllers · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-monorepo",
+          "x": 30,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "php-app:apps/admin",
+          "text": "admin",
+          "x": 181.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:apps/admin/app",
+          "text": "app",
+          "x": 287.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:apps/admin/app/Http",
+          "text": "Http",
+          "x": 393.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:apps/admin/app/Http/Controllers",
+          "text": "Controllers",
+          "x": 499.6,
+          "y": 30,
+          "width": 127.8,
+          "height": 34
+        }
+      ],
+      "contains": "M563.5 64C563.5 95 275.7 95 275.7 126L275.7 142L275.7 148",
+      "boxes": [
+        {
+          "part": "php-file:apps/admin/app/Http/Controllers/RuleController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 226.7,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-app:packages/tax",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 219.1,
+          "y": 396,
+          "width": 219.2,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-file:apps/admin/app/Http/Controllers/RuleController.php",
+          "to": "php-app:packages/tax",
+          "removed": false,
+          "path": "M328.7 298L328.7 318L328.7 334L328.7 389",
+          "arrow": {
+            "x": 328.7,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-folder:packages/money/src",
+      "width": 548,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 121.3,
+        "y": 242,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 135.3,
+        "y": 256,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-monorepo",
+          "x": 30,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "dir:packages",
+          "text": "packages/",
+          "x": 181.6,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "php-app:packages/money",
+          "text": "acme/money",
+          "x": 309.8,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "php-folder:packages/money/src",
+          "text": "src",
+          "x": 445.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M481.8 64C481.8 87 400.5 87 400.5 110L400.5 180C400.5 207 220.9 207 220.9 234L220.9 250L220.9 256",
+      "boxes": [
+        {
+          "part": "php-app:packages/tax",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 164.3,
+          "y": 118,
+          "width": 219.2,
+          "height": 54
+        },
+        {
+          "part": "php-file:packages/money/src/Amount.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 171.9,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-app:packages/tax",
+          "to": "php-file:packages/money/src/Amount.php",
+          "removed": false,
+          "path": "M273.9 172C273.9 203 323.5 203 323.5 234L323.5 250L323.5 248L323.5 292C323.5 297.5 273.9 297.5 273.9 303",
+          "arrow": {
+            "x": 273.9,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-folder:packages/tax/src",
+      "width": 579,
+      "height": 588,
+      "rowCount": 5,
+      "frame": {
+        "x": 136.9,
+        "y": 242,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 150.9,
+        "y": 256,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-monorepo",
+          "x": 30,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "dir:packages",
+          "text": "packages/",
+          "x": 181.6,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "php-app:packages/tax",
+          "text": "acme/tax-rules",
+          "x": 309.8,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "php-folder:packages/tax/src",
+          "text": "src",
+          "x": 477,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M513 64C513 87 396.4 87 396.4 110L396.4 180C396.4 207 236.5 207 236.5 234L236.5 250L236.5 256",
+      "boxes": [
+        {
+          "part": "php-app:apps/admin",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 203.5,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "php-file:packages/tax/src/Rule.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 187.5,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-app:packages/money",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 195.5,
+          "y": 504,
+          "width": 188,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-app:apps/admin",
+          "to": "php-file:packages/tax/src/Rule.php",
+          "removed": false,
+          "path": "M289.5 172C289.5 203 339.1 203 339.1 234L339.1 250L339.1 248L339.1 292C339.1 297.5 289.5 297.5 289.5 303",
+          "arrow": {
+            "x": 289.5,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:packages/tax/src/Rule.php",
+          "to": "php-app:packages/money",
+          "removed": false,
+          "path": "M289.5 406L289.5 426L289.5 442L289.5 497",
+          "arrow": {
+            "x": 289.5,
+            "y": 504,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

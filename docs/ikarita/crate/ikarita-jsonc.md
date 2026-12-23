@@ -36,6 +36,7 @@ None.
 ## Used by
 
 - [crate `ikarita-reader-js`](ikarita-reader-js.md) · exact · Cargo dependency, and 5 relations of parts inside · [`crates/reader-js/Cargo.toml:11`](../../../crates/reader-js/Cargo.toml#L11)
+- [crate `ikarita-reader-php`](ikarita-reader-php.md) · exact · Cargo dependency, and 1 relation of a part inside · [`crates/reader-php/Cargo.toml:11`](../../../crates/reader-php/Cargo.toml#L11)
 - [crate `ikarita-reader-wrangler`](ikarita-reader-wrangler.md) · exact · Cargo dependency, `use` line, path in the code, and 4 relations of parts inside · [`crates/reader-wrangler/Cargo.toml:11`](../../../crates/reader-wrangler/Cargo.toml#L11)
 
 Indirect: 1 more part, through the parts above.
@@ -46,8 +47,10 @@ Indirect: 1 more part, through the parts above.
 flowchart TB
   crate__ikarita_jsonc("crate ikarita-jsonc · library"):::this
   crate__ikarita_reader_js("crate ikarita-reader-js · library")
+  crate__ikarita_reader_php("crate ikarita-reader-php · library")
   crate__ikarita_reader_wrangler("crate ikarita-reader-wrangler · library")
   crate__ikarita_reader_js --> crate__ikarita_jsonc
+  crate__ikarita_reader_php --> crate__ikarita_jsonc
   crate__ikarita_reader_wrangler --> crate__ikarita_jsonc
   classDef this stroke-width:3px
 ```

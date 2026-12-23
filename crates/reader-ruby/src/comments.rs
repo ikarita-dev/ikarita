@@ -1,9 +1,7 @@
 //! The comments of a Ruby file (29a, D595), from the tree of its parse.
 
-use ikarita_model::Comments;
+use ikarita_model::{Comments, tokens};
 use tree_sitter::Parser;
-
-use crate::tokens;
 
 /// True for a Ruby file by its name.
 pub(crate) fn is_ruby(path: &str) -> bool {

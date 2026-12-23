@@ -9,7 +9,7 @@ use ikarita_model::{
 };
 
 use crate::apps::{Apps, Owner, Source};
-use crate::browser::{BROWSER_CODE, browser_folder};
+use crate::browser::{BROWSER_CODE, browser_folder, importmap_file};
 use crate::child::Read;
 use crate::doc::FileDoc;
 use crate::kinds::{JS_APP, JS_FILE, JS_FOLDER};
@@ -99,7 +99,7 @@ pub(crate) fn parts(
         if app.source == Source::Importmap {
             folders.insert(app.folder.clone(), name(&JS_FOLDER, &app.folder)?);
         }
-        let browser = facts[at].joins.then(|| browser_folder(app));
+        let browser = facts[at].joins.then(|| browser_folder(repo, app));
         for path in &files[at] {
             let mut current = app.folder.clone();
             for piece in folders_below(&app.folder, path) {
@@ -178,13 +178,10 @@ pub(crate) fn parts(
         }
         let mut part = app_part(repo, app_name.clone(), &app.folder, &facts[at], kept, reads)?;
         // The browser code of importmap has its code in the list of pins.
-        if app.source == Source::Importmap {
-            let rails = app
-                .folder
-                .strip_suffix("app/javascript")
-                .map_or(".", |rest| rest.trim_end_matches('/'));
-            let rails = if rails.is_empty() { "." } else { rails };
-            part.code = Place::file(&in_folder(rails, "config/importmap.rb"));
+        if app.source == Source::Importmap
+            && let Some(map) = importmap_file(repo, &app.folder)
+        {
+            part.code = Place::file(&map);
         }
         let word = facts[at].words.word;
         // The pages and routes of a framework (22c), on the part of their

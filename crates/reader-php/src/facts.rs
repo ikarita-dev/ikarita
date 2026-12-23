@@ -1,0 +1,114 @@
+use std::collections::BTreeSet;
+
+use ikarita_model::{Fact, FactName, Facts, Place, ReaderError};
+
+use crate::child::PhpFiles;
+use crate::entries::{self, CONTAINER, DATA, LATER, OVER_FILES, UNREADABLE, entry};
+use crate::keep::{Plan, by_folder, is_built};
+use crate::kinds::{PHP_APP, PHP_FILE};
+use crate::lines::lines;
+use crate::parts::{name, parts};
+use crate::paths::{folders_below, is_php};
+use crate::run::Run;
+use crate::services::services;
+
+/// The most kept code files of a repository (31a).
+pub(crate) const FILES: usize = 20_000;
+
+/// The facts of a run.
+pub(crate) fn facts(repo: &[String], run: &Run, files: &PhpFiles) -> Result<Facts, ReaderError> {
+    let mut list = Vec::new();
+    let over = run.kept.iter().nth(FILES);
+    list.extend(over.map(|first| entry(OVER_FILES, Some(Place::file(first)))));
+    let mut kept: Vec<Vec<&str>> = vec![Vec::new(); run.apps.list.len()];
+    for path in run.kept.iter().take(FILES) {
+        kept[run.plan[path].app].push(path);
+        list.extend(entries::of_file(path, files.reply(path)));
+    }
+    let mut parts = parts(repo, run, &kept, files)?;
+    let lines = lines(repo, run, &kept, files)?;
+    list.extend(lines.entries);
+    for part in &mut parts {
+        let bases = part
+            .own_files
+            .first()
+            .and_then(|path| lines.bases.get(path));
+        if part.kind.as_str() == PHP_FILE.value
+            && let Some(names) = bases
+        {
+            part.facts.extend(names.iter().map(|name| Fact {
+                name: FactName::BaseClass,
+                value: name.clone(),
+            }));
+        }
+    }
+    list.extend(entries::loose(run.loose.iter()));
+    list.extend(
+        run.apps
+            .unreadable
+            .iter()
+            .map(|path| entry(UNREADABLE, Some(Place::file(path)))),
+    );
+    if !run.apps.list.is_empty() {
+        list.extend([CONTAINER, DATA].map(|text| entry(text, None)));
+        list.extend(LATER.map(|text| entry(text, None)));
+    }
+    // The App whose box takes the JavaScript of its folder (31a, D556).
+    let hosts = run
+        .apps
+        .list
+        .iter()
+        .filter(|app| app.source.is_framework() || app.index.is_some())
+        .map(|app| name(&PHP_APP, &app.folder))
+        .collect::<Result<Vec<_>, _>>()?;
+    let apps = run
+        .apps
+        .list
+        .iter()
+        .map(|app| name(&PHP_APP, &app.folder))
+        .collect::<Result<Vec<_>, _>>()?;
+    let holds = |path: &str| {
+        repo.binary_search_by(|file| file.as_str().cmp(path))
+            .is_ok()
+    };
+    let own = |class: &str| {
+        run.apps
+            .composers
+            .values()
+            .any(|composer| composer.autoload.file_of(class, holds).is_some())
+    };
+    let services = services(repo, run, files, &parts, &apps, own)?;
+    list.extend(services.entries);
+    let own_files: BTreeSet<&String> = parts.iter().flat_map(|part| &part.own_files).collect();
+    let not_owned = repo
+        .iter()
+        .filter(|path| !own_files.contains(path) && is_not_owned(run, path))
+        .cloned()
+        .collect();
+    let mut facts = Facts {
+        parts,
+        hosts,
+        uses: lines.uses,
+        packages: services.packages,
+        variables: services.variables,
+        not_owned,
+        not_looked_for: list,
+        ..Facts::default()
+    };
+    facts.sort();
+    facts.check_unique_names()?;
+    Ok(facts)
+}
+
+/// True for a file of an App that the map leaves out: a change of it does
+/// not mark a part as changed (D126).
+fn is_not_owned(run: &Run, path: &str) -> bool {
+    if let Some(code) = run.plan.get(path) {
+        return code.plan != Plan::Kept;
+    }
+    let Some(at) = run.apps.owner(path) else {
+        return false;
+    };
+    let app = &run.apps.list[at];
+    is_built(app, path) || (!is_php(path) && by_folder(&folders_below(&app.folder, path)).is_some())
+}

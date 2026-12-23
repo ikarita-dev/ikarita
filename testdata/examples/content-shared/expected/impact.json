@@ -1,0 +1,757 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "content-folder:content",
+        "boxes": [
+          {
+            "part": "dir:apps",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-app:packages/lessons",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:apps",
+            "to": "content-folder:content",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "dir:apps",
+            "to": "js-app:packages/lessons",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-app:packages/lessons",
+            "to": "content-folder:content",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "dir:apps",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-app:packages/lessons",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:apps",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:apps",
+            "to": "js-app:packages/lessons",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-app:packages/lessons",
+            "to": "content-folder:content",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-app:packages/lessons",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "dir:apps",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:apps",
+            "to": "js-app:packages/lessons",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-app:packages/lessons",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "dir:apps",
+    "selected": [
+      {
+        "part": "content-folder:content",
+        "boxes": [
+          {
+            "part": "ruby-app:apps/help",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-app:apps/help",
+            "to": "content-folder:content",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "dir:apps",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-app:packages/lessons",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:apps/web",
+            "to": "js-app:packages/lessons",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-app:apps/help",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:apps/web",
+        "boxes": [
+          {
+            "part": "js-app:packages/lessons",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:apps/web",
+            "to": "js-app:packages/lessons",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:packages/lessons",
+        "boxes": [
+          {
+            "part": "js-app:apps/web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:apps/web",
+            "to": "js-app:packages/lessons",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-app:apps/help",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-app:apps/help",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:apps/web",
+    "selected": [
+      {
+        "part": "js-app:apps/web",
+        "boxes": [
+          {
+            "part": "js-app:packages/lessons",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:apps/web/app",
+            "to": "js-app:packages/lessons",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:packages/lessons",
+        "boxes": [
+          {
+            "part": "js-folder:apps/web/app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:apps/web/app",
+            "to": "js-app:packages/lessons",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:apps/web/app",
+        "boxes": [
+          {
+            "part": "js-app:packages/lessons",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:apps/web/app",
+            "to": "js-app:packages/lessons",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:packages/lessons",
+    "selected": [
+      {
+        "part": "content-folder:content",
+        "boxes": [
+          {
+            "part": "js-app:apps/web",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:packages/lessons/index.js",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:apps/web",
+            "to": "js-file:packages/lessons/index.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:packages/lessons/index.js",
+            "to": "content-folder:content",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:apps/web",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:packages/lessons/index.js",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:apps/web",
+            "to": "js-file:packages/lessons/index.js",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:packages/lessons/index.js",
+            "to": "content-folder:content",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-app:packages/lessons",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-app:apps/web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:apps/web",
+            "to": "js-file:packages/lessons/index.js",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:packages/lessons/index.js",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:packages/lessons/index.js",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-app:apps/web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:apps/web",
+            "to": "js-file:packages/lessons/index.js",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:packages/lessons/index.js",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:apps/web/app",
+    "selected": [
+      {
+        "part": "js-app:packages/lessons",
+        "boxes": [
+          {
+            "part": "js-folder:apps/web/app/learn",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:apps/web/app/learn",
+            "to": "js-app:packages/lessons",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:apps/web/app",
+        "boxes": [
+          {
+            "part": "js-app:packages/lessons",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:apps/web/app/learn",
+            "to": "js-app:packages/lessons",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:apps/web/app/learn",
+        "boxes": [
+          {
+            "part": "js-app:packages/lessons",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:apps/web/app/learn",
+            "to": "js-app:packages/lessons",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:apps/web/app/learn",
+    "selected": [
+      {
+        "part": "js-app:packages/lessons",
+        "boxes": [
+          {
+            "part": "js-file:apps/web/app/learn/page.tsx",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:apps/web/app/learn/page.tsx",
+            "to": "js-app:packages/lessons",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:apps/web/app/learn/page.tsx",
+        "boxes": [
+          {
+            "part": "js-app:packages/lessons",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:apps/web/app/learn/page.tsx",
+            "to": "js-app:packages/lessons",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:apps/web/app/learn",
+        "boxes": [
+          {
+            "part": "js-app:packages/lessons",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:apps/web/app/learn/page.tsx",
+            "to": "js-app:packages/lessons",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-app:apps/help",
+    "selected": [
+      {
+        "part": "content-folder:content",
+        "boxes": [
+          {
+            "part": "ruby-folder:apps/help/app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:apps/help/app",
+            "to": "content-folder:content",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-app:apps/help",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:apps/help/app",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:apps/help/app",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:apps/help/app",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:apps/help/app",
+    "selected": [
+      {
+        "part": "content-folder:content",
+        "boxes": [
+          {
+            "part": "ruby-folder:apps/help/app/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:apps/help/app/models",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:apps/help/app/controllers",
+            "to": "ruby-folder:apps/help/app/models",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:apps/help/app/models",
+            "to": "content-folder:content",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:apps/help/app",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:apps/help/app/models",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:apps/help/app/controllers",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-folder:apps/help/app/models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:apps/help/app/controllers",
+            "to": "ruby-folder:apps/help/app/models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:apps/help/app/models",
+            "to": "content-folder:content",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:apps/help/app/models",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-folder:apps/help/app/controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:apps/help/app/controllers",
+            "to": "ruby-folder:apps/help/app/models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:apps/help/app/models",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:apps/help/app/controllers",
+    "selected": [
+      {
+        "part": "ruby-file:apps/help/app/controllers/faqs_controller.rb",
+        "boxes": [
+          {
+            "part": "ruby-folder:apps/help/app/models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:apps/help/app/controllers/faqs_controller.rb",
+            "to": "ruby-folder:apps/help/app/models",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:apps/help/app/controllers",
+        "boxes": [
+          {
+            "part": "ruby-folder:apps/help/app/models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:apps/help/app/controllers/faqs_controller.rb",
+            "to": "ruby-folder:apps/help/app/models",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:apps/help/app/models",
+        "boxes": [
+          {
+            "part": "ruby-file:apps/help/app/controllers/faqs_controller.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:apps/help/app/controllers/faqs_controller.rb",
+            "to": "ruby-folder:apps/help/app/models",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:apps/help/app/models",
+    "selected": [
+      {
+        "part": "content-folder:content",
+        "boxes": [
+          {
+            "part": "ruby-file:apps/help/app/models/faq.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-folder:apps/help/app/controllers",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:apps/help/app/models/faq.rb",
+            "to": "content-folder:content",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:apps/help/app/controllers",
+            "to": "ruby-file:apps/help/app/models/faq.rb",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:apps/help/app/models/faq.rb",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-folder:apps/help/app/controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:apps/help/app/models/faq.rb",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:apps/help/app/controllers",
+            "to": "ruby-file:apps/help/app/models/faq.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:apps/help/app/controllers",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-file:apps/help/app/models/faq.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:apps/help/app/models/faq.rb",
+            "to": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-folder:apps/help/app/controllers",
+            "to": "ruby-file:apps/help/app/models/faq.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:apps/help/app/models",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-folder:apps/help/app/controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:apps/help/app/models/faq.rb",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:apps/help/app/controllers",
+            "to": "ruby-file:apps/help/app/models/faq.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

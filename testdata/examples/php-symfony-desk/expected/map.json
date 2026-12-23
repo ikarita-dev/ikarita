@@ -1,0 +1,840 @@
+{
+  "format": 8,
+  "parts": [
+    {
+      "name": "database:postgresql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "PostgreSQL database",
+      "label": "PostgreSQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "doctrine/orm ^3.8 in api/composer.json"
+        },
+        {
+          "name": "package",
+          "value": "ext-pdo_pgsql * in api/composer.json"
+        },
+        {
+          "name": "schema",
+          "value": "api/composer.json"
+        },
+        {
+          "name": "variable-by-name",
+          "value": "DATABASE_URL"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/composer.json",
+        "line": 8
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-file:api/assets/app.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "app.js",
+      "parent": "js-folder:api/assets",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/assets/app.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "api/assets/app.js"
+      ]
+    },
+    {
+      "name": "js-file:api/assets/controllers/menu_controller.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "menu_controller.js",
+      "parent": "js-folder:api/assets/controllers",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/assets/controllers/menu_controller.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "api/assets/controllers/menu_controller.js"
+      ]
+    },
+    {
+      "name": "js-folder:api/assets",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "browser code",
+      "label": "assets",
+      "parent": "php-app:api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/assets/app.js",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:api/assets/controllers",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "controllers",
+      "parent": "js-folder:api/assets",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/assets/controllers/menu_controller.js",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-app:api",
+      "kind": "php-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Symfony app",
+      "label": "desk",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The help desk: customers write tickets and agents answer them.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "The help desk: customers write tickets and agents answer them.",
+          "place": {
+            "path": "api/composer.json",
+            "line": 4
+          },
+          "lastLine": 4
+        }
+      },
+      "facts": [],
+      "tags": [
+        "doctrine/orm",
+        "symfony/framework-bundle",
+        "symfony/messenger"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/composer.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "api/bin/console",
+        "api/composer.json",
+        "api/config/bundles.php",
+        "api/config/packages/doctrine.yaml",
+        "api/config/routes.yaml",
+        "api/importmap.php",
+        "api/templates/ticket/show.html.twig"
+      ]
+    },
+    {
+      "name": "php-file:api/src/Controller/TicketController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "TicketController.php",
+      "parent": "php-folder:api/src/Controller",
+      "outputs": [],
+      "description": {
+        "summary": "Shows the tickets to the agents.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Shows the tickets to the agents.",
+          "place": {
+            "path": "api/src/Controller/TicketController.php",
+            "line": 13
+          },
+          "lastLine": 13
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/src/Controller/TicketController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "api/src/Controller/TicketController.php"
+      ]
+    },
+    {
+      "name": "php-file:api/src/Entity/Agent.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Agent.php",
+      "parent": "php-folder:api/src/Entity",
+      "outputs": [],
+      "description": {
+        "summary": "A person who answers tickets.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "A person who answers tickets.",
+          "place": {
+            "path": "api/src/Entity/Agent.php",
+            "line": 8
+          },
+          "lastLine": 8
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/src/Entity/Agent.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "api/src/Entity/Agent.php"
+      ]
+    },
+    {
+      "name": "php-file:api/src/Entity/Ticket.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Ticket.php",
+      "parent": "php-folder:api/src/Entity",
+      "outputs": [],
+      "description": {
+        "summary": "One question of a customer, from the first message to the answer.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "One question of a customer, from the first message to the answer.",
+          "place": {
+            "path": "api/src/Entity/Ticket.php",
+            "line": 9
+          },
+          "lastLine": 9
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/src/Entity/Ticket.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "api/src/Entity/Ticket.php"
+      ]
+    },
+    {
+      "name": "php-file:api/src/Kernel.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Kernel.php",
+      "parent": "php-folder:api/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/src/Kernel.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "api/src/Kernel.php"
+      ]
+    },
+    {
+      "name": "php-file:api/src/Message/CloseTicket.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "CloseTicket.php",
+      "parent": "php-folder:api/src/Message",
+      "outputs": [],
+      "description": {
+        "summary": "Asks the queue to close a ticket.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Asks the queue to close a ticket.",
+          "place": {
+            "path": "api/src/Message/CloseTicket.php",
+            "line": 6
+          },
+          "lastLine": 6
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/src/Message/CloseTicket.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "api/src/Message/CloseTicket.php"
+      ]
+    },
+    {
+      "name": "php-file:api/src/MessageHandler/CloseTicketHandler.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "CloseTicketHandler.php",
+      "parent": "php-folder:api/src/MessageHandler",
+      "outputs": [],
+      "description": {
+        "summary": "Closes the ticket and tells the customer.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Closes the ticket and tells the customer.",
+          "place": {
+            "path": "api/src/MessageHandler/CloseTicketHandler.php",
+            "line": 10
+          },
+          "lastLine": 10
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/src/MessageHandler/CloseTicketHandler.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "api/src/MessageHandler/CloseTicketHandler.php"
+      ]
+    },
+    {
+      "name": "php-file:api/src/Repository/TicketRepository.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "TicketRepository.php",
+      "parent": "php-folder:api/src/Repository",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/src/Repository/TicketRepository.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "api/src/Repository/TicketRepository.php"
+      ]
+    },
+    {
+      "name": "php-folder:api/src",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "php-app:api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/src/Controller/TicketController.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:api/src/Controller",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Symfony controllers",
+      "label": "Controller",
+      "parent": "php-folder:api/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/src/Controller/TicketController.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:api/src/Entity",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Doctrine entities",
+      "label": "Entity",
+      "parent": "php-folder:api/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/src/Entity/Agent.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:api/src/Message",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Messenger messages",
+      "label": "Message",
+      "parent": "php-folder:api/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/src/Message/CloseTicket.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:api/src/MessageHandler",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "message handlers",
+      "label": "MessageHandler",
+      "parent": "php-folder:api/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/src/MessageHandler/CloseTicketHandler.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:api/src/Repository",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Doctrine repositories",
+      "label": "Repository",
+      "parent": "php-folder:api/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/src/Repository/TicketRepository.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:postmark",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "email service",
+      "label": "Postmark",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "symfony/postmark-mailer ^8 in api/composer.json"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/composer.json",
+        "line": 12
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "js-file:api/assets/app.js",
+      "to": "js-file:api/assets/controllers/menu_controller.js",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "api/assets/app.js",
+            "line": 1
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "php-app:api",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "api/composer.json",
+            "line": 7
+          },
+          "name": "ext-pdo_pgsql"
+        },
+        {
+          "fact": "package",
+          "place": {
+            "path": "api/composer.json",
+            "line": 8
+          },
+          "name": "doctrine/orm"
+        }
+      ]
+    },
+    {
+      "from": "php-app:api",
+      "to": "service:postmark",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "api/composer.json",
+            "line": 12
+          },
+          "name": "symfony/postmark-mailer"
+        }
+      ]
+    },
+    {
+      "from": "php-file:api/src/Controller/TicketController.php",
+      "to": "php-file:api/src/Message/CloseTicket.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "api/src/Controller/TicketController.php",
+            "line": 5
+          },
+          "name": "App\\Message\\CloseTicket"
+        }
+      ]
+    },
+    {
+      "from": "php-file:api/src/Controller/TicketController.php",
+      "to": "php-file:api/src/Repository/TicketRepository.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "api/src/Controller/TicketController.php",
+            "line": 6
+          },
+          "name": "App\\Repository\\TicketRepository"
+        }
+      ]
+    },
+    {
+      "from": "php-file:api/src/Entity/Agent.php",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "api/src/Entity/Agent.php",
+            "line": 5
+          },
+          "name": "doctrine/orm"
+        }
+      ]
+    },
+    {
+      "from": "php-file:api/src/Entity/Ticket.php",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "api/src/Entity/Ticket.php",
+            "line": 6
+          },
+          "name": "doctrine/orm"
+        }
+      ]
+    },
+    {
+      "from": "php-file:api/src/Entity/Ticket.php",
+      "to": "php-file:api/src/Entity/Agent.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "api/src/Entity/Ticket.php",
+            "line": 14
+          },
+          "name": "App\\Entity\\Agent"
+        }
+      ]
+    },
+    {
+      "from": "php-file:api/src/Entity/Ticket.php",
+      "to": "php-file:api/src/Repository/TicketRepository.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "api/src/Entity/Ticket.php",
+            "line": 5
+          },
+          "name": "App\\Repository\\TicketRepository"
+        }
+      ]
+    },
+    {
+      "from": "php-file:api/src/MessageHandler/CloseTicketHandler.php",
+      "to": "php-file:api/src/Message/CloseTicket.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "api/src/MessageHandler/CloseTicketHandler.php",
+            "line": 5
+          },
+          "name": "App\\Message\\CloseTicket"
+        }
+      ]
+    },
+    {
+      "from": "php-file:api/src/MessageHandler/CloseTicketHandler.php",
+      "to": "php-file:api/src/Repository/TicketRepository.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "api/src/MessageHandler/CloseTicketHandler.php",
+            "line": 6
+          },
+          "name": "App\\Repository\\TicketRepository"
+        }
+      ]
+    },
+    {
+      "from": "php-file:api/src/Repository/TicketRepository.php",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "api/src/Repository/TicketRepository.php",
+            "line": 6
+          },
+          "name": "doctrine/orm"
+        }
+      ]
+    },
+    {
+      "from": "php-file:api/src/Repository/TicketRepository.php",
+      "to": "php-file:api/src/Entity/Ticket.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "api/src/Repository/TicketRepository.php",
+            "line": 5
+          },
+          "name": "App\\Entity\\Ticket"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "PHP code in configuration files, route files and templates",
+      "place": null
+    },
+    {
+      "text": "PHP routes, views and commands",
+      "place": null
+    },
+    {
+      "text": "PHP schedules, addresses and content folders",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "classes and functions that a service container, a facade, a hook or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "php-app:api",
+      "reason": "tests",
+      "files": 1
+    },
+    {
+      "app": "php-app:api",
+      "reason": "scripts",
+      "files": 1
+    },
+    {
+      "app": "php-app:api",
+      "reason": "configuration",
+      "files": 2
+    }
+  ],
+  "notRead": []
+}

@@ -1,0 +1,10 @@
+{
+    "name": "acme/tax",
+    "description": "The packages of the tax office.",
+    "autoload": {
+        "psr-4": {
+            "Acme\\Money\\": "packages/money/src",
+            "Acme\\Tax\\": "packages/tax/src"
+        }
+    }
+}

@@ -27,7 +27,7 @@ fn nothing_to_map() {
     assert_eq!(message.code, "nothing-to-map");
     assert!(message.details.is_empty());
     assert!(message.message.ends_with(&format!(
-        ". {NAME} v0 maps Rust, Go, TypeScript, JavaScript and Ruby code."
+        ". {NAME} v0 maps Rust, Go, TypeScript, JavaScript, Ruby and PHP code."
     )));
 }
 

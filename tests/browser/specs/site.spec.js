@@ -170,7 +170,7 @@ test('the hero has its title, its subtitle and its lede, and fits the first scre
   const subtitle = page.locator('.hero h1 + .subtitle');
   await expect(subtitle).toHaveText('The map of your code');
   expect(await subtitle.evaluate((node) => node.tagName)).toBe('P');
-  await expect(page.locator('.hero .subtitle + .lede')).toContainText('reads Rust, Go, TypeScript, JavaScript and Ruby code');
+  await expect(page.locator('.hero .subtitle + .lede')).toContainText('reads Rust, Go, TypeScript, JavaScript, Ruby and PHP code');
   await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute('content', /Understand any codebase at a glance\.$/);
   for (const selector of ['.hero .actions', '.hero .term']) {
     const box = await page.locator(selector).boundingBox();
@@ -184,7 +184,7 @@ test('Install and Start say what each language needs', async ({ page }) => {
     await page.goto(at(path));
     const text = page.locator(needs).first();
     await expect(text).toContainText('git 2.31 or later');
-    await expect(text).toContainText('TypeScript, JavaScript and Ruby need nothing more');
+    await expect(text).toContainText('TypeScript, JavaScript, Ruby and PHP need nothing more');
   }
 });
 

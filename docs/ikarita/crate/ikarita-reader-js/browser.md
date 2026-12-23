@@ -23,7 +23,14 @@ x-ikarita-format: "1"
 >   `main`, `module`, `browser`, `exports` or `bin`, no framework, no
 >   `index.html`, no Wrangler file and no other package that names it;
 > - the folder `app/javascript` of a folder with `config/importmap.rb`
->   (importmap of Rails), with no package.
+>   (importmap of Rails), or `assets` of a folder with `importmap.php`
+>   (AssetMapper of Symfony), with no package.
+>
+> In or below the folder of a Rails or PHP app, the tools of a backend
+> (`vite`, `mix`, `encore`) build too, and a `vite.config.js` is no sign
+> of a website: these two rules need the host, so that no other
+> repository changes (31a, D556). In the folder of a PHP app itself, a
+> package joins unless a script starts a program.
 >
 > A `package.json` with a script that starts its own program, for example
 > `node server.js`, stays its own App.
@@ -34,21 +41,22 @@ None.
 
 ## Uses
 
-- [module `ikarita-reader-js::apps`](apps.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/browser.rs:15`](../../../../crates/reader-js/src/browser.rs#L15)
-- [module `ikarita-reader-js::manifest`](manifest.md) · approximate · `use` line · [`crates/reader-js/src/browser.rs:16`](../../../../crates/reader-js/src/browser.rs#L16)
-- [module `ikarita-reader-js::paths`](paths.md) · approximate · `use` line · [`crates/reader-js/src/browser.rs:17`](../../../../crates/reader-js/src/browser.rs#L17)
-- [module `ikarita-reader-js::scan`](scan.md) · approximate · `use` line · [`crates/reader-js/src/browser.rs:18`](../../../../crates/reader-js/src/browser.rs#L18)
+- [module `ikarita-reader-js::apps`](apps.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/browser.rs:22`](../../../../crates/reader-js/src/browser.rs#L22)
+- [module `ikarita-reader-js::host`](host.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/browser.rs:23`](../../../../crates/reader-js/src/browser.rs#L23)
+- [module `ikarita-reader-js::manifest`](manifest.md) · approximate · `use` line · [`crates/reader-js/src/browser.rs:24`](../../../../crates/reader-js/src/browser.rs#L24)
+- [module `ikarita-reader-js::paths`](paths.md) · approximate · `use` line · [`crates/reader-js/src/browser.rs:25`](../../../../crates/reader-js/src/browser.rs#L25)
+- [module `ikarita-reader-js::scan`](scan.md) · approximate · `use` line · [`crates/reader-js/src/browser.rs:26`](../../../../crates/reader-js/src/browser.rs#L26)
 
 Indirect: 16 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-js::apps`](apps.md) · approximate · path in the code · [`crates/reader-js/src/apps.rs:243`](../../../../crates/reader-js/src/apps.rs#L243)
+- [module `ikarita-reader-js::apps`](apps.md) · approximate · path in the code · [`crates/reader-js/src/apps.rs:235`](../../../../crates/reader-js/src/apps.rs#L235)
 - [module `ikarita-reader-js::facts`](facts.md) · approximate · path in the code · [`crates/reader-js/src/facts.rs:97`](../../../../crates/reader-js/src/facts.rs#L97)
 - [module `ikarita-reader-js::parts`](parts.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/parts.rs:12`](../../../../crates/reader-js/src/parts.rs#L12)
 - [module `ikarita-reader-js::word`](word.md) · approximate · path in the code · [`crates/reader-js/src/word.rs:150`](../../../../crates/reader-js/src/word.rs#L150)
 
-Indirect: 16 more parts, through the parts above.
+Indirect: 17 more parts, through the parts above.
 
 ## Neighbours
 
@@ -57,6 +65,7 @@ flowchart TB
   crate__ikarita_reader_js__apps["module apps"]
   crate__ikarita_reader_js__browser["module browser"]:::this
   crate__ikarita_reader_js__facts["module facts"]
+  crate__ikarita_reader_js__host["module host"]
   crate__ikarita_reader_js__manifest["module manifest"]
   crate__ikarita_reader_js__parts["module parts"]
   crate__ikarita_reader_js__paths["module paths"]
@@ -64,6 +73,7 @@ flowchart TB
   crate__ikarita_reader_js__word["module word"]
   crate__ikarita_reader_js__apps -.-> crate__ikarita_reader_js__browser
   crate__ikarita_reader_js__browser -.-> crate__ikarita_reader_js__apps
+  crate__ikarita_reader_js__browser -.-> crate__ikarita_reader_js__host
   crate__ikarita_reader_js__browser -.-> crate__ikarita_reader_js__manifest
   crate__ikarita_reader_js__browser -.-> crate__ikarita_reader_js__paths
   crate__ikarita_reader_js__browser -.-> crate__ikarita_reader_js__scan

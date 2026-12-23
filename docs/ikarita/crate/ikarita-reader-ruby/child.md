@@ -29,12 +29,11 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-ruby/src/child.rs:13`](../../../../crates/reader-ruby/src/child.rs#L13)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`crates/reader-ruby/src/child.rs:13`](../../../../crates/reader-ruby/src/child.rs#L13)
 - [module `ikarita-reader-ruby::parse`](parse.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/child.rs:16`](../../../../crates/reader-ruby/src/child.rs#L16)
-- [module `ikarita-reader-ruby::services`](services.md) · approximate · path in the code · [`crates/reader-ruby/src/child.rs:136`](../../../../crates/reader-ruby/src/child.rs#L136)
+- [module `ikarita-reader-ruby::services`](services.md) · approximate · path in the code · [`crates/reader-ruby/src/child.rs:135`](../../../../crates/reader-ruby/src/child.rs#L135)
 - [module `ikarita-reader-ruby::stack`](stack.md) · approximate · `use` line · [`crates/reader-ruby/src/child.rs:17`](../../../../crates/reader-ruby/src/child.rs#L17)
-- [module `ikarita-reader-ruby::tokens`](tokens.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/child.rs:18`](../../../../crates/reader-ruby/src/child.rs#L18)
-- [module `ikarita-reader-ruby::yaml`](yaml.md) · approximate · path in the code · [`crates/reader-ruby/src/child.rs:66`](../../../../crates/reader-ruby/src/child.rs#L66)
+- [module `ikarita-reader-ruby::yaml`](yaml.md) · approximate · path in the code · [`crates/reader-ruby/src/child.rs:65`](../../../../crates/reader-ruby/src/child.rs#L65)
 
 Indirect: 16 more parts, through the parts above.
 
@@ -59,13 +58,12 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 2 parts inside, 1 related part outside and 1 relation.
+This part has 1 part inside, 1 related part outside and 1 relation.
 
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   subgraph crate__ikarita_reader_ruby__child ["module child"]
-    crate__ikarita_reader_ruby__child__batch["module batch"]
     crate__ikarita_reader_ruby__child__files["module files"]
   end
   crate__ikarita_reader_ruby__child__files -.-> crate__ikarita_model
@@ -76,5 +74,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-reader-ruby::child::batch`](child/batch.md) · The bound of one request of the reader to its parse child (03e, 27a; D490): the most files and the most bytes in it. · uses 0, used by 0
 - [module `ikarita-reader-ruby::child::files`](child/files.md) · The side of the reader: the files of one run, parsed once each, with many files in each request to the parse child (03e, 27a; D163, D490). · uses 1, used by 0

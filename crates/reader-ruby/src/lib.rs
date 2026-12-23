@@ -37,7 +37,8 @@ mod routes;
 mod run;
 mod services;
 mod stack;
-mod tokens;
+#[cfg(test)]
+mod token_tests;
 mod views;
 mod word;
 mod yaml;

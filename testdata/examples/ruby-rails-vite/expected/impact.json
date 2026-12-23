@@ -1,0 +1,92 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "ruby-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app/javascript",
+    "selected": [
+      {
+        "part": "js-folder:app/javascript",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:app/javascript/entrypoints",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app/javascript/entrypoints",
+    "selected": [
+      {
+        "part": "js-file:app/javascript/entrypoints/application.js",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:app/javascript/entrypoints",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "ruby-app:.",
+    "selected": [
+      {
+        "part": "ruby-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app",
+    "selected": [
+      {
+        "part": "js-folder:app/javascript",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app/models",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app/models",
+    "selected": [
+      {
+        "part": "ruby-file:app/models/plant.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app/models",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

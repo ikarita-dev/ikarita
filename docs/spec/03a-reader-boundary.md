@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the reader boundary"
 description: "Specifies what a reader is, what it receives and gives back, its errors, the rules that each reader obeys, the outside commands, and the patterns."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T17:31:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T02:09:10+09:00" }
 ---
 
 This file specifies the boundary between the readers and the core: what a
@@ -125,7 +125,7 @@ Facts          { parts: [PartFact], uses: [UsesFact],
                  addresses: [AddressFact], routes: [RouteFact],
                  varAddresses: [VarAddressFact],                      // 0.1.0-alpha.8 (22a)
                  pathCalls: [PathCallFact],                           // 0.1.0-alpha.8 (22c)
-                 joins: [StableName], hosts: [StableName],            // 0.1.0-alpha.13 (27a, D423)
+                 joins: [StableName], hosts: [StableName],            // 0.1.0-alpha.13 (27a, D423); also of the PHP reader (31a, D556)
                  folderWords: [FolderWord],                           // 0.1.0-alpha.13 (27b, D431)
                  inside: [StableName],                                // 0.1.0-alpha.13 (27a, D440)
                  localCalls: [LocalCallFact], listens: [ListenFact], // 0.1.0-alpha.13 (27c, D441)
@@ -233,6 +233,8 @@ skips (see "Skipped folders"):
 | `go` | `go.mod` |
 | `wrangler` | `wrangler.toml`, `wrangler.json` or `wrangler.jsonc` |
 | `js` | `package.json`, `index.html`, or a code file or a component file of [19a](/spec/19a-js-reader.md); from `0.1.0-alpha.7` also `vercel.json` ([21c](/spec/21c-jobs.md)) |
+| `ruby` | the files of [27a](/spec/27a-ruby-reader.md) |
+| `php` | the files of [31a](/spec/31a-php-reader.md) |
 
 The core calls `read` only on a reader that recognises files. So a
 repository with no Go code needs no `go` command (D59). When no reader

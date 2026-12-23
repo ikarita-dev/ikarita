@@ -86,6 +86,7 @@ pub(crate) fn facts(
                     version: require.map(|(_, version)| version.clone()),
                     manifest: module.go_mod.clone(),
                     schema: None,
+                    by_default: false,
                 };
                 let key = (from.clone(), name.to_owned(), path.clone());
                 match used.get(&key) {

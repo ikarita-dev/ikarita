@@ -1,0 +1,320 @@
+{
+  "format": 8,
+  "parts": [
+    {
+      "name": "php-app:.",
+      "kind": "php-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Composer package",
+      "label": "acme/parts",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Shows which code the map reads when a file has an error.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "Shows which code the map reads when a file has an error.",
+          "place": {
+            "path": "composer.json",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "composer.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "composer.json"
+      ]
+    },
+    {
+      "name": "php-file:src/Clean.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Clean.php",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": {
+        "summary": "A file with no error: the other files name it.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "A file with no error: the other files name it.",
+          "place": {
+            "path": "src/Clean.php",
+            "line": 6
+          },
+          "lastLine": 6
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Clean.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Clean.php"
+      ]
+    },
+    {
+      "name": "php-file:src/ListArgument.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "ListArgument.php",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": {
+        "summary": "Calls a method with the named argument `list`, which PHP accepts: the map reads the whole file.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Calls a method with the named argument `list`, which PHP accepts: the map reads the whole file.",
+          "place": {
+            "path": "src/ListArgument.php",
+            "line": 6
+          },
+          "lastLine": 6
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/ListArgument.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/ListArgument.php"
+      ]
+    },
+    {
+      "name": "php-file:src/MethodError.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "MethodError.php",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": {
+        "summary": "Has an error in one method: only that statement is hidden.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Has an error in one method: only that statement is hidden.",
+          "place": {
+            "path": "src/MethodError.php",
+            "line": 6
+          },
+          "lastLine": 6
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/MethodError.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/MethodError.php"
+      ]
+    },
+    {
+      "name": "php-file:src/TopError.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "TopError.php",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/TopError.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/TopError.php"
+      ]
+    },
+    {
+      "name": "php-folder:src",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Clean.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "php-file:src/ListArgument.php",
+      "to": "php-file:src/Clean.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "src/ListArgument.php",
+            "line": 10
+          },
+          "name": "Acme\\Parts\\Clean"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/ListArgument.php",
+      "to": "php-file:src/MethodError.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "src/ListArgument.php",
+            "line": 10
+          },
+          "name": "Acme\\Parts\\MethodError"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/MethodError.php",
+      "to": "php-file:src/Clean.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "src/MethodError.php",
+            "line": 15
+          },
+          "name": "Acme\\Parts\\Clean"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "PHP code in configuration files, route files and templates",
+      "place": null
+    },
+    {
+      "text": "PHP files that the map reads only in part",
+      "place": {
+        "path": "src/MethodError.php",
+        "line": null
+      }
+    },
+    {
+      "text": "PHP files that the map reads only in part",
+      "place": {
+        "path": "src/TopError.php",
+        "line": null
+      }
+    },
+    {
+      "text": "PHP routes, views and commands",
+      "place": null
+    },
+    {
+      "text": "PHP schedules, addresses and content folders",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "classes and functions that a service container, a facade, a hook or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

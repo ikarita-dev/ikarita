@@ -1,0 +1,1009 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 387,
+      "height": 628,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 326.8,
+        "height": 492,
+        "heightNow": 492
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 192.8,
+        "height": 28,
+        "text": "content-shared · 3 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-shared",
+          "x": 126.8,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        }
+      ],
+      "contains": "M193.4 64C193.4 95 140.4 95 140.4 126L140.4 142L140.4 148",
+      "boxes": [
+        {
+          "part": "dir:apps",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 91.4,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:packages/lessons",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 91.4,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "content-folder:content",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 91.4,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "dir:apps",
+          "to": "content-folder:content",
+          "removed": false,
+          "path": "M232.2 298C232.2 321 312.4 321 312.4 344L312.4 456C312.4 475.5 232.2 475.5 232.2 495",
+          "arrow": {
+            "x": 232.2,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "dir:apps",
+          "to": "js-app:packages/lessons",
+          "removed": false,
+          "path": "M154.6 298C154.6 321.5 193.4 321.5 193.4 345",
+          "arrow": {
+            "x": 193.4,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-app:packages/lessons",
+          "to": "content-folder:content",
+          "removed": false,
+          "path": "M193.4 448C193.4 471.5 154.6 471.5 154.6 495",
+          "arrow": {
+            "x": 154.6,
+            "y": 502,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "dir:apps",
+      "width": 582,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 135.2,
+        "height": 28,
+        "text": "apps/ · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-shared",
+          "x": 166.9,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "dir:apps",
+          "text": "apps/",
+          "x": 334.1,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M374.6 64C374.6 95 111.6 95 111.6 126L111.6 142L111.6 148",
+      "boxes": [
+        {
+          "part": "ruby-app:apps/help",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:apps/web",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "content-folder:content",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 74.5,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "js-app:packages/lessons",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 280.5,
+          "y": 396,
+          "width": 227,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-app:apps/web",
+          "to": "js-app:packages/lessons",
+          "removed": false,
+          "path": "M410 298L410 318L410 334C410 361.5 394 361.5 394 389",
+          "arrow": {
+            "x": 394,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-app:apps/help",
+          "to": "content-folder:content",
+          "removed": false,
+          "path": "M172 298L172 318L172 334C172 361.5 160.5 361.5 160.5 389",
+          "arrow": {
+            "x": 160.5,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-app:apps/web",
+      "width": 406,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 32,
+        "y": 134,
+        "width": 341.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 46,
+        "y": 148,
+        "width": 207.2,
+        "height": 28,
+        "text": "Next.js app web · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-shared",
+          "x": 30,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "dir:apps",
+          "text": "apps/",
+          "x": 197.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-app:apps/web",
+          "text": "web",
+          "x": 303.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M339.2 64C339.2 95 149.6 95 149.6 126L149.6 142L149.6 148",
+      "boxes": [
+        {
+          "part": "js-folder:apps/web/app",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 100.6,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:packages/lessons",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 89.1,
+          "y": 396,
+          "width": 227,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-folder:apps/web/app",
+          "to": "js-app:packages/lessons",
+          "removed": false,
+          "path": "M202.6 298L202.6 318L202.6 334L202.6 389",
+          "arrow": {
+            "x": 202.6,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-app:packages/lessons",
+      "width": 459,
+      "height": 588,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 242,
+        "width": 398.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 256,
+        "width": 264.8,
+        "height": 28,
+        "text": "library @school/lessons · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-shared",
+          "x": 66.3,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "js-app:packages/lessons",
+          "text": "@school/lessons",
+          "x": 233.5,
+          "y": 30,
+          "width": 159,
+          "height": 34
+        }
+      ],
+      "contains": "M313 64C313 87 332.4 87 332.4 110L332.4 180C332.4 207 176.4 207 176.4 234L176.4 250L176.4 256",
+      "boxes": [
+        {
+          "part": "js-app:apps/web",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 143.4,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "js-file:packages/lessons/index.js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 127.4,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "content-folder:content",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 143.4,
+          "y": 504,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-app:apps/web",
+          "to": "js-file:packages/lessons/index.js",
+          "removed": false,
+          "path": "M229.4 172C229.4 203 325.8 203 325.8 234L325.8 250L325.8 248L325.8 292C325.8 297.5 229.4 297.5 229.4 303",
+          "arrow": {
+            "x": 229.4,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:packages/lessons/index.js",
+          "to": "content-folder:content",
+          "removed": false,
+          "path": "M229.4 406L229.4 426L229.4 442L229.4 497",
+          "arrow": {
+            "x": 229.4,
+            "y": 504,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:apps/web/app",
+      "width": 512,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 103,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 117,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder app · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-shared",
+          "x": 30,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "dir:apps",
+          "text": "apps/",
+          "x": 197.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-app:apps/web",
+          "text": "web",
+          "x": 303.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:apps/web/app",
+          "text": "app",
+          "x": 409.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M445.2 64C445.2 95 202.6 95 202.6 126L202.6 142L202.6 148",
+      "boxes": [
+        {
+          "part": "js-folder:apps/web/app/learn",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 153.6,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:packages/lessons",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 142.1,
+          "y": 396,
+          "width": 227,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-folder:apps/web/app/learn",
+          "to": "js-app:packages/lessons",
+          "removed": false,
+          "path": "M255.6 298L255.6 318L255.6 334L255.6 389",
+          "arrow": {
+            "x": 255.6,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:apps/web/app/learn",
+      "width": 627,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 153.3,
+        "y": 134,
+        "width": 319.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 167.3,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "folder learn · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-shared",
+          "x": 30,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "dir:apps",
+          "text": "apps/",
+          "x": 197.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-app:apps/web",
+          "text": "web",
+          "x": 303.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:apps/web/app",
+          "text": "app",
+          "x": 409.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:apps/web/app/learn",
+          "text": "learn",
+          "x": 515.2,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M555.7 64C555.7 95 260.1 95 260.1 126L260.1 142L260.1 148",
+      "boxes": [
+        {
+          "part": "js-file:apps/web/app/learn/page.tsx",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 211.1,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:packages/lessons",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 199.6,
+          "y": 396,
+          "width": 227,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:apps/web/app/learn/page.tsx",
+          "to": "js-app:packages/lessons",
+          "removed": false,
+          "path": "M313.1 298L313.1 318L313.1 334L313.1 389",
+          "arrow": {
+            "x": 313.1,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "ruby-app:apps/help",
+      "width": 407,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 36.2,
+        "y": 134,
+        "width": 334,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 50.2,
+        "y": 148,
+        "width": 200,
+        "height": 28,
+        "text": "Rails app help · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-shared",
+          "x": 30,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "dir:apps",
+          "text": "apps/",
+          "x": 197.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:apps/help",
+          "text": "help",
+          "x": 303.2,
+          "y": 30,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M339.8 64C339.8 95 150.2 95 150.2 126L150.2 142L150.2 148",
+      "boxes": [
+        {
+          "part": "ruby-folder:apps/help/app",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 101.2,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "content-folder:content",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 117.2,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-folder:apps/help/app",
+          "to": "content-folder:content",
+          "removed": false,
+          "path": "M203.2 298L203.2 318L203.2 334L203.2 389",
+          "arrow": {
+            "x": 203.2,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "ruby-folder:apps/help/app",
+      "width": 512,
+      "height": 630,
+      "rowCount": 5,
+      "frame": {
+        "x": 103,
+        "y": 134,
+        "width": 305.2,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 117,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder app · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-shared",
+          "x": 30,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "dir:apps",
+          "text": "apps/",
+          "x": 197.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:apps/help",
+          "text": "help",
+          "x": 303.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:apps/help/app",
+          "text": "app",
+          "x": 409.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M445.2 64C445.2 95 202.6 95 202.6 126L202.6 142L202.6 148",
+      "boxes": [
+        {
+          "part": "ruby-folder:apps/help/app/controllers",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 153.6,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-folder:apps/help/app/models",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 153.6,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "content-folder:content",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 169.6,
+          "y": 546,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-folder:apps/help/app/controllers",
+          "to": "ruby-folder:apps/help/app/models",
+          "removed": false,
+          "path": "M255.6 298L255.6 345",
+          "arrow": {
+            "x": 255.6,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-folder:apps/help/app/models",
+          "to": "content-folder:content",
+          "removed": false,
+          "path": "M255.6 448L255.6 468L255.6 484L255.6 539",
+          "arrow": {
+            "x": 255.6,
+            "y": 546,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "ruby-folder:apps/help/app/controllers",
+      "width": 673,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 158.7,
+        "y": 134,
+        "width": 355.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 172.7,
+        "y": 148,
+        "width": 221.6,
+        "height": 28,
+        "text": "Rails controllers · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-shared",
+          "x": 30,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "dir:apps",
+          "text": "apps/",
+          "x": 197.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:apps/help",
+          "text": "help",
+          "x": 303.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:apps/help/app",
+          "text": "app",
+          "x": 409.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:apps/help/app/controllers",
+          "text": "controllers",
+          "x": 515.2,
+          "y": 30,
+          "width": 127.8,
+          "height": 34
+        }
+      ],
+      "contains": "M579.1 64C579.1 95 283.5 95 283.5 126L283.5 142L283.5 148",
+      "boxes": [
+        {
+          "part": "ruby-file:apps/help/app/controllers/faqs_controller.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 234.5,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-folder:apps/help/app/models",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 250.5,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-file:apps/help/app/controllers/faqs_controller.rb",
+          "to": "ruby-folder:apps/help/app/models",
+          "removed": false,
+          "path": "M336.5 298L336.5 318L336.5 334L336.5 389",
+          "arrow": {
+            "x": 336.5,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "ruby-folder:apps/help/app/models",
+      "width": 634,
+      "height": 588,
+      "rowCount": 5,
+      "frame": {
+        "x": 157.2,
+        "y": 242,
+        "width": 319.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 171.2,
+        "y": 256,
+        "width": 185.6,
+        "height": 28,
+        "text": "Rails models · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-shared",
+          "x": 30,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "dir:apps",
+          "text": "apps/",
+          "x": 197.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:apps/help",
+          "text": "help",
+          "x": 303.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:apps/help/app",
+          "text": "app",
+          "x": 409.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:apps/help/app/models",
+          "text": "models",
+          "x": 515.2,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M559.6 64C559.6 87 434.9 87 434.9 110L434.9 180C434.9 207 264 207 264 234L264 250L264 256",
+      "boxes": [
+        {
+          "part": "ruby-folder:apps/help/app/controllers",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 219.1,
+          "y": 118,
+          "width": 195.8,
+          "height": 54
+        },
+        {
+          "part": "ruby-file:apps/help/app/models/faq.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 215,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "content-folder:content",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 231,
+          "y": 504,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-file:apps/help/app/models/faq.rb",
+          "to": "content-folder:content",
+          "removed": false,
+          "path": "M317 406L317 426L317 442L317 497",
+          "arrow": {
+            "x": 317,
+            "y": 504,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-folder:apps/help/app/controllers",
+          "to": "ruby-file:apps/help/app/models/faq.rb",
+          "removed": false,
+          "path": "M317 172C317 203 373.8 203 373.8 234L373.8 250L373.8 248L373.8 292C373.8 297.5 317 297.5 317 303",
+          "arrow": {
+            "x": 317,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

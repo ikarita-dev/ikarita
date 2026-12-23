@@ -4,12 +4,19 @@
 const { spawn } = require('node:child_process');
 const { NAME, BINARY } = require('./repo');
 
+// The servers that run: a test that fails before its `stop` leaves one, so
+// the end of the worker process ends them.
+const running = new Set();
+process.on('exit', () => running.forEach((child) => child.kill('SIGKILL')));
+
 // The command in a terminal: the server and its address. `more` are more
 // variables of its environment.
 function serve(repo, args, more = {}) {
   const child = spawn(BINARY, args, {
     cwd: repo.root, env: { ...repo.env, [`${NAME.toUpperCase()}_TEST_TERMINAL`]: '1', ...more }, stdio: ['ignore', 'pipe', 'pipe'],
   });
+  running.add(child);
+  child.on('close', () => running.delete(child));
   return new Promise((resolve, reject) => {
     let text = '';
     child.stdout.on('data', (chunk) => {

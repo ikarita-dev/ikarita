@@ -82,6 +82,15 @@ impl Catalog {
                     "packages.txt: the row of {name} has no lib, the constant of the gem"
                 ));
             }
+            // An extension of PHP can have only functions, and no class.
+            if row.ecosystem == Ecosystem::Packagist
+                && row.lib.is_none()
+                && !row.package.starts_with("ext-")
+            {
+                problems.push(format!(
+                    "packages.txt: the row of {name} has no lib, the namespace of the package"
+                ));
+            }
             if row.ecosystem == Ecosystem::Npm && NO_ROW.iter().any(reaches) {
                 problems.push(format!(
                     "packages.txt: {name} reaches a data store of Cloudflare"

@@ -4,7 +4,7 @@ title: "ikarita spec — the TypeScript and JavaScript reader: files, Apps, word
 description: "How the TypeScript and JavaScript reader finds its files and its Apps (packages, plain websites, Worker projects), gives their word, outputs and tags, which configuration it reads as data, its parser, its limits and its speed."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T13:56:20+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T02:09:10+09:00" }
 ---
 
 This file is the first of five files on the TypeScript and JavaScript
@@ -217,6 +217,16 @@ of a folder with `config/importmap.rb` that has no App. The reader gives
 them in the list `joins` of its facts. The second is an App with the word
 `browser code` and one folder `app/javascript` with that word, which holds
 its files. With no Rails app, each stays an App.
+
+**From the PHP reader (release A of issue 9; 31a, D556, D604, D605)** a
+PHP app is such an App too. The rules:
+
+- In or below the folder of a Rails or PHP app, `vite`, `vp`, `mix` and
+  `encore` are build commands, and a `vite.config.js` is no sign of a
+  website. So a Rails app with Vite is one box now.
+- The `package.json` in the folder of a PHP app joins it unless it shows a
+  program or a website of its own.
+- An `index.html` below the served folder of a PHP app gives no website.
 
 # The word, the outputs and the tags
 

@@ -1,0 +1,17 @@
+{
+    "name": "acme/desk",
+    "type": "project",
+    "description": "The help desk: customers write tickets and agents answer them.",
+    "require": {
+        "php": ">=8.4",
+        "ext-pdo_pgsql": "*",
+        "doctrine/orm": "^3.8",
+        "symfony/asset-mapper": "^8",
+        "symfony/framework-bundle": "^8",
+        "symfony/messenger": "^8",
+        "symfony/postmark-mailer": "^8"
+    },
+    "autoload": {
+        "psr-4": { "App\\": "src/" }
+    }
+}

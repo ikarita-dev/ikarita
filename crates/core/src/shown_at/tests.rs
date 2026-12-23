@@ -200,6 +200,7 @@ fn only_a_relation_that_carries_the_content_is_followed() {
         FactKind::Path,
         FactKind::GoImport,
         FactKind::Constant,
+        FactKind::ClassName,
         FactKind::Calls,
     ] {
         let web = Web::new()

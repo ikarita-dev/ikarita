@@ -1,0 +1,11 @@
+{
+    "name": "acme/driver",
+    "type": "project",
+    "description": "A Symfony app with a driver in doctrine.yaml, and Redis.",
+    "require": {
+        "ext-redis": "*",
+        "doctrine/orm": "^3.8",
+        "symfony/framework-bundle": "^8"
+    },
+    "autoload": { "psr-4": { "App\\": "src/" } }
+}

@@ -202,7 +202,8 @@ In this order, each value a string (02a, "Facts"; the words are in
 | `name` | Value | From |
 | --- | --- | --- |
 | `package` | `<name> <version> in <manifest>`; with no version, `<name> in <manifest>`; for a Rust dependency matched by a feature, `<name> <version> (feature <feature>) in <manifest>` | each distinct (name, version, manifest, feature) of a fact; the name is the field `package` of the fact (`drizzle-orm`, not `drizzle-orm/pg-core`; for Go the module path of the `require` line) |
-| `schema` | the path of the Prisma schema that gives the provider | the field `schema` of each `@prisma/client` fact matched by a provider |
+| `schema` | the path of the file that sets the engine: a Prisma schema, or a configuration file (27c, 31c) | the field `schema` of each fact matched by a variant |
+| `default-of` | the same for a file that holds only a default (31c, D573) | the fields `schema` and `byDefault` |
 | `variable` | a name | each `VariableFact` whose place is in a file of a used fact of this part; from `0.1.0-alpha.8` only when its name also starts with a prefix of the target, by the longest prefix (D323) |
 | `variable-by-name` | a name | each other `VariableFact` of the repository whose name starts with a prefix of the target (`STRIPE_`), not already a `variable` |
 

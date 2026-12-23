@@ -118,6 +118,7 @@ fn js(joins: bool) -> Facts {
             variants: Vec::new(),
             declared: true,
             schema: None,
+            by_default: false,
             place: Place::line("package.json", 9),
         }],
         joins: if joins {

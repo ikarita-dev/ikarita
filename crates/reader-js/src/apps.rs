@@ -5,6 +5,7 @@
 
 use std::collections::{HashMap, HashSet};
 
+use crate::host::Host;
 use crate::leave::{self, is_left_out_folder};
 use crate::paths::{
     at_or_below, extension, file_name, folder_of, in_folder, is_code, join, upward,
@@ -18,7 +19,7 @@ pub(crate) enum Source {
     Worker,
     Website,
     Program,
-    /// The folder `app/javascript` of importmap of Rails (D423).
+    /// The browser code of an import map of Rails or Symfony (D423, D556).
     Importmap,
 }
 
@@ -112,7 +113,7 @@ pub(crate) fn find(repo: &Repo<'_>) -> Apps {
         .packages
         .keys()
         .copied()
-        .filter(|folder| clean_folder(folder, &[]))
+        .filter(|folder| clean_folder(folder, &[]) && !Host::serves(repo, folder))
         .collect();
     let mut named: HashMap<&str, Vec<&str>> = HashMap::new();
     for (folder, package) in &repo.packages {
@@ -131,7 +132,10 @@ pub(crate) fn find(repo: &Repo<'_>) -> Apps {
     let mut list: Vec<App> = Vec::new();
     for folder in &candidates {
         let package = &repo.packages[folder];
-        let sign = !package.lists[0].is_empty()
+        // In a PHP app, a package with only build tools still names the
+        // folder of the browser code (31a, D604).
+        let sign = Host::of(repo, folder) == Some(Host::Php)
+            || !package.lists[0].is_empty()
             || package.has_entry
             || package.name.as_deref().is_some_and(|name| {
                 named
@@ -224,23 +228,13 @@ pub(crate) fn script_files(script: &str, folder: &str) -> Vec<String> {
         .collect()
 }
 
-/// The browser code of importmap (D423): the folder `app/javascript` of
-/// each folder with `config/importmap.rb` and a code file in it that is not
-/// left out, when no App has that folder.
+/// The browser code of an import map (D423, D556): its folder, when it has
+/// a code file that is not left out and no App has that folder.
 fn importmaps(repo: &Repo<'_>, list: &mut Vec<App>) {
     for path in repo.files.iter() {
-        let Some(rails) = path
-            .strip_suffix("config/importmap.rb")
-            .filter(|rest| rest.is_empty() || rest.ends_with('/'))
-        else {
+        let Some(folder) = crate::browser::importmap_folder(path) else {
             continue;
         };
-        let rails = if rails.is_empty() {
-            "."
-        } else {
-            rails.trim_end_matches('/')
-        };
-        let folder = crate::browser::importmap_folder(rails);
         let code = repo.files.iter().any(|file| {
             is_code(file)
                 && at_or_below(&folder, file)
@@ -273,8 +267,9 @@ fn websites(repo: &Repo<'_>, list: &mut Vec<App>) {
     });
     for folder in folders {
         let taken = list.iter().any(|app| {
-            at_or_below(&app.folder, folder) && !crate::browser::beside_rails(repo, app, folder)
-        }) || found.iter().any(|website| at_or_below(website, folder));
+            at_or_below(&app.folder, folder) && !crate::browser::beside_host(repo, app, folder)
+        }) || found.iter().any(|website| at_or_below(website, folder))
+            || Host::serves(repo, folder);
         if taken {
             continue;
         }
