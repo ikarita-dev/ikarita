@@ -22,12 +22,23 @@ None.
 
 ## Uses
 
-None.
+- [PHP file `app/Models/Order.php`](+o+rder~2ephp.md) · exact · class `App\Models\Order` · [`app/Models/Customer.php:12`](../../../../../../app/Models/Customer.php#L12)
+
+Indirect: 1 more part, through the parts above.
 
 ## Used by
 
-None.
+- [PHP file `app/Models/Order.php`](+o+rder~2ephp.md) · exact · class `App\Models\Customer` · [`app/Models/Order.php:20`](../../../../../../app/Models/Order.php#L20)
+
+Indirect: 4 more parts, through the parts above.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__app___Pm_Podels___Pc_Pustomer_T2ephp["PHP file Customer.php"]:::this
+  php_app___Aroot__app___Pm_Podels___Po_Prder_T2ephp["PHP file Order.php"]
+  php_app___Aroot__app___Pm_Podels___Pc_Pustomer_T2ephp --> php_app___Aroot__app___Pm_Podels___Po_Prder_T2ephp
+  php_app___Aroot__app___Pm_Podels___Po_Prder_T2ephp --> php_app___Aroot__app___Pm_Podels___Pc_Pustomer_T2ephp
+  classDef this stroke-width:3px
+```

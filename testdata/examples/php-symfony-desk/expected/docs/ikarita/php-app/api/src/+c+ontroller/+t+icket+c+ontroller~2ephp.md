@@ -22,7 +22,8 @@ None.
 
 ## Uses
 
-None.
+- [Messenger messages `api/src/Message`](../+m+essage.md) · exact · 1 relation of a part inside · [`api/src/Controller/TicketController.php:5`](../../../../../../api/src/Controller/TicketController.php#L5)
+- [Doctrine repositories `api/src/Repository`](../+r+epository.md) · exact · 1 relation of a part inside · [`api/src/Controller/TicketController.php:6`](../../../../../../api/src/Controller/TicketController.php#L6)
 
 ## Used by
 
@@ -30,4 +31,13 @@ None.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app__api__src___Pc_Pontroller___Pt_Picket_Pc_Pontroller_T2ephp["PHP file TicketController.php"]:::this
+  php_app__api__src___Pm_Pessage["Messenger messages Message"]:::outside
+  php_app__api__src___Pr_Pepository["Doctrine repositories Repository"]:::outside
+  php_app__api__src___Pc_Pontroller___Pt_Picket_Pc_Pontroller_T2ephp --> php_app__api__src___Pm_Pessage
+  php_app__api__src___Pc_Pontroller___Pt_Picket_Pc_Pontroller_T2ephp --> php_app__api__src___Pr_Pepository
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

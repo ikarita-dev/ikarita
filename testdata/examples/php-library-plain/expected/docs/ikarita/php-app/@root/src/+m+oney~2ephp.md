@@ -26,8 +26,19 @@ None.
 
 ## Used by
 
-None.
+- [PHP file `src/Invoice.php`](+i+nvoice~2ephp.md) · exact · class `Acme\Invoices\Money` · [`src/Invoice.php:17`](../../../../../src/Invoice.php#L17)
+- [PHP file `src/Line.php`](+l+ine~2ephp.md) · exact · class `Acme\Invoices\Money` · [`src/Line.php:12`](../../../../../src/Line.php#L12)
+
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__src___Pi_Pnvoice_T2ephp["PHP file Invoice.php"]
+  php_app___Aroot__src___Pl_Pine_T2ephp["PHP file Line.php"]
+  php_app___Aroot__src___Pm_Poney_T2ephp["PHP file Money.php"]:::this
+  php_app___Aroot__src___Pi_Pnvoice_T2ephp --> php_app___Aroot__src___Pm_Poney_T2ephp
+  php_app___Aroot__src___Pl_Pine_T2ephp --> php_app___Aroot__src___Pm_Poney_T2ephp
+  classDef this stroke-width:3px
+```

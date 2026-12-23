@@ -169,7 +169,7 @@ the folder. From a part P it goes to each part that uses P (the relation
 "used by"), and from there again.
 
 1. **The relations.** The walk follows the relations between two code
-   parts: `import`, `use-line`, `path`, `go-import`, `constant` and
+   parts: `import`, `use-line`, `path`, `go-import`, `constant`, `class-name` and
    `calls` (a page that calls a route of its own site, 22c: the route
    reads the content and the page shows it). It does not follow
    `package-dependency`, `cargo-dependency`, `served-folder`, `binding`,

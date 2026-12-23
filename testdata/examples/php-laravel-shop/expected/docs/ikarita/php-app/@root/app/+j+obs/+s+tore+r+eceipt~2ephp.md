@@ -26,8 +26,15 @@ None.
 
 ## Used by
 
-None.
+- [event listeners `app/Listeners`](../+l+isteners.md) · exact · 1 relation of a part inside · [`app/Listeners/SendReceipt.php:6`](../../../../../../app/Listeners/SendReceipt.php#L6)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__app___Pj_Pobs___Ps_Ptore_Pr_Peceipt_T2ephp["PHP file StoreReceipt.php"]:::this
+  php_app___Aroot__app___Pl_Pisteners["event listeners Listeners"]:::outside
+  php_app___Aroot__app___Pl_Pisteners --> php_app___Aroot__app___Pj_Pobs___Ps_Ptore_Pr_Peceipt_T2ephp
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

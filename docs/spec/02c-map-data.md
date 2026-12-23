@@ -112,7 +112,7 @@ Part { name, kind, role, form, word, label, parent, outputs,
 
 ## The version field
 
-`format` is `2`; from the content folders and the static folders it is `6`, for the fact `reads-folder` of a relation and the facts `files`, `folders`, `shown-at` and `served-at` of a part ([28a](/spec/28a-content-and-static-folders.md), D543); from the Ruby reader (release A of issue 8) it is `5`, for the fact `constant` of a relation ([27d](/spec/27d-ruby-examples.md), "The data", D412); from `0.1.0-alpha.8` it is `4`, for the facts `address`
+`format` is `2`; from the PHP reader (release A of issue 9) it is `8`, for the fact `class-name` of a relation ([31d](/spec/31d-php-examples.md), D575); from the content folders and the static folders it is `6`, for the fact `reads-folder` of a relation and the facts `files`, `folders`, `shown-at` and `served-at` of a part ([28a](/spec/28a-content-and-static-folders.md), D543); from the Ruby reader (release A of issue 8) it is `5`, for the fact `constant` of a relation ([27d](/spec/27d-ruby-examples.md), "The data", D412); from `0.1.0-alpha.8` it is `4`, for the facts `address`
 and `calls` of a relation and the fact `host` of a part
 ([22d](/spec/22d-addresses-view.md), "The data", D316); from `0.1.0-alpha.7` it is `3`, for the facts `package`,
 `consumes` and `runs` of a relation and the new names of facts

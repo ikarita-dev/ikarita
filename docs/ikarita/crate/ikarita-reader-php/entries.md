@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > The texts of what the PHP reader did not look for, or could not read, with their places.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit f1bf27a.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit c9f513f.
 
 ## Entry points and pages
 
@@ -32,6 +32,7 @@ Indirect: 2 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita-reader-php::facts`](facts.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/facts.rs:6`](../../../../crates/reader-php/src/facts.rs#L6)
+- [module `ikarita-reader-php::lines`](lines.md) · approximate · `use` line · [`crates/reader-php/src/lines.rs:7`](../../../../crates/reader-php/src/lines.rs#L7)
 
 ## Neighbours
 
@@ -41,9 +42,11 @@ flowchart TB
   crate__ikarita_reader_php__child["module child"]
   crate__ikarita_reader_php__entries["module entries"]:::this
   crate__ikarita_reader_php__facts["module facts"]
+  crate__ikarita_reader_php__lines["module lines"]
   crate__ikarita_reader_php__entries -.-> crate__ikarita_model
   crate__ikarita_reader_php__entries -.-> crate__ikarita_reader_php__child
   crate__ikarita_reader_php__facts -.-> crate__ikarita_reader_php__entries
+  crate__ikarita_reader_php__lines -.-> crate__ikarita_reader_php__entries
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

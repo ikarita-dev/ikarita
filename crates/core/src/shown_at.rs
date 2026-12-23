@@ -19,6 +19,7 @@ const fn is_followed(fact: FactKind) -> bool {
             | FactKind::Path
             | FactKind::GoImport
             | FactKind::Constant
+            | FactKind::ClassName
             | FactKind::Calls
     )
 }

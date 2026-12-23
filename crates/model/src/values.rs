@@ -239,8 +239,12 @@ machine_values! {
         /// (D321): approximate.
         Calls = "calls",
         /// A Ruby file names a constant that the used file owns (27c,
-        /// D403): approximate.
+        /// D403), or a PHP file names a function, a plain path or a table
+        /// of a framework (31c): approximate.
         Constant = "constant",
+        /// A PHP file names a class of the used file, and the rules of PHP
+        /// and of Composer give that one file (31c, D565): exact.
+        ClassName = "class-name",
         /// A file reads a content folder or a static folder (28a, D505):
         /// approximate.
         ReadsFolder = "reads-folder",

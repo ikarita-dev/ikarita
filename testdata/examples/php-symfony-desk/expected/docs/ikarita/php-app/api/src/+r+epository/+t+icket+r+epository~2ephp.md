@@ -22,12 +22,26 @@ None.
 
 ## Uses
 
-None.
+- [Doctrine entities `api/src/Entity`](../+e+ntity.md) · exact · 1 relation of a part inside · [`api/src/Repository/TicketRepository.php:5`](../../../../../../api/src/Repository/TicketRepository.php#L5)
 
 ## Used by
 
-None.
+- [Symfony controllers `api/src/Controller`](../+c+ontroller.md) · exact · 1 relation of a part inside · [`api/src/Controller/TicketController.php:6`](../../../../../../api/src/Controller/TicketController.php#L6)
+- [Doctrine entities `api/src/Entity`](../+e+ntity.md) · exact · 1 relation of a part inside · [`api/src/Entity/Ticket.php:5`](../../../../../../api/src/Entity/Ticket.php#L5)
+- [message handlers `api/src/MessageHandler`](../+m+essage+h+andler.md) · exact · 1 relation of a part inside · [`api/src/MessageHandler/CloseTicketHandler.php:6`](../../../../../../api/src/MessageHandler/CloseTicketHandler.php#L6)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app__api__src___Pr_Pepository___Pt_Picket_Pr_Pepository_T2ephp["PHP file TicketRepository.php"]:::this
+  php_app__api__src___Pc_Pontroller["Symfony controllers Controller"]:::outside
+  php_app__api__src___Pe_Pntity["Doctrine entities Entity"]:::outside
+  php_app__api__src___Pm_Pessage_Ph_Pandler["message handlers MessageHandler"]:::outside
+  php_app__api__src___Pr_Pepository___Pt_Picket_Pr_Pepository_T2ephp --> php_app__api__src___Pe_Pntity
+  php_app__api__src___Pc_Pontroller --> php_app__api__src___Pr_Pepository___Pt_Picket_Pr_Pepository_T2ephp
+  php_app__api__src___Pe_Pntity --> php_app__api__src___Pr_Pepository___Pt_Picket_Pr_Pepository_T2ephp
+  php_app__api__src___Pm_Pessage_Ph_Pandler --> php_app__api__src___Pr_Pepository___Pt_Picket_Pr_Pepository_T2ephp
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

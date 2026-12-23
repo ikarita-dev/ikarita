@@ -374,34 +374,12 @@
       "contains": "M673.4 64C673.4 95 133.2 95 133.2 126L133.2 142L133.2 148",
       "boxes": [
         {
-          "part": "php-file:app/helpers.php",
+          "part": "php-folder:app/Listeners",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 70,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "php-folder:app/Contracts",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 308,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "php-folder:app/Events",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 546,
+          "x": 189,
           "y": 202,
           "width": 204,
           "height": 96
@@ -412,29 +390,40 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 784,
+          "x": 427,
           "y": 202,
           "width": 204,
           "height": 96
         },
         {
-          "part": "php-folder:app/Jobs",
+          "part": "php-folder:app/Providers",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 665,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:app/Events",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 70,
+          "x": 189,
           "y": 352,
           "width": 204,
           "height": 96
         },
         {
-          "part": "php-folder:app/Listeners",
+          "part": "php-folder:app/Services",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 308,
+          "x": 427,
           "y": 352,
           "width": 204,
           "height": 96
@@ -445,24 +434,24 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 546,
+          "x": 665,
           "y": 352,
           "width": 204,
           "height": 96
         },
         {
-          "part": "php-folder:app/Observers",
+          "part": "php-folder:app/Jobs",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 784,
-          "y": 352,
+          "row": 4,
+          "x": 70,
+          "y": 502,
           "width": 204,
           "height": 96
         },
         {
-          "part": "php-folder:app/Providers",
+          "part": "php-file:app/helpers.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -473,7 +462,7 @@
           "height": 96
         },
         {
-          "part": "php-folder:app/Services",
+          "part": "php-folder:app/Contracts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -482,25 +471,180 @@
           "y": 502,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "php-folder:app/Observers",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 784,
+          "y": 502,
+          "width": 204,
+          "height": 96
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "php-folder:app/Events",
+          "to": "php-folder:app/Models",
+          "removed": false,
+          "path": "M342.7 352C342.7 326 728.2 319 728.2 345",
+          "arrow": {
+            "x": 728.2,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:app/Http",
+          "to": "php-folder:app/Events",
+          "removed": false,
+          "path": "M477.3 298C477.3 321.5 291 321.5 291 345",
+          "arrow": {
+            "x": 291,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:app/Http",
+          "to": "php-folder:app/Models",
+          "removed": false,
+          "path": "M580.7 298C580.7 321.5 805.8 321.5 805.8 345",
+          "arrow": {
+            "x": 805.8,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:app/Http",
+          "to": "php-folder:app/Services",
+          "removed": false,
+          "path": "M529 298C529 321.5 490.2 321.5 490.2 345",
+          "arrow": {
+            "x": 490.2,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:app/Listeners",
+          "to": "php-folder:app/Events",
+          "removed": false,
+          "path": "M329.8 298C329.8 321.5 239.3 321.5 239.3 345",
+          "arrow": {
+            "x": 239.3,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:app/Listeners",
+          "to": "php-folder:app/Jobs",
+          "removed": false,
+          "path": "M252.2 298C252.2 321 172 321 172 344L172 456L172 495",
+          "arrow": {
+            "x": 172,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:app/Models",
+          "to": "php-folder:app/Observers",
+          "removed": false,
+          "path": "M728.2 448C728.2 471.5 847.2 471.5 847.2 495",
+          "arrow": {
+            "x": 847.2,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:app/Observers",
+          "to": "php-folder:app/Models",
+          "removed": false,
+          "path": "M805.8 455C805.8 478.5 924.8 478.5 924.8 502",
+          "arrow": {
+            "x": 805.8,
+            "y": 448,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "php-folder:app/Providers",
+          "to": "php-folder:app/Contracts",
+          "removed": false,
+          "path": "M805.8 298C805.8 321 648 321 648 344L648 456C648 475.5 686.8 475.5 686.8 495",
+          "arrow": {
+            "x": 686.8,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:app/Providers",
+          "to": "php-folder:app/Services",
+          "removed": false,
+          "path": "M728.2 298C728.2 321.5 567.8 321.5 567.8 345",
+          "arrow": {
+            "x": 567.8,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:app/Services",
+          "to": "php-file:app/helpers.php",
+          "removed": false,
+          "path": "M490.2 448C490.2 471.5 410 471.5 410 495",
+          "arrow": {
+            "x": 410,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:app/Services",
+          "to": "php-folder:app/Contracts",
+          "removed": false,
+          "path": "M567.8 448C567.8 471.5 609.2 471.5 609.2 495",
+          "arrow": {
+            "x": 609.2,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:app/Services",
+          "to": "php-folder:app/Models",
+          "removed": false,
+          "path": "M631 400L658 400",
+          "arrow": {
+            "x": 665,
+            "y": 400,
+            "direction": "right"
+          }
+        }
+      ]
     },
     {
       "open": "php-folder:app/Contracts",
       "width": 567,
-      "height": 328,
-      "rowCount": 3,
+      "height": 436,
+      "rowCount": 4,
       "frame": {
         "x": 109.3,
-        "y": 134,
+        "y": 242,
         "width": 348.4,
         "height": 192,
         "heightNow": 192
       },
       "head": {
         "x": 123.3,
-        "y": 148,
+        "y": 256,
         "width": 214.4,
         "height": 28,
         "text": "folder Contracts · 1 inside"
@@ -539,37 +683,82 @@
           "height": 34
         }
       ],
-      "contains": "M480.9 64C480.9 95 230.5 95 230.5 126L230.5 142L230.5 148",
+      "contains": "M480.9 64C480.9 87 289.9 87 289.9 110L289.9 180C289.9 207 230.5 207 230.5 234L230.5 250L230.5 256",
       "boxes": [
+        {
+          "part": "php-folder:app/Providers",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 87.7,
+          "y": 118,
+          "width": 185.2,
+          "height": 54
+        },
+        {
+          "part": "php-folder:app/Services",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 306.9,
+          "y": 118,
+          "width": 172.4,
+          "height": 54
+        },
         {
           "part": "php-file:app/Contracts/Gateway.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 181.5,
-          "y": 202,
+          "y": 310,
           "width": 204,
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "php-folder:app/Providers",
+          "to": "php-file:app/Contracts/Gateway.php",
+          "removed": false,
+          "path": "M180.3 172C180.3 203 353.1 203 353.1 234L353.1 250L353.1 248L353.1 292C353.1 297.5 244.7 297.5 244.7 303",
+          "arrow": {
+            "x": 244.7,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:app/Services",
+          "to": "php-file:app/Contracts/Gateway.php",
+          "removed": false,
+          "path": "M393.1 172C393.1 203 356.3 203 356.3 234L356.3 250L356.3 248L356.3 292C356.3 297.5 322.3 297.5 322.3 303",
+          "arrow": {
+            "x": 322.3,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
     },
     {
       "open": "php-folder:app/Events",
       "width": 544,
-      "height": 328,
-      "rowCount": 3,
+      "height": 588,
+      "rowCount": 5,
       "frame": {
         "x": 104.8,
-        "y": 134,
+        "y": 242,
         "width": 334,
         "height": 192,
         "heightNow": 192
       },
       "head": {
         "x": 118.8,
-        "y": 148,
+        "y": 256,
         "width": 200,
         "height": 28,
         "text": "Laravel events · 1 inside"
@@ -608,36 +797,103 @@
           "height": 34
         }
       ],
-      "contains": "M469.2 64C469.2 95 218.8 95 218.8 126L218.8 142L218.8 148",
+      "contains": "M469.2 64C469.2 87 267.7 87 267.7 110L267.7 180C267.7 207 218.8 207 218.8 234L218.8 250L218.8 256",
       "boxes": [
+        {
+          "part": "php-folder:app/Http",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 78.7,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "php-folder:app/Listeners",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 284.7,
+          "y": 118,
+          "width": 180.2,
+          "height": 54
+        },
         {
           "part": "php-file:app/Events/OrderPaid.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 169.8,
-          "y": 202,
+          "y": 310,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "php-folder:app/Models",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 185.8,
+          "y": 504,
+          "width": 172,
+          "height": 54
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "php-file:app/Events/OrderPaid.php",
+          "to": "php-folder:app/Models",
+          "removed": false,
+          "path": "M271.8 406L271.8 426L271.8 442L271.8 497",
+          "arrow": {
+            "x": 271.8,
+            "y": 504,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:app/Http",
+          "to": "php-file:app/Events/OrderPaid.php",
+          "removed": false,
+          "path": "M164.7 172C164.7 203 334.2 203 334.2 234L334.2 250L334.2 248L334.2 292C334.2 297.5 233 297.5 233 303",
+          "arrow": {
+            "x": 233,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:app/Listeners",
+          "to": "php-file:app/Events/OrderPaid.php",
+          "removed": false,
+          "path": "M374.8 172C374.8 203 337.4 203 337.4 234L337.4 250L337.4 248L337.4 292C337.4 297.5 310.6 297.5 310.6 303",
+          "arrow": {
+            "x": 310.6,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
     },
     {
       "open": "php-folder:app/Http",
-      "width": 528,
-      "height": 328,
-      "rowCount": 3,
+      "width": 645,
+      "height": 480,
+      "rowCount": 4,
       "frame": {
-        "x": 107.8,
+        "x": 166,
         "y": 134,
         "width": 312.4,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 121.8,
+        "x": 180,
         "y": 148,
         "width": 178.4,
         "height": 28,
@@ -647,7 +903,7 @@
         {
           "name": null,
           "text": "php-laravel-shop",
-          "x": 30,
+          "x": 88.2,
           "y": 30,
           "width": 148.8,
           "height": 34
@@ -655,7 +911,7 @@
         {
           "name": "php-app:.",
           "text": "shop",
-          "x": 212.8,
+          "x": 271,
           "y": 30,
           "width": 72,
           "height": 34
@@ -663,7 +919,7 @@
         {
           "name": "php-folder:app",
           "text": "app",
-          "x": 318.8,
+          "x": 377,
           "y": 30,
           "width": 72,
           "height": 34
@@ -671,13 +927,13 @@
         {
           "name": "php-folder:app/Http",
           "text": "Http",
-          "x": 424.8,
+          "x": 483,
           "y": 30,
           "width": 73.2,
           "height": 34
         }
       ],
-      "contains": "M461.4 64C461.4 95 211 95 211 126L211 142L211 148",
+      "contains": "M519.6 64C519.6 95 269.2 95 269.2 126L269.2 142L269.2 148",
       "boxes": [
         {
           "part": "php-folder:app/Http/Controllers",
@@ -685,19 +941,86 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 162,
+          "x": 220.2,
           "y": 202,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "php-folder:app/Events",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 30,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "php-folder:app/Models",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 236,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "php-folder:app/Services",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 442,
+          "y": 396,
+          "width": 172.4,
+          "height": 54
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "php-folder:app/Http/Controllers",
+          "to": "php-folder:app/Events",
+          "removed": false,
+          "path": "M270.5 298L270.5 318L270.5 334C270.5 361.5 116 361.5 116 389",
+          "arrow": {
+            "x": 116,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:app/Http/Controllers",
+          "to": "php-folder:app/Models",
+          "removed": false,
+          "path": "M322.2 298L322.2 318L322.2 334L322 389",
+          "arrow": {
+            "x": 322,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:app/Http/Controllers",
+          "to": "php-folder:app/Services",
+          "removed": false,
+          "path": "M373.9 298L373.9 318L373.9 334C373.9 361.5 528.2 361.5 528.2 389",
+          "arrow": {
+            "x": 528.2,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
     },
     {
       "open": "php-folder:app/Http/Controllers",
       "width": 689,
-      "height": 328,
-      "rowCount": 3,
+      "height": 480,
+      "rowCount": 4,
       "frame": {
         "x": 83.3,
         "y": 134,
@@ -777,25 +1100,92 @@
           "y": 202,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "php-folder:app/Events",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 52.1,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "php-folder:app/Models",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 258.1,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "php-folder:app/Services",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 464.1,
+          "y": 396,
+          "width": 172.4,
+          "height": 54
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "php-file:app/Http/Controllers/OrderController.php",
+          "to": "php-folder:app/Events",
+          "removed": false,
+          "path": "M411.6 298L411.6 318L411.6 334C411.6 361.5 138.1 361.5 138.1 389",
+          "arrow": {
+            "x": 138.1,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/OrderController.php",
+          "to": "php-folder:app/Models",
+          "removed": false,
+          "path": "M463.3 298L463.3 318L463.3 334C463.3 361.5 344.1 361.5 344.1 389",
+          "arrow": {
+            "x": 344.1,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/OrderController.php",
+          "to": "php-folder:app/Services",
+          "removed": false,
+          "path": "M515 298L515 318L515 334C515 361.5 550.3 361.5 550.3 389",
+          "arrow": {
+            "x": 550.3,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
     },
     {
       "open": "php-folder:app/Jobs",
       "width": 528,
-      "height": 328,
-      "rowCount": 3,
+      "height": 436,
+      "rowCount": 4,
       "frame": {
         "x": 107.8,
-        "y": 134,
+        "y": 242,
         "width": 312.4,
         "height": 192,
         "heightNow": 192
       },
       "head": {
         "x": 121.8,
-        "y": 148,
+        "y": 256,
         "width": 178.4,
         "height": 28,
         "text": "queued jobs · 1 inside"
@@ -834,27 +1224,50 @@
           "height": 34
         }
       ],
-      "contains": "M461.4 64C461.4 95 211 95 211 126L211 142L211 148",
+      "contains": "M461.4 64C461.4 87 371.1 87 371.1 110L371.1 180C371.1 207 211 207 211 234L211 250L211 256",
       "boxes": [
+        {
+          "part": "php-folder:app/Listeners",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 173.9,
+          "y": 118,
+          "width": 180.2,
+          "height": 54
+        },
         {
           "part": "php-file:app/Jobs/StoreReceipt.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 162,
-          "y": 202,
+          "y": 310,
           "width": 204,
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "php-folder:app/Listeners",
+          "to": "php-file:app/Jobs/StoreReceipt.php",
+          "removed": false,
+          "path": "M264 172C264 203 317.2 203 317.2 234L317.2 250L317.2 248L317.2 292C317.2 297.5 264 297.5 264 303",
+          "arrow": {
+            "x": 264,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
     },
     {
       "open": "php-folder:app/Listeners",
       "width": 567,
-      "height": 328,
-      "rowCount": 3,
+      "height": 480,
+      "rowCount": 4,
       "frame": {
         "x": 112.9,
         "y": 134,
@@ -915,25 +1328,70 @@
           "y": 202,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "php-folder:app/Events",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 94.5,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "php-folder:app/Jobs",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 300.5,
+          "y": 396,
+          "width": 172,
+          "height": 54
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "php-file:app/Listeners/SendReceipt.php",
+          "to": "php-folder:app/Events",
+          "removed": false,
+          "path": "M244.7 298L244.7 318L244.7 334C244.7 361.5 180.5 361.5 180.5 389",
+          "arrow": {
+            "x": 180.5,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:app/Listeners/SendReceipt.php",
+          "to": "php-folder:app/Jobs",
+          "removed": false,
+          "path": "M322.3 298L322.3 318L322.3 334C322.3 361.5 386.5 361.5 386.5 389",
+          "arrow": {
+            "x": 386.5,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
     },
     {
       "open": "php-folder:app/Models",
-      "width": 582,
-      "height": 328,
-      "rowCount": 3,
+      "width": 859,
+      "height": 586,
+      "rowCount": 5,
       "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 522,
-        "height": 192,
-        "heightNow": 192
+        "x": 258.7,
+        "y": 242,
+        "width": 341.2,
+        "height": 342,
+        "heightNow": 342
       },
       "head": {
-        "x": 44,
-        "y": 148,
+        "x": 272.7,
+        "y": 256,
         "width": 207.2,
         "height": 28,
         "text": "Eloquent models · 2 inside"
@@ -942,7 +1400,7 @@
         {
           "name": null,
           "text": "php-laravel-shop",
-          "x": 49.2,
+          "x": 187.5,
           "y": 30,
           "width": 148.8,
           "height": 34
@@ -950,7 +1408,7 @@
         {
           "name": "php-app:.",
           "text": "shop",
-          "x": 232,
+          "x": 370.3,
           "y": 30,
           "width": 72,
           "height": 34
@@ -958,7 +1416,7 @@
         {
           "name": "php-folder:app",
           "text": "app",
-          "x": 338,
+          "x": 476.3,
           "y": 30,
           "width": 72,
           "height": 34
@@ -966,22 +1424,66 @@
         {
           "name": "php-folder:app/Models",
           "text": "Models",
-          "x": 444,
+          "x": 582.3,
           "y": 30,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M488.4 64C488.4 95 147.6 95 147.6 126L147.6 142L147.6 148",
+      "contains": "M626.7 64C626.7 87 425 87 425 110L425 180C425 207 376.3 207 376.3 234L376.3 250L376.3 256",
       "boxes": [
+        {
+          "part": "php-folder:app/Events",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 30,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "php-folder:app/Http",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 236,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "php-folder:app/Observers",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 442,
+          "y": 118,
+          "width": 180.2,
+          "height": 54
+        },
+        {
+          "part": "php-folder:app/Services",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 656.2,
+          "y": 118,
+          "width": 172.4,
+          "height": 54
+        },
         {
           "part": "php-file:app/Models/Customer.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 70,
-          "y": 202,
+          "row": 3,
+          "x": 327.3,
+          "y": 310,
           "width": 204,
           "height": 96
         },
@@ -990,30 +1492,108 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 308,
-          "y": 202,
+          "row": 4,
+          "x": 327.3,
+          "y": 460,
           "width": 204,
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "php-file:app/Models/Customer.php",
+          "to": "php-file:app/Models/Order.php",
+          "removed": false,
+          "path": "M390.5 406C390.5 429.5 407.2 429.5 407.2 453",
+          "arrow": {
+            "x": 407.2,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:app/Models/Order.php",
+          "to": "php-file:app/Models/Customer.php",
+          "removed": false,
+          "path": "M468.1 413C468.1 436.5 429.3 436.5 429.3 460",
+          "arrow": {
+            "x": 468.1,
+            "y": 406,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "php-file:app/Models/Order.php",
+          "to": "php-folder:app/Observers",
+          "removed": false,
+          "path": "M497.9 179C497.9 206.5 497.1 206.5 497.1 234L497.1 250L497.1 248L497.1 292C497.1 297 545.1 297 545.1 302L545.1 414C545.1 437 451.4 437 451.4 460",
+          "arrow": {
+            "x": 497.9,
+            "y": 172,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "php-folder:app/Events",
+          "to": "php-file:app/Models/Order.php",
+          "removed": false,
+          "path": "M116 172C116 203 495.3 203 495.3 234L495.3 250L495.3 248L495.3 292C495.3 297 308.7 297 308.7 302L308.7 414C308.7 433.5 362.9 433.5 362.9 453",
+          "arrow": {
+            "x": 362.9,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:app/Http",
+          "to": "php-file:app/Models/Order.php",
+          "removed": false,
+          "path": "M322 172C322 203 498.5 203 498.5 234L498.5 250L498.5 248L498.5 292C498.5 297 311.9 297 311.9 302L311.9 414C311.9 433.5 385 433.5 385 453",
+          "arrow": {
+            "x": 385,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:app/Observers",
+          "to": "php-file:app/Models/Order.php",
+          "removed": false,
+          "path": "M566.3 172C566.3 203 497.1 203 497.1 234L497.1 250L497.1 248L497.1 292C497.1 297 548.3 297 548.3 302L548.3 414C548.3 433.5 473.6 433.5 473.6 453",
+          "arrow": {
+            "x": 473.6,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:app/Services",
+          "to": "php-file:app/Models/Order.php",
+          "removed": false,
+          "path": "M742.4 172C742.4 203 576.9 203 576.9 234L576.9 250L576.9 248L576.9 292C576.9 297 551.5 297 551.5 302L551.5 414C551.5 433.5 495.7 433.5 495.7 453",
+          "arrow": {
+            "x": 495.7,
+            "y": 460,
+            "direction": "down"
+          }
+        }
+      ]
     },
     {
       "open": "php-folder:app/Observers",
       "width": 567,
-      "height": 328,
-      "rowCount": 3,
+      "height": 436,
+      "rowCount": 4,
       "frame": {
         "x": 109.3,
-        "y": 134,
+        "y": 242,
         "width": 348.4,
         "height": 192,
         "heightNow": 192
       },
       "head": {
         "x": 123.3,
-        "y": 148,
+        "y": 256,
         "width": 214.4,
         "height": 28,
         "text": "folder Observers · 1 inside"
@@ -1052,27 +1632,61 @@
           "height": 34
         }
       ],
-      "contains": "M480.9 64C480.9 95 230.5 95 230.5 126L230.5 142L230.5 148",
+      "contains": "M480.9 64C480.9 87 386.5 87 386.5 110L386.5 180C386.5 207 230.5 207 230.5 234L230.5 250L230.5 256",
       "boxes": [
+        {
+          "part": "php-folder:app/Models",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 197.5,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
         {
           "part": "php-file:app/Observers/OrderObserver.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 181.5,
-          "y": 202,
+          "y": 310,
           "width": 204,
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "php-file:app/Observers/OrderObserver.php",
+          "to": "php-folder:app/Models",
+          "removed": false,
+          "path": "M250.8 179C250.8 206.5 353.1 206.5 353.1 234L353.1 250L353.1 248L353.1 292C353.1 301 244.7 301 244.7 310",
+          "arrow": {
+            "x": 250.8,
+            "y": 172,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "php-folder:app/Models",
+          "to": "php-file:app/Observers/OrderObserver.php",
+          "removed": false,
+          "path": "M316.2 172C316.2 203 356.3 203 356.3 234L356.3 250L356.3 248L356.3 292C356.3 297.5 322.3 297.5 322.3 303",
+          "arrow": {
+            "x": 322.3,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
     },
     {
       "open": "php-folder:app/Providers",
       "width": 567,
-      "height": 328,
-      "rowCount": 3,
+      "height": 480,
+      "rowCount": 4,
       "frame": {
         "x": 105.7,
         "y": 134,
@@ -1133,25 +1747,70 @@
           "y": 202,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "php-folder:app/Contracts",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 90.2,
+          "y": 396,
+          "width": 180.2,
+          "height": 54
+        },
+        {
+          "part": "php-folder:app/Services",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 304.4,
+          "y": 396,
+          "width": 172.4,
+          "height": 54
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "php-file:app/Providers/AppServiceProvider.php",
+          "to": "php-folder:app/Contracts",
+          "removed": false,
+          "path": "M244.7 298L244.7 318L244.7 334C244.7 361.5 180.3 361.5 180.3 389",
+          "arrow": {
+            "x": 180.3,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:app/Providers/AppServiceProvider.php",
+          "to": "php-folder:app/Services",
+          "removed": false,
+          "path": "M322.3 298L322.3 318L322.3 334C322.3 361.5 390.6 361.5 390.6 389",
+          "arrow": {
+            "x": 390.6,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
     },
     {
       "open": "php-folder:app/Services",
-      "width": 560,
-      "height": 328,
-      "rowCount": 3,
+      "width": 676,
+      "height": 588,
+      "rowCount": 5,
       "frame": {
-        "x": 109,
-        "y": 134,
+        "x": 167.4,
+        "y": 242,
         "width": 341.2,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 123,
-        "y": 148,
+        "x": 181.4,
+        "y": 256,
         "width": 207.2,
         "height": 28,
         "text": "folder Services · 1 inside"
@@ -1160,7 +1819,7 @@
         {
           "name": null,
           "text": "php-laravel-shop",
-          "x": 30,
+          "x": 88.4,
           "y": 30,
           "width": 148.8,
           "height": 34
@@ -1168,7 +1827,7 @@
         {
           "name": "php-app:.",
           "text": "shop",
-          "x": 212.8,
+          "x": 271.2,
           "y": 30,
           "width": 72,
           "height": 34
@@ -1176,7 +1835,7 @@
         {
           "name": "php-folder:app",
           "text": "app",
-          "x": 318.8,
+          "x": 377.2,
           "y": 30,
           "width": 72,
           "height": 34
@@ -1184,43 +1843,154 @@
         {
           "name": "php-folder:app/Services",
           "text": "Services",
-          "x": 424.8,
+          "x": 483.2,
           "y": 30,
           "width": 104.4,
           "height": 34
         }
       ],
-      "contains": "M477 64C477 95 226.6 95 226.6 126L226.6 142L226.6 148",
+      "contains": "M535.4 64C535.4 87 331.4 87 331.4 110L331.4 180C331.4 207 285 207 285 234L285 250L285 256",
       "boxes": [
+        {
+          "part": "php-folder:app/Http",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 142.4,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "php-folder:app/Providers",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 348.4,
+          "y": 118,
+          "width": 185.2,
+          "height": 54
+        },
         {
           "part": "php-folder:app/Services/Billing",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 177.6,
-          "y": 202,
+          "row": 3,
+          "x": 236,
+          "y": 310,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "php-file:app/helpers.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 30,
+          "y": 504,
+          "width": 195.8,
+          "height": 54
+        },
+        {
+          "part": "php-folder:app/Contracts",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 259.8,
+          "y": 504,
+          "width": 180.2,
+          "height": 54
+        },
+        {
+          "part": "php-folder:app/Models",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 474,
+          "y": 504,
+          "width": 172,
+          "height": 54
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "php-folder:app/Http",
+          "to": "php-folder:app/Services/Billing",
+          "removed": false,
+          "path": "M228.4 172C228.4 203 404 203 404 234L404 250L404 248L404 292C404 297.5 299.2 297.5 299.2 303",
+          "arrow": {
+            "x": 299.2,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:app/Providers",
+          "to": "php-folder:app/Services/Billing",
+          "removed": false,
+          "path": "M441 172C441 203 407.2 203 407.2 234L407.2 250L407.2 248L407.2 292C407.2 297.5 376.8 297.5 376.8 303",
+          "arrow": {
+            "x": 376.8,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:app/Services/Billing",
+          "to": "php-file:app/helpers.php",
+          "removed": false,
+          "path": "M286.3 406L286.3 426L286.3 442C286.3 469.5 127.9 469.5 127.9 497",
+          "arrow": {
+            "x": 127.9,
+            "y": 504,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:app/Services/Billing",
+          "to": "php-folder:app/Contracts",
+          "removed": false,
+          "path": "M338 406L338 426L338 442C338 469.5 349.9 469.5 349.9 497",
+          "arrow": {
+            "x": 349.9,
+            "y": 504,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:app/Services/Billing",
+          "to": "php-folder:app/Models",
+          "removed": false,
+          "path": "M389.7 406L389.7 426L389.7 442C389.7 469.5 560 469.5 560 497",
+          "arrow": {
+            "x": 560,
+            "y": 504,
+            "direction": "down"
+          }
+        }
+      ]
     },
     {
       "open": "php-folder:app/Services/Billing",
-      "width": 820,
-      "height": 328,
-      "rowCount": 3,
+      "width": 676,
+      "height": 738,
+      "rowCount": 6,
       "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 760,
-        "height": 192,
-        "heightNow": 192
+        "x": 77,
+        "y": 242,
+        "width": 522,
+        "height": 342,
+        "heightNow": 342
       },
       "head": {
-        "x": 44,
-        "y": 148,
+        "x": 91,
+        "y": 256,
         "width": 200,
         "height": 28,
         "text": "folder Billing · 3 inside"
@@ -1229,7 +1999,7 @@
         {
           "name": null,
           "text": "php-laravel-shop",
-          "x": 104.1,
+          "x": 32.1,
           "y": 30,
           "width": 148.8,
           "height": 34
@@ -1237,7 +2007,7 @@
         {
           "name": "php-app:.",
           "text": "shop",
-          "x": 286.9,
+          "x": 214.9,
           "y": 30,
           "width": 72,
           "height": 34
@@ -1245,7 +2015,7 @@
         {
           "name": "php-folder:app",
           "text": "app",
-          "x": 392.9,
+          "x": 320.9,
           "y": 30,
           "width": 72,
           "height": 34
@@ -1253,7 +2023,7 @@
         {
           "name": "php-folder:app/Services",
           "text": "Services",
-          "x": 498.9,
+          "x": 426.9,
           "y": 30,
           "width": 86.4,
           "height": 34
@@ -1261,33 +2031,44 @@
         {
           "name": "php-folder:app/Services/Billing",
           "text": "Billing",
-          "x": 619.3,
+          "x": 547.3,
           "y": 30,
           "width": 96.6,
           "height": 34
         }
       ],
-      "contains": "M667.6 64C667.6 95 144 95 144 126L144 142L144 148",
+      "contains": "M595.6 64C595.6 87 331.4 87 331.4 110L331.4 180C331.4 207 191 207 191 234L191 250L191 256",
       "boxes": [
         {
-          "part": "php-file:app/Services/Billing/Receipt.php",
-          "band": "code",
+          "part": "php-folder:app/Http",
+          "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 70,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 1,
+          "x": 142.4,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "php-folder:app/Providers",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 348.4,
+          "y": 118,
+          "width": 185.2,
+          "height": 54
         },
         {
           "part": "php-file:app/Services/Billing/RefundOrder.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 308,
-          "y": 202,
+          "row": 3,
+          "x": 117,
+          "y": 310,
           "width": 204,
           "height": 96
         },
@@ -1296,14 +2077,147 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 546,
-          "y": 202,
+          "row": 3,
+          "x": 355,
+          "y": 310,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "php-file:app/Services/Billing/Receipt.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 236,
+          "y": 460,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:app/Models",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 30,
+          "y": 654,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "php-file:app/helpers.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 236,
+          "y": 654,
+          "width": 195.8,
+          "height": 54
+        },
+        {
+          "part": "php-folder:app/Contracts",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 465.8,
+          "y": 654,
+          "width": 180.2,
+          "height": 54
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "php-file:app/Services/Billing/Receipt.php",
+          "to": "php-file:app/helpers.php",
+          "removed": false,
+          "path": "M299.2 556L299.2 576L299.2 592C299.2 619.5 333.9 619.5 333.9 647",
+          "arrow": {
+            "x": 333.9,
+            "y": 654,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:app/Services/Billing/Receipt.php",
+          "to": "php-folder:app/Models",
+          "removed": false,
+          "path": "M376.8 556L376.8 576L376.8 592C376.8 619.5 148.7 619.5 148.7 647",
+          "arrow": {
+            "x": 148.7,
+            "y": 654,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:app/Services/Billing/RefundOrder.php",
+          "to": "php-file:app/Services/Billing/Receipt.php",
+          "removed": false,
+          "path": "M219 406C219 429.5 338 429.5 338 453",
+          "arrow": {
+            "x": 338,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:app/Services/Billing/RefundOrder.php",
+          "to": "php-folder:app/Contracts",
+          "removed": false,
+          "path": "M270.7 406C270.7 429 457 429 457 452L457 564L457 576L457 592C457 619.5 521.7 619.5 521.7 647",
+          "arrow": {
+            "x": 521.7,
+            "y": 654,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:app/Services/Billing/RefundOrder.php",
+          "to": "php-folder:app/Models",
+          "removed": false,
+          "path": "M167.3 406C167.3 429 176.6 429 176.6 452L176.6 564L176.6 576L176.6 592C176.6 619.5 83.3 619.5 83.3 647",
+          "arrow": {
+            "x": 83.3,
+            "y": 654,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:app/Services/Billing/StripeGateway.php",
+          "to": "php-folder:app/Contracts",
+          "removed": false,
+          "path": "M457 406C457 429 497.7 429 497.7 452L497.7 564L497.7 576L497.7 592C497.7 619.5 590.1 619.5 590.1 647",
+          "arrow": {
+            "x": 590.1,
+            "y": 654,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:app/Http",
+          "to": "php-file:app/Services/Billing/RefundOrder.php",
+          "removed": false,
+          "path": "M228.4 172C228.4 203 308 203 308 234L308 250L308 248L308 292C308 297.5 219 297.5 219 303",
+          "arrow": {
+            "x": 219,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:app/Providers",
+          "to": "php-file:app/Services/Billing/StripeGateway.php",
+          "removed": false,
+          "path": "M441 172C441 203 452.4 203 452.4 234L452.4 250L452.4 248L452.4 292C452.4 297.5 457 297.5 457 303",
+          "arrow": {
+            "x": 457,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
     }
   ],
   "compared": null

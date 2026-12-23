@@ -1,5 +1,5 @@
 {
-  "format": 7,
+  "format": 8,
   "parts": [
     {
       "name": "php-app:.",
@@ -54,7 +54,12 @@
         },
         "manifestDescription": null
       },
-      "facts": [],
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "AppController"
+        }
+      ],
       "tags": [],
       "entryPoints": [],
       "pages": [],
@@ -182,7 +187,12 @@
       "parent": "php-folder:src/Controller",
       "outputs": [],
       "description": null,
-      "facts": [],
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "AppController"
+        }
+      ],
       "tags": [],
       "entryPoints": [],
       "pages": [],
@@ -584,6 +594,10 @@
   "relations": [],
   "notLookedFor": [
     {
+      "text": "PHP code in configuration files, route files and templates",
+      "place": null
+    },
+    {
       "text": "PHP routes, views and commands",
       "place": null
     },
@@ -609,6 +623,10 @@
     },
     {
       "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "classes and functions that a service container, a facade, a hook or a name in a string gives",
       "place": null
     },
     {

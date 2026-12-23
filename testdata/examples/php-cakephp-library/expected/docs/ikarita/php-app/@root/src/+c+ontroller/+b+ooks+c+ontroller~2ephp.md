@@ -11,6 +11,7 @@ x-ikarita-format: "1"
 
 - Kind: PHP file
 - Code: [`src/Controller/BooksController.php`](../../../../../../src/Controller/BooksController.php)
+- Base class: `AppController`
 
 ## What it does
 

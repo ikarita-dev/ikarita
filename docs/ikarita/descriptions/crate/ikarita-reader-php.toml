@@ -45,16 +45,16 @@ code = "sha256:95b1456d621361a6"
 ["module:ikarita-reader-php::entries"]
 text = "The texts of what the PHP reader did not look for, or could not read, with their places."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T00:39:20+09:00
-commit = "f1bf27a492110c599ed6bf427e1c420b7b2d0c4b"
-code = "sha256:2c81c83333c3ae78"
+at = 2026-12-24T00:48:11+09:00
+commit = "c9f513f818614a3760b5bc8c7725e253091f7f63"
+code = "sha256:fe5fd4e29dca4bc2"
 
 ["module:ikarita-reader-php::facts"]
 text = "Puts together what the PHP reader gives to the map: the parts, the files that no part owns, and what the map did not look for."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T00:39:32+09:00
-commit = "f1bf27a492110c599ed6bf427e1c420b7b2d0c4b"
-code = "sha256:2489408781be0b34"
+at = 2026-12-24T00:48:14+09:00
+commit = "c9f513f818614a3760b5bc8c7725e253091f7f63"
+code = "sha256:49c39b0a0e291fed"
 
 ["module:ikarita-reader-php::frameworks"]
 text = "The known folders of Laravel, Symfony and CakePHP with the word that a developer of the framework uses."
@@ -62,6 +62,13 @@ by = "claude-code/claude-opus-5-6"
 at = 2026-12-24T00:39:24+09:00
 commit = "f1bf27a492110c599ed6bf427e1c420b7b2d0c4b"
 code = "sha256:3fd44ba6aa46fcbf"
+
+["module:ikarita-reader-php::index"]
+text = "Finds the file of a PHP class or function by its name, in the order in which Composer looks."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T00:48:14+09:00
+commit = "c9f513f818614a3760b5bc8c7725e253091f7f63"
+code = "sha256:7323c2f4330c2a34"
 
 ["module:ikarita-reader-php::keep"]
 text = "Decides which PHP files are on the map: the code that Composer loads, without tests, migrations, configuration and built files."
@@ -76,6 +83,13 @@ by = "claude-code/claude-opus-5-6"
 at = 2026-12-24T00:29:59+09:00
 commit = "92004a06055310e6f76255b33d4013d5595b4b4e"
 code = "sha256:16e48477c11b10d6"
+
+["module:ikarita-reader-php::lines"]
+text = "Draws the lines between PHP files: class names, function calls, require lines and the packages of the repository."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T00:48:15+09:00
+commit = "c9f513f818614a3760b5bc8c7725e253091f7f63"
+code = "sha256:6669e0b3c5c35296"
 
 ["module:ikarita-reader-php::parse"]
 text = "Gives what the map takes from one PHP file: its classes with their descriptions, the class names and functions that it uses, and its require lines."

@@ -26,8 +26,16 @@ None.
 
 ## Used by
 
-None.
+- [PHP file `api/src/Entity/Ticket.php`](+t+icket~2ephp.md) · exact · class `App\Entity\Agent` · [`api/src/Entity/Ticket.php:14`](../../../../../../api/src/Entity/Ticket.php#L14)
+
+Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app__api__src___Pe_Pntity___Pa_Pgent_T2ephp["PHP file Agent.php"]:::this
+  php_app__api__src___Pe_Pntity___Pt_Picket_T2ephp["PHP file Ticket.php"]
+  php_app__api__src___Pe_Pntity___Pt_Picket_T2ephp --> php_app__api__src___Pe_Pntity___Pa_Pgent_T2ephp
+  classDef this stroke-width:3px
+```

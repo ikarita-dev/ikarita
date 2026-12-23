@@ -26,8 +26,16 @@ None.
 
 ## Used by
 
-None.
+- [folder `app/Services`](+s+ervices.md) · approximate · 1 relation of a part inside · [`app/Services/Billing/Receipt.php:16`](../../../../../app/Services/Billing/Receipt.php#L16)
+
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__app__helpers_T2ephp["PHP file helpers.php"]:::this
+  php_app___Aroot__app___Ps_Pervices["folder Services"]
+  php_app___Aroot__app___Ps_Pervices -.-> php_app___Aroot__app__helpers_T2ephp
+  classDef this stroke-width:3px
+```

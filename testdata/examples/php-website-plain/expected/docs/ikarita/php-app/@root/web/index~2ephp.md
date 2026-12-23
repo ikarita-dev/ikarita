@@ -22,7 +22,7 @@ None.
 
 ## Uses
 
-None.
+- [folder `lib`](../lib.md) · exact · 2 relations of parts inside · [`web/index.php:7`](../../../../../web/index.php#L7)
 
 ## Used by
 
@@ -30,4 +30,11 @@ None.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__web__index_T2ephp["PHP file index.php"]:::this
+  php_app___Aroot__lib["folder lib"]:::outside
+  php_app___Aroot__web__index_T2ephp --> php_app___Aroot__lib
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

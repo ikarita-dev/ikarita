@@ -1,5 +1,5 @@
 {
-  "format": 7,
+  "format": 8,
   "parts": [
     {
       "name": "php-app:apps/admin",
@@ -314,8 +314,88 @@
       "files": []
     }
   ],
-  "relations": [],
+  "relations": [
+    {
+      "from": "php-app:apps/admin",
+      "to": "php-app:packages/money",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package-dependency",
+          "place": {
+            "path": "apps/admin/composer.json",
+            "line": 7
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "php-app:apps/admin",
+      "to": "php-app:packages/tax",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package-dependency",
+          "place": {
+            "path": "apps/admin/composer.json",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "php-app:packages/tax",
+      "to": "php-app:packages/money",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package-dependency",
+          "place": {
+            "path": "packages/tax/composer.json",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "php-file:apps/admin/app/Http/Controllers/RuleController.php",
+      "to": "php-file:packages/tax/src/Rule.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "apps/admin/app/Http/Controllers/RuleController.php",
+            "line": 5
+          },
+          "name": "Acme\\Tax\\Rule"
+        }
+      ]
+    },
+    {
+      "from": "php-file:packages/tax/src/Rule.php",
+      "to": "php-file:packages/money/src/Amount.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "packages/tax/src/Rule.php",
+            "line": 5
+          },
+          "name": "Acme\\Money\\Amount"
+        }
+      ]
+    }
+  ],
   "notLookedFor": [
+    {
+      "text": "PHP code in configuration files, route files and templates",
+      "place": null
+    },
     {
       "text": "PHP routes, views and commands",
       "place": null
@@ -342,6 +422,10 @@
     },
     {
       "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "classes and functions that a service container, a facade, a hook or a name in a string gives",
       "place": null
     },
     {

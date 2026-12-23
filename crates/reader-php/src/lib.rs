@@ -1,6 +1,4 @@
 #![forbid(unsafe_code)]
-// The lines between the files use the rest from the next slice.
-#![allow(dead_code)]
 
 mod apps;
 mod child;
@@ -10,8 +8,10 @@ mod describe;
 mod entries;
 mod facts;
 mod frameworks;
+mod index;
 mod keep;
 mod kinds;
+mod lines;
 mod parse;
 mod parts;
 mod paths;

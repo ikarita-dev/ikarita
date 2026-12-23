@@ -31,8 +31,9 @@ None.
 
 - [module `ikarita-reader-php::apps`](apps.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/apps.rs:6`](../../../../crates/reader-php/src/apps.rs#L6)
 - [module `ikarita-reader-php::describe`](describe.md) · approximate · `use` line · [`crates/reader-php/src/describe.rs:3`](../../../../crates/reader-php/src/describe.rs#L3)
+- [module `ikarita-reader-php::index`](~69ndex.md) · approximate · `use` line · [`crates/reader-php/src/index.rs:3`](../../../../crates/reader-php/src/index.rs#L3)
 
-Indirect: 7 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Neighbours
 
@@ -42,11 +43,13 @@ flowchart TB
   crate__ikarita_reader_php__apps["module apps"]
   crate__ikarita_reader_php__composer["module composer"]:::this
   crate__ikarita_reader_php__describe["module describe"]
+  crate__ikarita_reader_php___T69ndex["module index"]
   crate__ikarita_reader_php__paths["module paths"]
   crate__ikarita_reader_php__apps -.-> crate__ikarita_reader_php__composer
   crate__ikarita_reader_php__composer -.-> crate__ikarita_jsonc
   crate__ikarita_reader_php__composer -.-> crate__ikarita_reader_php__paths
   crate__ikarita_reader_php__describe -.-> crate__ikarita_reader_php__composer
+  crate__ikarita_reader_php___T69ndex -.-> crate__ikarita_reader_php__composer
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

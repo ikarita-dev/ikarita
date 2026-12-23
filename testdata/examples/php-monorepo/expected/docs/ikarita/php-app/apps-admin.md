@@ -24,7 +24,8 @@ None.
 
 ## Uses
 
-None.
+- [Composer package `packages/money`](packages-money.md) · exact · package dependency · [`apps/admin/composer.json:7`](../../../apps/admin/composer.json#L7)
+- [Composer package `packages/tax`](packages-tax.md) · exact · package dependency, and 1 relation of a part inside · [`apps/admin/composer.json:8`](../../../apps/admin/composer.json#L8)
 
 ## Used by
 
@@ -32,21 +33,32 @@ None.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app__apps_admin("Laravel app apps/admin · website"):::this
+  php_app__packages_money("Composer package packages/money · library")
+  php_app__packages_tax("Composer package packages/tax · library")
+  php_app__apps_admin --> php_app__packages_money
+  php_app__apps_admin --> php_app__packages_tax
+  classDef this stroke-width:3px
+```
 
 ## Inside
 
-This part has 1 part inside, 0 related parts outside and 0 relations.
+This part has 1 part inside, 1 related part outside and 1 relation.
 
 ```mermaid
 flowchart TB
+  php_app__packages_tax("Composer package packages/tax · library"):::outside
   subgraph php_app__apps_admin ["Laravel app apps/admin · website"]
     php_app__apps_admin__app["folder app"]
   end
+  php_app__apps_admin__app --> php_app__packages_tax
+  classDef outside stroke-dasharray:4 3
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 
 ### Row 1
 
-- [folder `apps/admin/app`](apps-admin/app.md) · No description yet. · uses 0, used by 0
+- [folder `apps/admin/app`](apps-admin/app.md) · No description yet. · uses 1, used by 0

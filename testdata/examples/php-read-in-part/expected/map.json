@@ -1,5 +1,5 @@
 {
-  "format": 7,
+  "format": 8,
   "parts": [
     {
       "name": "php-app:.",
@@ -188,8 +188,58 @@
       "files": []
     }
   ],
-  "relations": [],
+  "relations": [
+    {
+      "from": "php-file:src/ListArgument.php",
+      "to": "php-file:src/Clean.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "src/ListArgument.php",
+            "line": 10
+          },
+          "name": "Acme\\Parts\\Clean"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/ListArgument.php",
+      "to": "php-file:src/MethodError.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "src/ListArgument.php",
+            "line": 10
+          },
+          "name": "Acme\\Parts\\MethodError"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/MethodError.php",
+      "to": "php-file:src/Clean.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "src/MethodError.php",
+            "line": 15
+          },
+          "name": "Acme\\Parts\\Clean"
+        }
+      ]
+    }
+  ],
   "notLookedFor": [
+    {
+      "text": "PHP code in configuration files, route files and templates",
+      "place": null
+    },
     {
       "text": "PHP files that the map reads only in part",
       "place": {
@@ -230,6 +280,10 @@
     },
     {
       "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "classes and functions that a service container, a facade, a hook or a name in a string gives",
       "place": null
     },
     {

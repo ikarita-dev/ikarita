@@ -12,6 +12,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## What the map did not look for
 
+- PHP code in configuration files, route files and templates
 - PHP routes, views and commands
 - PHP schedules, addresses and content folders
 - SQL tables
@@ -19,6 +20,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - a static folder that a configuration of the framework moves
 - calls over the network with no fixed address or path in the code
 - calls through a trait
+- classes and functions that a service container, a facade, a hook or a name in a string gives
 - entry points of frameworks with no pattern
 - outside services and databases that no package of the catalog names
 - pages that show a content folder through more than 6 steps, or with no line of the map
@@ -42,19 +44,25 @@ The description of a part is its entry in `docs/ikarita/descriptions/`, else its
 
 ## The top of the repository
 
-The top of the repository has 3 parts and 0 relations.
+The top of the repository has 3 parts and 3 relations.
 
 ```mermaid
 flowchart TB
   php_app__apps_admin("Laravel app apps/admin · website")
   php_app__packages_money("Composer package packages/money · library")
   php_app__packages_tax("Composer package packages/tax · library")
+  php_app__apps_admin --> php_app__packages_money
+  php_app__apps_admin --> php_app__packages_tax
+  php_app__packages_tax --> php_app__packages_money
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
 
 ### Row 1
 
-- [Laravel app `apps/admin`](php-app/apps-admin.md) · website · No description yet. · uses 0, used by 0
-- [Composer package `packages/money`](php-app/packages-money.md) · library · Amounts of money with their currency. · uses 0, used by 0
-- [Composer package `packages/tax`](php-app/packages-tax.md) · library · The tax rules of each country. · uses 0, used by 0
+- [Laravel app `apps/admin`](php-app/apps-admin.md) · website · No description yet. · uses 2, used by 0
+
+### Row 2
+
+- [Composer package `packages/money`](php-app/packages-money.md) · library · Amounts of money with their currency. · uses 0, used by 2
+- [Composer package `packages/tax`](php-app/packages-tax.md) · library · The tax rules of each country. · uses 1, used by 1

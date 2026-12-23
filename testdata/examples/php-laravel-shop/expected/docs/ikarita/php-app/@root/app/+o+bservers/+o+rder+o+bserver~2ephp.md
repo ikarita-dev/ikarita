@@ -22,12 +22,20 @@ None.
 
 ## Uses
 
-None.
+- [Eloquent models `app/Models`](../+m+odels.md) · exact · 1 relation of a part inside · [`app/Observers/OrderObserver.php:5`](../../../../../../app/Observers/OrderObserver.php#L5)
 
 ## Used by
 
-None.
+- [Eloquent models `app/Models`](../+m+odels.md) · exact · 1 relation of a part inside · [`app/Models/Order.php:5`](../../../../../../app/Models/Order.php#L5)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__app___Po_Pbservers___Po_Prder_Po_Pbserver_T2ephp["PHP file OrderObserver.php"]:::this
+  php_app___Aroot__app___Pm_Podels["Eloquent models Models"]:::outside
+  php_app___Aroot__app___Po_Pbservers___Po_Prder_Po_Pbserver_T2ephp --> php_app___Aroot__app___Pm_Podels
+  php_app___Aroot__app___Pm_Podels --> php_app___Aroot__app___Po_Pbservers___Po_Prder_Po_Pbserver_T2ephp
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

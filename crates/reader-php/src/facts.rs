@@ -1,10 +1,12 @@
 use std::collections::BTreeSet;
 
-use ikarita_model::{Facts, Place, ReaderError};
+use ikarita_model::{Fact, FactName, Facts, Place, ReaderError};
 
 use crate::child::PhpFiles;
-use crate::entries::{self, LATER, OVER_FILES, UNREADABLE, entry};
+use crate::entries::{self, CONTAINER, DATA, LATER, OVER_FILES, UNREADABLE, entry};
 use crate::keep::{Plan, by_folder, is_built};
+use crate::kinds::PHP_FILE;
+use crate::lines::lines;
 use crate::parts::parts;
 use crate::paths::{folders_below, is_php};
 use crate::run::Run;
@@ -22,7 +24,23 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &PhpFiles) -> Result<Fact
         kept[run.plan[path].app].push(path);
         list.extend(entries::of_file(path, files.reply(path)));
     }
-    let parts = parts(repo, run, &kept, files)?;
+    let mut parts = parts(repo, run, &kept, files)?;
+    let lines = lines(repo, run, &kept, files)?;
+    list.extend(lines.entries);
+    for part in &mut parts {
+        let bases = part
+            .own_files
+            .first()
+            .and_then(|path| lines.bases.get(path));
+        if part.kind.as_str() == PHP_FILE.value
+            && let Some(names) = bases
+        {
+            part.facts.extend(names.iter().map(|name| Fact {
+                name: FactName::BaseClass,
+                value: name.clone(),
+            }));
+        }
+    }
     list.extend(entries::loose(run.loose.iter()));
     list.extend(
         run.apps
@@ -31,6 +49,7 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &PhpFiles) -> Result<Fact
             .map(|path| entry(UNREADABLE, Some(Place::file(path)))),
     );
     if !run.apps.list.is_empty() {
+        list.extend([CONTAINER, DATA].map(|text| entry(text, None)));
         list.extend(LATER.map(|text| entry(text, None)));
     }
     let own_files: BTreeSet<&String> = parts.iter().flat_map(|part| &part.own_files).collect();
@@ -41,6 +60,7 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &PhpFiles) -> Result<Fact
         .collect();
     let mut facts = Facts {
         parts,
+        uses: lines.uses,
         not_owned,
         not_looked_for: list,
         ..Facts::default()

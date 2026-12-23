@@ -1,0 +1,880 @@
+{
+  "format": 8,
+  "parts": [
+    {
+      "name": "php-app:.",
+      "kind": "php-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Composer package",
+      "label": "acme/names",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Shows each way in which PHP code names a class of another file.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "Shows each way in which PHP code names a class of another file.",
+          "place": {
+            "path": "composer.json",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "composer.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "composer.json"
+      ]
+    },
+    {
+      "name": "php-file:admin/User.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "User.php",
+      "parent": "php-folder:admin",
+      "outputs": [],
+      "description": {
+        "summary": "A class in the folder of the longest prefix.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "A class in the folder of the longest prefix.",
+          "place": {
+            "path": "admin/User.php",
+            "line": 5
+          },
+          "lastLine": 5
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "admin/User.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "admin/User.php"
+      ]
+    },
+    {
+      "name": "php-file:legacy/Old/Mail/Sender.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Sender.php",
+      "parent": "php-folder:legacy/Old/Mail",
+      "outputs": [],
+      "description": {
+        "summary": "A class with a name from before the namespaces.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "A class with a name from before the namespaces.",
+          "place": {
+            "path": "legacy/Old/Mail/Sender.php",
+            "line": 3
+          },
+          "lastLine": 3
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "legacy/Old/Mail/Sender.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "legacy/Old/Mail/Sender.php"
+      ]
+    },
+    {
+      "name": "php-file:mapped/things.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "things.php",
+      "parent": "php-folder:mapped",
+      "outputs": [],
+      "description": {
+        "summary": "A class that only the classmap finds.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "A class that only the classmap finds.",
+          "place": {
+            "path": "mapped/things.php",
+            "line": 5
+          },
+          "lastLine": 5
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "mapped/things.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "mapped/things.php"
+      ]
+    },
+    {
+      "name": "php-file:more/Extra.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Extra.php",
+      "parent": "php-folder:more",
+      "outputs": [],
+      "description": {
+        "summary": "A class in the second folder of the same namespace.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "A class in the second folder of the same namespace.",
+          "place": {
+            "path": "more/Extra.php",
+            "line": 5
+          },
+          "lastLine": 5
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "more/Extra.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "more/Extra.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Base.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Base.php",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": {
+        "summary": "The parent class of the example.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The parent class of the example.",
+          "place": {
+            "path": "src/Base.php",
+            "line": 5
+          },
+          "lastLine": 5
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Base.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Base.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Contract.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Contract.php",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": {
+        "summary": "The interface of the example.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The interface of the example.",
+          "place": {
+            "path": "src/Contract.php",
+            "line": 5
+          },
+          "lastLine": 5
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Contract.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Contract.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Everything.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Everything.php",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": {
+        "summary": "Names a class in each way that PHP has.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Names a class in each way that PHP has.",
+          "place": {
+            "path": "src/Everything.php",
+            "line": 10
+          },
+          "lastLine": 10
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Everything.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Everything.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Helper.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Helper.php",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": {
+        "summary": "The trait of the example.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The trait of the example.",
+          "place": {
+            "path": "src/Helper.php",
+            "line": 5
+          },
+          "lastLine": 5
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Helper.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Helper.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Level.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Level.php",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": {
+        "summary": "The enum of the example.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The enum of the example.",
+          "place": {
+            "path": "src/Level.php",
+            "line": 5
+          },
+          "lastLine": 5
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Level.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Level.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Model/Customer.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Customer.php",
+      "parent": "php-folder:src/Model",
+      "outputs": [],
+      "description": {
+        "summary": "Another class of the same group.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Another class of the same group.",
+          "place": {
+            "path": "src/Model/Customer.php",
+            "line": 5
+          },
+          "lastLine": 5
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Model/Customer.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Model/Customer.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Model/Order.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Order.php",
+      "parent": "php-folder:src/Model",
+      "outputs": [],
+      "description": {
+        "summary": "A class of a group in a use line.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "A class of a group in a use line.",
+          "place": {
+            "path": "src/Model/Order.php",
+            "line": 5
+          },
+          "lastLine": 5
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Model/Order.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Model/Order.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Near.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Near.php",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": {
+        "summary": "A class that the code names with the word namespace.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "A class that the code names with the word namespace.",
+          "place": {
+            "path": "src/Near.php",
+            "line": 5
+          },
+          "lastLine": 5
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Near.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Near.php"
+      ]
+    },
+    {
+      "name": "php-folder:admin",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "admin",
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "admin/User.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:legacy",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "legacy",
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "legacy/Old/Mail/Sender.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:legacy/Old",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Old",
+      "parent": "php-folder:legacy",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "legacy/Old/Mail/Sender.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:legacy/Old/Mail",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Mail",
+      "parent": "php-folder:legacy/Old",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "legacy/Old/Mail/Sender.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:mapped",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "mapped",
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "mapped/things.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:more",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "more",
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "more/Extra.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Base.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src/Model",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Model",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Model/Customer.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "php-file:mapped/things.php",
+      "to": "php-file:src/Level.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "mapped/things.php",
+            "line": 8
+          },
+          "name": "Acme\\Level"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Everything.php",
+      "to": "php-file:admin/User.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "src/Everything.php",
+            "line": 5
+          },
+          "name": "Acme\\Admin\\User"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Everything.php",
+      "to": "php-file:legacy/Old/Mail/Sender.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "src/Everything.php",
+            "line": 20
+          },
+          "name": "Old_Mail_Sender"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Everything.php",
+      "to": "php-file:mapped/things.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "src/Everything.php",
+            "line": 7
+          },
+          "name": "Mapped\\Thing"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Everything.php",
+      "to": "php-file:more/Extra.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "src/Everything.php",
+            "line": 18
+          },
+          "name": "Acme\\Extra"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Everything.php",
+      "to": "php-file:src/Base.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "src/Everything.php",
+            "line": 12
+          },
+          "name": "Acme\\Base"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Everything.php",
+      "to": "php-file:src/Contract.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "src/Everything.php",
+            "line": 12
+          },
+          "name": "Acme\\Contract"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Everything.php",
+      "to": "php-file:src/Helper.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "src/Everything.php",
+            "line": 14
+          },
+          "name": "Acme\\Helper"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Everything.php",
+      "to": "php-file:src/Level.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "src/Everything.php",
+            "line": 18
+          },
+          "name": "Acme\\Level"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Everything.php",
+      "to": "php-file:src/Model/Customer.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "src/Everything.php",
+            "line": 6
+          },
+          "name": "Acme\\Model\\Customer"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Everything.php",
+      "to": "php-file:src/Model/Order.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "src/Everything.php",
+            "line": 6
+          },
+          "name": "Acme\\Model\\Order"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Everything.php",
+      "to": "php-file:src/Near.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "src/Everything.php",
+            "line": 21
+          },
+          "name": "Acme\\Near"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "PHP code in configuration files, route files and templates",
+      "place": null
+    },
+    {
+      "text": "PHP routes, views and commands",
+      "place": null
+    },
+    {
+      "text": "PHP schedules, addresses and content folders",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "classes and functions that a service container, a facade, a hook or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

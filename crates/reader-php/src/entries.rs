@@ -8,6 +8,11 @@ pub(crate) const LOOSE: &str = "PHP files outside a composer.json and a website"
 pub(crate) const PARTIAL: &str = "PHP files that the map reads only in part";
 pub(crate) const OVER_REFERENCES: &str = "PHP files with references over the limit of the map";
 pub(crate) const UNREADABLE: &str = "composer.json files that cannot be read";
+pub(crate) const DYNAMIC: &str = "requires whose path is not a fixed text";
+pub(crate) const NOT_HELD: &str = "requires of a file that the repository does not hold";
+pub(crate) const CONTAINER: &str =
+    "classes and functions that a service container, a facade, a hook or a name in a string gives";
+pub(crate) const DATA: &str = "PHP code in configuration files, route files and templates";
 pub(crate) const REFUSED: &str = "files too large or too deeply nested to read";
 pub(crate) const OVER_FILES: &str = "code files over the limit of the map";
 pub(crate) const LATER: [&str; 2] = [
@@ -24,6 +29,10 @@ pub fn not_looked_for_texts() -> Vec<String> {
         PARTIAL,
         OVER_REFERENCES,
         UNREADABLE,
+        DYNAMIC,
+        NOT_HELD,
+        CONTAINER,
+        DATA,
         REFUSED,
         OVER_FILES,
     ]

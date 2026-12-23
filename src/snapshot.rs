@@ -17,9 +17,9 @@ use crate::levels_json::LevelData;
 use crate::places_json::SnapshotPlaces;
 use crate::snapshot_map::{MapData, People};
 
-/// The version of the snapshot document (14a): 9 since the description
-/// files, with the text, the writer and the date of an entry (29a, D548).
-pub const SNAPSHOT: u32 = 9;
+/// The version of the snapshot document (14a): 10 since the format 8 of
+/// the map data (31d, D575).
+pub const SNAPSHOT: u32 = 10;
 
 /// The mode of a page (12a, "The three modes").
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

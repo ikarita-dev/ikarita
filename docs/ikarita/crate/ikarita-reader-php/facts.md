@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Puts together what the PHP reader gives to the map: the parts, the files that no part owns, and what the map did not look for.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit f1bf27a.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit c9f513f.
 
 ## Entry points and pages
 
@@ -28,9 +28,11 @@ None.
 - [module `ikarita-reader-php::child`](child.md) · approximate · `use` line · [`crates/reader-php/src/facts.rs:5`](../../../../crates/reader-php/src/facts.rs#L5)
 - [module `ikarita-reader-php::entries`](entries.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/facts.rs:6`](../../../../crates/reader-php/src/facts.rs#L6)
 - [module `ikarita-reader-php::keep`](keep.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/facts.rs:7`](../../../../crates/reader-php/src/facts.rs#L7)
-- [module `ikarita-reader-php::parts`](parts.md) · approximate · `use` line · [`crates/reader-php/src/facts.rs:8`](../../../../crates/reader-php/src/facts.rs#L8)
-- [module `ikarita-reader-php::paths`](paths.md) · approximate · `use` line · [`crates/reader-php/src/facts.rs:9`](../../../../crates/reader-php/src/facts.rs#L9)
-- [module `ikarita-reader-php::run`](run.md) · approximate · `use` line · [`crates/reader-php/src/facts.rs:10`](../../../../crates/reader-php/src/facts.rs#L10)
+- [module `ikarita-reader-php::kinds`](kinds.md) · approximate · `use` line · [`crates/reader-php/src/facts.rs:8`](../../../../crates/reader-php/src/facts.rs#L8)
+- [module `ikarita-reader-php::lines`](lines.md) · approximate · `use` line · [`crates/reader-php/src/facts.rs:9`](../../../../crates/reader-php/src/facts.rs#L9)
+- [module `ikarita-reader-php::parts`](parts.md) · approximate · `use` line · [`crates/reader-php/src/facts.rs:10`](../../../../crates/reader-php/src/facts.rs#L10)
+- [module `ikarita-reader-php::paths`](paths.md) · approximate · `use` line · [`crates/reader-php/src/facts.rs:11`](../../../../crates/reader-php/src/facts.rs#L11)
+- [module `ikarita-reader-php::run`](run.md) · approximate · `use` line · [`crates/reader-php/src/facts.rs:12`](../../../../crates/reader-php/src/facts.rs#L12)
 
 Indirect: 10 more parts, through the parts above.
 

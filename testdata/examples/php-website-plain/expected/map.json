@@ -1,5 +1,5 @@
 {
-  "format": 7,
+  "format": 8,
   "parts": [
     {
       "name": "go-module:.",
@@ -322,7 +322,69 @@
       ]
     }
   ],
-  "relations": [],
+  "relations": [
+    {
+      "from": "php-file:lib/db.php",
+      "to": "php-file:lib/config.php",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "lib/db.php",
+            "line": 3
+          },
+          "name": "require config.php"
+        }
+      ]
+    },
+    {
+      "from": "php-file:web/index.php",
+      "to": "php-file:lib/db.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "web/index.php",
+            "line": 7
+          },
+          "name": null
+        },
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "web/index.php",
+            "line": 10
+          },
+          "name": "PriceList"
+        }
+      ]
+    },
+    {
+      "from": "php-file:web/index.php",
+      "to": "php-file:lib/format.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "web/index.php",
+            "line": 8
+          },
+          "name": null
+        },
+        {
+          "fact": "constant",
+          "place": {
+            "path": "web/index.php",
+            "line": 13
+          },
+          "name": "function format_price"
+        }
+      ]
+    }
+  ],
   "notLookedFor": [
     {
       "text": "Go code that build constraints exclude for linux/amd64",
@@ -330,6 +392,10 @@
     },
     {
       "text": "Go imports that a replace directive sends to a different module",
+      "place": null
+    },
+    {
+      "text": "PHP code in configuration files, route files and templates",
       "place": null
     },
     {
@@ -358,6 +424,10 @@
     },
     {
       "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "classes and functions that a service container, a facade, a hook or a name in a string gives",
       "place": null
     },
     {

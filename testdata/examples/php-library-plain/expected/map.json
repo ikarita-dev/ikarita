@@ -1,5 +1,5 @@
 {
-  "format": 7,
+  "format": 8,
   "parts": [
     {
       "name": "php-app:.",
@@ -300,8 +300,133 @@
       "files": []
     }
   ],
-  "relations": [],
+  "relations": [
+    {
+      "from": "php-file:bin/invoices",
+      "to": "php-file:src/Invoice.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "bin/invoices",
+            "line": 4
+          },
+          "name": "Acme\\Invoices\\Invoice"
+        }
+      ]
+    },
+    {
+      "from": "php-file:bin/invoices",
+      "to": "php-file:src/Writer/TextWriter.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "bin/invoices",
+            "line": 5
+          },
+          "name": "Acme\\Invoices\\Writer\\TextWriter"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Invoice.php",
+      "to": "php-file:src/Line.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "src/Invoice.php",
+            "line": 19
+          },
+          "name": "Acme\\Invoices\\Line"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Invoice.php",
+      "to": "php-file:src/Money.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "src/Invoice.php",
+            "line": 17
+          },
+          "name": "Acme\\Invoices\\Money"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Line.php",
+      "to": "php-file:src/Money.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "src/Line.php",
+            "line": 12
+          },
+          "name": "Acme\\Invoices\\Money"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Writer.php",
+      "to": "php-file:src/Invoice.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "src/Writer.php",
+            "line": 12
+          },
+          "name": "Acme\\Invoices\\Invoice"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Writer/TextWriter.php",
+      "to": "php-file:src/Invoice.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "src/Writer/TextWriter.php",
+            "line": 7
+          },
+          "name": "Acme\\Invoices\\Invoice"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Writer/TextWriter.php",
+      "to": "php-file:src/Writer.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "src/Writer/TextWriter.php",
+            "line": 7
+          },
+          "name": "Acme\\Invoices\\Writer"
+        }
+      ]
+    }
+  ],
   "notLookedFor": [
+    {
+      "text": "PHP code in configuration files, route files and templates",
+      "place": null
+    },
     {
       "text": "PHP routes, views and commands",
       "place": null
@@ -328,6 +453,10 @@
     },
     {
       "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "classes and functions that a service container, a facade, a hook or a name in a string gives",
       "place": null
     },
     {

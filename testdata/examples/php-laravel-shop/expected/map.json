@@ -1,5 +1,5 @@
 {
-  "format": 7,
+  "format": 8,
   "parts": [
     {
       "name": "js-app:.",
@@ -278,7 +278,12 @@
         },
         "manifestDescription": null
       },
-      "facts": [],
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "Controller"
+        }
+      ],
       "tags": [],
       "entryPoints": [],
       "pages": [],
@@ -893,9 +898,283 @@
           "name": null
         }
       ]
+    },
+    {
+      "from": "php-file:app/Events/OrderPaid.php",
+      "to": "php-file:app/Models/Order.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Events/OrderPaid.php",
+            "line": 5
+          },
+          "name": "App\\Models\\Order"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Http/Controllers/OrderController.php",
+      "to": "php-file:app/Events/OrderPaid.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Http/Controllers/OrderController.php",
+            "line": 5
+          },
+          "name": "App\\Events\\OrderPaid"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Http/Controllers/OrderController.php",
+      "to": "php-file:app/Models/Order.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Http/Controllers/OrderController.php",
+            "line": 6
+          },
+          "name": "App\\Models\\Order"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Http/Controllers/OrderController.php",
+      "to": "php-file:app/Services/Billing/RefundOrder.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Http/Controllers/OrderController.php",
+            "line": 7
+          },
+          "name": "App\\Services\\Billing\\RefundOrder"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Listeners/SendReceipt.php",
+      "to": "php-file:app/Events/OrderPaid.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Listeners/SendReceipt.php",
+            "line": 5
+          },
+          "name": "App\\Events\\OrderPaid"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Listeners/SendReceipt.php",
+      "to": "php-file:app/Jobs/StoreReceipt.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Listeners/SendReceipt.php",
+            "line": 6
+          },
+          "name": "App\\Jobs\\StoreReceipt"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Models/Customer.php",
+      "to": "php-file:app/Models/Order.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Models/Customer.php",
+            "line": 12
+          },
+          "name": "App\\Models\\Order"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Models/Order.php",
+      "to": "php-file:app/Models/Customer.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Models/Order.php",
+            "line": 20
+          },
+          "name": "App\\Models\\Customer"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Models/Order.php",
+      "to": "php-file:app/Observers/OrderObserver.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Models/Order.php",
+            "line": 5
+          },
+          "name": "App\\Observers\\OrderObserver"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Observers/OrderObserver.php",
+      "to": "php-file:app/Models/Order.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Observers/OrderObserver.php",
+            "line": 5
+          },
+          "name": "App\\Models\\Order"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Providers/AppServiceProvider.php",
+      "to": "php-file:app/Contracts/Gateway.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Providers/AppServiceProvider.php",
+            "line": 5
+          },
+          "name": "App\\Contracts\\Gateway"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Providers/AppServiceProvider.php",
+      "to": "php-file:app/Services/Billing/StripeGateway.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Providers/AppServiceProvider.php",
+            "line": 6
+          },
+          "name": "App\\Services\\Billing\\StripeGateway"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Services/Billing/Receipt.php",
+      "to": "php-file:app/Models/Order.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Services/Billing/Receipt.php",
+            "line": 5
+          },
+          "name": "App\\Models\\Order"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Services/Billing/Receipt.php",
+      "to": "php-file:app/helpers.php",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/Services/Billing/Receipt.php",
+            "line": 16
+          },
+          "name": "function format_price"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Services/Billing/RefundOrder.php",
+      "to": "php-file:app/Contracts/Gateway.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Services/Billing/RefundOrder.php",
+            "line": 5
+          },
+          "name": "App\\Contracts\\Gateway"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Services/Billing/RefundOrder.php",
+      "to": "php-file:app/Models/Order.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Services/Billing/RefundOrder.php",
+            "line": 6
+          },
+          "name": "App\\Models\\Order"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Services/Billing/RefundOrder.php",
+      "to": "php-file:app/Services/Billing/Receipt.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Services/Billing/RefundOrder.php",
+            "line": 17
+          },
+          "name": "App\\Services\\Billing\\Receipt"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Services/Billing/StripeGateway.php",
+      "to": "php-file:app/Contracts/Gateway.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Services/Billing/StripeGateway.php",
+            "line": 5
+          },
+          "name": "App\\Contracts\\Gateway"
+        }
+      ]
     }
   ],
   "notLookedFor": [
+    {
+      "text": "PHP code in configuration files, route files and templates",
+      "place": null
+    },
     {
       "text": "PHP routes, views and commands",
       "place": null
@@ -922,6 +1201,10 @@
     },
     {
       "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "classes and functions that a service container, a facade, a hook or a name in a string gives",
       "place": null
     },
     {

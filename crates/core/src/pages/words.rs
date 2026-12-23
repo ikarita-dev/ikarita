@@ -109,7 +109,8 @@ pub(crate) fn relation_fact_word(fact: FactKind, name: Option<&str>) -> String {
         | FactKind::Runs
         | FactKind::Address
         | FactKind::Calls
-        | FactKind::Constant => {
+        | FactKind::Constant
+        | FactKind::ClassName => {
             let word = match fact {
                 FactKind::Package => "package",
                 FactKind::Consumes => "takes messages from",
@@ -119,6 +120,8 @@ pub(crate) fn relation_fact_word(fact: FactKind, name: Option<&str>) -> String {
                 FactKind::Calls => "calls",
                 // 27c: "constant `Billing::Refund`".
                 FactKind::Constant => "constant",
+                // 31c: "class `App\Models\Order`".
+                FactKind::ClassName => "class",
                 _ => "runs",
             };
             match name {

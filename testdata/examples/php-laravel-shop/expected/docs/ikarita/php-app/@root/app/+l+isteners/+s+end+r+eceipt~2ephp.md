@@ -22,7 +22,8 @@ None.
 
 ## Uses
 
-None.
+- [Laravel events `app/Events`](../+e+vents.md) · exact · 1 relation of a part inside · [`app/Listeners/SendReceipt.php:5`](../../../../../../app/Listeners/SendReceipt.php#L5)
+- [queued jobs `app/Jobs`](../+j+obs.md) · exact · 1 relation of a part inside · [`app/Listeners/SendReceipt.php:6`](../../../../../../app/Listeners/SendReceipt.php#L6)
 
 ## Used by
 
@@ -30,4 +31,13 @@ None.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__app___Pl_Pisteners___Ps_Pend_Pr_Peceipt_T2ephp["PHP file SendReceipt.php"]:::this
+  php_app___Aroot__app___Pe_Pvents["Laravel events Events"]:::outside
+  php_app___Aroot__app___Pj_Pobs["queued jobs Jobs"]:::outside
+  php_app___Aroot__app___Pl_Pisteners___Ps_Pend_Pr_Peceipt_T2ephp --> php_app___Aroot__app___Pe_Pvents
+  php_app___Aroot__app___Pl_Pisteners___Ps_Pend_Pr_Peceipt_T2ephp --> php_app___Aroot__app___Pj_Pobs
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

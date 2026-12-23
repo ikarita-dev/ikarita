@@ -143,7 +143,7 @@ function foundWords(line, direct, reads = []) {
     // These name their item (19d: "serves `web/dist`"; 21d: "runs
     // `scheduled`"; 22d: "address `api.nasa.gov`"); an association
     // only its call, on one line (D444).
-    const named = { binding: 'binding', 'served-folder': 'serves', 'served-folder-above': 'serves', package: 'package', consumes: 'takes messages from', runs: 'runs', address: 'address', calls: 'calls', constant: 'constant', 'reads-folder': 'reads' }[item.fact];
+    const named = { binding: 'binding', 'served-folder': 'serves', 'served-folder-above': 'serves', package: 'package', consumes: 'takes messages from', runs: 'runs', address: 'address', calls: 'calls', constant: 'constant', 'class-name': 'class', 'reads-folder': 'reads' }[item.fact];
     const word = named
       ? (item.name === null ? named : item.fact === 'constant' && item.name.includes(' ')
         ? `\`${item.name.replace(' ', '\u00a0')}\`` : `${named} \`${item.name}\``)

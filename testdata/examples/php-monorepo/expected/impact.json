@@ -4,13 +4,35 @@
     "selected": [
       {
         "part": "dir:packages",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-app:apps/admin",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:apps/admin",
+            "to": "dir:packages",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "php-app:apps/admin",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "dir:packages",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:apps/admin",
+            "to": "dir:packages",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   },
@@ -19,18 +41,109 @@
     "selected": [
       {
         "part": "dir:packages",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-app:apps/admin",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:apps/admin",
+            "to": "php-app:packages/money",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-app:apps/admin",
+            "to": "php-app:packages/tax",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-app:apps/admin",
+        "boxes": [
+          {
+            "part": "php-app:packages/money",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-app:packages/tax",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:apps/admin",
+            "to": "php-app:packages/money",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-app:apps/admin",
+            "to": "php-app:packages/tax",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-app:packages/tax",
+            "to": "php-app:packages/money",
+            "mark": "uses-indirect"
+          }
+        ]
       },
       {
         "part": "php-app:packages/money",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-app:apps/admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-app:packages/tax",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:apps/admin",
+            "to": "php-app:packages/money",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-app:apps/admin",
+            "to": "php-app:packages/tax",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-app:packages/tax",
+            "to": "php-app:packages/money",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "php-app:packages/tax",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-app:apps/admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:apps/admin",
+            "to": "php-app:packages/tax",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-app:packages/tax",
+            "to": "php-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   },
@@ -39,13 +152,51 @@
     "selected": [
       {
         "part": "php-app:apps/admin",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-app:packages/tax",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:apps/admin/app",
+            "to": "php-app:packages/tax",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-app:packages/tax",
+        "boxes": [
+          {
+            "part": "php-folder:apps/admin/app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:apps/admin/app",
+            "to": "php-app:packages/tax",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:apps/admin/app",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-app:packages/tax",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:apps/admin/app",
+            "to": "php-app:packages/tax",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   },
@@ -54,13 +205,51 @@
     "selected": [
       {
         "part": "php-app:packages/money",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-app:packages/tax",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:packages/tax",
+            "to": "php-folder:packages/money/src",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-app:packages/tax",
+        "boxes": [
+          {
+            "part": "php-folder:packages/money/src",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:packages/tax",
+            "to": "php-folder:packages/money/src",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:packages/money/src",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-app:packages/tax",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:packages/tax",
+            "to": "php-folder:packages/money/src",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   },
@@ -68,14 +257,104 @@
     "open": "php-app:packages/tax",
     "selected": [
       {
+        "part": "php-app:apps/admin",
+        "boxes": [
+          {
+            "part": "php-app:packages/money",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:packages/tax/src",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:apps/admin",
+            "to": "php-folder:packages/tax/src",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:packages/tax/src",
+            "to": "php-app:packages/money",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-app:packages/money",
+        "boxes": [
+          {
+            "part": "php-app:apps/admin",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:packages/tax/src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:apps/admin",
+            "to": "php-folder:packages/tax/src",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:packages/tax/src",
+            "to": "php-app:packages/money",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
         "part": "php-app:packages/tax",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-app:apps/admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:apps/admin",
+            "to": "php-folder:packages/tax/src",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:packages/tax/src",
+            "to": "php-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:packages/tax/src",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-app:apps/admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:apps/admin",
+            "to": "php-folder:packages/tax/src",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:packages/tax/src",
+            "to": "php-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   },
@@ -83,14 +362,52 @@
     "open": "php-folder:apps/admin/app",
     "selected": [
       {
+        "part": "php-app:packages/tax",
+        "boxes": [
+          {
+            "part": "php-folder:apps/admin/app/Http",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:apps/admin/app/Http",
+            "to": "php-app:packages/tax",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
         "part": "php-folder:apps/admin/app",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-app:packages/tax",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:apps/admin/app/Http",
+            "to": "php-app:packages/tax",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:apps/admin/app/Http",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-app:packages/tax",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:apps/admin/app/Http",
+            "to": "php-app:packages/tax",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   },
@@ -98,14 +415,52 @@
     "open": "php-folder:apps/admin/app/Http",
     "selected": [
       {
+        "part": "php-app:packages/tax",
+        "boxes": [
+          {
+            "part": "php-folder:apps/admin/app/Http/Controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:apps/admin/app/Http/Controllers",
+            "to": "php-app:packages/tax",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
         "part": "php-folder:apps/admin/app/Http",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-app:packages/tax",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:apps/admin/app/Http/Controllers",
+            "to": "php-app:packages/tax",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:apps/admin/app/Http/Controllers",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-app:packages/tax",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:apps/admin/app/Http/Controllers",
+            "to": "php-app:packages/tax",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   },
@@ -113,14 +468,52 @@
     "open": "php-folder:apps/admin/app/Http/Controllers",
     "selected": [
       {
+        "part": "php-app:packages/tax",
+        "boxes": [
+          {
+            "part": "php-file:apps/admin/app/Http/Controllers/RuleController.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:apps/admin/app/Http/Controllers/RuleController.php",
+            "to": "php-app:packages/tax",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
         "part": "php-file:apps/admin/app/Http/Controllers/RuleController.php",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-app:packages/tax",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:apps/admin/app/Http/Controllers/RuleController.php",
+            "to": "php-app:packages/tax",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:apps/admin/app/Http/Controllers",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-app:packages/tax",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:apps/admin/app/Http/Controllers/RuleController.php",
+            "to": "php-app:packages/tax",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   },
@@ -128,14 +521,52 @@
     "open": "php-folder:packages/money/src",
     "selected": [
       {
+        "part": "php-app:packages/tax",
+        "boxes": [
+          {
+            "part": "php-file:packages/money/src/Amount.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:packages/tax",
+            "to": "php-file:packages/money/src/Amount.php",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
         "part": "php-file:packages/money/src/Amount.php",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-app:packages/tax",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:packages/tax",
+            "to": "php-file:packages/money/src/Amount.php",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:packages/money/src",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-app:packages/tax",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:packages/tax",
+            "to": "php-file:packages/money/src/Amount.php",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   },
@@ -143,14 +574,104 @@
     "open": "php-folder:packages/tax/src",
     "selected": [
       {
+        "part": "php-app:apps/admin",
+        "boxes": [
+          {
+            "part": "php-app:packages/money",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:packages/tax/src/Rule.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:apps/admin",
+            "to": "php-file:packages/tax/src/Rule.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:packages/tax/src/Rule.php",
+            "to": "php-app:packages/money",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-app:packages/money",
+        "boxes": [
+          {
+            "part": "php-app:apps/admin",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-file:packages/tax/src/Rule.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:apps/admin",
+            "to": "php-file:packages/tax/src/Rule.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:packages/tax/src/Rule.php",
+            "to": "php-app:packages/money",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
         "part": "php-file:packages/tax/src/Rule.php",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-app:apps/admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:apps/admin",
+            "to": "php-file:packages/tax/src/Rule.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:packages/tax/src/Rule.php",
+            "to": "php-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:packages/tax/src",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-app:apps/admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:apps/admin",
+            "to": "php-file:packages/tax/src/Rule.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:packages/tax/src/Rule.php",
+            "to": "php-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   }

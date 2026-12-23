@@ -26,8 +26,15 @@ None.
 
 ## Used by
 
-None.
+- [static folder `web`](../web.md) · exact · 1 relation of a part inside · [`web/index.php:8`](../../../../../web/index.php#L8)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__lib__format_T2ephp["PHP file format.php"]:::this
+  php_app___Aroot__web["static folder web"]:::outside
+  php_app___Aroot__web --> php_app___Aroot__lib__format_T2ephp
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

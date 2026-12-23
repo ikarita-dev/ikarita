@@ -1,5 +1,5 @@
 {
-  "format": 7,
+  "format": 8,
   "parts": [
     {
       "name": "php-app:api",
@@ -398,7 +398,113 @@
       "files": []
     }
   ],
-  "relations": [],
+  "relations": [
+    {
+      "from": "php-file:api/src/Controller/TicketController.php",
+      "to": "php-file:api/src/Message/CloseTicket.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "api/src/Controller/TicketController.php",
+            "line": 5
+          },
+          "name": "App\\Message\\CloseTicket"
+        }
+      ]
+    },
+    {
+      "from": "php-file:api/src/Controller/TicketController.php",
+      "to": "php-file:api/src/Repository/TicketRepository.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "api/src/Controller/TicketController.php",
+            "line": 6
+          },
+          "name": "App\\Repository\\TicketRepository"
+        }
+      ]
+    },
+    {
+      "from": "php-file:api/src/Entity/Ticket.php",
+      "to": "php-file:api/src/Entity/Agent.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "api/src/Entity/Ticket.php",
+            "line": 14
+          },
+          "name": "App\\Entity\\Agent"
+        }
+      ]
+    },
+    {
+      "from": "php-file:api/src/Entity/Ticket.php",
+      "to": "php-file:api/src/Repository/TicketRepository.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "api/src/Entity/Ticket.php",
+            "line": 5
+          },
+          "name": "App\\Repository\\TicketRepository"
+        }
+      ]
+    },
+    {
+      "from": "php-file:api/src/MessageHandler/CloseTicketHandler.php",
+      "to": "php-file:api/src/Message/CloseTicket.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "api/src/MessageHandler/CloseTicketHandler.php",
+            "line": 5
+          },
+          "name": "App\\Message\\CloseTicket"
+        }
+      ]
+    },
+    {
+      "from": "php-file:api/src/MessageHandler/CloseTicketHandler.php",
+      "to": "php-file:api/src/Repository/TicketRepository.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "api/src/MessageHandler/CloseTicketHandler.php",
+            "line": 6
+          },
+          "name": "App\\Repository\\TicketRepository"
+        }
+      ]
+    },
+    {
+      "from": "php-file:api/src/Repository/TicketRepository.php",
+      "to": "php-file:api/src/Entity/Ticket.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "api/src/Repository/TicketRepository.php",
+            "line": 5
+          },
+          "name": "App\\Entity\\Ticket"
+        }
+      ]
+    }
+  ],
   "notLookedFor": [
     {
       "text": "JavaScript and TypeScript files outside a package and a website",
@@ -406,6 +512,10 @@
         "path": "api/assets/app.js",
         "line": null
       }
+    },
+    {
+      "text": "PHP code in configuration files, route files and templates",
+      "place": null
     },
     {
       "text": "PHP routes, views and commands",
@@ -433,6 +543,10 @@
     },
     {
       "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "classes and functions that a service container, a facade, a hook or a name in a string gives",
       "place": null
     },
     {

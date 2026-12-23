@@ -22,12 +22,29 @@ None.
 
 ## Uses
 
-None.
+- [PHP file `app/Services/Billing/Receipt.php`](+r+eceipt~2ephp.md) · exact · class `App\Services\Billing\Receipt` · [`app/Services/Billing/RefundOrder.php:17`](../../../../../../../app/Services/Billing/RefundOrder.php#L17)
+- [folder `app/Contracts`](../../+c+ontracts.md) · exact · 1 relation of a part inside · [`app/Services/Billing/RefundOrder.php:5`](../../../../../../../app/Services/Billing/RefundOrder.php#L5)
+- [Eloquent models `app/Models`](../../+m+odels.md) · exact · 1 relation of a part inside · [`app/Services/Billing/RefundOrder.php:6`](../../../../../../../app/Services/Billing/RefundOrder.php#L6)
+
+Indirect: 1 more part, through the parts above.
 
 ## Used by
 
-None.
+- [folder `app/Http`](../../+h+ttp.md) · exact · 1 relation of a part inside · [`app/Http/Controllers/OrderController.php:7`](../../../../../../../app/Http/Controllers/OrderController.php#L7)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__app___Ps_Pervices___Pb_Pilling___Pr_Peceipt_T2ephp["PHP file Receipt.php"]
+  php_app___Aroot__app___Ps_Pervices___Pb_Pilling___Pr_Pefund_Po_Prder_T2ephp["PHP file RefundOrder.php"]:::this
+  php_app___Aroot__app___Pc_Pontracts["folder Contracts"]:::outside
+  php_app___Aroot__app___Ph_Pttp["folder Http"]:::outside
+  php_app___Aroot__app___Pm_Podels["Eloquent models Models"]:::outside
+  php_app___Aroot__app___Ps_Pervices___Pb_Pilling___Pr_Pefund_Po_Prder_T2ephp --> php_app___Aroot__app___Ps_Pervices___Pb_Pilling___Pr_Peceipt_T2ephp
+  php_app___Aroot__app___Ps_Pervices___Pb_Pilling___Pr_Pefund_Po_Prder_T2ephp --> php_app___Aroot__app___Pc_Pontracts
+  php_app___Aroot__app___Ps_Pervices___Pb_Pilling___Pr_Pefund_Po_Prder_T2ephp --> php_app___Aroot__app___Pm_Podels
+  php_app___Aroot__app___Ph_Pttp --> php_app___Aroot__app___Ps_Pervices___Pb_Pilling___Pr_Pefund_Po_Prder_T2ephp
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

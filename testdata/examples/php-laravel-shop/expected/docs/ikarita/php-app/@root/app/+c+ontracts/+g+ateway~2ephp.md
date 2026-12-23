@@ -26,8 +26,18 @@ None.
 
 ## Used by
 
-None.
+- [service providers `app/Providers`](../+p+roviders.md) · exact · 1 relation of a part inside · [`app/Providers/AppServiceProvider.php:5`](../../../../../../app/Providers/AppServiceProvider.php#L5)
+- [folder `app/Services`](../+s+ervices.md) · exact · 2 relations of parts inside · [`app/Services/Billing/RefundOrder.php:5`](../../../../../../app/Services/Billing/RefundOrder.php#L5)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__app___Pc_Pontracts___Pg_Pateway_T2ephp["PHP file Gateway.php"]:::this
+  php_app___Aroot__app___Pp_Providers["service providers Providers"]:::outside
+  php_app___Aroot__app___Ps_Pervices["folder Services"]:::outside
+  php_app___Aroot__app___Pp_Providers --> php_app___Aroot__app___Pc_Pontracts___Pg_Pateway_T2ephp
+  php_app___Aroot__app___Ps_Pervices --> php_app___Aroot__app___Pc_Pontracts___Pg_Pateway_T2ephp
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

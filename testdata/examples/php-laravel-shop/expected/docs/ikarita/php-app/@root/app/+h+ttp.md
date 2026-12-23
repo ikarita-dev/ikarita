@@ -22,7 +22,11 @@ None.
 
 ## Uses
 
-None.
+- [Laravel events `app/Events`](+e+vents.md) · exact · 1 relation of a part inside · [`app/Http/Controllers/OrderController.php:5`](../../../../../app/Http/Controllers/OrderController.php#L5)
+- [Eloquent models `app/Models`](+m+odels.md) · exact · 1 relation of a part inside · [`app/Http/Controllers/OrderController.php:6`](../../../../../app/Http/Controllers/OrderController.php#L6)
+- [folder `app/Services`](+s+ervices.md) · exact · 1 relation of a part inside · [`app/Http/Controllers/OrderController.php:7`](../../../../../app/Http/Controllers/OrderController.php#L7)
+
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
@@ -30,21 +34,38 @@ None.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__app___Pe_Pvents["Laravel events Events"]
+  php_app___Aroot__app___Ph_Pttp["folder Http"]:::this
+  php_app___Aroot__app___Pm_Podels["Eloquent models Models"]
+  php_app___Aroot__app___Ps_Pervices["folder Services"]
+  php_app___Aroot__app___Ph_Pttp --> php_app___Aroot__app___Pe_Pvents
+  php_app___Aroot__app___Ph_Pttp --> php_app___Aroot__app___Pm_Podels
+  php_app___Aroot__app___Ph_Pttp --> php_app___Aroot__app___Ps_Pervices
+  classDef this stroke-width:3px
+```
 
 ## Inside
 
-This part has 1 part inside, 0 related parts outside and 0 relations.
+This part has 1 part inside, 3 related parts outside and 3 relations.
 
 ```mermaid
 flowchart TB
+  php_app___Aroot__app___Pe_Pvents["Laravel events Events"]:::outside
+  php_app___Aroot__app___Pm_Podels["Eloquent models Models"]:::outside
+  php_app___Aroot__app___Ps_Pervices["folder Services"]:::outside
   subgraph php_app___Aroot__app___Ph_Pttp ["folder Http"]
     php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers["Laravel controllers Controllers"]
   end
+  php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers --> php_app___Aroot__app___Pe_Pvents
+  php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers --> php_app___Aroot__app___Pm_Podels
+  php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers --> php_app___Aroot__app___Ps_Pervices
+  classDef outside stroke-dasharray:4 3
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 
 ### Row 1
 
-- [Laravel controllers `app/Http/Controllers`](+h+ttp/+c+ontrollers.md) · No description yet. · uses 0, used by 0
+- [Laravel controllers `app/Http/Controllers`](+h+ttp/+c+ontrollers.md) · No description yet. · uses 3, used by 0

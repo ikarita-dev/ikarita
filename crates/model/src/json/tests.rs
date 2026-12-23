@@ -53,7 +53,7 @@ fn the_example_of_02e_is_read_back_and_written_again() {
 
 #[test]
 fn the_form_of_02c() {
-    let expected = "{\n  \"format\": 7,\n  \"parts\": [],\n  \"relations\": [],\n  \"notLookedFor\": [\n    {\n      \"text\": \"SQL tables\",\n      \"place\": null\n    }\n  ],\n  \"leftOut\": [],\n  \"notRead\": []\n}\n";
+    let expected = "{\n  \"format\": 8,\n  \"parts\": [],\n  \"relations\": [],\n  \"notLookedFor\": [\n    {\n      \"text\": \"SQL tables\",\n      \"place\": null\n    }\n  ],\n  \"leftOut\": [],\n  \"notRead\": []\n}\n";
     assert_eq!(map_with_text("SQL tables").to_json(), expected);
 }
 
@@ -134,8 +134,8 @@ fn a_missing_key_is_refused() {
 #[test]
 fn an_unknown_key_is_refused() {
     let json = spec_example().replacen(
-        "\"format\": 7,",
-        "\"format\": 7,\n  \"commit\": \"abc\",",
+        "\"format\": 8,",
+        "\"format\": 8,\n  \"commit\": \"abc\",",
         1,
     );
     assert!(matches!(Map::from_json(&json), Err(ReadError::Json(_))));
@@ -161,19 +161,19 @@ fn a_number_with_a_sign_or_a_fraction_is_refused() {
 
 #[test]
 fn a_format_that_is_not_known_is_refused_with_a_clear_message() {
-    let json = spec_example().replacen("\"format\": 7", "\"format\": 1", 1);
+    let json = spec_example().replacen("\"format\": 8", "\"format\": 1", 1);
     let error = Map::from_json(&json).expect_err("format 1 is of an older version");
     assert_eq!(error, ReadError::UnknownFormat(1));
     assert_eq!(
         error.to_string(),
-        "the map data has the format 1, and this version reads only the format 7"
+        "the map data has the format 1, and this version reads only the format 8"
     );
 }
 
 #[test]
 fn a_format_of_a_later_shape_is_refused_before_its_shape_is_read() {
-    let json = "{\"format\": 8, \"levels\": []}";
-    assert_eq!(Map::from_json(json), Err(ReadError::UnknownFormat(8)));
+    let json = "{\"format\": 9, \"levels\": []}";
+    assert_eq!(Map::from_json(json), Err(ReadError::UnknownFormat(9)));
 }
 
 #[test]

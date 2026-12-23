@@ -22,33 +22,68 @@ None.
 
 ## Uses
 
-None.
+- [PHP file `app/helpers.php`](../helpers~2ephp.md) · approximate · 1 relation of a part inside · [`app/Services/Billing/Receipt.php:16`](../../../../../../app/Services/Billing/Receipt.php#L16)
+- [folder `app/Contracts`](../+c+ontracts.md) · exact · 2 relations of parts inside · [`app/Services/Billing/RefundOrder.php:5`](../../../../../../app/Services/Billing/RefundOrder.php#L5)
+- [Eloquent models `app/Models`](../+m+odels.md) · exact · 2 relations of parts inside · [`app/Services/Billing/Receipt.php:5`](../../../../../../app/Services/Billing/Receipt.php#L5)
 
 ## Used by
 
-None.
+- [folder `app/Http`](../+h+ttp.md) · exact · 1 relation of a part inside · [`app/Http/Controllers/OrderController.php:7`](../../../../../../app/Http/Controllers/OrderController.php#L7)
+- [service providers `app/Providers`](../+p+roviders.md) · exact · 1 relation of a part inside · [`app/Providers/AppServiceProvider.php:6`](../../../../../../app/Providers/AppServiceProvider.php#L6)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__app__helpers_T2ephp["PHP file helpers.php"]:::outside
+  php_app___Aroot__app___Pc_Pontracts["folder Contracts"]:::outside
+  php_app___Aroot__app___Ph_Pttp["folder Http"]:::outside
+  php_app___Aroot__app___Pm_Podels["Eloquent models Models"]:::outside
+  php_app___Aroot__app___Pp_Providers["service providers Providers"]:::outside
+  php_app___Aroot__app___Ps_Pervices___Pb_Pilling["folder Billing"]:::this
+  php_app___Aroot__app___Ph_Pttp --> php_app___Aroot__app___Ps_Pervices___Pb_Pilling
+  php_app___Aroot__app___Pp_Providers --> php_app___Aroot__app___Ps_Pervices___Pb_Pilling
+  php_app___Aroot__app___Ps_Pervices___Pb_Pilling -.-> php_app___Aroot__app__helpers_T2ephp
+  php_app___Aroot__app___Ps_Pervices___Pb_Pilling --> php_app___Aroot__app___Pc_Pontracts
+  php_app___Aroot__app___Ps_Pervices___Pb_Pilling --> php_app___Aroot__app___Pm_Podels
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```
 
 ## Inside
 
-This part has 3 parts inside, 0 related parts outside and 0 relations.
+This part has 3 parts inside, 5 related parts outside and 8 relations.
 
 ```mermaid
 flowchart TB
+  php_app___Aroot__app__helpers_T2ephp["PHP file helpers.php"]:::outside
+  php_app___Aroot__app___Pc_Pontracts["folder Contracts"]:::outside
+  php_app___Aroot__app___Ph_Pttp["folder Http"]:::outside
+  php_app___Aroot__app___Pm_Podels["Eloquent models Models"]:::outside
+  php_app___Aroot__app___Pp_Providers["service providers Providers"]:::outside
   subgraph php_app___Aroot__app___Ps_Pervices___Pb_Pilling ["folder Billing"]
     php_app___Aroot__app___Ps_Pervices___Pb_Pilling___Pr_Peceipt_T2ephp["PHP file Receipt.php"]
     php_app___Aroot__app___Ps_Pervices___Pb_Pilling___Pr_Pefund_Po_Prder_T2ephp["PHP file RefundOrder.php"]
     php_app___Aroot__app___Ps_Pervices___Pb_Pilling___Ps_Ptripe_Pg_Pateway_T2ephp["PHP file StripeGateway.php"]
   end
+  php_app___Aroot__app___Ps_Pervices___Pb_Pilling___Pr_Peceipt_T2ephp -.-> php_app___Aroot__app__helpers_T2ephp
+  php_app___Aroot__app___Ps_Pervices___Pb_Pilling___Pr_Peceipt_T2ephp --> php_app___Aroot__app___Pm_Podels
+  php_app___Aroot__app___Ps_Pervices___Pb_Pilling___Pr_Pefund_Po_Prder_T2ephp --> php_app___Aroot__app___Ps_Pervices___Pb_Pilling___Pr_Peceipt_T2ephp
+  php_app___Aroot__app___Ps_Pervices___Pb_Pilling___Pr_Pefund_Po_Prder_T2ephp --> php_app___Aroot__app___Pc_Pontracts
+  php_app___Aroot__app___Ps_Pervices___Pb_Pilling___Pr_Pefund_Po_Prder_T2ephp --> php_app___Aroot__app___Pm_Podels
+  php_app___Aroot__app___Ps_Pervices___Pb_Pilling___Ps_Ptripe_Pg_Pateway_T2ephp --> php_app___Aroot__app___Pc_Pontracts
+  php_app___Aroot__app___Ph_Pttp --> php_app___Aroot__app___Ps_Pervices___Pb_Pilling___Pr_Pefund_Po_Prder_T2ephp
+  php_app___Aroot__app___Pp_Providers --> php_app___Aroot__app___Ps_Pervices___Pb_Pilling___Ps_Ptripe_Pg_Pateway_T2ephp
+  classDef outside stroke-dasharray:4 3
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 
 ### Row 1
 
-- [PHP file `app/Services/Billing/Receipt.php`](+b+illing/+r+eceipt~2ephp.md) · No description yet. · uses 0, used by 0
-- [PHP file `app/Services/Billing/RefundOrder.php`](+b+illing/+r+efund+o+rder~2ephp.md) · Gives the money of an order back and writes the receipt. · uses 0, used by 0
-- [PHP file `app/Services/Billing/StripeGateway.php`](+b+illing/+s+tripe+g+ateway~2ephp.md) · Moves the money with Stripe. · uses 0, used by 0
+- [PHP file `app/Services/Billing/RefundOrder.php`](+b+illing/+r+efund+o+rder~2ephp.md) · Gives the money of an order back and writes the receipt. · uses 3, used by 1
+- [PHP file `app/Services/Billing/StripeGateway.php`](+b+illing/+s+tripe+g+ateway~2ephp.md) · Moves the money with Stripe. · uses 1, used by 1
+
+### Row 2
+
+- [PHP file `app/Services/Billing/Receipt.php`](+b+illing/+r+eceipt~2ephp.md) · No description yet. · uses 2, used by 1

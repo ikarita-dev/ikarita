@@ -36,7 +36,7 @@ None.
 
 ## Inside
 
-This part has 3 parts inside, 0 related parts outside and 0 relations.
+This part has 3 parts inside, 0 related parts outside and 1 relation.
 
 ```mermaid
 flowchart TB
@@ -45,12 +45,16 @@ flowchart TB
     php_app___Aroot__tools["folder tools"]
     php_app___Aroot__web["static folder web"]
   end
+  php_app___Aroot__web --> php_app___Aroot__lib
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 
 ### Row 1
 
-- [folder `lib`](@root/lib.md) · No description yet. · uses 0, used by 0
 - [folder `tools`](@root/tools.md) · No description yet. · uses 0, used by 0
-- [static folder `web`](@root/web.md) · Static folder: files `1 .css`. · uses 0, used by 0
+- [static folder `web`](@root/web.md) · Static folder: files `1 .css`. · uses 1, used by 0
+
+### Row 2
+
+- [folder `lib`](@root/lib.md) · No description yet. · uses 0, used by 1

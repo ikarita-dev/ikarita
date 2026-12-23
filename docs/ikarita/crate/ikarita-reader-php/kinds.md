@@ -28,18 +28,22 @@ None.
 
 ## Used by
 
+- [module `ikarita-reader-php::facts`](facts.md) · approximate · `use` line · [`crates/reader-php/src/facts.rs:8`](../../../../crates/reader-php/src/facts.rs#L8)
+- [module `ikarita-reader-php::lines`](lines.md) · approximate · `use` line · [`crates/reader-php/src/lines.rs:9`](../../../../crates/reader-php/src/lines.rs#L9)
 - [module `ikarita-reader-php::parts`](parts.md) · approximate · `use` line · [`crates/reader-php/src/parts.rs:13`](../../../../crates/reader-php/src/parts.rs#L13)
-
-Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita_reader_php__facts["module facts"]
   crate__ikarita_reader_php__kinds["module kinds"]:::this
+  crate__ikarita_reader_php__lines["module lines"]
   crate__ikarita_reader_php__parts["module parts"]
+  crate__ikarita_reader_php__facts -.-> crate__ikarita_reader_php__kinds
   crate__ikarita_reader_php__kinds -.-> crate__ikarita_model
+  crate__ikarita_reader_php__lines -.-> crate__ikarita_reader_php__kinds
   crate__ikarita_reader_php__parts -.-> crate__ikarita_reader_php__kinds
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

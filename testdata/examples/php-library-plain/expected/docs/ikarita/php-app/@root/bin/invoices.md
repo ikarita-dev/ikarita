@@ -22,7 +22,7 @@ None.
 
 ## Uses
 
-None.
+- [folder `src`](../src.md) · exact · 2 relations of parts inside · [`bin/invoices:4`](../../../../../bin/invoices#L4)
 
 ## Used by
 
@@ -30,4 +30,11 @@ None.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__bin__invoices["PHP file invoices"]:::this
+  php_app___Aroot__src["folder src"]:::outside
+  php_app___Aroot__bin__invoices --> php_app___Aroot__src
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

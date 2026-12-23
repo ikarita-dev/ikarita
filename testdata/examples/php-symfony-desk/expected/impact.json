@@ -39,28 +39,184 @@
       },
       {
         "part": "php-folder:api/src/Controller",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:api/src/Entity",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:api/src/Message",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:api/src/Repository",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:api/src/Controller",
+            "to": "php-folder:api/src/Message",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:api/src/Controller",
+            "to": "php-folder:api/src/Repository",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:api/src/Entity",
+            "to": "php-folder:api/src/Repository",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:api/src/Repository",
+            "to": "php-folder:api/src/Entity",
+            "mark": "uses-indirect"
+          }
+        ]
       },
       {
         "part": "php-folder:api/src/Entity",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:api/src/Controller",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:api/src/MessageHandler",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:api/src/Repository",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:api/src/Controller",
+            "to": "php-folder:api/src/Repository",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:api/src/Entity",
+            "to": "php-folder:api/src/Repository",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:api/src/MessageHandler",
+            "to": "php-folder:api/src/Repository",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:api/src/Repository",
+            "to": "php-folder:api/src/Entity",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:api/src/Message",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:api/src/Controller",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:api/src/MessageHandler",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:api/src/Controller",
+            "to": "php-folder:api/src/Message",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:api/src/MessageHandler",
+            "to": "php-folder:api/src/Message",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:api/src/MessageHandler",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:api/src/Entity",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:api/src/Message",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:api/src/Repository",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:api/src/Entity",
+            "to": "php-folder:api/src/Repository",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:api/src/MessageHandler",
+            "to": "php-folder:api/src/Message",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:api/src/MessageHandler",
+            "to": "php-folder:api/src/Repository",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:api/src/Repository",
+            "to": "php-folder:api/src/Entity",
+            "mark": "uses-indirect"
+          }
+        ]
       },
       {
         "part": "php-folder:api/src/Repository",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:api/src/Controller",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:api/src/Entity",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:api/src/MessageHandler",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:api/src/Controller",
+            "to": "php-folder:api/src/Repository",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:api/src/Entity",
+            "to": "php-folder:api/src/Repository",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:api/src/MessageHandler",
+            "to": "php-folder:api/src/Repository",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:api/src/Repository",
+            "to": "php-folder:api/src/Entity",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   },
@@ -69,13 +225,85 @@
     "selected": [
       {
         "part": "php-file:api/src/Controller/TicketController.php",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:api/src/Message",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:api/src/Repository",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:api/src/Controller/TicketController.php",
+            "to": "php-folder:api/src/Message",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:api/src/Controller/TicketController.php",
+            "to": "php-folder:api/src/Repository",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:api/src/Controller",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:api/src/Message",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:api/src/Repository",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:api/src/Controller/TicketController.php",
+            "to": "php-folder:api/src/Message",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:api/src/Controller/TicketController.php",
+            "to": "php-folder:api/src/Repository",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:api/src/Message",
+        "boxes": [
+          {
+            "part": "php-file:api/src/Controller/TicketController.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:api/src/Controller/TicketController.php",
+            "to": "php-folder:api/src/Message",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:api/src/Repository",
+        "boxes": [
+          {
+            "part": "php-file:api/src/Controller/TicketController.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:api/src/Controller/TicketController.php",
+            "to": "php-folder:api/src/Repository",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   },
@@ -84,18 +312,114 @@
     "selected": [
       {
         "part": "php-file:api/src/Entity/Agent.php",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-file:api/src/Entity/Ticket.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:api/src/Repository",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:api/src/Entity/Ticket.php",
+            "to": "php-file:api/src/Entity/Agent.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:api/src/Entity/Ticket.php",
+            "to": "php-folder:api/src/Repository",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:api/src/Repository",
+            "to": "php-file:api/src/Entity/Ticket.php",
+            "mark": "used-by-indirect"
+          }
+        ]
       },
       {
         "part": "php-file:api/src/Entity/Ticket.php",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-file:api/src/Entity/Agent.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:api/src/Repository",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:api/src/Entity/Ticket.php",
+            "to": "php-file:api/src/Entity/Agent.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:api/src/Entity/Ticket.php",
+            "to": "php-folder:api/src/Repository",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:api/src/Repository",
+            "to": "php-file:api/src/Entity/Ticket.php",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:api/src/Entity",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:api/src/Repository",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:api/src/Entity/Ticket.php",
+            "to": "php-folder:api/src/Repository",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:api/src/Repository",
+            "to": "php-file:api/src/Entity/Ticket.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:api/src/Repository",
+        "boxes": [
+          {
+            "part": "php-file:api/src/Entity/Agent.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:api/src/Entity/Ticket.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:api/src/Entity/Ticket.php",
+            "to": "php-file:api/src/Entity/Agent.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:api/src/Entity/Ticket.php",
+            "to": "php-folder:api/src/Repository",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:api/src/Repository",
+            "to": "php-file:api/src/Entity/Ticket.php",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   },
@@ -104,13 +428,85 @@
     "selected": [
       {
         "part": "php-file:api/src/Message/CloseTicket.php",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:api/src/Controller",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:api/src/MessageHandler",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:api/src/Controller",
+            "to": "php-file:api/src/Message/CloseTicket.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:api/src/MessageHandler",
+            "to": "php-file:api/src/Message/CloseTicket.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:api/src/Controller",
+        "boxes": [
+          {
+            "part": "php-file:api/src/Message/CloseTicket.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:api/src/Controller",
+            "to": "php-file:api/src/Message/CloseTicket.php",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:api/src/Message",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:api/src/Controller",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:api/src/MessageHandler",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:api/src/Controller",
+            "to": "php-file:api/src/Message/CloseTicket.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:api/src/MessageHandler",
+            "to": "php-file:api/src/Message/CloseTicket.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:api/src/MessageHandler",
+        "boxes": [
+          {
+            "part": "php-file:api/src/Message/CloseTicket.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:api/src/MessageHandler",
+            "to": "php-file:api/src/Message/CloseTicket.php",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   },
@@ -119,13 +515,85 @@
     "selected": [
       {
         "part": "php-file:api/src/MessageHandler/CloseTicketHandler.php",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:api/src/Message",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:api/src/Repository",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:api/src/MessageHandler/CloseTicketHandler.php",
+            "to": "php-folder:api/src/Message",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:api/src/MessageHandler/CloseTicketHandler.php",
+            "to": "php-folder:api/src/Repository",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:api/src/Message",
+        "boxes": [
+          {
+            "part": "php-file:api/src/MessageHandler/CloseTicketHandler.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:api/src/MessageHandler/CloseTicketHandler.php",
+            "to": "php-folder:api/src/Message",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:api/src/MessageHandler",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:api/src/Message",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:api/src/Repository",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:api/src/MessageHandler/CloseTicketHandler.php",
+            "to": "php-folder:api/src/Message",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:api/src/MessageHandler/CloseTicketHandler.php",
+            "to": "php-folder:api/src/Repository",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:api/src/Repository",
+        "boxes": [
+          {
+            "part": "php-file:api/src/MessageHandler/CloseTicketHandler.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:api/src/MessageHandler/CloseTicketHandler.php",
+            "to": "php-folder:api/src/Repository",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   },
@@ -134,13 +602,180 @@
     "selected": [
       {
         "part": "php-file:api/src/Repository/TicketRepository.php",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:api/src/Controller",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:api/src/Entity",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:api/src/MessageHandler",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:api/src/Repository/TicketRepository.php",
+            "to": "php-folder:api/src/Entity",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:api/src/Controller",
+            "to": "php-file:api/src/Repository/TicketRepository.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:api/src/Entity",
+            "to": "php-file:api/src/Repository/TicketRepository.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:api/src/MessageHandler",
+            "to": "php-file:api/src/Repository/TicketRepository.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:api/src/Controller",
+        "boxes": [
+          {
+            "part": "php-file:api/src/Repository/TicketRepository.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:api/src/Entity",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:api/src/Repository/TicketRepository.php",
+            "to": "php-folder:api/src/Entity",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:api/src/Controller",
+            "to": "php-file:api/src/Repository/TicketRepository.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:api/src/Entity",
+            "to": "php-file:api/src/Repository/TicketRepository.php",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:api/src/Entity",
+        "boxes": [
+          {
+            "part": "php-file:api/src/Repository/TicketRepository.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:api/src/Controller",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:api/src/MessageHandler",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:api/src/Repository/TicketRepository.php",
+            "to": "php-folder:api/src/Entity",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:api/src/Controller",
+            "to": "php-file:api/src/Repository/TicketRepository.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:api/src/Entity",
+            "to": "php-file:api/src/Repository/TicketRepository.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:api/src/MessageHandler",
+            "to": "php-file:api/src/Repository/TicketRepository.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:api/src/MessageHandler",
+        "boxes": [
+          {
+            "part": "php-file:api/src/Repository/TicketRepository.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:api/src/Entity",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:api/src/Repository/TicketRepository.php",
+            "to": "php-folder:api/src/Entity",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:api/src/Entity",
+            "to": "php-file:api/src/Repository/TicketRepository.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:api/src/MessageHandler",
+            "to": "php-file:api/src/Repository/TicketRepository.php",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:api/src/Repository",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:api/src/Controller",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:api/src/Entity",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:api/src/MessageHandler",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:api/src/Repository/TicketRepository.php",
+            "to": "php-folder:api/src/Entity",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:api/src/Controller",
+            "to": "php-file:api/src/Repository/TicketRepository.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:api/src/Entity",
+            "to": "php-file:api/src/Repository/TicketRepository.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:api/src/MessageHandler",
+            "to": "php-file:api/src/Repository/TicketRepository.php",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   }
