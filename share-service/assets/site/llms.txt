@@ -3,14 +3,14 @@
 > ikarita is a CLI tool. It reads the Rust, Go, TypeScript, JavaScript and
 > Ruby code of one git repository and draws a map of its parts. The map
 > answers four questions: What is the architecture now? What does each part
-> do? What changed? What does each part impact? Version 0.1.0-alpha.17, for
+> do? What changed? What does each part impact? Version 0.1.0-alpha.18, for
 > macOS and Linux. Windows is not supported yet.
 
 ## Install
 
     curl -fsSL https://ikarita.dev/install.sh | sh
 
-- The script installs ikarita 0.1.0-alpha.17 in ~/.local/bin after it checks
+- The script installs ikarita 0.1.0-alpha.18 in ~/.local/bin after it checks
   the SHA-256 of the download. Then it runs `ikarita skill`, which installs
   the skill for coding agents. It needs no Rust.
 - IKARITA_VERSION=<version> installs another version.
@@ -18,9 +18,19 @@
   IKARITA_NO_SKILL=1 does not install the skill.
 - When the folder is not in PATH, the script prints the line to add. Until
   a new shell reads it, run ~/.local/bin/ikarita.
-- With Rust: `cargo binstall ikarita@0.1.0-alpha.17` (no build), or
-  `cargo install ikarita --locked --version 0.1.0-alpha.17` (it needs Rust
+- With Rust: `cargo binstall ikarita@0.1.0-alpha.18` (no build), or
+  `cargo install ikarita --locked --version 0.1.0-alpha.18` (it needs Rust
   1.89 or later and a C compiler).
+
+## What the map shows
+
+- The parts of the code and the lines between them, and the outside
+  services, databases and jobs that the code proves.
+- For TypeScript, JavaScript and Ruby: each content folder that the code
+  reads, with the pages that show it (`shown at`), and the static folder
+  of a website. One box for each folder.
+- Not covered yet: content and static folders of Go, Rust and PHP, and the
+  source folder of a Wrangler file.
 
 ## The commands for an agent
 

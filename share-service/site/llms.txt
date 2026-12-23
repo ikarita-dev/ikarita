@@ -22,6 +22,16 @@
   `cargo install {{NAME}} --locked --version {{VERSION}}` (it needs Rust
   1.89 or later and a C compiler).
 
+## What the map shows
+
+- The parts of the code and the lines between them, and the outside
+  services, databases and jobs that the code proves.
+- For TypeScript, JavaScript and Ruby: each content folder that the code
+  reads, with the pages that show it (`shown at`), and the static folder
+  of a website. One box for each folder.
+- Not covered yet: content and static folders of Go, Rust and PHP, and the
+  source folder of a Wrangler file.
+
 ## The commands for an agent
 
 Run each command in a folder of the git repository.

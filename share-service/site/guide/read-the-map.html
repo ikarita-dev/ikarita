@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <title>Read the map: the guide of {{NAME}}</title>
-<meta name="description" content="Boxes, lines, the path, the card and the impact view of an {{NAME}} map, the outside services, databases and jobs, and the same map as pages in the repository.">
+<meta name="description" content="Boxes, lines, the path, the card and the impact view of an {{NAME}} map, the outside services, databases and jobs, the content and static folders, and the same map as pages in the repository.">
 {{HEAD}}
 </head>
 <body>
@@ -15,11 +15,11 @@
 <p class="g-lede">A box is a part of the code. A line says that one part uses another. Open a box to see the parts inside it.</p>
 <section aria-labelledby="boxes">
 <h2 id="boxes"><a href="#boxes">Boxes and lines</a></h2>
-<p>The first picture shows the top of the repository. A frame holds its parts, and the head of the frame gives the name and the number of parts, for example <code>shop · 4 parts</code>. The parts are the crates, the Go modules, the TypeScript and JavaScript apps, the databases, buckets and queues of Cloudflare that the code uses, and the outside services, databases and jobs below.</p>
+<p>The first picture shows the top of the repository. A frame holds its parts, and the head of the frame gives the name and the number of parts, for example <code>shop · 4 parts</code>. The parts are the crates, the Go modules, the TypeScript, JavaScript and Ruby apps, the databases, buckets and queues of Cloudflare that the code uses, the outside services, databases and jobs, and the folders of content that the code reads.</p>
 <p>A folder of the repository that holds two or more apps is one box on the first picture, for example <code>crates/</code>. It lists the names of its parts and has the button <code>6 inside ›</code>. Open it to see its parts and the lines between them.</p>
 <ul class="g-list">
-<li>The shape says the kind: a round box is a crate or a TypeScript or JavaScript app, a box with cut corners is a Go module, a cylinder is a data store, and a box with a tab is a folder.</li>
-<li>The text on a box is the first sentence of its doc comment. {{NAME}} never writes a description itself: with no doc comment, the box says so.</li>
+<li>The shape says the kind: a round box is a crate or an app in TypeScript, JavaScript or Ruby, a box with cut corners is a Go module, a cylinder holds data (a database, a bucket, a queue or a content folder), and a box with a tab is a folder of the repository.</li>
+<li>The text on a box is the first sentence of its doc comment. {{NAME}} never writes a description itself: with no doc comment, the box says so. A <a href="#folders">content folder or a static folder</a> shows its files in place of a description.</li>
 <li>A line goes from a part to a part that it uses. So a part is above the parts that it uses, except in a cycle.</li>
 </ul>
 <p><code>Legend</code>, at the bottom, explains each sign of the view.</p>
@@ -112,6 +112,18 @@
 <li>When a file of a website calls a path of its own site, for example <code>fetch('/api/orders')</code>, a dashed line goes to the part that serves that path.</li>
 </ul>
 </section>
+<section aria-labelledby="folders">
+<h2 id="folders"><a href="#folders">Content and static folders</a></h2>
+<p>An app is more than its code. For TypeScript, JavaScript and Ruby, the map also shows two kinds of folder. Each folder is one box, never one box for each file.</p>
+<ul class="g-list">
+<li>A <strong>content folder</strong> holds files that the code reads while the app runs, for example the lessons in <code>content/</code>. Its box is on the first picture, with a dashed line from the app that reads it. The path must be a fixed text in the code, for example <code>path.join(process.cwd(), "content")</code> or <code>Rails.root.join("content")</code>.</li>
+<li>A <strong>static folder</strong> holds files that a website sends to the browser as they are, for example fonts and pictures. Its box is inside the app. It is <code>public/</code> of Next.js, Astro, Nuxt, React Router, Vite, Vue, Svelte and Rails, and <code>static/</code> of SvelteKit.</li>
+<li>The box counts the files, for example <code>files 92 .mdx, 15 .md</code>. The card also gives the folders inside, and <strong>served at</strong> for a static folder.</li>
+<li><strong>shown at</strong>, on the card of a content folder, lists the pages and the routes that show the content, for example <code>/learn/[slug]</code> or <code>GET /api/search</code>. It is approximate: it follows the lines of the map from the file that reads the folder. It lists at most 5.</li>
+<li>These folders need no description, and the map never asks for one.</li>
+</ul>
+<p>Not covered yet: the folders that Go or Rust code reads or serves, the source folder of a Wrangler file, and PHP. A folder that only a test or a script reads has no box.</p>
+</section>
 <section aria-labelledby="not-there">
 <h2 id="not-there"><a href="#not-there">What is not on the map</a></h2>
 <p>The map shows only what it looks for. So two parts with no line between them can still be related. The map does not look for:</p>
@@ -125,6 +137,7 @@
 <li>outside services and databases that no package of the catalog names</li>
 <li>services that the code reaches by an address from configuration or a variable</li>
 <li>tests, examples, benchmarks and build scripts</li>
+<li>content folders that the code names by a path that is not a fixed text</li>
 <li>a static folder that a configuration of the framework moves</li>
 <li>pages that show a content folder through more than 6 steps, or with no line of the map</li>
 <li>static and content folders of Go and Rust code</li>
