@@ -102,6 +102,15 @@ function snapshotSevenFormatFive() {
   return keptSnapshot('snapshot-7-format-5.json');
 }
 
+// A snapshot of version 8 with map data of format 6 (D543), as a share of
+// 0.1.0-alpha.18 holds it: the live map of example-shop that
+// 0.1.0-alpha.18 made for its site, kept as it was. 0.1.0-alpha.19 writes
+// a snapshot 9 with map data of format 7 (D548), so its view refuses this
+// snapshot, and the view of 0.1.0-alpha.18 opens it.
+function snapshotEight() {
+  return keptSnapshot('snapshot-8.json');
+}
+
 function keptSnapshot(file) {
   const text = fs.readFileSync(path.join(__dirname, file), 'utf8');
   return text.split('{{NAME}}').join(NAME);
@@ -113,8 +122,9 @@ function keptSnapshot(file) {
 // 0.1.0-alpha.8 and 0.1.0-alpha.9, a snapshot 7 in 0.1.0-alpha.10, and a
 // snapshot 7 with a binary part in 0.1.0-alpha.11 and 0.1.0-alpha.12, and a
 // snapshot 7 with map data of format 5 in 0.1.0-alpha.13, 0.1.0-alpha.14,
-// 0.1.0-alpha.15, 0.1.0-alpha.16 and 0.1.0-alpha.17. A release that adds a
-// view to share-service/assets/v/ adds the form of its shares here.
+// 0.1.0-alpha.15, 0.1.0-alpha.16 and 0.1.0-alpha.17, and a snapshot 8 in
+// 0.1.0-alpha.18. A release that adds a view to share-service/assets/v/
+// adds the form of its shares here.
 const OLDER_FORMS = {
   '0.1.0-alpha.2': 'older',
   '0.1.0-alpha.3': 'older',
@@ -132,6 +142,7 @@ const OLDER_FORMS = {
   '0.1.0-alpha.15': 'older-seven-five',
   '0.1.0-alpha.16': 'older-seven-five',
   '0.1.0-alpha.17': 'older-seven-five',
+  '0.1.0-alpha.18': 'older-eight',
 };
 
 function olderForm(version) {
@@ -148,4 +159,4 @@ function hasVersionLine(version) {
   return !NO_VERSION_LINE.has(version);
 }
 
-module.exports = { formatOne, snapshotThree, snapshotFour, snapshotFive, snapshotSix, snapshotSeven, snapshotSevenBinary, snapshotSevenFormatFive, olderForm, hasVersionLine };
+module.exports = { formatOne, snapshotThree, snapshotFour, snapshotFive, snapshotSix, snapshotSeven, snapshotSevenBinary, snapshotSevenFormatFive, snapshotEight, olderForm, hasVersionLine };

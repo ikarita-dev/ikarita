@@ -12,8 +12,8 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 
 # The new crates of this version, after the crate that they need at the
-# same version, in the order of their dependencies. 0.1.0-alpha.18 adds
-# no crate (nor did 0.1.0-alpha.14 to 0.1.0-alpha.17), so the list is
+# same version, in the order of their dependencies. 0.1.0-alpha.19 adds
+# no crate (nor did 0.1.0-alpha.14 to 0.1.0-alpha.18), so the list is
 # empty and the job `crates` publishes all thirteen with Trusted
 # Publishing. 0.1.0-alpha.13
 # listed "ikarita-model ikarita-reader-ruby" here, 0.1.0-alpha.6 to

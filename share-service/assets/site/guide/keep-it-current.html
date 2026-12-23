@@ -1,16 +1,16 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.18 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.19 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>Keep it current: the guide of ikarita</title>
-<meta name="description" content="Git hooks write the ikarita map again at each commit and merge, and a CI job fails when the map is not the map of the code or a changed part has no description.">
+<meta name="description" content="Git hooks write the ikarita map again at each commit and merge, and a CI job fails when the map is not the map of the code.">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.18">
-<script src="/site/site.js?v=0.1.0-alpha.18"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.19">
+<script src="/site/site.js?v=0.1.0-alpha.19"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="ikarita: Understand any codebase at a glance.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Keep it current: the guide of ikarita">
-<meta property="og:description" content="Git hooks write the ikarita map again at each commit and merge, and a CI job fails when the map is not the map of the code or a changed part has no description.">
+<meta property="og:description" content="Git hooks write the ikarita map again at each commit and merge, and a CI job fails when the map is not the map of the code.">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -66,12 +66,8 @@
 <section aria-labelledby="commit">
 <h2 id="commit"><a href="#commit">At a commit</a></h2>
 <p>Change the code and commit it as always. The hook writes the map and adds it to the same commit. It never stops a commit.</p>
-<p>When the commit changes a part that has no description, the hook counts it. Before a description template, it only names the command that chooses one:</p>
-<pre class="g-out"><code>ikarita: 1 changed part has no description. To let agents write it, run: ikarita template</code></pre>
-<p>After a template (<code>ikarita template</code>, <a href="/guide/use-it-with-your-agent#describe">Ask for the missing descriptions</a>), the hook names each file, with the comment form of its language:</p>
-<pre class="g-out"><code>ikarita: no description: crates/shop-notify/src/lib.rs. Write a //! comment at the top of the file, or a description in its Cargo.toml.</code></pre>
-<p>Write the description in the next commit, or CI fails.</p>
-<p>Each other clone gets the hooks at its first <code>ikarita map</code>, <code>check</code> or <code>open</code>.</p>
+<p>When the commit changes a part that has no description, the hook names it, with the command that describes it. The commit passes:</p>
+<pre class="g-out"><code>ikarita: no description: src/pay.ts. Run: ikarita describe src/pay.ts "&lt;what it does&gt;" --by &lt;you&gt;</code></pre>
 </section>
 <section aria-labelledby="check">
 <h2 id="check"><a href="#check">Check it</a></h2>
@@ -84,16 +80,17 @@
 different docs/ikarita/crate/shop-notify.md
 The map in docs/ikarita/ is not the map of the code: 2 different, 0 missing, 0 extra, 0 foreign.
 Run "ikarita map" and commit the result.</code></pre>
-<p>The exit code is 0 when the map is current, 1 when it is not or, after a description template, a changed part has no description, and 2 when the check could not run.</p>
+<p>The exit code is 0 when the map is current, 1 when it is not, and 2 when the check could not run.</p>
 </section>
 <section aria-labelledby="ci">
 <h2 id="ci"><a href="#ci">In CI</a></h2>
 <p>The first map writes <code>.github/workflows/ikarita.yml</code>. This job runs <code>ikarita check</code> at each push and pull request. For another CI, install ikarita in the job and run the same command.</p>
-<p>The job gives the check the commit before the change. Before a description template, a part that the change touches and that has no description gives only a warning:</p>
-<pre class="g-out"><code>warning: 1 changed part has no description. To let agents write it, run: ikarita template</code></pre>
-<p>After a template, the check fails on it:</p>
-<pre class="g-out"><code>error: no description: crates/shop-notify/src/lib.rs. Write a //! comment at the top of the file, or a description in its Cargo.toml.</code></pre>
-<p>Only the parts that the change touches count. An old part with no description never fails, so you can start at once. To make this a warning, set the variable <code>IKARITA_DESCRIPTIONS</code> to <code>warn</code> in the settings of the GitHub repository (Settings, Secrets and variables, Actions, Variables), or run <code>ikarita check <span class="nw">--descriptions warn</span></code>.</p>
+<p>The job gives the check the commit before the change, so it also names each changed part with no description. That is a warning:</p>
+<pre class="g-out"><code>warning: no description: src/pay.ts. Run: ikarita describe src/pay.ts "&lt;what it does&gt;" --by &lt;you&gt;</code></pre>
+<p>A team that wants the check to fail on such a part writes this in <code>ikarita.toml</code> at the root:</p>
+<pre class="g-out"><code>[descriptions]
+required = true</code></pre>
+<p>Only the parts that the change touches count, so an old part with no description never fails. A description whose code changed never fails: the map only says that the code changed after the text. The variable <code>IKARITA_DESCRIPTIONS</code> in the settings of the GitHub repository (Settings, Secrets and variables, Actions, Variables), set to <code>warn</code> or <code>fail</code>, wins over the file. To run it yourself, use <code>ikarita check --base HEAD~1</code>.</p>
 <p>At a new version of ikarita, a job file that you did not change gets the new text. A job file that you changed gets only the new version, so it gives no base commit, and the check of the descriptions does not run. The <a href="https://github.com/ikarita-dev/ikarita#the-first-map-sets-up-the-repository">README</a> says how to add the base.</p>
 </section>
 <section aria-labelledby="repair">

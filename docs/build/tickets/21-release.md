@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T20:41:46+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T00:26:52+09:00" }
 ---
 
 ## Question
@@ -413,6 +413,44 @@ do not change. The map data has format 6 and the snapshot is version 8
   README tells the user.
 - **The cache of the compared map** has one folder for each version, and
   a file of format 5 in the folder of this version is made again (13a).
+
+The release `0.1.0-alpha.19` (the descriptions outside the code, `29a` to
+`29c`, D513 to D527, D547 to D549 and D590 to D596; the prompt for an
+agent, D551) is prepared, and nothing is published. The branch starts from
+the merge of `feat/description-file` into `development` (b12b110a).
+It adds no crate: the list of `.github/release/publish-new-crates.sh` is
+empty (its dry run says "nothing to publish"), and the thirteen crates
+are the thirteen of `0.1.0-alpha.18`, so the job `crates` publishes the
+thirteen with Trusted Publishing. `cargo xtask view --check
+0.1.0-alpha.19` passes; the views of `0.1.0-alpha.2` to `0.1.0-alpha.18`
+do not change. The map data has format 7 and the snapshot is version 9
+(D548):
+
+- **An older share.** A share of `0.1.0-alpha.18` holds a snapshot 8 with
+  map data of format 6, and opens with the view of its version. The test
+  of the older shares gives it the live map that `0.1.0-alpha.18` made for
+  its site (`snapshot-8.json`). A real share that the published
+  `0.1.0-alpha.18` sent to a local service with this commit also opened
+  with its view.
+- **A repository on `0.1.0-alpha.18`.** The published `0.1.0-alpha.18` made
+  the map of `example-shop` with no `template`, and with `doc`, `plain` and
+  `custom`. A release build of this commit then ran on each:
+  - `check` on the old map gives the note of the older map and exit 1;
+    `open` gives the same note and exit 0. The CI job still installs
+    `0.1.0-alpha.18`, as its file says, until the new map is committed.
+  - The first `map` changes the first page, the page of each part with no
+    description ("No description yet." in place of "No description in the
+    code.") and the pages that name such a part, then the CI job file and
+    the block of `AGENTS.md`. It does not change `ikarita.toml`.
+  - With `template` or `custom`, `map` and `check` print one note
+    (`settings-key-old`). A comment of an older custom template keeps its
+    words on the map.
+  - A changed part with no description gave exit 1 with a template on
+    `0.1.0-alpha.18`. It is now a warning and exit 0, also with the old
+    keys (D594). The variable `IKARITA_DESCRIPTIONS=fail` still gives
+    exit 1.
+  - After the new map, `check` of `0.1.0-alpha.18` gives `tool-older` and
+    exit 2. The README tells the user.
 
 **What is built.** `.github/workflows/release.yml`, as
 [16b](/spec/16b-tests-release.md) says ("The release" and "The workflow

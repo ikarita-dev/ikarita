@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.18 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.19 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>Use it with your agent: the guide of ikarita</title>
@@ -9,8 +9,8 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.18">
-<script src="/site/site.js?v=0.1.0-alpha.18"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.19">
+<script src="/site/site.js?v=0.1.0-alpha.19"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -66,18 +66,18 @@
 <section aria-labelledby="prompt">
 <h2 id="prompt"><a href="#prompt">Prompt for your agent</a></h2>
 <p>Copy this prompt into your coding agent, for example Claude Code or Codex. The agent reads the <a href="/llms.txt">page for agents</a>, installs ikarita when it is missing, and gives you a link to the map of each repository that you name.</p>
-<div class="command ask agent-ask"><code>Read https://ikarita.dev/llms.txt. If `ikarita` is not installed, install it with the install script that the page gives. Then, in each repository that I name, open the ikarita map and give me a link I can copy. Do not run `ikarita map` and do not change the repositories.</code><button type="button" class="copy" data-copy="Read https://ikarita.dev/llms.txt. If `ikarita` is not installed, install it with the install script that the page gives. Then, in each repository that I name, open the ikarita map and give me a link I can copy. Do not run `ikarita map` and do not change the repositories." hidden>Copy</button></div>
+<div class="command ask agent-ask"><code>Read https://ikarita.dev/llms.txt. If `ikarita` is not installed, install it with the install script that the page gives. Then, in each repository that I name, run `ikarita open` to show me the map, and `ikarita share` to give me a link I can copy. Both make the map from the code and change no file. Do not run `ikarita map`: it writes the map into the repository.</code><button type="button" class="copy" data-copy="Read https://ikarita.dev/llms.txt. If `ikarita` is not installed, install it with the install script that the page gives. Then, in each repository that I name, run `ikarita open` to show me the map, and `ikarita share` to give me a link I can copy. Both make the map from the code and change no file. Do not run `ikarita map`: it writes the map into the repository." hidden>Copy</button></div>
 <p>When you are at the same computer, the agent runs <code>ikarita open</code>, and the map opens in your browser. For a link that you can copy, or when the agent runs in the cloud, it also runs <code>ikarita share <span class="nw">--days 7</span> <span class="nw">--json</span></code>: the link stops after 7 days. Each person with the complete link can open the map, so the agent gives the link only to you.</p>
-<p>The agent does not run <code>ikarita map</code>: <code>open</code> and <code>share</code> need no map, and they write no file in your repositories. Run <code>ikarita map</code> yourself when you want the map in the repository, kept current at each commit.</p>
+<p><code>open</code> and <code>share</code> make the map themselves, from the code, and change no file of your working folder; in a repository that already has <code>docs/ikarita/</code>, they also install the git hooks and the merge driver, inside <code>.git</code>, when they are missing. <code>ikarita map</code> writes the map into the repository, so the agent does not run it. Run it yourself when you want the map there, kept current at each commit.</p>
 </section>
 <section aria-labelledby="skill">
 <h2 id="skill"><a href="#skill">Install the skill</a></h2>
-<p>The skill tells an agent how to show you the map, how to read it, how to keep it, and how to write a missing description in each language that ikarita reads. The <a href="/guide/#install">install script</a> installs it. The first <code>ikarita map</code> in a repository also installs it for you, as it installs the git hooks:</p>
+<p>The skill tells an agent how to show you the map, how to read it, how to keep it, and how to write a missing description. The <a href="/guide/#install">install script</a> installs it. The first <code>ikarita map</code> in a repository also installs it for you, as it installs the git hooks:</p>
 <div class="command"><code>ikarita map</code><button type="button" class="copy" data-copy="ikarita map" hidden>Copy</button></div>
 <p>It writes <code>~/.claude/skills/ikarita/SKILL.md</code> when you have <code>~/.claude</code>, and <code>~/.agents/skills/ikarita/SKILL.md</code> when you have <code>~/.agents</code>, which other agent tools read. It never writes over a skill that ikarita did not write, and it prints where it wrote. After an update of ikarita, the next <code>ikarita map</code> updates the skill. It does nothing in CI, with <code>ikarita map --no-skill</code>, or when <code>IKARITA_NO_SKILL=1</code> is set.</p>
 <p>To install it again, or in the folder of another agent tool, run <code>ikarita skill</code> or <code>ikarita skill --dir &lt;folder&gt;</code>.</p>
 <p>An agent with no skill can still read the map: tell it to start at <code>docs/ikarita/README.md</code>.</p>
-<p>Each <code>ikarita map</code> also writes a short block of rules into <code>AGENTS.md</code> in the repository, which most agent tools read: read the map before a change, and, after a description template, write the description of each changed file that has none, in the template. Before a template, the block tells agents to add no description comments. It writes the block into <code>CLAUDE.md</code> too, only when that file exists and does not import <code>AGENTS.md</code>. It never changes a line outside the block. It does nothing in CI, with <code>ikarita map <span class="nw">--no-agents</span></code>, or when <code>IKARITA_NO_AGENTS=1</code> is set.</p>
+<p>Each <code>ikarita map</code> also writes a short block of rules into <code>AGENTS.md</code> in the repository, which most agent tools read: read the map before a change, write the description of each changed part that has none, and add no description comment to a code file. It writes the block into <code>CLAUDE.md</code> too, only when that file exists and does not import <code>AGENTS.md</code>. It never changes a line outside the block. It does nothing in CI, with <code>ikarita map <span class="nw">--no-agents</span></code>, or when <code>IKARITA_NO_AGENTS=1</code> is set.</p>
 </section>
 <section aria-labelledby="before">
 <h2 id="before"><a href="#before">Ask before a change</a></h2>
@@ -94,10 +94,14 @@
 </section>
 <section aria-labelledby="describe">
 <h2 id="describe"><a href="#describe">Ask for the missing descriptions</a></h2>
-<p>The description of a part is the comment at the top of its file. First choose how agents write it. In a terminal, run:</p>
-<div class="command"><code>ikarita template</code><button type="button" class="copy" data-copy="ikarita template" hidden>Copy</button></div>
-<p>The map opens on the file that the most parts use. Each template shows at the top of that real file: <code>Doc comment</code> (<code>/** @file … */</code>), <code>Plain comment</code> (<code>//</code> lines) or <code>Custom</code>, your own header with <code>{description}</code>. Save writes <code>ikarita.toml</code>; commit it. A Rust part keeps <code>//!</code> and a Go package keeps <code>// Package &lt;name&gt;</code>. In a TypeScript or JavaScript file, a comment right after the imports also counts, when an empty line comes after it or it has a tag such as <code>@file</code>. In a <code>.vue</code>, <code>.svelte</code> or <code>.astro</code> file, the description goes at the top of the first script block (Astro: the <code>---</code> block). In a Ruby file, it is the block of <code>#</code> lines directly above the class or module. Then an agent writes the description of each file that it changes, and you review it as a normal change. To write the missing ones now, ask:</p>
-<div class="command ask"><code>Find the parts with no description in docs/ikarita/README.md. Read their code, and write a description for each one, as ikarita.toml says.</code><button type="button" class="copy" data-copy="Find the parts with no description in docs/ikarita/README.md. Read their code, and write a description for each one, as ikarita.toml says." hidden>Copy</button></div>
+<p>A description says what a part does. It goes into a description file in <code>docs/ikarita/descriptions/</code>, one file for each app, for each language. No code file changes. There is nothing to set up. An agent describes each part that it changes, and you review it as a normal change. The agent runs:</p>
+<div class="command"><code>ikarita describe src/pay.ts 'Pays an order.' <span class="nw">--by claude-code/claude-opus-5-5</span></code><button type="button" class="copy" data-copy="ikarita describe src/pay.ts 'Pays an order.' --by claude-code/claude-opus-5-5" hidden>Copy</button></div>
+<p>Each text keeps who wrote it, when, and for which commit. The card shows it, and one quiet line says when the code changed after the text. A change of only comments or empty lines does not count. In a link that you share, the name of a person is shown as "a person".</p>
+<p>You can also write one yourself: run <code>ikarita open</code> in a terminal, select a part, and click <code>Edit</code> or <code>Add a description</code> on its card. <code>Save</code> writes the description file, and <code>Commit</code> commits only that file and the pages of the map.</p>
+<p>A doc comment that a part has at the top of its file is also its description. When a part has both, the box shows the text of the description file, and the card shows both. To copy the comments that you have into the description files, run <code>ikarita describe <span class="nw">--import</span></code>; it changes no code file. You can delete the old comments after it.</p>
+<p>To keep the texts only on your computer, add <code>docs/ikarita/descriptions/</code> to <code>.gitignore</code>. Then <code>ikarita open</code> and <code>ikarita share</code> show them, the committed map does not hold them, and no check asks for one.</p>
+<p>To write the missing ones now, ask:</p>
+<div class="command ask"><code>Find the parts with no description in docs/ikarita/README.md. Read their code, and describe each one with ikarita describe.</code><button type="button" class="copy" data-copy="Find the parts with no description in docs/ikarita/README.md. Read their code, and describe each one with ikarita describe." hidden>Copy</button></div>
 </section>
 <section aria-labelledby="json">
 <h2 id="json"><a href="#json">Give it data</a></h2>
