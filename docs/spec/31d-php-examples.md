@@ -1,10 +1,10 @@
 ---
 type: Spec
 title: "ikarita spec 31d — the PHP reader: examples, tests, data, order of work, size, speed and risks"
-description: "The made-up example repositories of release A of the PHP reader (a Laravel app, a Symfony app, a CakePHP app, a plain library, a monorepo, a website with no composer.json, descriptions, class names, files with errors), the tests, the change of the map data and of the committed map, the order of work, the size and the speed goal, and the risks. The fourth of seven files on the PHP reader; a draft."
+description: "The made-up example repositories of release A of the PHP reader (a Laravel app, a Symfony app, a CakePHP app, a plain library, a monorepo, a website with no composer.json, descriptions, class names, files with errors), the tests, the change of the map data and of the committed map, the order of work in slices with a checkpoint for the owner, the size and the speed goal, and the risks. The fourth of seven files on the PHP reader; the owner accepted the plan on 2026-12-23."
 tags: [ikarita, spec, php, issue-9]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T21:33:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:29:34+09:00" }
 ---
 
 This file is the fourth of seven files on the PHP reader (release A). All
@@ -48,7 +48,7 @@ Expected: one App `php-app:.`, `Laravel app`, label `shop`, output
 `SendReceipt.php` → `OrderPaid.php`; the provider → `Gateway.php` and
 `StripeGateway.php`; a dashed line `Receipt.php` → `helpers.php`; no line
 to `Controller.php`, but the fact `base-class`; Stripe, S3 storage, MySQL
-(from both models, one box, with the entry of the default); no box for the
+(from both models, one box, with the note of the default); no box for the
 other four connections; `static-folder:public` with `1 .ico`; the variable
 `STRIPE_SECRET`; the quiet line with the test, the scripts and the
 configuration.
@@ -106,8 +106,11 @@ for one prefix, the longest prefix, `psr-0` with `_`, a classmap, a
 real-time facade, a class of `vendor/`); a file with `list:` (no entry), a
 file with a real error in a method, a `composer.json` with an error.
 
-**services-php.** Two Apps: AWS with only `Aws\Sqs`; `ext-redis`; the
-engine by each step; a package in `require-dev` only.
+**services-php.** Several small Apps: AWS with only `Aws\Sqs`; `ext-redis`;
+the engine by each step; a package in `require-dev` only; an
+`.env.example` with `DB_CONNECTION=pgsql` and invented secrets, beside a
+`.env` with another engine. No expected file holds a value of a secret, and
+the engine of `.env` never shows.
 
 # The tests
 
@@ -120,7 +123,12 @@ engine by each step; a package in `require-dev` only.
 - **The JavaScript join** (31a): the build commands, a Vite website beside
   a Laravel app that stays an App, a Rails app with Vite, a repository
   with Vite and no PHP (no change).
-- **Descriptions:** each case; `GET /top`; the hook and CI lines.
+- **Descriptions:** each case; an entry of the description file wins over a
+  PHPDoc block; `describe --import` copies a block and not `Class Order`.
+- **The hash of the code:** each row of the table of 31b: a new PHPDoc
+  block, a `#` comment and a comment after code give the same hash; a
+  changed attribute, `declare`, string or HTML gives another; a file with
+  an error and a Blade file use all their bytes.
 - **The parse child:** the limits, `list:`, an error in a method against
   an error at the top level, a stopped child.
 - **Sameness** (02a) and the **speed** (below).
@@ -131,8 +139,10 @@ engine by each step; a package in `require-dev` only.
 
 # The data
 
-- **The fact `class-name`** is a new value of the closed list of 02b, so
-  `format` of the map data grows by 1 (02c, D575). The share service and
+- **The fact `class-name`** of a relation and **the fact `default-of`** of a
+  database are new values of closed lists of 02b. So the map data gets the
+  next `format` and the snapshot the next version, after those of
+  `0.1.0-alpha.19` (02c, D575). The share service and
   the view learn its word: `class`. The text of `constant` in 02b also
   names a framework convention, a function and a plain `require` of PHP.
 - The kinds `php-app`, `php-folder` and `php-file` are new; the list is open.
@@ -142,27 +152,48 @@ engine by each step; a package in `require-dev` only.
 
 # The order of work
 
-1. Build the grammar with Rust 1.89 in the workspace; measure the binary.
-   Stop and report when it grows by more than 1.5 MB.
-2. The parse child for PHP: declarations, `use`, references, comments,
-   `require`, functions; the limits; the rule of errors.
-3. The Apps, the words, `composer.json`; the core table of languages.
-4. Folders and files, kept and left out, the known folders, the static
-   folder; `php-library-plain`, `php-website-plain`, `php-monorepo`.
-5. The class names; `php-class-names`, `php-laravel-shop`,
-   `php-symfony-desk`. The CakePHP names; `php-cakephp-library`.
-6. The JavaScript join. 7. Descriptions, the template, the hook, the skill.
-8. The catalog, the engine, the variables; `services-php`.
-9. The speed test, the committed map of ikarita, the README, the CHANGELOG,
-   and the rows of 02b, 02c, 03a, 16d, 19a, 21b, 23a and 28a.
+The build of release A starts when `0.1.0-alpha.19` is merged into
+`development` (the owner, 2026-12-23), on a branch from it. Each slice ends
+with a commit and with `cargo xtask ci` that passes. The tests of a slice
+are in the same commit; no slice leaves a test for a later one.
+
+| # | Slice | It is done when |
+| --- | --- | --- |
+| 1 | **The grammar.** The crate `ikarita-reader-php` with `tree-sitter-php`, built with Rust 1.89, and the parse child with the argument `php` | The binary is measured. Stop and report when it grows by more than 1.5 MB |
+| 2 | **The parse.** Declarations, `use`, references, `require`, functions and comments of a file; the limits; the rule of errors with `list:` | The unit tests of each form and `php-read-in-part` pass |
+| 3 | **The Apps.** `composer.json`, the five steps, the words, the tags, the skeleton texts; `PHP` leaves the table of the core | `php-monorepo` shows the right Apps |
+| 4 | **The parts.** Folders and files, kept and left out, the quiet line, the known folders, the static folder | The parts of `php-library-plain` and `php-website-plain` are right |
+| 5 | **The class lines.** The fact `class-name` with the next `format`, the resolution, the base classes, `require`, the functions, the packages of the repository | `php-class-names`, `php-laravel-shop` and `php-symfony-desk` have their lines |
+| 6 | **The descriptions.** The PHPDoc rules, the name that repeats, the hash of the code without comments | `php-descriptions` and the tests of the hash pass |
+| — | **Checkpoint 1: pictures for the owner** (below) | The owner says yes. The work stops until then |
+| 7 | **The names of CakePHP** | `php-cakephp-library` has its dashed lines |
+| 8 | **One box with the JavaScript** (31a, D556) | The Laravel and Symfony examples have one box; each `ruby-rails-*` example is as before |
+| 9 | **The services.** The catalog rows, the engine with its note, `.env.example`, the variables | `services-php` passes |
+| 10 | **The end.** The speed test, the skill, the committed map of ikarita, the README, the CHANGELOG, the guide, the rows of 02b, 02c, 03a, 16d, 19a, 21b and 28a | All tests pass, also the browser tests in three engines; the real public apps are checked |
+
+**Checkpoint 1.** The worker makes PNG pictures **in ink only**, at desktop
+width and at 390 px, and looks at each one first. They are saved outside
+the repository. The owner sees:
+
+1. `php-laravel-shop`: the first picture, the App opened, `app/Http/Controllers`
+   opened, and the card of `Order.php` with its description
+   and "Used by";
+2. `php-symfony-desk`: the App opened;
+3. one public Laravel app and one public library: the App opened. This
+   shows if a real app has too many lines.
+
+At this point the pictures have no service, no database and no dashed line
+of CakePHP, and the JavaScript is still a box beside the App. The report
+says so. The question for the owner is: "Do you recognise the app, and can
+you see what a change of a model can break?"
 
 # Size and speed
 
 - **The binary:** about 1.1 MB for the grammar (measured, 31a) and about
   0.5 MB for the code of the reader (an estimate from the Ruby reader:
   2.6 MB in all against 2.09 MB for its grammar).
-- **The page:** the word of one fact and `form: php`: less than 200
-  bytes. The limit of D162 holds.
+- **The page:** the words of two facts, `class` and the note of the
+  default: less than 300 bytes (an estimate). The limit of D162 holds.
 - **The speed** (D318): a new speed test of 1 000 files of 5 KB in one
   Laravel app that name each other: at most 1 second in the release build
   on the computer of the measures of 19a. It runs alone (D495, D496).
@@ -173,8 +204,8 @@ engine by each step; a package in `require-dev` only.
 
 | Risk | What reduces it |
 | --- | --- |
-| **Too many lines.** The large Laravel app has more than 10 000 solid lines | The folder map (20a) shows one line for each pair of folders; the base classes have no line (D571). The worker looks at real apps before the merge |
-| **The engine is only a default** and the server uses another | One engine, not five, and an entry that says it (open question 2) |
+| **Too many lines.** The large Laravel app has more than 10 000 solid lines | The folder map (20a) shows one line for each pair of folders; the base classes have no line (D571). Checkpoint 1 shows a real app to the owner before the rest of the work |
+| **The engine is only a default** and the server uses another | One engine, not five, with a note on its card and an entry |
 | **The label or the description of a skeleton** | The fixed list (D555); a test for each text |
 | **The change of the JavaScript join** also touches Rails | The tests of `ruby-rails-*`, and one new case with Vite |
 | **The grammar refuses new syntax** (`list:` today) | D558 keeps the facts of the rest of the file; the entry says it |
