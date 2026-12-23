@@ -91,7 +91,7 @@ What ikarita does not find yet is in "Known limits".
 ## Install
 
 ikarita runs on macOS and Linux, on arm64 and x86-64. Windows is not
-supported yet, and there is no Homebrew formula yet.
+supported yet.
 
 On macOS and Linux, with no Rust:
 
@@ -412,6 +412,7 @@ The details are in
 
 This alpha has these known limits:
 
+- There is no version for Windows and no Homebrew formula yet.
 - The readers of code parse in a child process. On macOS this child
   has no memory limit, because macOS does not enforce one: a hostile
   file can make it use some hundreds of megabytes. The child gives its
