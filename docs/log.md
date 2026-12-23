@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-23
+
+- The draft of the specs `28a` and `28b` (content folders and static folders) is on the branch `docs/content-static-spec`. The map shows a folder of content that the code reads and the static folder that a website serves, one box for each folder, with the role `data` and facts in place of a description. The first release covers JavaScript and Ruby; Go, Rust and the source folder of a Wrangler file come in a second release. The owner decided that `docs/` stays off the map. The rows D500 to D510 are proposed in `28b`; the owner has not confirmed them, so they are not in the decisions.
+
 ## 2026-12-21
 
 - The release `0.1.0-alpha.16` is published: the run 50653384769 of `release` passed (the tag on bbfb8be6, the run 50651155675 of `ci`). `https://ikarita.dev` serves the white site and the view of `0.1.0-alpha.16` with the grid of dots; crates.io has the thirteen crates of `0.1.0-alpha.16`; the GitHub Release has the binaries. The lead approved the environment `release` two times, because the owner asked for it for this release only. In the run 50651205142 of `ci` on `development`, the job `browser` failed once because `wrangler dev` did not start (`Address already in use`, socket `direct:1:default`): `tests/browser/support/service.js` gives wrangler a port of the inspector that it found free and then released, which is the race that `16b` fixed for `tests/share`. The second run of the job passed. The fix is proposed to the owner.
