@@ -1,13 +1,14 @@
 ---
 type: Spec
 title: "ikarita spec 31e — the PHP reader, release B: routes, views and commands"
-description: "How release B of the PHP reader reads the routes of Laravel (routes/*.php), Symfony (the attribute Route, routes.yaml, routes.php) and CakePHP (config/routes.php with its fallbacks) into REST entry points on the controller files, lists the Blade, Twig and CakePHP templates and the Inertia pages that a controller renders as its pages, and lists the commands of the three frameworks as CLI entry points; with the forms that give nothing and their entries. The fifth of seven files on the PHP reader; a draft."
+description: "How release B of the PHP reader reads the routes of Laravel (routes/*.php), Symfony (the attribute Route, routes.yaml, routes.php) and CakePHP (config/routes.php with its fallbacks) into REST entry points on the controller files, lists the Blade, Twig and CakePHP templates and the Inertia pages that a controller renders as its pages, and lists the commands of the three frameworks as CLI entry points; with the forms that give nothing and their entries. The fifth of seven files on the PHP reader; the owner accepted the plan on 2026-12-23."
 tags: [ikarita, spec, php, issue-9]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T21:35:29+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:29:34+09:00" }
 ---
 
-This file is the fifth of seven files on the PHP reader (release B). It
+This file is the fifth of seven files on the PHP reader (release B,
+`0.1.0-alpha.21`). It
 needs release A (31a to 31d). It answers "what can a user reach, and which
 code answers it?".
 
@@ -122,7 +123,8 @@ gives none.
 # Views (D578)
 
 A view is an item of the interface `page` on the file that renders it, as
-the views of Rails (D416). It is no box, and there is no line. Reason: the
+the views of Rails (D416). It is no box, and there is no line (confirmed by
+the owner on 2026-12-23). Reason: the
 views folder of a real app has hundreds of files, and a person asks "which
 views does this controller show?", which the card answers.
 

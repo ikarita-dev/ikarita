@@ -1,13 +1,14 @@
 ---
 type: Spec
-title: "ikarita spec 31f — the PHP reader, release C: jobs, addresses, content folders, the calls of the JavaScript, WordPress"
-description: "What release C of the PHP reader adds: the declared schedules of Laravel and Symfony as jobs (CakePHP declares none), why a queue and an event are no job, the services that PHP code reaches by an address, the content folders that PHP code reads with the fact shown at, the dashed line from the JavaScript of an app to its PHP route, the import map of Symfony, and WordPress plugins and themes as Apps. The sixth of seven files on the PHP reader; a draft."
+title: "ikarita spec 31f — the PHP reader, release C: jobs, addresses, content folders, the calls of the JavaScript"
+description: "What release C of the PHP reader adds: the declared schedules of Laravel and Symfony as jobs (CakePHP declares none), why a queue and an event are no job, the services that PHP code reaches by an address, the content folders that PHP code reads with the fact shown at, the dashed line from the JavaScript of an app to its PHP route, and the import map of Symfony. The sixth of seven files on the PHP reader; the owner accepted the plan on 2026-12-23."
 tags: [ikarita, spec, php, issue-9]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T21:35:29+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:29:34+09:00" }
 ---
 
-This file is the sixth of seven files on the PHP reader (release C). It
+This file is the sixth of seven files on the PHP reader (release C,
+`0.1.0-alpha.22`). It
 needs releases A and B. It is less detailed than 31a to 31d: the build
 worker completes the tables with tests, as in 27e.
 
@@ -101,39 +102,18 @@ The JavaScript reader reads `importmap.php` of a Symfony app as data (as
 D420): `'app' => ['path' => './assets/app.js']` names a file; an item with
 only `version` is a package, with its version for the catalog.
 
-# WordPress (D585)
-
-Open question 5 asks if this section is in release C.
-
-WordPress has no manifest: a comment at the top of a file declares a
-plugin, and `style.css` declares a theme. In releases A and B, a theme or
-a plugin with an `index.php` is a `PHP website`, one with a manifest is a
-`Composer package`, and another plugin gives only the entry of loose
-files.
-
-| App | Sign | Word | Description |
-| --- | --- | --- | --- |
-| Plugin | a `.php` file directly in the folder, with `Plugin Name:` in a comment of its first 8 KB | `WordPress plugin` | its `Description:` line |
-| Theme | `style.css` with `Theme Name:`, and `index.php`, `functions.php` or `theme.json` | `WordPress theme` | the same |
-
-- **The map gives:** one box for each plugin and theme, its folders and
-  files, the class names, the functions (31c), each `require` with
-  `__DIR__` or `plugin_dir_path(__FILE__)`, the services by address, MySQL
-  for a file that names `$wpdb`.
-- **The map does not give:** the hooks (`add_action('init', 'x')`,
-  `add_filter`), which are the real flow of WordPress code; shortcodes,
-  blocks, REST routes and the template order of a theme. The general entry
-  `hooks, shortcodes and templates of WordPress` says it. WordPress itself
-  in the repository is third-party code (31b).
+# Plain PHP with no framework
 
 **Plain PHP with no framework** (from release A) gets a box, folders,
 files, class names, functions, `require` lines, packages and descriptions.
 It gets no routes (each file is its own address), no views and no jobs.
+Release C adds its services by address and its content folders. WordPress
+gets only these rules (31g, "Out of scope").
 
 # Examples and tests
 
 `php-laravel-schedule`, `php-symfony-schedule`, `php-addresses`,
-`content-laravel`, `php-wordpress` (a plugin and a theme) and a `fetch` in
+`content-laravel` and a `fetch` in
 the examples of release B. Each row of the tables has a test. The speed
 test of 31d gets an address in each tenth file.
 
