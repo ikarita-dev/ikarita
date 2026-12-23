@@ -137,7 +137,10 @@ fn each_declared_kind_is_well_formed_and_declared_once() {
         let reserved = ["data-store", "outside-service", "job"].contains(&kind.value);
         assert!(kind.role != Role::App || !reserved, "{kind:?}");
         assert!(
-            kinds[..at].iter().all(|other| other.value != kind.value),
+            // The static folder is one kind of the model for each reader of a
+            // website (28a).
+            *kind == ikarita_model::STATIC_FOLDER
+                || kinds[..at].iter().all(|other| other.value != kind.value),
             "{kind:?}"
         );
     }

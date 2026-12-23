@@ -78,7 +78,7 @@ fn the_snapshot_follows_14a() {
             "served"
         ]
     );
-    assert_eq!(snapshot["snapshot"], 7);
+    assert_eq!(snapshot["snapshot"], 8);
     // 23a, "The data": no template yet, a proposed part, not served.
     assert_eq!(snapshot["descriptions"]["template"], Value::Null);
     assert_eq!(snapshot["descriptions"]["custom"], Value::Null);
