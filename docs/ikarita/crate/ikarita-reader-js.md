@@ -37,11 +37,11 @@ None.
 ## Uses
 
 - [crate `ikarita-jsonc`](ikarita-jsonc.md) · exact · Cargo dependency, and 5 relations of parts inside · [`crates/reader-js/Cargo.toml:11`](../../../crates/reader-js/Cargo.toml#L11)
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 22 relations of parts inside · [`crates/reader-js/Cargo.toml:12`](../../../crates/reader-js/Cargo.toml#L12)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 24 relations of parts inside · [`crates/reader-js/Cargo.toml:12`](../../../crates/reader-js/Cargo.toml#L12)
 
 ## Used by
 
-- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 1 relation of a part inside · [`Cargo.toml:79`](../../../Cargo.toml#L79)
+- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 1 relation of a part inside · [`Cargo.toml:81`](../../../Cargo.toml#L81)
 
 ## Neighbours
 
@@ -59,7 +59,7 @@ flowchart TB
 
 ## Inside
 
-This part has 44 parts inside, 2 related parts outside and 189 relations.
+This part has 43 parts inside, 2 related parts outside and 187 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -67,7 +67,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-reader-js::comments`](ikarita-reader-js/comments.md) · The comments of a TypeScript or JavaScript file and of a component file (29a, D595), from the tree of its parse. · uses 4, used by 0
+- [module `ikarita-reader-js::comments`](ikarita-reader-js/comments.md) · The comments of a TypeScript or JavaScript file and of a component file (29a, D595), from the tree of its parse. · uses 3, used by 0
 - [module `ikarita-reader-js::facts`](ikarita-reader-js/facts.md) · The facts of a run (19a to 19c): the parts, the relations of the imports and of the `package.json` files, the files that are not owned, and what the map did not look for. · uses 19, used by 0
 
 ### Row 2
@@ -102,7 +102,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 6
 
 - [module `ikarita-reader-js::address`](ikarita-reader-js/address.md) · The addresses and the path calls of one file (22a, 22c): the walk of `parse` gives each node to `Collector::node`, which keeps the strings, the calls and the bindings of the file; `finish` finds the head of each argument of a request call (the request rule, D305) and gives the facts. · uses 4, used by 2
-- [module `ikarita-reader-js::child`](ikarita-reader-js/child.md) · The parse of the reader in its parse child (19a, "The limits"; 03e; D163). · uses 5, used by 8
+- [module `ikarita-reader-js::child`](ikarita-reader-js/child.md) · The parse of the reader in its parse child (19a, "The limits"; 03e; D163). · uses 4, used by 8
 - [module `ikarita-reader-js::component`](ikarita-reader-js/component.md) · The block scanner of the component files (25a, "The blocks"; D376): the script blocks of a `.vue`, `.svelte` or `.astro` file, with the rules of their compilers. · uses 3, used by 2
 - [module `ikarita-reader-js::entries`](ikarita-reader-js/entries.md) · What the TypeScript and JavaScript reader did not look for (19a, "The entries of what the map did not look for"; D46): the texts, and the entries of the imports that give no relation. · uses 2, used by 8
 - [module `ikarita-reader-js::env`](ikarita-reader-js/env.md) · The environment variables that a file reads with a fixed name (21a, "VariableFact"): the name, never its value. · uses 1, used by 2
@@ -134,4 +134,3 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita-reader-js::paths`](ikarita-reader-js/paths.md) · The paths of the repository (19a, "Rules for the whole reader"): the folder and the name of a path, a path from a folder, and the kinds of files by their extension. · uses 0, used by 25
 - [module `ikarita-reader-js::stack`](ikarita-reader-js/stack.md) · The size of the stack on which the reader parses (19a): tree-sitter parses with a stack of its own, and the reader walks a tree with a cursor, not by recursion; the large stack is a margin for the code of the libraries. · uses 0, used by 1
-- [module `ikarita-reader-js::tokens`](ikarita-reader-js/tokens.md) · The count of the tokens of a code file before its parse (19a, "The limits"): a linear scan that never counts fewer than the leaves of the tree of tree-sitter, also with the missing leaves of a recovery from an error, as in the Go reader (05a). · uses 0, used by 2

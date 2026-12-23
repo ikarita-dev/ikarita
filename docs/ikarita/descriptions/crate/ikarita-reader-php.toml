@@ -1,0 +1,99 @@
+# The descriptions of the parts of ikarita-reader-php. Write them with: ikarita describe
+
+["module:ikarita-reader-php::child"]
+text = "Parses the PHP files in the parse child and refuses a file over a limit, so that one bad file never stops the map."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T00:29:57+09:00
+commit = "92004a06055310e6f76255b33d4013d5595b4b4e"
+code = "sha256:3c2c9f260687ddb0"
+
+["module:ikarita-reader-php::child::files"]
+text = "Asks the parse child for the facts of the PHP files, many files in each request, and keeps each answer."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T00:29:58+09:00
+commit = "92004a06055310e6f76255b33d4013d5595b4b4e"
+code = "sha256:31366ec8466a49c7"
+
+["module:ikarita-reader-php::comments"]
+text = "Finds the comments of a PHP file for the hash of its code; attributes, HTML and the annotations that a tool reads stay code."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T00:29:58+09:00
+commit = "92004a06055310e6f76255b33d4013d5595b4b4e"
+code = "sha256:40c7c803cde9f184"
+
+["module:ikarita-reader-php::kinds"]
+text = "Names the kinds of part of the PHP reader: an App, a folder and a file."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T00:29:59+09:00
+commit = "92004a06055310e6f76255b33d4013d5595b4b4e"
+code = "sha256:16e48477c11b10d6"
+
+["module:ikarita-reader-php::parse"]
+text = "Gives what the map takes from one PHP file: its classes with their descriptions, the class names and functions that it uses, and its require lines."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T00:29:59+09:00
+commit = "92004a06055310e6f76255b33d4013d5595b4b4e"
+code = "sha256:8a9ae785e461eb04"
+
+["module:ikarita-reader-php::parse::doc"]
+text = "Decides if a PHPDoc block is a description, and gives its text: a block with only tags, a licence or the name of the class is none."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T00:30:00+09:00
+commit = "92004a06055310e6f76255b33d4013d5595b4b4e"
+code = "sha256:0e76c1381d4ffd95"
+
+["module:ikarita-reader-php::parse::errors"]
+text = "Says how much of a PHP file with a syntax error the map can still trust."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T00:30:01+09:00
+commit = "92004a06055310e6f76255b33d4013d5595b4b4e"
+code = "sha256:cbafec24352de4b7"
+
+["module:ikarita-reader-php::parse::names"]
+text = "Gives each class and function name of a PHP file its full name, by the namespace and the use lines, as PHP does."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T00:30:02+09:00
+commit = "92004a06055310e6f76255b33d4013d5595b4b4e"
+code = "sha256:28b3e685928c9e34"
+
+["module:ikarita-reader-php::parse::path"]
+text = "Reads the path of a require line when its text is fixed, also with __DIR__, dirname and a constant of the file."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T00:30:02+09:00
+commit = "92004a06055310e6f76255b33d4013d5595b4b4e"
+code = "sha256:0b340b73b76e5443"
+
+["module:ikarita-reader-php::parse::walk"]
+text = "Walks the syntax tree of a PHP file and collects the names, calls, require lines and comments that become lines and descriptions on the map."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T00:30:03+09:00
+commit = "92004a06055310e6f76255b33d4013d5595b4b4e"
+code = "sha256:a0b4da455e7fe239"
+
+["module:ikarita-reader-php::parse::walk::blocks"]
+text = "Finds the PHPDoc block that belongs to a class, or to a file with no class."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T00:30:04+09:00
+commit = "92004a06055310e6f76255b33d4013d5595b4b4e"
+code = "sha256:af84a240de1aae36"
+
+["module:ikarita-reader-php::parse::walk::imports"]
+text = "Reads the use lines of a PHP file, also the grouped ones, into the import tables."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T00:30:03+09:00
+commit = "92004a06055310e6f76255b33d4013d5595b4b4e"
+code = "sha256:d384c066760eae44"
+
+["module:ikarita-reader-php::paths"]
+text = "The path helpers of the PHP reader: the folder and the name of a file, a path from a folder, and which files are PHP code."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T00:30:04+09:00
+commit = "92004a06055310e6f76255b33d4013d5595b4b4e"
+code = "sha256:ebf1a60546208054"
+
+["module:ikarita-reader-php::stack"]
+text = "The size of the stack for the parse of PHP files."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T00:30:04+09:00
+commit = "92004a06055310e6f76255b33d4013d5595b4b4e"
+code = "sha256:33e248d12ee4695b"

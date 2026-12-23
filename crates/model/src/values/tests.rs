@@ -86,7 +86,7 @@ fn each_list_has_the_machine_values_of_the_spec_in_its_order() {
     );
     assert_eq!(
         texts(ReaderId::ALL, ReaderId::as_str),
-        ["rust", "go", "wrangler", "js", "ruby"]
+        ["rust", "go", "wrangler", "js", "ruby", "php"]
     );
     assert_eq!(
         texts(LeftOutReason::ALL, LeftOutReason::as_str),

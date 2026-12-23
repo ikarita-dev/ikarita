@@ -151,12 +151,14 @@ the words `final`, `abstract` and `readonly`.
    description.
 2. Else, the doc comment of the first such declaration of the file.
 3. Else, when the file declares none (`helpers.php`), the first
-   `/** … */` of the file, before any code except `declare`.
+   `/** … */` of the file, before any code except `declare`, with an empty
+   line, another block or nothing after it: else it is the block of the
+   function below it.
 4. The text is the comment without `/**`, `*/` and the `*` of each line.
    It stops at the first line that starts with `@`. `{@see X}` gives `X`.
 5. **These texts are no description:** an empty text (a block with only
    `@property` or `@package`), `{@inheritdoc}`, a text with `@license`,
-   `copyright` or `SPDX` before it stops, and a section divider (D396).
+   `copyright`, `(c)` or `SPDX` before it stops, and a section divider (D396).
 6. **A text that only repeats the name is no description** (D563): after
    the removal of spaces, `_` and case, it is equal to the name of the
    class, alone or with one of these words before or after it: `Class`,
@@ -205,34 +207,28 @@ read then name only Python, and `exact` also names a class name of PHP.
 
 # The hash of the code
 
-An entry holds the hash of the code that its text describes (29a). From
-`0.1.0-alpha.19` this hash leaves out the comments, from the parsed tree,
-so a new comment does not say "The code changed after this text". The PHP
-reader does it like this (D564):
+An entry holds the hash of the code that its text describes. The hash
+leaves out the comments, from the parsed tree of the reader (29a, D595).
+The PHP reader does it like this (D564, D598):
 
 | In the file | In the hash |
 | --- | --- |
-| `//`, `#`, `/* … */`, `/** … */`: each node `comment` of the tree | **out**. A line that is empty after it goes too |
-| An attribute `#[Route('/orders')]` | **in**: it is code, and its node is `attribute_list`, not `comment`. A search for `#` in the text would be wrong |
+| `//`, `#`, `/* … */`, `/** … */`: each node `comment` of the tree | **out** |
+| An attribute `#[Route('/orders')]` | in: it is code, and its node is `attribute_list`, not `comment`. A search for `#` in the text would be wrong |
 | `declare(strict_types=1);`, `<?php`, `<?=`, `?>` | in |
 | `//` or `#` in a string, a heredoc or a nowdoc | in: it is text of the program |
 | HTML around the PHP code (nodes `text`), also `<!-- … -->` | in, byte for byte: the app sends it to the browser |
-| A comment that a tool reads as code: `@ORM\Column(…)`, `@Route(…)` (before PHP 8) | out, as each comment. A change of only such a line does not show the quiet line of 29a: a known limit |
+| A comment that a tool reads: an annotation from before PHP 8 (`@ORM\Column(…)`, `@Route(…)`: a tag with a capital letter); the header `Plugin Name:`, `Theme Name:` or `Template Name:` of WordPress | in |
 
-- **A file with an error node** (not the gap `list:`, D558), a file that
-  the reader refuses and a file that is not UTF-8 use all their bytes: the
-  tree does not prove where a comment ends.
-- **A file that is no code part uses all its bytes:** a Blade file, a
-  Twig file, a `.phtml` file, a PHP template of CakePHP, a file of
-  `config/`. The reader does not parse templates, so `{{-- … --}}` and
-  `{# … #}` are in the hash. These files belong to the App or to the
-  deepest part that contains them, so only the text of that part gets the
-  quiet line.
-- The line ends follow 29a. When 29a gives a general rule for the spaces,
-  that rule holds here too.
+- This holds for each `.php` file that parses, also a template of CakePHP
+  and a file of `config/`.
+- **These keep the hash of their bytes** (29a): a file with an error node
+  (not the gap `list:`, D558), a file over a limit or not in UTF-8, and
+  each template that the reader does not parse (`*.blade.php`, Twig,
+  `.phtml`). So `{{-- … --}}` and `{# … #}` are in the hash.
 
 # Related
 
 - [The Apps](/spec/31a-php-reader.md), [the relations](/spec/31c-php-relations.md)
 - [Content and static folders](/spec/28a-content-and-static-folders.md)
-- 29a to 29c, the description file (on the branch of `0.1.0-alpha.19`)
+- [The description file](/spec/29a-description-file.md)

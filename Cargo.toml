@@ -7,6 +7,7 @@ members = [
     "crates/reader-wrangler",
     "crates/reader-js",
     "crates/reader-ruby",
+    "crates/reader-php",
     "crates/core",
     "crates/exec",
     "crates/git",
@@ -24,6 +25,7 @@ default-members = [
     "crates/reader-wrangler",
     "crates/reader-js",
     "crates/reader-ruby",
+    "crates/reader-php",
     "crates/core",
     "crates/exec",
     "crates/git",
@@ -78,6 +80,7 @@ ikarita-reader-go = { path = "crates/reader-go", version = "=0.1.0-alpha.18" }
 ikarita-reader-wrangler = { path = "crates/reader-wrangler", version = "=0.1.0-alpha.18" }
 ikarita-reader-js = { path = "crates/reader-js", version = "=0.1.0-alpha.18" }
 ikarita-reader-ruby = { path = "crates/reader-ruby", version = "=0.1.0-alpha.18" }
+ikarita-reader-php = { path = "crates/reader-php", version = "=0.1.0-alpha.18" }
 ikarita-core = { path = "crates/core", version = "=0.1.0-alpha.18" }
 ikarita-exec = { path = "crates/exec", version = "=0.1.0-alpha.18" }
 ikarita-git = { path = "crates/git", version = "=0.1.0-alpha.18" }
@@ -166,4 +169,11 @@ opt-level = 3
 opt-level = 3
 
 [profile.dev.package.ikarita-reader-ruby]
+opt-level = 3
+
+# The PHP reader parses with tree-sitter too (31a): the same reason.
+[profile.dev.package.tree-sitter-php]
+opt-level = 3
+
+[profile.dev.package.ikarita-reader-php]
 opt-level = 3

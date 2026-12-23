@@ -238,8 +238,8 @@ The file stays a part (D229). **The facts of the whole tree count, except
 those in an error node** (D558). This is wider than the rule of Ruby and
 JavaScript (the nodes before the first error). Reason: tree-sitter puts an
 error of PHP inside one statement, and the rest of the class stays
-correct. When the error node holds a class, or is a child of the program,
-the old rule applies. Each such file gives the entry `PHP files that the
+correct. When the error node holds a class or a function, or is a child of the
+program or of the body of a class, the old rule applies: no fact after it. Each such file gives the entry `PHP files that the
 map reads only in part`.
 
 # The limits

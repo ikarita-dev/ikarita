@@ -1,0 +1,16 @@
+[package]
+name = "ikarita-reader-php"
+description = "The PHP reader: the Laravel, Symfony and CakePHP apps, the Composer packages and the PHP websites of a repository, their folders and files, and the class names between them."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+ikarita-jsonc = { path = "../jsonc", version = "=0.1.0-alpha.18" }
+ikarita-model = { path = "../model", version = "=0.1.0-alpha.18" }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tree-sitter = "0.26"
+tree-sitter-php = "=0.25.2"

@@ -50,7 +50,8 @@ mod run;
 mod scan;
 mod stack;
 mod stays_out;
-mod tokens;
+#[cfg(test)]
+mod token_tests;
 mod tsconfig;
 mod vercel;
 mod word;

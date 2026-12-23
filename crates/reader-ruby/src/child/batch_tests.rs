@@ -6,9 +6,9 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use ikarita_model::{Facts, ParseChannel, ParseServer as _, ParseStop};
+use ikarita_model::{Facts, ParseBound as Bound, ParseChannel, ParseServer as _, ParseStop};
 
-use super::{Bound, RbFiles, RbServer, Request};
+use super::{RbFiles, RbServer, Request};
 
 /// A channel that serves each request with the server of the reader, as
 /// the parse child does, except that it stops on each request that holds

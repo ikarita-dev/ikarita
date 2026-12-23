@@ -131,11 +131,6 @@ the size, not the exact number.
 
 # Not verified
 
-- The hash of the code without comments (31b) follows the word of the lead
-  on `0.1.0-alpha.19`. The commit `f5287b57` of its branch still has the
-  description templates and a hash of all bytes (29a, 29b, D518, D549). The
-  build worker reads 29a to 29c again after the merge; they win over 31b.
-
 - The rules for versions before Laravel 11, Symfony 6.4 and CakePHP 4 come
   from general knowledge, not from their old manuals: the
   `RouteServiceProvider`, the `Console/Kernel.php`, `web/`,

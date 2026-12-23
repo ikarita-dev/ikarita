@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 use crate::component::{self, Flavor};
 use crate::parse::{JsFile, JsParser};
 use crate::stack::STACK;
-use crate::tokens;
+use ikarita_model::tokens;
 
 /// The largest code file that the reader reads: 4 MiB (19a).
 pub(crate) const LIMIT: u64 = 4 << 20;

@@ -1,0 +1,433 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "content-folder:src/data",
+        "boxes": [
+          {
+            "part": "js-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "content-folder:src/data",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "content-folder:src/notes",
+        "boxes": [
+          {
+            "part": "js-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "content-folder:src/notes",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:.",
+        "boxes": [
+          {
+            "part": "content-folder:src/data",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "content-folder:src/notes",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "content-folder:src/data",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-app:.",
+            "to": "content-folder:src/notes",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:.",
+    "selected": [
+      {
+        "part": "content-folder:src/data",
+        "boxes": [
+          {
+            "part": "js-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:src",
+            "to": "content-folder:src/data",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "content-folder:src/notes",
+        "boxes": [
+          {
+            "part": "js-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:src",
+            "to": "content-folder:src/notes",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:.",
+        "boxes": [
+          {
+            "part": "content-folder:src/data",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "content-folder:src/notes",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:src",
+            "to": "content-folder:src/data",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:src",
+            "to": "content-folder:src/notes",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src",
+        "boxes": [
+          {
+            "part": "content-folder:src/data",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "content-folder:src/notes",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:src",
+            "to": "content-folder:src/data",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:src",
+            "to": "content-folder:src/notes",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "static-folder:public",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src",
+    "selected": [
+      {
+        "part": "content-folder:src/data",
+        "boxes": [
+          {
+            "part": "js-file:src/content.config.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:src/pages",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/content.config.ts",
+            "to": "content-folder:src/data",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:src/pages",
+            "to": "js-file:src/content.config.ts",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "content-folder:src/notes",
+        "boxes": [
+          {
+            "part": "js-folder:src/pages",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:src/pages",
+            "to": "content-folder:src/notes",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:src/content.config.ts",
+        "boxes": [
+          {
+            "part": "content-folder:src/data",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:src/pages",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/content.config.ts",
+            "to": "content-folder:src/data",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:src/pages",
+            "to": "js-file:src/content.config.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src",
+        "boxes": [
+          {
+            "part": "content-folder:src/data",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "content-folder:src/notes",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/content.config.ts",
+            "to": "content-folder:src/data",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:src/pages",
+            "to": "content-folder:src/notes",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src/pages",
+        "boxes": [
+          {
+            "part": "content-folder:src/data",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "content-folder:src/notes",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:src/content.config.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/content.config.ts",
+            "to": "content-folder:src/data",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:src/pages",
+            "to": "content-folder:src/notes",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:src/pages",
+            "to": "js-file:src/content.config.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src/pages",
+    "selected": [
+      {
+        "part": "content-folder:src/notes",
+        "boxes": [
+          {
+            "part": "js-file:src/pages/notes.astro",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/pages/notes.astro",
+            "to": "content-folder:src/notes",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:src/content.config.ts",
+        "boxes": [
+          {
+            "part": "js-folder:src/pages/blog",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:src/pages/blog",
+            "to": "js-file:src/content.config.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:src/pages/notes.astro",
+        "boxes": [
+          {
+            "part": "content-folder:src/notes",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/pages/notes.astro",
+            "to": "content-folder:src/notes",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src/pages",
+        "boxes": [
+          {
+            "part": "content-folder:src/notes",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:src/content.config.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/pages/notes.astro",
+            "to": "content-folder:src/notes",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:src/pages/blog",
+            "to": "js-file:src/content.config.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src/pages/blog",
+        "boxes": [
+          {
+            "part": "js-file:src/content.config.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:src/pages/blog",
+            "to": "js-file:src/content.config.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src/pages/blog",
+    "selected": [
+      {
+        "part": "js-file:src/content.config.ts",
+        "boxes": [
+          {
+            "part": "js-file:src/pages/blog/[slug].astro",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/pages/blog/[slug].astro",
+            "to": "js-file:src/content.config.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:src/pages/blog/[slug].astro",
+        "boxes": [
+          {
+            "part": "js-file:src/content.config.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/pages/blog/[slug].astro",
+            "to": "js-file:src/content.config.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src/pages/blog",
+        "boxes": [
+          {
+            "part": "js-file:src/content.config.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/pages/blog/[slug].astro",
+            "to": "js-file:src/content.config.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

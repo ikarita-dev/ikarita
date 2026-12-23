@@ -1,0 +1,1 @@
+ikarita: found no Cargo.toml, go.mod or Wrangler file and no TypeScript, JavaScript or Ruby app in this repository, outside the folders that ikarita skips (testdata, node_modules, target, vendor, and names that start with "."). ikarita v0 maps Rust, Go, TypeScript, JavaScript and Ruby code.

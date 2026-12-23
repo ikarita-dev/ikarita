@@ -265,6 +265,7 @@ machine_values! {
         Wrangler = "wrangler",
         Js = "js",
         Ruby = "ruby",
+        Php = "php",
     }
 }
 

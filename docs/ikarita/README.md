@@ -50,13 +50,13 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-0 of 478 parts have no description.
+0 of 492 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 ## The top of the repository
 
-The top of the repository has 17 parts and 28 relations.
+The top of the repository has 18 parts and 31 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -68,7 +68,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [crate `ikarita`](crate/ikarita.md) · library, binary · The map of your code: a CLI tool that writes an always-current graphic view of the architecture of a Rust, Go, TypeScript, JavaScript or Ruby repository. · uses 11, used by 0
+- [crate `ikarita`](crate/ikarita.md) · library, binary · The map of your code: a CLI tool that writes an always-current graphic view of the architecture of a Rust, Go, TypeScript, JavaScript or Ruby repository. · uses 12, used by 0
 - [crate `ikarita-share-service`](crate/ikarita-share-service.md) · Worker · The share service: one Cloudflare Worker that stores and serves locked snapshots. · uses 2, used by 1
 - [crate `xtask`](crate/xtask.md) · binary · The tasks of the repository. · uses 2, used by 0
 
@@ -82,19 +82,20 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [crate `ikarita-exec`](crate/ikarita-exec.md) · library · The only code that starts an outside program, with its time limit and its environment. · uses 1, used by 2
 - [crate `ikarita-reader-go`](crate/ikarita-reader-go.md) · library · The Go reader: modules, packages, imports and patterns of a Go repository. · uses 1, used by 1
 - [crate `ikarita-reader-js`](crate/ikarita-reader-js.md) · library · The TypeScript and JavaScript reader: the Apps, their folders and files, and the imports of a repository. · uses 2, used by 1
+- [crate `ikarita-reader-php`](crate/ikarita-reader-php.md) · library · The PHP reader: the Laravel, Symfony and CakePHP apps, the Composer packages and the PHP websites of a repository, their folders and files, and the class names between them. · uses 2, used by 1
 - [crate `ikarita-reader-ruby`](crate/ikarita-reader-ruby.md) · library · The Ruby reader: the gems, Rails apps and Rack apps of a repository, their folders and files, and the requires and constants between them. · uses 1, used by 1
-- [crate `ikarita-reader-rust`](crate/ikarita-reader-rust.md) · library · The Rust reader: crates, modules, relations and patterns of a Rust repository. · uses 1, used by 1
 
 ### Row 5
 
+- [crate `ikarita-reader-rust`](crate/ikarita-reader-rust.md) · library · The Rust reader: crates, modules, relations and patterns of a Rust repository. · uses 1, used by 1
 - [crate `ikarita-reader-wrangler`](crate/ikarita-reader-wrangler.md) · library · The Wrangler reader: the data stores of a Wrangler file. · uses 2, used by 1
 - [crate `ikarita-share`](crate/ikarita-share.md) · library · The share format: the API version 1 and the layout of the locked bytes, with the lock as an option. · uses 1, used by 2
 - [crate `ikarita-view`](crate/ikarita-view.md) · library · The view: the HTML, the style and the script of the interactive page, without data. · uses 1, used by 2
 
 ### Row 6
 
-- [crate `ikarita-jsonc`](crate/ikarita-jsonc.md) · library · The parser of JSON and JSONC of the readers: comments, a trailing comma, the line of each key, and no recursion. · uses 0, used by 2
-- [crate `ikarita-model`](crate/ikarita-model.md) · library · The map data, its JSON form, the stable names and the types of the reader boundary. · uses 0, used by 11
+- [crate `ikarita-jsonc`](crate/ikarita-jsonc.md) · library · The parser of JSON and JSONC of the readers: comments, a trailing comma, the line of each key, and no recursion. · uses 0, used by 3
+- [crate `ikarita-model`](crate/ikarita-model.md) · library · The map data, its JSON form, the stable names and the types of the reader boundary. · uses 0, used by 12
 
 ### Row 7
 
