@@ -4,7 +4,7 @@ title: "ikarita spec 28a — content folders and static folders: the rule, the p
 description: "How the map shows the pieces of an app that are not code: a folder of content that the code reads (lessons, articles, data files) as a data part on level 1, and the static folder that a website serves (fonts, pictures, text files) as a part inside its App. One box for each folder, with facts in place of a description, a line from the parts that read it, and the fact `shown at`: the pages and routes that show the content. The stacks of the first release and of the second release. A draft: the owner has answered four questions; the spec as a whole is not accepted."
 tags: [ikarita, spec, content, static, map-every-piece]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T13:02:51+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T15:50:46+09:00" }
 ---
 
 This file is the first of two files on the pieces of an app that are not
@@ -67,6 +67,14 @@ box**: the static folder, inside its App. The line "reads" goes to it
 from the part that reads it, also from another App (the line then goes
 into the App).
 
+**The word of a line to a static folder names the folder** (the owner,
+2026-12-23). On level 1 a line from another App goes to the App that
+contains the static folder, so it looks like a use of the whole App. Its
+word is "reads" and the label of the folder: "reads `public`". The item
+of `found` of the relation `reads-folder` has `name` = the label of the
+folder, as "serves `web/dist`" of 19d, and the page writes that word also
+when the relation comes from a part inside the line.
+
 # The parts
 
 | Field | Content folder | Static folder |
@@ -89,10 +97,15 @@ into the App).
   full. A static folder is in its App, so its label is the name of the
   folder, as the label of `js-folder` (19b) and of the folders of a Rails
   app (27b).
-- **The code** is a file, not the folder, so the link to the code and
-  the place in the tree work as for each folder part (19b: the code of a
-  folder is a file in it). The first file is the first file directly in
-  the folder, else the first at any depth, in byte order.
+- **The code** in the map data is a file, not the folder, so the place
+  in the tree works as for each folder part (19b: the code of a folder
+  is a file in it). The first file is the first file directly in the
+  folder, else the first at any depth, in byte order.
+- **The line "Code" of the card shows the folder** (the owner,
+  2026-12-23): its path with `/` at the end (`content/`), with a link to
+  the folder on the host (the form `tree/<commit>/<path>` in place of
+  `blob/…`). With no link base (a map that is not committed), the path is
+  plain text. The page takes the path from the stable name.
 - **The kinds are in the model**, shared by the readers, as `StoreKind`
   is. A static folder comes from the reader of its App only. A content
   folder can come from two readers; the core then keeps one part (28b,
@@ -116,7 +129,9 @@ take the place of the description. A data part already works this way.
 A static folder is the first part of the role `inside` that does: so
 `ikarita check`, the count "N of M parts have no description", the
 template of descriptions (23a) and the box "no description in the code"
-must leave it out. **One rule decides it, in the model:** a code part
+must leave it out. **A folder part counts in neither number of "N of M
+parts have no description"** (the owner, 2026-12-23): not in N, and not
+in M. A content folder is a data part, so it is already out of both. **One rule decides it, in the model:** a code part
 needs a description unless it has the fact `files`. The core, the CLI and
 the page use this rule; none of them reads the kind (D204). See 28b,
 needs 2, 11, 12 and 13 to 16.
@@ -124,12 +139,15 @@ needs 2, 11, 12 and 13 to 16.
 ## The facts of a folder
 
 The box shows the first fact; the card shows all of them, in this order.
+**The box shows at most 2 groups of `files`**, then the rest as `other`;
+the card shows the whole value (at most 3 groups, then `other`). The
+owner confirmed both forms on 2026-12-23.
 
 | Fact | Of | Value | Example |
 | --- | --- | --- | --- |
-| `files` | both | The number of files of the part for each extension, the most frequent first (equal numbers in byte order of the extension), at most 3, then the rest as `other`. A file with no extension counts under its name. | `92 .mdx, 15 .md` · `12 .svg, 3 .woff2, 4 other` |
+| `files` | both | The number of files of the part for each extension, the most frequent first (equal numbers in byte order of the extension), at most 3, then the rest as `other`. A file with no extension counts under its name. | Card: `92 .mdx, 15 .md` · `12 .svg, 3 .woff2, 1 .ico, 3 other`. Box: `92 .mdx, 15 .md` · `12 .svg, 3 .woff2, 4 other` |
 | `folders` | both | The names of the folders directly in it, in byte order, at most 5, then `…`. No fact when there is none. | `lessons, glossary` |
-| `shown-at` | content folder | The pages and routes that show the content ("Where the content is shown") | `/learn, /learn/[slug], GET /api/search` |
+| `shown-at` | content folder | The pages and routes that show the content ("Where the content is shown"). The card shows one item on each line. | `/learn, /learn/[slug], GET /api/search` |
 | `served-at` | static folder | The path where the website serves it | `/` |
 
 - The count leaves out hidden files (a name that starts with `.`), the
@@ -171,9 +189,13 @@ the folder. From a part P it goes to each part that uses P (the relation
    do not show the content through it. It also stops after **6 steps**
    from a part that reads the folder. Each part is visited one time, so a
    cycle ends.
-5. **The order:** by the number of steps (the nearest first), then by
-   label in byte order. Two equal labels are one item. **At most 5
-   items**, then `+N more`.
+5. **The order is a rule** (the owner, 2026-12-23): by the number of
+   steps (the nearest first), then by label in byte order. Two equal
+   labels are one item. **At most 5 items**, then `+N more`.
+6. **The label of an item** is the label of the page or the entry point
+   as the map has it: a route keeps its method (`GET /api/search`, `GET
+   /faqs`); a page has none (`/learn/[slug]`). The value joins the items
+   with `, `; the card shows one item on each line.
 
 - **No page found: no fact.** A content folder that only a job, a
   command or an e-mail reads shows no website; the fact would say
@@ -291,7 +313,12 @@ release reads the first string of these three macros only.
 # The files
 
 The folder part **owns the files in its folder** that no code part owns
-(02b, "The files of a part"). So:
+(02b, "The files of a part"), **also the files `.md` and `.mdx`** (the
+owner, 2026-12-23). Today the core never gives a Markdown file to a part
+(D126; `NeverOwned` of `crates/core/src/files.rs`), so a changed lesson
+changes nothing. In a folder part a Markdown file is content, not a
+document of the project: the rule of D126 stays for each other part.
+Hidden files stay never owned. So:
 
 - A change of a lesson marks the content folder as changed (D126). Each
   part that reads it gets "may be affected", by the general rule (the
@@ -301,6 +328,11 @@ The folder part **owns the files in its folder** that no code part owns
   be affected". The App shows a change inside it, as for each part
   inside it.
 - The impact view of a content folder shows each part that reads it.
+- **The card of a changed folder part lists its changed files** (the
+  owner, 2026-12-23): "1 file changed: `content/lessons/lesson-07.mdx`",
+  "3 files changed: …". Each file is new, changed or removed between the
+  two points in time; the paths are in byte order, **at most 5**, then
+  `+N more`. The core gives the list (28b, need 9b); the page cuts it.
 
 # What the map did not look for
 

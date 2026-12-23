@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the overview"
 description: "Says what ikarita is, what v0 contains and what it does not contain, the rules that apply to each part of the spec, and how to read the spec: the files in reading order and the words must and can."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T13:02:51+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T15:50:46+09:00" }
 ---
 
 This is the first file of the spec of ikarita v0. A builder reads it
