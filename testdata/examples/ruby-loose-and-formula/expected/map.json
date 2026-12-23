@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "go-module:.",
@@ -12,6 +12,7 @@
       "outputs": [],
       "description": {
         "summary": "Package main is the tool.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package main is the tool.",
           "place": {
@@ -48,6 +49,7 @@
       ],
       "description": {
         "summary": "Package main is the tool.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package main is the tool.",
           "place": {

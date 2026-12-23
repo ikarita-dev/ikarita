@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: map and check"
 description: "Specifies the steps, the options, the text output and the help text of ikarita map and ikarita check."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T06:48:24+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:53:30+09:00" }
 ---
 
 This file is the second of five files on the commands. It gives the steps,
@@ -129,7 +129,7 @@ changed   docs/ikarita/README.md
 changed   docs/ikarita/crate/shop-api.md
 deleted   docs/ikarita/crate/shop-api/routes/legacy.md
 Wrote the map in docs/ikarita/: 1 new, 2 changed, 1 deleted, 31 unchanged.
-5 of 30 parts have no description in the code.
+5 of 30 parts have no description.
 Commit docs/ikarita/ with the code.
 ```
 
@@ -138,13 +138,9 @@ Commit docs/ikarita/ with the code.
 2. The summary. When nothing changed:
    `The map in docs/ikarita/ is current: 34 files, nothing to write.`
 3. Only when n is not 0, where n and m are the counts of
-   [The core](/spec/07a-core-map.md) (D354): before a description
-   template, `<n> of <m> parts have no description. To let agents write
-   them, run: ikarita template`; after a template (`ikarita.toml`,
-   [23a](/spec/23a-description-templates.md)), `<n> of <m> parts have no
-   description in the code.` For one part: `1 of <m> parts has` and
-   `write it`. The skill tells
-   an agent to write these comments only after a template (D355).
+   [The core](/spec/07a-core-map.md):
+   `<n> of <m> parts have no description. Write one with: ikarita describe
+   <part> "<what it does>"`. For one part: `1 of <m> parts has`.
 4. One line names each file that the command wrote and that the person
    commits, in this order: `docs/ikarita/` when the command wrote a file
    of the map; `.github/workflows/ikarita.yml` when it wrote the CI job
@@ -196,35 +192,19 @@ Before you change code:
 
 1. Read `docs/ikarita/README.md`. Then read the page of each part that you
    will change, and its "Used by": these parts can break.
-2. When a file that you change has no description ("No description
-   in the code."), write its description at the top of the file, in the
-   template of `ikarita.toml`, in the same change. In a .vue, .svelte or
-   .astro file, write it at the top of the first script block (Astro: the
-   --- block). The first sentence says what the part does for the app.
-   The skill `ikarita` gives the rule of each language.
+2. When a part that you change has no description, or its description no
+   longer says what it does, run
+   `ikarita describe <path> "<what it does>" --by <your tool/model>`
+   in the same change. The first sentence says what the part does for the
+   app. Never add description comments to code files.
 3. Never edit `docs/ikarita/` by hand.
 
-Each commit prints the changed parts with no description, and
-`ikarita check` in CI fails on them. ikarita writes this block and keeps it
-current: do not edit it.
+Each commit prints the changed parts with no description. ikarita writes
+this block and keeps it current: do not edit it.
 <!-- ikarita:end -->
 ```
 
-This is the block after a description template (D355,
-[23a](/spec/23a-description-templates.md)). Before a template, rules 2
-and 3 and the last lines are:
-
-```markdown
-2. Do not add description comments that nobody asked for: this
-   repository has no description template yet. When the person asks
-   about the missing descriptions, tell them to run `ikarita template`.
-   Never choose the template yourself.
-3. Never edit `docs/ikarita/` by hand.
-
-ikarita writes this block and keeps it current: do not edit it.
-```
-
-The block changes at the next `map` or commit after the template.
+There is one text for each repository (D590, D591).
 
 1. **`AGENTS.md`.** With no file, `map` makes it with only the block.
    With a file and no marker line, the block goes at the end, after one
@@ -260,26 +240,20 @@ A file in which a person removed the block gets it again at the next
 ## The descriptions of the changed parts
 
 `map` and the hook `pre-commit` name each part that the change touches
-and that has no description in the code (D341). The change of `map` goes
+and that has no description (D341). The change of `map` goes
 from `HEAD` to the working folder (the untracked files that git does
 not ignore are new). The change of the hook goes from `HEAD` to the
 index of the commit. With no commit yet, each file is new. "A part that
 the change touches" is the rule of `check` below. The notes, on
 standard error:
 
-Before a description template (D354), one line `no-description-total`
-that counts the parts and names the command; nothing more:
+One line `no-description` for each part, with the command to run (D519):
 
 ```text
-ikarita: 1 changed part has no description. To let agents write it, run: ikarita template
+ikarita: no description: crates/shop-api/src/refunds.rs. Run: ikarita describe crates/shop-api/src/refunds.rs "<what it does>" --by <you>
 ```
 
-After a template, one line `no-description` for each part:
-
-```text
-ikarita: no description: crates/shop-api/src/refunds.rs. Write a //! comment at the top of the file.
-ikarita: no description: src/orders/reminders.ts. Write it at the top of the file, as ikarita.toml says.
-```
+A part whose description file git ignores has no line (D593).
 
 1. One line for each part, in the order of the map data, at most 20.
    With more parts, one more line:
@@ -287,8 +261,8 @@ ikarita: no description: src/orders/reminders.ts. Write it at the top of the fil
    (`1 more part` for one).
    No total line comes after them (D393).
 2. A line has the place of the part (`<path>`, or `<path>:<line>` for a
-   module written inside a file) and the rule of its kind (the table of
-   "The rule of each kind" below).
+   module written inside a file) and the command of "The rule of a part"
+   below.
 4. The notes never stop `map` or a commit. When git fails, there is no
    note.
 
@@ -305,7 +279,8 @@ pages of parts that no longer exist. Commit docs/ikarita/ with the code.
 Never edit docs/ikarita/ by hand.
 
 Each map keeps the block of ikarita in AGENTS.md current (the rules for
-agents), and names each changed part with no description in the code.
+agents), and names each changed part with no description. An entry of a
+description file follows its part when git renames the file.
 
 The first map of a repository also installs the git hooks of ikarita,
 writes .github/workflows/ikarita.yml and, when ~/.claude or ~/.agents is
@@ -394,7 +369,7 @@ not track and does not ignore. A renamed file is a new file.
 **A part that the change touches** (D342). Only a part that can have a
 description in the code counts: a code part (an App, or a part inside an
 App) that is not a folder, and only when it has no description now
-("No description in the code."). A folder, an outside service, a
+("No description yet."). A folder, an outside service, a
 database, a job, a web address and a file of a language that no reader
 reads never count. A part with a description never counts. Then:
 
@@ -415,31 +390,22 @@ file is. So the parts that did not change never count, and a repository
 with many parts with no description can adopt the rule at once.
 
 **The mode.** The option `--descriptions <fail|warn>`, else the variable
-`IKARITA_DESCRIPTIONS` when it is set and not empty, else `fail`. Another
+`IKARITA_DESCRIPTIONS` when it is set and not empty, else `fail` when
+`ikarita.toml` has `required = true` under `[descriptions]`, else `warn`
+(D594). Another
 value is a usage error, exit 2:
 `ikarita: --descriptions must be fail or warn, not 'soft'. Run "ikarita check --help".`
-(with the name of the variable when the value comes from it). Before a
-description template, the rule only warns, in each mode (D354). After a
-template, in the mode `fail`, a touched part with no description makes
-the exit code 1. In
-the mode `warn`, the lines are the same, and the exit code does not
-change. The CI job file gives `IKARITA_DESCRIPTIONS` from a variable of
-the GitHub repository, so a team makes the rule a warning with no change
-of the file.
+(with the name of the variable when the value comes from it). In the mode
+`fail`, a touched part with no description makes the exit code 1. In the
+mode `warn`, which is the default, the exit code does not change. The CI
+job file gives `IKARITA_DESCRIPTIONS` from a variable of the GitHub
+repository, so a team can change the mode with no change of a file.
 
-**The rule of each kind**, at the end of each line of a part:
-
-| Kind | Rule |
-| --- | --- |
-| Rust crate | `Write a //! comment at the top of the file, or a description in its Cargo.toml.` |
-| Rust module in its own file | `Write a //! comment at the top of the file.` |
-| Rust module written inside a file | `Write a //! comment at the top of the module.` |
-| Go package | `Write a comment that starts with "// Package <name>" directly above the package line, in one file of the package (best doc.go).` |
-| Go module | `Write the package comment of the Go package in the folder of go.mod (best in doc.go).` |
-| App with a `package.json` | `Write a "description" in the package.json, or write it at the top of its entry file, as ikarita.toml says.` |
-| App with no `package.json` | `Write it at the top of its entry file, as ikarita.toml says.` |
-| JavaScript or TypeScript file | `Write it at the top of the file, as ikarita.toml says.` |
-| Another code kind | `Write the doc comment of its language at the top of the file.` |
+**The rule of a part**, at the end of each line, is the command to run:
+`Run: ikarita describe <path> "<what it does>" --by <you>`. The path is
+one word of a shell (in single quotes when it needs them). It is the
+stable name when the path is not only the path of this part (29b). A part
+whose description file git ignores has no line (D593).
 
 ## The text output
 
@@ -450,27 +416,24 @@ The map in docs/ikarita/ is current: 34 files.
 ```
 
 The map is current, and a part that the change touches has no
-description. Before a description template (D354), one warning, and the
-exit code does not change:
+description. In the mode `warn`, which is the default (exit 0):
 
 ```text
 The map in docs/ikarita/ is current: 34 files.
-warning: 1 changed part has no description. To let agents write it, run: ikarita template
+warning: no description: crates/shop-api/src/refunds.rs. Run: ikarita describe crates/shop-api/src/refunds.rs "<what it does>" --by <you>
+This is only a warning: the check does not fail on it.
 ```
 
-After a template, in the mode `fail` (exit 1):
+In the mode `fail` (exit 1):
 
 ```text
 The map in docs/ikarita/ is current: 34 files.
-error: no description: crates/shop-api/src/refunds.rs. Write a //! comment at the top of the file.
+error: no description: crates/shop-api/src/refunds.rs. Run: ikarita describe crates/shop-api/src/refunds.rs "<what it does>" --by <you>
 To make this a warning, set the variable IKARITA_DESCRIPTIONS to warn (on GitHub: a variable of the repository), or run "ikarita check --descriptions warn".
 ```
 
-In the mode `warn`, each line starts with `warning:` and the last line
-is `This is only a warning (the mode warn): the check does not fail on
-it.` The lines of the rule come after the lines of the map, also when
-the map is not current. Each part is on its own line, with no header
-line (D393).
+The lines of the rule come after the lines of the map, also when the map
+is not current. Each part is on its own line, with no header line (D393).
 
 The map is not current:
 
@@ -507,28 +470,28 @@ group `different`. The other files are compared as usual.
 ## The help
 
 ```text
-Fail when docs/ikarita/ is not the map of the code, or when a changed
-part has no description.
+Fail when docs/ikarita/ is not the map of the code, and name each changed
+part with no description.
 
 Usage: ikarita check [--base <commit>] [--descriptions <fail|warn>] [--json]
 
 Makes the map of the working folder in memory and compares it with the
-files in docs/ikarita/, byte for byte. With a base commit, it also fails
-when a part that changed since that commit has no description in the
-code; the parts that did not change do not count. Writes nothing. Run it
-in CI at each push and each pull request: the CI job file of ikarita
-gives the base.
+files in docs/ikarita/, byte for byte. With a base commit, it also names
+each part that changed since that commit and has no description. That is
+a warning. It fails when ikarita.toml has "required = true" under
+[descriptions]. Writes nothing. Run it in CI at each push and each pull
+request: the CI job file of ikarita gives the base.
 
 Options:
   --base <commit>        The commit before the change (or IKARITA_BASE)
-  --descriptions <mode>  fail (the default), or warn: a changed part with
-                         no description only warns (or IKARITA_DESCRIPTIONS)
+  --descriptions <mode>  fail or warn on a changed part with no description,
+                         whatever ikarita.toml says (or the variable
+                         IKARITA_DESCRIPTIONS)
   --json                 Print the result as one JSON document
   -h, --help             Show this help
 
-Exit codes: 0 the map is current and each changed part has a description,
-1 the map is not current or a changed part has no description, 2 the
-check could not run.
+Exit codes: 0 the map is current, 1 the map is not current or a changed
+part needs a description, 2 the check could not run.
 
 Examples:
   ikarita check

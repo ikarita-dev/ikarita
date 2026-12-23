@@ -32,7 +32,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 14 relations of parts inside · [`crates/reader-go/Cargo.toml:11`](../../../crates/reader-go/Cargo.toml#L11)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 15 relations of parts inside · [`crates/reader-go/Cargo.toml:11`](../../../crates/reader-go/Cargo.toml#L11)
 
 ## Used by
 
@@ -52,7 +52,7 @@ flowchart TB
 
 ## Inside
 
-This part has 18 parts inside, 1 related part outside and 48 relations.
+This part has 19 parts inside, 1 related part outside and 50 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -61,6 +61,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-reader-go::address`](ikarita-reader-go/address.md) · The addresses of one Go file (22a, D301 to D305): each string literal that is no import and no struct tag; the request calls (`Get`, `Post`, `NewRequest`, `Dial`, …) and the field `BaseURL` of a composite literal, with the head of their values through `+`, `fmt.Sprintf`, a call and the `const`, `var` and `:=` of the same function or file, at most 4 names. · uses 3, used by 1
+- [module `ikarita-reader-go::comments`](ikarita-reader-go/comments.md) · The comments of a Go file (29a, D595), from the tree of its parse. · uses 2, used by 0
 - [module `ikarita-reader-go::entries`](ikarita-reader-go/entries.md) · What the Go reader did not look for (05c, "What the Go reader did not look for"; 05a, "Go packages", "A file that does not parse" and "Sameness"), except the entries of the cases of a pattern, which come with the patterns. · uses 8, used by 0
 
 ### Row 2
@@ -92,4 +93,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 6
 
 - [module `ikarita-reader-go::tags`](ikarita-reader-go/tags.md) · The tags of a Go package (05b, "Tags"): the one fixed list of module path families of important third-party Go modules, and their tags. · uses 0, used by 3
-- [module `ikarita-reader-go::tokens`](ikarita-reader-go/tokens.md) · The count of the tokens of a Go file before its parse (05a, "Rules for the whole reader"): a linear scan that never counts fewer tokens than Go has, so that tree-sitter never gets a file of too many tokens. · uses 0, used by 2
+- [module `ikarita-reader-go::tokens`](ikarita-reader-go/tokens.md) · The count of the tokens of a Go file before its parse (05a, "Rules for the whole reader"): a linear scan that never counts fewer tokens than Go has, so that tree-sitter never gets a file of too many tokens. · uses 0, used by 3

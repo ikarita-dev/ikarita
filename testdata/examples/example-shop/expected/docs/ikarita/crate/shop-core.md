@@ -73,7 +73,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `shop-core::money`](shop-core/money.md) · No description in the code. · uses 0, used by 0
+- [module `shop-core::money`](shop-core/money.md) · No description yet. · uses 0, used by 0
 - [module `shop-core::order`](shop-core/order.md) · What an order is: the lines of products that a customer buys, and the state of the order. · uses 1, used by 1
 - [module `shop-core::product`](shop-core/product.md) · What a product is: its name, its unit price and its picture. · uses 0, used by 0
 - [module `shop-core::stock`](shop-core/stock.md) · When a product is in stock: the count of each product, and the rule for an order. · uses 0, used by 0

@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "js-app:cli-site",
@@ -46,6 +46,7 @@
       "outputs": [],
       "description": {
         "summary": "The entry of the browser code: it starts the controllers.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The entry of the browser code: it starts the controllers.",
           "place": {
@@ -80,6 +81,7 @@
       "outputs": [],
       "description": {
         "summary": "Calls a customer from the browser.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Calls a customer from the browser.",
           "place": {
@@ -114,6 +116,7 @@
       "outputs": [],
       "description": {
         "summary": "Writes a short summary of a call.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Writes a short summary of a call.",
           "place": {
@@ -280,6 +283,7 @@
       ],
       "description": {
         "summary": "The phone desk: calls between the support team and the customers.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The phone desk: calls between the support team and the customers.",
           "place": {
@@ -348,6 +352,7 @@
       "outputs": [],
       "description": {
         "summary": "Starts and lists the calls.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Starts and lists the calls.",
           "place": {
@@ -410,6 +415,7 @@
       "outputs": [],
       "description": {
         "summary": "One phone call with a customer.",
+        "descriptionFile": null,
         "docComment": {
           "text": "One phone call with a customer.",
           "place": {

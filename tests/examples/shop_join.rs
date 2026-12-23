@@ -35,7 +35,7 @@ fn the_join_gives_the_relations_of_example_shop_to_its_data_stores() {
     let copy = tree();
     let tree = copy.tree.clone();
     let runner = LanguageRunner::new(&tree.root).expect("a runner for example-shop");
-    let readers = ikarita::readers::readers(None);
+    let readers = ikarita::readers::readers();
     let readers: Vec<&dyn Reader> = readers.iter().map(AsRef::as_ref).collect();
     let map = map_tree(&tree, &readers, &runner)
         .expect("example-shop can be mapped")

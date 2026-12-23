@@ -28,9 +28,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-13 of 22 parts have no description in the code.
+13 of 22 parts have no description.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [browser code `app/javascript`](ruby-app/@root/app/javascript.md) · [`app/javascript/controllers/cart_controller.js`](../../app/javascript/controllers/cart_controller.js)
 - [folder `app/javascript/controllers`](ruby-app/@root/app/javascript/controllers.md) · [`app/javascript/controllers/cart_controller.js`](../../app/javascript/controllers/cart_controller.js)

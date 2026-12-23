@@ -10,7 +10,7 @@ use ikarita_core::{
 };
 use ikarita_model::{EntryPoint, Page, Part, StableName};
 
-use crate::snapshot_map::{EntryData, PageData, PartData as SnapshotPart};
+use crate::snapshot_map::{EntryData, PageData, PartData as SnapshotPart, People};
 
 /// The change data as JSON, in the form of 02c, with one LF at the end.
 #[must_use]
@@ -67,28 +67,25 @@ impl<'a> ChangeData<'a> {
     /// The full JSON form of the change data.
     #[must_use]
     pub fn of(change: &'a Change) -> Self {
-        Self::with(change, false)
+        Self::with(change, None)
     }
 
     /// The form of the change data in a snapshot (14a, D162).
     #[must_use]
-    pub fn snapshot(change: &'a Change) -> Self {
-        Self::with(change, true)
+    pub fn snapshot(change: &'a Change, people: People) -> Self {
+        Self::with(change, Some(people))
     }
 
-    fn with(change: &'a Change, snapshot: bool) -> Self {
-        let part = |part: &'a Part| {
-            if snapshot {
-                Form::Snapshot(SnapshotPart::of(part))
-            } else {
-                Form::Full(part)
-            }
+    fn with(change: &'a Change, snapshot: Option<People>) -> Self {
+        let part = |part: &'a Part| match snapshot {
+            Some(people) => Form::Snapshot(SnapshotPart::of(part, people)),
+            None => Form::Full(part),
         };
         ChangeData {
             parts: change
                 .parts
                 .iter()
-                .map(|part| PartData::of(part, snapshot))
+                .map(|part| PartData::of(part, snapshot.is_some()))
                 .collect(),
             removed_parts: change.removed_parts.iter().map(part).collect(),
             levels: change.levels.iter().map(LevelData::of).collect(),

@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-23"
 description: "The state of the work on ikarita: the published version, the release that is prepared, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T20:41:46+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:53:30+09:00" }
 ---
 
 # Handoff — the state of 2026-12-23
@@ -23,7 +23,7 @@ and the newest entries of the [log](/log.md).
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `docs/description-file-spec`
+- **Branches with work on them:** `feat/description-file`
   (section 3), and the branches of the audit (below). `feat/folders-a` and `docs/content-static-spec` are merged into
   `development`; delete them only with the owner's yes.
 - **The audit of December** runs on its own branches. Its reports are on
@@ -68,16 +68,35 @@ The owner's rule (2026-12-20): **the map shows each piece that makes the
 running app, not only its code.** It leaves out what does not run in the
 app and what a person does not need to understand it.
 
-1. **The description file (spec 29)** comes next. It is only a spec, on
-   the branch `docs/description-file-spec` (`29a`, `29b` and `29c`).
-2. **Release B of the folders** comes after it, on its own branch: Go,
-   Rust and the source folder of a Wrangler file (D510). PHP gets its
-   static folder with the PHP reader (issue #9).
+The owner confirmed this order of the releases on 2026-12-23:
+
+1. **`0.1.0-alpha.19`: the description file (spec 29) and the new prompt
+   for an agent** (D551). Spec 29 (`29a`, `29b`, `29c`) is built on
+   `feat/description-file` and waits for its release. The owner confirmed
+   its rows on 2026-12-23 and gave the permission to publish when all is
+   green. There is nothing to choose: `ikarita template` is gone (D590),
+   and `ikarita check` only warns by default (D594).
+2. **PHP (issue #9), from `0.1.0-alpha.20`**, probably in more than one
+   small release. PHP gets its static folder with its reader.
+3. **Python (issue #10).**
+4. **Release B of the content folders and the static folders:** Go, Rust
+   and the source folder of a Wrangler file (D510).
+
+The version numbers after `0.1.0-alpha.20` move when PHP needs more than
+one release.
 
 ## 4. Other open items
 
-- **Languages:** PHP (issue #9), then Python (issue #10). Each starts with
-  a spec that the owner accepts, and tests on real projects.
+- **Languages:** PHP, then Python (section 3). Each starts with a spec
+  that the owner accepts, and tests on real projects.
+- **A command `ikarita uninstall`**, in a later release (the owner,
+  2026-12-23): the steps by hand are too many. It needs a spec first. It
+  removes from the computer the binary (of the install script or of
+  cargo), the skill in `~/.claude/skills/ikarita` and
+  `~/.agents/skills/ikarita`, the cache, and the record of the shares.
+  The record holds what deletes a link early, so the command asks before
+  it goes. It removes from a repository the hooks, the merge driver, the
+  CI file, the block of `AGENTS.md` and `docs/ikarita/`.
 - **Open issues:** #11 (a copied third-party library in a static folder is
   shown as a website), #17 (no line for a call to an address held in a
   configuration variable), #18 (keep the facts that the readers read and

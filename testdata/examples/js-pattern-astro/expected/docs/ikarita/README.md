@@ -28,9 +28,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-7 of 8 parts have no description in the code.
+7 of 8 parts have no description.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [Astro component `src/pages/_draft.astro`](js-app/@root/src/pages/_draft~2eastro.md) · [`src/pages/_draft.astro`](../../src/pages/_draft.astro)
 - [TypeScript file `src/pages/api/search.ts`](js-app/@root/src/pages/api/search~2ets.md) · [`src/pages/api/search.ts`](../../src/pages/api/search.ts)

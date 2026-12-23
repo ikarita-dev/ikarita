@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "go-module:.",
@@ -37,6 +37,7 @@
       ],
       "description": {
         "summary": "Command shop runs the tools of the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Command shop runs the tools of the shop.",
           "place": {
@@ -95,6 +96,7 @@
       ],
       "description": {
         "summary": "Command tools holds the small tools of the staff.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Command tools holds the small tools of the staff.",
           "place": {
@@ -179,6 +181,7 @@
       ],
       "description": {
         "summary": "Package report makes the report of the day.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package report makes the report of the day.",
           "place": {

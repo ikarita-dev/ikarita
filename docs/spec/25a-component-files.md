@@ -4,7 +4,7 @@ title: "ikarita spec 25a — component files: Vue, Svelte and Astro files read b
 description: "How 0.1.0-alpha.12 reads .vue, .svelte and .astro files: a small block scanner gives their script blocks to the existing TypeScript and JavaScript parser with the same lines, the part and its word, the imports to and from component files, the aliases of Nuxt, SvelteKit, Vue CLI and Laravel, the description rule, the template preview, the hook and CI lines and the skill. The first of two files on 0.1.0-alpha.12 (issue 12)."
 tags: [ikarita, spec, alpha-12]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T00:34:48+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:53:30+09:00" }
 ---
 
 This file is the first of two files on `0.1.0-alpha.12`. It is a draft
@@ -216,7 +216,7 @@ the fixed default of the framework, **only after the `paths` of
 
 1. **The file comment of its first script block**, in the order of the
    file (Astro: the frontmatter), by the rules of 19b, of the comment
-   after the imports (D356), and of a custom template (D353). The masked
+   after the imports (D356). The masked
    text makes this the code of today.
 2. **Else, an HTML comment `<!-- … -->` that is the first thing in the
    file** (after a byte order mark and empty lines). Its text is the text
@@ -231,7 +231,10 @@ it serves, so the skill tells agents to use the frontmatter there (an
 empty `---` block is valid). The reader never makes a text from a name
 (D52).
 
-## The template view (alpha.10)
+## The template view (removed)
+
+**No longer true from `0.1.0-alpha.19`** (D590, D591): there is no template view and
+no preview. This section is the record of the old releases.
 
 - **The templates of 23a do not change.** A component file follows the
   template of `ikarita.toml`, inside its first script block. A custom
@@ -248,7 +251,11 @@ empty `---` block is valid). The reader never makes a text from a name
   shows `<!-- {description} -->` at line 1 for Vue and Svelte, and
   `---`, the comment and `---` for Astro.
 
-## The hook, CI and AGENTS.md after a template
+## The hook, CI and AGENTS.md (replaced)
+
+**No longer true from `0.1.0-alpha.19`** (D590, D591): each line names `ikarita
+describe` ([10b](/spec/10b-commands-map-check.md)), for each language.
+This section is the record of the old releases.
 
 The line of D354 names the place in the file:
 
@@ -262,7 +269,11 @@ The block of `AGENTS.md` (D355, after a template) gets one sentence:
 `In a .vue, .svelte or .astro file, write it at the top of the first
 script block (Astro: the --- block).`
 
-## The skill
+## The skill (replaced)
+
+**No longer true from `0.1.0-alpha.19`** (D590, D591): the skill has one way for each
+language ([15](/spec/15-skill.md)). This section is the record of the old
+releases.
 
 The bullet of TypeScript and JavaScript in "Write a missing description"
 (15, as alpha.10 writes it) gets this text after it. The skill stays at

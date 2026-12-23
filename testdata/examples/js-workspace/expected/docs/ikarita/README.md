@@ -29,9 +29,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-9 of 9 parts have no description in the code.
+9 of 9 parts have no description.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [Next.js app `apps/web`](js-app/apps-web.md) · [`apps/web/package.json`](../../apps/web/package.json)
 - [library `packages/money`](js-app/packages-money.md) · [`packages/money/package.json`](../../packages/money/package.json)
@@ -60,9 +60,9 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [Next.js app `apps/web`](js-app/apps-web.md) · website · No description in the code. · uses 1, used by 0
-- [Node.js program `tools/report`](js-app/tools-report.md) · No description in the code. · uses 1, used by 0
+- [Next.js app `apps/web`](js-app/apps-web.md) · website · No description yet. · uses 1, used by 0
+- [Node.js program `tools/report`](js-app/tools-report.md) · No description yet. · uses 1, used by 0
 
 ### Row 2
 
-- [library `packages/money`](js-app/packages-money.md) · No description in the code. · uses 0, used by 2
+- [library `packages/money`](js-app/packages-money.md) · No description yet. · uses 0, used by 2

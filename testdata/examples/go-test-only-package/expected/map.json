@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "go-module:.",
@@ -12,6 +12,7 @@
       "outputs": [],
       "description": {
         "summary": "Package ledger keeps the entries of the books.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package ledger keeps the entries of the books.",
           "place": {
@@ -48,6 +49,7 @@
       ],
       "description": {
         "summary": "Package ledger keeps the entries of the books.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package ledger keeps the entries of the books.",
           "place": {
@@ -84,6 +86,7 @@
       ],
       "description": {
         "summary": "Package audit checks the books.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package audit checks the books.",
           "place": {

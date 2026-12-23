@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "binary:src/bin/repair.rs",
@@ -38,6 +38,7 @@
       ],
       "description": {
         "summary": "Parses the orders of the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The parser of the orders.",
           "place": {
@@ -80,6 +81,7 @@
       "outputs": [],
       "description": {
         "summary": "Writes an order back as text.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Writes an order back as text.",
           "place": {
@@ -186,6 +188,7 @@
       "outputs": [],
       "description": {
         "summary": "The table of the rules.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The table of the rules.",
           "place": {
@@ -220,6 +223,7 @@
       "outputs": [],
       "description": {
         "summary": "The tokens of an order.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The tokens of an order.",
           "place": {

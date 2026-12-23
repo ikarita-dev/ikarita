@@ -5,20 +5,17 @@
 //! that moment.
 
 use ikarita_core::CoreMap;
+use ikarita_model::Map;
 
 use super::{Run, map_now};
+use crate::description_file::EntryFiles;
 use crate::errors::ErrorMessage;
 use crate::history::{Compared, DescriptionAge};
 use crate::history::{ComparedPoint, History};
-use crate::messages::Notice;
 use crate::messages::compared_map_failed;
 use crate::position::Position;
-use crate::proposed::proposed;
 use crate::repository::Repository;
-use crate::settings::Settings;
-use crate::snapshot::{
-    CodeLinks, Commit, Descriptions, Header, Mode, Views, name_root_apps, snapshot_json,
-};
+use crate::snapshot::{CodeLinks, Commit, Header, Mode, Views, name_root_apps, snapshot_json};
 
 /// The snapshot of now, before its time and its mode are set.
 pub struct Now<'a> {
@@ -34,10 +31,10 @@ pub struct Now<'a> {
     pub code_links: CodeLinks,
     /// The words of the compared point: line 3 of `open` (10c).
     pub words: String,
-    /// The description template and the proposed part (23a).
-    pub descriptions: Descriptions,
     map: CoreMap,
     views: Views,
+    /// The map of the compared point, for the page that is made again.
+    before: Option<CoreMap>,
 }
 
 impl<'a> Now<'a> {
@@ -57,20 +54,15 @@ impl<'a> Now<'a> {
         since: Option<&str>,
     ) -> Result<Now<'a>, ErrorMessage> {
         // The old temporary folders (13a, "The cleanup").
-        // A bad settings file does not stop the page: the template view
-        // can write it again (23a).
-        let settings = Settings::load_noted(&repository.root, run.output).unwrap_or_else(|error| {
-            run.output.warning(Notice {
-                code: error.code,
-                message: error.message,
-            });
-            Settings::default()
-        });
         let history = History::new(repository, run.env, run.version)?;
         history.remove_old_folders();
         // The map of now (the page does not show the version of the map
         // files, so the version of the tool stands for it).
-        let (now, _) = map_now(repository, run, run.version)?;
+        let (mut now, _) = map_now(repository, run, run.version)?;
+        // The page also shows the texts of a file that git ignores: they
+        // are only on this computer (29a, D593).
+        let (all, _) = EntryFiles::load_all(&repository.root, &repository.paths)?;
+        all.put_into(&mut now, &repository.root)?;
         // The compared point, its map, the change and the ages.
         let point = history.compared_point(since)?;
         let status = history.uncommitted()?;
@@ -89,11 +81,9 @@ impl<'a> Now<'a> {
         if let (Some(message), Some(commit)) = (&failure, &point.commit) {
             run.output.warning(compared_map_failed(commit, message));
         }
-        let history_root = repository.root.clone();
         let repository = repository_name(history.common());
         // The page shows the name of the repository for an App in the root
         // folder, whose label in the map data is `.` (D427).
-        let mut now = now;
         name_root_apps(&mut now.map, &repository);
         let before = before.map(|mut before| {
             name_root_apps(&mut before.map, &repository);
@@ -114,13 +104,7 @@ impl<'a> Now<'a> {
             Some(message) => first_sentence(&point.failed_words(message)),
             None => point.words(uncommitted),
         };
-        let descriptions = Descriptions {
-            template: settings.template,
-            custom: settings.custom,
-            proposed: proposed(&now.map, &history_root),
-        };
         Ok(Now {
-            descriptions,
             repository,
             commit,
             uncommitted,
@@ -132,6 +116,7 @@ impl<'a> Now<'a> {
             history,
             map: now,
             views,
+            before,
         })
     }
 
@@ -149,22 +134,28 @@ impl<'a> Now<'a> {
             compared: self.compared.clone(),
             ages: &self.ages,
             code_links: self.code_links.clone(),
-            descriptions: self.descriptions.clone(),
+            description_files: None,
             served,
         }
     }
 
-    /// The file of each part that has one, by stable name: the only files
-    /// that the local server reads (23b, "Safety", rule 5).
+    /// The map of now.
     #[must_use]
-    pub fn part_files(&self) -> std::collections::HashMap<String, String> {
-        self.map
-            .map
-            .parts
-            .iter()
-            .filter(|part| !part.code.path.is_empty() && !part.code.path.ends_with('/'))
-            .map(|part| (part.name.as_str().to_owned(), part.code.path.clone()))
-            .collect()
+    pub fn map(&self) -> &Map {
+        &self.map.map
+    }
+
+    /// The bytes of the snapshot after the description files changed
+    /// (29c, "Save"): the same map of the code with the entries of now, so
+    /// a reload keeps the compared point. `None` when a file is bad.
+    #[must_use]
+    pub fn json_again(&self, header: &Header, repository: &Repository) -> Option<String> {
+        let root = &repository.root;
+        let (all, _) = EntryFiles::load_all(root, &repository.paths).ok()?;
+        let mut now = self.map.clone();
+        all.put_into(&mut now, root).ok()?;
+        let views = Views::of(&now, self.before.as_ref(), &self.repository);
+        Some(snapshot_json(header, &now.map, &views))
     }
 
     /// The bytes of the snapshot with this header (14a, "The encoding").

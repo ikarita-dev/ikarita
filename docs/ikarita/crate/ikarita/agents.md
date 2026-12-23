@@ -37,10 +37,10 @@ Indirect: 33 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:143`](../../../../src/commands/map.rs#L143)
+- [module `ikarita::commands`](commands.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:150`](../../../../src/commands/map.rs#L150)
 - [module `ikarita::hook`](hook.md) · approximate · 1 relation of a part inside · [`src/hook/agents.rs:11`](../../../../src/hook/agents.rs#L11)
 
-Indirect: 11 more parts, through the parts above.
+Indirect: 14 more parts, through the parts above.
 
 ## Neighbours
 

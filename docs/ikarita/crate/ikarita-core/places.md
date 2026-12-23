@@ -37,6 +37,8 @@ None.
 - [crate `ikarita`](../ikarita.md) · approximate · 1 relation of a part inside · [`src/snapshot.rs:9`](../../../../src/snapshot.rs#L9)
 - [module `ikarita-core::pages`](pages.md) · approximate · 1 relation of a part inside · [`crates/core/src/pages/levels.rs:15`](../../../../crates/core/src/pages/levels.rs#L15)
 
+Indirect: 1 more part, through the parts above.
+
 ## Neighbours
 
 ```mermaid

@@ -3,7 +3,7 @@ type: Glossary
 title: ikarita glossary
 description: The words ikarita uses for the things on its map. Each term is added when the owner confirms it.
 tags: [ikarita, glossary]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T19:15:49+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:53:30+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -273,6 +273,17 @@ _Avoid_: Theme, mode, skin
 The area at the top of each page. The name "ikarita" is at its left end
 and the switch of the ground is at its right end.
 _Avoid_: Toolbar, navbar, top menu
+
+**Description file**:
+A file in `docs/ikarita/descriptions/` that holds the descriptions of the
+parts of one App, outside the code files. People and agents write it with
+`ikarita describe` or in the card of `ikarita open`.
+_Avoid_: Metadata file, sidecar
+
+**Entry**:
+The text of one part in a description file, with who wrote it, when, for
+which commit, and a hash of the code that it describes.
+_Avoid_: Record, annotation
 
 **Aside**:
 The area at the left of each page, for the navigation of that page. On the

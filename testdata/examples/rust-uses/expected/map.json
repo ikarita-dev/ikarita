@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "binary:crates/uses-app/src/main.rs",
@@ -12,6 +12,7 @@
       "outputs": [],
       "description": {
         "summary": "The command of the app.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The command of the app.",
           "place": {
@@ -49,6 +50,7 @@
       ],
       "description": {
         "summary": "The app of the example.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The app of the example.",
           "place": {
@@ -86,6 +88,7 @@
       ],
       "description": {
         "summary": "The rules of the example: money and orders.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The rules of the example: money and orders.",
           "place": {
@@ -123,6 +126,7 @@
       ],
       "description": {
         "summary": "An old crate of the edition 2015.",
+        "descriptionFile": null,
         "docComment": {
           "text": "An old crate of the edition 2015.",
           "place": {
@@ -160,6 +164,7 @@
       ],
       "description": {
         "summary": "The store, which the app names with a rename.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The store, which the app names with a rename.",
           "place": {
@@ -197,6 +202,7 @@
       ],
       "description": {
         "summary": "Small helpers, in a package whose name has `_`.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Small helpers, in a package whose name has `_`.",
           "place": {
@@ -232,6 +238,7 @@
       "outputs": [],
       "description": {
         "summary": "The API of the app.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The API of the app.",
           "place": {
@@ -266,6 +273,7 @@
       "outputs": [],
       "description": {
         "summary": "The handlers of the API.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The handlers of the API.",
           "place": {
@@ -300,6 +308,7 @@
       "outputs": [],
       "description": {
         "summary": "The command line, which names the library of its own crate.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The command line, which names the library of its own crate.",
           "place": {
@@ -334,6 +343,7 @@
       "outputs": [],
       "description": {
         "summary": "The jobs of the app.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The jobs of the app.",
           "place": {
@@ -368,6 +378,7 @@
       "outputs": [],
       "description": {
         "summary": "The model of the app.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The model of the app.",
           "place": {
@@ -402,6 +413,7 @@
       "outputs": [],
       "description": {
         "summary": "An amount of money.",
+        "descriptionFile": null,
         "docComment": {
           "text": "An amount of money.",
           "place": {
@@ -436,6 +448,7 @@
       "outputs": [],
       "description": {
         "summary": "The rates of exchange.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The rates of exchange.",
           "place": {
@@ -470,6 +483,7 @@
       "outputs": [],
       "description": {
         "summary": "An order and its state.",
+        "descriptionFile": null,
         "docComment": {
           "text": "An order and its state.",
           "place": {
@@ -504,6 +518,7 @@
       "outputs": [],
       "description": {
         "summary": "The report.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The report.",
           "place": {
@@ -538,6 +553,7 @@
       "outputs": [],
       "description": {
         "summary": "The summary lines.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The summary lines.",
           "place": {
@@ -572,6 +588,7 @@
       "outputs": [],
       "description": {
         "summary": "Text helpers.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Text helpers.",
           "place": {

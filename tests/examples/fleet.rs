@@ -24,7 +24,7 @@ fn repo(name: &str) -> PathBuf {
 fn example_fleet_has_31_top_parts_and_140_relations_of_level_1() {
     let copy = harness::tree_of_folder(&repo("example-fleet")).expect("example-fleet can be read");
     let tree = copy.tree.clone();
-    let readers = ikarita::readers::readers(None);
+    let readers = ikarita::readers::readers();
     let readers: Vec<&dyn Reader> = readers.iter().map(AsRef::as_ref).collect();
     let runner = LanguageRunner::new(&tree.root).expect("a runner for example-fleet");
     let made = map_tree(&tree, &readers, &runner).expect("example-fleet is mapped");

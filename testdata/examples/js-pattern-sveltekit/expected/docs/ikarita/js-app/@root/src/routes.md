@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "folder src/routes"
-description: "No description in the code."
+description: "No description yet."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description in the code.
+No description yet.
 
 ## Entry points and pages
 
@@ -56,8 +56,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [Svelte component `src/routes/+layout.svelte`](routes/~2blayout~2esvelte.md) · No description in the code. · uses 0, used by 0
-- [Svelte component `src/routes/+page.svelte`](routes/~2bpage~2esvelte.md) · No description in the code. · uses 0, used by 0
-- [folder `src/routes/(app)`](routes/~28app~29.md) · No description in the code. · uses 0, used by 0
-- [folder `src/routes/api`](routes/api.md) · No description in the code. · uses 0, used by 0
-- [folder `src/routes/items`](routes/items.md) · No description in the code. · uses 0, used by 0
+- [Svelte component `src/routes/+layout.svelte`](routes/~2blayout~2esvelte.md) · No description yet. · uses 0, used by 0
+- [Svelte component `src/routes/+page.svelte`](routes/~2bpage~2esvelte.md) · No description yet. · uses 0, used by 0
+- [folder `src/routes/(app)`](routes/~28app~29.md) · No description yet. · uses 0, used by 0
+- [folder `src/routes/api`](routes/api.md) · No description yet. · uses 0, used by 0
+- [folder `src/routes/items`](routes/items.md) · No description yet. · uses 0, used by 0

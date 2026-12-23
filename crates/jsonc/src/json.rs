@@ -44,6 +44,42 @@ enum Open {
     },
 }
 
+/// The comments of a JSONC text that parses, as ranges of bytes; `None`
+/// when it does not parse.
+#[must_use]
+pub fn comments(text: &str) -> Option<Vec<std::ops::Range<usize>>> {
+    parse(text).ok()?;
+    // The text parses, so each `"` outside a string and a comment starts a
+    // string that ends.
+    let bytes = text.as_bytes();
+    let mut found = Vec::new();
+    let mut at = 0;
+    while at < bytes.len() {
+        let start = at;
+        match (bytes[at], bytes.get(at + 1)) {
+            (b'"', _) => {
+                at += 1;
+                while at < bytes.len() && bytes[at] != b'"' {
+                    at += 1 + usize::from(bytes[at] == b'\\');
+                }
+                at += 1;
+            }
+            (b'/', Some(b'/')) => {
+                at = text[at..].find('\n').map_or(text.len(), |end| at + end);
+                found.push(start..at);
+            }
+            (b'/', Some(b'*')) => {
+                at = text[at + 2..]
+                    .find("*/")
+                    .map_or(text.len(), |end| at + end + 4);
+                found.push(start..at);
+            }
+            _ => at += 1,
+        }
+    }
+    Some(found)
+}
+
 /// The tree of a JSON or JSONC text.
 pub fn parse(text: &str) -> Result<Node, ParseError> {
     let lines = Lines::new(text);

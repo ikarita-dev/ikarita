@@ -12,7 +12,7 @@ use super::events::{Failure, State, merge_record, version_rule};
 use super::folder::map_into_folder;
 use super::job::{adopt_job, raise_in_index, repair_job_index};
 use crate::commands::first_map::raise;
-use crate::commands::{Run, add_map};
+use crate::commands::{Run, add_map, map_of_tree};
 use crate::errors::ErrorMessage;
 use crate::messages::{commit_replaced, of_git};
 use crate::repository::Repository;
@@ -78,7 +78,8 @@ pub fn post_commit(
     let git = repository.git();
     let root = &repository.root;
     let git_error = |error| Failure::Map(of_git(&error));
-    git.repair_index(root, &map_folder()).map_err(git_error)?;
+    git.repair_index(root, &map_folder(), &crate::description_file::folder())
+        .map_err(git_error)?;
     repair_job_index(repository, run.version)?;
     repair_blocks(run, repository);
     let subject = git.reflog_subject(root).map_err(git_error)?;
@@ -101,7 +102,8 @@ pub fn post_commit(
         root: export.tree.clone(),
         files: export.files.clone(),
     };
-    let (files, actions, map) = map_into_folder(run, repository, &tree, &stamp.version)?;
+    let (files, actions, map) =
+        map_into_folder(run, repository, map_of_tree(&tree, run, &stamp.version)?)?;
     state.files = actions;
     add_map(repository, Some(&export.index), &files)?;
     if let Some(old) = &raised {

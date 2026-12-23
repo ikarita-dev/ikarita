@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "js-app:app",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "A program that sends mail and reads the pictures of the day.",
+        "descriptionFile": null,
         "docComment": null,
         "manifestDescription": {
           "text": "A program that sends mail and reads the pictures of the day.",

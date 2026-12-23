@@ -9,5 +9,5 @@
 mod json;
 mod tree;
 
-pub use json::{DEPTH, parse};
+pub use json::{DEPTH, comments, parse};
 pub use tree::{Lines, Member, Node, ParseError, Value};

@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "crate:items-worker",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "The Worker that keeps the items.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The Worker that keeps the items.",
           "place": {
@@ -82,6 +83,7 @@
       ],
       "description": {
         "summary": "The website of the items.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Shows the list of the items.",
           "place": {
@@ -136,6 +138,7 @@
       "outputs": [],
       "description": {
         "summary": "Shows the list of the items.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Shows the list of the items.",
           "place": {
@@ -191,6 +194,7 @@
       "outputs": [],
       "description": {
         "summary": "The pages of the administrators.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The pages of the administrators.",
           "place": {
@@ -225,6 +229,7 @@
       "outputs": [],
       "description": {
         "summary": "Lists, adds and shows the items.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Lists, adds and shows the items.",
           "place": {

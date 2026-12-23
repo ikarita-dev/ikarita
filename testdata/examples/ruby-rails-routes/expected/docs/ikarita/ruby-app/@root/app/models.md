@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "Rails models app/models"
-description: "No description in the code."
+description: "No description yet."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description in the code.
+No description yet.
 
 ## Entry points and pages
 
@@ -72,7 +72,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [Ruby file `app/models/application_record.rb`](models/application_record~2erb.md) · No description in the code. · uses 0, used by 0
+- [Ruby file `app/models/application_record.rb`](models/application_record~2erb.md) · No description yet. · uses 0, used by 0
 - [Ruby file `app/models/appointment_reminder_preference.rb`](models/appointment_reminder_preference~2erb.md) · When and how a patient wants a reminder of an appointment. · uses 1, used by 0
 
 ### Row 2
@@ -84,4 +84,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [Ruby file `app/models/note.rb`](models/note~2erb.md) · A text that a member of the staff writes. · uses 1, used by 1
 - [Ruby file `app/models/patient.rb`](models/patient~2erb.md) · A person who visits the clinic. · uses 2, used by 3
 - [Ruby file `app/models/staff_member.rb`](models/staff_member~2erb.md) · A doctor or a nurse of the clinic. · uses 1, used by 1
-- [folder `app/models/billing`](models/billing.md) · No description in the code. · uses 1, used by 1
+- [folder `app/models/billing`](models/billing.md) · No description yet. · uses 1, used by 1

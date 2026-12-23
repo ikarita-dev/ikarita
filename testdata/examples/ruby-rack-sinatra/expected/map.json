@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "ruby-app:.",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "The public API of the price list.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The public API of the price list.",
           "place": {
@@ -51,6 +52,7 @@
       "outputs": [],
       "description": {
         "summary": "The routes of the price list.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The routes of the price list.",
           "place": {
@@ -85,6 +87,7 @@
       "outputs": [],
       "description": {
         "summary": "The prices of each product.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The prices of each product.",
           "place": {

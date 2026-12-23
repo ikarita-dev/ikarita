@@ -78,7 +78,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `fleet-tracking::convert`](fleet-tracking/convert.md) · Turns the positions of the vehicles into other forms. · uses 1, used by 0
-- [module `fleet-tracking::error`](fleet-tracking/error.md) · No description in the code. · uses 0, used by 0
+- [module `fleet-tracking::error`](fleet-tracking/error.md) · No description yet. · uses 0, used by 0
 - [module `fleet-tracking::service`](fleet-tracking/service.md) · The work on the positions of the vehicles. · uses 4, used by 0
 - [module `fleet-tracking::store`](fleet-tracking/store.md) · Where the positions of the vehicles are kept. · uses 2, used by 0
 

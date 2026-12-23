@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "js-app:.",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "The planning assistant that runs beside the Rails app.",
+        "descriptionFile": null,
         "docComment": null,
         "manifestDescription": {
           "text": "The planning assistant that runs beside the Rails app.",
@@ -48,6 +49,7 @@
       "outputs": [],
       "description": {
         "summary": "Answers the questions of a traveller about a trip.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Answers the questions of a traveller about a trip.",
           "place": {
@@ -82,6 +84,7 @@
       "outputs": [],
       "description": {
         "summary": "The entry of the browser code.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The entry of the browser code.",
           "place": {
@@ -204,6 +207,7 @@
       ],
       "description": {
         "summary": "The trip planner: maps, stops and plans of a trip.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The trip planner: maps, stops and plans of a trip.",
           "place": {
@@ -322,6 +326,7 @@
       "outputs": [],
       "description": {
         "summary": "One trip with its stops.",
+        "descriptionFile": null,
         "docComment": {
           "text": "One trip with its stops.",
           "place": {
@@ -361,6 +366,7 @@
       "outputs": [],
       "description": {
         "summary": "Asks the planning assistant for the stops of a trip.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Asks the planning assistant for the stops of a trip.",
           "place": {

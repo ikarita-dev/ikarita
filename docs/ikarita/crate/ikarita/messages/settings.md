@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita::messages::settings"
-description: "The messages of the settings file `<name>.toml` (23a, D346) and of the command `template` (D358)."
+description: "The messages of the settings file `<name>.toml` (D346, D590, D594) and of the local server."
 x-ikarita-format: "1"
 ---
 
@@ -14,8 +14,8 @@ x-ikarita-format: "1"
 
 ## What it does
 
-> The messages of the settings file `<name>.toml` (23a, D346) and of
-> the command `template` (D358).
+> The messages of the settings file `<name>.toml` (D346, D590, D594) and
+> of the local server.
 
 ## Entry points and pages
 

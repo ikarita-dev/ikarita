@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "crate:shop-mcp",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "The MCP server of the shop: the tools that an agent can call.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The MCP server of the shop: the tools that an agent can call.",
           "place": {
@@ -51,6 +52,7 @@
       "outputs": [],
       "description": {
         "summary": "The tools of the MCP server.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The tools of the MCP server.",
           "place": {

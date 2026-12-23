@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "content-folder:apps/guide/docs",
@@ -212,6 +212,7 @@
       ],
       "description": {
         "summary": "The website guide.",
+        "descriptionFile": null,
         "docComment": null,
         "manifestDescription": {
           "text": "The website guide.",
@@ -250,6 +251,7 @@
       ],
       "description": {
         "summary": "The website lessons.",
+        "descriptionFile": null,
         "docComment": null,
         "manifestDescription": {
           "text": "The website lessons.",
@@ -288,6 +290,7 @@
       ],
       "description": {
         "summary": "The website menu.",
+        "descriptionFile": null,
         "docComment": null,
         "manifestDescription": {
           "text": "The website menu.",
@@ -336,6 +339,7 @@
       ],
       "description": {
         "summary": "The website pages.",
+        "descriptionFile": null,
         "docComment": null,
         "manifestDescription": {
           "text": "The website pages.",
@@ -374,6 +378,7 @@
       ],
       "description": {
         "summary": "The website paths.",
+        "descriptionFile": null,
         "docComment": null,
         "manifestDescription": {
           "text": "The website paths.",
@@ -412,6 +417,7 @@
       ],
       "description": {
         "summary": "The website shop.",
+        "descriptionFile": null,
         "docComment": null,
         "manifestDescription": {
           "text": "The website shop.",
@@ -450,6 +456,7 @@
       ],
       "description": {
         "summary": "Prints the words.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Prints each word.",
           "place": {
@@ -493,6 +500,7 @@
       ],
       "description": {
         "summary": "The website walk.",
+        "descriptionFile": null,
         "docComment": null,
         "manifestDescription": {
           "text": "The website walk.",
@@ -531,6 +539,7 @@
       ],
       "description": {
         "summary": "The website web.",
+        "descriptionFile": null,
         "docComment": null,
         "manifestDescription": {
           "text": "The website web.",
@@ -567,6 +576,7 @@
       "outputs": [],
       "description": {
         "summary": "Shows the guide.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Shows the guide.",
           "place": {
@@ -610,6 +620,7 @@
       "outputs": [],
       "description": {
         "summary": "The lessons.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The lessons.",
           "place": {
@@ -653,6 +664,7 @@
       "outputs": [],
       "description": {
         "summary": "Reads the lessons.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads the lessons.",
           "place": {
@@ -687,6 +699,7 @@
       "outputs": [],
       "description": {
         "summary": "The home page.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The home page.",
           "place": {
@@ -753,6 +766,7 @@
       "outputs": [],
       "description": {
         "summary": "The page a.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The page a.",
           "place": {
@@ -796,6 +810,7 @@
       "outputs": [],
       "description": {
         "summary": "The page b.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The page b.",
           "place": {
@@ -839,6 +854,7 @@
       "outputs": [],
       "description": {
         "summary": "The page c.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The page c.",
           "place": {
@@ -882,6 +898,7 @@
       "outputs": [],
       "description": {
         "summary": "The page d.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The page d.",
           "place": {
@@ -925,6 +942,7 @@
       "outputs": [],
       "description": {
         "summary": "The page e.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The page e.",
           "place": {
@@ -968,6 +986,7 @@
       "outputs": [],
       "description": {
         "summary": "The page f.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The page f.",
           "place": {
@@ -1011,6 +1030,7 @@
       "outputs": [],
       "description": {
         "summary": "The page g.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The page g.",
           "place": {
@@ -1054,6 +1074,7 @@
       "outputs": [],
       "description": {
         "summary": "Reads the posts.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads the posts.",
           "place": {
@@ -1088,6 +1109,7 @@
       "outputs": [],
       "description": {
         "summary": "Shows the terms.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Shows the terms.",
           "place": {
@@ -1131,6 +1153,7 @@
       "outputs": [],
       "description": {
         "summary": "Reads each price file.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads each price file.",
           "place": {
@@ -1165,6 +1188,7 @@
       "outputs": [],
       "description": {
         "summary": "Reads one file beside code, a file of a test, a file outside and a file by a name.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads one file beside code, a file of a test, a file outside and a file by a name.",
           "place": {
@@ -1199,6 +1223,7 @@
       "outputs": [],
       "description": {
         "summary": "The prices.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The prices.",
           "place": {
@@ -1242,6 +1267,7 @@
       "outputs": [],
       "description": {
         "summary": "Reads the prices that the website also serves.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads the prices that the website also serves.",
           "place": {
@@ -1276,6 +1302,7 @@
       "outputs": [],
       "description": {
         "summary": "Prints each word.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Prints each word.",
           "place": {
@@ -1310,6 +1337,7 @@
       "outputs": [],
       "description": {
         "summary": "The page that is 7 steps away.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The page that is 7 steps away.",
           "place": {
@@ -1353,6 +1381,7 @@
       "outputs": [],
       "description": {
         "summary": "Reads the notes; it and b.ts import each other.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads the notes; it and b.ts import each other.",
           "place": {
@@ -1387,6 +1416,7 @@
       "outputs": [],
       "description": {
         "summary": "The second file of the cycle.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The second file of the cycle.",
           "place": {
@@ -1421,6 +1451,7 @@
       "outputs": [],
       "description": {
         "summary": "Step 2 to the far page.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Step 2 to the far page.",
           "place": {
@@ -1455,6 +1486,7 @@
       "outputs": [],
       "description": {
         "summary": "Step 3 to the far page.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Step 3 to the far page.",
           "place": {
@@ -1489,6 +1521,7 @@
       "outputs": [],
       "description": {
         "summary": "Step 4 to the far page.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Step 4 to the far page.",
           "place": {
@@ -1523,6 +1556,7 @@
       "outputs": [],
       "description": {
         "summary": "Step 5 to the far page.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Step 5 to the far page.",
           "place": {
@@ -1557,6 +1591,7 @@
       "outputs": [],
       "description": {
         "summary": "Step 6 to the far page.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Step 6 to the far page.",
           "place": {
@@ -1591,6 +1626,7 @@
       "outputs": [],
       "description": {
         "summary": "The prices.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The prices.",
           "place": {
@@ -1634,6 +1670,7 @@
       "outputs": [],
       "description": {
         "summary": "Reads the prices of the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads the prices of the shop.",
           "place": {

@@ -54,7 +54,7 @@ test('the rows with no description of a group are one line, and a web address sh
   await selectBox(page, 'web-address:nasa.gov');
   await expect(usedFor(page).locator('.count-chip')).toHaveText('2');
   await expect(usedFor(page).locator('.used-part')).toHaveCount(0);
-  await expect(usedFor(page).locator('.used-more')).toHaveText('2 files in app › src with no description in the code');
+  await expect(usedFor(page).locator('.used-more')).toHaveText('2 files in app › src with no description yet');
   await expect(usedFor(page).locator('.used-more code')).toHaveText('app › src');
   await expect(card(page).locator('.about .fact')).toHaveText(['host api.nasa.gov', 'host images-api.nasa.gov']);
   await expect(card(page).locator('.not-known li').last()).toHaveText('Whether the code calls this address in production. The map found the address as a text in the code.');
@@ -68,7 +68,7 @@ test('the rows with no description of a group are one line, and a web address sh
     'host api.resend.com', /^package resend /, 'variable that these files read RESEND_API_KEY',
   ]);
   await expect(usedFor(page).locator('.used-row')).toHaveCount(1);
-  await expect(usedFor(page).locator('.used-row .no-description')).toHaveText('no description in the code');
+  await expect(usedFor(page).locator('.used-row .no-description')).toHaveText('no description yet');
   await expect(usedFor(page).locator('.used-row .how')).toHaveText('package resend, address api.resend.com');
   expect(await watched.all()).toEqual([]);
 });

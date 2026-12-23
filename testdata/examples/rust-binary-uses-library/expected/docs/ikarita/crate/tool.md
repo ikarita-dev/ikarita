@@ -60,7 +60,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [binary `src/bin/repair.rs`](tool/binary-repair.md) · No description in the code. · uses 1, used by 0
+- [binary `src/bin/repair.rs`](tool/binary-repair.md) · No description yet. · uses 1, used by 0
 - [binary `src/main.rs`](tool/binary-tool.md) · Starts the tool. · uses 3, used by 0
 
 ### Row 2

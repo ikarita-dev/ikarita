@@ -1,0 +1,44 @@
+---
+type: Part
+title: "module ikarita::description_file::keep"
+description: "The entries at `map` and at the hook (29a, \"Moves and removals\"): the map of a tree with each entry at its part, the notes of what moved, and the description files written into the working folder and the index of the commit."
+x-ikarita-format: "1"
+---
+
+[Map](../../../README.md) › [crate `ikarita`](../../ikarita.md) › [module `ikarita::description_file`](../description_file.md) › module `ikarita::description_file::keep`
+
+# module `ikarita::description_file::keep`
+
+- Kind: module
+- Code: [`src/description_file/keep.rs`](../../../../../src/description_file/keep.rs)
+
+## What it does
+
+> The entries at `map` and at the hook (29a, "Moves and removals"): the map of a tree with each entry at its part, the notes of what moved, and the description files written into the working folder and the index of the commit.
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [crate `ikarita-core`](../../ikarita-core.md) · approximate · `use` line · [`src/description_file/keep.rs:5`](../../../../../src/description_file/keep.rs#L5)
+- [crate `ikarita-git`](../../ikarita-git.md) · approximate · `use` line · [`src/description_file/keep.rs:6`](../../../../../src/description_file/keep.rs#L6)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/description_file/keep.rs:7`](../../../../../src/description_file/keep.rs#L7)
+- [module `ikarita::commands`](../commands.md) · approximate · `use` line · [`src/description_file/keep.rs:10`](../../../../../src/description_file/keep.rs#L10)
+- [module `ikarita::errors`](../errors.md) · approximate · `use` line · [`src/description_file/keep.rs:11`](../../../../../src/description_file/keep.rs#L11)
+- [module `ikarita::history`](../history.md) · approximate · `use` line, path in the code · [`src/description_file/keep.rs:12`](../../../../../src/description_file/keep.rs#L12)
+- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/description_file/keep.rs:13`](../../../../../src/description_file/keep.rs#L13)
+- [module `ikarita::output`](../output.md) · approximate · `use` line · [`src/description_file/keep.rs:14`](../../../../../src/description_file/keep.rs#L14)
+- [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/description_file/keep.rs:15`](../../../../../src/description_file/keep.rs#L15)
+
+## Used by
+
+- [module `ikarita::commands`](../commands.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:17`](../../../../../src/commands/map.rs#L17)
+- [module `ikarita::hook`](../hook.md) · approximate · 1 relation of a part inside · [`src/hook/events.rs:20`](../../../../../src/hook/events.rs#L20)
+
+Indirect: 1 more part, through the parts above.
+
+## Neighbours
+
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

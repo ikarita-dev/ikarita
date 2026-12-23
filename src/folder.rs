@@ -14,6 +14,9 @@ use ikarita_model::NAME;
 pub enum Kind {
     /// A file that the tool wrote (`x-<name>-format`).
     Own,
+    /// A description file (29a): people and agents write it with the
+    /// command `describe`; `map` never deletes it.
+    Descriptions,
     /// A file that the tool did not write. A symbolic link is always one.
     Foreign,
     /// A regular file `.<name>-*.tmp`, left by a run that stopped.
@@ -124,11 +127,20 @@ pub fn kind(root: &Path, relative: &str) -> Option<Kind> {
     if is_temporary_name(&name) {
         return Some(Kind::Temporary);
     }
-    let own = match fs::read(&path) {
-        Ok(bytes) => is_own(&name, &bytes),
-        Err(_) => false,
-    };
-    Some(if own { Kind::Own } else { Kind::Foreign })
+    Some(match fs::read(&path) {
+        Ok(bytes) if is_own(&name, &bytes) => Kind::Own,
+        Ok(bytes) if is_descriptions(relative, &bytes) => Kind::Descriptions,
+        _ => Kind::Foreign,
+    })
+}
+
+/// True for a description file (29a, "The map folder and its files"): a
+/// `.toml` in the folder `descriptions/` whose first line starts with the
+/// words of the tool.
+fn is_descriptions(path: &str, bytes: &[u8]) -> bool {
+    path.starts_with(&crate::description_file::folder())
+        && path.ends_with(".toml")
+        && bytes.starts_with(crate::description_file::HEADER.as_bytes())
 }
 
 /// True when the bytes of the file of the name are a file of the tool: a

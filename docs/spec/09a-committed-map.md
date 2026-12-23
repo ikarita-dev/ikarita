@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: folder, file names and header"
 description: "Specifies the folder docs/ikarita/, the files that the tool writes, overwrites and deletes there, the file name of the page of each part, and the header of each page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T01:01:29+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T22:09:52+09:00" }
 ---
 
 This file is the first of five files on the committed map: the markdown
@@ -90,7 +90,10 @@ CR LF stays one (`check`: `different`). A regular file named
 `.ikarita-*.tmp` (a run stopped) is a **temporary file**: `check` puts it
 in `extra`, and `map` deletes it, also when git ignores it. Each other
 file is a **foreign file**: the tool did not write it (D150). A symbolic
-link is always a foreign file; the tool never follows it.
+link is always a foreign file; the tool never follows it. A description
+file in `descriptions/` is a third kind
+([29a](/spec/29a-description-file.md)): `map` never deletes it, and it is
+not foreign.
 
 The tool looks only at the files of the tree that the command reads (also
 for the version of the README): in the working folder, the tracked files
@@ -337,7 +340,7 @@ x-ikarita-format: "1"
 ## The description in the header
 
 - A code part with a description: its `summary` (D117).
-- A code part with no description: `No description in the code.` (D52).
+- A code part with no description: `No description yet.` (D52).
 - A part that is not code, for example a data store: its word with an upper case first letter, `: `, then
   each fact `binding` and then the fact of its resource name
   (`database-name`, `bucket-name`, `queue-name` or `class-name`), each as

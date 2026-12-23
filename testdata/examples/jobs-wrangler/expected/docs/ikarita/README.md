@@ -31,9 +31,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-1 of 5 parts has no description in the code.
+1 of 5 parts has no description.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [TypeScript file `workers/orders/src/format.ts`](js-app/workers-orders/src/format~2ets.md) · [`workers/orders/src/format.ts`](../../workers/orders/src/format.ts)
 

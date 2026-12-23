@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "Go module tools/importer"
-description: "No description in the code."
+description: "No description yet."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description in the code.
+No description yet.
 
 ## Entry points and pages
 
@@ -55,5 +55,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [Go package `tools/importer/internal/parse`](tools-importer/internal-parse.md) · library · No description in the code. · uses 0, used by 1
+- [Go package `tools/importer/internal/parse`](tools-importer/internal-parse.md) · library · No description yet. · uses 0, used by 1
 - [Go package `tools/importer/internal/send`](tools-importer/internal-send.md) · library · Package send sends the trips to the API of the fleet. · uses 0, used by 1

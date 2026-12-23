@@ -46,6 +46,7 @@ fn the_summary_is_the_manifest_description_first() {
         description(&crate_part),
         Some(Description {
             summary: "From Cargo".to_owned(),
+            description_file: None,
             doc_comment: Some(text("The doc. More.", "src/lib.rs", 1, 1)),
             manifest_description: Some(text("From Cargo", "Cargo.toml", 4, 4)),
         })
@@ -60,6 +61,7 @@ fn else_the_summary_is_the_first_sentence_of_the_doc_comment() {
         description(&module),
         Some(Description {
             summary: "The b module.".to_owned(),
+            description_file: None,
             doc_comment: Some(text("# B\n\nThe b module. It works.", "src/b.rs", 1, 4)),
             manifest_description: None,
         })

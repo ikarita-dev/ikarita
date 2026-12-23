@@ -34,9 +34,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-6 of 12 parts have no description in the code.
+6 of 12 parts have no description.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [folder `admin/app`](ruby-app/admin/app.md) · [`admin/app/models/application_record.rb`](../../admin/app/models/application_record.rb)
 - [Rails models `admin/app/models`](ruby-app/admin/app/models.md) · [`admin/app/models/application_record.rb`](../../admin/app/models/application_record.rb)

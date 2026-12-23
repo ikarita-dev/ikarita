@@ -29,9 +29,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-14 of 18 parts have no description in the code.
+14 of 18 parts have no description.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [TypeScript file `combo/src/app.ts`](js-app/combo/src/app~2ets.md) · [`combo/src/app.ts`](../../combo/src/app.ts)
 - [TypeScript file `combo/worker/index.ts`](js-app/combo/worker/index~2ets.md) · [`combo/worker/index.ts`](../../combo/worker/index.ts)

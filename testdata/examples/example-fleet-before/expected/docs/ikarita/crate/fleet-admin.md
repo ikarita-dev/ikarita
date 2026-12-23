@@ -73,11 +73,11 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `fleet-admin::routes`](fleet-admin/routes.md) · No description in the code. · uses 1, used by 0
+- [module `fleet-admin::routes`](fleet-admin/routes.md) · No description yet. · uses 1, used by 0
 
 ### Row 2
 
-- [module `fleet-admin::handlers`](fleet-admin/handlers.md) · No description in the code. · uses 4, used by 1
+- [module `fleet-admin::handlers`](fleet-admin/handlers.md) · No description yet. · uses 4, used by 1
 
 ### Row 3
 

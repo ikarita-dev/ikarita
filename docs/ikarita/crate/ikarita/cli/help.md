@@ -57,9 +57,9 @@ This part has 1 part inside, 1 related part outside and 1 relation.
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   subgraph crate__ikarita__cli__help ["module help"]
-    crate__ikarita__cli__help__template["module template"]
+    crate__ikarita__cli__help__describe["module describe"]
   end
-  crate__ikarita__cli__help__template -.-> crate__ikarita_model
+  crate__ikarita__cli__help__describe -.-> crate__ikarita_model
   classDef outside stroke-dasharray:4 3
 ```
 
@@ -67,4 +67,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita::cli::help::template`](help/template.md) · The help of `template` (23a, D358). · uses 1, used by 0
+- [module `ikarita::cli::help::describe`](help/describe.md) · The help of `describe` (29b, D521). · uses 1, used by 0

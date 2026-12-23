@@ -52,7 +52,7 @@ fn the_header() {
     assert!((1..=1024).contains(&description.chars().count()));
     for words in [
         "docs/ikarita/",
-        "No description in the code.",
+        "No description yet.",
         "merge conflict",
         "CI",
     ] {
@@ -90,15 +90,17 @@ fn each_command_of_the_text_is_accepted() {
         spans,
         [
             "ikarita check",
+            "ikarita describe <path> '<what it does>' --by <tool>/<model>",
             "ikarita hooks",
             "ikarita map",
             "ikarita map --json --dry-run",
             "ikarita open",
             "ikarita share --days 7 --json",
-            "ikarita template",
         ]
     );
     for span in spans {
+        // The text of `describe` is one word in quotes.
+        let span = span.replace("'<what it does>'", "<text>");
         let words: Vec<String> = span.split(' ').skip(1).map(str::to_owned).collect();
         // `open` comes with build step 17 (16c); until then the binary
         // does not have it.

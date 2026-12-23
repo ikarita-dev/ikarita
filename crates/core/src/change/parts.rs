@@ -196,8 +196,16 @@ fn pages(part: &Part) -> Vec<(&str, &str)> {
 
 /// "Description not updated" of a changed part (07c, D53): its
 /// description is not null in both maps, and each of its texts is the
-/// same.
+/// same. For a part with an entry, the hash of the entry says it (29a):
+/// the code changed after the text.
 fn description_not_updated(old: &Part, new: &Part) -> bool {
+    let entry = new
+        .description
+        .as_ref()
+        .and_then(|description| description.description_file.as_ref());
+    if let Some(entry) = entry {
+        return entry.code_changed;
+    }
     old.description.is_some()
         && new.description.is_some()
         && texts(old.description.as_ref()) == texts(new.description.as_ref())

@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "go-module:.",
@@ -37,6 +37,7 @@
       ],
       "description": {
         "summary": "Package alpha names the animals of the zoo.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package alpha names the animals of the zoo.",
           "place": {
@@ -74,6 +75,7 @@
       ],
       "description": {
         "summary": "Package food has the food of the animals.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package food has the food of the animals.",
           "place": {
@@ -110,6 +112,7 @@
       ],
       "description": {
         "summary": "Package keepers has the keepers of the zoo.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package keepers has the keepers of the zoo.",
           "place": {

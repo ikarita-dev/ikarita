@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "folder src"
-description: "No description in the code."
+description: "No description yet."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description in the code.
+No description yet.
 
 ## Entry points and pages
 
@@ -58,13 +58,13 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [JavaScript file `src/flow.js`](src/flow~2ejs.md) · No description in the code. · uses 1, used by 0
-- [TypeScript file `src/half.ts`](src/half~2ets.md) · No description in the code. · uses 1, used by 0
-- [JavaScript file `src/latin.js`](src/latin~2ejs.md) · No description in the code. · uses 0, used by 0
-- [TypeScript file `src/new.ts`](src/new~2ets.md) · No description in the code. · uses 3, used by 0
+- [JavaScript file `src/flow.js`](src/flow~2ejs.md) · No description yet. · uses 1, used by 0
+- [TypeScript file `src/half.ts`](src/half~2ets.md) · No description yet. · uses 1, used by 0
+- [JavaScript file `src/latin.js`](src/latin~2ejs.md) · No description yet. · uses 0, used by 0
+- [TypeScript file `src/new.ts`](src/new~2ets.md) · No description yet. · uses 3, used by 0
 
 ### Row 2
 
-- [TypeScript file `src/a.ts`](src/a~2ets.md) · No description in the code. · uses 0, used by 3
-- [TypeScript file `src/b.ts`](src/b~2ets.md) · No description in the code. · uses 0, used by 1
-- [TypeScript file `src/c.ts`](src/c~2ets.md) · No description in the code. · uses 0, used by 1
+- [TypeScript file `src/a.ts`](src/a~2ets.md) · No description yet. · uses 0, used by 3
+- [TypeScript file `src/b.ts`](src/b~2ets.md) · No description yet. · uses 0, used by 1
+- [TypeScript file `src/c.ts`](src/c~2ets.md) · No description yet. · uses 0, used by 1

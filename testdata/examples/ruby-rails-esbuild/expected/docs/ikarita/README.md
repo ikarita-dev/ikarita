@@ -30,9 +30,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-12 of 18 parts have no description in the code.
+12 of 18 parts have no description.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [website `cli-site`](js-app/cli~2dsite.md) · [`cli-site/index.html`](../../cli-site/index.html)
 - [JavaScript file `app/views/pwa/service-worker.js`](ruby-app/@root/app/views/pwa/service~2dworker~2ejs.md) · [`app/views/pwa/service-worker.js`](../../app/views/pwa/service-worker.js)
@@ -65,7 +65,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [website `cli-site`](js-app/cli~2dsite.md) · No description in the code. · uses 0, used by 0
+- [website `cli-site`](js-app/cli~2dsite.md) · No description yet. · uses 0, used by 0
 - [Rails app `.`](ruby-app/@root.md) · website · The phone desk: calls between the support team and the customers. · uses 2, used by 0
 
 ### Row 2

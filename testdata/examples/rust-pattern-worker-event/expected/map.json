@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "crate:stock-worker",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "The Worker that keeps the stock of the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The Worker that keeps the stock of the shop.",
           "place": {

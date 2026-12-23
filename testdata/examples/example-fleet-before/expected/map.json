@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "crate:fleet-admin",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "The desktop app for the staff of the fleet.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The desktop app for the staff of the fleet.",
           "place": {
@@ -53,6 +54,7 @@
       ],
       "description": {
         "summary": "Answers the requests of the fleet app and of the partners.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Answers the requests of the fleet app and of the partners.",
           "place": {
@@ -103,6 +105,7 @@
       ],
       "description": {
         "summary": "Checks who the caller is.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Checks who the caller is.",
           "place": {
@@ -142,6 +145,7 @@
       ],
       "description": {
         "summary": "Makes the bills of the fleet.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Makes the bills of the fleet.",
           "place": {
@@ -181,6 +185,7 @@
       ],
       "description": {
         "summary": "The command-line tool of the staff of the fleet.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The command-line tool of the staff of the fleet.",
           "place": {
@@ -220,6 +225,7 @@
       ],
       "description": {
         "summary": "Reads the settings of the fleet.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads the settings of the fleet.",
           "place": {
@@ -257,6 +263,7 @@
       ],
       "description": {
         "summary": "Gives each new trip to a free driver.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Gives each new trip to a free driver.",
           "place": {
@@ -307,6 +314,7 @@
       ],
       "description": {
         "summary": "The words of the fleet that each crate shares.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The words of the fleet that each crate shares.",
           "place": {
@@ -344,6 +352,7 @@
       ],
       "description": {
         "summary": "Keeps the drivers and their shifts.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Keeps the drivers and their shifts.",
           "place": {
@@ -381,6 +390,7 @@
       ],
       "description": {
         "summary": "The errors that each crate shares.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The errors that each crate shares.",
           "place": {
@@ -418,6 +428,7 @@
       ],
       "description": {
         "summary": "Sends the events between the parts of the fleet.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Sends the events between the parts of the fleet.",
           "place": {
@@ -457,6 +468,7 @@
       ],
       "description": {
         "summary": "Calculates distances and places on the map.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Calculates distances and places on the map.",
           "place": {
@@ -494,6 +506,7 @@
       ],
       "description": {
         "summary": "Helpers for the HTTP clients of the fleet.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Helpers for the HTTP clients of the fleet.",
           "place": {
@@ -531,6 +544,7 @@
       ],
       "description": {
         "summary": "Imports the trips of the old fleet system into the orders.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Imports the trips of the old fleet system into the orders.",
           "place": {
@@ -568,6 +582,7 @@
       ],
       "description": {
         "summary": "Sends the notices to the customers.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Sends the notices to the customers.",
           "place": {
@@ -605,6 +620,7 @@
       ],
       "description": {
         "summary": "Keeps the orders of the customers.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Keeps the orders of the customers.",
           "place": {
@@ -642,6 +658,7 @@
       ],
       "description": {
         "summary": "Writes the daily reports of the fleet.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Writes the daily reports of the fleet.",
           "place": {
@@ -681,6 +698,7 @@
       ],
       "description": {
         "summary": "Plans the routes of the vehicles.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Plans the routes of the vehicles.",
           "place": {
@@ -718,6 +736,7 @@
       ],
       "description": {
         "summary": "Reads and writes the tables and the files.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads and writes the tables and the files.",
           "place": {
@@ -783,6 +802,7 @@
       ],
       "description": {
         "summary": "Keeps the last position of each vehicle.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Keeps the last position of each vehicle.",
           "place": {
@@ -822,6 +842,7 @@
       ],
       "description": {
         "summary": "The small types that each crate shares.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The small types that each crate shares.",
           "place": {
@@ -859,6 +880,7 @@
       ],
       "description": {
         "summary": "Keeps the vehicles and their state.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Keeps the vehicles and their state.",
           "place": {
@@ -896,6 +918,7 @@
       ],
       "description": {
         "summary": "Receives the calls of the partners and turns them into events.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Receives the calls of the partners and turns them into events.",
           "place": {
@@ -1100,6 +1123,7 @@
       ],
       "description": {
         "summary": "Command importer reads the trips of a partner and sends them to the fleet.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Command importer reads the trips of a partner and sends them to the fleet.",
           "place": {
@@ -1161,6 +1185,7 @@
       ],
       "description": {
         "summary": "Package send sends the trips to the API of the fleet.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package send sends the trips to the API of the fleet.",
           "place": {
@@ -1197,6 +1222,7 @@
       ],
       "description": {
         "summary": "Command loadgen sends many made-up trips to a test copy of the fleet.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Command loadgen sends many made-up trips to a test copy of the fleet.",
           "place": {
@@ -1356,6 +1382,7 @@
       "outputs": [],
       "description": {
         "summary": "Who may call the desktop app of the staff.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Who may call the desktop app of the staff.",
           "place": {
@@ -1455,6 +1482,7 @@
       "outputs": [],
       "description": {
         "summary": "The state of the desktop app of the staff.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The state of the desktop app of the staff.",
           "place": {
@@ -1489,6 +1517,7 @@
       "outputs": [],
       "description": {
         "summary": "Who may call the public API of the fleet.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Who may call the public API of the fleet.",
           "place": {
@@ -1523,6 +1552,7 @@
       "outputs": [],
       "description": {
         "summary": "The handlers of the public API of the fleet.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The handlers of the public API of the fleet.",
           "place": {
@@ -1557,6 +1587,7 @@
       "outputs": [],
       "description": {
         "summary": "The entry points of the public API of the fleet.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The entry points of the public API of the fleet.",
           "place": {
@@ -1591,6 +1622,7 @@
       "outputs": [],
       "description": {
         "summary": "The state of the public API of the fleet.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The state of the public API of the fleet.",
           "place": {
@@ -1625,6 +1657,7 @@
       "outputs": [],
       "description": {
         "summary": "Turns the sign-in of the staff into other forms.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Turns the sign-in of the staff into other forms.",
           "place": {
@@ -1682,6 +1715,7 @@
       "outputs": [],
       "description": {
         "summary": "The data of the sign-in of the staff.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The data of the sign-in of the staff.",
           "place": {
@@ -1762,6 +1796,7 @@
       "outputs": [],
       "description": {
         "summary": "Where the sign-in of the staff are kept.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Where the sign-in of the staff are kept.",
           "place": {
@@ -1796,6 +1831,7 @@
       "outputs": [],
       "description": {
         "summary": "Turns the bills of the customers into other forms.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Turns the bills of the customers into other forms.",
           "place": {
@@ -1830,6 +1866,7 @@
       "outputs": [],
       "description": {
         "summary": "The errors of the bills of the customers.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The errors of the bills of the customers.",
           "place": {
@@ -1864,6 +1901,7 @@
       "outputs": [],
       "description": {
         "summary": "The data of the bills of the customers.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The data of the bills of the customers.",
           "place": {
@@ -1898,6 +1936,7 @@
       "outputs": [],
       "description": {
         "summary": "The rules of the bills of the customers.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The rules of the bills of the customers.",
           "place": {
@@ -1932,6 +1971,7 @@
       "outputs": [],
       "description": {
         "summary": "The work on the bills of the customers.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The work on the bills of the customers.",
           "place": {
@@ -1966,6 +2006,7 @@
       "outputs": [],
       "description": {
         "summary": "Where the bills of the customers are kept.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Where the bills of the customers are kept.",
           "place": {
@@ -2023,6 +2064,7 @@
       "outputs": [],
       "description": {
         "summary": "The errors of the command-line tool of the fleet.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The errors of the command-line tool of the fleet.",
           "place": {
@@ -2057,6 +2099,7 @@
       "outputs": [],
       "description": {
         "summary": "The handlers of the command-line tool of the fleet.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The handlers of the command-line tool of the fleet.",
           "place": {
@@ -2091,6 +2134,7 @@
       "outputs": [],
       "description": {
         "summary": "The entry points of the command-line tool of the fleet.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The entry points of the command-line tool of the fleet.",
           "place": {
@@ -2144,6 +2188,7 @@
       "outputs": [],
       "description": {
         "summary": "The state of the command-line tool of the fleet.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The state of the command-line tool of the fleet.",
           "place": {
@@ -2178,6 +2223,7 @@
       "outputs": [],
       "description": {
         "summary": "The data of the settings.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The data of the settings.",
           "place": {
@@ -2304,6 +2350,7 @@
       "outputs": [],
       "description": {
         "summary": "The errors of the dispatch of the drivers.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The errors of the dispatch of the drivers.",
           "place": {
@@ -2338,6 +2385,7 @@
       "outputs": [],
       "description": {
         "summary": "The handlers of the dispatch of the drivers.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The handlers of the dispatch of the drivers.",
           "place": {
@@ -2372,6 +2420,7 @@
       "outputs": [],
       "description": {
         "summary": "The jobs of the dispatch of the drivers that run later.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The jobs of the dispatch of the drivers that run later.",
           "place": {
@@ -2406,6 +2455,7 @@
       "outputs": [],
       "description": {
         "summary": "The entry points of the dispatch of the drivers.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The entry points of the dispatch of the drivers.",
           "place": {
@@ -2440,6 +2490,7 @@
       "outputs": [],
       "description": {
         "summary": "The state of the dispatch of the drivers.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The state of the dispatch of the drivers.",
           "place": {
@@ -2497,6 +2548,7 @@
       "outputs": [],
       "description": {
         "summary": "The rules of the words of the fleet.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The rules of the words of the fleet.",
           "place": {
@@ -2531,6 +2583,7 @@
       "outputs": [],
       "description": {
         "summary": "The work on the words of the fleet.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The work on the words of the fleet.",
           "place": {
@@ -2565,6 +2618,7 @@
       "outputs": [],
       "description": {
         "summary": "Where the words of the fleet are kept.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Where the words of the fleet are kept.",
           "place": {
@@ -2599,6 +2653,7 @@
       "outputs": [],
       "description": {
         "summary": "Turns the drivers into other forms.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Turns the drivers into other forms.",
           "place": {
@@ -2633,6 +2688,7 @@
       "outputs": [],
       "description": {
         "summary": "The errors of the drivers.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The errors of the drivers.",
           "place": {
@@ -2667,6 +2723,7 @@
       "outputs": [],
       "description": {
         "summary": "The data of the drivers.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The data of the drivers.",
           "place": {
@@ -2701,6 +2758,7 @@
       "outputs": [],
       "description": {
         "summary": "The rules of the drivers.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The rules of the drivers.",
           "place": {
@@ -2735,6 +2793,7 @@
       "outputs": [],
       "description": {
         "summary": "The work on the drivers.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The work on the drivers.",
           "place": {
@@ -2815,6 +2874,7 @@
       "outputs": [],
       "description": {
         "summary": "The errors of the errors.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The errors of the errors.",
           "place": {
@@ -2849,6 +2909,7 @@
       "outputs": [],
       "description": {
         "summary": "The data of the errors.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The data of the errors.",
           "place": {
@@ -2883,6 +2944,7 @@
       "outputs": [],
       "description": {
         "summary": "The rules of the errors.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The rules of the errors.",
           "place": {
@@ -2917,6 +2979,7 @@
       "outputs": [],
       "description": {
         "summary": "The work on the errors.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The work on the errors.",
           "place": {
@@ -2974,6 +3037,7 @@
       "outputs": [],
       "description": {
         "summary": "The errors of the events between the parts.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The errors of the events between the parts.",
           "place": {
@@ -3008,6 +3072,7 @@
       "outputs": [],
       "description": {
         "summary": "The data of the events between the parts.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The data of the events between the parts.",
           "place": {
@@ -3042,6 +3107,7 @@
       "outputs": [],
       "description": {
         "summary": "The rules of the events between the parts.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The rules of the events between the parts.",
           "place": {
@@ -3076,6 +3142,7 @@
       "outputs": [],
       "description": {
         "summary": "The work on the events between the parts.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The work on the events between the parts.",
           "place": {
@@ -3110,6 +3177,7 @@
       "outputs": [],
       "description": {
         "summary": "Where the events between the parts are kept.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Where the events between the parts are kept.",
           "place": {
@@ -3167,6 +3235,7 @@
       "outputs": [],
       "description": {
         "summary": "The errors of the places on the map.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The errors of the places on the map.",
           "place": {
@@ -3224,6 +3293,7 @@
       "outputs": [],
       "description": {
         "summary": "The rules of the places on the map.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The rules of the places on the map.",
           "place": {
@@ -3281,6 +3351,7 @@
       "outputs": [],
       "description": {
         "summary": "Where the places on the map are kept.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Where the places on the map are kept.",
           "place": {
@@ -3315,6 +3386,7 @@
       "outputs": [],
       "description": {
         "summary": "The errors of the helpers of the HTTP clients.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The errors of the helpers of the HTTP clients.",
           "place": {
@@ -3349,6 +3421,7 @@
       "outputs": [],
       "description": {
         "summary": "The data of the helpers of the HTTP clients.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The data of the helpers of the HTTP clients.",
           "place": {
@@ -3383,6 +3456,7 @@
       "outputs": [],
       "description": {
         "summary": "The rules of the helpers of the HTTP clients.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The rules of the helpers of the HTTP clients.",
           "place": {
@@ -3417,6 +3491,7 @@
       "outputs": [],
       "description": {
         "summary": "The work on the helpers of the HTTP clients.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The work on the helpers of the HTTP clients.",
           "place": {
@@ -3451,6 +3526,7 @@
       "outputs": [],
       "description": {
         "summary": "Where the helpers of the HTTP clients are kept.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Where the helpers of the HTTP clients are kept.",
           "place": {
@@ -3485,6 +3561,7 @@
       "outputs": [],
       "description": {
         "summary": "The errors of the notices to the customers.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The errors of the notices to the customers.",
           "place": {
@@ -3542,6 +3619,7 @@
       "outputs": [],
       "description": {
         "summary": "The rules of the notices to the customers.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The rules of the notices to the customers.",
           "place": {
@@ -3576,6 +3654,7 @@
       "outputs": [],
       "description": {
         "summary": "The work on the notices to the customers.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The work on the notices to the customers.",
           "place": {
@@ -3610,6 +3689,7 @@
       "outputs": [],
       "description": {
         "summary": "Where the notices to the customers are kept.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Where the notices to the customers are kept.",
           "place": {
@@ -3644,6 +3724,7 @@
       "outputs": [],
       "description": {
         "summary": "The data of the orders of the customers.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The data of the orders of the customers.",
           "place": {
@@ -3678,6 +3759,7 @@
       "outputs": [],
       "description": {
         "summary": "The rules of the orders of the customers.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The rules of the orders of the customers.",
           "place": {
@@ -3712,6 +3794,7 @@
       "outputs": [],
       "description": {
         "summary": "The work on the orders of the customers.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The work on the orders of the customers.",
           "place": {
@@ -3769,6 +3852,7 @@
       "outputs": [],
       "description": {
         "summary": "Who may call the daily reports.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Who may call the daily reports.",
           "place": {
@@ -3803,6 +3887,7 @@
       "outputs": [],
       "description": {
         "summary": "The errors of the daily reports.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The errors of the daily reports.",
           "place": {
@@ -3837,6 +3922,7 @@
       "outputs": [],
       "description": {
         "summary": "The handlers of the daily reports.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The handlers of the daily reports.",
           "place": {
@@ -3871,6 +3957,7 @@
       "outputs": [],
       "description": {
         "summary": "The entry points of the daily reports.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The entry points of the daily reports.",
           "place": {
@@ -3905,6 +3992,7 @@
       "outputs": [],
       "description": {
         "summary": "The state of the daily reports.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The state of the daily reports.",
           "place": {
@@ -3939,6 +4027,7 @@
       "outputs": [],
       "description": {
         "summary": "The data of the routes of the vehicles.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The data of the routes of the vehicles.",
           "place": {
@@ -3973,6 +4062,7 @@
       "outputs": [],
       "description": {
         "summary": "The rules of the routes of the vehicles.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The rules of the routes of the vehicles.",
           "place": {
@@ -4007,6 +4097,7 @@
       "outputs": [],
       "description": {
         "summary": "The work on the routes of the vehicles.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The work on the routes of the vehicles.",
           "place": {
@@ -4041,6 +4132,7 @@
       "outputs": [],
       "description": {
         "summary": "Where the routes of the vehicles are kept.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Where the routes of the vehicles are kept.",
           "place": {
@@ -4144,6 +4236,7 @@
       "outputs": [],
       "description": {
         "summary": "Where the tables and the files are kept.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Where the tables and the files are kept.",
           "place": {
@@ -4178,6 +4271,7 @@
       "outputs": [],
       "description": {
         "summary": "The data of the logs and the counters.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The data of the logs and the counters.",
           "place": {
@@ -4212,6 +4306,7 @@
       "outputs": [],
       "description": {
         "summary": "The rules of the logs and the counters.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The rules of the logs and the counters.",
           "place": {
@@ -4246,6 +4341,7 @@
       "outputs": [],
       "description": {
         "summary": "The work on the logs and the counters.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The work on the logs and the counters.",
           "place": {
@@ -4280,6 +4376,7 @@
       "outputs": [],
       "description": {
         "summary": "Where the logs and the counters are kept.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Where the logs and the counters are kept.",
           "place": {
@@ -4314,6 +4411,7 @@
       "outputs": [],
       "description": {
         "summary": "Turns the positions of the vehicles into other forms.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Turns the positions of the vehicles into other forms.",
           "place": {
@@ -4371,6 +4469,7 @@
       "outputs": [],
       "description": {
         "summary": "The data of the positions of the vehicles.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The data of the positions of the vehicles.",
           "place": {
@@ -4405,6 +4504,7 @@
       "outputs": [],
       "description": {
         "summary": "The rules of the positions of the vehicles.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The rules of the positions of the vehicles.",
           "place": {
@@ -4439,6 +4539,7 @@
       "outputs": [],
       "description": {
         "summary": "The work on the positions of the vehicles.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The work on the positions of the vehicles.",
           "place": {
@@ -4473,6 +4574,7 @@
       "outputs": [],
       "description": {
         "summary": "Where the positions of the vehicles are kept.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Where the positions of the vehicles are kept.",
           "place": {
@@ -4530,6 +4632,7 @@
       "outputs": [],
       "description": {
         "summary": "The data of the small shared types.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The data of the small shared types.",
           "place": {
@@ -4564,6 +4667,7 @@
       "outputs": [],
       "description": {
         "summary": "The rules of the small shared types.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The rules of the small shared types.",
           "place": {
@@ -4621,6 +4725,7 @@
       "outputs": [],
       "description": {
         "summary": "Where the small shared types are kept.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Where the small shared types are kept.",
           "place": {
@@ -4678,6 +4783,7 @@
       "outputs": [],
       "description": {
         "summary": "The data of the vehicles.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The data of the vehicles.",
           "place": {
@@ -4712,6 +4818,7 @@
       "outputs": [],
       "description": {
         "summary": "The rules of the vehicles.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The rules of the vehicles.",
           "place": {
@@ -4746,6 +4853,7 @@
       "outputs": [],
       "description": {
         "summary": "The work on the vehicles.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The work on the vehicles.",
           "place": {
@@ -4780,6 +4888,7 @@
       "outputs": [],
       "description": {
         "summary": "Where the vehicles are kept.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Where the vehicles are kept.",
           "place": {
@@ -4837,6 +4946,7 @@
       "outputs": [],
       "description": {
         "summary": "The errors of the webhooks of the partners.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The errors of the webhooks of the partners.",
           "place": {
@@ -4871,6 +4981,7 @@
       "outputs": [],
       "description": {
         "summary": "The handlers of the webhooks of the partners.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The handlers of the webhooks of the partners.",
           "place": {
@@ -4905,6 +5016,7 @@
       "outputs": [],
       "description": {
         "summary": "The entry points of the webhooks of the partners.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The entry points of the webhooks of the partners.",
           "place": {
@@ -4939,6 +5051,7 @@
       "outputs": [],
       "description": {
         "summary": "The state of the webhooks of the partners.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The state of the webhooks of the partners.",
           "place": {

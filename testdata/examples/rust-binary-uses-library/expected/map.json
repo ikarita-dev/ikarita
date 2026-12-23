@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "binary:src/bin/repair.rs",
@@ -35,6 +35,7 @@
       "outputs": [],
       "description": {
         "summary": "Starts the tool.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Starts the tool.",
           "place": {
@@ -72,6 +73,7 @@
       ],
       "description": {
         "summary": "A small tool with a library and two programs.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The library of the tool.",
           "place": {
@@ -114,6 +116,7 @@
       "outputs": [],
       "description": {
         "summary": "Reads the arguments of the command line.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads the arguments of the command line.",
           "place": {
@@ -148,6 +151,7 @@
       "outputs": [],
       "description": {
         "summary": "Serves the requests.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Serves the requests.",
           "place": {
@@ -182,6 +186,7 @@
       "outputs": [],
       "description": {
         "summary": "Keeps the records.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Keeps the records.",
           "place": {

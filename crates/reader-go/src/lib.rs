@@ -9,6 +9,7 @@
 
 mod address;
 mod child;
+mod comments;
 mod doc;
 mod entries;
 mod env;
@@ -60,6 +61,15 @@ impl Reader for GoReader {
 
     fn parse_server(&self) -> Option<Box<dyn ParseServer>> {
         Some(Box::new(child::child_server()))
+    }
+
+    fn finds_comments(&self, path: &str) -> bool {
+        path.ends_with(".go")
+    }
+
+    fn comments(&self, path: &str, text: &str) -> Option<ikarita_model::Comments> {
+        self.finds_comments(path)
+            .then(|| comments::comments(text))?
     }
 
     fn read(&self, tree: &Tree, run: &dyn CommandRunner) -> Result<Facts, ReaderError> {

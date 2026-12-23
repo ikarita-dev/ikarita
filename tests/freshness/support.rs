@@ -44,14 +44,13 @@ impl Fresh {
         fresh
     }
 
-    /// `new`, with the description template `doc` in `ikarita.toml`,
-    /// committed (D346, D354).
-    pub fn with_template() -> Fresh {
+    /// `new`, with `required = true` in `ikarita.toml`, committed (D594).
+    pub fn with_required() -> Fresh {
         let fresh = Fresh::new();
         fresh
             .repo
-            .write("ikarita.toml", "[descriptions]\ntemplate = \"doc\"\n");
-        fresh.commit("template");
+            .write("ikarita.toml", "[descriptions]\nrequired = true\n");
+        fresh.commit("required");
         fresh
     }
 

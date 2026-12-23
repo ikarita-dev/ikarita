@@ -33,6 +33,8 @@ None.
 - [module `ikarita-core::impact`](impact.md) · approximate · `use` line, path in the code · [`crates/core/src/impact.rs:11`](../../../../crates/core/src/impact.rs#L11)
 - [module `ikarita-core::pages`](pages.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/pages.rs:22`](../../../../crates/core/src/pages.rs#L22)
 
+Indirect: 1 more part, through the parts above.
+
 ## Neighbours
 
 ```mermaid

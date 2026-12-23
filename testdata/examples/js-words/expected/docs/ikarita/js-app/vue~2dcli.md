@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "Vue app vue-cli"
-description: "No description in the code."
+description: "No description yet."
 x-ikarita-format: "1"
 ---
 
@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description in the code.
+No description yet.
 
 Not on the map: 1 configuration file.
 
@@ -52,5 +52,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [folder `vue-cli/src`](vue~2dcli/src.md) · No description in the code. · uses 0, used by 0
+- [folder `vue-cli/src`](vue~2dcli/src.md) · No description yet. · uses 0, used by 0
 - [static folder `vue-cli/public`](vue~2dcli/public.md) · Static folder: files `1 .html`. · uses 0, used by 0

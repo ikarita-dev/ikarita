@@ -26,7 +26,7 @@ pub fn job_path() -> String {
 /// (`older`).
 fn first_line() -> String {
     format!(
-        "# Written by {NAME}. When you did not change this file, {NAME} writes it again at a new version; else it changes only the line {}_VERSION. It checks that docs/{NAME}/ is the map of the code and, after a description template is chosen in {NAME}.toml, that each changed part has a description.",
+        "# Written by {NAME}. When you did not change this file, {NAME} writes it again at a new version; else it changes only the line {}_VERSION. It checks that docs/{NAME}/ is the map of the code, and it names each changed part with no description.",
         NAME.to_ascii_uppercase()
     )
 }
@@ -225,7 +225,10 @@ pub fn raise_version(root: &Path, version: &str) -> io::Result<bool> {
 #[must_use]
 pub fn raised_text(text: &str, version: &str) -> Option<String> {
     let first = text.split('\n').next().unwrap_or_default();
-    if first == older::first_line() || first == older::alpha_9_first_line() {
+    if first == older::first_line()
+        || first == older::alpha_9_first_line()
+        || first == older::alpha_10_first_line()
+    {
         if let Some(new) = older::upgraded(text, version) {
             return Some(new);
         }

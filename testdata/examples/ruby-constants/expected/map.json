@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "ruby-app:.",
@@ -78,6 +78,7 @@
       "outputs": [],
       "description": {
         "summary": "The helpers of the views.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The helpers of the views.",
           "place": {

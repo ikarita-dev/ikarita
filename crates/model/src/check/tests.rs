@@ -1,6 +1,7 @@
 //! The rules of the map data that `Map::check` enforces (02a, 02b, 02c).
 
-use crate::map::{Description, EntryPoint, Fact, Found, Map, NotLookedFor, Page, Place, Text};
+use crate::description::{Description, Text};
+use crate::map::{EntryPoint, Fact, Found, Map, NotLookedFor, Page, Place};
 use crate::stable_name::StableName;
 use crate::tests::example;
 use crate::values::{FactKind, FactName, Interface, Output};
@@ -195,6 +196,7 @@ fn only_an_app_has_a_manifest_description_and_a_data_store_has_none() {
     problem(|map| {
         map.parts[D1].description = Some(Description {
             summary: "A store.".to_owned(),
+            description_file: None,
             doc_comment: Some(text_of(map).clone()),
             manifest_description: None,
         });

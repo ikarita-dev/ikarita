@@ -7,7 +7,7 @@ use ikarita_model::{FactKind, FactName, Interface, LeftOut, LeftOutReason, Outpu
 use super::text::{code_span, one_line};
 
 /// The text of a code part with no description (D52).
-pub(crate) const NO_DESCRIPTION: &str = "No description in the code.";
+pub(crate) const NO_DESCRIPTION: &str = "No description yet.";
 
 /// The word of an output (D36).
 const fn output_word(output: Output) -> &'static str {
@@ -209,11 +209,9 @@ pub(crate) fn title_span(part: &Part) -> String {
 /// summary of its description on one line, the fixed text of no
 /// description, or the sentence of a part that is not code.
 pub(crate) fn summary(part: &Part) -> String {
-    if !part.needs_description() {
-        return facts_summary(part);
-    }
     match &part.description {
         Some(description) => one_line(&description.summary),
+        None if !part.needs_description() => facts_summary(part),
         None => NO_DESCRIPTION.to_owned(),
     }
 }

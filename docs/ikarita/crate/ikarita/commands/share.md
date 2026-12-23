@@ -39,13 +39,13 @@ None.
 - [module `ikarita::shown`](../shown.md) · approximate · 2 relations of parts inside · [`src/commands/share/list.rs:15`](../../../../../src/commands/share/list.rs#L15)
 - [module `ikarita::snapshot`](../snapshot.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/commands/share.rs:28`](../../../../../src/commands/share.rs#L28)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::cli`](../cli.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/cli.rs:15`](../../../../../src/cli.rs#L15)
+- [module `ikarita::cli`](../cli.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/cli.rs:16`](../../../../../src/cli.rs#L16)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

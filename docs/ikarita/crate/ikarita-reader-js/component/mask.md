@@ -32,16 +32,19 @@ None.
 ## Used by
 
 - [module `ikarita-reader-js::child`](../child.md) · approximate · path in the code · [`crates/reader-js/src/child.rs:147`](../../../../../crates/reader-js/src/child.rs#L147)
+- [module `ikarita-reader-js::comments`](../comments.md) · approximate · `use` line · [`crates/reader-js/src/comments.rs:6`](../../../../../crates/reader-js/src/comments.rs#L6)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
   crate__ikarita_reader_js__child["module child"]:::outside
+  crate__ikarita_reader_js__comments["module comments"]:::outside
   crate__ikarita_reader_js__component__mask["module mask"]:::this
   crate__ikarita_reader_js__doc["module doc"]:::outside
   crate__ikarita_reader_js__parse["module parse"]:::outside
   crate__ikarita_reader_js__child -.-> crate__ikarita_reader_js__component__mask
+  crate__ikarita_reader_js__comments -.-> crate__ikarita_reader_js__component__mask
   crate__ikarita_reader_js__component__mask -.-> crate__ikarita_reader_js__doc
   crate__ikarita_reader_js__component__mask -.-> crate__ikarita_reader_js__parse
   classDef this stroke-width:3px

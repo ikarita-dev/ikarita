@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "folder pages"
-description: "No description in the code."
+description: "No description yet."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description in the code.
+No description yet.
 
 ## Entry points and pages
 
@@ -62,7 +62,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [Vue component `pages/-draft.vue`](pages/~2ddraft~2evue.md) · No description in the code. · uses 0, used by 0
+- [Vue component `pages/-draft.vue`](pages/~2ddraft~2evue.md) · No description yet. · uses 0, used by 0
 - [Vue component `pages/_.vue`](pages/_~2evue.md) · The page for each path that no other page has. · uses 0, used by 0
 - [Vue component `pages/index.vue`](pages/index~2evue.md) · The start page: the card of the person who is signed in. · uses 1, used by 0
-- [folder `pages/users`](pages/users.md) · No description in the code. · uses 0, used by 0
+- [folder `pages/users`](pages/users.md) · No description yet. · uses 0, used by 0

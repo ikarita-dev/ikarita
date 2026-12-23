@@ -2,7 +2,6 @@
 //! "Safety", the limits, an unknown stable name, the write by rename, and
 //! the steps of the port.
 
-use std::collections::HashMap;
 use std::io::{Read, Write};
 use std::net::{Ipv4Addr, TcpStream};
 use std::path::PathBuf;
@@ -10,7 +9,7 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use super::http::{Request, answer_bytes};
-use super::routes::{Call, Site, decoded};
+use super::routes::{Call, Site};
 use super::{bind, handle};
 use crate::sharing::client;
 
@@ -32,18 +31,25 @@ fn folder(name: &str) -> PathBuf {
     root
 }
 
-fn site(root: PathBuf) -> Site {
+/// The site of a map with no part and no repository.
+fn site(root: PathBuf) -> Site<'static> {
     Site {
         port: 4400,
         key: KEY.to_owned(),
-        page: std::sync::Mutex::new(
-            "<!doctype html>{\"descriptions\":{\"template\":null,\"custom\":null,\"proposed\":null},\"served\":true}".to_owned(),
-        ),
-        descriptions: std::sync::Mutex::new(crate::snapshot::Descriptions::default()),
+        page: std::sync::Mutex::new("<!doctype html>{\"served\":true}".to_owned()),
         policy: "default-src 'none'; connect-src 'self'".to_owned(),
-        view: ("// script".to_owned(), "/* style */".to_owned()),
-        root,
-        files: HashMap::from([("js-file:lib/a.ts".to_owned(), "lib/a.ts".to_owned())]),
+        view: ikarita_view::served::files("0.1.0"),
+        editor: super::describe::Editor::new(root, Vec::new()),
+        map: ikarita_model::Map {
+            format: ikarita_model::FORMAT,
+            parts: Vec::new(),
+            relations: Vec::new(),
+            not_looked_for: Vec::new(),
+            left_out: Vec::new(),
+            not_read: Vec::new(),
+        },
+        remake: Box::new(|_| None),
+        files: std::sync::Mutex::default(),
         forward: Box::new(|call| {
             Ok(client::Answer {
                 status: 201,
@@ -101,7 +107,7 @@ fn the_host_must_be_the_address_of_the_server() {
 #[test]
 fn each_call_but_the_page_needs_the_key() {
     let site = site(folder("key"));
-    let page = site.answer(&request("GET", "/?template", &[HOST], b""));
+    let page = site.answer(&request("GET", "/?x", &[HOST], b""));
     assert_eq!((page.status, page.kind), (200, "text/html; charset=utf-8"));
     assert_eq!(page.policy, "default-src 'none'; connect-src 'self'");
     for key in [None, Some("00"), Some(&KEY.replace('0', "1")[..])] {
@@ -110,37 +116,45 @@ fn each_call_but_the_page_needs_the_key() {
             headers.push(("x-ikarita-key", key));
         }
         for (method, path) in [
-            ("GET", "/top/js-file:lib%2Fa.ts"),
-            ("POST", "/template"),
+            ("POST", "/description"),
+            ("POST", "/commit"),
             ("POST", "/share"),
         ] {
             let answer = site.answer(&request(method, path, &headers, b"{}"));
             assert_eq!(answer.status, 403, "{method} {path} {key:?}");
         }
     }
-    // The template view needs no key, but the Host (D391).
-    let script = site.answer(&request("GET", "/template.js", &[HOST], b""));
-    assert_eq!(
-        (script.status, script.kind, script.body),
-        (200, "text/javascript; charset=utf-8", b"// script".to_vec())
-    );
-    let style = site.answer(&request("GET", "/template.css", &[HOST], b""));
-    assert_eq!((style.status, style.kind), (200, "text/css; charset=utf-8"));
+    // The files of the edit need no key, but the Host (D391, D526).
+    for (path, kind) in [
+        ("/edit.js", "text/javascript; charset=utf-8"),
+        ("/edit.css", "text/css; charset=utf-8"),
+    ] {
+        let file = site.answer(&request("GET", path, &[HOST], b""));
+        assert_eq!((file.status, file.kind), (200, kind));
+        assert!(!file.body.is_empty());
+        assert_eq!(
+            site.answer(&request("POST", path, &[HOST], b"")).status,
+            403
+        );
+    }
     let elsewhere = site.answer(&request(
         "GET",
-        "/template.js",
+        "/edit.js",
         &[("host", "evil.example:4400")],
         b"",
     ));
     assert_eq!(elsewhere.status, 421);
-    let answer = site.answer(&request("GET", "/other", &[HOST, WITH_KEY], b""));
-    assert_eq!((answer.status, answer.body.len()), (404, 0));
+    // The routes of the old choice are gone (D590).
+    for (method, path) in [("GET", "/other"), ("GET", "/top/x"), ("POST", "/template")] {
+        let answer = site.answer(&request(method, path, &[HOST, WITH_KEY], b""));
+        assert_eq!((answer.status, answer.body.len()), (404, 0), "{path}");
+    }
 }
 
 #[test]
 fn options_gives_405_with_no_header_of_cors() {
     let site = site(folder("options"));
-    let answer = site.answer(&request("OPTIONS", "/template", &[HOST], b""));
+    let answer = site.answer(&request("OPTIONS", "/description", &[HOST], b""));
     assert_eq!(answer.status, 405);
     let bytes = String::from_utf8(answer_bytes(&answer)).expect("text");
     assert!(!bytes.contains("Access-Control"), "{bytes}");
@@ -152,111 +166,26 @@ fn options_gives_405_with_no_header_of_cors() {
 #[test]
 fn a_post_from_another_origin_is_refused() {
     let site = site(folder("origin"));
-    let body = br#"{"template":"doc"}"#;
+    let post = |origin: &str| {
+        let headers = [
+            HOST,
+            WITH_KEY,
+            ("origin", origin),
+            ("ikarita-days", "30"),
+            ("ikarita-delete-hash", "ab"),
+        ];
+        site.answer(&request("POST", "/share", &headers, b"x"))
+            .status
+    };
     for origin in [
         "http://evil.example",
         "null",
         "http://127.0.0.1:4401",
         "http://localhost:4400",
     ] {
-        let answer = site.answer(&request(
-            "POST",
-            "/template",
-            &[HOST, WITH_KEY, ("origin", origin)],
-            body,
-        ));
-        assert_eq!(answer.status, 403, "{origin}");
+        assert_eq!(post(origin), 403, "{origin}");
     }
-    let ok = site.answer(&request(
-        "POST",
-        "/template",
-        &[HOST, WITH_KEY, ("origin", "http://127.0.0.1:4400")],
-        body,
-    ));
-    assert_eq!(ok.status, 200);
-}
-
-#[test]
-fn the_top_of_a_file_comes_only_for_a_part_of_the_snapshot() {
-    let root = folder("top");
-    let site = site(root.clone());
-    let answer = site.answer(&request(
-        "GET",
-        "/top/js-file:lib%2Fa.ts",
-        &[HOST, WITH_KEY],
-        b"",
-    ));
-    assert_eq!(answer.status, 200);
-    let value: serde_json::Value = serde_json::from_slice(&answer.body).expect("JSON");
-    assert_eq!(value["path"], "lib/a.ts");
-    assert_eq!(value["import"], 2);
-    assert_eq!(value["lines"][0], "\"use client\";");
-    assert_eq!(
-        value["lines"][2].as_str().expect("line").chars().count(),
-        200
-    );
-    for name in [
-        "js-file:lib%2Fb.ts",
-        "..%2F..%2Fetc%2Fpasswd",
-        "js-file:lib%2Fa.ts%00",
-        "%ZZ",
-    ] {
-        let answer = site.answer(&request(
-            "GET",
-            &format!("/top/{name}"),
-            &[HOST, WITH_KEY],
-            b"",
-        ));
-        assert_eq!(answer.status, 404, "{name}");
-    }
-    // A file that is not text gives an empty list.
-    std::fs::write(root.join("lib/a.ts"), b"\x00\x01").expect("write");
-    let answer = site.answer(&request(
-        "GET",
-        "/top/js-file:lib%2Fa.ts",
-        &[HOST, WITH_KEY],
-        b"",
-    ));
-    let value: serde_json::Value = serde_json::from_slice(&answer.body).expect("JSON");
-    assert_eq!(value["lines"], serde_json::json!([]));
-    assert_eq!(decoded("a%3Ab%2Fc"), Some("a:b/c".to_owned()));
-}
-
-#[test]
-fn the_template_is_written_by_rename_with_the_rules_of_the_command() {
-    let root = folder("template");
-    let site = site(root.clone());
-    let post = |body: &[u8]| site.answer(&request("POST", "/template", &[HOST, WITH_KEY], body));
-    let answer = post(br#"{"template":"plain"}"#);
-    assert_eq!(
-        answer.status,
-        200,
-        "{:?}",
-        String::from_utf8_lossy(&answer.body)
-    );
-    assert_eq!(
-        std::fs::read_to_string(root.join("ikarita.toml")).expect("file"),
-        "# Settings of ikarita for this repository.\n[descriptions]\ntemplate = \"plain\"\n"
-    );
-    let answer = post(br#"{"template":"custom","custom":"// no place"}"#);
-    assert_eq!(answer.status, 400);
-    let value: serde_json::Value = serde_json::from_slice(&answer.body).expect("JSON");
-    assert_eq!(value["error"]["code"], "settings-bad");
-    assert_eq!(post(br#"{"template":"jsdoc"}"#).status, 400);
-    assert_eq!(post(b"not json").status, 400);
-    let answer = post(br#"{"template":"custom","custom":"// Team: web <x>\n// {description}"}"#);
-    assert_eq!(answer.status, 200);
-    // The page holds the saved template now, each `<` as in a data block.
-    let page = site.answer(&request("GET", "/", &[HOST], b""));
-    let text = String::from_utf8(page.body).expect("text");
-    assert!(text.contains(r#""descriptions":{"template":"custom","custom":"// Team: web \u003cx>\n// {description}","proposed":null},"served":true"#), "{text}");
-    let names: Vec<String> = std::fs::read_dir(&root)
-        .expect("list")
-        .flatten()
-        .map(|entry| entry.file_name().to_string_lossy().into_owned())
-        .filter(|name| name.ends_with(".tmp"))
-        .collect();
-    assert!(names.is_empty(), "{names:?}");
+    assert_eq!(post("http://127.0.0.1:4400"), 201);
 }
 
 #[test]
@@ -320,14 +249,4 @@ fn a_slow_request_is_closed_and_a_real_one_is_answered() {
     assert!(rest.is_empty());
     assert!(start.elapsed() < Duration::from_secs(15));
     thread.join().expect("the server");
-}
-
-/// The lines that tell the person to stop with Ctrl+C come only when the
-/// state is serving: a signal right after them stops the tool with exit
-/// code 0 (23b), not `128 + n`.
-#[test]
-fn the_state_is_serving_before_the_lines() {
-    let mut seen = None;
-    super::start(|| seen = Some(super::serving()));
-    assert_eq!(seen, Some(true));
 }

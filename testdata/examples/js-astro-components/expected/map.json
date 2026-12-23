@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "js-app:.",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "The blog on Astro.",
+        "descriptionFile": null,
         "docComment": null,
         "manifestDescription": {
           "text": "The blog on Astro.",
@@ -51,6 +52,7 @@
       "outputs": [],
       "description": {
         "summary": "The layout of each page.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The layout of each page.",
           "place": {
@@ -174,6 +176,7 @@
       "outputs": [],
       "description": {
         "summary": "The home page: the hero and the latest posts.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The home page: the hero and the latest posts.",
           "place": {
@@ -217,6 +220,7 @@
       "outputs": [],
       "description": {
         "summary": "The menu of the small screens: it opens and closes the list of links.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The menu of the small screens: it opens and closes the list of links.",
           "place": {

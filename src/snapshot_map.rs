@@ -6,12 +6,22 @@
 //! only the entries of a place, and the README of the map shows all.
 //! `now` and the removed parts of the change data have this form.
 
+use std::borrow::Cow;
+
 use serde::Serialize;
 
 use ikarita_model::{
-    Description, EntryPoint, Fact, Form, Interface, LeftOut, Map, NotLookedFor, NotRead, Output,
-    Page, Part, Place, Relation, Role, StableName, Text,
+    Description, EntryPoint, EntryText, Fact, Form, Interface, LeftOut, Map, NotLookedFor, NotRead,
+    Output, Page, Part, Place, Relation, Role, StableName, Text,
 };
+
+/// Whether the data has the name of a person who wrote a description
+/// (29a, D596): only on the computer of the map.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum People {
+    Shown,
+    Hidden,
+}
 
 /// `Map` without the keys that the page never reads.
 #[derive(Serialize)]
@@ -28,10 +38,14 @@ pub struct MapData<'a> {
 impl<'a> MapData<'a> {
     /// The form of the map data in a snapshot.
     #[must_use]
-    pub fn of(map: &'a Map) -> Self {
+    pub fn of(map: &'a Map, people: People) -> Self {
         MapData {
             format: map.format,
-            parts: map.parts.iter().map(PartData::of).collect(),
+            parts: map
+                .parts
+                .iter()
+                .map(|part| PartData::of(part, people))
+                .collect(),
             relations: &map.relations,
             not_looked_for: map
                 .not_looked_for
@@ -66,7 +80,7 @@ pub struct PartData<'a> {
 impl<'a> PartData<'a> {
     /// The form of a part in a snapshot.
     #[must_use]
-    pub fn of(part: &'a Part) -> Self {
+    pub fn of(part: &'a Part, people: People) -> Self {
         PartData {
             name: &part.name,
             role: part.role,
@@ -75,7 +89,10 @@ impl<'a> PartData<'a> {
             label: &part.label,
             parent: part.parent.as_ref(),
             outputs: &part.outputs,
-            description: part.description.as_ref().map(DescriptionData::of),
+            description: part
+                .description
+                .as_ref()
+                .map(|description| DescriptionData::of(description, people)),
             facts: &part.facts,
             tags: &part.tags,
             entry_points: part.entry_points.iter().map(EntryData::of).collect(),
@@ -85,18 +102,32 @@ impl<'a> PartData<'a> {
     }
 }
 
+/// The description of a part as the page gets it.
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
-struct DescriptionData<'a> {
+pub struct DescriptionData<'a> {
     summary: &'a str,
+    /// Only for a part with an entry, so that the data of a map with no
+    /// description file does not grow (D548).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    description_file: Option<Cow<'a, EntryText>>,
     doc_comment: Option<TextData<'a>>,
     manifest_description: Option<ManifestData<'a>>,
 }
 
 impl<'a> DescriptionData<'a> {
-    fn of(description: &'a Description) -> Self {
+    /// The form of a description in a snapshot.
+    #[must_use]
+    pub fn of(description: &'a Description, people: People) -> Self {
         DescriptionData {
             summary: &description.summary,
+            description_file: description.description_file.as_ref().map(|entry| {
+                let mut entry = Cow::Borrowed(entry);
+                if people == People::Hidden {
+                    entry.to_mut().hide_person();
+                }
+                entry
+            }),
             doc_comment: description.doc_comment.as_ref().map(TextData::of),
             manifest_description: description
                 .manifest_description

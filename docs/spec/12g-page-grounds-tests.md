@@ -47,7 +47,7 @@ other colour value is in the style or in the script. `color-mix` is
 | `--success` | `#9ece6a` | `#4e6832` | (source of `--new`) |
 | `--amber` | `#e0af68` | `#7e590d` | (source of `--changed`) |
 | `--teal` | `#7dcfff` | `#016675` | (source of `--usedby`); the links to the code |
-| `--earth` | `#ff9e64` | `#934a16` | "no description in the code", "description not updated" |
+| `--earth` | `#ff9e64` | `#934a16` | "no description yet", "description not updated" |
 | `--section-2` | `#bb9af7` | `#7a3fbf` | (source of `--affected`) |
 | `--section-4` | `#ff77c6` | `#b02a6b` | (source of `--uses`) |
 | `--dot` | `rgba(192, 202, 245, 0.16)` | `rgba(31, 47, 102, 0.20)` | the dots of the stage (D499) |

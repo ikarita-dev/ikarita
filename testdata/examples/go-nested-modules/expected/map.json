@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "go-module:.",
@@ -12,6 +12,7 @@
       "outputs": [],
       "description": {
         "summary": "Package garden plans the beds of a garden.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package garden plans the beds of a garden.",
           "place": {
@@ -46,6 +47,7 @@
       "outputs": [],
       "description": {
         "summary": "Command planner prints the plan of the garden.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Command planner prints the plan of the garden.",
           "place": {
@@ -82,6 +84,7 @@
       ],
       "description": {
         "summary": "Package garden plans the beds of a garden.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package garden plans the beds of a garden.",
           "place": {
@@ -119,6 +122,7 @@
       ],
       "description": {
         "summary": "Package soil knows the depth of the soil.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package soil knows the depth of the soil.",
           "place": {
@@ -155,6 +159,7 @@
       ],
       "description": {
         "summary": "Command planner prints the plan of the garden.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Command planner prints the plan of the garden.",
           "place": {
@@ -192,6 +197,7 @@
       ],
       "description": {
         "summary": "Package layout draws the beds in rows.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package layout draws the beds in rows.",
           "place": {

@@ -17,7 +17,7 @@ x-ikarita-format: "1"
 
 `app › src ›`
 
-- [TypeScript file `app/src/repo.ts`](../js-app/app/src/repo~2ets.md): No description in the code. Address `api.github.com`.
+- [TypeScript file `app/src/repo.ts`](../js-app/app/src/repo~2ets.md): No description yet. Address `api.github.com`.
 
 ## What it does
 

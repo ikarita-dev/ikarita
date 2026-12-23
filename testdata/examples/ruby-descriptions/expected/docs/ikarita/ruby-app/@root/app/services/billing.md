@@ -47,4 +47,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [Ruby file `app/services/billing/invoice.rb`](billing/invoice~2erb.md) · No description in the code. · uses 0, used by 0
+- [Ruby file `app/services/billing/invoice.rb`](billing/invoice~2erb.md) · No description yet. · uses 0, used by 0

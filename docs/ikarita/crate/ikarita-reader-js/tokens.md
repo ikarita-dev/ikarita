@@ -30,15 +30,18 @@ None.
 ## Used by
 
 - [module `ikarita-reader-js::child`](child.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/child.rs:17`](../../../../crates/reader-js/src/child.rs#L17)
+- [module `ikarita-reader-js::comments`](comments.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/comments.rs:8`](../../../../crates/reader-js/src/comments.rs#L8)
 
-Indirect: 11 more parts, through the parts above.
+Indirect: 10 more parts, through the parts above.
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
   crate__ikarita_reader_js__child["module child"]
+  crate__ikarita_reader_js__comments["module comments"]
   crate__ikarita_reader_js__tokens["module tokens"]:::this
   crate__ikarita_reader_js__child -.-> crate__ikarita_reader_js__tokens
+  crate__ikarita_reader_js__comments -.-> crate__ikarita_reader_js__tokens
   classDef this stroke-width:3px
 ```

@@ -4,7 +4,7 @@ title: "ikarita spec 28b — content folders and static folders: the needs, the 
 description: "What the model, the core and the page need for the content folders (data parts on level 1) and the static folders (parts inside their App) of 28a, and for the fact `shown at`; the example repositories and the tests that the worker adds; the size of the page; the order of work; the places of the decisions. The owner accepted the design on 2026-12-23; release A (JavaScript and Ruby) is built."
 tags: [ikarita, spec, content, static, map-every-piece]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T19:15:49+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:53:30+09:00" }
 ---
 
 This file is the second of two files on the pieces of an app that are
@@ -52,10 +52,10 @@ places use it:
 
 | # | Need | File |
 | --- | --- | --- |
-| 13 | The box shows the facts, not the description, and no "no description in the code" | `box.js` (`levelText`) |
+| 13 | The box shows the facts, not the description, and no "no description yet" | `box.js` (`levelText`) |
 | 14 | The card shows the section "Facts", not "What it does" | `card.js` (`aboutSection`) |
 | 15 | The legend does not count it among the parts with no description, in N and in M | `legend.js` (`noDescriptionEntry`) |
-| 16 | The template view does not offer a template for it | `template/template.js` |
+| 16 | The template view does not offer a template for it (removed with that view in `0.1.0-alpha.19`, D590) | `template/template.js` |
 | 17 | "Not known from the code" of the role `data` ("Where the data is kept in production") is wrong for a content folder: a part with the fact `files` shows none of these lines | `card.js` (`cardSections`) |
 | 18 | The words of the facts `served-at` ("served at") and `shown-at` ("shown at (approximate)") | `words.js` |
 | 19 | The box shows at most 2 groups of `files`, then the rest as `N other` (it adds the numbers of the other groups); the card shows the whole value | `box.js` (`boxFacts`) |
@@ -125,7 +125,7 @@ browser tests see both kinds in `content-next` and `content-cases`.
   of "What the map did not look for".
 - **Browser:** the first picture of `content-next` shows the content
   folder in the last rows; the App opens and shows the static folder with
-  its facts and no "no description in the code"; the card of each kind
+  its facts and no "no description yet"; the card of each kind
   shows "Facts" and no "Not known from the code"; the legend count does
   not change; the impact view of the content folder marks
   `lib/content.ts`. One picture for the owner, ink only.

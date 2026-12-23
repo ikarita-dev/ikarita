@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the skill"
 description: "Specifies the skill of ikarita: what it is, its complete text and header, where the command ikarita skill installs it, how the first ikarita map installs it and a later map updates it, and how a new version of the tool updates it."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T16:20:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:53:30+09:00" }
 ---
 
 This file specifies the skill, the text that tells an agent how to use
@@ -19,7 +19,7 @@ options, the exit codes and the rules of output are in `10c` and `10a`.
   the tool (D55).
 - The skill does two jobs (D58). It tells an agent to read the map before
   it changes code. It tells an agent to write a doc comment where the map
-  says "no description in the code".
+  says "no description yet".
 - **Descriptions are part of the work** (D344). A step of "Before you
   change code" tells an agent to write the description of each part that
   it changes and that has none, in the same change. The skill says that
@@ -98,7 +98,7 @@ The complete text, after the replacement, with the version `0.1.0`:
 ````markdown
 ---
 name: ikarita
-description: Read and keep the ikarita map of a repository. Use in a repository that has docs/ikarita/ before you change code, to see what the change can break and to write the missing descriptions; when the map says "No description in the code."; when git reports a merge conflict in docs/ikarita/; when the CI check of the map or of the descriptions fails; when ikarita says that the map does not update at each commit; when the person asks to see or to share the map of a repository.
+description: Read and keep the ikarita map of a repository. Use in a repository that has docs/ikarita/ before you change code, to see what the change can break and to write the missing descriptions; when the map says "No description yet."; when git reports a merge conflict in docs/ikarita/; when the CI check of the map or of the descriptions fails; when ikarita says that the map does not update at each commit; when the person asks to see or to share the map of a repository.
 license: MIT OR Apache-2.0
 metadata:
   ikarita-version: "0.1.0"
@@ -135,55 +135,43 @@ needed):
 4. Read "What the map did not look for": two parts with no line can still be
    related (a call over the network). `approximate`: a parse, no type-check;
    `exact`: a Cargo dependency, an import, a `require` or a binding name.
-5. A part that you change says "No description in the code.": see below.
+5. A part that you change says "No description yet.": see below.
 6. For the data as JSON, run `ikarita map --json --dry-run`.
    The key `data` inside `map` holds the parts and the relations.
 
 ## Write a missing description
 
-First read `ikarita.toml` at the root. With no `template` in it, add no
-description comments that nobody asked for; when the person asks about them,
-tell them to run `ikarita template`. Never choose the template. With a
-template, write the description of each part that you change and that has none
-("Descriptions" in the README), in the same change, at the "Code" of its page.
-Its first sentence must stand alone (the map box shows only it) and say what
-the part does for the app; for an outside service, what the user gets ("The
-receipt, sent with Resend"). Read the code first. The rule of each language:
+The description of a part goes into its description file in
+`docs/ikarita/descriptions/`, never into a comment of a code file. Describe
+each part that you change and that has none ("Descriptions" in the README) or
+an untrue one, in the same change. Read the code first. Then run, with your
+tool and model:
+`ikarita describe <path> '<what it does>' --by <tool>/<model>`
 
-- Rust: `//!` lines at the top (a crate: `src/lib.rs`, `src/main.rs` or
-  `description` in `Cargo.toml`); in `mod name { … }`, first in its braces.
-- Go package: a comment directly above `package name`, with no empty line
-  between, that starts with `// Package name`, in one file, best `doc.go`.
-- Go module: the comment of the Go package in the folder of `go.mod`. With no
-  `.go` file there, add `doc.go` with only the comment and `package <name>`
-  (the last element of the module path, no version such as `v2`, in lower
-  case, only letters and digits), then run `go build .` there. With `.go`
-  files but no package, add nothing; tell the person.
-- TypeScript or JavaScript file: the template at the top (after a `#!` line or
-  `"use client"`), with an empty line after it: `doc` is `/** @file … */`,
-  `plain` is `//` lines, `custom` is the key `custom` with the description at
-  `{description}`. A folder of an App: its `index` file. An App: the
-  `description` in its `package.json`.
-- Vue, Svelte or Astro: the same comment, at the top of the first `<script>`
-  (Astro: the `---` lines at the top; add them if missing). A `.vue` or
-  `.svelte` file with no script: `<!-- … -->` on line 1; add no script for it.
-- Ruby: `#` lines directly above the class or module of the file, with no
-  empty line; a Rails app: above `module <App>`; a gem: its gemspec `summary`.
+- The first sentence must stand alone (the map box shows only it) and say what
+  the part does for the app; for an outside service, what the user gets ("The
+  receipt, sent with Resend").
+- `<path>` is the "Code" of its page, or its stable name. `-` as the text
+  reads standard input.
+- When the text is still true for the new code, run it again with that text.
+- A doc comment that a part has is also its description. Leave it, and write
+  no new one. When it is not true, use `describe`: that text comes first.
+- Folders that only group parts and languages that `ikarita` does not read
+  yet get none.
 
-Folders that only group parts (such as `crates/`) and languages that
-`ikarita` does not read yet get no description. With a template, a commit
-prints `ikarita: no description:` for each part that it changes with none,
-and `ikarita check` in CI fails on it: write each description that it names,
-then commit. Do not make the rule a warning unless the person asks.
+A commit names each changed part with no description. `ikarita check` in CI
+fails on them only with `required = true` in `ikarita.toml`. Never change
+that setting by yourself.
 
 ## The map folder
 
 - `ikarita` owns `docs/ikarita/` and the block from `<!-- ikarita:start`
   to `<!-- ikarita:end -->` in `AGENTS.md`. Never edit them by hand, and
-  never add a file in `docs/ikarita/`.
+  never add a file in `docs/ikarita/`; `describe` writes `descriptions/`.
 - A commit updates the map: run no `ikarita map` before a commit.
 - After a merge conflict in `docs/ikarita/`: resolve the conflicts in the
-  code, run `ikarita map` (it resolves `docs/ikarita/`), then `git commit`.
+  code and in `descriptions/` (keep the text that is true now), run
+  `ikarita map` (it resolves the rest), then `git commit`.
 - To undo a merge or a pick that the hook replaced, reset to `ORIG_HEAD`
   (after a merge) or `HEAD@{2}`, never to `HEAD@{1}`: the replaced commit.
 - When CI says that the map is not current, or after a rebase, run
@@ -199,7 +187,7 @@ then commit. Do not make the rule a warning unless the person asks.
     `git reset -q -- docs/ikarita`, with
     `.github/workflows/ikarita.yml` too when the line names it.
   - `ikarita: docs/ikarita/`: move the file that it names out of there.
-  - `ikarita: no description:`: write the description of that part.
+  - `ikarita: no description:`: describe that part, with your own command.
   - `ikarita: wrote the block of ikarita in`: commit that file.
 - A line `ikarita: the map does not update at each commit` says that a git
   hook does not run ikarita. Tell the person. Run `ikarita hooks` only when
@@ -210,16 +198,12 @@ then commit. Do not make the rule a warning unless the person asks.
   Replace an older ikarita item only. Commit it for a person to review.
 - Run `ikarita map` in a repository with no `docs/ikarita/` only when the
   person asks: it sets up the map, the hooks, a CI job and this skill.
-- `ikarita template` opens a browser, for a person.
 ````
 
-The text has 115 lines, the header included (at most 115: the skill stays
+The text has 102 lines, the header included (at most 115: the skill stays
 short; the limit was 100 before the section "Show the map to the person",
-D537). To keep the limit with the step of D344, some sentences of
-0.1.0-alpha.8 are shorter; no rule was removed. To keep it with the rule
-of the component files (D382), four sentences of "Before you change code"
-and "Write a missing description" are shorter in 0.1.0-alpha.12; no rule
-was removed.
+D537). From `0.1.0-alpha.19`, "Write a missing description" has one way,
+`ikarita describe`, so it needs no rule for each language (D590, D591).
 
 # The header
 

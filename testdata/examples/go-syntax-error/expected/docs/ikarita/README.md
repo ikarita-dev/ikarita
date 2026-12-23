@@ -35,9 +35,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-3 of 7 parts have no description in the code.
+3 of 7 parts have no description.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [Go package `inclause`](go-module/@root/inclause.md) · [`inclause/clause.go`](../../inclause/clause.go)
 - [Go package `inimports`](go-module/@root/inimports.md) · [`inimports/in.go`](../../inimports/in.go)

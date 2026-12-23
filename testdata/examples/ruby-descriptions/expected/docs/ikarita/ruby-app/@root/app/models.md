@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "Rails models app/models"
-description: "No description in the code."
+description: "No description yet."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description in the code.
+No description yet.
 
 ## Entry points and pages
 
@@ -42,13 +42,13 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [Ruby file `app/models/divider.rb`](models/divider~2erb.md) · No description in the code. · uses 0, used by 0
-- [Ruby file `app/models/gap.rb`](models/gap~2erb.md) · No description in the code. · uses 0, used by 0
+- [Ruby file `app/models/divider.rb`](models/divider~2erb.md) · No description yet. · uses 0, used by 0
+- [Ruby file `app/models/gap.rb`](models/gap~2erb.md) · No description yet. · uses 0, used by 0
 - [Ruby file `app/models/magic.rb`](models/magic~2erb.md) · A magic comment comes first; this is the description. · uses 0, used by 0
-- [Ruby file `app/models/nodoc.rb`](models/nodoc~2erb.md) · No description in the code. · uses 0, used by 0
-- [Ruby file `app/models/rubocop.rb`](models/rubocop~2erb.md) · No description in the code. · uses 0, used by 0
+- [Ruby file `app/models/nodoc.rb`](models/nodoc~2erb.md) · No description yet. · uses 0, used by 0
+- [Ruby file `app/models/rubocop.rb`](models/rubocop~2erb.md) · No description yet. · uses 0, used by 0
 - [Ruby file `app/models/yard.rb`](models/yard~2erb.md) · Counts the words. · uses 0, used by 0
 
 ### Row 2
 
-- [folder `app/models/admin`](models/admin.md) · No description in the code. · uses 0, used by 0
+- [folder `app/models/admin`](models/admin.md) · No description yet. · uses 0, used by 0

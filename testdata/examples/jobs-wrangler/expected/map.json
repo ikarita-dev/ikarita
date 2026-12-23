@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "crate:nightly",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "The Worker that cleans the old orders each night.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The Worker that cleans the old orders each night.",
           "place": {
@@ -126,6 +127,7 @@
       ],
       "description": {
         "summary": "The Worker that takes the orders and sends them to the queue.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The Worker of the orders: it takes each order and handles the queue.",
           "place": {
@@ -191,6 +193,7 @@
       "outputs": [],
       "description": {
         "summary": "The Worker of the orders: it takes each order and handles the queue.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The Worker of the orders: it takes each order and handles the queue.",
           "place": {
@@ -244,6 +247,7 @@
       "outputs": [],
       "description": {
         "summary": "The Worker of the orders: it takes each order and handles the queue.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The Worker of the orders: it takes each order and handles the queue.",
           "place": {

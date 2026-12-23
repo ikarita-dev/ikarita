@@ -31,14 +31,16 @@ None.
 ## Uses
 
 - [module `ikarita-model::address`](address.md) · approximate · `use` line · [`crates/model/src/boundary.rs:15`](../../../../crates/model/src/boundary.rs#L15)
-- [module `ikarita-model::folder_part`](folder_part.md) · approximate · `use` line · [`crates/model/src/boundary.rs:17`](../../../../crates/model/src/boundary.rs#L17)
-- [module `ikarita-model::kind`](kind.md) · approximate · `use` line, path in the code · [`crates/model/src/boundary.rs:18`](../../../../crates/model/src/boundary.rs#L18)
-- [module `ikarita-model::map`](map.md) · approximate · `use` line · [`crates/model/src/boundary.rs:19`](../../../../crates/model/src/boundary.rs#L19)
-- [module `ikarita-model::package`](package.md) · approximate · `use` line · [`crates/model/src/boundary.rs:20`](../../../../crates/model/src/boundary.rs#L20)
-- [module `ikarita-model::parse`](parse.md) · approximate · `use` line · [`crates/model/src/boundary.rs:21`](../../../../crates/model/src/boundary.rs#L21)
-- [module `ikarita-model::runner`](runner.md) · approximate · `use` line, path in the code · [`crates/model/src/boundary.rs:22`](../../../../crates/model/src/boundary.rs#L22)
-- [module `ikarita-model::stable_name`](stable_name.md) · approximate · `use` line · [`crates/model/src/boundary.rs:23`](../../../../crates/model/src/boundary.rs#L23)
-- [module `ikarita-model::values`](values.md) · approximate · `use` line · [`crates/model/src/boundary.rs:24`](../../../../crates/model/src/boundary.rs#L24)
+- [module `ikarita-model::comments`](comments.md) · approximate · `use` line · [`crates/model/src/boundary.rs:17`](../../../../crates/model/src/boundary.rs#L17)
+- [module `ikarita-model::description`](description.md) · approximate · `use` line · [`crates/model/src/boundary.rs:18`](../../../../crates/model/src/boundary.rs#L18)
+- [module `ikarita-model::folder_part`](folder_part.md) · approximate · `use` line · [`crates/model/src/boundary.rs:19`](../../../../crates/model/src/boundary.rs#L19)
+- [module `ikarita-model::kind`](kind.md) · approximate · `use` line, path in the code · [`crates/model/src/boundary.rs:20`](../../../../crates/model/src/boundary.rs#L20)
+- [module `ikarita-model::map`](map.md) · approximate · `use` line · [`crates/model/src/boundary.rs:21`](../../../../crates/model/src/boundary.rs#L21)
+- [module `ikarita-model::package`](package.md) · approximate · `use` line · [`crates/model/src/boundary.rs:22`](../../../../crates/model/src/boundary.rs#L22)
+- [module `ikarita-model::parse`](parse.md) · approximate · `use` line · [`crates/model/src/boundary.rs:23`](../../../../crates/model/src/boundary.rs#L23)
+- [module `ikarita-model::runner`](runner.md) · approximate · `use` line, path in the code · [`crates/model/src/boundary.rs:24`](../../../../crates/model/src/boundary.rs#L24)
+- [module `ikarita-model::stable_name`](stable_name.md) · approximate · `use` line · [`crates/model/src/boundary.rs:25`](../../../../crates/model/src/boundary.rs#L25)
+- [module `ikarita-model::values`](values.md) · approximate · `use` line · [`crates/model/src/boundary.rs:26`](../../../../crates/model/src/boundary.rs#L26)
 
 Indirect: 1 more part, through the parts above.
 

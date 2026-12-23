@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "crate:garden",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "Plans the beds of a small garden.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Plans the beds of a small garden.",
           "place": {
@@ -49,6 +50,7 @@
       "outputs": [],
       "description": {
         "summary": "The beds and what grows in them.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The beds and what grows in them.",
           "place": {
@@ -83,6 +85,7 @@
       "outputs": [],
       "description": {
         "summary": "The seeds that the garden keeps.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The seeds that the garden keeps.",
           "place": {
@@ -117,6 +120,7 @@
       "outputs": [],
       "description": {
         "summary": "When each bed gets water.",
+        "descriptionFile": null,
         "docComment": {
           "text": "When each bed gets water.",
           "place": {

@@ -70,9 +70,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-5 of 30 parts have no description in the code.
+5 of 30 parts have no description.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [crate `shop-notify`](crate/shop-notify.md) · [`crates/shop-notify/src/lib.rs`](../../crates/shop-notify/src/lib.rs)
 - [Go package `tools/sync/internal/shopapi`](go-module/tools-sync/internal-shopapi.md) · [`tools/sync/internal/shopapi/client.go`](../../tools/sync/internal/shopapi/client.go)
@@ -121,7 +121,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 2
 
 - [crate `shop-core`](crate/shop-core.md) · library · The rules of the shop: what an order is, how a price is calculated, and when a product is in stock. · uses 0, used by 5
-- [crate `shop-notify`](crate/shop-notify.md) · library · No description in the code. · uses 1, used by 1
+- [crate `shop-notify`](crate/shop-notify.md) · library · No description yet. · uses 1, used by 1
 - [crate `shop-store`](crate/shop-store.md) · library · Reads and writes orders, products and files. · uses 3, used by 3
 
 ### Row 3
@@ -250,7 +250,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `shop-api::auth`](shop-api/auth.md) · Checks the token of a caller and says if the caller is a customer, a staff member or an agent. · uses 2, used by 2
 - [module `shop-api::error`](shop-api/error.md) · The one error type of the API, and how each error becomes an HTTP answer. · uses 0, used by 3
-- [module `shop-api::state`](shop-api/state.md) · No description in the code. · uses 1, used by 3
+- [module `shop-api::state`](shop-api/state.md) · No description yet. · uses 1, used by 3
 ~~~
 
 Notes: the line `routes` → `r2:shop-files` is solid, because the binding

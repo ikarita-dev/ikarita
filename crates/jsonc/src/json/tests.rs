@@ -176,3 +176,12 @@ fn many_keys_and_many_equal_keys_are_parsed() {
     let top = parse(&format!("{{{}, {equal}}}", keys.join(","))).expect("valid");
     assert_eq!(top.members().map(<[_]>::len), Some(100_001));
 }
+
+#[test]
+fn the_comments_are_outside_the_strings() {
+    let text = "// a\n{ \"b\": \"// no \\\" /* no */\", /* c */ \"d\": 1 } // e";
+    let found = super::comments(text).expect("a parse");
+    let found: Vec<&str> = found.into_iter().map(|range| &text[range]).collect();
+    assert_eq!(found, ["// a", "/* c */", "// e"]);
+    assert_eq!(super::comments("{ // a"), None);
+}

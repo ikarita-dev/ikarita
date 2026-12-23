@@ -17,8 +17,8 @@ mod apps;
 mod browser;
 mod calls;
 mod child;
+mod comments;
 mod component;
-mod custom;
 mod doc;
 mod entries;
 mod entry;
@@ -59,8 +59,6 @@ mod workers;
 #[cfg(test)]
 mod support;
 
-pub use component::{Top, top_of};
-pub use custom::{Custom, PLACE};
 pub use entries::not_looked_for_texts;
 pub use kinds::{JS_APP, JS_FOLDER};
 
@@ -79,20 +77,8 @@ use crate::stack::STACK;
 use crate::tsconfig::Configs;
 
 /// The TypeScript and JavaScript reader (19a). Its identifier is `js`.
-/// With a custom description template (D353), it removes the fixed text
-/// of the template from each file comment that matches it.
-#[derive(Clone, Debug, Default)]
-pub struct JsReader {
-    custom: Option<Custom>,
-}
-
-impl JsReader {
-    /// The reader with the custom template of `<name>.toml`, if any.
-    #[must_use]
-    pub fn with_custom(custom: Option<Custom>) -> Self {
-        JsReader { custom }
-    }
-}
+#[derive(Clone, Copy, Debug, Default)]
+pub struct JsReader;
 
 impl Reader for JsReader {
     fn id(&self) -> ReaderId {
@@ -118,6 +104,15 @@ impl Reader for JsReader {
         Some(Box::new(child::child_server()))
     }
 
+    fn finds_comments(&self, path: &str) -> bool {
+        paths::is_code(path) || paths::is_component(path)
+    }
+
+    fn comments(&self, path: &str, text: &str) -> Option<ikarita_model::Comments> {
+        self.finds_comments(path)
+            .then(|| comments::comments(path, text))?
+    }
+
     fn read(&self, tree: &Tree, run: &dyn CommandRunner) -> Result<Facts, ReaderError> {
         let root = tree.root.clone();
         let channel = run.parse_channel(ReaderId::Js);
@@ -131,10 +126,7 @@ impl Reader for JsReader {
             let repo = Repo::new(&tree.files, &bytes)?;
             let mut configs = Configs::new(&repo, &bytes);
             let mut files = JsFiles::new(root.clone(), channel);
-            let mut found = run::run(&repo, &mut configs, &mut files)?;
-            if let Some(custom) = &self.custom {
-                custom::apply(custom, &mut found.reads);
-            }
+            let found = run::run(&repo, &mut configs, &mut files)?;
             facts::facts(&repo, &found, &configs.unreadable)
         })?
     }

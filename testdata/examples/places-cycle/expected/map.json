@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "crate:loops",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "Turns a list of steps into a round trip.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Turns a list of steps into a round trip.",
           "place": {
@@ -49,6 +50,7 @@
       "outputs": [],
       "description": {
         "summary": "The first half of the round trip.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The first half of the round trip.",
           "place": {
@@ -83,6 +85,7 @@
       "outputs": [],
       "description": {
         "summary": "The second half of the round trip.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The second half of the round trip.",
           "place": {

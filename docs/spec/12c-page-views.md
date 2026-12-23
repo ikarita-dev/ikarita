@@ -285,7 +285,7 @@ the legend never relies on a colour only (D99).
 | impact | a box, uses, indirect | `▼ uses, indirect: through other parts` |
 | each, only when the map has an outside service | the sign of the role ([The map of a level](/spec/12b-page-map.md)) | `An outside service: a service of another owner that the code calls.` |
 | each, only when the map has a job | the sign of the role | `A job: code that runs on a time or on a message, not on a request.` |
-| each, last, only when n is not 0 | the words `no description in the code` | `The part has no doc comment. This map has <n> of <m> parts with no description.` (m = 1: `1 part`) |
+| each, last, only when n is not 0 | the words `no description yet` | `The part has no description. This map has <n> of <m> parts with no description.` (m = 1: `1 part`) |
 
 In the last entry, n is the number of code parts of the whole map with no
 description, and m the number of code parts
@@ -300,7 +300,7 @@ approximate; `--new` or `--removed` at strength 1 with the sign in a
 line). The frame is 26 × 18 px with a 1 px border `--line-bright` and a
 small box of 11 × 6 px at 2, 2 with a 1 px border `--box-line`. The word
 `description not updated` has the look of the word on a box; the words
-`no description in the code` are italic 11px in `--earth`, as on a box.
+`no description yet` are italic 11px in `--earth`, as on a box.
 A word entry puts its sample over its words. Words between backticks are
 in the code style.
 

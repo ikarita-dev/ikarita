@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "crate:files-worker",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "The Worker that keeps the files.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The Worker that keeps the files.",
           "place": {
@@ -134,6 +135,7 @@
       "outputs": [],
       "description": {
         "summary": "Names of bindings that the map cannot know.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Names of bindings that the map cannot know.",
           "place": {
@@ -168,6 +170,7 @@
       "outputs": [],
       "description": {
         "summary": "Keeps the answers for a short time.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Keeps the answers for a short time.",
           "place": {
@@ -202,6 +205,7 @@
       "outputs": [],
       "description": {
         "summary": "The names of the bindings.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The names of the bindings.",
           "place": {
@@ -236,6 +240,7 @@
       "outputs": [],
       "description": {
         "summary": "Reads and writes the files.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads and writes the files.",
           "place": {

@@ -10,14 +10,16 @@ use serde::Serialize;
 
 use super::first_map::{first_setup, job_setup, raise, resolve_conflicts, skill_setup};
 use super::{
-    Run, SetupAction, file_line, map_now, part_counts, readme_path, readme_version_of_tree,
-    stopped, warn_when_ignored,
+    Run, SetupAction, file_line, part_counts, readme_path, readme_version_of_tree, stopped,
+    warn_when_ignored,
 };
 use crate::compare::{Action, plan};
+use crate::description_file::keep;
+use crate::descriptions::{asked, note_since_head};
 use crate::errors::ErrorMessage;
 use crate::folder::{listed, on_disk};
 use crate::messages::{
-    foreign_file, map_file_case, map_folder_blocked, version_kept, write_failed,
+    foreign_file, map_file_case, map_folder_blocked, of_git, version_kept, write_failed,
 };
 use crate::output::{Warning, json_document};
 use crate::repository::Repository;
@@ -43,10 +45,9 @@ struct Counts {
     parts: usize,
     code_parts: usize,
     no_description: usize,
-    /// True when `<name>.toml` has a template (D354): the words of the
-    /// count line.
+    /// The parts with no description that the tool asks for (D593).
     #[serde(skip)]
-    template: bool,
+    asked: usize,
 }
 
 #[derive(Serialize)]
@@ -78,18 +79,23 @@ pub fn map(
 ) -> Result<i32, ErrorMessage> {
     let repository = Repository::open(run.folder, run.env)?;
     let root = &repository.root;
-    let settings = Settings::load_noted(root, run.output)?;
+    // Only for its notes and its errors.
+    Settings::load_noted(root, run.output)?;
     let listed = listed(root, &repository.paths);
     let map_version = readme_version_of_tree(root, &listed);
     let stamp = stamp(map_version.as_ref(), run.version, run.release)
         .map_err(|stop| stopped(stop, run.version))?;
     let (mut setup, mut hooks) = repair(&repository, run.env, run.output, !dry_run, Report::Short);
-    let (made, files) = map_now(&repository, run, &stamp.version)?;
+    // The entries of the description files follow their parts (29a).
+    let tree = (&repository.tree(), Side::Working);
+    let kept = keep(run, &repository, tree, &stamp.version)?;
     let first = std::fs::symlink_metadata(root.join(readme_path())).is_err();
     let folder = map_folder();
     let disk = on_disk(root).map_err(|error| write_failed(&folder, &error))?;
     let gitlinks = repository.gitlinks_in_docs()?;
-    let plan = plan(root, &files, &listed, &disk, &gitlinks)
+    let files = &kept.files;
+    let made = &kept.made;
+    let plan = plan(root, files, &listed, &disk, &gitlinks)
         .map_err(|blocked| map_folder_blocked(&blocked))?;
     for path in &plan.foreign {
         run.output.warning(foreign_file(path));
@@ -97,11 +103,12 @@ pub fn map(
     for (alias, path) in &plan.aliases {
         run.output.warning(map_file_case(alias, path));
     }
-    warn_when_ignored(&repository, &files, run.output);
+    warn_when_ignored(&repository, files, run.output);
     let mut job_written = false;
     let mut resolved = false;
     let mut agents = Vec::new();
     if !dry_run {
+        kept.write(&repository)?;
         write(root, &plan)?;
         if let Some(old) = &stamp.raised {
             // The CI job file is written also when only its version line
@@ -138,26 +145,12 @@ pub fn map(
         job_written |= written && !dry_run;
     }
     if !dry_run {
-        resolved = resolve_conflicts(&repository, &files, run.output)?;
+        resolved = resolve_conflicts(&repository, files, run.output)?;
         // The block of AGENTS.md (D340).
-        agents = crate::agents::blocks_at_map(
-            root,
-            run.env,
-            (run.version, settings.template.is_some()),
-            no_agents,
-            run.output,
-        );
+        agents = crate::agents::blocks_at_map(root, run.env, run.version, no_agents, run.output);
     }
-    // The changed parts with no description (D341), only after a
-    // template: before it, the count line names the command (D354).
-    if settings.template.is_some() {
-        crate::descriptions::note_since_head(
-            &repository,
-            &made.map,
-            (Side::Working, settings.template),
-            run.output,
-        );
-    }
+    // The changed parts with no description (D341).
+    note_since_head(&repository, &made.map, Side::Working, run.output);
     let count = |action: Action| {
         plan.actions
             .iter()
@@ -165,6 +158,15 @@ pub fn map(
             .count()
     };
     let (parts, code_parts, no_description) = part_counts(&made.map);
+    let bare = made
+        .map
+        .parts
+        .iter()
+        .filter(|part| part.needs_description() && part.description.is_none())
+        .collect();
+    let asked = asked(&repository, &made.map, bare)
+        .map_err(|error| of_git(&error))?
+        .len();
     let counts = Counts {
         new: count(Action::New),
         changed: count(Action::Changed),
@@ -173,7 +175,7 @@ pub fn map(
         parts,
         code_parts,
         no_description,
-        template: settings.template.is_some(),
+        asked,
     };
     // The skill (15, D327), then the note of an installed skill that is
     // still of another version (10b, step 10).
@@ -267,25 +269,11 @@ fn text(actions: &[(String, Action)], counts: &Counts, shown: &Shown<'_>) -> Str
         ));
     }
     // `1 of 134 parts has`, `2 of 134 parts have` (10b, line 3).
-    let verb = if counts.no_description == 1 {
-        "has"
-    } else {
-        "have"
-    };
-    if counts.no_description != 0 && counts.template {
+    if counts.asked != 0 {
+        let verb = if counts.asked == 1 { "has" } else { "have" };
         text.push_str(&format!(
-            "{} of {} parts {verb} no description in the code.\n",
-            counts.no_description, counts.code_parts
-        ));
-    } else if counts.no_description != 0 {
-        let them = if counts.no_description == 1 {
-            "it"
-        } else {
-            "them"
-        };
-        text.push_str(&format!(
-            "{} of {} parts {verb} no description. To let agents write {them}, run: {NAME} template\n",
-            counts.no_description, counts.code_parts
+            "{} of {} parts {verb} no description. Write one with: {NAME} describe <part> \"<what it does>\"\n",
+            counts.asked, counts.code_parts
         ));
     }
     if dry_run {

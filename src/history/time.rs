@@ -63,6 +63,30 @@ pub fn utc_time(time: i64) -> String {
     )
 }
 
+/// The time with an offset of git (`+0900`): `YYYY-MM-DDTHH:MM:SS+09:00`,
+/// the time of the clock with that offset (29a, `at`). An offset of
+/// another form counts as UTC.
+#[must_use]
+pub fn offset_time(time: i64, offset: &str) -> String {
+    let bytes = offset.as_bytes();
+    let form = bytes.len() == 5
+        && matches!(bytes[0], b'+' | b'-')
+        && bytes[1..].iter().all(u8::is_ascii_digit);
+    if !form {
+        return utc_time(time);
+    }
+    let number = |from: usize| offset[from..from + 2].parse::<i64>().unwrap_or(0);
+    let seconds = (number(1) * 60 + number(3)) * 60;
+    let shift = if bytes[0] == b'-' { -seconds } else { seconds };
+    let local = utc_time(time + shift);
+    format!(
+        "{}{}:{}",
+        local.trim_end_matches('Z'),
+        &offset[..3],
+        &offset[3..]
+    )
+}
+
 /// The time of a text `YYYY-MM-DDTHH:MM:SSZ`, or `None` when the text has
 /// not this form or names no real date and time.
 #[must_use]
@@ -94,7 +118,14 @@ pub fn parse_utc_time(text: &str) -> Option<i64> {
 
 #[cfg(test)]
 mod tests {
-    use super::{parse_utc_time, utc_date, utc_time};
+    use super::{offset_time, parse_utc_time, utc_date, utc_time};
+
+    #[test]
+    fn a_time_with_the_offset_of_the_clock() {
+        assert_eq!(offset_time(0, "+0900"), "1970-01-01T09:00:00+09:00");
+        assert_eq!(offset_time(0, "-0330"), "1969-12-31T20:30:00-03:30");
+        assert_eq!(offset_time(0, "x"), "1970-01-01T00:00:00Z");
+    }
 
     #[test]
     fn times_and_dates_in_utc() {

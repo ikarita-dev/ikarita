@@ -4,7 +4,7 @@ title: "ikarita spec 27b — the Ruby reader: the parts inside an App and their 
 description: "How the Ruby reader makes the folder and file parts of a gem, a Rails app, a Rails engine, a Rack app and a Ruby program, what it keeps (the autoload folders of Rails, lib, the executables) and what it leaves out (tests, migrations, configuration, scripts, generator templates, Homebrew formulas), where a description comes from (the # comment directly above the class or module that the file is named after; the summary of a gemspec), and the Ruby rule of the description templates, the hook, CI, AGENTS.md and the skill. The second of five files on the Ruby reader."
 tags: [ikarita, spec, ruby, issue-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T17:31:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:53:30+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-19T12:58:00+09:00" }
 ---
 
@@ -162,7 +162,7 @@ and of the comment group of Go, 05b).
 
 A comment with an empty line before `class` is no description, as in
 Go. The core cuts the first sentence (02b). With no comment, the map says
-"no description in the code" (D52). The reader never makes a text from a
+"no description yet" (D52). The reader never makes a text from a
 name.
 
 Example (made up): `app/models/order.rb` holds
@@ -171,7 +171,10 @@ its lines, its total and its state.` · `class Order < ApplicationRecord`.
 The description is `One purchase of a customer: its lines, its total and
 its state.`
 
-# The description template (alpha.10)
+# The description template (removed)
+
+**No longer true from `0.1.0-alpha.19`** (D590, D591): there is no template. This
+section is the record of the old releases.
 
 **(D405)** Ruby has one form for each template, as Rust and Go (23a,
 D352): the form that RDoc and YARD read.
@@ -194,7 +197,11 @@ D352): the form that RDoc and YARD read.
 - The words of the template view name Ruby only when the repository has
   a Ruby part (23a).
 
-# The hook, CI and AGENTS.md after a template
+# The hook, CI and AGENTS.md (replaced)
+
+**No longer true from `0.1.0-alpha.19`** (D590, D591): each line names `ikarita
+describe` ([10b](/spec/10b-commands-map-check.md)). This section is the
+record of the old releases.
 
 The line of D354 names the place:
 
@@ -208,7 +215,10 @@ The block of `AGENTS.md` (D355, after a template) gets one sentence:
 `In a Ruby file, write it as # lines directly above the class or module
 of the file.`
 
-# The skill
+# The skill (replaced)
+
+**No longer true from `0.1.0-alpha.19`** (D590, D591): the skill has one way for each
+language ([15](/spec/15-skill.md)).
 
 **(D405)** One bullet after the bullet of Vue, Svelte and Astro in "Write
 a missing description" (15). The sentence on the languages that the map

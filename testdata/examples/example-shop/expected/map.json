@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "binary:crates/shop-admin/src/main.rs",
@@ -12,6 +12,7 @@
       "outputs": [],
       "description": {
         "summary": "The window of the desktop app, with the commands that it calls.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The window of the desktop app, with the commands that it calls.",
           "place": {
@@ -67,6 +68,7 @@
       ],
       "description": {
         "summary": "The desktop app for the staff of the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The desktop app for the staff of the shop.\n\nThe window shows the orders and the stock, and lets the staff change\nthe price of a product.",
           "place": {
@@ -127,6 +129,7 @@
       ],
       "description": {
         "summary": "The public API of the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The public API of the shop. It answers each request from the web shop\nand from agents, checks who the caller is, and gives the work to\n`shop-core`.\n\n# Bindings\n\nThe Worker reads the bucket `FILES`.",
           "place": {
@@ -179,6 +182,7 @@
       ],
       "description": {
         "summary": "The command-line tool of the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The command-line tool of the shop.",
           "place": {
@@ -237,6 +241,7 @@
       ],
       "description": {
         "summary": "The rules of the shop: what an order is, how a price is calculated, and when a product is in stock.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The rules of the shop: what an order is, how a price is calculated, and\nwhen a product is in stock. It has no knowledge of HTTP or of the database.",
           "place": {
@@ -300,6 +305,7 @@
       ],
       "description": {
         "summary": "Reads and writes orders, products and files.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads and writes orders, products and files. It is the only crate that\nknows the tables of the database.",
           "place": {
@@ -386,6 +392,7 @@
       "outputs": [],
       "description": {
         "summary": "Package sync copies the product list of the supplier into the shop each night.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package sync copies the product list of the supplier into the shop each night.",
           "place": {
@@ -422,6 +429,7 @@
       ],
       "description": {
         "summary": "Package sync copies the product list of the supplier into the shop each night.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package sync copies the product list of the supplier into the shop each night.",
           "place": {
@@ -458,6 +466,7 @@
       ],
       "description": {
         "summary": "Command sync runs the copy of the product list of the supplier, each night.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Command sync runs the copy of the product list of the supplier, each night.",
           "place": {
@@ -506,6 +515,7 @@
       ],
       "description": {
         "summary": "Package diff compares the product list of the shop with the list of the supplier.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package diff compares the product list of the shop with the list of the supplier.",
           "place": {
@@ -567,6 +577,7 @@
       ],
       "description": {
         "summary": "Package supplier reads the product list of the supplier.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Package supplier reads the product list of the supplier.",
           "place": {
@@ -601,6 +612,7 @@
       "outputs": [],
       "description": {
         "summary": "Checks the token of a caller and says if the caller is a customer, a staff member or an agent.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Checks the token of a caller and says if the caller is a customer, a staff member or an agent.",
           "place": {
@@ -635,6 +647,7 @@
       "outputs": [],
       "description": {
         "summary": "The one error type of the API, and how each error becomes an HTTP answer.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The one error type of the API, and how each error becomes an HTTP answer.",
           "place": {
@@ -669,6 +682,7 @@
       "outputs": [],
       "description": {
         "summary": "The MCP server.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The MCP server.",
           "place": {
@@ -722,6 +736,7 @@
       "outputs": [],
       "description": {
         "summary": "The HTTP routes.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The HTTP routes.",
           "place": {
@@ -756,6 +771,7 @@
       "outputs": [],
       "description": {
         "summary": "The routes to place an order and to read an order.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The routes to place an order and to read an order.",
           "place": {
@@ -809,6 +825,7 @@
       "outputs": [],
       "description": {
         "summary": "The routes of the product list, with the pictures of the bucket.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The routes of the product list, with the pictures of the bucket.",
           "place": {
@@ -853,6 +870,7 @@
       "outputs": [],
       "description": {
         "summary": "The route to refund an order, for the staff of the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The route to refund an order, for the staff of the shop.",
           "place": {
@@ -943,6 +961,7 @@
       "outputs": [],
       "description": {
         "summary": "What an order is: the lines of products that a customer buys, and the state of the order.",
+        "descriptionFile": null,
         "docComment": {
           "text": "What an order is: the lines of products that a customer buys, and the state of the order.",
           "place": {
@@ -977,6 +996,7 @@
       "outputs": [],
       "description": {
         "summary": "How a price is calculated: the price of each line of an order, with the discount for a large quantity.",
+        "descriptionFile": null,
         "docComment": {
           "text": "How a price is calculated: the price of each line of an order, with the discount for a large quantity.",
           "place": {
@@ -1011,6 +1031,7 @@
       "outputs": [],
       "description": {
         "summary": "What a product is: its name, its unit price and its picture.",
+        "descriptionFile": null,
         "docComment": {
           "text": "What a product is: its name, its unit price and its picture.",
           "place": {
@@ -1045,6 +1066,7 @@
       "outputs": [],
       "description": {
         "summary": "When a product is in stock: the count of each product, and the rule for an order.",
+        "descriptionFile": null,
         "docComment": {
           "text": "When a product is in stock: the count of each product, and the rule for an order.",
           "place": {
@@ -1079,6 +1101,7 @@
       "outputs": [],
       "description": {
         "summary": "Reads and writes the files of the bucket.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads and writes the files of the bucket.",
           "place": {
@@ -1138,6 +1161,7 @@
       "outputs": [],
       "description": {
         "summary": "Reads and writes the orders.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads and writes the orders.",
           "place": {
@@ -1172,6 +1196,7 @@
       "outputs": [],
       "description": {
         "summary": "Reads and writes the products.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads and writes the products.",
           "place": {

@@ -27,7 +27,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 33 relations of parts inside · [`crates/reader-rust/Cargo.toml:11`](../../../crates/reader-rust/Cargo.toml#L11)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 34 relations of parts inside · [`crates/reader-rust/Cargo.toml:11`](../../../crates/reader-rust/Cargo.toml#L11)
 
 ## Used by
 
@@ -47,7 +47,7 @@ flowchart TB
 
 ## Inside
 
-This part has 25 parts inside, 1 related part outside and 86 relations.
+This part has 26 parts inside, 1 related part outside and 89 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -55,6 +55,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
+- [module `ikarita-reader-rust::comments`](ikarita-reader-rust/comments.md) · The comments of a Rust file (29a, D595), from its tokens, and of a TOML file, from its tree. · uses 3, used by 0
 - [module `ikarita-reader-rust::entries`](ikarita-reader-rust/entries.md) · The fixed entries of what the Rust reader did not look for (04d): the entries of "a crate exists" and of "a crate uses X". · uses 10, used by 0
 
 ### Row 2
@@ -86,13 +87,13 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-reader-rust::copies`](ikarita-reader-rust/copies.md) · The copies of published crates (04a, "Copies of published crates"): a `Cargo.toml` that `cargo package` wrote is not a candidate, no candidate inside its folder is searched, and no part owns the files of its folder. · uses 2, used by 1
 - [module `ikarita-reader-rust::docs`](ikarita-reader-rust/docs.md) · One text from a set of doc attributes (04b, "Descriptions"): the lines of the values, the stars of a block comment, the common indent, and the blank lines at the start and the end. · uses 2, used by 2
 - [module `ikarita-reader-rust::scan`](ikarita-reader-rust/scan.md) · The token scan of a file with a syntax error (04b, "A file with a syntax error"): the `mod` items at the top level and inside the braces of a top-level `mod name { … }`, with the attributes directly before them. · uses 3, used by 1
-- [module `ikarita-reader-rust::source`](ikarita-reader-rust/source.md) · The Rust files of a tree as the module walk needs them (04b): the `mod` items of each file, from `syn`, or from the token scan of a file with a syntax error. · uses 6, used by 6
+- [module `ikarita-reader-rust::source`](ikarita-reader-rust/source.md) · The Rust files of a tree as the module walk needs them (04b): the `mod` items of each file, from `syn`, or from the token scan of a file with a syntax error. · uses 6, used by 7
 
 ### Row 7
 
 - [module `ikarita-reader-rust::attrs`](ikarita-reader-rust/attrs.md) · The attributes that the reader reads (04a, 04b): a `cfg` condition that needs `test`, a test item, the `path` of a module, and the doc attributes of a description. · uses 0, used by 5
 - [module `ikarita-reader-rust::candidates`](ikarita-reader-rust/candidates.md) · The candidates (04a, step 1 of "How the reader finds its files"): each `Cargo.toml` outside a skipped path and outside a folder `tests`, `examples` or `benches`, sorted by the number of `/`, then in byte order. · uses 0, used by 1
-- [module `ikarita-reader-rust::guard`](ikarita-reader-rust/guard.md) · The limit of depth of a Rust file before the parse (04b, "A file that the reader does not parse"). · uses 0, used by 2
+- [module `ikarita-reader-rust::guard`](ikarita-reader-rust/guard.md) · The limit of depth of a Rust file before the parse (04b, "A file that the reader does not parse"). · uses 0, used by 3
 - [module `ikarita-reader-rust::kinds`](ikarita-reader-rust/kinds.md) · The kinds of the parts of the Rust reader (02a, D204): the role and the word of each. · uses 1, used by 2
 - [module `ikarita-reader-rust::manifest`](ikarita-reader-rust/manifest.md) · The place of the Cargo description of a crate (04b, "Descriptions"): the line of the key `description` in `[package]`, or in `[workspace.package]` of the root `Cargo.toml` when the crate takes it from its workspace. · uses 1, used by 2
 - [module `ikarita-reader-rust::module_ids`](ikarita-reader-rust/module_ids.md) · The module paths of one crate, each with one number: a path is its parent and one name, so a deeper path costs one step, not the length of the path. · uses 0, used by 5

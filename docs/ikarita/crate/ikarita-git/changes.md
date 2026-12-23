@@ -34,7 +34,7 @@ None.
 
 ## Used by
 
-None.
+- [module `ikarita-git::renames`](renames.md) · approximate · `use` line, path in the code · [`crates/git/src/renames.rs:5`](../../../../crates/git/src/renames.rs#L5)
 
 ## Neighbours
 
@@ -42,6 +42,8 @@ None.
 flowchart TB
   crate__ikarita_git__changes["module changes"]:::this
   crate__ikarita_git__history["module history"]
+  crate__ikarita_git__renames["module renames"]
   crate__ikarita_git__changes -.-> crate__ikarita_git__history
+  crate__ikarita_git__renames -.-> crate__ikarita_git__changes
   classDef this stroke-width:3px
 ```

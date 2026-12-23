@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "content-folder:content",
@@ -46,6 +46,7 @@
       ],
       "description": {
         "summary": "The help desk of the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The help desk of the shop.",
           "place": {
@@ -90,6 +91,7 @@
       "outputs": [],
       "description": {
         "summary": "Shows the questions and their answers.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Shows the questions and their answers.",
           "place": {
@@ -134,6 +136,7 @@
       "outputs": [],
       "description": {
         "summary": "One question with its answer, from the content folder.",
+        "descriptionFile": null,
         "docComment": {
           "text": "One question with its answer, from the content folder.",
           "place": {
@@ -168,6 +171,7 @@
       "outputs": [],
       "description": {
         "summary": "The settings of the app: a file of the configuration, no content.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The settings of the app: a file of the configuration, no content.",
           "place": {

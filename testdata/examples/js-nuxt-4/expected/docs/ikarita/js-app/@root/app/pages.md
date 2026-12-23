@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "folder app/pages"
-description: "No description in the code."
+description: "No description yet."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description in the code.
+No description yet.
 
 ## Entry points and pages
 
@@ -62,7 +62,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [Vue component `app/pages/[...slug].vue`](pages/~5b~2e~2e~2eslug~5d~2evue.md) · No description in the code. · uses 0, used by 0
-- [Vue component `app/pages/index.vue`](pages/index~2evue.md) · No description in the code. · uses 0, used by 0
-- [folder `app/pages/(admin)`](pages/~28admin~29.md) · No description in the code. · uses 0, used by 0
-- [folder `app/pages/orders`](pages/orders.md) · No description in the code. · uses 1, used by 0
+- [Vue component `app/pages/[...slug].vue`](pages/~5b~2e~2e~2eslug~5d~2evue.md) · No description yet. · uses 0, used by 0
+- [Vue component `app/pages/index.vue`](pages/index~2evue.md) · No description yet. · uses 0, used by 0
+- [folder `app/pages/(admin)`](pages/~28admin~29.md) · No description yet. · uses 0, used by 0
+- [folder `app/pages/orders`](pages/orders.md) · No description yet. · uses 1, used by 0

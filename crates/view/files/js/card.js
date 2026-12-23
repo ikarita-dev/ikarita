@@ -45,43 +45,40 @@ function changedFiles(part, world) {
     itemLines(files.length > 5 ? [...files.slice(0, 5), `+${files.length - 5} more`] : files)]);
 }
 
-// "Facts" of a part that is not code, or "What it does" with the age of
-// the description (12e, D52, D117, D147).
+// "Facts" of a part that is not code, or "What it does" with its texts and
+// the age of the description (12e, D52, D117, D147, D516).
 function aboutSection(part, removed, world) {
   const code = (word, value) => (word === FACT_WORDS['shown-at'] ? itemLines(value.split(', ')) : element('code', null, value));
   const facts = part.facts.length > 0 && element('ul', 'facts-list', [changedFiles(part, world), ...storeFacts(part).map(([word, value]) => element('li', 'fact', [`${word} `, code(word, value)]))]);
-  if (!isCode(part) || hasFiles(part)) return section('about', 'Facts', null, facts || element('p', 'none-here', 'None.'));
   const text = part.description;
-  const content = [];
-  // An app with an output has a manifest that can have a text, so the card
-  // names the source of each text (D117). After a template: what the agent
-  // will do (23a).
+  const bare = !isCode(part) || hasFiles(part);
+  if (bare && !text) return section('about', 'Facts', null, world.edit(part, facts || element('p', 'none-here', 'None.')));
+  let content = [];
   if (!text) {
-    content.push(element('p', 'no-description', 'No description in the code.'), world.templated
-      ? element('p', 'agent-will', 'Your agent will add the description, using your template, the next time it changes this file.')
-      : world.template.button(part));
+    content.push(element('p', 'no-description', 'No description yet.'),
+      element('p', 'agent-will', 'Your agent will describe this part the next time it changes it.'));
+  } else {
+    // The text of the description file, then the texts of the code. Two
+    // texts, or an app with an output, name their sources (D117, D516).
+    const { descriptionFile: own, manifestDescription: manifest, docComment: doc } = text;
+    const texts = [[own, 'the description file'], [manifest, manifest && manifest.file], [doc, 'the doc comment']].filter(([block]) => block);
+    const named = texts.length > 1 || (!own && part.outputs.length > 0);
+    content = texts.map(([block, from]) => element('div', 'text-block', [
+      named && element('div', 'text-from', `From ${from}`), docText(block.text), block === own && writtenLine(own, world.links)]));
   }
-  // A program inside a Rails app has only the text of its manifest (D440).
-  else if (part.role !== 'app' && !text.docComment && text.manifestDescription) content.push(docText(text.manifestDescription.text));
-  else if (part.role !== 'app' || part.outputs.length === 0) content.push(text.docComment ? docText(text.docComment.text) : null);
-  else {
-    const manifest = text.manifestDescription;
-    for (const [from, block] of [[manifest && `From ${manifest.file}`, manifest], ['From the doc comment', text.docComment]]) {
-      if (block) content.push(element('div', 'text-block', [element('div', 'text-from', from), docText(block.text)]));
-    }
-  }
-  // The base class and the module of Ruby code (D424, D426).
-  if (facts) content.push(facts);
   const age = text && !removed ? world.ages.get(part.name) : null;
   if (ageWords(age)) {
     const changed = world.view === 'change' && world.change && world.change.part(part.name);
     content.push(element('p', changed && changed.descriptionNotUpdated ? 'age earth' : 'age', ageWords(age),
       age.commit ? { title: age.commit } : null));
   }
+  if (!removed) content = [world.edit(part, content)];
+  // The base class and the module of Ruby code (D424, D426).
+  if (facts) content.push(facts);
   const quiet = removed ? null : leftOutLine(world.leftOut.get(part.name) || []);
   if (quiet) content.push(element('p', 'left-out', quiet));
   if (removed) content.push(element('p', 'removed-since', `Removed since ${(world.compared.commit || '').slice(0, 7)}.`));
-  return section('about', 'What it does', null, (!removed && world.template.preview(part, content)) || content);
+  return section('about', 'What it does', null, content);
 }
 
 // In the order of the small card; the large card puts "Uses" and "Used

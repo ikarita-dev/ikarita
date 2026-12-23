@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "binary:crates/out-desktop/src/main.rs",
@@ -132,6 +132,7 @@
       ],
       "description": {
         "summary": "A cdylib with no Worker.",
+        "descriptionFile": null,
         "docComment": {
           "text": "A cdylib with no Worker.",
           "place": {
@@ -169,6 +170,7 @@
       ],
       "description": {
         "summary": "A desktop app.",
+        "descriptionFile": null,
         "docComment": {
           "text": "A desktop app.",
           "place": {
@@ -209,6 +211,7 @@
       ],
       "description": {
         "summary": "A library and a binary.",
+        "descriptionFile": null,
         "docComment": {
           "text": "A library and a binary.",
           "place": {
@@ -246,6 +249,7 @@
       ],
       "description": {
         "summary": "A library only.",
+        "descriptionFile": null,
         "docComment": {
           "text": "A library only.",
           "place": {
@@ -283,6 +287,7 @@
       ],
       "description": {
         "summary": "A Tauri plugin with no binary.",
+        "descriptionFile": null,
         "docComment": {
           "text": "A Tauri plugin with no binary.",
           "place": {
@@ -322,6 +327,7 @@
       ],
       "description": {
         "summary": "A Worker.",
+        "descriptionFile": null,
         "docComment": {
           "text": "A Worker.",
           "place": {
@@ -362,6 +368,7 @@
       ],
       "description": {
         "summary": "A Worker with a binary.",
+        "descriptionFile": null,
         "docComment": {
           "text": "A Worker with a binary.",
           "place": {
@@ -402,6 +409,7 @@
       ],
       "description": {
         "summary": "A Worker and a desktop app.",
+        "descriptionFile": null,
         "docComment": {
           "text": "A Worker and a desktop app.",
           "place": {
@@ -442,6 +450,7 @@
       ],
       "description": {
         "summary": "A Worker dependency with no cdylib.",
+        "descriptionFile": null,
         "docComment": {
           "text": "A Worker dependency with no cdylib.",
           "place": {

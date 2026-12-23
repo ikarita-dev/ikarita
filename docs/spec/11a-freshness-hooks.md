@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the hooks"
 description: "Specifies the rule that keeps the committed map current, the command ikarita hook for each git event, the replacement of a commit (D120, specified in 11e), the paths that the hook adds, the failures of a hook, and which git events give a right map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T02:14:48+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:53:30+09:00" }
 ---
 
 This file specifies how the committed map stays the map of the code: the
@@ -37,13 +37,11 @@ tests of the repository of ikarita repeat them (`11c`).
 - The hook never stops a commit (D73), and it never builds the code and
   never uses the network (D59).
 - At each commit, the hook names the parts that the commit touches and
-  that have no description in the code (D341), so that the agent that
-  commits sees it at once in the output of `git commit`. Before a
-  description template, one line only counts them and names `ikarita
-  template`; after a template, one line names each file (D354,
-  [23a](/spec/23a-description-templates.md)). It does not stop the
-  commit: `ikarita check` in CI is the guarantee (D342), after a
-  template.
+  that have no description (D341), so that the agent that
+  commits sees it at once in the output of `git commit`. Each line names
+  the part and the command `ikarita describe` (D519). It does not stop the
+  commit: `ikarita check` in CI names the parts again, and it fails on
+  them only with `required = true` (D594).
 - At a local merge, and at one `git cherry-pick` or one `git revert`, the
   hook replaces the commit that git just made with the same commit plus
   the new map (D120). Git writes the tree of a merge commit before a hook
@@ -122,9 +120,9 @@ arguments of git follow it. It reads no standard input, uses no network
 and builds nothing (D59). It always exits 0 (D73). On success it prints
 on standard error only the line of a replaced commit (`11e`), the
 warning `foreign-file`, the note `version-raised` (`11c`), and at
-`pre-commit` the notes of the block of `AGENTS.md` (D340, D355: the
-block follows the state of `ikarita.toml`) and of the changed parts with
-no description (D341, D354). It does not install, repair
+`pre-commit` the notes of the block of `AGENTS.md` (D340) and of the
+changed parts with no description (D341, D519). It does not read
+`ikarita.toml`. It does not install, repair
 or check hooks.
 
 With `--json` (D57), standard output holds one JSON document
@@ -251,7 +249,10 @@ The replacement after one cherry-pick or one revert (D120):
    temporary index of `HEAD` (`git read-tree HEAD`) `git diff --quiet`
    and `git ls-files --others --exclude-standard` show nothing under
    `docs/ikarita` that is in `HEAD` or in the real index (a new page
-   counts; an untracked file does not), run `git reset -q HEAD -- <it>`.
+   counts; an untracked file does not), run `git reset -q HEAD -- <it>`. The tool does
+   this for each path of the folder alone (D547): a staged file beside a
+   page stays staged and does not stop the repair. A description file
+   (29a) is repaired only when the commit of `HEAD` changed it.
    Then the CI job file: when the file of the real index differs from the
    file of `HEAD` only by the change that `pre-commit` made at the raise
    (the raise of `11c` on the file of the real index gives the bytes of

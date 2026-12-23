@@ -27,9 +27,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-6 of 12 parts have no description in the code.
+6 of 12 parts have no description.
 
-The description of a part is its doc comment in the code.
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [folder `app`](js-app/@root/app.md) · [`app/api/search/route.ts`](../../app/api/search/route.ts)
 - [folder `app/api`](js-app/@root/app/api.md) · [`app/api/search/route.ts`](../../app/api/search/route.ts)

@@ -36,19 +36,16 @@ function base64urlText(bytes) {
   return text;
 }
 
-// The data block with the mode `shared` (14c, step 3). Only the head
-// changes, and it is checked.
+// The snapshot as `share` makes it (14c, step 3): the mode `shared`, no
+// name of a person (D596), and nothing of the local server.
 function sharedSnapshot(position) {
-  const block = byId('{{NAME}}-data').textContent;
-  const text = block.replace(/\\\\|\\u003c/g, (found) => (found === '\\u003c' ? '<' : found));
-  const data = JSON.parse(text);
-  const head = (mode, start) => JSON.stringify({
-    snapshot: data.snapshot, made: data.made, mode, repository: data.repository,
-    commit: data.commit, uncommitted: data.uncommitted, start,
-  }).slice(0, -1);
-  const local = head(data.mode, data.start);
-  if (!text.startsWith(local)) throw sendFailure('page');
-  return `${head('shared', position)}${text.slice(local.length)}`;
+  const data = JSON.parse(dataText());
+  for (const { description } of [...data.now.parts, ...(data.change ? data.change.removedParts : [])]) {
+    const own = description && description.descriptionFile;
+    // `<tool>/<model>` and `unknown` stay.
+    if (own && own.by && own.by !== 'unknown' && !/^(?!human).*\//.test(own.by)) own.by = 'a person';
+  }
+  return `${JSON.stringify({ ...data, mode: 'shared', start: position, descriptionFiles: null, served: false })}\n`;
 }
 
 // The steps 4 and 5 of the lock (14d): AES-256-GCM with the data `IKS1`,

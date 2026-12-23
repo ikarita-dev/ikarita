@@ -164,6 +164,7 @@
       ],
       "description": {
         "summary": "The old export of the rows.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The old export of the rows.",
           "place": {
@@ -233,6 +234,7 @@
       "outputs": [],
       "description": {
         "summary": "Writes the rows to a file.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Writes the rows to a file.",
           "place": {

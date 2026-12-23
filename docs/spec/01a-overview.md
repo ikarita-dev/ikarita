@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the overview"
 description: "Says what ikarita is, what v0 contains and what it does not contain, the rules that apply to each part of the spec, and how to read the spec: the files in reading order and the words must and can."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:29:34+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:53:30+09:00" }
 ---
 
 This is the first file of the spec of ikarita v0. A builder reads it
@@ -233,8 +233,8 @@ one of them.
 | [22b](/spec/22b-hosts.md) | Addresses and pages | The hosts of the catalog: file, format, match, review, first rows |
 | [22c](/spec/22c-website-api-pages.md) | Addresses and pages | The pages and routes of Next.js, Astro and SvelteKit; the line from a website to its API |
 | [22d](/spec/22d-addresses-view.md) | Addresses and pages | The card, the pictures, the committed pages, the data versions, the size, the speed, what waits |
-| [23a](/spec/23a-description-templates.md) | Description templates (`0.1.0-alpha.10`) | `ikarita.toml`, `ikarita template`, the template view, the proposed part, the words before and after a template, the file comment after the imports |
-| [23b](/spec/23b-local-server.md) | Description templates | The local server of `open` and `template`, its safety, Share through it, the size, the tests |
+| [23a](/spec/23a-description-templates.md) | Description templates (`0.1.0-alpha.10`; mostly removed by D590) | `ikarita.toml`, `ikarita template`, the template view, the proposed part, the words before and after a template, the file comment after the imports |
+| [23b](/spec/23b-local-server.md) | Description templates | The local server of `open`, its safety, Share through it, the size, the tests |
 | [24a](/spec/24a-rust-gaps.md) | Rust gaps (`0.1.0-alpha.11`) | The Wrangler file of a Worker by its `main`, binding names in constants, the routes of `worker::Router`, the binary of a crate with a library |
 | [25a](/spec/25a-component-files.md) | Component files (`0.1.0-alpha.12`) | The block scanner of `.vue`, `.svelte` and `.astro` files, the part, the imports, the aliases of frameworks, the description |
 | [25b](/spec/25b-component-pages.md) | Component files | The words Vue app and Svelte app, the Nuxt pages, what stays out, the data, the examples, the tests, the speed |
@@ -245,6 +245,9 @@ one of them.
 | [27e](/spec/27e-ruby-rails-later.md) | Ruby reader | the Ruby reader after release A: routes, views and associations (B); jobs, addresses and the import map (C) |
 | [28a](/spec/28a-content-and-static-folders.md) | Content and static folders | the rule, the parts, the lines, `shown at` and the stacks of the content folders (data, level 1) and the static folders (inside their App) |
 | [28b](/spec/28b-content-and-static-work.md) | Content and static folders | the needs, the examples, the tests, the size and the order of work; release A (JavaScript and Ruby) is built |
+| [29a](/spec/29a-description-file.md) | Description file | descriptions outside the code: the file of each App in `docs/ikarita/descriptions/`, the entry, the hash of the code, the sources, old text, the map folder, moves and removals |
+| [29b](/spec/29b-description-file-command.md) | Description file | no choice, `ikarita describe`, the check, the hook and the agents, two branches |
+| [29c](/spec/29c-description-file-page.md) | Description file | Edit and Commit in the card of a served page, the local server, the size, the tests, the order of work |
 | [30a](/spec/30a-smooth-start.md) | Smooth start | The order of the ways to install, the install script, cargo binstall, `llms.txt`, the skill section "Show the map to the person", the prompt for an agent, the tests |
 | [31a](/spec/31a-php-reader.md) | PHP reader | the releases A, B and C, the files, the Apps, the words, the JavaScript of the app, the parser and its measures, the limits |
 | [31b](/spec/31b-php-inside.md) | PHP reader | the folders and files, what is left out, the static folder, the descriptions, the hash of the code |

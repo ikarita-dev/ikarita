@@ -8,7 +8,6 @@ mod mask;
 mod tag;
 
 pub(crate) use mask::mask;
-pub use mask::{Top, top_of};
 
 use std::collections::HashSet;
 use std::ops::Range;

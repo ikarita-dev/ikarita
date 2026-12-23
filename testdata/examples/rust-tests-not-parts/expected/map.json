@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "crate:shop-checks",
@@ -14,6 +14,7 @@
       ],
       "description": {
         "summary": "The checks of the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The checks of the shop.",
           "place": {
@@ -74,6 +75,7 @@
       "outputs": [],
       "description": {
         "summary": "Probes the shop when the feature is on.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Probes the shop when the feature is on.",
           "place": {
@@ -108,6 +110,7 @@
       "outputs": [],
       "description": {
         "summary": "The rules of a check.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The rules of a check.",
           "place": {
@@ -142,6 +145,7 @@
       "outputs": [],
       "description": {
         "summary": "The tests that the shop runs on each start: a normal module.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The tests that the shop runs on each start: a normal module.",
           "place": {

@@ -81,10 +81,10 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `fleet-errors::convert`](fleet-errors/convert.md) · No description in the code. · uses 1, used by 0
+- [module `fleet-errors::convert`](fleet-errors/convert.md) · No description yet. · uses 1, used by 0
 - [module `fleet-errors::error`](fleet-errors/error.md) · The errors of the errors. · uses 0, used by 0
 - [module `fleet-errors::service`](fleet-errors/service.md) · The work on the errors. · uses 3, used by 0
-- [module `fleet-errors::store`](fleet-errors/store.md) · No description in the code. · uses 1, used by 0
+- [module `fleet-errors::store`](fleet-errors/store.md) · No description yet. · uses 1, used by 0
 
 ### Row 2
 

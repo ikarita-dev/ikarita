@@ -1,5 +1,5 @@
 {
-  "format": 6,
+  "format": 7,
   "parts": [
     {
       "name": "binary:src/bin/shop-migrate.rs",
@@ -12,6 +12,7 @@
       "outputs": [],
       "description": {
         "summary": "Moves the data of the shop to a new format.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Moves the data of the shop to a new format.",
           "place": {
@@ -46,6 +47,7 @@
       "outputs": [],
       "description": {
         "summary": "Runs the shop command line.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Runs the shop command line.",
           "place": {
@@ -83,6 +85,7 @@
       ],
       "description": {
         "summary": "The command line of the shop.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The library of the shop command line.",
           "place": {
@@ -125,6 +128,7 @@
       "outputs": [],
       "description": {
         "summary": "Reads the arguments of the command line.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Reads the arguments of the command line.",
           "place": {
@@ -159,6 +163,7 @@
       "outputs": [],
       "description": {
         "summary": "The parts that the library and the command share.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The parts that the library and the command share.",
           "place": {
@@ -193,6 +198,7 @@
       "outputs": [],
       "description": {
         "summary": "The commands that a person can run.",
+        "descriptionFile": null,
         "docComment": {
           "text": "The commands that a person can run.",
           "place": {
@@ -227,6 +233,7 @@
       "outputs": [],
       "description": {
         "summary": "Plans the work of one run.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Plans the work of one run.",
           "place": {
@@ -261,6 +268,7 @@
       "outputs": [],
       "description": {
         "summary": "Plans the steps of one migration.",
+        "descriptionFile": null,
         "docComment": {
           "text": "Plans the steps of one migration.",
           "place": {

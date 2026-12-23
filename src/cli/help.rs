@@ -7,7 +7,7 @@ use ikarita_model::NAME;
 use super::args::Topic;
 use super::listing::{command_lines, example_lines, has_setup};
 
-mod template;
+mod describe;
 
 /// The help text of the topic, with LF at the end of each line.
 #[must_use]
@@ -17,7 +17,7 @@ pub fn help(topic: Topic, version: &str) -> String {
         Topic::Map => map(),
         Topic::Check => check(),
         Topic::Open => open(),
-        Topic::Template => template::template(),
+        Topic::Describe => describe::describe(),
         Topic::Share => share(),
         Topic::Unshare => unshare(),
         Topic::Skill => skill(),
@@ -130,7 +130,8 @@ pages of parts that no longer exist. Commit docs/{NAME}/ with the code.
 Never edit docs/{NAME}/ by hand.
 
 Each map keeps the block of {NAME} in AGENTS.md current (the rules for
-agents), and names each changed part with no description in the code.
+agents), and names each changed part with no description. An entry of a
+description file follows its part when git renames the file.
 
 {setup}Options:
   --dry-run    Write nothing; print what would change
@@ -153,28 +154,28 @@ fn check() -> String {
     let upper = NAME.to_ascii_uppercase();
     format!(
         "\
-Fail when docs/{NAME}/ is not the map of the code, or when a changed
-part has no description.
+Fail when docs/{NAME}/ is not the map of the code, and name each changed
+part with no description.
 
 Usage: {NAME} check [--base <commit>] [--descriptions <fail|warn>] [--json]
 
 Makes the map of the working folder in memory and compares it with the
-files in docs/{NAME}/, byte for byte. With a base commit, it also fails
-when a part that changed since that commit has no description in the
-code; the parts that did not change do not count. Writes nothing. Run it
-in CI at each push and each pull request: the CI job file of {NAME}
-gives the base.
+files in docs/{NAME}/, byte for byte. With a base commit, it also names
+each part that changed since that commit and has no description. That is
+a warning. It fails when {NAME}.toml has \"required = true\" under
+[descriptions]. Writes nothing. Run it in CI at each push and each pull
+request: the CI job file of {NAME} gives the base.
 
 Options:
   --base <commit>        The commit before the change (or {upper}_BASE)
-  --descriptions <mode>  fail (the default), or warn: a changed part with
-                         no description only warns (or {upper}_DESCRIPTIONS)
+  --descriptions <mode>  fail or warn on a changed part with no description,
+                         whatever {NAME}.toml says (or the variable
+                         {upper}_DESCRIPTIONS)
   --json                 Print the result as one JSON document
   -h, --help             Show this help
 
-Exit codes: 0 the map is current and each changed part has a description,
-1 the map is not current or a changed part has no description, 2 the
-check could not run.
+Exit codes: 0 the map is current, 1 the map is not current or a changed
+part needs a description, 2 the check could not run.
 
 Examples:
   {NAME} check
@@ -194,12 +195,12 @@ Usage: {NAME} open [position] [--since <revision>] [--out <file>]
 
 Makes one page that holds everything, also the changes that are not
 committed, and opens it. In a terminal, a server on 127.0.0.1 sends the
-page and waits, so the page can save your description template in
-{NAME}.toml; stop it with Ctrl+C. With --json, or with no terminal, the
-page is a file in the cache folder of the user. The change view compares
-with your last look, or with --since. The page uses the network only
-after a click on Share: then it locks the map and sends only the locked
-map to the share service.
+page and waits, so the page can save the descriptions that you edit; stop
+it with Ctrl+C. With --json, or with no terminal, the page is a file in
+the cache folder of the user. The change view compares with your last
+look, or with --since. The page uses the network only after a click on
+Share: then it locks the map and sends only the locked map to the share
+service.
 
 Arguments:
   position             Where the page starts: the text after # in the
