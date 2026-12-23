@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: the change"
 description: "Specifies what the core calculates for the change view: the change of each part, of each relation and of each line, the mark \"may be affected\", the mark \"description not updated\", the counts of a level, the data that the page gets, and the tests."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T17:43:39+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T17:31:23+09:00" }
 ---
 
 This file specifies what the core calculates for the change view: the
@@ -249,7 +249,8 @@ and [Sharing](/spec/14a-sharing.md) own the complete page data.
 Change       { parts: [PartChange], removedParts: [Part],
                levels: [LevelChange] }
 PartChange   { part, change, changedInside, descriptionNotUpdated,
-               entryPoints: [ItemChange], pages: [ItemChange] }
+               entryPoints: [ItemChange], pages: [ItemChange],
+               files: [Path] }     // only for a changed folder part
 ItemChange   { item: EntryPoint | Page, change }   // change: "new" | "removed"
 LevelChange  { open, boxes: [BoxMark], lines: [LineChange], counts: Counts }
 BoxMark      { part, mark }        // mark: "new" | "changed" | "removed" | "may-be-affected"
@@ -264,6 +265,10 @@ Counts       { new, changed, removed, mayBeAffected }
   model ([The content of a part](/spec/02b-part-content.md)). `item` is
   the `EntryPoint` or the `Page` of the model, with its fields of now for
   a new item and of before for a removed item.
+- `files`: the new, changed and removed files of a content folder or a
+  static folder with `change: "changed"`, in byte order, all of them
+  ([28a](/spec/28a-content-and-static-folders.md), D507). Each other part has no
+  key `files`.
 - `removedParts`: the `Part` of before (the form of
   [The map data](/spec/02c-map-data.md)) of each removed part, with all
   its fields, sorted by `name`, so that the page can draw its box and its

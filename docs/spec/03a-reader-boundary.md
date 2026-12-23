@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the reader boundary"
 description: "Specifies what a reader is, what it receives and gives back, its errors, the rules that each reader obeys, the outside commands, and the patterns."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T17:38:38+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T17:31:23+09:00" }
 ---
 
 This file specifies the boundary between the readers and the core: what a
@@ -128,9 +128,11 @@ Facts          { parts: [PartFact], uses: [UsesFact],
                  joins: [StableName], hosts: [StableName],            // 0.1.0-alpha.13 (27a, D423)
                  folderWords: [FolderWord],                           // 0.1.0-alpha.13 (27b, D431)
                  inside: [StableName],                                // 0.1.0-alpha.13 (27a, D440)
-                 localCalls: [LocalCallFact], listens: [ListenFact] } // 0.1.0-alpha.13 (27c, D441)
+                 localCalls: [LocalCallFact], listens: [ListenFact], // 0.1.0-alpha.13 (27c, D441)
+                 reads: [ReadFact] }                                  // the paths that the code reads (28a, D541)
 FolderWord     { folder: Path, word: string }  // the word of a known folder of an App of hosts (27b)
 LocalCallFact  { from: StableName, port: u16, address: string, variable: string?, place: Place }  // a local address (27c)
+ReadFact       { from: StableName, path: Path, open: bool, place: Place }  // path: from the root, in the tree or not; open: the code adds names to it (28a)
 ListenFact     { app: StableName, port: u16 }  // a program that listens on a port (27c)
 ServedFact     { fromPath: Path, toPath: Path, place: Place, name: string }  // served-folder (19d)
 WorkerMainFact { file: Path, main: Path, place: Place }  // the main of one scope of a Wrangler file, from the root (07e)

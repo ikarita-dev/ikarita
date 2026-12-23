@@ -4,7 +4,7 @@ title: "ikarita spec — the website that a Worker serves"
 description: "How the map gets the line from a Cloudflare Worker to the website that it serves, from assets.directory of the Wrangler file and with no build, and what the TypeScript and JavaScript reader needs from the model, the core and the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:17:09+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T17:31:23+09:00" }
 ---
 
 This file is the fourth of five files on the TypeScript and JavaScript
@@ -119,7 +119,7 @@ Each relation is exact, except where the table says it.
 | `main: crates/api/build/index.js`, `directory: dist`, a Vite website in the root folder | `crate:api` | `js-app:.` |
 | `main: crates/api/build/index.js`, `directory: dist`, a Vite website in the root folder and another one in `admin/` | `crate:api` | `js-app:.`, **approximate** (dashed): the build of `admin/` can also write `dist` |
 | `worker/wrangler.toml` with `main = "build/index.js"`, `directory = "../web"`, a plain website | the crate in `worker` | `js-app:web` |
-| `main: src/index.ts`, `directory: ./public/`, one package | `js-file:src/index.ts` | `js-folder:public`, inside the App |
+| `main: src/index.ts`, `directory: ./public/`, one package | `js-file:src/index.ts` | `static-folder:public`, inside the App: the static folder (28a, D501) |
 | `main = "build/index.js"`, `directory = "public"` with only CSS, one crate | no line, no entry | |
 | no `main`, `directory: ./dist` | no line | |
 

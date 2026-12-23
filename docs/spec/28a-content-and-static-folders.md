@@ -1,18 +1,15 @@
 ---
 type: Spec
 title: "ikarita spec 28a — content folders and static folders: the rule, the parts, the lines, the route where the content is shown, and the stacks"
-description: "How the map shows the pieces of an app that are not code: a folder of content that the code reads (lessons, articles, data files) as a data part on level 1, and the static folder that a website serves (fonts, pictures, text files) as a part inside its App. One box for each folder, with facts in place of a description, a line from the parts that read it, and the fact `shown at`: the pages and routes that show the content. The stacks of the first release and of the second release. A draft: the owner has answered four questions; the spec as a whole is not accepted."
+description: "How the map shows the pieces of an app that are not code: a folder of content that the code reads (lessons, articles, data files) as a data part on level 1, and the static folder that a website serves (fonts, pictures, text files) as a part inside its App. One box for each folder, with facts in place of a description, a line from the parts that read it, and the fact `shown at`: the pages and routes that show the content. The stacks of the first release and of the second release. The owner accepted the design on 2026-12-23; release A (JavaScript and Ruby) is built."
 tags: [ikarita, spec, content, static, map-every-piece]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T15:50:46+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T17:30:47+09:00" }
 ---
 
 This file is the first of two files on the pieces of an app that are not
-code. It is a draft. The owner answered four questions on 2026-12-23
-(the place of the box, `docs/`, a changed lesson, the route where the
-content is shown); the spec as a whole is not accepted. The rows D500 to
-D512 are in [28b](/spec/28b-content-and-static-work.md), "Proposed
-decisions".
+code. The owner accepted the design on 2026-12-23. The rows D500 to
+D512, and D541 to D545 of the build, are in [decisions](/decisions.md).
 
 | File | What it specifies |
 | --- | --- |
@@ -107,11 +104,14 @@ when the relation comes from a part inside the line.
   `blob/…`). With no link base (a map that is not committed), the path is
   plain text. The page takes the path from the stable name.
 - **The kinds are in the model**, shared by the readers, as `StoreKind`
-  is. A static folder comes from the reader of its App only. A content
-  folder can come from two readers; the core then keeps one part (28b,
-  need 5).
+  is. A static folder comes from the reader of its App. When a website
+  is in the folder of a Rails app, two readers give one `public`: the App
+  on level 1 keeps it (D544). A content folder comes from the core only:
+  a reader gives the path that the code reads (`reads`, 03a), because one
+  reader does not know the code parts of the others (D541).
 - **A folder with no file that counts** (empty, or only hidden files) is
-  no part and gives no line.
+  no part and gives no line. A static folder that holds only code parts
+  stays a part, with `files` = `0` (D544).
 
 ## A static folder takes the place of the folder part of its path
 
@@ -152,7 +152,8 @@ owner confirmed both forms on 2026-12-23.
 
 - The count leaves out hidden files (a name that starts with `.`), the
   files of a left-out folder inside it (19b, 27b) and the files of the
-  code parts inside it.
+  code parts inside it. A code file that its App leaves out, for example a
+  minified file, counts in the quiet line of the App (19b), not here.
 - An HTML page in a static folder counts as a file of `.html`, and it
   stays a page (D333) of the deepest part that contains it (19b): now the
   static folder, not the App. Its label does not change.
@@ -177,7 +178,8 @@ the folder. From a part P it goes to each part that uses P (the relation
 2. **Across Apps: yes.** An import of a package goes to the file of the
    package (19c). When a relation goes to the App itself (rule 4 of 19c),
    the walk treats it as a relation to each part of that App that it has
-   reached. So a shared package that reads the folder leads to the pages
+   reached. A `calls` that goes to the App itself does not count: no route
+   of the App has that path, so it proves nothing. So a shared package that reads the folder leads to the pages
    of each website that uses the package.
 3. **The result.** Each part that the walk reaches gives its **pages
    whose label starts with `/`** and its **entry points of the interface
@@ -269,12 +271,26 @@ reads files. It resolves the path to a file or a folder of the tree.
 - A path from `process.cwd()` or `Rails.root` starts at the App folder.
   A path from `__dirname`, `import.meta.dirname` or `__dir__` starts at
   the folder of the file. A plain string starts at the App folder.
+- **The start is enough** (D542). `path.join(CONTENT, slug)` has the fixed
+  start `CONTENT`, so its folder is known. The reader follows a template,
+  `+` and a name with one value in the same file, at most 4 names, as an
+  address (22a). When the fixed start is a folder of code, the folder can
+  be below it: the read gives the entry of a path that is not a fixed
+  text.
+- A path of `import.meta.glob` with `/` starts at the App folder, with
+  `./` or `../` at the folder of the file, as Vite does. An alias gives
+  nothing.
 - A glob (`content/**/*.mdx`) stops at its first piece with `*`, `?`,
   `[` or `{`: `content`.
 - A path that leaves the repository gives nothing.
 - A path that is not a fixed text, in a call of the list, gives the entry
   `content folders that the code names by a path that is not a fixed
-  text`, with the place, as the addresses of 22a do.
+  text`, with the place of the first one of the file, as the addresses of
+  22a do. A path that is only a parameter of a function is such a path.
+- **Astro** (D542): an import of `astro:content` goes to the file of the
+  content collections (`src/content.config.*`, else
+  `src/content/config.*`), because Astro makes that module from it. So the
+  walk of `shown at` reaches the pages that show a collection.
 
 ## From the path to the folder
 
@@ -285,7 +301,7 @@ the folder of an App.
 | Path P | Folders on the way | Result |
 | --- | --- | --- |
 | `content/lessons/intro.mdx` | `.` has code; `content` has none | `content-folder:content` |
-| `src/data/terms.json` | `src` has code; `src/data` has none | `content-folder:src/data` |
+| `src/data/terms.json`, `src/data/blog` | `src` has code; `src/data` has none | `content-folder:src/data` |
 | `src/terms.json` | `src` has code; no folder after it | none: the file stays a file of its part |
 | `docs/guide.md`, read by kept code | `docs` has no code | `content-folder:docs` (the owner, 2026-12-23) |
 | `public/data/prices.json` in a Next.js app | `public` is the static folder | the static folder, with a line "reads" |
@@ -340,7 +356,7 @@ New entries (02b):
 
 | Text | Place | Until |
 | --- | --- | --- |
-| `content folders that the code names by a path that is not a fixed text` | each call | always |
+| `content folders that the code names by a path that is not a fixed text` | the first call of each file | always |
 | `a static folder that a configuration of the framework moves` | none | always |
 | `pages that show a content folder through more than 6 steps, or with no line of the map` | none | always |
 | `static and content folders of Go and Rust code` | none | the second release |

@@ -3,7 +3,7 @@ type: Spec
 title: "ikarita v0 spec — the interactive page: the card"
 description: "Specifies the card of the selected part: when it shows, where it lies, each section in order with its exact words, what the map did not look for in the code of the part, how a place in the code shows and when it is a link, and the large card."
 tags: [ikarita, spec]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T02:14:48+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T17:31:23+09:00" }
 ---
 
 This file specifies the card: the detail of the selected part (D43). It
@@ -158,6 +158,15 @@ From `0.1.0-alpha.7` a service, a database, a data store and a job also
 have the section `Not known from the code` after `Facts`, with the fixed
 lines of [21d](/spec/21d-services-view.md) (D283), and the words of the
 new facts are there.
+
+**A content folder and a static folder** ([28a](/spec/28a-content-and-static-folders.md),
+D503) have the section `Facts` too, in place of `What it does`, and no
+section `Not known from the code`. `shown at (approximate)` has one item
+on each line. In the change view, the first fact lists the changed files:
+`7 files changed:`, then at most 5 paths, one on each line, then `+2 more`
+(D507). The line "Code" shows the folder, with `/` at its end, and links
+to `tree/<commit>/<path>/`. A folder whose first file is not
+committed has no link.
 
 ## Tags
 

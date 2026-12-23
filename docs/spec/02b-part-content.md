@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the content of a part"
 description: "Specifies the entry points and pages, the descriptions and the first sentence, the relation \"uses\", what the map did not look for, and the files of a part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T12:42:31+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T17:31:23+09:00" }
 ---
 
 This file is the second of five files on the model of ikarita v0. It
@@ -190,6 +190,7 @@ v0 has one relation: A uses B (D45). It comes only from these facts:
 | `address` | an address of the code whose host is an own host, a host of the catalog or a web address, from `0.1.0-alpha.8` ([22a](/spec/22a-addresses.md)) | code part → code part, service or web address | no |
 | `calls` | a call of a website to a path that a part serves, from `0.1.0-alpha.8` ([22c](/spec/22c-website-api-pages.md)) | code part → code part | no |
 | `constant` | a constant name in Ruby code that names a class or module of another file, by the naming rule of Rails; its item of `found` has the name as the code writes it ([27c](/spec/27c-ruby-relations.md), D403) | Ruby file → Ruby file | no |
+| `reads-folder` | a call that reads a file or a folder by a fixed path; its item of `found` has the label of the folder as its name ([28a](/spec/28a-content-and-static-folders.md), D505) | code part → content folder or static folder | no |
 | `use-line` | a `use` line in Rust code | module or crate → module or crate | no |
 | `path` | a path in Rust code, outside a `use` line | module or crate → module or crate | no |
 
@@ -261,6 +262,9 @@ The general entries of v0 are always present. No reader gives them:
 | `entry points of frameworks with no pattern` | D106 |
 | `external services and databases outside Cloudflare` | D33; from `0.1.0-alpha.7` replaced by `outside services and databases that no package of the catalog names` and `services that the code reaches by an address` ([21a](/spec/21a-services-databases.md)); from `0.1.0-alpha.8` the last one is `services that the code reaches by an address from configuration or a variable` ([22a](/spec/22a-addresses.md)) |
 | `tests, examples, benchmarks and build scripts` | D35 |
+| `a static folder that a configuration of the framework moves` | D509 |
+| `pages that show a content folder through more than 6 steps, or with no line of the map` | D509 |
+| `static and content folders of Go and Rust code` | D509, until the second release of [28a](/spec/28a-content-and-static-folders.md) |
 
 Each reader adds its own entries (see the reader files). The core adds
 the entry `binding names with no data store in a Wrangler file`, with the
@@ -305,7 +309,9 @@ The core computes `files`. A reader gives only three facts for it (see
      such a name is read normally (`src/target/` of the module `target`),
      and `src/routes/node_modules/x.js` is skipped;
    - each file whose name starts with `.`;
-   - each markdown file (`.md`, `.mdx`, in any case);
+   - each markdown file (`.md`, `.mdx`, in any case), but in a content
+     folder or a static folder it is content: the deepest such folder that
+     holds it owns it (D507);
    - the lock files `Cargo.lock` and `go.sum`.
 2. **Own files.** Each part claims its `ownFiles`:
    - a module in its own file: its files;
