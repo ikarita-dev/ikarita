@@ -41,6 +41,10 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - which Rust code a cfg condition or a feature turns off
 - worker::Router routes that are not in one chain from Router::new
 
+## Languages that the map cannot read
+
+- Shell: 1 file
+
 ## Descriptions
 
 0 of 450 parts have no description in the code.

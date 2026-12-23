@@ -7,12 +7,14 @@
 #   commit.
 # - Each page of the site: 200. Its body is not compared, because the
 #   service puts the report line in.
+# - /install.sh and /llms.txt (30a): 200; their bytes are checked under
+#   /site/ with the other files.
 set -euo pipefail
 
 assets=share-service/assets
 fetched=$(mktemp)
 files=$(cd "$assets" && find "v/$VERSION" site -type f ! -path 'site/*.html' | sort)
-pages="/ /privacy /example /guide/"
+pages="/ /privacy /example /guide/ /install.sh /llms.txt"
 for page in "$assets"/site/guide/*.html; do
   name=$(basename "$page" .html)
   if [ "$name" != start ]; then pages="$pages /guide/$name"; fi

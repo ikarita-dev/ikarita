@@ -16,6 +16,9 @@
 //!   `site.js` is the licence comment and `site.js`.
 //! - The fonts with their licence texts, the pictures, the icon and
 //!   `robots.txt` are copied as they are.
+//! - `install.sh` and `llms.txt` (30a) get `{{NAME}}`, `{{NAME_UPPER}}`
+//!   and `{{VERSION}}`: the install script installs the version of the
+//!   site by default (D531).
 //! - `example.html` is the view of this version with the snapshot of
 //!   example-shop in its data block (`example/shop.json`), for the live
 //!   map of the home page.
@@ -70,6 +73,9 @@ const COPIED_FOLDERS: [&str; 2] = ["fonts", "img"];
 
 /// The files that are copied as they are.
 const COPIED_FILES: [&str; 2] = ["icon.svg", "robots.txt"];
+
+/// The texts with the tokens of the name and the version (30a).
+const TEXTS: [&str; 2] = ["install.sh", "llms.txt"];
 
 /// The snapshot of the live map of the home page.
 const EXAMPLE: &str = "example/shop.json";
@@ -270,6 +276,10 @@ pub fn site_files(root: &Path, version: &str) -> Result<Vec<(String, Vec<u8>)>, 
     }
     for name in COPIED_FILES {
         files.push((format!("site/{name}"), read(&root.join(SITE).join(name))?));
+    }
+    for name in TEXTS {
+        let text = source_text(root, name)?.replace("{{NAME_UPPER}}", &NAME.to_ascii_uppercase());
+        files.push((format!("site/{name}"), named(&text, version).into_bytes()));
     }
     files.push((
         "site/example.html".to_owned(),

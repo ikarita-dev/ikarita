@@ -32,6 +32,9 @@ x-ikarita-format: "1"
 >   `site.js` is the licence comment and `site.js`.
 > - The fonts with their licence texts, the pictures, the icon and
 >   `robots.txt` are copied as they are.
+> - `install.sh` and `llms.txt` (30a) get `{{NAME}}`, `{{NAME_UPPER}}`
+>   and `{{VERSION}}`: the install script installs the version of the
+>   site by default (D531).
 > - `example.html` is the view of this version with the snapshot of
 >   example-shop in its data block (`example/shop.json`), for the live
 >   map of the home page.
@@ -42,9 +45,9 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`xtask/src/site.rs:26`](../../../../xtask/src/site.rs#L26)
-- [crate `ikarita-view`](../ikarita-view.md) · approximate · `use` line, and 1 relation of a part inside · [`xtask/src/site.rs:27`](../../../../xtask/src/site.rs#L27)
-- [module `xtask::error`](error.md) · approximate · `use` line, path in the code · [`xtask/src/site.rs:29`](../../../../xtask/src/site.rs#L29)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`xtask/src/site.rs:29`](../../../../xtask/src/site.rs#L29)
+- [crate `ikarita-view`](../ikarita-view.md) · approximate · `use` line, and 1 relation of a part inside · [`xtask/src/site.rs:30`](../../../../xtask/src/site.rs#L30)
+- [module `xtask::error`](error.md) · approximate · `use` line, path in the code · [`xtask/src/site.rs:32`](../../../../xtask/src/site.rs#L32)
 
 ## Used by
 

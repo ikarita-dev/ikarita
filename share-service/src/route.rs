@@ -76,9 +76,13 @@ pub async fn answer(
         }
         return pages::view_file(platform, version, name).await;
     }
-    let file = path
-        .strip_prefix("/site/")
-        .or((path == "/robots.txt").then_some("robots.txt"));
+    // `/robots.txt`, the install script and the page for agents (30a)
+    // are files of the site at the top.
+    let file = path.strip_prefix("/site/").or_else(|| {
+        ["/robots.txt", "/install.sh", "/llms.txt"]
+            .contains(&path.as_str())
+            .then(|| &path[1..])
+    });
     if let Some(name) = file {
         if !reads {
             return answer::method(&method, READ);

@@ -1,7 +1,8 @@
 //! The pages and the files of the site (D180, 14e "The pages of the
 //! service"): `/`, `/privacy`, the guide at `/guide/` and
-//! `/guide/<page>`, the live map at `/example`, `/robots.txt`, and the
-//! files at `/site/<path>`. A page of the site is a file of
+//! `/guide/<page>`, the live map at `/example`, `/robots.txt`, the
+//! install script at `/install.sh`, the page for agents at `/llms.txt`,
+//! and the files at `/site/<path>`. A page of the site is a file of
 //! `assets/site/`; its route is its only address.
 
 use crate::answer::{self, Answer, EXAMPLE_POLICY, HOME_POLICY, HTML, ONE_HOUR, SITE_POLICY};
@@ -87,7 +88,8 @@ fn file_type(name: &str) -> Option<&'static str> {
         "webp" => Some("image/webp"),
         "png" => Some("image/png"),
         "svg" => Some("image/svg+xml"),
-        "txt" => Some("text/plain; charset=utf-8"),
+        // The install script is text: a browser shows it (30a).
+        "txt" | "sh" => Some("text/plain; charset=utf-8"),
         _ => None,
     }
 }
@@ -106,7 +108,8 @@ fn is_site_path(path: &str) -> bool {
 }
 
 /// `GET /site/<path>` (the style, the script, the fonts, their licence
-/// texts, the pictures and the icon), and `GET /robots.txt`.
+/// texts, the pictures and the icon), and `GET /robots.txt`,
+/// `GET /install.sh` and `GET /llms.txt` (30a).
 pub async fn file(platform: &impl Platform, path: &str) -> Answer {
     let Some(kind) = file_type(path).filter(|_| is_site_path(path)) else {
         return error_page(platform, "no-page", 404, None).await;
