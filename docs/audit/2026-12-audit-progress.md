@@ -20,8 +20,8 @@ phases. Each fix and each prototype starts from the base.
 | 1b | Done | [Reader, child and path checks](2026-12-notes/1b-readers.md) in `a0ac1282`. |
 | 1c | Done | [Git](2026-12-notes/1c-git.md) in `8d05494f` and [page and local server](2026-12-notes/1c-page.md) in `2413ebc5`. |
 | 1d | Done | [Share and service](2026-12-notes/1d-share.md) in `2fa4b2e5`, [dependencies and release](2026-12-notes/1d-supply.md) in `439f447b`. |
-| 1e | Running | Measure the CLI, page time and memory on real apps. |
-| 1f | Not started | Verify each finding, fix it where possible and report. |
+| 1e | Done | The seven items below cover the CLI and the browser on all stacks. |
+| 1f | Running | Check each repair before its pull request, then report. |
 | 2a | Not started | Select public apps and make maps of all the apps. |
 | 2b | Not started | Ask one reader for each map to answer nine questions. |
 | 2c | Not started | Have a different reader check each answer against code. |
@@ -68,8 +68,17 @@ The full baseline `cargo xtask ci` passed. The test harnesses reported
 | CLI | Done | [140 commands on 14 apps](2026-12-notes/1e-cli.md) in `31e0894a`. Each repeat preserved bytes and file times. |
 | Speed | Done | [Five debug tests and 50 release maps](2026-12-notes/1e-speed.md) in `4bd9bb64`. |
 | Inputs | Done | [14 clean comparisons](2026-12-notes/1e-inputs.md) in `d84c116c`. |
-| Page | Running | Measure the start and the level with the most boxes and lines of each app. |
-| Ruby | Not started | Check the local result above one second with a second sample. |
+| Page | Done | [28 positions and the line drawing proof](2026-12-notes/1e-page.md) in `26403a11`. |
+| Ruby | Done | [Second sample and parser profile](2026-12-notes/1e-ruby.md) in `47a6cf90`. The target computer differs. |
 
-Keep the timing groups separate. Test the browser setup race as F2 in 1f.
+| Item of 1f | State | Branch and next step |
+| --- | --- | --- |
+| F1 | Running | `fix/fleet-size-check`. Show the two limits in the Rust test. |
+| F2 | Running | `fix/browser-service-ports`. Test the [service start](2026-12-notes/1e-browser-start.md) in `012d2e5a`. |
+| F3 | Running | `perf/reuse-map-lines`. Test the repeated drawing of equal lines. |
+| Report | Not started | Link the repairs, measurements, risks and limits. |
+
+First check that each regression test fails on the base. Test the
+three builds on all the inputs. Keep the timing groups separate.
+
 No stop for a usage limit.
