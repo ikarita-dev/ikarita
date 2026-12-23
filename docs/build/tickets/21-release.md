@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T19:35:03+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T20:41:46+09:00" }
 ---
 
 ## Question
@@ -377,8 +377,17 @@ It is the first release whose site has `install.sh` and `llms.txt`:
 The release `0.1.0-alpha.18` (release A of the content folders and the
 static folders, `28a` and `28b`, D500 to D512 and D541 to D546: one box
 for each folder, `shown at`, and the changed files of a folder, for
-JavaScript, TypeScript and Ruby) is prepared, and nothing is published.
-The branch starts from the merge of `feat/folders-a` into `development`.
+JavaScript, TypeScript and Ruby) was followed on 2026-12-23 (run
+51320148895), with the tag on 0db0ec8b (run 51313229145 of `ci`, third
+attempt); each job passed. The lead pushed the tag and approved the
+environment `release` two times, because the owner asked for it for this
+release only. After step 9 the public install script installed
+`0.1.0-alpha.18` on macOS arm64, in a temporary folder. In the runs of
+`ci` on this day, GitHub often had no free runner for the jobs on
+`macos-15`: the job is cancelled after 15 minutes with no step and the
+message "not acquired by Runner"; `gh run rerun <id> --failed` runs it
+again. The branch starts from the merge of `feat/folders-a` into
+`development`.
 It adds no crate: the list of `.github/release/publish-new-crates.sh` is
 empty (its dry run says "nothing to publish"), and the thirteen crates
 are the thirteen of `0.1.0-alpha.17`, so the job `crates` publishes the
