@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T02:15:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T02:34:37+09:00" }
 ---
 
 ## Question
@@ -456,6 +456,54 @@ do not change. The map data has format 7 and the snapshot is version 9
     exit 1.
   - After the new map, `check` of `0.1.0-alpha.18` gives `tool-older` and
     exit 2. The README tells the user.
+
+The release `0.1.0-alpha.20` (release A of the PHP reader, `31a` to `31d`,
+D552 to D575 and D597 to D608) is prepared, and nothing is published. The
+branch starts from the merge of `feat/php-a` into `development`
+(c026a578). It is a release with a new crate, `ikarita-reader-php`, the
+fourteenth, so it uses the steps of "A new crate" of
+[16b](/spec/16b-tests-release.md):
+
+- **The list** of `.github/release/publish-new-crates.sh` is
+  `ikarita-model ikarita-jsonc ikarita-reader-php`, in this order: the new
+  crate needs the two others at the same version, and they need no crate
+  of the tool. A list with no `ikarita-jsonc` would stop the publish of the
+  new crate, because crates.io does not have `ikarita-jsonc` at this
+  version before step 8.
+- **The dry run** of the script passes: it says that the first two are on
+  crates.io without `0.1.0-alpha.20` and that `ikarita-reader-php` is new,
+  and the three crates build from their packages.
+- **The job `crates`** has `ikarita-reader-php` after `ikarita-reader-ruby`
+  and before `ikarita`. It skips the three crates of the script and
+  publishes the other eleven with Trusted Publishing.
+- **After the script,** the new crate gets its trusted publisher
+  (`ikarita-dev/ikarita`, `release.yml`, environment `release`) and its
+  other owners, as `ikarita-reader-ruby`; then the job runs again.
+
+`cargo xtask view --check 0.1.0-alpha.20` passes; the views of
+`0.1.0-alpha.2` to `0.1.0-alpha.19` do not change. The map data has format
+8 and the snapshot is version 10 (D575):
+
+- **An older share.** A share of `0.1.0-alpha.19` holds a snapshot 9 with
+  map data of format 7, and opens with the view of its version. The test of
+  the older shares gives it the live map that `0.1.0-alpha.19` made for its
+  site (`snapshot-9.json`). A real share that the published
+  `0.1.0-alpha.19` sent to a local service with this commit also opened
+  with its view.
+- **A repository on `0.1.0-alpha.19`.** The published `0.1.0-alpha.19` made
+  the map of five examples, then a release build of this commit ran on
+  each. `check` on the old map gives exit 1 and `open` exit 0, each with
+  the note of the older map. After the new map, `check` of
+  `0.1.0-alpha.19` gives exit 2.
+  - `example-shop` (no PHP): only the version changes, in three files.
+  - `php-laravel-shop`: the old first page said `PHP: 23 files`. The new
+    map has 35 new pages, and 5 pages of the old JavaScript box go.
+  - `php-symfony-desk` and `php-website-plain`: 20 and 9 new pages.
+  - `ruby-rails-vite`: the pages of the JavaScript move into the box of the
+    app (D604).
+  - The description of a JavaScript file stays; its entry goes to the
+    description file of the app. An entry of the old JavaScript box gives
+    the warning `description-orphan`, and `describe --prune` removes it.
 
 **What is built.** `.github/workflows/release.yml`, as
 [16b](/spec/16b-tests-release.md) says ("The release" and "The workflow
