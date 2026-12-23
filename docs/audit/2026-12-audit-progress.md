@@ -73,7 +73,7 @@ The full baseline `cargo xtask ci` passed. The test harnesses reported
 
 | Item of 1f | State | Branch and next step |
 | --- | --- | --- |
-| F1 | Running | `fix/fleet-size-check`. Test `27f934d0` showed both one-byte overruns. The three fleet tests pass at `6daef553`. Check all gates. |
+| F1 | Running | `fix/fleet-size-check`. Test `27f934d0` showed both one-byte overruns. [PR 21](https://github.com/ikarita-dev/ikarita/pull/21) at `6daef553` passed local checks. Check its CI. |
 | F2 | Running | `fix/browser-service-ports`. [Start failure](2026-12-notes/1e-browser-start.md) in `012d2e5a`. Test `049f5c95` showed three port selections and one log. At `32d61c81` all five setup tests and two real starts pass. Check all gates. |
 | F3 | Running | `perf/reuse-map-lines`. Test `6a65d184` showed zero retained groups. At `0601f633` all 12 motion and line tests pass. Check the times and all gates. |
 | Report | Not started | Link the repairs, measurements, risks and limits. |
