@@ -29,31 +29,42 @@ pub struct EntryText {
     pub by: Option<String>,
     #[serde(deserialize_with = "required")]
     pub at: Option<String>,
+    /// The full hash of `HEAD` when the text was written (29a, D592).
+    #[serde(deserialize_with = "required")]
+    pub commit: Option<String>,
     /// True when the hash of the code of the entry is not the hash of the
     /// code of this map.
     pub code_changed: bool,
 }
 
 impl EntryText {
-    /// The quiet line under the text (29a, "Old text"; D517): `Written by
-    /// <by> on <date>.`, and that the code changed after the text. `None`
-    /// when the entry says nothing of it.
+    /// The quiet line under the text (29a, "Old text"; D517, D592):
+    /// `Written by <by> on <date>, for commit <short>.`, and that the code
+    /// changed after the text. `None` when the entry says nothing of it.
     #[must_use]
     pub fn written(&self) -> Option<String> {
-        let date = self.at.as_deref().map(|at| at.get(..10).unwrap_or(at));
-        let mut line = match (&self.by, date) {
-            (Some(by), Some(date)) => format!("Written by {by} on {date}."),
-            (Some(by), None) => format!("Written by {by}."),
-            (None, Some(date)) => format!("Written on {date}."),
-            (None, None) => String::new(),
-        };
-        if self.code_changed {
-            if !line.is_empty() {
-                line.push(' ');
-            }
-            line.push_str("The code changed after this text.");
+        let mut words = Vec::new();
+        if let Some(by) = &self.by {
+            words.push(format!(" by {by}"));
         }
-        (!line.is_empty()).then_some(line)
+        if let Some(at) = &self.at {
+            words.push(format!(" on {}", at.get(..10).unwrap_or(at)));
+        }
+        if let Some(commit) = &self.commit {
+            let comma = if words.is_empty() { "" } else { "," };
+            words.push(format!(
+                "{comma} for commit {}",
+                commit.get(..7).unwrap_or(commit)
+            ));
+        }
+        let mut line = Vec::new();
+        if !words.is_empty() {
+            line.push(format!("Written{}.", words.concat()));
+        }
+        if self.code_changed {
+            line.push("The code changed after this text.".to_owned());
+        }
+        (!line.is_empty()).then(|| line.join(" "))
     }
 }
 

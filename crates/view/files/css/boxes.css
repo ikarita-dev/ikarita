@@ -90,8 +90,7 @@
   overflow-wrap: anywhere;
   color: var(--soft);
 }
-.summary.none { font-style: italic; color: var(--earth); }
-.templated .summary.none { color: var(--quiet); }
+.summary.none { font-style: italic; }
 .summary code { font-size: 0.95em; }
 /* A package name never breaks at a hyphen (D442). */
 .summary code.whole { white-space: nowrap; }

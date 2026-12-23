@@ -81,5 +81,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 3
 
-- [module `fleet-cli::auth`](fleet-cli/auth.md) · No description in the code. · uses 1, used by 1
+- [module `fleet-cli::auth`](fleet-cli/auth.md) · No description yet. · uses 1, used by 1
 - [module `fleet-cli::state`](fleet-cli/state.md) · The state of the command-line tool of the fleet. · uses 0, used by 2

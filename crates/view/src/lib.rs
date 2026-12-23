@@ -15,8 +15,8 @@
 use ikarita_model::NAME;
 
 mod policy;
+pub mod served;
 pub mod service;
-pub mod template;
 
 pub use policy::policy;
 
@@ -264,7 +264,7 @@ fn page(
     };
     let mut content = policy::policy(&[&ground, &script], &[&style], connect);
     if key.is_some() {
-        // The template view comes from the server itself (D391).
+        // The edit of a description comes from the server itself (D526).
         // An empty icon: a browser asks no icon of the server (Firefox
         // asks one of each page that a server sends).
         content = content
@@ -294,7 +294,7 @@ fn page(
     // The served page loads the files of the server next to it, before its own
     // script, which calls it (D391, D526).
     let (link, tag) = if key.is_some() {
-        let (styles, scripts) = template::tags();
+        let (styles, scripts) = served::tags();
         (format!("\n{styles}"), scripts)
     } else {
         (String::new(), String::new())

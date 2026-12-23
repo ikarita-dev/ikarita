@@ -14,7 +14,6 @@ use ikarita_model::NAME;
 use crate::commands::describe::describe;
 use crate::commands::open::{Options, open};
 use crate::commands::share::{self, list, share};
-use crate::commands::template::template;
 use crate::commands::{Run, check::check, hooks::hooks, map::map, skill::skill, unshare::unshare};
 use crate::errors::ErrorMessage;
 use crate::hook::hook;
@@ -45,7 +44,7 @@ pub struct Context<'a> {
     /// True when standard error is a terminal.
     pub err_terminal: bool,
     /// True when standard input is a terminal: with standard output, a
-    /// person waits at the terminal, so `open` and `template` serve the
+    /// person waits at the terminal, so `open` serves the
     /// page (D347).
     pub in_terminal: bool,
 }
@@ -121,14 +120,8 @@ pub fn run(context: Context) -> i32 {
                         service: service.as_deref(),
                         json,
                         serve: terminal && !json && out.is_none(),
-                        template_view: false,
                     };
                     (open(&mut run, &options), json)
-                }
-                Command::Template { name, text, json } => {
-                    let serve = terminal && !json && name.is_none();
-                    let options = (name.as_deref(), text.as_deref());
-                    (template(&mut run, options, serve, json), json)
                 }
                 Command::Describe(options) => {
                     (describe(&mut run, &options, terminal), options.json)
@@ -181,7 +174,7 @@ fn test_release(env: &[(OsString, OsString)]) -> bool {
 }
 
 /// True when the variable `<NAME>_<name>` is `1`. `<NAME>_TEST_TERMINAL`
-/// makes `open` and `template` act as in a terminal, for the tests of the
+/// makes `open` act as in a terminal, for the tests of the
 /// local server (D347).
 fn test_variable(env: &[(OsString, OsString)], name: &str) -> bool {
     let name = format!("{}_{name}", NAME.to_ascii_uppercase());

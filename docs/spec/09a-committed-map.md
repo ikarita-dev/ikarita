@@ -340,7 +340,7 @@ x-ikarita-format: "1"
 ## The description in the header
 
 - A code part with a description: its `summary` (D117).
-- A code part with no description: `No description in the code.` (D52).
+- A code part with no description: `No description yet.` (D52).
 - A part that is not code, for example a data store: its word with an upper case first letter, `: `, then
   each fact `binding` and then the fact of its resource name
   (`database-name`, `bucket-name`, `queue-name` or `class-name`), each as

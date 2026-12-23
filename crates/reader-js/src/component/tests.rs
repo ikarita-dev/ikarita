@@ -1,4 +1,4 @@
-use super::{Flavor, Top, mask, scan, top_of};
+use super::{Flavor, mask, scan};
 use crate::parse::Grammar;
 
 /// The content of each block of a file.
@@ -170,34 +170,6 @@ fn the_html_comment_at_the_top() {
             .html_doc
             .is_none()
     );
-}
-
-#[test]
-fn the_top_of_each_kind_of_file() {
-    assert_eq!(
-        top_of(
-            "a/B.vue",
-            "<template>\n<a/>\n</template>\n<script\n  setup>\n</script>"
-        ),
-        Some(Top::Block { line: 5 })
-    );
-    assert_eq!(
-        top_of("B.vue", "<template><a/></template>"),
-        Some(Top::Html)
-    );
-    assert_eq!(
-        top_of("B.svelte", "<script lang=\"coffee\">a</script>"),
-        Some(Top::Html)
-    );
-    assert_eq!(
-        top_of("B.astro", "\n---\n---\n<p/>"),
-        Some(Top::Block { line: 2 })
-    );
-    assert_eq!(
-        top_of("B.astro", "<p/><script>a()</script>"),
-        Some(Top::Fence)
-    );
-    assert_eq!(top_of("B.ts", "a"), None);
 }
 
 #[test]

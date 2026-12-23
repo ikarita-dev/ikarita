@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "folder app/src"
-description: "No description in the code."
+description: "No description yet."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description in the code.
+No description yet.
 
 ## Entry points and pages
 
@@ -58,21 +58,21 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [TypeScript file `app/src/Footer.tsx`](src/+f+ooter~2etsx.md) · No description in the code. · uses 0, used by 0
-- [TypeScript file `app/src/main.ts`](src/main~2ets.md) · No description in the code. · uses 10, used by 0
+- [TypeScript file `app/src/Footer.tsx`](src/+f+ooter~2etsx.md) · No description yet. · uses 0, used by 0
+- [TypeScript file `app/src/main.ts`](src/main~2ets.md) · No description yet. · uses 10, used by 0
 
 ### Row 2
 
-- [TypeScript file `app/src/client.ts`](src/client~2ets.md) · No description in the code. · uses 1, used by 1
-- [TypeScript file `app/src/dyn.ts`](src/dyn~2ets.md) · No description in the code. · uses 0, used by 1
-- [TypeScript file `app/src/forecast.ts`](src/forecast~2ets.md) · No description in the code. · uses 1, used by 1
-- [TypeScript file `app/src/images.ts`](src/images~2ets.md) · No description in the code. · uses 1, used by 1
-- [TypeScript file `app/src/links.ts`](src/links~2ets.md) · No description in the code. · uses 0, used by 1
-- [TypeScript file `app/src/local.ts`](src/local~2ets.md) · No description in the code. · uses 0, used by 1
+- [TypeScript file `app/src/client.ts`](src/client~2ets.md) · No description yet. · uses 1, used by 1
+- [TypeScript file `app/src/dyn.ts`](src/dyn~2ets.md) · No description yet. · uses 0, used by 1
+- [TypeScript file `app/src/forecast.ts`](src/forecast~2ets.md) · No description yet. · uses 1, used by 1
+- [TypeScript file `app/src/images.ts`](src/images~2ets.md) · No description yet. · uses 1, used by 1
+- [TypeScript file `app/src/links.ts`](src/links~2ets.md) · No description yet. · uses 0, used by 1
+- [TypeScript file `app/src/local.ts`](src/local~2ets.md) · No description yet. · uses 0, used by 1
 
 ### Row 3
 
-- [TypeScript file `app/src/mail.ts`](src/mail~2ets.md) · No description in the code. · uses 1, used by 1
-- [TypeScript file `app/src/notes.ts`](src/notes~2ets.md) · No description in the code. · uses 0, used by 1
-- [TypeScript file `app/src/repo.ts`](src/repo~2ets.md) · No description in the code. · uses 1, used by 1
-- [TypeScript file `app/src/svg.ts`](src/svg~2ets.md) · No description in the code. · uses 0, used by 1
+- [TypeScript file `app/src/mail.ts`](src/mail~2ets.md) · No description yet. · uses 1, used by 1
+- [TypeScript file `app/src/notes.ts`](src/notes~2ets.md) · No description yet. · uses 0, used by 1
+- [TypeScript file `app/src/repo.ts`](src/repo~2ets.md) · No description yet. · uses 1, used by 1
+- [TypeScript file `app/src/svg.ts`](src/svg~2ets.md) · No description yet. · uses 0, used by 1

@@ -305,14 +305,10 @@ fn no_count_of_descriptions_with_no_code_part() {
     }
 }
 
-/// The count line of `map` before a description template (D354).
+/// The count line of `map` (10b).
 fn count_line(none: usize, code: usize) -> String {
-    let (verb, them) = if none == 1 {
-        ("has", "it")
-    } else {
-        ("have", "them")
-    };
+    let verb = if none == 1 { "has" } else { "have" };
     format!(
-        "{none} of {code} parts {verb} no description. To let agents write {them}, run: ikarita template\n"
+        "{none} of {code} parts {verb} no description. Write one with: ikarita describe <part> \"<what it does>\"\n"
     )
 }

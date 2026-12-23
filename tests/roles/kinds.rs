@@ -20,7 +20,7 @@ const FOLDERS: [&str; 3] = ["crates/core/src", "crates/view/src", "crates/view/f
 /// machine value of an output (the Rust kind `binary` and the output
 /// `binary`, D366) is left out: the core and the view name the output.
 fn declared() -> Vec<PartKind> {
-    ikarita::readers::readers(None)
+    ikarita::readers::readers()
         .iter()
         .flat_map(|reader| reader.kinds().iter().copied())
         .filter(|kind| {

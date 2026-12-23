@@ -22,11 +22,23 @@ pub enum Moved {
     Removed { from: String },
 }
 
+/// What happens to the entry of a part that is gone.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Gone {
+    Remove,
+    Keep,
+}
+
 /// Gives each entry its place for the map of now: the entry of a renamed
 /// part goes to its new name, the entry of a removed part goes, and an
 /// entry in the file of another App goes to the file of its App. `head`
 /// is asked only when an entry is no part of the map.
-pub fn settle(all: &mut EntryFiles, now: &Map, head: impl FnOnce() -> Option<Head>) -> Vec<Moved> {
+pub fn settle<'h>(
+    all: &mut EntryFiles,
+    now: &Map,
+    gone: Gone,
+    head: impl FnOnce() -> Option<&'h Head>,
+) -> Vec<Moved> {
     let homes = Homes::of(now);
     let misplaced: Vec<String> = all
         .files
@@ -57,7 +69,8 @@ pub fn settle(all: &mut EntryFiles, now: &Map, head: impl FnOnce() -> Option<Hea
         else {
             continue;
         };
-        match new_parts(old, now, &head, &all.names()).as_slice() {
+        match new_parts(old, now, head, &all.names()).as_slice() {
+            [] if gone == Gone::Keep => {}
             [] => {
                 all.remove(&from);
                 done.push(Moved::Removed { from });
@@ -127,3 +140,6 @@ fn new_path(path: &str, now: &Map, head: &Head) -> String {
         _ => path.to_owned(),
     }
 }
+
+#[cfg(test)]
+mod tests;

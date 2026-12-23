@@ -35,7 +35,6 @@ Indirect: 8 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita-reader-js::component`](component.md) · approximate · 1 relation of a part inside · [`crates/reader-js/src/component/mask.rs:7`](../../../../crates/reader-js/src/component/mask.rs#L7)
-- [module `ikarita-reader-js::custom`](custom.md) · approximate · `use` line · [`crates/reader-js/src/custom.rs:9`](../../../../crates/reader-js/src/custom.rs#L9)
 - [module `ikarita-reader-js::parse`](parse.md) · approximate · `use` line · [`crates/reader-js/src/parse.rs:10`](../../../../crates/reader-js/src/parse.rs#L10)
 - [module `ikarita-reader-js::parts`](parts.md) · approximate · `use` line · [`crates/reader-js/src/parts.rs:14`](../../../../crates/reader-js/src/parts.rs#L14)
 
@@ -46,12 +45,10 @@ Indirect: 15 more parts, through the parts above.
 ```mermaid
 flowchart TB
   crate__ikarita_reader_js__component["module component"]
-  crate__ikarita_reader_js__custom["module custom"]
   crate__ikarita_reader_js__doc["module doc"]:::this
   crate__ikarita_reader_js__parse["module parse"]
   crate__ikarita_reader_js__parts["module parts"]
   crate__ikarita_reader_js__component -.-> crate__ikarita_reader_js__doc
-  crate__ikarita_reader_js__custom -.-> crate__ikarita_reader_js__doc
   crate__ikarita_reader_js__doc -.-> crate__ikarita_reader_js__parse
   crate__ikarita_reader_js__parse -.-> crate__ikarita_reader_js__doc
   crate__ikarita_reader_js__parts -.-> crate__ikarita_reader_js__doc

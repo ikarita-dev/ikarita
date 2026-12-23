@@ -1,5 +1,6 @@
 //! Save and Commit of a description in the page (29c, D524, D525): `POST /description` writes one entry, `POST /commit` commits its one file. The page sends a stable name; the server finds the file (23b, rule 5).
 
+use std::collections::BTreeMap;
 use std::ffi::OsString;
 use std::path::{Path, PathBuf};
 use std::sync::{Mutex, PoisonError};
@@ -11,7 +12,7 @@ use serde_json::{Value, json};
 
 use super::http::Answer;
 use super::routes::error;
-use crate::description_file::{EntryFiles, Homes, Working, label_of, person, written_at};
+use crate::description_file::{EntryFiles, Homes, Moment, Working, label_of, person};
 use crate::errors::ErrorMessage;
 use crate::messages::of_git;
 use crate::repository::Repository;
@@ -45,27 +46,6 @@ pub fn revision_of(root: &Path, file: &str) -> String {
     std::fs::read(root.join(file)).map_or_else(|_| "none".to_owned(), |bytes| revision(&bytes))
 }
 
-/// The description file of each App of the map, by its stable name, and
-/// the one of the parts with no App, by the empty name: its path and its
-/// revision (29c, "Save").
-#[must_use]
-pub fn files_of(root: &Path, map: &Map) -> DescriptionFiles {
-    let homes = Homes::of(map);
-    map.parts
-        .iter()
-        .filter(|part| part.parent.is_none())
-        .filter_map(|part| {
-            let app = part.role == Role::App;
-            let name = if app { part.name.as_str() } else { "" };
-            Some((name.to_owned(), homes.file(part.name.as_str())?.to_owned()))
-        })
-        .map(|(name, file)| {
-            let revision = revision_of(root, &file);
-            (name, [file, revision])
-        })
-        .collect()
-}
-
 /// The answer to a failure of the tool.
 fn failed(failure: &ErrorMessage) -> Answer {
     let status = if failure.code == "descriptions-bad" {
@@ -90,6 +70,38 @@ impl Editor {
 
     fn repository(&self) -> Result<Repository, ErrorMessage> {
         Repository::open(&self.root, &self.env)
+    }
+
+    /// The description file of each App of the map, and of the parts with
+    /// no App (29c, "Save"). `None` when git fails.
+    #[must_use]
+    pub fn files(&self, map: &Map) -> Option<DescriptionFiles> {
+        let homes = Homes::of(map);
+        let files: BTreeMap<&str, &str> = map
+            .parts
+            .iter()
+            .filter(|part| part.parent.is_none())
+            .filter_map(|part| {
+                let app = part.role == Role::App;
+                let name = if app { part.name.as_str() } else { "" };
+                Some((name, homes.file(part.name.as_str())?))
+            })
+            .collect();
+        let paths: Vec<String> = files.values().map(|file| (*file).to_owned()).collect();
+        let ignored = self.repository().ok()?.ignored(&paths).ok()?;
+        Some(
+            files
+                .into_iter()
+                .map(|(name, file)| {
+                    let row = (
+                        file.to_owned(),
+                        revision_of(&self.root, file),
+                        ignored.iter().any(|path| path == file),
+                    );
+                    (name.to_owned(), row)
+                })
+                .collect(),
+        )
     }
 
     /// `POST /description`: `{ part, text, base }`. `file` gives the
@@ -150,8 +162,8 @@ impl Editor {
             return Ok(gone());
         }
         let by = person(repository.git(), &repository.root);
-        let at = written_at(repository.git(), &repository.root)?;
-        working.put(part, text, (&by, &at))?;
+        let when = Moment::now(repository.git(), &repository.root)?;
+        working.put(part, text, (&by, &when))?;
         // The map takes time: look again just before the write.
         if revision_of(&self.root, file) != base {
             return Ok(self.changed(&repository, name));
@@ -163,6 +175,7 @@ impl Editor {
             &json!({
                 "file": file,
                 "revision": revision_of(&self.root, file),
+                "ignored": is_ignored(&repository, file)?,
                 "description": described(&working.made.map, name),
             }),
         ))
@@ -171,7 +184,7 @@ impl Editor {
     /// 409: the file changed after the page loaded, with the entry of the
     /// part now.
     fn changed(&self, repository: &Repository, name: &str) -> Answer {
-        let entry = EntryFiles::load(&self.root, &repository.tree().files)
+        let entry = EntryFiles::load_all(&self.root, &repository.paths)
             .ok()
             .and_then(|(all, _)| {
                 let file = all.files.values().find_map(|file| file.entries.get(name))?;
@@ -215,6 +228,12 @@ impl Editor {
                 &format!("A {word} is in progress. Commit the description file with the {word}."),
             );
         }
+        if is_ignored(&repository, file)? {
+            return refuse(
+                "descriptions-ignored",
+                "git ignores this description file, so there is nothing to commit. The text is only on this computer.",
+            );
+        }
         let one = [file.to_owned()];
         if EntryFiles::load(root, &one).is_err() {
             return refuse(
@@ -246,6 +265,12 @@ impl Editor {
             }
         })
     }
+}
+
+/// True when git ignores the file; a file that git tracks is never ignored
+/// (29a, D593).
+fn is_ignored(repository: &Repository, file: &str) -> Result<bool, ErrorMessage> {
+    Ok(!repository.ignored(&[file.to_owned()])?.is_empty())
 }
 
 /// The part is on the page, but not in the code of now.

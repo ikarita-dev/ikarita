@@ -1,6 +1,6 @@
-// Edit, Save and Commit of a description in the card (29c; D524 to D526),
-// and the choice Description file (29b, D518), in Chromium, Firefox and
-// WebKit, on a real repository with the hooks of the tool.
+// Edit, Save and Commit of a description in the card (29c; D524 to D526,
+// D592, D593), in Chromium, Firefox and WebKit, on a real repository with
+// the hooks of the tool.
 
 const fs = require('node:fs');
 const net = require('node:net');
@@ -23,14 +23,14 @@ const HOSTILE = '<img src=x onerror="window.__bad=1"> pays.\n\n[a]\nb = """';
 
 // A repository with its map and the hooks of the tool; the tool is on the
 // `PATH` of the server, so the hooks run this build.
-function repository(template = 'file') {
+function repository(ignore = '') {
   const scratch = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'edit-')));
   const repo = new ScratchRepo(scratch, 'shop');
   for (const [file, text] of Object.entries(FILES)) {
     fs.mkdirSync(path.dirname(path.join(repo.root, file)), { recursive: true });
     fs.writeFileSync(path.join(repo.root, file), text);
   }
-  if (template) fs.writeFileSync(path.join(repo.root, `${NAME}.toml`), `[descriptions]\ntemplate = "${template}"\n`);
+  if (ignore) fs.writeFileSync(path.join(repo.root, '.gitignore'), ignore);
   const bin = path.join(scratch, 'bin');
   fs.mkdirSync(bin);
   fs.symlinkSync(BINARY, path.join(bin, NAME));
@@ -48,8 +48,8 @@ const card = (page) => page.locator('.card');
 const open = (page, server, file) => page.goto(`${server.url}#sel=js-file:lib/${file}`);
 const read = (repo) => fs.readFileSync(path.join(repo.root, FILE), 'utf8');
 
-async function served(run, template) {
-  const repo = repository(template);
+async function served(run, ignore) {
+  const repo = repository(ignore);
   const server = await serve(repo, ['open']);
   try {
     await run(repo, server);
@@ -61,9 +61,10 @@ async function served(run, template) {
 test('Add a description: the rules, Save, the card, the box, the count and Commit', async ({ page }) => {
   await served(async (repo, server) => {
     const problems = await watch(page);
+    const short = repo.git(['rev-parse', '--short=7', 'HEAD']).trim();
     await open(page, server, 'pay.ts');
     await expect(page.locator('.facts')).toContainText('1 of 3 parts has no description');
-    await expect(card(page).locator('.agent-will')).toHaveText('Your agent will add the description the next time it changes this file.');
+    await expect(card(page).locator('.agent-will')).toHaveText('Your agent will describe this part the next time it changes it.');
     await card(page).locator('.edit-open', { hasText: 'Add a description' }).click();
     const field = card(page).locator('.edit-field');
     const save = card(page).locator('.edit-save');
@@ -83,7 +84,9 @@ test('Add a description: the rules, Save, the card, the box, the count and Commi
     await expect(card(page).locator('.about .doc').first()).toHaveText('<img src=x onerror="window.__bad=1"> pays.');
     await expect(page.locator('.box[data-part="js-file:lib/pay.ts"] .summary')).toHaveText('<img src=x onerror="window.__bad=1"> pays.');
     await expect(page.locator('.box[data-part="js-file:lib/pay.ts"]')).toHaveClass(/selected/);
-    await expect(card(page).locator('.about .age')).toHaveText('Written by human:Ada on 2026-01-01.');
+    await expect(card(page).locator('.about .age')).toHaveText(`Written by human:Ada on 2026-01-01, for commit ${short}.`);
+    // No link with no remote on GitHub.
+    await expect(card(page).locator('.about .age a')).toHaveCount(0);
     await expect(page.locator('.facts')).not.toContainText('no description');
     expect(read(repo)).toContain('by = "human:Ada"');
     fs.writeFileSync(path.join(repo.root, 'other.txt'), 'mine\n');
@@ -131,19 +134,17 @@ test('Edit starts from the comment, the card shows both texts, and the keys', as
     await field.fill('Keeps what a user buys.');
     await card(page).locator('.edit-save').click();
     await expect(card(page).locator('.text-from')).toHaveText(['From the description file', 'From the doc comment']);
-    // Before the template file, the words say where a team keeps them.
-    await expect(card(page).locator('.edit-say')).toHaveText('The description file now holds this text. To keep descriptions only there, choose Description file in the template view.');
     expect(fs.readFileSync(path.join(repo.root, 'lib/cart.ts'), 'utf8')).toBe(FILES['lib/cart.ts']);
     // The code changes: a quiet line, at the next start.
     fs.appendFileSync(path.join(repo.root, 'lib/cart.ts'), '// more\n');
     const again = await serve(repo, ['open']);
     try {
       await open(page, again, 'cart.ts');
-      await expect(card(page).locator('.about .age').first()).toHaveText('Written by human:Ada on 2026-01-01. The code changed after this text.');
+      await expect(card(page).locator('.about .age').first()).toHaveText(/^Written by human:Ada on 2026-01-01, for commit [0-9a-f]{7}\. The code changed after this text\.$/);
     } finally {
       await stop(again);
     }
-  }, 'doc');
+  });
 });
 
 test('a file that changed is never written over, and a commit that git refuses says why', async ({ page }) => {
@@ -201,28 +202,41 @@ test('a page in a file shows the texts and has no Edit', async ({ page }) => {
   repo.run(['open', '--out', file]);
   await page.goto(`file://${file}#sel=js-file:lib/cart.ts`);
   await expect(card(page).locator('.text-from')).toHaveCount(2);
-  await expect(card(page).locator('.about .age').first()).toHaveText('Written by tool/model on 2026-01-01.');
+  await expect(card(page).locator('.about .age').first()).toHaveText(/^Written by tool\/model on 2026-01-01, for commit [0-9a-f]{7}\.$/);
   await expect(page.locator('.edit, .edit-open')).toHaveCount(0);
   expect(fs.readFileSync(file, 'utf8')).not.toContain('sha256:');
 });
 
-test('the choice Description file previews the entry and saves the template', async ({ page }) => {
-  const repo = repository(null);
-  const server = await serve(repo, ['template']);
-  try {
-    await page.goto(server.url);
-    await page.locator('.tpl-row', { hasText: 'Description file' }).locator('input').check();
-    await expect(page.locator('.tpl-row code').first()).toHaveText(`docs/${NAME}/descriptions/…`);
-    await expect(page.locator('.about > .tpl-chip')).toHaveText('Preview: Description file');
-    await expect(card(page).locator('.tpl-on').last()).toHaveText(`In ${FILE}`);
-    await expect(page.locator('.tpl-entry .tpl-add').first()).toHaveText('["js-file:lib/pay.ts"]');
-    await expect(page.locator('.edit-open')).toHaveCount(0);
-    await page.locator('.tpl-save').click();
-    await expect(page.locator('.facts .tpl-chip')).toHaveText('✓ Description file');
-    expect(fs.readFileSync(path.join(repo.root, `${NAME}.toml`), 'utf8')).toContain('template = "file"');
-  } finally {
-    await stop(server);
-  }
+test('a file that git ignores has Save, a quiet line that says why, and no Commit', async ({ page }) => {
+  await served(async (repo, server) => {
+    await open(page, server, 'pay.ts');
+    await card(page).locator('.edit-open').click();
+    await card(page).locator('.edit-field').fill('Only here.');
+    await card(page).locator('.edit-save').click();
+    await expect(card(page).locator('.edit-note')).toHaveText(`✓ Saved in ${FILE}.`);
+    await expect(card(page).locator('.edit-say')).toHaveText('git ignores this file, so there is nothing to commit. The text is only on this computer.');
+    await expect(card(page).locator('.edit-commit')).toHaveCount(0);
+    await expect(card(page).locator('.edit-open')).toBeFocused();
+    expect(repo.git(['status', '--short'])).toBe('');
+    await page.reload();
+    await expect(card(page).locator('.about .doc')).toHaveText('Only here.');
+  }, `docs/${NAME}/descriptions/\n`);
+});
+
+test('the commit is a link when the places in the code are links', async ({ page }) => {
+  const repo = repository();
+  repo.run(['describe', 'lib/pay.ts', 'Pays.', '--by', 'tool/model']);
+  repo.commitAll();
+  const commit = repo.git(['rev-parse', 'HEAD~1']).trim();
+  repo.git(['remote', 'add', 'origin', 'git@github.com:example-org/shop.git']);
+  repo.git(['update-ref', 'refs/remotes/origin/main', 'HEAD']);
+  const file = path.join(repo.folder, 'page.html');
+  repo.run(['open', '--out', file]);
+  await page.goto(`file://${file}#sel=js-file:lib/pay.ts`);
+  const link = card(page).locator('.about .age a');
+  await expect(link).toHaveText(commit.slice(0, 7));
+  await expect(link).toHaveAttribute('href', `https://github.com/example-org/shop/commit/${commit}`);
+  await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
 });
 
 for (const [width, height] of [[390, 844], [1440, 900], [1920, 1080], [2560, 1440]]) {

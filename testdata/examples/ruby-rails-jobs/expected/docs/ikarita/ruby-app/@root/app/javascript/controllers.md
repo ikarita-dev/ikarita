@@ -70,4 +70,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 2
 
 - [JavaScript file `app/javascript/controllers/application.js`](controllers/application~2ejs.md) · The Stimulus application. · uses 0, used by 1
-- [JavaScript file `app/javascript/controllers/reading_controller.js`](controllers/reading_controller~2ejs.md) · No description in the code. · uses 1, used by 1
+- [JavaScript file `app/javascript/controllers/reading_controller.js`](controllers/reading_controller~2ejs.md) · No description yet. · uses 1, used by 1

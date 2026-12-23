@@ -30,7 +30,7 @@ fn the_words_that_the_skill_quotes_are_in_the_output_of_the_tool() {
         "Inside",
         "Indirect",
         "Code",
-        "No description in the code.",
+        "No description yet.",
         "exact",
         "approximate",
     ] {

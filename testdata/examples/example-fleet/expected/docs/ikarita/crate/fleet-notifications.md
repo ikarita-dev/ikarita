@@ -75,5 +75,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [module `fleet-notifications::model`](fleet-notifications/model.md) · No description in the code. · uses 0, used by 3
+- [module `fleet-notifications::model`](fleet-notifications/model.md) · No description yet. · uses 0, used by 3
 - [module `fleet-notifications::rules`](fleet-notifications/rules.md) · The rules of the notices to the customers. · uses 1, used by 1

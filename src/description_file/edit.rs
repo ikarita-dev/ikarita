@@ -37,7 +37,7 @@ impl<'r> Working<'r> {
         path: Option<OsString>,
     ) -> Result<Working<'r>, ErrorMessage> {
         let tree = repository.tree();
-        let (all, notes) = EntryFiles::load(&tree.root, &tree.files)?;
+        let (all, notes) = EntryFiles::load_all(&tree.root, &repository.paths)?;
         Ok(Working {
             repository,
             made: code_map_of_tree(&tree, path)?,
@@ -57,8 +57,8 @@ impl<'r> Working<'r> {
         code_hash(&self.made.map, part, &files).map_err(|error| ErrorMessage::of_core(&error))
     }
 
-    /// Puts a text into the entry of a part, with its writer, the time and
-    /// the hash of the code now. False when the entry already has this
+    /// Puts a text into the entry of a part, with its writer, the time, the
+    /// commit and the hash of the code now. False when the entry already has this
     /// text for this code: then nothing changes.
     ///
     /// # Errors
@@ -68,7 +68,7 @@ impl<'r> Working<'r> {
         &mut self,
         part: &Part,
         text: &str,
-        (by, at): (&str, &str),
+        (by, when): (&str, &Moment),
     ) -> Result<bool, ErrorMessage> {
         let homes = Homes::of(&self.made.map);
         let code = self.hash(part)?;
@@ -83,7 +83,8 @@ impl<'r> Working<'r> {
             entry: Entry {
                 text: text.to_owned(),
                 by: Some(by.to_owned()),
-                at: Some(at.to_owned()),
+                at: Some(when.at.clone()),
+                commit: when.commit.clone(),
                 code: Some(code),
             },
             unknown: old.map(|old| old.unknown).unwrap_or_default(),
@@ -108,15 +109,30 @@ impl<'r> Working<'r> {
     }
 }
 
-/// The time now with the offset of the clock of the writer: RFC 3339, to
-/// the second (29a, `at`).
-///
-/// # Errors
-///
-/// `git-failed`.
-pub fn written_at(git: &Git, root: &Path) -> Result<String, ErrorMessage> {
-    let (time, offset) = git.clock(root).map_err(|error| of_git(&error))?;
-    Ok(offset_time(time, &offset))
+/// When a text was written (29a, `at` and `commit`).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Moment {
+    /// RFC 3339, to the second, with the offset of the clock of the writer.
+    pub at: String,
+    /// The full hash of `HEAD`; none in a repository with no commit.
+    pub commit: Option<String>,
+}
+
+impl Moment {
+    /// The moment now.
+    ///
+    /// # Errors
+    ///
+    /// `git-failed`.
+    pub fn now(git: &Git, root: &Path) -> Result<Moment, ErrorMessage> {
+        let (time, offset) = git.clock(root).map_err(|error| of_git(&error))?;
+        Ok(Moment {
+            at: offset_time(time, &offset),
+            commit: git
+                .commit_of(root, "HEAD")
+                .map_err(|error| of_git(&error))?,
+        })
+    }
 }
 
 /// The person at the computer (29a, `by`): `human:<user.name of git>`, or

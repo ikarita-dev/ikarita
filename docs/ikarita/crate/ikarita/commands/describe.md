@@ -25,15 +25,15 @@ None.
 - [crate `ikarita-core`](../../ikarita-core.md) · approximate · `use` line · [`src/commands/describe.rs:5`](../../../../../src/commands/describe.rs#L5)
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/commands/describe.rs:6`](../../../../../src/commands/describe.rs#L6)
 - [module `ikarita::cli`](../cli.md) · approximate · 1 relation of a part inside · [`src/commands/describe.rs:10`](../../../../../src/commands/describe.rs#L10)
-- [module `ikarita::description_file`](../description_file.md) · approximate · `use` line, path in the code · [`src/commands/describe.rs:12`](../../../../../src/commands/describe.rs#L12)
-- [module `ikarita::errors`](../errors.md) · approximate · `use` line · [`src/commands/describe.rs:14`](../../../../../src/commands/describe.rs#L14)
-- [module `ikarita::history`](../history.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/commands/describe.rs:16`](../../../../../src/commands/describe.rs#L16)
-- [module `ikarita::messages`](../messages.md) · approximate · `use` line, and 1 relation of a part inside · [`src/commands/describe.rs:18`](../../../../../src/commands/describe.rs#L18)
-- [module `ikarita::output`](../output.md) · approximate · `use` line · [`src/commands/describe.rs:21`](../../../../../src/commands/describe.rs#L21)
-- [module `ikarita::repository`](../repository.md) · approximate · `use` line, path in the code · [`src/commands/describe.rs:22`](../../../../../src/commands/describe.rs#L22)
-- [module `ikarita::shown`](../shown.md) · approximate · `use` line · [`src/commands/describe.rs:23`](../../../../../src/commands/describe.rs#L23)
+- [module `ikarita::description_file`](../description_file.md) · approximate · `use` line, path in the code · [`src/commands/describe.rs:11`](../../../../../src/commands/describe.rs#L11)
+- [module `ikarita::errors`](../errors.md) · approximate · `use` line · [`src/commands/describe.rs:12`](../../../../../src/commands/describe.rs#L12)
+- [module `ikarita::history`](../history.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/commands/describe.rs:14`](../../../../../src/commands/describe.rs#L14)
+- [module `ikarita::messages`](../messages.md) · approximate · `use` line, and 1 relation of a part inside · [`src/commands/describe.rs:16`](../../../../../src/commands/describe.rs#L16)
+- [module `ikarita::output`](../output.md) · approximate · `use` line · [`src/commands/describe.rs:19`](../../../../../src/commands/describe.rs#L19)
+- [module `ikarita::repository`](../repository.md) · approximate · `use` line, path in the code · [`src/commands/describe.rs:20`](../../../../../src/commands/describe.rs#L20)
+- [module `ikarita::shown`](../shown.md) · approximate · `use` line · [`src/commands/describe.rs:21`](../../../../../src/commands/describe.rs#L21)
 
-Indirect: 29 more parts, through the parts above.
+Indirect: 27 more parts, through the parts above.
 
 ## Used by
 

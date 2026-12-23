@@ -27,7 +27,7 @@ None.
 - [crate `ikarita-core`](../../ikarita-core.md) · approximate · 1 relation of a part inside · [`src/commands/open/page_file.rs:12`](../../../../../src/commands/open/page_file.rs#L12)
 - [crate `ikarita-exec`](../../ikarita-exec.md) · approximate · 2 relations of parts inside · [`src/commands/open/browser.rs:12`](../../../../../src/commands/open/browser.rs#L12)
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · 1 relation of a part inside · [`src/commands/open/page_file.rs:13`](../../../../../src/commands/open/page_file.rs#L13)
-- [crate `ikarita-view`](../../ikarita-view.md) · approximate · path in the code, and 2 relations of parts inside · [`src/commands/open.rs:101`](../../../../../src/commands/open.rs#L101)
+- [crate `ikarita-view`](../../ikarita-view.md) · approximate · path in the code, and 2 relations of parts inside · [`src/commands/open.rs:98`](../../../../../src/commands/open.rs#L98)
 - [module `ikarita::commands::now`](now.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/commands/open.rs:12`](../../../../../src/commands/open.rs#L12)
 - [module `ikarita::errors`](../errors.md) · approximate · `use` line, and 2 relations of parts inside · [`src/commands/open.rs:14`](../../../../../src/commands/open.rs#L14)
 - [module `ikarita::history`](../history.md) · approximate · 3 relations of parts inside · [`src/commands/open.rs:15`](../../../../../src/commands/open.rs#L15)
@@ -39,16 +39,15 @@ None.
 - [module `ikarita::setup`](../setup.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/commands/open.rs:19`](../../../../../src/commands/open.rs#L19)
 - [module `ikarita::sharing`](../sharing.md) · approximate · 3 relations of parts inside · [`src/commands/open.rs:20`](../../../../../src/commands/open.rs#L20)
 - [module `ikarita::shown`](../shown.md) · approximate · 2 relations of parts inside · [`src/commands/open/result.rs:11`](../../../../../src/commands/open/result.rs#L11)
-- [module `ikarita::skill`](../skill.md) · approximate · path in the code, and 1 relation of a part inside · [`src/commands/open.rs:122`](../../../../../src/commands/open.rs#L122)
+- [module `ikarita::skill`](../skill.md) · approximate · path in the code, and 1 relation of a part inside · [`src/commands/open.rs:119`](../../../../../src/commands/open.rs#L119)
 - [module `ikarita::snapshot`](../snapshot.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands/open.rs:21`](../../../../../src/commands/open.rs#L21)
 - [module `ikarita::write`](../write.md) · approximate · 1 relation of a part inside · [`src/commands/open/page_file.rs:19`](../../../../../src/commands/open/page_file.rs#L19)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 1 more part, through the parts above.
 
 ## Used by
 
 - [module `ikarita::cli`](../cli.md) · approximate · `use` line · [`src/cli.rs:15`](../../../../../src/cli.rs#L15)
-- [module `ikarita::commands::template`](template.md) · approximate · `use` line · [`src/commands/template.rs:9`](../../../../../src/commands/template.rs#L9)
 
 Indirect: 2 more parts, through the parts above.
 
@@ -68,7 +67,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita::commands::open::page_file`](open/page_file.md) · Where `open` writes the page (10c, "The page file" and "--out"): the cache folder of the user and the name of the page, the write with a temporary file and a rename, the cleanup of old pages, and the checks and the write of `--out`. · uses 6, used by 0
 - [module `ikarita::commands::open::result`](open/result.md) · The result of `open` (10c, "The text output"; 10d, `open`): the text lines, or one JSON document. · uses 4, used by 0
-- [module `ikarita::commands::open::served`](open/served.md) · `open` and `template` in a terminal (23b, D347): the page of the mode `local` with the flag `served`, sent by the local server; the browser opens on its address, the tool prints two lines and waits until the person stops it. · uses 11, used by 0
+- [module `ikarita::commands::open::served`](open/served.md) · `open` in a terminal (23b, D347): the page of the mode `local` with the flag `served`, sent by the local server; the browser opens on its address, the tool prints two lines and waits until the person stops it. · uses 11, used by 0
 
 ### Row 2
 

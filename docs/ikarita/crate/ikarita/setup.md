@@ -38,18 +38,17 @@ None.
 - [module `ikarita::repository`](repository.md) · approximate · `use` line, and 4 relations of parts inside · [`src/setup.rs:30`](../../../../src/setup.rs#L30)
 - [module `ikarita::skill`](skill.md) · approximate · `use` line · [`src/setup.rs:31`](../../../../src/setup.rs#L31)
 
-Indirect: 29 more parts, through the parts above.
+Indirect: 27 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::agents`](agents.md) · approximate · `use` line, and 1 relation of a part inside · [`src/agents.rs:26`](../../../../src/agents.rs#L26)
+- [module `ikarita::agents`](agents.md) · approximate · `use` line, and 1 relation of a part inside · [`src/agents.rs:25`](../../../../src/agents.rs#L25)
 - [module `ikarita::commands`](commands.md) · approximate · 13 relations of parts inside · [`src/commands/check.rs:24`](../../../../src/commands/check.rs#L24)
 - [module `ikarita::description_file`](description_file.md) · approximate · 1 relation of a part inside · [`src/description_file.rs:22`](../../../../src/description_file.rs#L22)
-- [module `ikarita::hook`](hook.md) · approximate · 4 relations of parts inside · [`src/hook/events.rs:27`](../../../../src/hook/events.rs#L27)
-- [module `ikarita::settings`](settings.md) · approximate · 1 relation of a part inside · [`src/settings.rs:24`](../../../../src/settings.rs#L24)
+- [module `ikarita::hook`](hook.md) · approximate · 4 relations of parts inside · [`src/hook/events.rs:26`](../../../../src/hook/events.rs#L26)
 - [module `ikarita::skill`](skill.md) · approximate · 1 relation of a part inside · [`src/skill/at_map.rs:17`](../../../../src/skill/at_map.rs#L17)
 
-Indirect: 12 more parts, through the parts above.
+Indirect: 11 more parts, through the parts above.
 
 ## Neighbours
 
@@ -57,7 +56,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 11 parts inside, 12 related parts outside and 58 relations.
+This part has 11 parts inside, 11 related parts outside and 57 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -83,5 +82,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita::setup::driver`](setup/driver.md) · The merge setting of the clone (11b, "Installing the hooks", step 4; 11d): the two local keys `merge.<name>.name` and `merge.<name>.driver`. · uses 5, used by 1
 - [module `ikarita::setup::lock`](setup/lock.md) · The lock of the installation of the hooks (11b, "Installing the hooks"): one installation at a time in a clone, so that two commands at the same time never move the hook of the repository twice. · uses 1, used by 1
 - [module `ikarita::setup::manager`](setup/manager.md) · The hook managers that the tool knows (11b, "The hook managers"): how the script of a manager is recognised, the configuration files that the check of the hooks reads, the bounded read of a hook or of such a file, and the line that calls the tool. · uses 4, used by 3
-- [module `ikarita::setup::safe_write`](setup/safe_write.md) · The writing of a file of the setup (11b, 11c): the new bytes go to a temporary file in the same folder, get their mode, and are renamed onto the file. · uses 1, used by 6
+- [module `ikarita::setup::safe_write`](setup/safe_write.md) · The writing of a file of the setup (11b, 11c): the new bytes go to a temporary file in the same folder, get their mode, and are renamed onto the file. · uses 1, used by 5
 - [module `ikarita::setup::script`](setup/script.md) · The hook script (11b, "The hook scripts"): one text for each event, with the absolute path of the binary that wrote it. · uses 3, used by 5

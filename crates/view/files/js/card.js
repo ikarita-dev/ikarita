@@ -52,13 +52,11 @@ function aboutSection(part, removed, world) {
   const facts = part.facts.length > 0 && element('ul', 'facts-list', [changedFiles(part, world), ...storeFacts(part).map(([word, value]) => element('li', 'fact', [`${word} `, code(word, value)]))]);
   const text = part.description;
   const bare = !isCode(part) || hasFiles(part);
-  if (bare && !text) return section('about', 'Facts', null, world.template.edit(part, facts || element('p', 'none-here', 'None.')));
+  if (bare && !text) return section('about', 'Facts', null, world.edit(part, facts || element('p', 'none-here', 'None.')));
   let content = [];
-  // After a template: what the agent will do (23a).
   if (!text) {
-    content.push(element('p', 'no-description', 'No description in the code.'), world.templated
-      ? element('p', 'agent-will', `Your agent will add the description${world.templated === 'file' ? '' : ', using your template,'} the next time it changes this file.`)
-      : world.template.button(part));
+    content.push(element('p', 'no-description', 'No description yet.'),
+      element('p', 'agent-will', 'Your agent will describe this part the next time it changes it.'));
   } else {
     // The text of the description file, then the texts of the code. Two
     // texts, or an app with an output, name their sources (D117, D516).
@@ -66,7 +64,7 @@ function aboutSection(part, removed, world) {
     const texts = [[own, 'the description file'], [manifest, manifest && manifest.file], [doc, 'the doc comment']].filter(([block]) => block);
     const named = texts.length > 1 || (!own && part.outputs.length > 0);
     content = texts.map(([block, from]) => element('div', 'text-block', [
-      named && element('div', 'text-from', `From ${from}`), docText(block.text), block === own && element('p', 'age', writtenWords(own))]));
+      named && element('div', 'text-from', `From ${from}`), docText(block.text), block === own && writtenLine(own, world.links)]));
   }
   const age = text && !removed ? world.ages.get(part.name) : null;
   if (ageWords(age)) {
@@ -74,13 +72,13 @@ function aboutSection(part, removed, world) {
     content.push(element('p', changed && changed.descriptionNotUpdated ? 'age earth' : 'age', ageWords(age),
       age.commit ? { title: age.commit } : null));
   }
-  if (!removed) content = [world.template.edit(part, content)];
+  if (!removed) content = [world.edit(part, content)];
   // The base class and the module of Ruby code (D424, D426).
   if (facts) content.push(facts);
   const quiet = removed ? null : leftOutLine(world.leftOut.get(part.name) || []);
   if (quiet) content.push(element('p', 'left-out', quiet));
   if (removed) content.push(element('p', 'removed-since', `Removed since ${(world.compared.commit || '').slice(0, 7)}.`));
-  return section('about', 'What it does', null, (!removed && world.template.preview(part, content)) || content);
+  return section('about', 'What it does', null, content);
 }
 
 // In the order of the small card; the large card puts "Uses" and "Used

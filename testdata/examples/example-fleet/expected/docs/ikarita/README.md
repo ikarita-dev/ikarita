@@ -36,7 +36,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-33 of 149 parts have no description in the code.
+33 of 149 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
@@ -89,13 +89,13 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [crate `fleet-cli`](crate/fleet-cli.md) · binary · The command-line tool of the staff of the fleet. · uses 8, used by 0
 - [crate `fleet-dispatch`](crate/fleet-dispatch.md) · Worker · Gives each new trip to a free driver. · uses 12, used by 0
 - [crate `fleet-reports`](crate/fleet-reports.md) · binary · Writes the daily reports of the fleet. · uses 8, used by 0
-- [crate `fleet-simulator`](crate/fleet-simulator.md) · binary · No description in the code. · uses 6, used by 0
+- [crate `fleet-simulator`](crate/fleet-simulator.md) · binary · No description yet. · uses 6, used by 0
 
 ### Row 2
 
 - [crate `fleet-webhooks`](crate/fleet-webhooks.md) · Worker · Receives the calls of the partners and turns them into events. · uses 10, used by 0
-- [Go module `tools/importer`](go-module/tools-importer.md) · No description in the code. · uses 0, used by 0
-- [Go module `tools/loadgen`](go-module/tools-loadgen.md) · No description in the code. · uses 0, used by 0
+- [Go module `tools/importer`](go-module/tools-importer.md) · No description yet. · uses 0, used by 0
+- [Go module `tools/loadgen`](go-module/tools-loadgen.md) · No description yet. · uses 0, used by 0
 
 ### Row 3
 
@@ -119,7 +119,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [crate `fleet-domain`](crate/fleet-domain.md) · library · The words of the fleet that each crate shares. · uses 2, used by 12
 - [crate `fleet-geo`](crate/fleet-geo.md) · library · Calculates distances and places on the map. · uses 2, used by 4
 - [crate `fleet-storage`](crate/fleet-storage.md) · library · Reads and writes the tables and the files. · uses 7, used by 9
-- [crate `fleet-telemetry`](crate/fleet-telemetry.md) · library · No description in the code. · uses 2, used by 8
+- [crate `fleet-telemetry`](crate/fleet-telemetry.md) · library · No description yet. · uses 2, used by 8
 
 ### Row 6
 

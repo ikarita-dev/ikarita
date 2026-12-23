@@ -19,7 +19,7 @@ The path is `.github/workflows/ikarita.yml` (D70, D68). The exact content
 for a repository with no Go module, written by ikarita 0.1.0:
 
 ```yaml
-# Written by ikarita. When you did not change this file, ikarita writes it again at a new version; else it changes only the line IKARITA_VERSION. It checks that docs/ikarita/ is the map of the code and, after a description template is chosen in ikarita.toml, that each changed part has a description.
+# Written by ikarita. When you did not change this file, ikarita writes it again at a new version; else it changes only the line IKARITA_VERSION. It checks that docs/ikarita/ is the map of the code, and it names each changed part with no description.
 name: ikarita
 on:
   push:

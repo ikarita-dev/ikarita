@@ -17,7 +17,7 @@ x-ikarita-format: "1"
 
 `app › src ›`
 
-- [TypeScript file `app/src/mail.ts`](../js-app/app/src/mail~2ets.md): No description in the code. Package `resend`, address `api.resend.com`.
+- [TypeScript file `app/src/mail.ts`](../js-app/app/src/mail~2ets.md): No description yet. Package `resend`, address `api.resend.com`.
 
 ## What it does
 

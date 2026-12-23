@@ -33,7 +33,6 @@ None.
 - [module `ikarita::commands`](../commands.md) · approximate · `use` line · [`src/hook/agents.rs:12`](../../../../../src/hook/agents.rs#L12)
 - [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/hook/agents.rs:13`](../../../../../src/hook/agents.rs#L13)
 - [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/hook/agents.rs:14`](../../../../../src/hook/agents.rs#L14)
-- [module `ikarita::settings`](../settings.md) · approximate · `use` line, path in the code · [`src/hook/agents.rs:15`](../../../../../src/hook/agents.rs#L15)
 
 ## Used by
 
@@ -42,4 +41,23 @@ None.
 
 ## Neighbours
 
-This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.
+```mermaid
+flowchart TB
+  crate__ikarita_git("crate ikarita-git · library"):::outside
+  crate__ikarita__agents["module agents"]:::outside
+  crate__ikarita__commands["module commands"]:::outside
+  crate__ikarita__hook__agents["module agents"]:::this
+  crate__ikarita__hook__events["module events"]
+  crate__ikarita__hook__replace["module replace"]
+  crate__ikarita__messages["module messages"]:::outside
+  crate__ikarita__repository["module repository"]:::outside
+  crate__ikarita__hook__agents -.-> crate__ikarita_git
+  crate__ikarita__hook__agents -.-> crate__ikarita__agents
+  crate__ikarita__hook__agents -.-> crate__ikarita__commands
+  crate__ikarita__hook__agents -.-> crate__ikarita__messages
+  crate__ikarita__hook__agents -.-> crate__ikarita__repository
+  crate__ikarita__hook__events -.-> crate__ikarita__hook__agents
+  crate__ikarita__hook__replace -.-> crate__ikarita__hook__agents
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

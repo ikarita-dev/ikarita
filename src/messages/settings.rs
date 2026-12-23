@@ -1,5 +1,5 @@
-//! The messages of the settings file `<name>.toml` (23a, D346) and of
-//! the command `template` (D358).
+//! The messages of the settings file `<name>.toml` (D346, D590, D594) and
+//! of the local server.
 
 use ikarita_model::NAME;
 
@@ -23,7 +23,7 @@ pub fn settings_bad(line: Option<usize>, reason: &str) -> ErrorMessage {
     ErrorMessage::new(
         "settings-bad",
         &format!("{place}: {reason}"),
-        &format!("Repair the file, or choose the template again with: {NAME} template"),
+        "Repair the file, then run the command again.",
         Vec::new(),
     )
 }
@@ -44,54 +44,45 @@ pub fn settings_key_unknown(line: Option<usize>, key: &str) -> Notice {
     }
 }
 
-/// The line of `template <name>` that wrote the file.
+/// `settings-key-old`: a key of the choice of where descriptions go,
+/// which 0.1.0-alpha.19 removed (D590).
 #[must_use]
-pub fn template_saved(title: &str) -> String {
-    format!(
-        "Saved the description template {title} in {}. Commit it with your next change.",
-        settings_file()
-    )
-}
-
-/// The line of `template <name>` when the file has that template already.
-#[must_use]
-pub fn template_same(title: &str) -> String {
-    format!(
-        "The description template is already {title} ({}).",
-        settings_file()
-    )
-}
-
-/// The line of `template` with no name and no terminal: the state.
-#[must_use]
-pub fn template_state(title: Option<&str>) -> String {
-    match title {
-        Some(title) => format!("Description template: {title} ({}).", settings_file()),
-        None => format!("No description template yet. A person chooses it with: {NAME} template"),
+pub fn settings_key_old(line: Option<usize>, key: &str) -> Notice {
+    let place = match line {
+        Some(line) => format!("{}:{line}", settings_file()),
+        None => settings_file(),
+    };
+    Notice {
+        code: "settings-key-old",
+        message: format!(
+            "{place}: the key '{key}' does nothing now: each description goes into docs/{NAME}/descriptions/. Remove the key."
+        ),
     }
 }
 
-/// The two lines of `open` and `template` served by the local server
-/// (23a, 23b). When no browser opens, the first line gives the address
-/// to open.
+/// `command-removed`: `template`, for one release (D590).
 #[must_use]
-pub fn served_lines(repository: &str, address: &str, template: bool, opened: bool) -> String {
-    let what = if template {
-        "the description templates"
-    } else {
-        "the map"
-    };
+pub fn template_removed() -> ErrorMessage {
+    ErrorMessage::new(
+        "command-removed",
+        &format!(
+            "\"{NAME} template\" is gone: there is nothing to choose, each description goes into docs/{NAME}/descriptions/"
+        ),
+        &format!("Write one with: {NAME} describe <part> \"<what it does>\""),
+        Vec::new(),
+    )
+}
+
+/// The two lines of `open` served by the local server (23b). When no
+/// browser opens, the first line gives the address to open.
+#[must_use]
+pub fn served_lines(repository: &str, address: &str, opened: bool) -> String {
     let first = if opened {
-        format!("Opened {what} of {repository} in the browser: {address}")
+        format!("Opened the map of {repository} in the browser: {address}")
     } else {
-        format!("The browser could not be opened. Open {what} of {repository} at: {address}")
+        format!("The browser could not be opened. Open the map of {repository} at: {address}")
     };
-    let second = if template {
-        "Stop with Ctrl+C.".to_owned()
-    } else {
-        "The page can save the descriptions that you edit. Stop with Ctrl+C.".to_owned()
-    };
-    format!("{first}\n{second}\n")
+    format!("{first}\nThe page can save the descriptions that you edit. Stop with Ctrl+C.\n")
 }
 
 /// `server-failed`: the local server cannot start (23b).

@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "folder src"
-description: "No description in the code."
+description: "No description yet."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description in the code.
+No description yet.
 
 ## Entry points and pages
 
@@ -81,9 +81,9 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 3
 
-- [Vue component `src/Cart.vue`](src/+c+art~2evue.md) · No description in the code. · uses 1, used by 2
+- [Vue component `src/Cart.vue`](src/+c+art~2evue.md) · No description yet. · uses 1, used by 2
 - [Vue component `src/Crlf.vue`](src/+c+rlf~2evue.md) · A file with the line ends of Windows. · uses 1, used by 2
 - [Vue component `src/Early.vue`](src/+e+arly~2evue.md) · A text in the template that ends it early. · uses 1, used by 2
-- [Vue component `src/Latin.vue`](src/+l+atin~2evue.md) · No description in the code. · uses 0, used by 1
+- [Vue component `src/Latin.vue`](src/+l+atin~2evue.md) · No description yet. · uses 0, used by 1
 - [Vue component `src/Pug.vue`](src/+p+ug~2evue.md) · A template in Pug. · uses 1, used by 2
 - [TypeScript file `src/logic.ts`](src/logic~2ets.md) · The logic of the cart button, kept out of its component. · uses 0, used by 2

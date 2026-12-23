@@ -47,4 +47,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `shop-admin::panel::widgets`](panel/widgets.md) · No description in the code. · uses 0, used by 0
+- [module `shop-admin::panel::widgets`](panel/widgets.md) · No description yet. · uses 0, used by 0

@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "Worker mono/apps/worker"
-description: "No description in the code."
+description: "No description yet."
 x-ikarita-format: "1"
 ---
 
@@ -15,7 +15,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description in the code.
+No description yet.
 
 ## Entry points and pages
 
@@ -57,4 +57,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [folder `mono/apps/worker/src`](mono-apps-worker/src.md) · No description in the code. · uses 1, used by 0
+- [folder `mono/apps/worker/src`](mono-apps-worker/src.md) · No description yet. · uses 1, used by 0

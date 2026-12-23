@@ -84,10 +84,10 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `fleet-storage::service`](fleet-storage/service.md) · No description in the code. · uses 4, used by 0
+- [module `fleet-storage::service`](fleet-storage/service.md) · No description yet. · uses 4, used by 0
 - [module `fleet-storage::store`](fleet-storage/store.md) · Where the tables and the files are kept. · uses 4, used by 0
 
 ### Row 2
 
-- [module `fleet-storage::model`](fleet-storage/model.md) · No description in the code. · uses 0, used by 3
-- [module `fleet-storage::rules`](fleet-storage/rules.md) · No description in the code. · uses 1, used by 1
+- [module `fleet-storage::model`](fleet-storage/model.md) · No description yet. · uses 0, used by 3
+- [module `fleet-storage::rules`](fleet-storage/rules.md) · No description yet. · uses 1, used by 1

@@ -48,4 +48,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [binary `crates/out-lib-and-bin/src/main.rs`](out-lib-and-bin/binary-out-lib-and-bin.md) · No description in the code. · uses 0, used by 0
+- [binary `crates/out-lib-and-bin/src/main.rs`](out-lib-and-bin/binary-out-lib-and-bin.md) · No description yet. · uses 0, used by 0

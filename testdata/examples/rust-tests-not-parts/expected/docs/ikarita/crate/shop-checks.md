@@ -51,7 +51,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `shop-checks::live`](shop-checks/live.md) · No description in the code. · uses 0, used by 0
+- [module `shop-checks::live`](shop-checks/live.md) · No description yet. · uses 0, used by 0
 - [module `shop-checks::probe`](shop-checks/probe.md) · Probes the shop when the feature is on. · uses 0, used by 0
 - [module `shop-checks::rules`](shop-checks/rules.md) · The rules of a check. · uses 0, used by 0
 - [module `shop-checks::tests`](shop-checks/tests.md) · The tests that the shop runs on each start: a normal module. · uses 0, used by 0

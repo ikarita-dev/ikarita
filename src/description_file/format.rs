@@ -14,7 +14,7 @@ use crate::messages::{Notice, descriptions_bad, descriptions_key_unknown};
 pub const HEADER: &str = "# The descriptions of the parts of ";
 
 /// The keys of an entry that this version knows, in their written order.
-const KEYS: [&str; 4] = ["text", "by", "at", "code"];
+const KEYS: [&str; 5] = ["text", "by", "at", "commit", "code"];
 
 /// One description file: its entries by stable name.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -118,6 +118,9 @@ impl DescriptionFile {
             if let Some(at) = &entry.at {
                 out.push_str(&format!("at = {at}\n"));
             }
+            if let Some(commit) = &entry.commit {
+                out.push_str(&format!("commit = {}\n", quoted(commit)));
+            }
             if let Some(code) = &entry.code {
                 out.push_str(&format!("code = {}\n", quoted(code)));
             }
@@ -176,6 +179,11 @@ fn read_entry(
             }
         },
     };
+    let commit = text_of("commit")?;
+    if commit.as_deref().is_some_and(|commit| !is_commit(commit)) {
+        let span = table.get("commit").and_then(Item::span);
+        return Err((span, "commit must be the full hash of a commit".to_owned()));
+    }
     let code = text_of("code")?;
     let mut unknown = BTreeMap::new();
     for (key, item) in table.iter().filter(|(key, _)| !KEYS.contains(key)) {
@@ -185,7 +193,25 @@ fn read_entry(
         value.decor_mut().clear();
         unknown.insert(key.to_owned(), value.to_string());
     }
-    Ok((Entry { text, by, at, code }, unknown))
+    Ok((
+        Entry {
+            text,
+            by,
+            at,
+            commit,
+            code,
+        },
+        unknown,
+    ))
+}
+
+/// True for the full hash of a commit: 40 or 64 lowercase hexadecimal
+/// digits.
+fn is_commit(text: &str) -> bool {
+    matches!(text.len(), 40 | 64)
+        && text
+            .bytes()
+            .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
 }
 
 /// The rule that an actor breaks (29a, `by`), or `None`: one line with a

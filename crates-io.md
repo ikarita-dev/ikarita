@@ -159,9 +159,8 @@ ikarita map                     # write the map to docs/ikarita/
 ikarita map --dry-run           # see which pages would change; write nothing
 ikarita map --json --dry-run    # the map data as JSON, for an agent
 ikarita check                   # exit 1 when docs/ikarita/ is not current
-ikarita check --base HEAD~1     # after a template, also exit 1 for a changed part with no description
-ikarita template                # choose where agents write the descriptions
-ikarita describe <part> <text>  # write the description of a part in its description file
+ikarita check --base HEAD~1     # also name each changed part with no description
+ikarita describe <part> <text>  # write the description of a part
 ikarita open                    # the interactive map in the browser
 ikarita open --out map.html     # the same page as a file to send
 ikarita share --days 7          # a locked link that stops in 7 days
@@ -170,16 +169,14 @@ ikarita skill                   # install the skill again, or in --dir
 ```
 
 Commit `docs/ikarita/` with the code. Do not edit it by hand. In CI, run
-`ikarita check`: it fails when the map is not the map of the code, and,
-after a description template, with the base commit of the change, when
-a part that the change touches has no description. Run `ikarita --help`
+`ikarita check`: it fails when the map is not the map of the code.
+Run `ikarita --help`
 and `ikarita <command> --help` for each option.
 
 `ikarita open` writes one page that holds everything in the cache folder
 of the user and opens it in the browser. In a terminal, a small server
-on `127.0.0.1` sends the page and waits, so the page can save your
-description template and the descriptions that you edit, and commit
-them; stop it with Ctrl+C. The page contacts nothing else until you click its
+on `127.0.0.1` sends the page and waits, so the page can save the
+descriptions that you edit, and commit them; stop it with Ctrl+C. The page contacts nothing else until you click its
 button `Share`. One click locks the map in the browser,
 sends only the locked map to the share service, copies the link and
 shows when the link stops, with a button to delete it. With no network,
@@ -238,42 +235,34 @@ The first `ikarita map` in a repository also does these steps:
 
 ### Descriptions are part of the work
 
-The description of a part is its text in a description file, else its doc
-comment in the code. ikarita cannot make an agent read the map, so it
-makes a missing description hard to miss and impossible to merge:
+Each description goes into a description file in
+`docs/ikarita/descriptions/`, one file for each app, for each language. No
+code file changes, and there is nothing to choose or to set up. ikarita
+cannot make an agent read the map, so it makes a missing description hard
+to miss:
 
-- **First choose where descriptions go.** Run `ikarita template` in a
-  terminal: the map opens on the file that the most parts use, and each
-  choice shows its result for that real file. `Description file` keeps
-  the descriptions in `docs/ikarita/descriptions/`, for each language,
-  and no code file changes. The others write a comment at the top of the
-  code file: `Doc comment` writes `/** @file … */`, `Plain comment`
-  writes `//` lines, and `Custom` takes your own header with
-  `{description}`. Save writes `ikarita.toml` at the root; commit it. An
-  agent or a script runs `ikarita template file`, `ikarita template doc`,
-  `ikarita template plain` or `ikarita template custom --text '<text>'`.
-  A Rust part keeps `//!`, a Go package keeps `// Package <name>`, and
-  a Ruby file keeps `#` lines directly above its class or module, with
-  each comment template.
-- **With the description file**, an agent writes a text with
-  `ikarita describe <path> "<what it does>" --by <tool>/<model>`. The
-  entry keeps who wrote the text, when, and a hash of the code. When the
-  code changes after the text, the card says so in one quiet line; no
-  check fails on it, and nobody must confirm a text. A person can click
-  `Edit` on a card of `ikarita open`, save, and commit only that file.
-  A doc comment that exists still counts: the card shows both texts.
-  `ikarita describe --import` copies the doc comments into the files.
-  An entry follows its part when git renames the file.
-- Before a template, ikarita only counts the parts with no description
-  and names `ikarita template`; nothing fails, and agents add no
-  description comments. After a template, the lines below name each
-  file, and CI fails on them.
+- **An agent describes each part that it changes:**
+  `ikarita describe <path> "<what it does>" --by <tool>/<model>`. The first
+  sentence is the text of the box. The entry keeps who wrote the text,
+  when, for which commit, and a hash of the code. When the code changes
+  after the text, the card says so in one quiet line; no check fails on
+  it, and nobody must confirm a text. An entry follows its part when git
+  renames the file.
+- **A person** can click `Edit` or `Add a description` on a card of
+  `ikarita open`, save, and commit only that file.
+- **A doc comment that exists** (`//!`, `// Package …`, `/** @file … */`,
+  `#` lines above a Ruby class) is also the description of its part. When a
+  part has both, the box shows the text of the description file, and the
+  card shows both. `ikarita describe --import` copies the doc comments into
+  the description files; it changes no code file.
+- **To keep the texts only on your computer**, let git ignore
+  `docs/ikarita/descriptions/`. Then `ikarita open` and `ikarita share` show
+  them, the committed map does not hold them, and nothing asks for one.
 - Each `ikarita map` writes a short block of rules for any agent into
   `AGENTS.md` at the root, between `<!-- ikarita:start … -->` and
   `<!-- ikarita:end -->`, and keeps it current: read `docs/ikarita/`
-  before you change code, and, after a template, write the description of
-  each part that you change and that has none, where the template says.
-  It makes
+  before you change code, and write the description of each part that you
+  change and that has none. It makes
   `AGENTS.md` when there is none, and never changes a line outside the
   block. It writes the block into
   `CLAUDE.md` too, only when that file exists and does not import
@@ -281,17 +270,17 @@ makes a missing description hard to miss and impossible to merge:
   only when the file has no other change that is not staged. It does
   nothing in CI, with `ikarita map --no-agents`, or when
   `IKARITA_NO_AGENTS=1` is set.
-- After a template, each commit prints one line for each part that it
-  changes and that has no description, with its file and the comment
-  form of its language, or the command `describe`:
-  `ikarita: no description: src/refunds.rs. Write a //! comment at the top of the file.`
+- Each commit prints one line for each part that it changes and that has
+  no description:
+  `ikarita: no description: src/refunds.rs. Run: ikarita describe src/refunds.rs "<what it does>" --by <you>`
   The commit passes.
-- After a template, `ikarita check` in CI fails on such a part. Only the
-  parts that the change touches count, so a repository with many parts
-  with no description can start at once. To make it a warning, set the variable
-  `IKARITA_DESCRIPTIONS` to `warn` in the settings of the GitHub
-  repository (Settings, Secrets and variables, Actions, Variables), or run
-  `ikarita check --descriptions warn`.
+- `ikarita check` in CI names these parts as warnings. A team that wants the
+  check to fail on them writes `required = true` under `[descriptions]` in
+  `ikarita.toml` at the root. Only the parts that the change touches count,
+  so a repository with many parts with no description can start at once.
+  The variable `IKARITA_DESCRIPTIONS` (`warn` or `fail`) in the settings of
+  the GitHub repository, or `ikarita check --descriptions warn`, wins over
+  the file.
 
 ### When a hook replaces a commit
 

@@ -34,7 +34,7 @@ descriptions.
   1. the kind word and the label of the part, as a link to the part (as
      in `Uses`);
   2. the first sentence of its description, as its box shows it; or
-     `no description in the code`;
+     `no description yet`;
   3. a small line with how the code reaches the service: each fact of the
      relation once, with its names, in the words of `Uses` and `Used by`
      (``address `api.zeptomail.com` ``, ``package `postgres` ``).
@@ -47,7 +47,7 @@ descriptions.
 - **The fold** (D325). In each group, each row with a description is
   listed. When two or more rows of the group have no description, they
   become one line after the rows: ``8 more files in `db › schema` with no
-  description in the code``. The word is `files` when each such row is a
+  description yet``. The word is `files` when each such row is a
   file, `modules` when each is a module, else `parts`; `more` is left out
   when the group has no row with a description (``8 files in `db › schema`
   with …``), and ``in `<path>` `` is left out when the path is empty. One
@@ -74,7 +74,7 @@ of the facts of the part and before `## What it does`, with each row and
 no fold (a Markdown page is read by a search, not by a scroll). A group
 is a paragraph with its path in the code style, then a list; each item is
 the link to the page of the part, its description sentence or `No
-description in the code.`, and how the code reaches the service:
+description yet.`, and how the code reaches the service:
 
 ```markdown
 ## Used for

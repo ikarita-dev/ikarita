@@ -52,8 +52,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `shop-admin::admin`](shop-admin/admin.md) · No description in the code. · uses 0, used by 0
+- [module `shop-admin::admin`](shop-admin/admin.md) · No description yet. · uses 0, used by 0
 - [module `shop-admin::panel`](shop-admin/panel.md) · Shows the state of the shop. · uses 0, used by 0
 - [module `shop-admin::store`](shop-admin/store.md) · The store, in a file that #[path] names. · uses 0, used by 0
-- [module `shop-admin::tools`](shop-admin/tools.md) · No description in the code. · uses 0, used by 0
+- [module `shop-admin::tools`](shop-admin/tools.md) · No description yet. · uses 0, used by 0
 - [module `shop-admin::type`](shop-admin/type.md) · The types of the admin pages. · uses 0, used by 0

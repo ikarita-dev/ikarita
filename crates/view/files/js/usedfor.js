@@ -29,7 +29,7 @@ function usedForSection(part, world) {
   }
   const row = (user) => element('li', 'used-row', [
     partLink(user, 'used-part', world.go),
-    user.description ? element('p', 'doc', withCode(user.description.summary)) : element('p', 'no-description', 'no description in the code'),
+    user.description ? element('p', 'doc', withCode(user.description.summary)) : element('p', 'no-description', 'no description yet'),
     element('div', 'how', withCode(foundWords({ insideCount: 0 }, found.get(user.name)))),
   ]);
   const list = [...groups].sort(([a], [b]) => codeOrder(a, b)).map(([path, group]) => {
@@ -37,7 +37,7 @@ function usedForSection(part, world) {
     const bare = group.filter((user) => !user.description);
     const fold = bare.length > 1;
     const shown = fold ? group.filter((user) => user.description) : group;
-    const more = fold && `${bare.length}${shown.length > 0 ? ' more' : ''} ${foldWord(bare)}${path && ` in \`${path}\``} with no description in the code`;
+    const more = fold && `${bare.length}${shown.length > 0 ? ' more' : ''} ${foldWord(bare)}${path && ` in \`${path}\``} with no description yet`;
     return element('li', 'used-group', [
       path && element('div', 'used-path', `${path} ›`),
       element('ul', 'used-rows', [

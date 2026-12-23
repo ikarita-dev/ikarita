@@ -1,4 +1,3 @@
 # The files of the code that can have 351 to 600 lines (16a, D119).
 # Only when that is clearly the best for the code. One line for each file:
 # "<path from the root>" = "<one sentence of reason>"
-"share-service/site/guide/commands.html" = "One page shows the exact help text of each command, so its length is the length of the help texts, and a split would hide commands from the reader."

@@ -1,4 +1,4 @@
-// The local server of `open` and `template` for the tests of the page
+// The local server of `open` for the tests of the page
 // (23b): the command in a terminal, its address, and its end.
 
 const { spawn } = require('node:child_process');

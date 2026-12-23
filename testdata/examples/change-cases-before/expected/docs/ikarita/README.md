@@ -35,7 +35,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-1 of 11 parts has no description in the code.
+1 of 11 parts has no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
@@ -65,7 +65,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [crate `app`](crate/app.md) · Worker · The Worker of the app. · uses 2, used by 0
 - [crate `legacy`](crate/legacy.md) · library · The old export of the rows. · uses 1, used by 0
-- [Go module `tools`](go-module/tools.md) · No description in the code. · uses 0, used by 0
+- [Go module `tools`](go-module/tools.md) · No description yet. · uses 0, used by 0
 
 ### Row 2
 

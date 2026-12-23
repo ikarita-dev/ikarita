@@ -134,26 +134,16 @@ pub struct Header<'a> {
     pub compared: Compared,
     pub ages: &'a [DescriptionAge],
     pub code_links: CodeLinks,
-    pub descriptions: Descriptions,
+    /// Only for the page of the local server (29c).
+    pub description_files: Option<DescriptionFiles>,
     /// True when the local server serves the page (23b, D347).
     pub served: bool,
 }
 
-/// The path and the revision of each description file, by the stable name
-/// of its App; the empty name is the file of the parts with no App (29c).
-pub type DescriptionFiles = std::collections::BTreeMap<String, [String; 2]>;
-
-/// `{ template, custom, proposed }` (23a), and `files` in a served page: the description template of
-/// `<name>.toml` (`null` before a template), the text of a custom
-/// template, and the proposed part of the template view (D351).
-#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize)]
-pub struct Descriptions {
-    pub template: Option<crate::settings::Template>,
-    pub custom: Option<String>,
-    pub proposed: Option<StableName>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub files: Option<DescriptionFiles>,
-}
+/// The path and the revision of each description file, and whether git
+/// ignores it, by the stable name of its App; the empty name is the file of
+/// the parts with no App (29c). Only a page of the local server has it.
+pub type DescriptionFiles = std::collections::BTreeMap<String, (String, String, bool)>;
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -173,7 +163,7 @@ struct Snapshot<'a> {
     levels: Vec<SnapshotLevel<'a>>,
     ages: &'a [DescriptionAge],
     code_links: &'a CodeLinks,
-    descriptions: &'a Descriptions,
+    description_files: &'a Option<DescriptionFiles>,
     served: bool,
 }
 
@@ -274,7 +264,7 @@ pub fn snapshot_json(header: &Header, now: &Map, views: &Views) -> String {
             .collect(),
         ages: header.ages,
         code_links: &header.code_links,
-        descriptions: &header.descriptions,
+        description_files: &header.description_files,
         served: header.served,
     };
     // Only strings, numbers, booleans, lists and objects with fixed keys:

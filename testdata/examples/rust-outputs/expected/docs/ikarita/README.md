@@ -32,7 +32,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-5 of 14 parts have no description in the code.
+5 of 14 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
@@ -52,7 +52,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [crate `out-binary`](crate/out-binary.md) · binary · No description in the code. · uses 0, used by 0
+- [crate `out-binary`](crate/out-binary.md) · binary · No description yet. · uses 0, used by 0
 - [crate `out-cdylib-only`](crate/out-cdylib-only.md) · library · A cdylib with no Worker. · uses 0, used by 0
 - [crate `out-desktop`](crate/out-desktop.md) · desktop app · A desktop app. · uses 0, used by 0
 - [crate `out-lib-and-bin`](crate/out-lib-and-bin.md) · library, binary · A library and a binary. · uses 0, used by 0

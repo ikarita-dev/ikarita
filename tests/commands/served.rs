@@ -1,5 +1,5 @@
-//! `open` and `template` in a terminal (23b): the local server serves the
-//! page with the flag `served`, saves the template, and stops with exit
+//! `open` in a terminal (23b): the local server serves the
+//! page with the flag `served`, saves a description, and stops with exit
 //! code 0 on SIGTERM. The variable `IKARITA_TEST_TERMINAL` stands for a
 //! terminal; `CI` keeps the browser closed.
 
@@ -47,7 +47,7 @@ fn stop(mut child: Child) -> Option<i32> {
 }
 
 #[test]
-fn open_in_a_terminal_serves_the_page_and_saves_the_template() {
+fn open_in_a_terminal_serves_the_page_and_saves_a_description() {
     let repo = TestRepo::with_example("js-imports");
     let (child, first, second) = start(&repo, &["open"]);
     let repository = repo
@@ -84,36 +84,27 @@ fn open_in_a_terminal_serves_the_page_and_saves_the_template() {
     assert!(page.contains("connect-src 'self'"));
     assert!(page.contains("\"snapshot\":9"));
     assert!(page.contains("\"served\":true"));
-    assert!(
-        page.contains(
-            "\"descriptions\":{\"template\":null,\"custom\":null,\"proposed\":\"js-file:"
-        )
-    );
+    assert!(page.contains(
+        "\"descriptionFiles\":{\"js-app:.\":[\"docs/ikarita/descriptions/js-app/@root.toml\",\"none\",false]}"
+    ));
     let key_at = page
         .find("name=\"ikarita-key\" content=\"")
         .expect("the key")
         + 28;
     let key = &page[key_at..key_at + 64];
-    let body = r#"{"template":"doc"}"#;
+    let body = r#"{"part":"js-app:.","text":"The shop.","base":"none"}"#;
     let saved = ask(
         &port,
         &format!(
-            "POST /template HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nOrigin: http://127.0.0.1:{port}\r\nX-Ikarita-Key: {key}\r\nContent-Length: {}\r\n\r\n{body}",
+            "POST /description HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nOrigin: http://127.0.0.1:{port}\r\nX-Ikarita-Key: {key}\r\nContent-Length: {}\r\n\r\n{body}",
             body.len()
         ),
     );
     assert!(saved.starts_with("HTTP/1.1 200 OK\r\n"), "{saved}");
-    assert!(repo.read("ikarita.toml").contains("template = \"doc\""));
-    assert_eq!(stop(child), Some(0));
-}
-
-#[test]
-fn template_in_a_terminal_opens_the_template_view() {
-    let repo = TestRepo::with_example("js-imports");
-    let (child, first, second) = start(&repo, &["template"]);
-    assert!(first.contains("the description templates of "), "{first}");
-    assert!(first.trim_end().ends_with("/?template"), "{first}");
-    assert_eq!(second, "Stop with Ctrl+C.\n");
+    assert!(
+        repo.read("docs/ikarita/descriptions/js-app/@root.toml")
+            .contains("text = \"The shop.\"")
+    );
     assert_eq!(stop(child), Some(0));
 }
 

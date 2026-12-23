@@ -42,7 +42,7 @@ function levelText(part, ending, width, readers) {
   } else if (hasFiles(part)) {
     lines.push(element('div', 'summary', boxFacts(part, width, 2, readers)));
   } else {
-    lines.push(element('div', 'summary none', 'no description in the code'));
+    lines.push(element('div', 'summary none', 'no description yet'));
   }
   if (!isCode(part)) return lines;
   lines.push(markWord('stale-word'));

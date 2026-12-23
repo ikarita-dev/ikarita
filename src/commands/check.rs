@@ -75,10 +75,10 @@ pub fn check(
     options: (Option<&str>, Option<&str>),
     json: bool,
 ) -> Result<i32, ErrorMessage> {
-    let mode = mode_of(options.1, run.env)?;
     let base = base_of(options.0, run.env);
     let repository = Repository::open(run.folder, run.env)?;
     let settings = Settings::load_noted(&repository.root, run.output)?;
+    let mode = mode_of(options.1, run.env, settings.required)?;
     let (setup, hooks) = repair(&repository, run.env, run.output, true, Report::Short);
     let root = &repository.root;
     let listed = listed(root, &repository.paths);
@@ -137,7 +137,7 @@ pub fn check(
     let descriptions = check_descriptions(
         &repository,
         &made.map,
-        (base.as_deref(), mode, settings.template),
+        (base.as_deref(), mode, settings.required),
         run.env,
         run.output,
     )?;

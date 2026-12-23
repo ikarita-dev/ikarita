@@ -1,10 +1,12 @@
 //! The entries at `map` and at the hook (29a, "Moves and removals"): the map of a tree with each entry at its part, the notes of what moved, and the description files written into the working folder and the index of the commit.
 
+use std::cell::OnceCell;
+
 use ikarita_core::{CoreMap, MapFile, map_files};
 use ikarita_git::Side;
 use ikarita_model::Tree;
 
-use super::{EntryFiles, Head, Homes, Moved, settle, write_changes};
+use super::{EntryFiles, Gone, Head, Homes, Moved, settle, write_changes};
 use crate::commands::{Run, code_map_of_tree};
 use crate::errors::ErrorMessage;
 use crate::history::History;
@@ -18,8 +20,13 @@ pub struct Kept {
     pub made: CoreMap,
     pub files: Vec<MapFile>,
     moved: Vec<Moved>,
-    changes: Vec<(String, Option<String>)>,
+    changes: Changes,
+    /// The changes of the files that git ignores.
+    local: Changes,
 }
+
+/// The new text of each file that changes; none for a file that goes.
+type Changes = Vec<(String, Option<String>)>;
 
 /// The map of a tree (the working folder, or the export of the index),
 /// after the entries followed their parts from `HEAD` to the `side`, with
@@ -41,7 +48,15 @@ pub fn keep(
     }
     let mut made = code_map_of_tree(tree, run.var("PATH").cloned())?;
     let mut all = old.clone();
-    let moved = settle(&mut all, &made.map, || head(run, repository, &made, side));
+    let before = OnceCell::new();
+    let head = || {
+        before
+            .get_or_init(|| head(run, repository, &made, side))
+            .as_ref()
+    };
+    let mut moved = settle(&mut all, &made.map, Gone::Remove, head);
+    let (local, more) = keep_ignored(repository, &made, head)?;
+    moved.extend(more);
     for item in &moved {
         run.output.note(match item {
             Moved::To { from, to } => description_moved(from, to),
@@ -55,7 +70,30 @@ pub fn keep(
         changes: all.changes(&old),
         made,
         moved,
+        local,
     })
+}
+
+/// The moves in the files that git ignores (29a, D593): an entry follows
+/// its part, but the entry of a part that is gone stays. These texts are
+/// in no commit, so nobody could get one back, and a part that is gone on
+/// this branch can be on another one.
+fn keep_ignored<'h>(
+    repository: &Repository,
+    made: &CoreMap,
+    head: impl FnOnce() -> Option<&'h Head>,
+) -> Result<(Changes, Vec<Moved>), ErrorMessage> {
+    let (old, _) = EntryFiles::load_ignored(&repository.root, &repository.paths)?;
+    let mut all = old.clone();
+    let moved = settle(&mut all, &made.map, Gone::Keep, head);
+    let changes = all.changes(&old);
+    // The home of an entry can be a file that git tracks, when git ignores
+    // only some files: then nothing moves, so no text is written over.
+    let tracked = |path: &String| repository.paths.binary_search(path).is_ok();
+    if changes.iter().any(|(path, _)| tracked(path)) {
+        return Ok((Vec::new(), Vec::new()));
+    }
+    Ok((changes, moved))
 }
 
 /// One warning for each entry of no part of the map.
@@ -98,7 +136,8 @@ impl Kept {
     ///
     /// `write-failed`.
     pub fn write(&self, repository: &Repository) -> Result<(), ErrorMessage> {
-        write_changes(&repository.root, &self.changes)
+        write_changes(&repository.root, &self.changes)?;
+        write_changes(&repository.root, &self.local)
     }
 
     /// Puts the description files that changed into the index of the
@@ -109,6 +148,7 @@ impl Kept {
     ///
     /// `git-failed` or `write-failed`.
     pub fn write_index(&self, repository: &Repository) -> Result<(), ErrorMessage> {
+        write_changes(&repository.root, &self.local)?;
         if self.changes.is_empty() {
             return Ok(());
         }
@@ -118,7 +158,7 @@ impl Kept {
         if let Ok((old, _)) = EntryFiles::load(root, &paths) {
             let homes = Homes::of(&self.made.map);
             let mut all = old.clone();
-            settle(&mut all, &self.made.map, || None);
+            settle(&mut all, &self.made.map, Gone::Remove, || None);
             for item in &self.moved {
                 match item {
                     Moved::Removed { from } => {

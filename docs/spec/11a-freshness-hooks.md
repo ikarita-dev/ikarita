@@ -37,7 +37,7 @@ tests of the repository of ikarita repeat them (`11c`).
 - The hook never stops a commit (D73), and it never builds the code and
   never uses the network (D59).
 - At each commit, the hook names the parts that the commit touches and
-  that have no description in the code (D341), so that the agent that
+  that have no description (D341), so that the agent that
   commits sees it at once in the output of `git commit`. Before a
   description template, one line only counts them and names `ikarita
   template`; after a template, one line names each file (D354,

@@ -17,7 +17,7 @@ x-ikarita-format: "1"
 
 `reach ›`
 
-- [module `reach::mail`](../crate/reach/mail.md): No description in the code. Address `api.zeptomail.eu`, address `api.zeptomail.com`.
+- [module `reach::mail`](../crate/reach/mail.md): No description yet. Address `api.zeptomail.eu`, address `api.zeptomail.com`.
 
 ## What it does
 

@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "Svelte component src/routes/(app)/settings/+page.svelte"
-description: "No description in the code."
+description: "No description yet."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description in the code.
+No description yet.
 
 ## Entry points and pages
 

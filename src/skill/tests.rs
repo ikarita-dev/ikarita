@@ -52,7 +52,7 @@ fn the_header() {
     assert!((1..=1024).contains(&description.chars().count()));
     for words in [
         "docs/ikarita/",
-        "No description in the code.",
+        "No description yet.",
         "merge conflict",
         "CI",
     ] {
@@ -96,7 +96,6 @@ fn each_command_of_the_text_is_accepted() {
             "ikarita map --json --dry-run",
             "ikarita open",
             "ikarita share --days 7 --json",
-            "ikarita template",
         ]
     );
     for span in spans {
@@ -115,9 +114,8 @@ fn each_command_of_the_text_is_accepted() {
 #[test]
 fn the_length() {
     let text = text("0.1.0");
-    // 115 lines since the section "Show the map to the person" (D537),
-    // 120 since the case of the description file (29b, D520).
-    assert!(text.lines().count() <= 120);
+    // 115 lines since the section "Show the map to the person" (D537).
+    assert!(text.lines().count() <= 115);
     for line in text
         .lines()
         .filter(|line| !line.starts_with("description:"))

@@ -51,7 +51,7 @@ fn each_file_of_the_style_and_the_script_is_listed_one_time() {
 fn each_view_file_has_at_most_350_lines() {
     let mut all = files_in("css");
     all.extend(files_in("js"));
-    all.extend(files_in("template"));
+    all.extend(files_in("served"));
     all.extend(["view.html".to_owned(), "ground.js".to_owned()]);
     for path in all {
         assert!(read(&path).lines().count() <= 350, "{path}");
@@ -69,7 +69,7 @@ fn page() -> String {
 
 /// The text of each file that only the local server sends.
 fn served_files() -> String {
-    crate::template::files("0.1.0")
+    crate::served::files("0.1.0")
         .into_iter()
         .map(|file| file.text)
         .collect()

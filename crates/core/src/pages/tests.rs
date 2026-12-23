@@ -78,7 +78,7 @@ fn one_part_with_no_description_has_the_singular() {
     let files = map_files(&small(), "0.0.0");
     let readme = file(&files, "README.md");
     assert!(
-        readme.contains("\n1 of 4 parts has no description in the code.\n"),
+        readme.contains("\n1 of 4 parts has no description.\n"),
         "{readme}"
     );
     assert!(
@@ -94,10 +94,10 @@ fn one_part_with_no_description_has_the_singular() {
     );
     let y = file(&files, "crate/a/y.md");
     assert!(
-        y.contains("## What it does\n\nNo description in the code.\n"),
+        y.contains("## What it does\n\nNo description yet.\n"),
         "{y}"
     );
-    assert!(y.contains("description: \"No description in the code.\""));
+    assert!(y.contains("description: \"No description yet.\""));
 }
 
 #[test]
@@ -270,7 +270,7 @@ fn the_page_of_a_data_store_says_what_uses_it_for() {
     assert_eq!(
         section,
         "`a ›`\n\n\
-         - [module `a::y`](../crate/a/y.md): No description in the code. Binding `B`.\n\n\
+         - [module `a::y`](../crate/a/y.md): No description yet. Binding `B`.\n\n\
          `a › x ›`\n\n\
          - [module `a::x::z`](../crate/a/x/z.md): The part z. Binding `B`."
     );

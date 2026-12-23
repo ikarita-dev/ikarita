@@ -102,7 +102,7 @@ fn descriptions(pages: &Pages, blocks: &mut Blocks) {
         .collect();
     let verb = if missing.len() == 1 { "has" } else { "have" };
     blocks.push(format!(
-        "{} of {} parts {verb} no description in the code.",
+        "{} of {} parts {verb} no description.",
         missing.len(),
         code.len()
     ));

@@ -34,8 +34,6 @@ pub struct Options<'a> {
     /// In a terminal with no `--json` and no `--out`: serve the page
     /// from the local server and wait (D347).
     pub serve: bool,
-    /// `template`: the page opens on the template view (D358).
-    pub template_view: bool,
 }
 
 /// Where the page goes: the cache folder of the user, or `--out`.
@@ -84,7 +82,6 @@ pub fn open(run: &mut Run, options: &Options) -> Result<i32, ErrorMessage> {
     }
     if let (true, Some(service)) = (options.serve, &service) {
         let page = served::Page {
-            template_view: options.template_view,
             older: older.as_deref(),
         };
         return served::serve_page(run, &repository, &now, service, &page);

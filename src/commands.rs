@@ -12,7 +12,6 @@ pub mod now;
 pub mod open;
 pub mod share;
 pub mod skill;
-pub mod template;
 pub mod unshare;
 
 use std::ffi::OsString;
@@ -135,7 +134,7 @@ pub fn code_map_of_tree(tree: &Tree, path: Option<OsString>) -> Result<CoreMap, 
                 command, message, ..
             } => internal(&format!("\"{command}\" failed: {message}")),
         })?;
-    let readers = crate::readers::readers(crate::settings::custom_of_tree(tree));
+    let readers = crate::readers::readers();
     let readers: Vec<&dyn Reader> = readers.iter().map(AsRef::as_ref).collect();
     map_tree(tree, &readers, &runner).map_err(|error| ErrorMessage::of_core(&error))
 }

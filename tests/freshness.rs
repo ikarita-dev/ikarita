@@ -26,6 +26,7 @@ mod freshness {
     pub mod facts;
     pub mod hook_command;
     pub mod identity;
+    pub mod ignored;
     pub mod index;
     pub mod install;
     pub mod job_upgrade;
@@ -43,5 +44,4 @@ mod freshness {
     pub mod signed;
     pub mod source_build;
     pub mod support;
-    pub mod template_state;
 }

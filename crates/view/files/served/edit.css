@@ -14,4 +14,4 @@
 .edit-note code { padding: 0; background: none; color: var(--text); }
 .edit-note.failed { color: var(--earth); }
 .edit-say { font-size: 12px; color: var(--quiet); }
-.edit-say b { font-weight: 600; color: var(--soft); }
+.edit-sign { font-weight: 700; }

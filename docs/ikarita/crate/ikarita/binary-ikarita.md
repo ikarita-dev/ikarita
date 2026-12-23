@@ -26,7 +26,7 @@ None.
 - [module `ikarita::cli`](cli.md) · approximate · path in the code · [`src/main.rs:32`](../../../../src/main.rs#L32)
 - [module `ikarita::parse_child`](parse_child.md) · approximate · path in the code · [`src/main.rs:14`](../../../../src/main.rs#L14)
 
-Indirect: 37 more parts, through the parts above.
+Indirect: 35 more parts, through the parts above.
 
 ## Used by
 

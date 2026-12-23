@@ -8,9 +8,7 @@ use serde::Serialize;
 
 use super::Run;
 use crate::cli::args::{Act, Describe};
-use crate::description_file::{
-    Homes, NotFound, Working, by_rule, find, label_of, person, written_at,
-};
+use crate::description_file::{Homes, Moment, NotFound, Working, by_rule, find, label_of, person};
 use crate::errors::{ErrorMessage, read_failed};
 use crate::history::time::utc_time;
 use crate::history::{AgeState, History};
@@ -99,8 +97,8 @@ pub fn describe(run: &mut Run, options: &Describe, terminal: bool) -> Result<i32
                 Some(by) => by.clone(),
                 None => person(repository.git(), &repository.root),
             };
-            let at = written_at(repository.git(), &repository.root)?;
-            let changed = working.put(part, &text, (&by, &at))?;
+            let when = Moment::now(repository.git(), &repository.root)?;
+            let changed = working.put(part, &text, (&by, &when))?;
             let items = if changed {
                 items_of(&working, &homes, &[part])
             } else {
@@ -161,6 +159,16 @@ pub fn describe(run: &mut Run, options: &Describe, terminal: bool) -> Result<i32
         working.write()?;
     }
     let file = part.and_then(|part| homes.file(part.name.as_str()));
+    let written: Vec<String> = working
+        .changes()
+        .into_iter()
+        .map(|(path, _)| path)
+        .collect();
+    let line = if repository.ignored(&written)?.is_empty() {
+        line
+    } else {
+        describe_words::only_here(&line)
+    };
     print(run, options, (&items, &line, file), changed);
     Ok(0)
 }
@@ -245,7 +253,7 @@ fn import(
     }
     let history = History::new(repository, run.env, run.version)?;
     let ages = history.ages(&comments, &history.uncommitted()?);
-    let now = written_at(repository.git(), &repository.root)?;
+    let now = Moment::now(repository.git(), &repository.root)?;
     let mut done = Vec::new();
     for part in &comments.parts {
         let Some(comment) = part
@@ -263,12 +271,18 @@ fn import(
                 continue;
             }
         };
-        let at = ages
+        // The commit of the comment, else the moment of the import.
+        let age = ages
             .iter()
-            .find(|age| age.part == part.name && age.state == AgeState::Committed)
-            .and_then(|age| age.time)
-            .map_or_else(|| now.clone(), utc_time);
-        working.put(part, &text, ("unknown", &at))?;
+            .find(|age| age.part == part.name && age.state == AgeState::Committed);
+        let when = match age.and_then(|age| Some((age.time?, age.commit.clone()?))) {
+            Some((time, commit)) => Moment {
+                at: utc_time(time),
+                commit: Some(commit),
+            },
+            None => now.clone(),
+        };
+        working.put(part, &text, ("unknown", &when))?;
         done.push(part);
     }
     let items = items_of(working, homes, &done);

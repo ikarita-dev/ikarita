@@ -29,15 +29,15 @@ None.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · 7 relations of parts inside · [`src/commands/describe.rs:23`](../../../../src/commands/describe.rs#L23)
+- [module `ikarita::commands`](commands.md) · approximate · 7 relations of parts inside · [`src/commands/describe.rs:21`](../../../../src/commands/describe.rs#L21)
 - [module `ikarita::description_file`](description_file.md) · approximate · path in the code · [`src/description_file.rs:66`](../../../../src/description_file.rs#L66)
-- [module `ikarita::descriptions`](descriptions.md) · approximate · `use` line · [`src/descriptions.rs:29`](../../../../src/descriptions.rs#L29)
+- [module `ikarita::descriptions`](descriptions.md) · approximate · `use` line · [`src/descriptions.rs:26`](../../../../src/descriptions.rs#L26)
 - [module `ikarita::errors`](errors.md) · approximate · `use` line · [`src/errors.rs:8`](../../../../src/errors.rs#L8)
 - [module `ikarita::messages`](messages.md) · approximate · 1 relation of a part inside · [`src/messages/describe_words.rs:5`](../../../../src/messages/describe_words.rs#L5)
 - [module `ikarita::output`](output.md) · approximate · `use` line · [`src/output.rs:14`](../../../../src/output.rs#L14)
-- [module `ikarita::serve`](serve.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:18`](../../../../src/serve/describe.rs#L18)
+- [module `ikarita::serve`](serve.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:19`](../../../../src/serve/describe.rs#L19)
 
-Indirect: 17 more parts, through the parts above.
+Indirect: 16 more parts, through the parts above.
 
 ## Neighbours
 

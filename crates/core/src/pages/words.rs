@@ -7,7 +7,7 @@ use ikarita_model::{FactKind, FactName, Interface, LeftOut, LeftOutReason, Outpu
 use super::text::{code_span, one_line};
 
 /// The text of a code part with no description (D52).
-pub(crate) const NO_DESCRIPTION: &str = "No description in the code.";
+pub(crate) const NO_DESCRIPTION: &str = "No description yet.";
 
 /// The word of an output (D36).
 const fn output_word(output: Output) -> &'static str {

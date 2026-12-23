@@ -167,7 +167,7 @@ The tests of the repository of ikarita check the text of the skill of
 
 1. **The header.** The YAML of the header parses. `name` is `ikarita`.
    `description` has 1 to 1024 characters and contains `docs/ikarita/`,
-   `No description in the code.`, `merge conflict` and `CI`. `license` is
+   `No description yet.`, `merge conflict` and `CI`. `license` is
    `MIT OR Apache-2.0`. `metadata` has only the key `ikarita-version`, and
    its value is the version of the tool. The header has no other key.
 2. **The commands.** Each code span in the text that starts with
@@ -182,7 +182,7 @@ The tests of the repository of ikarita check the text of the skill of
    in the output of the tool for the example `example-shop`:
    `docs/ikarita/README.md`, `What the map did not look for`,
    `Descriptions`, `Used by`, `Inside`, `Indirect`, `Code`,
-   `No description in the code.`, `exact`, `approximate`, the key `data`
+   `No description yet.`, `exact`, `approximate`, the key `data`
    inside `map` of `ikarita map --json --dry-run`. The words
    `does not run ikarita` are in the text of the warning
    `hook-line-needed` of

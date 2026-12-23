@@ -61,5 +61,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [Go package `tools/sync`](tools-sync/@root.md) · library · Package sync copies the product list of the supplier into the shop each night. · uses 0, used by 1
 - [Go package `tools/sync/internal/diff`](tools-sync/internal-diff.md) · library · Package diff compares the product list of the shop with the list of the supplier. · uses 0, used by 1
-- [Go package `tools/sync/internal/shopapi`](tools-sync/internal-shopapi.md) · library · No description in the code. · uses 0, used by 1
+- [Go package `tools/sync/internal/shopapi`](tools-sync/internal-shopapi.md) · library · No description yet. · uses 0, used by 1
 - [Go package `tools/sync/internal/supplier`](tools-sync/internal-supplier.md) · library · Package supplier reads the product list of the supplier. · uses 0, used by 1

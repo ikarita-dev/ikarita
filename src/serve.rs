@@ -1,4 +1,4 @@
-//! The local server of `open` and `template` in a terminal (23b; D347 to
+//! The local server of `open` in a terminal (23b; D347 to
 //! D350): only the standard library, `127.0.0.1` only, one thread for each
 //! connection, the page as one complete file. It stops with
 //! Ctrl+C, SIGTERM or SIGHUP, prints nothing more and exits 0.
@@ -10,7 +10,6 @@ mod limits_tests;
 pub mod routes;
 #[cfg(test)]
 mod tests;
-pub mod top;
 
 use std::io;
 use std::net::{Ipv4Addr, TcpListener, TcpStream};

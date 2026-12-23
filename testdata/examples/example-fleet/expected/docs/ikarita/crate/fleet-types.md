@@ -77,8 +77,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `fleet-types::error`](fleet-types/error.md) · No description in the code. · uses 0, used by 0
-- [module `fleet-types::service`](fleet-types/service.md) · No description in the code. · uses 2, used by 0
+- [module `fleet-types::error`](fleet-types/error.md) · No description yet. · uses 0, used by 0
+- [module `fleet-types::service`](fleet-types/service.md) · No description yet. · uses 2, used by 0
 - [module `fleet-types::store`](fleet-types/store.md) · Where the small shared types are kept. · uses 1, used by 0
 
 ### Row 2

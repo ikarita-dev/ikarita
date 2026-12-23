@@ -62,7 +62,7 @@ null for each Go part.
 
 The description of a Go module is the doc comment of its root package
 (D112): the same `Text`, with the same `place`. A Go module with no root
-package has none, and shows "no description in the code" (D52).
+package has none, and shows "no description yet" (D52).
 
 # Relations
 

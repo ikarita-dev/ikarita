@@ -34,7 +34,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-9 of 24 parts have no description in the code.
+9 of 24 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
@@ -65,4 +65,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [Vue app `edges`](js-app/@root.md) · website · The start of the odd files: it loads each one. · uses 0, used by 0
 - [Vue app `cli`](js-app/cli.md) · website · The start of the Vue CLI app. · uses 0, used by 0
-- [Vue app `laravel`](js-app/laravel.md) · website · No description in the code. · uses 0, used by 0
+- [Vue app `laravel`](js-app/laravel.md) · website · No description yet. · uses 0, used by 0

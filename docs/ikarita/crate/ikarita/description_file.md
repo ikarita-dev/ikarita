@@ -30,22 +30,22 @@ None.
 - [module `ikarita::folder`](folder.md) · approximate · `use` line, path in the code · [`src/description_file.rs:20`](../../../../src/description_file.rs#L20)
 - [module `ikarita::history`](history.md) · approximate · 2 relations of parts inside · [`src/description_file/edit.rs:14`](../../../../src/description_file/edit.rs#L14)
 - [module `ikarita::messages`](messages.md) · approximate · `use` line, and 3 relations of parts inside · [`src/description_file.rs:21`](../../../../src/description_file.rs#L21)
-- [module `ikarita::output`](output.md) · approximate · 1 relation of a part inside · [`src/description_file/keep.rs:12`](../../../../src/description_file/keep.rs#L12)
+- [module `ikarita::output`](output.md) · approximate · 1 relation of a part inside · [`src/description_file/keep.rs:14`](../../../../src/description_file/keep.rs#L14)
 - [module `ikarita::repository`](repository.md) · approximate · 2 relations of parts inside · [`src/description_file/edit.rs:16`](../../../../src/description_file/edit.rs#L16)
 - [module `ikarita::setup`](setup.md) · approximate · 1 relation of a part inside · [`src/description_file.rs:22`](../../../../src/description_file.rs#L22)
 - [module `ikarita::shown`](shown.md) · approximate · path in the code · [`src/description_file.rs:66`](../../../../src/description_file.rs#L66)
 
-Indirect: 27 more parts, through the parts above.
+Indirect: 25 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, path in the code, and 5 relations of parts inside · [`src/commands.rs:27`](../../../../src/commands.rs#L27)
-- [module `ikarita::descriptions`](descriptions.md) · approximate · 1 relation of a part inside · [`src/descriptions/rules.rs:11`](../../../../src/descriptions/rules.rs#L11)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, path in the code, and 5 relations of parts inside · [`src/commands.rs:26`](../../../../src/commands.rs#L26)
+- [module `ikarita::descriptions`](descriptions.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/descriptions.rs:21`](../../../../src/descriptions.rs#L21)
 - [module `ikarita::folder`](folder.md) · approximate · path in the code · [`src/folder.rs:141`](../../../../src/folder.rs#L141)
 - [module `ikarita::hook`](hook.md) · approximate · 2 relations of parts inside · [`src/hook/events.rs:20`](../../../../src/hook/events.rs#L20)
-- [module `ikarita::serve`](serve.md) · approximate · 2 relations of parts inside · [`src/serve/describe.rs:14`](../../../../src/serve/describe.rs#L14)
+- [module `ikarita::serve`](serve.md) · approximate · 2 relations of parts inside · [`src/serve/describe.rs:15`](../../../../src/serve/describe.rs#L15)
 
-Indirect: 13 more parts, through the parts above.
+Indirect: 11 more parts, through the parts above.
 
 ## Neighbours
 

@@ -2,7 +2,7 @@
 // D526). The page sends the stable name of the part and the revision of
 // its description file; the server finds the file. Each text is a text
 // node or the value of the field, never HTML. Only the local server sends
-// this file, before `template.js`, which calls its one function.
+// this file; the page calls its one function with its own helpers.
 
 const EDIT_BYTES = 2000;
 
@@ -13,15 +13,16 @@ function editRule(text) {
   return new TextEncoder().encode(text.trim()).length > EDIT_BYTES ? 'Use at most 2 000 bytes.' : null;
 }
 
-// `ask` is a call of the server; `describe(name, description)` puts the
-// new description on the map; `refresh()` draws the card again.
-function makeEditor({ element, describe }, data, ask, refresh) {
-  const { files } = data.descriptions;
+// `describe(name, description)` puts the new description on the map;
+// `refresh()` draws the card again.
+function makeEditor({ element, describe }, data, refresh) {
+  const files = data.descriptionFiles;
+  const key = document.querySelector('meta[name="{{NAME}}-key"]').content;
   const parents = new Map(data.now.parts.map((part) => [part.name, part]));
   // The edits by part: a draft stays when the person looks at another part.
   const edits = new Map();
 
-  // The description file of a part: [path, revision].
+  // The description file of a part: [path, revision, git ignores it].
   function fileOf(part) {
     let top = part;
     while (parents.has(top.parent)) top = parents.get(top.parent);
@@ -43,7 +44,7 @@ function makeEditor({ element, describe }, data, ask, refresh) {
   async function send(path, body) {
     let answer;
     try {
-      answer = await ask(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      answer = await fetch(path, { method: 'POST', credentials: 'omit', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'X-{{NAME}}-Key': key }, body: JSON.stringify(body) });
     } catch (error) {
       throw new Error('The map server stopped. Run {{NAME}} open again to save.');
     }
@@ -93,10 +94,10 @@ function makeEditor({ element, describe }, data, ask, refresh) {
     const file = fileOf(part);
     try {
       const found = await send('/description', { part: part.name, text: edit.field.value, base: file[1] });
-      [file[0], file[1]] = [found.file, found.revision];
-      edits.set(part.name, { saved: found.file });
+      [file[0], file[1], file[2]] = [found.file, found.revision, found.ignored];
+      edits.set(part.name, { saved: found.file, ignored: found.ignored });
       describe(part.name, found.description);
-      draw('.edit-commit');
+      draw(found.ignored ? '.edit-open' : '.edit-commit');
     } catch (error) {
       // After another change of the file, only a reload can save (409).
       Object.assign(edit, { busy: false, failed: error, locked: error.status === 409 });
@@ -135,23 +136,23 @@ function makeEditor({ element, describe }, data, ask, refresh) {
       element('div', 'edit-buttons', [primary, button('card-button', 'Cancel', () => stop(part), edit.busy)])]);
   }
 
-  const good = (words) => element('p', 'edit-note', [element('span', 'tpl-sign', '✓'), ' ', words]);
+  const good = (words) => element('p', 'edit-note', [element('span', 'edit-sign', '✓'), ' ', words]);
   function after(part, edit) {
     if (!edit) return null;
     if (edit.done) return good(edit.done);
+    // A file that git ignores has no commit (29a, D593).
     return [good(['Saved in ', element('code', null, edit.saved), '.']),
-      data.descriptions.template !== 'file' && element('p', 'edit-say', ['The description file now holds this text. To keep descriptions only there, choose ', element('b', null, 'Description file'), ' in the template view.']),
-      failure(edit), button('card-button primary edit-commit', 'Commit', () => commit(part, edit), edit.busy)];
+      edit.ignored ? element('p', 'edit-say', 'git ignores this file, so there is nothing to commit. The text is only on this computer.')
+        : [failure(edit), button('card-button primary edit-commit', 'Commit', () => commit(part, edit), edit.busy)]];
   }
 
   // The texts of a part with the button, or the field in their place.
-  const show = (part, texts) => {
+  return (part, texts) => {
     const edit = edits.get(part.name);
     if (edit && edit.open) return form(part, edit);
     return [texts, element('div', 'edit', [
       element('p', null, button('edit-open', part.description ? 'Edit' : 'Add a description', () => start(part))), after(part, edit)])];
   };
-  return { fileOf, show };
 }
 
 globalThis.{{NAME}}Editor = makeEditor;

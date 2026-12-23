@@ -17,14 +17,14 @@ use ikarita_core::{CoreMap, DESCRIPTIONS, DiskFiles, Entry, entry_files, map_fol
 use ikarita_model::Map;
 
 use crate::errors::ErrorMessage;
-use crate::folder::{Kind, kind};
+use crate::folder::{Kind, is_git_name, kind};
 use crate::messages::{Notice, descriptions_bad, write_failed};
 use crate::setup::safe_write::{writable_place, write_file};
 
-pub use edit::{Working, person, written_at};
+pub use edit::{Moment, Working, person};
 pub use format::{DescriptionFile, FileEntry, HEADER, by_rule};
 pub use keep::{Kept, keep, warn_orphans};
-pub use moves::{Head, Moved, settle};
+pub use moves::{Gone, Head, Moved, settle};
 pub use part::{NotFound, argument_of, find, label_of};
 
 /// The folder of the description files, from the root, with a final `/`.
@@ -102,6 +102,52 @@ impl EntryFiles {
             notes.extend(more);
         }
         Ok((all, notes))
+    }
+
+    /// The files of `load`, and the files of the disk that git ignores: the
+    /// texts of this computer only (29a, D593). For what a person sees on
+    /// this computer, never for the committed map.
+    ///
+    /// # Errors
+    ///
+    /// `descriptions-bad`.
+    pub fn load_all(root: &Path, paths: &[String]) -> Result<(Self, Vec<Notice>), ErrorMessage> {
+        let (mut all, mut notes) = EntryFiles::load(root, paths)?;
+        let (local, more) = EntryFiles::load_ignored(root, paths)?;
+        all.files.extend(local.files);
+        notes.extend(more);
+        Ok((all, notes))
+    }
+
+    /// The files of the disk in the folder that are not in `paths` (the
+    /// files that git tracks and that it does not ignore): git ignores
+    /// them.
+    ///
+    /// # Errors
+    ///
+    /// `descriptions-bad`.
+    pub fn load_ignored(
+        root: &Path,
+        paths: &[String],
+    ) -> Result<(Self, Vec<Notice>), ErrorMessage> {
+        let mut found = Vec::new();
+        let mut folders = vec![folder().trim_end_matches('/').to_owned()];
+        while let Some(at) = folders.pop() {
+            for entry in fs::read_dir(root.join(&at)).into_iter().flatten().flatten() {
+                let Ok(name) = entry.file_name().into_string() else {
+                    continue;
+                };
+                let path = format!("{at}/{name}");
+                match entry.file_type() {
+                    Ok(kind) if kind.is_dir() && !is_git_name(&name) => folders.push(path),
+                    Ok(kind) if kind.is_file() && paths.binary_search(&path).is_err() => {
+                        found.push(path);
+                    }
+                    _ => {}
+                }
+            }
+        }
+        EntryFiles::load(root, &found)
     }
 
     /// The entry of a part, with its file: the one of the home of the part

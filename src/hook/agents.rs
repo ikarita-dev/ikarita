@@ -12,7 +12,6 @@ use crate::agents::{AGENTS, CLAUDE, Merged, Written, merged, turned_off, write_b
 use crate::commands::Run;
 use crate::messages::{agents_block_committed, agents_block_unstaged};
 use crate::repository::Repository;
-use crate::settings::{Settings, Template};
 
 /// True when the bytes of the working folder before the write are the
 /// bytes of the index (both absent counts).
@@ -26,13 +25,13 @@ fn was_staged(written: &Written, index: Option<&IndexBlob>) -> bool {
 
 /// `pre-commit`: writes the block, and stages each file that had no
 /// change outside the index.
-pub fn blocks_in_hook(run: &mut Run, repository: &Repository, template: Option<Template>) {
+pub fn blocks_in_hook(run: &mut Run, repository: &Repository) {
     if turned_off(run.env) {
         return;
     }
     let git = repository.git();
     let root = &repository.root;
-    for written in write_blocks(root, (run.version, template), run.output) {
+    for written in write_blocks(root, run.version, run.output) {
         let staged = git
             .index_blob(root, None, written.name)
             .ok()
@@ -61,10 +60,6 @@ pub fn repair_blocks(run: &Run, repository: &Repository) {
     }
     let git = repository.git();
     let root = &repository.root;
-    // A bad settings file was named by pre-commit: here it counts as none.
-    let template = Settings::load(root)
-        .ok()
-        .and_then(|(settings, _)| settings.template);
     for name in [AGENTS, CLAUDE] {
         let Ok(Some(head)) = git.blob_hash(root, "HEAD", name) else {
             continue;
@@ -82,7 +77,7 @@ pub fn repair_blocks(run: &Run, repository: &Repository) {
             },
             None => None,
         };
-        let Merged::Changed(with_block) = merged(text, run.version, template) else {
+        let Merged::Changed(with_block) = merged(text, run.version) else {
             continue;
         };
         let Ok(committed) = git.blob(root, &head) else {

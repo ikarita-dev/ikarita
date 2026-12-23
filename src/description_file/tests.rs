@@ -1,11 +1,11 @@
-//! The tests of the description files (29c, "The tests"): the written form and its fixed point, the errors with their line, the place of an entry, and the moves.
+//! The tests of the description files (29c, "The tests"): the written form and its fixed point, the errors with their line, the place of an entry, and how a person names a part.
 
 use std::collections::BTreeMap;
 
 use ikarita_core::Entry;
 use ikarita_model::Map;
 
-use super::{DescriptionFile, EntryFiles, FileEntry, Head, Homes, Moved, NotFound, find, settle};
+use super::{DescriptionFile, EntryFiles, FileEntry, Gone, Homes, NotFound, find, settle};
 
 const FILE: &str = r#"# The descriptions of the parts of shop-api. Write them with: ikarita describe
 
@@ -13,6 +13,7 @@ const FILE: &str = r#"# The descriptions of the parts of shop-api. Write them wi
 text = "The REST API of the \"shop\": C:\\orders."
 by = "human:Ada"
 at = 2026-12-02T09:15:00+09:00
+commit = "1fd0b72c1fd0b72c1fd0b72c1fd0b72c1fd0b72c"
 code = "sha256:91c0d2e4b7aa1f03"
 
 ["module:shop-api::refunds"]
@@ -46,7 +47,7 @@ fn the_written_form_is_a_fixed_point() {
     );
     let lines: Vec<&str> = notes.iter().map(|note| note.message.as_str()).collect();
     assert_eq!(lines.len(), 2);
-    assert!(lines[0].starts_with("d.toml:16: "), "{lines:?}");
+    assert!(lines[0].starts_with("d.toml:17: "), "{lines:?}");
     assert_eq!(file.text(), FILE);
 }
 
@@ -150,11 +151,12 @@ fn a_bad_file_names_its_line() {
     ] {
         assert_eq!(bad(text), reason);
     }
+    assert!(bad("[a]\ntext = \"A.\"\ncommit = \"HEAD\"\n").starts_with("d.toml:3: commit must be"));
     assert!(bad("[a]\ntext = \"A.\"\nat = 2026-12-02\n").starts_with("d.toml:3: at must be"));
     assert!(bad("[a]\ntext = \"A.\"\n[a]\ntext = \"B.\"\n").starts_with("d.toml:"));
 }
 
-fn map(example: &str) -> Map {
+pub(super) fn map(example: &str) -> Map {
     let path = format!(
         "{}/testdata/examples/{example}/expected/map.json",
         env!("CARGO_MANIFEST_DIR")
@@ -162,7 +164,7 @@ fn map(example: &str) -> Map {
     Map::from_json(&std::fs::read_to_string(path).expect("a map")).expect("a map")
 }
 
-fn entry(text: &str) -> FileEntry {
+pub(super) fn entry(text: &str) -> FileEntry {
     FileEntry {
         entry: Entry {
             text: text.to_owned(),
@@ -206,7 +208,7 @@ fn an_entry_has_its_home_and_a_file_with_no_entry_goes() {
         "docs/ikarita/descriptions/crate/shop-cli.toml".to_owned(),
         file,
     );
-    assert!(settle(&mut other, &map, || None).is_empty());
+    assert!(settle(&mut other, &map, Gone::Remove, || None).is_empty());
     assert_eq!(other, all);
 }
 
@@ -251,93 +253,4 @@ fn the_path_of_a_file_is_not_the_path_of_its_folder() {
             }
         }
     }
-}
-
-/// The map with a new name and a new path for a module.
-fn renamed(map: &Map, from: &str, to: &str, path: &str) -> Map {
-    let json = map
-        .to_json()
-        .replace(&format!("\"{from}\""), &format!("\"{to}\""));
-    let mut new = Map::from_json(&json).unwrap_or_else(|_| {
-        let mut new = map.clone();
-        for part in &mut new.parts {
-            if part.name.as_str() == from {
-                part.name = ikarita_model::StableName::from_text(to);
-            }
-        }
-        new.sort();
-        new
-    });
-    for part in &mut new.parts {
-        if part.name.as_str() == to {
-            part.code.path = path.to_owned();
-            part.files = vec![path.to_owned()];
-        }
-    }
-    new
-}
-
-#[test]
-fn an_entry_follows_a_rename_and_goes_with_a_removed_part() {
-    let old = map("example-shop");
-    let homes = Homes::of(&old);
-    let auth = "crates/shop-api/src/auth.rs";
-    let made = |names: &[&str]| {
-        let mut all = EntryFiles::default();
-        for name in names {
-            all.set(name, entry("Text."), &homes);
-        }
-        all
-    };
-    let login = "crates/shop-api/src/login.rs";
-    let now = renamed(
-        &old,
-        "module:shop-api::auth",
-        "module:shop-api::login",
-        login,
-    );
-    let head = |renames: &[(&str, &str)]| Head {
-        map: old.clone(),
-        renames: renames
-            .iter()
-            .map(|(a, b)| ((*a).to_owned(), (*b).to_owned()))
-            .collect(),
-    };
-    let mut all = made(&["module:shop-api::auth", "module:shop-api::state"]);
-    let moved = settle(&mut all, &now, || Some(head(&[(auth, login)])));
-    assert_eq!(
-        moved,
-        [Moved::To {
-            from: "module:shop-api::auth".to_owned(),
-            to: "module:shop-api::login".to_owned()
-        }]
-    );
-    assert_eq!(
-        all.names().into_iter().collect::<Vec<_>>(),
-        ["module:shop-api::login", "module:shop-api::state"]
-    );
-    // No rename explains it: the part is gone.
-    let mut all = made(&["module:shop-api::auth"]);
-    let moved = settle(&mut all, &now, || Some(head(&[])));
-    assert_eq!(
-        moved,
-        [Moved::Removed {
-            from: "module:shop-api::auth".to_owned()
-        }]
-    );
-    assert!(all.files.is_empty());
-    // A name that `HEAD` never had stays, and so does each entry when the
-    // map of `HEAD` is not known.
-    let mut file = DescriptionFile::default();
-    file.entries
-        .insert("module:typed::wrong".to_owned(), entry("T."));
-    let mut all = EntryFiles::default();
-    all.files
-        .insert("docs/ikarita/descriptions/top.toml".to_owned(), file);
-    let kept = all.clone();
-    assert!(settle(&mut all, &now, || Some(head(&[]))).is_empty());
-    assert_eq!(all, kept);
-    let mut all = made(&["module:shop-api::auth"]);
-    assert!(settle(&mut all, &now, || None).is_empty());
-    assert_eq!(all.orphans(&now).len(), 1);
 }

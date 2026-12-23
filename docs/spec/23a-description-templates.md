@@ -134,7 +134,7 @@ that does not match the template is read as before (19b).
 the preview on their own code at once:
 
 1. Take each file part (a JavaScript or TypeScript file, a Rust module in
-   its own file, a Go package) with no description in the code.
+   its own file, a Go package) with no description yet.
 2. Leave out a barrel: a file whose code, after its comments, is only
    `export … from` lines.
 3. Take the one that the most other parts use: the count of distinct
@@ -199,7 +199,7 @@ The pictures of the prototype are the reference for each item.
 - The bottom bar shows the count in orange (as today) and, in a served
   page, the button `! No template`, which opens the view on the proposed
   part.
-- A card with no description says `No description in the code.` In a
+- A card with no description says `No description yet.` In a
   served page it has one button: `Choose a description template`. It
   opens the view on the part of that card (not the proposed part). A
   page with no server has no button (D392).
@@ -213,11 +213,10 @@ The pictures of the prototype are the reference for each item.
 - In a served page, a quiet chip `✓ Doc comment` (tooltip `Description
   template: Doc comment. Click to change it.`) in the bottom bar opens
   the view. A page with no server has no chip (D392).
-- The card of a part with no description says `No description in the
-  code.` in normal text, then, in quiet text: `Your agent will add the
+- The card of a part with no description says `No description yet.` in normal text, then, in quiet text: `Your agent will add the
   description, using your template, the next time it changes this file.`
   No button. The large card has the same two lines.
-- The boxes keep `no description in the code`, in quiet grey italic.
+- The boxes keep `no description yet`, in quiet grey italic.
 
 # The words of the terminal, the hook and CI
 
@@ -227,7 +226,7 @@ nothing blocks. After a template, each line names the file.
 
 | Where | Before a template | After a template |
 | --- | --- | --- |
-| `ikarita map` | `224 of 290 parts have no description. To let agents write them, run: ikarita template` | `224 of 290 parts have no description in the code.` (the line of alpha.9) |
+| `ikarita map` | `224 of 290 parts have no description. To let agents write them, run: ikarita template` | `224 of 290 parts have no description.` (the line of alpha.9) |
 | hook, commit passes | `ikarita: 1 changed part has no description. To let agents write it, run: ikarita template` | `ikarita: no description: src/orders/reminders.ts. Write it at the top of the file, as ikarita.toml says.` |
 | `ikarita check` in CI | `warning: 1 changed part has no description. To let agents write it, run: ikarita template` (exit 0) | `error: no description: src/orders/reminders.ts. Write it at the top of the file, as ikarita.toml says.` (exit 1) |
 | `ikarita open` in a terminal | `Opened the map of shop in the browser: http://127.0.0.1:4317/` and `The page can save the descriptions that you edit. Stop with Ctrl+C.` | the same |
@@ -280,7 +279,7 @@ rule also took two lines of text; on a real repository, this took
 comments that explain the next declaration (`// Reuse the connection
 pool across dev hot-reloads; …` directly above `const globalForDb = …`)
 as the description of the file. A wrong description is worse than "No
-description in the code."
+description yet."
 
 **A section divider is never the file comment** (D396), at the top or
 after the imports: a comment whose first line of text, without the

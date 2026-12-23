@@ -18,7 +18,7 @@ pub fn spec_job(go_mod: Option<&str>) -> String {
         )
     });
     format!(
-        r#"# Written by ikarita. When you did not change this file, ikarita writes it again at a new version; else it changes only the line IKARITA_VERSION. It checks that docs/ikarita/ is the map of the code and, after a description template is chosen in ikarita.toml, that each changed part has a description.
+        r#"# Written by ikarita. When you did not change this file, ikarita writes it again at a new version; else it changes only the line IKARITA_VERSION. It checks that docs/ikarita/ is the map of the code, and it names each changed part with no description.
 name: ikarita
 on:
   push:
@@ -70,12 +70,12 @@ pub fn older_job(version: &str) -> String {
 }
 
 /// The CI job file of 0.1.0-alpha.9: the text of now with the first line
-/// of 0.1.0-alpha.9 (23a).
+/// of 0.1.0-alpha.9.
 pub fn alpha_9_job(version: &str) -> String {
     spec_job(None)
         .replace(
-            "and, after a description template is chosen in ikarita.toml, that",
-            "and that",
+            ", and it names each changed part with no description.",
+            " and that each changed part has a description.",
         )
         .replace("\"0.1.0\"", &format!("\"{version}\""))
 }

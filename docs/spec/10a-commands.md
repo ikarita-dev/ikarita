@@ -273,7 +273,6 @@ Commands:
   map                Write the map of the code to docs/ikarita/
   check              Fail when docs/ikarita/ is not the map of the code
   open [position]    Open the interactive map in the browser
-  template [name]    Choose the form of the descriptions that agents write
   describe <part>    Write the description of a part in the description file
   share [position]   Send a locked snapshot to a share service; print a link
   unshare <link>     Delete a shared link now
@@ -294,7 +293,6 @@ Examples:
   ikarita map --json --dry-run     print the map data; write nothing
   ikarita check                    in CI: fail when the map is old
   ikarita open 'view=change'       see what changed since your last look
-  ikarita template                 choose the description template
   ikarita describe --stale         list the texts older than their code
   ikarita share --days 7           make a link that stops after 7 days
 ```

@@ -6,13 +6,13 @@
 use super::listing::topic_of;
 use crate::errors::ErrorMessage;
 use crate::messages::{
-    cannot_go_with, needs_share_argument, needs_value, option_two_times, too_many,
-    too_many_positions, unknown_command, unknown_option,
+    cannot_go_with, needs_share_argument, needs_value, option_two_times, template_removed,
+    too_many, too_many_positions, unknown_command, unknown_option,
 };
 pub use describe::{Act, Describe};
 use ikarita_model::NAME;
 use ikarita_share::api::is_id;
-use words::{options, too_many_targets, unknown_template, valued};
+use words::{options, too_many_targets, valued};
 
 /// A command of this version of the tool, with its options.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -39,13 +39,6 @@ pub enum Command {
         since: Option<String>,
         out: Option<String>,
         service: Option<String>,
-        json: bool,
-    },
-    /// `template [doc | plain | file | custom --text <text>] [--json]` (23a,
-    /// D358): the name of the template is checked here.
-    Template {
-        name: Option<String>,
-        text: Option<String>,
         json: bool,
     },
     /// `describe <part> <text> [--by <actor>]`, `describe <part>
@@ -84,7 +77,6 @@ pub enum Topic {
     Map,
     Check,
     Open,
-    Template,
     Describe,
     Share,
     Unshare,
@@ -128,6 +120,13 @@ pub fn parse(args: &[String]) -> Parsed {
     let Some(first) = args.first() else {
         return Parsed::Help(Topic::Tool);
     };
+    // The command of the old choice says what replaced it, for one release
+    // (D590).
+    if first == "template"
+        || (first == "help" && args.get(1).is_some_and(|word| word == "template"))
+    {
+        return usage(template_removed());
+    }
     if let Some(topic) = topic_of(first) {
         return command(topic, first, &args[1..]).unwrap_or_else(usage);
     }
@@ -228,7 +227,7 @@ fn command(topic: Topic, name: &str, rest: &[String]) -> Result<Parsed, ErrorMes
         }
         if matches!(
             topic,
-            Topic::Describe | Topic::Open | Topic::Share | Topic::Unshare | Topic::Template
+            Topic::Describe | Topic::Open | Topic::Share | Topic::Unshare
         ) {
             if position.is_some() {
                 return Err(if topic == Topic::Unshare {
@@ -293,28 +292,6 @@ fn command(topic: Topic, name: &str, rest: &[String]) -> Result<Parsed, ErrorMes
                 service: value("--service"),
                 since: value("--since"),
                 list,
-                json: has("--json"),
-            }
-        }
-        Topic::Template => {
-            let text = value("--text");
-            match position.as_deref() {
-                None | Some("doc" | "plain" | "custom" | "file") => {}
-                Some(other) => return Err(unknown_template(other)),
-            }
-            if text.is_some() && position.as_deref() != Some("custom") {
-                return Err(cannot_go_with(
-                    name,
-                    "--text",
-                    "a template that is not custom",
-                ));
-            }
-            if text.is_none() && position.as_deref() == Some("custom") {
-                return Err(needs_value(name, "--text", "'// {description}'"));
-            }
-            Command::Template {
-                name: position,
-                text,
                 json: has("--json"),
             }
         }

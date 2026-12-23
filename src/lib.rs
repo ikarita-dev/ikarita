@@ -23,7 +23,6 @@ pub mod output;
 pub mod parse_child;
 pub mod places_json;
 pub mod position;
-pub mod proposed;
 pub mod readers;
 pub mod repository;
 pub mod serve;

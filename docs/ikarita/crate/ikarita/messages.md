@@ -39,23 +39,23 @@ Indirect: 1 more part, through the parts above.
 
 - [module `ikarita::agents`](agents.md) · approximate · `use` line · [`src/agents.rs:22`](../../../../src/agents.rs#L22)
 - [module `ikarita::cli`](cli.md) · approximate · 2 relations of parts inside · [`src/cli/args.rs:9`](../../../../src/cli/args.rs#L9)
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 16 relations of parts inside · [`src/commands.rs:30`](../../../../src/commands.rs#L30)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 15 relations of parts inside · [`src/commands.rs:29`](../../../../src/commands.rs#L29)
 - [module `ikarita::compare`](compare.md) · approximate · `use` line, path in the code · [`src/compare.rs:12`](../../../../src/compare.rs#L12)
 - [module `ikarita::description_file`](description_file.md) · approximate · `use` line, and 3 relations of parts inside · [`src/description_file.rs:21`](../../../../src/description_file.rs#L21)
-- [module `ikarita::descriptions`](descriptions.md) · approximate · `use` line, and 1 relation of a part inside · [`src/descriptions.rs:25`](../../../../src/descriptions.rs#L25)
+- [module `ikarita::descriptions`](descriptions.md) · approximate · `use` line · [`src/descriptions.rs:23`](../../../../src/descriptions.rs#L23)
 - [module `ikarita::history`](history.md) · approximate · `use` line, path in the code, and 4 relations of parts inside · [`src/history.rs:35`](../../../../src/history.rs#L35)
 - [module `ikarita::hook`](hook.md) · approximate · `use` line, and 5 relations of parts inside · [`src/hook.rs:17`](../../../../src/hook.rs#L17)
 - [module `ikarita::output`](output.md) · approximate · `use` line · [`src/output.rs:13`](../../../../src/output.rs#L13)
 - [module `ikarita::position`](position.md) · approximate · `use` line · [`src/position.rs:6`](../../../../src/position.rs#L6)
 - [module `ikarita::repository`](repository.md) · approximate · `use` line · [`src/repository.rs:12`](../../../../src/repository.rs#L12)
-- [module `ikarita::serve`](serve.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:16`](../../../../src/serve/describe.rs#L16)
-- [module `ikarita::settings`](settings.md) · approximate · `use` line, path in the code · [`src/settings.rs:22`](../../../../src/settings.rs#L22)
+- [module `ikarita::serve`](serve.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:17`](../../../../src/serve/describe.rs#L17)
+- [module `ikarita::settings`](settings.md) · approximate · `use` line · [`src/settings.rs:16`](../../../../src/settings.rs#L16)
 - [module `ikarita::setup`](setup.md) · approximate · 7 relations of parts inside · [`src/setup/driver.rs:20`](../../../../src/setup/driver.rs#L20)
 - [module `ikarita::sharing`](sharing.md) · approximate · 3 relations of parts inside · [`src/sharing/answer.rs:11`](../../../../src/sharing/answer.rs#L11)
 - [module `ikarita::skill`](skill.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/skill.rs:16`](../../../../src/skill.rs#L16)
 - [module `ikarita::write`](write.md) · approximate · `use` line · [`src/write.rs:19`](../../../../src/write.rs#L19)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Neighbours
 
@@ -81,7 +81,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 2
 
 - [module `ikarita::messages::open`](messages/open.md) · The messages of `open` (10d, "The messages of open"): `bad-position`, `no-cache-folder`, `out-is-folder` and `out-in-map-folder`. · uses 3, used by 0
-- [module `ikarita::messages::settings`](messages/settings.md) · The messages of the settings file `<name>.toml` (23a, D346) and of the command `template` (D358). · uses 2, used by 0
+- [module `ikarita::messages::settings`](messages/settings.md) · The messages of the settings file `<name>.toml` (D346, D590, D594) and of the local server. · uses 2, used by 0
 - [module `ikarita::messages::share`](messages/share.md) · The messages of `share` and `unshare` (10d, "The messages of share and unshare"; 14c owns when each one happens). · uses 3, used by 0
 - [module `ikarita::messages::skill`](messages/skill.md) · The messages of `skill` (10d, "The messages of skill"), and the note `skill-outdated` of `map` and `open`. · uses 2, used by 0
 - [module `ikarita::messages::usage`](messages/usage.md) · The usage errors of the arguments (10a, "Options and usage errors"; 10d, "The common errors"): code `usage`, exit 2. · uses 2, used by 0

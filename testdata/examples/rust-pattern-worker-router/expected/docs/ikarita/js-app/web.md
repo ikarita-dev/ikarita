@@ -64,4 +64,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [folder `web/src`](web/src.md) · No description in the code. · uses 1, used by 0
+- [folder `web/src`](web/src.md) · No description yet. · uses 1, used by 0

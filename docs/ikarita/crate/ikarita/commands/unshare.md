@@ -32,7 +32,7 @@ None.
 
 ## Used by
 
-- [module `ikarita::cli`](../cli.md) · approximate · `use` line · [`src/cli.rs:18`](../../../../../src/cli.rs#L18)
+- [module `ikarita::cli`](../cli.md) · approximate · `use` line · [`src/cli.rs:17`](../../../../../src/cli.rs#L17)
 
 Indirect: 2 more parts, through the parts above.
 

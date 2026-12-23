@@ -131,10 +131,10 @@ and also places is one item with the sub-items of the places.
 
 ## Descriptions
 
-1. The line `<n> of <m> parts have no description in the code.`, where m
+1. The line `<n> of <m> parts have no description.`, where m
    is the number of code parts of the map and n the number of them with
    no description (D52). Data stores are not counted. When n is 1:
-   `1 of <m> parts has no description in the code.`
+   `1 of <m> parts has no description.`
 2. The fixed line `The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.`
 3. When n is not 0: one line for each code part with no description,
    sorted by stable name:
@@ -144,8 +144,7 @@ and also places is one item with the sub-items of the places.
 ```
 
 The code link is the place of `code` of the part. Reason: the skill tells
-an agent to write a doc comment where the map says "no description in the
-code" (D58). This list gives the agent each part and its file from one
+an agent to write a doc comment where the map says "no description yet" (D58). This list gives the agent each part and its file from one
 page, and a git diff shows each part that gets a description.
 
 # The page of a part
@@ -208,7 +207,7 @@ a link. The separator is ` › ` (U+203A with a space at each side).
   of [The card](/spec/12e-page-card.md), for example
   `Not on the map: 3 tests, 1 script.` (D203, D232).
 - **A code part with no description**: the line
-  `No description in the code.` (D52).
+  `No description yet.` (D52).
 - **A data store**: one line for each fact, in the order of its facts
   (D52): `- <fact word>: <value>`. The value is a code span; the value of
   `defined-in` and of `wrangler-file` is a code link to that file. With

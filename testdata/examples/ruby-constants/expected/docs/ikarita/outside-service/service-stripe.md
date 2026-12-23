@@ -17,7 +17,7 @@ x-ikarita-format: "1"
 
 `. › app › services › billing ›`
 
-- [Ruby file `app/services/billing/refund.rb`](../ruby-app/@root/app/services/billing/refund~2erb.md): No description in the code. Package `stripe`.
+- [Ruby file `app/services/billing/refund.rb`](../ruby-app/@root/app/services/billing/refund~2erb.md): No description yet. Package `stripe`.
 
 ## What it does
 

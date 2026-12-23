@@ -17,7 +17,7 @@ x-ikarita-format: "1"
 
 `reach ›`
 
-- [module `reach::space`](../crate/reach/space.md): No description in the code. Address `api.nasa.gov`.
+- [module `reach::space`](../crate/reach/space.md): No description yet. Address `api.nasa.gov`.
 
 ## What it does
 

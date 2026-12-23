@@ -127,7 +127,7 @@ impl Page {
 
 /// The file and the revision of the App in the data of the page.
 fn revision(data: &Value) -> (String, String) {
-    let file = &data["descriptions"]["files"]["crate:shop-notes"];
+    let file = &data["descriptionFiles"]["crate:shop-notes"];
     let text = |at: usize| file[at].as_str().expect("a text").to_owned();
     (text(0), text(1))
 }

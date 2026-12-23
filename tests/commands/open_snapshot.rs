@@ -74,15 +74,13 @@ fn the_snapshot_follows_14a() {
             "levels",
             "ages",
             "codeLinks",
-            "descriptions",
+            "descriptionFiles",
             "served"
         ]
     );
     assert_eq!(snapshot["snapshot"], 9);
-    // 23a, "The data": no template yet, a proposed part, not served.
-    assert_eq!(snapshot["descriptions"]["template"], Value::Null);
-    assert_eq!(snapshot["descriptions"]["custom"], Value::Null);
-    assert!(snapshot["descriptions"]["proposed"].is_string());
+    // 29c: only the page of the local server names the description files.
+    assert_eq!(snapshot["descriptionFiles"], Value::Null);
     assert_eq!(snapshot["served"], false);
     assert_eq!(snapshot["start"], "open=crate:shop-api");
     assert_eq!(snapshot["uncommitted"], true);

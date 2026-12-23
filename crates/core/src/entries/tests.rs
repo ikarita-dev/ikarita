@@ -136,6 +136,7 @@ fn entry(text: &str, code: &str) -> Entry {
         text: text.to_owned(),
         by: Some("tool/model-1".to_owned()),
         at: Some("2026-03-01T09:00:00+09:00".to_owned()),
+        commit: Some("1fd0b72c".repeat(5)),
         code: Some(code.to_owned()),
     }
 }
@@ -174,7 +175,7 @@ fn the_entry_comes_first_and_each_text_has_its_source() {
     assert!(x.contains("description: \"From the file.\""), "{x}");
     assert!(
         x.contains(
-            "## What it does\n\nThe description file:\n\n> From the file. More.\n\nWritten by tool/model-1 on 2026-03-01.\n\nThe doc comment:\n\n> The part x.\n"
+            "## What it does\n\nThe description file:\n\n> From the file. More.\n\nWritten by tool/model-1 on 2026-03-01, for commit 1fd0b72.\n\nThe doc comment:\n\n> The part x.\n"
         ),
         "{x}"
     );
@@ -182,7 +183,7 @@ fn the_entry_comes_first_and_each_text_has_its_source() {
     let inline = page(&made, "crate/a/x/in.md");
     assert!(
         inline.contains(
-            "## What it does\n\n> Only the file.\n\nWritten by tool/model-1 on 2026-03-01. The code changed after this text.\n\n## "
+            "## What it does\n\n> Only the file.\n\nWritten by tool/model-1 on 2026-03-01, for commit 1fd0b72. The code changed after this text.\n\n## "
         ),
         "{inline}"
     );

@@ -162,7 +162,7 @@ and of the comment group of Go, 05b).
 
 A comment with an empty line before `class` is no description, as in
 Go. The core cuts the first sentence (02b). With no comment, the map says
-"no description in the code" (D52). The reader never makes a text from a
+"no description yet" (D52). The reader never makes a text from a
 name.
 
 Example (made up): `app/models/order.rb` holds

@@ -27,7 +27,7 @@ None.
 
 ## Used by
 
-- [module `ikarita::commands`](../commands.md) · approximate · 1 relation of a part inside · [`src/commands/describe.rs:19`](../../../../../src/commands/describe.rs#L19)
+- [module `ikarita::commands`](../commands.md) · approximate · 1 relation of a part inside · [`src/commands/describe.rs:17`](../../../../../src/commands/describe.rs#L17)
 
 ## Neighbours
 

@@ -1,4 +1,4 @@
-//! The description files at the hook, at `map` and in CI (29a, 29b): the pages follow an entry, an entry follows its part, two branches merge, and the lines for an agent in file mode.
+//! The description files at the hook, at `map` and in CI (29a, 29b): the pages follow an entry, an entry follows its part, two branches merge, and the lines for an agent.
 
 use super::describe::{FILE, describe, with_alpha};
 use super::descriptions::{add_bare_module, check};
@@ -13,13 +13,15 @@ fn page(fresh: &Fresh) -> String {
 #[test]
 fn the_commit_has_the_entry_and_its_pages_and_an_old_text_never_fails() {
     let fresh = with_alpha();
+    let alpha = fresh.rev("HEAD");
     describe(&fresh, "src/alpha.rs", "Counts the notes. It is fast.");
     fresh.commit("describe");
     assert_eq!(fresh.status(), "");
     assert!(
-        page(&fresh).contains(
-            "## What it does\n\n> Counts the notes. It is fast.\n\nWritten by tool/model-1 on 2026-01-01.\n"
-        ),
+        page(&fresh).contains(&format!(
+            "## What it does\n\n> Counts the notes. It is fast.\n\nWritten by tool/model-1 on 2026-01-01, for commit {}.\n",
+            &alpha[..7]
+        )),
         "{}",
         page(&fresh)
     );
@@ -38,13 +40,13 @@ fn the_commit_has_the_entry_and_its_pages_and_an_old_text_never_fails() {
     fresh.git(&["add", "-A"]);
     let ran = fresh.git_ran(&["commit", "-q", "-m", "code"]);
     assert!(!ran.stderr.contains("no description"), "{ran:?}");
-    assert!(page(&fresh).contains("on 2026-01-01. The code changed after this text.\n"));
+    assert!(page(&fresh).contains(". The code changed after this text.\n"));
     assert_eq!(check(&fresh.repo, "HEAD~1", &[]).code, Some(0));
     assert!(fresh.right("HEAD"));
 }
 
 #[test]
-fn in_file_mode_each_line_names_describe_and_a_doc_comment_still_counts() {
+fn each_line_names_describe_and_a_doc_comment_still_counts() {
     let fresh = with_alpha();
     add_bare_module(&fresh, "beta");
     fresh.git(&["add", "-A"]);

@@ -244,7 +244,7 @@ the App folder.
 **A run of `//` lines counts**, although it is not a doc comment of the
 language. Reason, from 2 663 real files: 1 046 start with a `//` or `/* */` text for
 the file, and only 39 with a `/** */` text for it. Without `//`, the
-map would say "no description in the code" under a file that has one. Go
+map would say "no description yet" under a file that has one. Go
 has the same rule.
 
 **A comment directly above a declaration, also in a component file**
@@ -258,7 +258,7 @@ file gets no description. On a real Astro repository this was 1 file of
 2026-12-19 and can come back to it in a later work on descriptions.
 
 The core cuts the first sentence, as for each reader. With no comment, the
-map says "no description in the code" (D52). The reader never makes a
+map says "no description yet" (D52). The reader never makes a
 text from a name.
 
 # Decisions covered

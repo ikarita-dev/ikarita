@@ -79,12 +79,12 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `fleet-geo::convert`](fleet-geo/convert.md) · No description in the code. · uses 1, used by 0
+- [module `fleet-geo::convert`](fleet-geo/convert.md) · No description yet. · uses 1, used by 0
 - [module `fleet-geo::error`](fleet-geo/error.md) · The errors of the places on the map. · uses 0, used by 0
-- [module `fleet-geo::service`](fleet-geo/service.md) · No description in the code. · uses 4, used by 0
+- [module `fleet-geo::service`](fleet-geo/service.md) · No description yet. · uses 4, used by 0
 - [module `fleet-geo::store`](fleet-geo/store.md) · Where the places on the map are kept. · uses 1, used by 0
 
 ### Row 2
 
-- [module `fleet-geo::model`](fleet-geo/model.md) · No description in the code. · uses 0, used by 4
+- [module `fleet-geo::model`](fleet-geo/model.md) · No description yet. · uses 0, used by 4
 - [module `fleet-geo::rules`](fleet-geo/rules.md) · The rules of the places on the map. · uses 1, used by 1

@@ -1,9 +1,8 @@
-//! The rule of the descriptions in `check` (10b, D342, D343): with a
+//! The rule of the descriptions in `check` (10b, D342, D343, D594): with a
 //! base commit, each part that the change since that commit touches and
-//! that has no description fails the check, or only warns in the mode
-//! `warn`. With no base, the rule does not run, and in CI a note says why.
-//! Before a description template (D354), the rule only warns: one line
-//! counts the parts and names `<name> template`.
+//! that has no description is a warning. It fails the check only when the
+//! repository asks for it: `required = true` in `<name>.toml`, or the mode
+//! `fail`. With no base, the rule does not run, and in CI a note says why.
 
 use std::ffi::OsString;
 
@@ -11,7 +10,7 @@ use ikarita_git::Side;
 use ikarita_model::{Map, NAME};
 use serde::Serialize;
 
-use crate::descriptions::{Change, Missing, count_and_command, missing};
+use crate::descriptions::{Change, Missing, missing};
 use crate::errors::ErrorMessage;
 use crate::messages::{
     bad_mode, base_is_zero, base_not_found, base_variable, descriptions_not_checked, mode_variable,
@@ -19,7 +18,6 @@ use crate::messages::{
 };
 use crate::output::Output;
 use crate::repository::Repository;
-use crate::settings::Template;
 use crate::setup::in_ci;
 
 /// What a missing description does to the exit code of `check`.
@@ -41,16 +39,16 @@ pub struct Descriptions {
     pub mode: Mode,
     /// Why the rule did not run.
     pub reason: Option<String>,
-    /// The template of `<name>.toml`; with none, the rule never fails.
-    pub template: Option<Template>,
+    /// `required` of `<name>.toml`.
+    pub required: bool,
     pub missing: Vec<Missing>,
 }
 
 impl Descriptions {
-    /// True when the rule fails the check: only after a template.
+    /// True when the rule fails the check.
     #[must_use]
     pub fn fails(&self) -> bool {
-        self.template.is_some() && self.mode == Mode::Fail && !self.missing.is_empty()
+        self.mode == Mode::Fail && !self.missing.is_empty()
     }
 }
 
@@ -62,18 +60,24 @@ fn var<'e>(env: &'e [(OsString, OsString)], name: &str) -> Option<&'e OsString> 
 }
 
 /// The mode: the option `--descriptions`, else the variable
-/// `<NAME>_DESCRIPTIONS` when it is set and not empty, else `fail`.
+/// `<NAME>_DESCRIPTIONS` when it is set and not empty, else `fail` when the
+/// settings say `required`, and `warn` when they do not.
 ///
 /// # Errors
 ///
 /// `usage` for a value that is not `fail` or `warn`.
-pub fn mode_of(option: Option<&str>, env: &[(OsString, OsString)]) -> Result<Mode, ErrorMessage> {
+pub fn mode_of(
+    option: Option<&str>,
+    env: &[(OsString, OsString)],
+    required: bool,
+) -> Result<Mode, ErrorMessage> {
     let variable = mode_variable();
     let (source, value) = match option {
         Some(value) => ("--descriptions".to_owned(), value.to_owned()),
         None => match var(env, &variable).filter(|value| !value.is_empty()) {
             Some(value) => (variable, value.to_string_lossy().into_owned()),
-            None => return Ok(Mode::Fail),
+            None if required => return Ok(Mode::Fail),
+            None => return Ok(Mode::Warn),
         },
     };
     match value.as_str() {
@@ -101,7 +105,7 @@ pub fn base_of(option: Option<&str>, env: &[(OsString, OsString)]) -> Option<Str
 pub fn check_descriptions(
     repository: &Repository,
     map: &Map,
-    (base, mode, template): (Option<&str>, Mode, Option<Template>),
+    (base, mode, required): (Option<&str>, Mode, bool),
     env: &[(OsString, OsString)],
     output: &mut Output,
 ) -> Result<Descriptions, ErrorMessage> {
@@ -110,7 +114,7 @@ pub fn check_descriptions(
         base: None,
         mode,
         reason: None,
-        template,
+        required,
         missing: Vec::new(),
     };
     let reason = match base.map(str::trim) {
@@ -125,7 +129,7 @@ pub fn check_descriptions(
                     let change = Change::new(git, root, Some(commit.clone()), Side::Working)
                         .map_err(|error| of_git(&error))?;
                     result.missing =
-                        missing(map, &change, template).map_err(|error| of_git(&error))?;
+                        missing(repository, map, &change).map_err(|error| of_git(&error))?;
                     result.base = Some(commit);
                     result.checked = true;
                     return Ok(result);
@@ -140,15 +144,11 @@ pub fn check_descriptions(
 }
 
 /// The lines of the rule in the text output of `check`, when a part has
-/// no description: before a template, one warning that counts them and
-/// names `<name> template`; after it, one line for each part.
+/// no description: one line for each part.
 #[must_use]
 pub fn text(result: &Descriptions) -> String {
     if result.missing.is_empty() {
         return String::new();
-    }
-    if result.template.is_none() {
-        return format!("warning: {}\n", count_and_command(result.missing.len()));
     }
     let word = match result.mode {
         Mode::Fail => "error",
@@ -163,7 +163,7 @@ pub fn text(result: &Descriptions) -> String {
             "To make this a warning, set the variable {} to warn (on GitHub: a variable of the repository), or run \"{NAME} check --descriptions warn\".\n",
             mode_variable()
         )),
-        Mode::Warn => text.push_str("This is only a warning (the mode warn): the check does not fail on it.\n"),
+        Mode::Warn => text.push_str("This is only a warning: the check does not fail on it.\n"),
     }
     text
 }

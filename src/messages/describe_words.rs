@@ -18,6 +18,14 @@ pub fn wrote(label: &str, file: &str, changed: bool) -> String {
     }
 }
 
+/// The line of a change in a file that git ignores (29a, D593): there is
+/// nothing to commit.
+#[must_use]
+pub fn only_here(line: &str) -> String {
+    let start = line.split(" Commit ").next().unwrap_or(line);
+    format!("{start} git ignores this file, so the text is only on this computer.")
+}
+
 /// The line of `--remove`.
 #[must_use]
 pub fn removed(label: &str, file: Option<&str>) -> String {

@@ -29,7 +29,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-6 of 6 parts have no description in the code.
+6 of 6 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
@@ -53,4 +53,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [website `site`](js-app/site.md) · No description in the code. · uses 0, used by 0
+- [website `site`](js-app/site.md) · No description yet. · uses 0, used by 0

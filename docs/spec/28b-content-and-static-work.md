@@ -52,7 +52,7 @@ places use it:
 
 | # | Need | File |
 | --- | --- | --- |
-| 13 | The box shows the facts, not the description, and no "no description in the code" | `box.js` (`levelText`) |
+| 13 | The box shows the facts, not the description, and no "no description yet" | `box.js` (`levelText`) |
 | 14 | The card shows the section "Facts", not "What it does" | `card.js` (`aboutSection`) |
 | 15 | The legend does not count it among the parts with no description, in N and in M | `legend.js` (`noDescriptionEntry`) |
 | 16 | The template view does not offer a template for it | `template/template.js` |
@@ -125,7 +125,7 @@ browser tests see both kinds in `content-next` and `content-cases`.
   of "What the map did not look for".
 - **Browser:** the first picture of `content-next` shows the content
   folder in the last rows; the App opens and shows the static folder with
-  its facts and no "no description in the code"; the card of each kind
+  its facts and no "no description yet"; the card of each kind
   shows "Facts" and no "Not known from the code"; the legend count does
   not change; the impact view of the content folder marks
   `lib/content.ts`. One picture for the owner, ink only.

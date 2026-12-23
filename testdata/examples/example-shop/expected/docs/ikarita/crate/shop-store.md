@@ -87,6 +87,6 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `shop-store::files`](shop-store/files.md) · Reads and writes the files of the bucket. · uses 1, used by 0
-- [module `shop-store::migrate`](shop-store/migrate.md) · No description in the code. · uses 1, used by 0
+- [module `shop-store::migrate`](shop-store/migrate.md) · No description yet. · uses 1, used by 0
 - [module `shop-store::orders`](shop-store/orders.md) · Reads and writes the orders. · uses 2, used by 0
 - [module `shop-store::products`](shop-store/products.md) · Reads and writes the products. · uses 1, used by 0

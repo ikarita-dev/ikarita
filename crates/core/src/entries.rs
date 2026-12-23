@@ -33,6 +33,8 @@ pub struct Entry {
     pub by: Option<String>,
     /// RFC 3339, as written.
     pub at: Option<String>,
+    /// The full hash of the commit under the text (29a, `commit`).
+    pub commit: Option<String>,
     /// The hash of the code of the part when the text was written.
     pub code: Option<String>,
 }
@@ -109,6 +111,7 @@ pub fn put_entries(
                 text: entry.text.clone(),
                 by: entry.by.clone(),
                 at: entry.at.clone(),
+                commit: entry.commit.clone(),
                 code_changed,
             }),
             doc_comment,

@@ -53,7 +53,7 @@ fn the_script_has_the_words_of_the_marks_the_summary_and_the_compared_point() {
         "' The map of now includes changes that are not committed.'",
         // 12c, "The legend panel" and "The legend of each view".
         "'Marks in this view'",
-        "'no description in the code'",
+        "'no description yet'",
         "`The part has no description. This map has ${n} of ${code.length} ${many} with no description.`",
         // 20b, "The legend".
         "'The frame holds the parts of this picture. The boxes above it are the path: each one contains the next.'",

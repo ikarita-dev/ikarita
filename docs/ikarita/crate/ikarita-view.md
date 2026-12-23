@@ -68,10 +68,10 @@ flowchart TB
   crate__xtask("crate xtask · binary"):::outside
   subgraph crate__ikarita_view ["crate ikarita-view · library"]
     crate__ikarita_view__policy["module policy"]
+    crate__ikarita_view__served["module served"]
     crate__ikarita_view__service["module service"]
-    crate__ikarita_view__template["module template"]
   end
-  crate__ikarita -.-> crate__ikarita_view__template
+  crate__ikarita -.-> crate__ikarita_view__served
   crate__xtask -.-> crate__ikarita_view__service
   classDef outside stroke-dasharray:4 3
 ```
@@ -81,5 +81,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-view::policy`](ikarita-view/policy.md) · The content policy of the local page (12g, "The content policy"): a `<meta http-equiv="Content-Security-Policy">` that allows no outside source, and only the inline script and style blocks of the page, each by the SHA-256 hash of its exact text. · uses 0, used by 0
+- [module `ikarita-view::served`](ikarita-view/served.md) · The edit of a description (29c; D526): its script and its style, which only the local server sends, next to the page. · uses 0, used by 1
 - [module `ikarita-view::service`](ikarita-view/service.md) · The view of the share service (16a, "The view"; 14b, "The views"): four files at `/v/<version>/`, with no inline script and no inline style, so that the content policy of the service needs no hash (14e). · uses 0, used by 1
-- [module `ikarita-view::template`](ikarita-view/template.md) · The template view (23a, 23b; D391) and the edit of a description (29c; D526): their scripts and their styles, which only the local server sends, next to the page. · uses 0, used by 1

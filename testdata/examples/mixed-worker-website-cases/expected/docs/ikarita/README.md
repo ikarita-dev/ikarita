@@ -33,7 +33,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-26 of 32 parts have no description in the code.
+26 of 32 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
@@ -83,15 +83,15 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [Worker `mono/apps/worker`](js-app/mono-apps-worker.md) · No description in the code. · uses 1, used by 0
-- [website `nomain`](js-app/nomain.md) · No description in the code. · uses 0, used by 0
-- [Worker `own`](js-app/own.md) · No description in the code. · uses 0, used by 0
-- [Vite website `two/admin`](js-app/two-admin.md) · No description in the code. · uses 0, used by 0
+- [Worker `mono/apps/worker`](js-app/mono-apps-worker.md) · No description yet. · uses 1, used by 0
+- [website `nomain`](js-app/nomain.md) · No description yet. · uses 0, used by 0
+- [Worker `own`](js-app/own.md) · No description yet. · uses 0, used by 0
+- [Vite website `two/admin`](js-app/two-admin.md) · No description yet. · uses 0, used by 0
 
 ### Row 3
 
-- [Vite website `bundle`](js-app/bundle.md) · No description in the code. · uses 0, used by 1
-- [Vite website `mono/apps/web`](js-app/mono-apps-web.md) · No description in the code. · uses 0, used by 1
-- [Vite website `one`](js-app/one.md) · No description in the code. · uses 0, used by 1
-- [Vite website `two`](js-app/two.md) · No description in the code. · uses 0, used by 1
-- [website `web`](js-app/web.md) · No description in the code. · uses 0, used by 1
+- [Vite website `bundle`](js-app/bundle.md) · No description yet. · uses 0, used by 1
+- [Vite website `mono/apps/web`](js-app/mono-apps-web.md) · No description yet. · uses 0, used by 1
+- [Vite website `one`](js-app/one.md) · No description yet. · uses 0, used by 1
+- [Vite website `two`](js-app/two.md) · No description yet. · uses 0, used by 1
+- [website `web`](js-app/web.md) · No description yet. · uses 0, used by 1

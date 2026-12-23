@@ -17,8 +17,8 @@ x-ikarita-format: "1"
 
 `app › src ›`
 
-- [TypeScript file `app/src/forecast.ts`](../js-app/app/src/forecast~2ets.md): No description in the code. Address `api.nasa.gov`.
-- [TypeScript file `app/src/images.ts`](../js-app/app/src/images~2ets.md): No description in the code. Address `images-api.nasa.gov`.
+- [TypeScript file `app/src/forecast.ts`](../js-app/app/src/forecast~2ets.md): No description yet. Address `api.nasa.gov`.
+- [TypeScript file `app/src/images.ts`](../js-app/app/src/images~2ets.md): No description yet. Address `images-api.nasa.gov`.
 
 ## What it does
 

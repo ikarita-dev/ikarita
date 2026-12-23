@@ -129,7 +129,7 @@ changed   docs/ikarita/README.md
 changed   docs/ikarita/crate/shop-api.md
 deleted   docs/ikarita/crate/shop-api/routes/legacy.md
 Wrote the map in docs/ikarita/: 1 new, 2 changed, 1 deleted, 31 unchanged.
-5 of 30 parts have no description in the code.
+5 of 30 parts have no description.
 Commit docs/ikarita/ with the code.
 ```
 
@@ -142,7 +142,7 @@ Commit docs/ikarita/ with the code.
    template, `<n> of <m> parts have no description. To let agents write
    them, run: ikarita template`; after a template (`ikarita.toml`,
    [23a](/spec/23a-description-templates.md)), `<n> of <m> parts have no
-   description in the code.` For one part: `1 of <m> parts has` and
+   description.` For one part: `1 of <m> parts has` and
    `write it`. The skill tells
    an agent to write these comments only after a template (D355).
 4. One line names each file that the command wrote and that the person
@@ -197,7 +197,7 @@ Before you change code:
 1. Read `docs/ikarita/README.md`. Then read the page of each part that you
    will change, and its "Used by": these parts can break.
 2. When a file that you change has no description ("No description
-   in the code."), write its description at the top of the file, in the
+   yet."), write its description at the top of the file, in the
    template of `ikarita.toml`, in the same change. In a .vue, .svelte or
    .astro file, write it at the top of the first script block (Astro: the
    --- block). The first sentence says what the part does for the app.
@@ -260,7 +260,7 @@ A file in which a person removed the block gets it again at the next
 ## The descriptions of the changed parts
 
 `map` and the hook `pre-commit` name each part that the change touches
-and that has no description in the code (D341). The change of `map` goes
+and that has no description (D341). The change of `map` goes
 from `HEAD` to the working folder (the untracked files that git does
 not ignore are new). The change of the hook goes from `HEAD` to the
 index of the commit. With no commit yet, each file is new. "A part that
@@ -395,7 +395,7 @@ not track and does not ignore. A renamed file is a new file.
 **A part that the change touches** (D342). Only a part that can have a
 description in the code counts: a code part (an App, or a part inside an
 App) that is not a folder, and only when it has no description now
-("No description in the code."). A folder, an outside service, a
+("No description yet."). A folder, an outside service, a
 database, a job, a web address and a file of a language that no reader
 reads never count. A part with a description never counts. Then:
 
@@ -508,28 +508,28 @@ group `different`. The other files are compared as usual.
 ## The help
 
 ```text
-Fail when docs/ikarita/ is not the map of the code, or when a changed
-part has no description.
+Fail when docs/ikarita/ is not the map of the code, and name each changed
+part with no description.
 
 Usage: ikarita check [--base <commit>] [--descriptions <fail|warn>] [--json]
 
 Makes the map of the working folder in memory and compares it with the
-files in docs/ikarita/, byte for byte. With a base commit, it also fails
-when a part that changed since that commit has no description; the parts
-that did not change do not count. Writes nothing. Run it
-in CI at each push and each pull request: the CI job file of ikarita
-gives the base.
+files in docs/ikarita/, byte for byte. With a base commit, it also names
+each part that changed since that commit and has no description. That is
+a warning. It fails when ikarita.toml has "required = true" under
+[descriptions]. Writes nothing. Run it in CI at each push and each pull
+request: the CI job file of ikarita gives the base.
 
 Options:
   --base <commit>        The commit before the change (or IKARITA_BASE)
-  --descriptions <mode>  fail (the default), or warn: a changed part with
-                         no description only warns (or IKARITA_DESCRIPTIONS)
+  --descriptions <mode>  fail or warn on a changed part with no description,
+                         whatever ikarita.toml says (or the variable
+                         IKARITA_DESCRIPTIONS)
   --json                 Print the result as one JSON document
   -h, --help             Show this help
 
-Exit codes: 0 the map is current and each changed part has a description,
-1 the map is not current or a changed part has no description, 2 the
-check could not run.
+Exit codes: 0 the map is current, 1 the map is not current or a changed
+part needs a description, 2 the check could not run.
 
 Examples:
   ikarita check

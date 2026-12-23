@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 `shop-store ›`
 
-- [module `shop-store::migrate`](../crate/shop-store/migrate.md): No description in the code. Binding `DB`.
+- [module `shop-store::migrate`](../crate/shop-store/migrate.md): No description yet. Binding `DB`.
 - [module `shop-store::orders`](../crate/shop-store/orders.md): Reads and writes the orders. Binding `DB`.
 - [module `shop-store::products`](../crate/shop-store/products.md): Reads and writes the products. Binding `DB`.
 

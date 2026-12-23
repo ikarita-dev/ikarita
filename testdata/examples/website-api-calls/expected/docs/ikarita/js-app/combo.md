@@ -54,8 +54,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [folder `combo/src`](combo/src.md) · No description in the code. · uses 1, used by 0
+- [folder `combo/src`](combo/src.md) · No description yet. · uses 1, used by 0
 
 ### Row 2
 
-- [folder `combo/worker`](combo/worker.md) · No description in the code. · uses 0, used by 1
+- [folder `combo/worker`](combo/worker.md) · No description yet. · uses 0, used by 1

@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "folder src/components"
-description: "No description in the code."
+description: "No description yet."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description in the code.
+No description yet.
 
 ## Entry points and pages
 
@@ -68,8 +68,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [Vue component `src/components/CartList.vue`](components/+c+art+l+ist~2evue.md) · The list of the items in the cart, with their prices. · uses 1, used by 1
-- [Vue component `src/components/Legacy.vue`](components/+l+egacy~2evue.md) · No description in the code. · uses 0, used by 0
-- [Vue component `src/components/TopBar.vue`](components/+t+op+b+ar~2evue.md) · No description in the code. · uses 0, used by 1
+- [Vue component `src/components/Legacy.vue`](components/+l+egacy~2evue.md) · No description yet. · uses 0, used by 0
+- [Vue component `src/components/TopBar.vue`](components/+t+op+b+ar~2evue.md) · No description yet. · uses 0, used by 1
 
 ### Row 2
 

@@ -89,5 +89,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 3
 
-- [module `fleet-dispatch::auth`](fleet-dispatch/auth.md) · No description in the code. · uses 1, used by 1
+- [module `fleet-dispatch::auth`](fleet-dispatch/auth.md) · No description yet. · uses 1, used by 1
 - [module `fleet-dispatch::state`](fleet-dispatch/state.md) · The state of the dispatch of the drivers. · uses 0, used by 2

@@ -30,7 +30,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-55 of 55 parts have no description in the code.
+55 of 55 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
@@ -100,26 +100,26 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [Angular app `angular`](js-app/angular.md) · website · No description in the code. · uses 0, used by 0
-- [Astro website `astro`](js-app/astro.md) · No description in the code. · uses 0, used by 0
-- [command-line program `cli`](js-app/cli.md) · No description in the code. · uses 0, used by 0
-- [Electron app `electron`](js-app/electron.md) · desktop app · No description in the code. · uses 0, used by 0
-- [library `library`](js-app/library.md) · No description in the code. · uses 0, used by 0
-- [React Native app `native`](js-app/native.md) · No description in the code. · uses 0, used by 0
+- [Angular app `angular`](js-app/angular.md) · website · No description yet. · uses 0, used by 0
+- [Astro website `astro`](js-app/astro.md) · No description yet. · uses 0, used by 0
+- [command-line program `cli`](js-app/cli.md) · No description yet. · uses 0, used by 0
+- [Electron app `electron`](js-app/electron.md) · desktop app · No description yet. · uses 0, used by 0
+- [library `library`](js-app/library.md) · No description yet. · uses 0, used by 0
+- [React Native app `native`](js-app/native.md) · No description yet. · uses 0, used by 0
 
 ### Row 2
 
-- [Next.js app `next`](js-app/next.md) · website · No description in the code. · uses 0, used by 0
-- [Nuxt app `nuxt`](js-app/nuxt.md) · website · No description in the code. · uses 0, used by 0
-- [library `plugin`](js-app/plugin.md) · No description in the code. · uses 0, used by 0
-- [React Router app `react-router`](js-app/react~2drouter.md) · website · No description in the code. · uses 0, used by 0
-- [Node.js program `server`](js-app/server.md) · No description in the code. · uses 0, used by 0
-- [website `site`](js-app/site.md) · No description in the code. · uses 0, used by 0
+- [Next.js app `next`](js-app/next.md) · website · No description yet. · uses 0, used by 0
+- [Nuxt app `nuxt`](js-app/nuxt.md) · website · No description yet. · uses 0, used by 0
+- [library `plugin`](js-app/plugin.md) · No description yet. · uses 0, used by 0
+- [React Router app `react-router`](js-app/react~2drouter.md) · website · No description yet. · uses 0, used by 0
+- [Node.js program `server`](js-app/server.md) · No description yet. · uses 0, used by 0
+- [website `site`](js-app/site.md) · No description yet. · uses 0, used by 0
 
 ### Row 3
 
-- [Svelte app `svelte`](js-app/svelte.md) · website · No description in the code. · uses 0, used by 0
-- [SvelteKit app `sveltekit`](js-app/sveltekit.md) · website · No description in the code. · uses 0, used by 0
-- [Vite website `vite`](js-app/vite.md) · No description in the code. · uses 0, used by 0
-- [Vue app `vue-cli`](js-app/vue~2dcli.md) · website · No description in the code. · uses 0, used by 0
-- [Worker `worker`](js-app/worker.md) · website · No description in the code. · uses 0, used by 0
+- [Svelte app `svelte`](js-app/svelte.md) · website · No description yet. · uses 0, used by 0
+- [SvelteKit app `sveltekit`](js-app/sveltekit.md) · website · No description yet. · uses 0, used by 0
+- [Vite website `vite`](js-app/vite.md) · No description yet. · uses 0, used by 0
+- [Vue app `vue-cli`](js-app/vue~2dcli.md) · website · No description yet. · uses 0, used by 0
+- [Worker `worker`](js-app/worker.md) · website · No description yet. · uses 0, used by 0

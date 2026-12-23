@@ -36,7 +36,7 @@ const VIEW_ENTRIES = {
 // a word on a box.
 function sample(classes) {
   if (classes === 'stale') return element('span', 'sample word-sample', NOT_UPDATED);
-  if (classes === 'none') return element('span', 'sample word-sample none', 'no description in the code');
+  if (classes === 'none') return element('span', 'sample word-sample none', 'no description yet');
   if (classes.startsWith('role ')) return roleSign(classes.slice(5), null);
   const node = element('span', `sample ${classes}`);
   node.setAttribute('aria-hidden', 'true');

@@ -115,7 +115,7 @@ The heading is `What it does`. Its content:
   `From the doc comment`, then the doc comment (D147). A block whose text is null
   is not shown.
 - A part with a null description (D52, D392): before a description
-  template, in italic, `--earth`: `No description in the code.` In a
+  template, in italic, `--earth`: `No description yet.` In a
   page that the local server serves, the button `Choose a description
   template` follows; it opens the template view on this part
   ([23a](/spec/23a-description-templates.md)). After a template, the

@@ -17,7 +17,7 @@ pub fn with_alpha() -> Fresh {
     let fresh = Fresh::new();
     fresh
         .repo
-        .write("ikarita.toml", "[descriptions]\ntemplate = \"file\"\n");
+        .write("ikarita.toml", "[descriptions]\nrequired = true\n");
     add_bare_module(&fresh, "alpha");
     fresh.commit("alpha");
     fresh
@@ -50,10 +50,11 @@ fn a_text_goes_into_the_file_of_the_app_and_no_code_file_changes() {
         .and_then(|rest| rest.split('"').next())
         .expect("a hash")
         .to_owned();
+    let head = fresh.rev("HEAD");
     assert_eq!(
         text,
         format!(
-            "# The descriptions of the parts of shop-notes. Write them with: ikarita describe\n\n[\"module:shop-notes::alpha\"]\ntext = \"Counts the notes. It is fast.\"\nby = \"tool/model-1\"\nat = 2026-01-01T00:00:00+00:00\ncode = \"{hash}\"\n"
+            "# The descriptions of the parts of shop-notes. Write them with: ikarita describe\n\n[\"module:shop-notes::alpha\"]\ntext = \"Counts the notes. It is fast.\"\nby = \"tool/model-1\"\nat = 2026-01-01T00:00:00+00:00\ncommit = \"{head}\"\ncode = \"{hash}\"\n"
         )
     );
     assert_eq!(fresh.status(), format!("?? {FILE}\n"));

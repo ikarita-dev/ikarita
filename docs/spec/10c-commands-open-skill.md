@@ -187,12 +187,12 @@ Usage: ikarita open [position] [--since <revision>] [--out <file>]
 
 Makes one page that holds everything, also the changes that are not
 committed, and opens it. In a terminal, a server on 127.0.0.1 sends the
-page and waits, so the page can save your description template and the
-descriptions that you edit; stop it with Ctrl+C. With --json, or with no
-terminal, the page is a file in the cache folder of the user. The change
-view compares with your last look, or with --since. The page uses the
-network only after a click on Share: then it locks the map and sends only
-the locked map to the share service.
+page and waits, so the page can save the descriptions that you edit; stop
+it with Ctrl+C. With --json, or with no terminal, the page is a file in
+the cache folder of the user. The change view compares with your last
+look, or with --since. The page uses the network only after a click on
+Share: then it locks the map and sends only the locked map to the share
+service.
 
 Arguments:
   position             Where the page starts: the text after # in the
@@ -278,57 +278,11 @@ Examples:
   ikarita skill --print
 ```
 
-# ikarita template
+# ikarita template (removed)
 
-Chooses the description template of the repository and saves it in
-`ikarita.toml` ([Description templates](/spec/23a-description-templates.md),
-D346, D358). In a terminal (standard input and standard output are
-terminals, no `--json`) with no name, it serves the template view of the
-page from the local server ([The local server](/spec/23b-local-server.md))
-and waits. With a name, it writes `ikarita.toml` at once. With no name and
-no terminal, it prints the state and exits 0.
-
-Its help:
-
-```text
-Choose where descriptions go: a description file in docs/ikarita/, or a
-comment at the top of each code file. ikarita saves it in ikarita.toml.
-
-Usage: ikarita template [file | doc | plain | custom --text <text>] [--json]
-
-In a terminal, with no name: opens the template view of the map in the
-browser, from a server on 127.0.0.1, and waits. Choose a template, click
-Save, then stop the server with Ctrl+C. Commit ikarita.toml.
-
-With a name, for agents and scripts: writes ikarita.toml at once. With no
-name and no terminal: prints the template of ikarita.toml.
-
-The description file, for each language:
-  file    docs/ikarita/descriptions/; no code file changes. Agents write
-          it with "ikarita describe"
-
-The comments of TypeScript and JavaScript files (Rust keeps //! and Go
-keeps // Package <name>):
-  doc     /** @file <description> */, in three lines
-  plain   // <description>
-  custom  your comment, with {description} exactly one time
-
-Before a template, a changed part with no description is only counted.
-After it, each commit names the part, and "ikarita check" in CI fails.
-
-Options:
-  --text <text>  The text of the template custom
-  --json         Print the result as one JSON document
-  -h, --help     Show this help
-
-Exit codes: 0 success, 2 an error.
-
-Examples:
-  ikarita template
-  ikarita template file
-  ikarita template doc
-  ikarita template custom --text '// Team: web. {description}'
-```
+`0.1.0-alpha.19` removed the command (D590): there is nothing to choose. For
+one release, it exits 2 with `command-removed`, which names `ikarita
+describe`.
 
 # ikarita describe
 

@@ -53,14 +53,14 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [TypeScript file `web/src/bun.ts`](src/bun~2ets.md) · No description in the code. · uses 0, used by 1
-- [TypeScript file `web/src/deno.ts`](src/deno~2ets.md) · No description in the code. · uses 0, used by 1
-- [TypeScript file `web/src/destructure.ts`](src/destructure~2ets.md) · No description in the code. · uses 0, used by 1
-- [TypeScript file `web/src/meta.ts`](src/meta~2ets.md) · No description in the code. · uses 0, used by 1
-- [TypeScript file `web/src/not.ts`](src/not~2ets.md) · No description in the code. · uses 0, used by 1
+- [TypeScript file `web/src/bun.ts`](src/bun~2ets.md) · No description yet. · uses 0, used by 1
+- [TypeScript file `web/src/deno.ts`](src/deno~2ets.md) · No description yet. · uses 0, used by 1
+- [TypeScript file `web/src/destructure.ts`](src/destructure~2ets.md) · No description yet. · uses 0, used by 1
+- [TypeScript file `web/src/meta.ts`](src/meta~2ets.md) · No description yet. · uses 0, used by 1
+- [TypeScript file `web/src/not.ts`](src/not~2ets.md) · No description yet. · uses 0, used by 1
 - [TypeScript file `web/src/pay.ts`](src/pay~2ets.md) · Uses the payment service. · uses 1, used by 1
 
 ### Row 3
 
-- [TypeScript file `web/src/process.ts`](src/process~2ets.md) · No description in the code. · uses 0, used by 1
-- [TypeScript file `web/src/worker.ts`](src/worker~2ets.md) · No description in the code. · uses 0, used by 1
+- [TypeScript file `web/src/process.ts`](src/process~2ets.md) · No description yet. · uses 0, used by 1
+- [TypeScript file `web/src/worker.ts`](src/worker~2ets.md) · No description yet. · uses 0, used by 1
