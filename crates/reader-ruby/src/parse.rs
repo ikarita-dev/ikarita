@@ -8,11 +8,13 @@ use serde::{Deserialize, Serialize};
 use tree_sitter::{Node, Parser, Tree};
 
 mod address;
+mod collect;
 mod doc;
 mod dsl;
 mod env;
 mod gemfile;
 mod model;
+mod reads;
 mod walk;
 
 pub(crate) use address::FoundAddress;
@@ -21,6 +23,7 @@ pub(crate) use dsl::{Arg, DslFile};
 pub(crate) use env::{EnvRead, LocalAddress};
 pub(crate) use gemfile::{Gem, Gemfile, Gemspec};
 pub(crate) use model::{Association, Def};
+pub(crate) use reads::{FoundRead, Start as ReadStart};
 
 /// The most references and requires of one file that count (27a).
 pub(crate) const REFERENCES: usize = 10_000;
@@ -96,6 +99,10 @@ pub(crate) struct RbFile {
     pub addresses: Vec<FoundAddress>,
     /// The first line of a string whose host is not a fixed text (D302).
     pub host_dynamic: Option<u32>,
+    /// The paths that its calls read (28a).
+    pub reads: Vec<FoundRead>,
+    /// The first line of a read whose path is not a fixed text.
+    pub read_dynamic: Option<u32>,
     /// True when the tree has an error: the file is read only in part
     /// (D229).
     pub partial: bool,
@@ -136,7 +143,11 @@ impl RbParser {
             },
             |tree| {
                 let mut file = walk::facts_of(&tree, source);
-                address::addresses(&tree, source, &mut file);
+                if address::has_address(source) || reads::has_read(source) {
+                    let collector = collect::collect(&tree, source);
+                    address::addresses(&collector, source, &mut file);
+                    reads::reads(&collector, source, &mut file);
+                }
                 file
             },
         )

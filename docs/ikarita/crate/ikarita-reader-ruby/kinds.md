@@ -30,8 +30,11 @@ None.
 
 - [module `ikarita-reader-ruby::entry_points`](entry_points.md) · approximate · `use` line · [`crates/reader-ruby/src/entry_points.rs:17`](../../../../crates/reader-ruby/src/entry_points.rs#L17)
 - [module `ikarita-reader-ruby::facts`](facts.md) · approximate · `use` line · [`crates/reader-ruby/src/facts.rs:18`](../../../../crates/reader-ruby/src/facts.rs#L18)
+- [module `ikarita-reader-ruby::folders`](folders.md) · approximate · `use` line · [`crates/reader-ruby/src/folders.rs:10`](../../../../crates/reader-ruby/src/folders.rs#L10)
 - [module `ikarita-reader-ruby::jobs`](jobs.md) · approximate · `use` line · [`crates/reader-ruby/src/jobs.rs:17`](../../../../crates/reader-ruby/src/jobs.rs#L17)
 - [module `ikarita-reader-ruby::parts`](parts.md) · approximate · `use` line · [`crates/reader-ruby/src/parts.rs:15`](../../../../crates/reader-ruby/src/parts.rs#L15)
+
+Indirect: 13 more parts, through the parts above.
 
 ## Neighbours
 
@@ -40,11 +43,13 @@ flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_reader_ruby__entry_Upoints["module entry_points"]
   crate__ikarita_reader_ruby__facts["module facts"]
+  crate__ikarita_reader_ruby__folders["module folders"]
   crate__ikarita_reader_ruby__jobs["module jobs"]
   crate__ikarita_reader_ruby__kinds["module kinds"]:::this
   crate__ikarita_reader_ruby__parts["module parts"]
   crate__ikarita_reader_ruby__entry_Upoints -.-> crate__ikarita_reader_ruby__kinds
   crate__ikarita_reader_ruby__facts -.-> crate__ikarita_reader_ruby__kinds
+  crate__ikarita_reader_ruby__folders -.-> crate__ikarita_reader_ruby__kinds
   crate__ikarita_reader_ruby__jobs -.-> crate__ikarita_reader_ruby__kinds
   crate__ikarita_reader_ruby__kinds -.-> crate__ikarita_model
   crate__ikarita_reader_ruby__parts -.-> crate__ikarita_reader_ruby__kinds

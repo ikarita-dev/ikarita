@@ -21,6 +21,7 @@ mod describe;
 mod entries;
 mod entry_points;
 mod facts;
+mod folders;
 mod index;
 mod inflect;
 mod jobs;

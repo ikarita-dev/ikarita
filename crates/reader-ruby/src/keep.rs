@@ -7,8 +7,9 @@ use std::collections::{BTreeMap, BTreeSet};
 use ikarita_model::LeftOutReason;
 
 use crate::apps::Apps;
+use crate::folders::STATIC;
 use crate::paths::{file_name, folders_below, in_folder, is_rb};
-use crate::word::{Words, is_gem, is_rack, is_rails};
+use crate::word::{RAILS_APP, Words, is_gem, is_rack, is_rails};
 
 /// The folders of tests, at any depth (27b).
 const TESTS: [&str; 7] = [
@@ -176,7 +177,8 @@ pub(crate) fn reason(folder: &str, path: &str, word: &str, ignore: &[String]) ->
     if (rails || is_rack(word)) && first == "config" {
         return Plan::Left(LeftOutReason::Configuration);
     }
-    if BUILT.contains(&first) {
+    // `public` of a Rails app is its static folder (28a, D504).
+    if BUILT.contains(&first) && !(word == RAILS_APP && first == STATIC) {
         return Plan::Left(LeftOutReason::Built);
     }
     if rails {

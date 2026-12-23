@@ -57,6 +57,9 @@ pub(crate) struct Words {
     pub tags: Vec<String>,
 }
 
+/// The word of a Rails app.
+pub(crate) const RAILS_APP: &str = "Rails app";
+
 /// True for a word whose App keeps the folders that Rails loads (27b).
 pub(crate) fn is_rails(word: &str) -> bool {
     matches!(word, "Rails app" | "Rails engine")
@@ -117,7 +120,7 @@ pub(crate) fn words(
     for (at, app) in apps.list.iter().enumerate() {
         let named = names(apps, at, false);
         let word = match app.source {
-            Source::Rails => "Rails app",
+            Source::Rails => RAILS_APP,
             Source::Gem if is_engine(repo, apps, at, files)? => "Rails engine",
             Source::Rack if named.contains("sinatra") => "Sinatra app",
             Source::Rack if named.contains("hanami") => "Hanami app",
