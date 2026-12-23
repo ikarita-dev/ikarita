@@ -1,10 +1,10 @@
 ---
 type: Spec
 title: "ikarita spec 31c — the PHP reader: relations, packages, services, databases and variables"
-description: "Which relations the PHP reader gives: a class name that the name rules of PHP and the autoload map of composer.json resolve to a file (exact), a require of a fixed path (exact with __DIR__), the names that CakePHP resolves by its convention and function calls (approximate), the packages of the repository; what facades, container bindings and configuration give and do not give; and the facts for the catalog join: the packages of composer.json, the engine of the database, the environment variables, the new ecosystem packagist and its first rows. The third of seven files on the PHP reader; a draft."
+description: "Which relations the PHP reader gives: a class name that the name rules of PHP and the autoload map of composer.json resolve to a file (exact), a require of a fixed path (exact with __DIR__), the names that CakePHP resolves by its convention and function calls (approximate), the packages of the repository; what facades, container bindings and configuration give and do not give; and the facts for the catalog join: the packages of composer.json, the engine of the database, the environment variables, the new ecosystem packagist and its first rows. The third of seven files on the PHP reader; the owner accepted the plan on 2026-12-23."
 tags: [ikarita, spec, php, issue-9]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T21:33:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:29:34+09:00" }
 ---
 
 This file is the third of seven files on the PHP reader (release A).
@@ -208,18 +208,25 @@ step that gives one:
    CakePHP: `driver` of `Datasources.default` in `config/app.php`
    (`Mysql::class`, `'Cake\Database\Driver\Postgres'`).
 2. **One extension of PHP** in `require` (`ext-pdo_mysql`, `ext-pgsql`).
-3. **The example of the environment**, when the owner accepts open
-   question 1: `DB_CONNECTION`, or the word before `://` of
-   `DATABASE_URL`, in `.env.example`.
+3. **The example of the environment:** `.env.example` in the App folder or
+   in its `config/` (confirmed by the owner on 2026-12-23). The reader
+   looks only at the lines `DB_CONNECTION=` and `DATABASE_URL=`. It takes
+   the value of the first, or the word before `://` of the second, and
+   only when this word is in a fixed list (`mysql`, `mariadb`, `pgsql`,
+   `postgres`, `postgresql`, `sqlite`, `sqlite3`, `sqlsrv`, with `pdo_`
+   or not). It keeps nothing else: no name, no password, no address. It
+   never opens `.env`.
 4. **The default of the framework configuration**: `env('DB_CONNECTION',
    'sqlite')` gives `sqlite`.
 
 - Laravel lists five connections in each new app. The reader takes only
   the default one: a box for each would be four false boxes.
 - **Steps 1 (CakePHP only), 3 and 4 give a default, not a proof:** the
-  server can choose another engine. The map then has the entry `the
-  database engine that the environment chooses: the map shows the default
-  of the configuration`, at that line (open question 2).
+  server can choose another engine. The map shows the engine **with a
+  note** (confirmed by the owner on 2026-12-23): the card of the database
+  says `default of config/database.php: the environment can choose another
+  engine`, from a new fact `default-of` with the path of the file; and
+  "What the map did not look for" has the entry below, at that line.
 - With no step: the entry `database packages that do not name their
   engine` (21a). This is the normal case of a Symfony app whose only sign
   is `DATABASE_URL`.
@@ -272,7 +279,7 @@ call `env` only there. `$_SERVER` is not read: it mostly holds the request.
 
 | Text | Place |
 | --- | --- |
-| `classes that a service container, a facade or a class name in a string gives` | the repository (general) |
+| `classes and functions that a service container, a facade, a hook or a name in a string gives` | the repository (general) |
 | `PHP code in configuration files, route files and templates` | the repository (general) |
 | `requires whose path is not a fixed text` | the first of each file |
 | `requires of a file that the repository does not hold` | each line |
