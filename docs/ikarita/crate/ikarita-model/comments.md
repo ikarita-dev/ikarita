@@ -28,8 +28,6 @@ None.
 
 - [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line · [`crates/model/src/boundary.rs:17`](../../../../crates/model/src/boundary.rs#L17)
 
-Indirect: 1 more part, through the parts above.
-
 ## Neighbours
 
 ```mermaid

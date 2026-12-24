@@ -32,7 +32,7 @@ Indirect: 2 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line · [`crates/model/src/boundary.rs:19`](../../../../crates/model/src/boundary.rs#L19)
-- [module `ikarita-model::folder_call`](folder_call.md) · approximate · `use` line · [`crates/model/src/folder_call.rs:10`](../../../../crates/model/src/folder_call.rs#L10)
+- [module `ikarita-model::folder_call`](folder_call.md) · approximate · `use` line · [`crates/model/src/folder_call.rs:9`](../../../../crates/model/src/folder_call.rs#L9)
 
 ## Neighbours
 

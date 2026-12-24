@@ -34,8 +34,7 @@ pub use address::{
     VarAddressFact, address_of, is_reserved, local_port,
 };
 pub use boundary::{
-    Facts, FolderWord, PartFact, PartSharedName, Reader, ServedFact, SharedName, Tree, UsesFact,
-    UsesTarget,
+    Facts, FolderWord, PartFact, PartSharedName, Reader, SharedName, Tree, UsesFact, UsesTarget,
 };
 pub use catalog::{Catalog, CatalogError, HostRow, PackageRow, Target, catalog};
 pub use check::MapProblem;
@@ -48,7 +47,7 @@ pub use folder_call::{
     FolderCall, FolderFacts, FolderUse, SERVED_NOT_FIXED, SERVED_NOT_HERE, SERVED_WITH_CODE,
     TWO_FOLDERS, folder_facts, not_fixed, whole_folder,
 };
-pub use folder_part::{CONTENT_FOLDER, FOLDER_NOT_FIXED, ReadFact, STATIC_FOLDER};
+pub use folder_part::{CONTENT_FOLDER, FOLDER_NOT_FIXED, ReadFact, STATIC_FOLDER, ServedFact};
 pub use json::ReadError;
 pub use kind::{Kind, PartKind};
 pub use map::{

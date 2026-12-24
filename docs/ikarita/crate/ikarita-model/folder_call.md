@@ -26,13 +26,12 @@ None.
 
 ## Uses
 
-- [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line · [`crates/model/src/folder_call.rs:9`](../../../../crates/model/src/folder_call.rs#L9)
-- [module `ikarita-model::folder_part`](folder_part.md) · approximate · `use` line · [`crates/model/src/folder_call.rs:10`](../../../../crates/model/src/folder_call.rs#L10)
+- [module `ikarita-model::folder_part`](folder_part.md) · approximate · `use` line · [`crates/model/src/folder_call.rs:9`](../../../../crates/model/src/folder_call.rs#L9)
 - [module `ikarita-model::map`](map.md) · approximate · `use` line, path in the code · [`crates/model/src/folder_call.rs:11`](../../../../crates/model/src/folder_call.rs#L11)
 - [module `ikarita-model::repo_path`](repo_path.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/model/src/folder_call.rs:12`](../../../../crates/model/src/folder_call.rs#L12)
 - [module `ikarita-model::stable_name`](stable_name.md) · approximate · `use` line · [`crates/model/src/folder_call.rs:13`](../../../../crates/model/src/folder_call.rs#L13)
 
-Indirect: 9 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Used by
 
@@ -42,13 +41,11 @@ None.
 
 ```mermaid
 flowchart TB
-  crate__ikarita_model__boundary["module boundary"]
   crate__ikarita_model__folder_Ucall["module folder_call"]:::this
   crate__ikarita_model__folder_Upart["module folder_part"]
   crate__ikarita_model__map["module map"]
   crate__ikarita_model__repo_Upath["module repo_path"]
   crate__ikarita_model__stable_Uname["module stable_name"]
-  crate__ikarita_model__folder_Ucall -.-> crate__ikarita_model__boundary
   crate__ikarita_model__folder_Ucall -.-> crate__ikarita_model__folder_Upart
   crate__ikarita_model__folder_Ucall -.-> crate__ikarita_model__map
   crate__ikarita_model__folder_Ucall -.-> crate__ikarita_model__repo_Upath
