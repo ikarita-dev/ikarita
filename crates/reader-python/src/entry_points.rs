@@ -79,6 +79,7 @@ pub(crate) fn add(
         items.entry_point(
             part,
             EntryPoint {
+                page: None,
                 interface: Interface::Rest,
                 label: format!("{} {}", route.method, route.path),
                 pattern: route.pattern.to_owned(),
@@ -93,6 +94,7 @@ pub(crate) fn add(
         items.entry_point(
             part,
             EntryPoint {
+                page: None,
                 interface: Interface::Mcp,
                 label,
                 pattern: TOOL.to_owned(),
@@ -108,6 +110,7 @@ pub(crate) fn add(
             items.entry_point(
                 part.map(|name| name.as_str()),
                 EntryPoint {
+                    page: None,
                     interface: Interface::Cli,
                     label: command.label,
                     pattern: command.pattern.to_owned(),

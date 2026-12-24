@@ -14,6 +14,7 @@ mod names;
 mod path;
 mod reads;
 mod script;
+mod setting_names;
 mod settings;
 mod value;
 mod walk;
@@ -102,6 +103,13 @@ pub(crate) struct PhpFile {
     /// The settings of a file that returns an array (31c, D573).
     pub settings: Vec<Keyed>,
     pub views: Vec<ViewCall>,
+    /// The settings that the file reads: the first word of each key, and
+    /// its first line (33a, "The settings").
+    pub uses_settings: Vec<(String, u32)>,
+    /// The names of the constants that the file makes, and those that it
+    /// names, each at its first line.
+    pub defines: Vec<String>,
+    pub constants: Vec<(String, u32)>,
     /// The words and the classes of `$commands->add('x', X::class)`.
     pub added: Vec<(String, String)>,
     /// The recurring messages of a schedule of Symfony (31f).

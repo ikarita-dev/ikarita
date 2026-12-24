@@ -23,29 +23,43 @@ No description yet.
 
 ## Uses
 
-None.
+- [templates `plugins/Seeds/templates`](../templates.md) · exact · 1 relation of a part inside · [`plugins/Seeds/src/Controller/PacketsController.php:10`](../../../../../../../plugins/Seeds/src/Controller/PacketsController.php#L10)
 
 ## Used by
 
-None.
+- [PHP file `plugins/Seeds/src/SeedsPlugin.php`](+s+eeds+p+lugin~2ephp.md) · exact · 1 relation of a part inside · [`plugins/Seeds/src/SeedsPlugin.php:14`](../../../../../../../plugins/Seeds/src/SeedsPlugin.php#L14)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__plugins___Ps_Peeds__src___Ps_Peeds_Pp_Plugin_T2ephp["PHP file SeedsPlugin.php"]
+  php_app___Aroot__plugins___Ps_Peeds__src___Pc_Pontroller["folder Controller"]:::this
+  php_app___Aroot__plugins___Ps_Peeds__templates["templates templates"]:::outside
+  php_app___Aroot__plugins___Ps_Peeds__src___Ps_Peeds_Pp_Plugin_T2ephp --> php_app___Aroot__plugins___Ps_Peeds__src___Pc_Pontroller
+  php_app___Aroot__plugins___Ps_Peeds__src___Pc_Pontroller --> php_app___Aroot__plugins___Ps_Peeds__templates
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```
 
 ## Inside
 
-This part has 1 part inside, 0 related parts outside and 0 relations.
+This part has 1 part inside, 2 related parts outside and 2 relations.
 
 ```mermaid
 flowchart TB
+  php_app___Aroot__plugins___Ps_Peeds__src___Ps_Peeds_Pp_Plugin_T2ephp["PHP file SeedsPlugin.php"]:::outside
+  php_app___Aroot__plugins___Ps_Peeds__templates["templates templates"]:::outside
   subgraph php_app___Aroot__plugins___Ps_Peeds__src___Pc_Pontroller ["folder Controller"]
     php_app___Aroot__plugins___Ps_Peeds__src___Pc_Pontroller___Pp_Packets_Pc_Pontroller_T2ephp["PHP file PacketsController.php"]
   end
+  php_app___Aroot__plugins___Ps_Peeds__src___Pc_Pontroller___Pp_Packets_Pc_Pontroller_T2ephp --> php_app___Aroot__plugins___Ps_Peeds__templates
+  php_app___Aroot__plugins___Ps_Peeds__src___Ps_Peeds_Pp_Plugin_T2ephp --> php_app___Aroot__plugins___Ps_Peeds__src___Pc_Pontroller___Pp_Packets_Pc_Pontroller_T2ephp
+  classDef outside stroke-dasharray:4 3
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 
 ### Row 1
 
-- [PHP file `plugins/Seeds/src/Controller/PacketsController.php`](+c+ontroller/+p+ackets+c+ontroller~2ephp.md) · No description yet. · uses 0, used by 0
+- [PHP file `plugins/Seeds/src/Controller/PacketsController.php`](+c+ontroller/+p+ackets+c+ontroller~2ephp.md) · No description yet. · uses 1, used by 1

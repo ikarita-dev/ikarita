@@ -1,5 +1,5 @@
 {
-  "format": 8,
+  "format": 9,
   "parts": [
     {
       "name": "php-app:apps/admin",
@@ -451,6 +451,13 @@
     {
       "text": "the difference between a read and a write",
       "place": null
+    },
+    {
+      "text": "the way in of this app: no pattern of this tool knows its routes",
+      "place": {
+        "path": "apps/admin/composer.json",
+        "line": null
+      }
     }
   ],
   "leftOut": [],

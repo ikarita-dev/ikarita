@@ -18,8 +18,6 @@ x-ikarita-format: "1"
 
 The `description` in `composer.json`: The trips of a small travel shop.
 
-Not on the map: 1 configuration file.
-
 ## Entry points and pages
 
 None.
@@ -53,7 +51,7 @@ flowchart TB
 
 ## Inside
 
-This part has 1 part inside, 3 related parts outside and 3 relations.
+This part has 2 parts inside, 3 related parts outside and 3 relations.
 
 ```mermaid
 flowchart TB
@@ -61,6 +59,7 @@ flowchart TB
   outside_service__service_openai[/"AI service OpenAI"/]:::outside
   outside_service__web_address_acme_Dio[/"web address weather.acme.io"/]:::outside
   subgraph php_app__travel ["Laravel app travel · website"]
+    php_app__travel__config["settings config"]
     php_app__travel__app["folder app"]
   end
   php_app__travel__app -.-> js_app__guide
@@ -73,4 +72,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
+- [settings `travel/config`](travel/config.md) · Settings: files `1 .php`. · uses 0, used by 0
 - [folder `travel/app`](travel/app.md) · No description yet. · uses 3, used by 0

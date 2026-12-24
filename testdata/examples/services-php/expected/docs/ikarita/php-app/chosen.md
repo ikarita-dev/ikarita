@@ -18,8 +18,6 @@ x-ikarita-format: "1"
 
 The `description` in `composer.json`: A Laravel app whose .env.example names the engine.
 
-Not on the map: 2 configuration files.
-
 ## Entry points and pages
 
 None.
@@ -47,15 +45,17 @@ flowchart TB
 
 ## Inside
 
-This part has 1 part inside, 2 related parts outside and 2 relations.
+This part has 2 parts inside, 2 related parts outside and 3 relations.
 
 ```mermaid
 flowchart TB
   data_store__database_postgresql[("PostgreSQL database PostgreSQL")]:::outside
   outside_service__service_stripe[/"payment service Stripe"/]:::outside
   subgraph php_app__chosen ["Laravel app chosen · website"]
+    php_app__chosen__config["settings config"]
     php_app__chosen__app["folder app"]
   end
+  php_app__chosen__app -.-> php_app__chosen__config
   php_app__chosen__app --> data_store__database_postgresql
   php_app__chosen__app --> outside_service__service_stripe
   classDef outside stroke-dasharray:4 3
@@ -65,4 +65,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [folder `chosen/app`](chosen/app.md) · No description yet. · uses 2, used by 0
+- [folder `chosen/app`](chosen/app.md) · No description yet. · uses 3, used by 0
+
+### Row 2
+
+- [settings `chosen/config`](chosen/config.md) · Settings: files `2 .php`. · uses 0, used by 1

@@ -1,6 +1,34 @@
 {
-  "format": 8,
+  "format": 9,
   "parts": [
+    {
+      "name": "config-folder:config",
+      "kind": "config-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "settings",
+      "label": "config",
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/app.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config/app.php"
+      ]
+    },
     {
       "name": "database:mysql",
       "kind": "database",
@@ -56,10 +84,7 @@
       "span": null,
       "files": [
         "bin/cake.php",
-        "composer.json",
-        "config/app.php",
-        "config/routes.php",
-        "templates/Books/index.php"
+        "composer.json"
       ]
     },
     {
@@ -241,7 +266,8 @@
           "place": {
             "path": "src/Controller/BooksController.php",
             "line": 12
-          }
+          },
+          "page": "Books/index.php"
         }
       ],
       "pages": [
@@ -419,9 +445,7 @@
         "line": null
       },
       "span": null,
-      "files": [
-        "plugins/Fines/templates/Fines/index.php"
-      ]
+      "files": []
     },
     {
       "name": "php-folder:plugins/Fines/src",
@@ -535,6 +559,9 @@
       "form": "plain",
       "word": "CakePHP controllers",
       "label": "Controller",
+      "stations": [
+        "answer"
+      ],
       "parent": "php-folder:src",
       "outputs": [],
       "description": null,
@@ -556,6 +583,9 @@
       "form": "plain",
       "word": "folder",
       "label": "Model",
+      "stations": [
+        "data"
+      ],
       "parent": "php-folder:src",
       "outputs": [],
       "description": null,
@@ -613,12 +643,46 @@
       "files": []
     },
     {
+      "name": "route-file:config/routes.php",
+      "kind": "route-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "routes",
+      "label": "routes.php",
+      "stations": [
+        "way-in"
+      ],
+      "parent": "config-folder:config",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "urls",
+          "value": "1"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/routes.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config/routes.php"
+      ]
+    },
+    {
       "name": "static-folder:webroot",
       "kind": "static-folder",
       "role": "inside",
       "form": "plain",
       "word": "static folder",
       "label": "webroot",
+      "stations": [
+        "browser"
+      ],
       "parent": "php-app:.",
       "outputs": [],
       "description": null,
@@ -647,6 +711,107 @@
       "files": [
         "webroot/css/main.css"
       ]
+    },
+    {
+      "name": "template-folder:plugins/Fines/templates",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "templates",
+      "parent": "php-folder:plugins/Fines",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "plugins/Fines/templates/Fines/index.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "template-folder:plugins/Fines/templates/Fines",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "Fines",
+      "parent": "template-folder:plugins/Fines/templates",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "plugins/Fines/templates/Fines/index.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "plugins/Fines/templates/Fines/index.php"
+      ]
+    },
+    {
+      "name": "template-folder:templates",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "templates",
+      "stations": [
+        "page"
+      ],
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "templates/Books/index.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "template-folder:templates/Books",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "Books",
+      "parent": "template-folder:templates",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "templates/Books/index.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "templates/Books/index.php"
+      ]
     }
   ],
   "relations": [
@@ -662,6 +827,21 @@
             "line": 14
           },
           "name": "fetchTable Loans"
+        }
+      ]
+    },
+    {
+      "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
+      "to": "template-folder:plugins/Fines/templates/Fines",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "plugins/Fines/src/Controller/FinesController.php",
+            "line": 12
+          },
+          "name": "Fines/index.php"
         }
       ]
     },
@@ -707,6 +887,21 @@
             "line": 15
           },
           "name": "fetchTable Loans"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Controller/BooksController.php",
+      "to": "template-folder:templates/Books",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "src/Controller/BooksController.php",
+            "line": 12
+          },
+          "name": "Books/index.php"
         }
       ]
     },
@@ -829,6 +1024,21 @@
           "name": "belongsTo Books"
         }
       ]
+    },
+    {
+      "from": "route-file:config/routes.php",
+      "to": "php-file:src/Controller/BooksController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.php",
+            "line": 7
+          },
+          "name": "ANY /Books"
+        }
+      ]
     }
   ],
   "notLookedFor": [
@@ -916,7 +1126,7 @@
     {
       "app": "php-app:.",
       "reason": "configuration",
-      "files": 3
+      "files": 1
     }
   ],
   "notRead": []

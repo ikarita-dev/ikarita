@@ -28,7 +28,7 @@ x-ikarita-format: "1"
 
 ## Uses
 
-- [Laravel app `weather`](../php-app/@root.md) · exact · runs `model:prune` · [`routes/console.php:15`](../../../routes/console.php#L15)
+- [Laravel app `weather`](../php-app/@root.md) · exact · 1 relation of a part inside · [`routes/console.php:15`](../../../routes/console.php#L15)
 
 ## Used by
 

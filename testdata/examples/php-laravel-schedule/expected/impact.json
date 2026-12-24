@@ -181,6 +181,54 @@
         ]
       },
       {
+        "part": "laravel-schedule:closure at line 16",
+        "boxes": [
+          {
+            "part": "route-file:routes",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "laravel-schedule:closure at line 16",
+            "to": "route-file:routes",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "laravel-schedule:node",
+        "boxes": [
+          {
+            "part": "route-file:routes",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "laravel-schedule:node",
+            "to": "route-file:routes",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "laravel-schedule:prune old measures",
+        "boxes": [
+          {
+            "part": "route-file:routes",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "laravel-schedule:prune old measures",
+            "to": "route-file:routes",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
         "part": "laravel-schedule:storms:warn",
         "boxes": [
           {
@@ -197,6 +245,22 @@
         ]
       },
       {
+        "part": "laravel-schedule:towns:count",
+        "boxes": [
+          {
+            "part": "route-file:routes",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "laravel-schedule:towns:count",
+            "to": "route-file:routes",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
         "part": "php-app:.",
         "boxes": [
           {
@@ -204,7 +268,23 @@
             "mark": "used-by-direct"
           },
           {
+            "part": "laravel-schedule:closure at line 16",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "laravel-schedule:node",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "laravel-schedule:prune old measures",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "laravel-schedule:storms:warn",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "laravel-schedule:towns:count",
             "mark": "used-by-direct"
           }
         ],
@@ -215,8 +295,28 @@
             "mark": "used-by-direct"
           },
           {
+            "from": "laravel-schedule:closure at line 16",
+            "to": "route-file:routes",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "laravel-schedule:node",
+            "to": "route-file:routes",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "laravel-schedule:prune old measures",
+            "to": "route-file:routes",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "laravel-schedule:storms:warn",
             "to": "php-folder:app",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "laravel-schedule:towns:count",
+            "to": "route-file:routes",
             "mark": "used-by-direct"
           }
         ]
@@ -242,6 +342,49 @@
           {
             "from": "laravel-schedule:storms:warn",
             "to": "php-folder:app",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "route-file:routes",
+        "boxes": [
+          {
+            "part": "laravel-schedule:closure at line 16",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "laravel-schedule:node",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "laravel-schedule:prune old measures",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "laravel-schedule:towns:count",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "laravel-schedule:closure at line 16",
+            "to": "route-file:routes",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "laravel-schedule:node",
+            "to": "route-file:routes",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "laravel-schedule:prune old measures",
+            "to": "route-file:routes",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "laravel-schedule:towns:count",
+            "to": "route-file:routes",
             "mark": "used-by-direct"
           }
         ]

@@ -34,10 +34,11 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-14 of 15 parts have no description.
+15 of 16 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
+- [settings `config`](php-app/@root/config.md) · [`config/routes.php`](../../config/routes.php)
 - [PHP file `src/Application.php`](php-app/@root/src/+a+pplication~2ephp.md) · [`src/Application.php`](../../src/Application.php)
 - [PHP file `src/Controller/Admins/StallsController.php`](php-app/@root/src/+c+ontroller/+a+dmins/+s+talls+c+ontroller~2ephp.md) · [`src/Controller/Admins/StallsController.php`](../../src/Controller/Admins/StallsController.php)
 - [PHP file `src/Controller/Admins/TradersController.php`](php-app/@root/src/+c+ontroller/+a+dmins/+t+raders+c+ontroller~2ephp.md) · [`src/Controller/Admins/TradersController.php`](../../src/Controller/Admins/TradersController.php)

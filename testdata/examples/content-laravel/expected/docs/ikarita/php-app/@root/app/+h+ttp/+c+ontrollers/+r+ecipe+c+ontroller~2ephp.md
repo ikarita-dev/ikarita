@@ -26,10 +26,11 @@ x-ikarita-format: "1"
 ## Uses
 
 - [folder `app/Support`](../../+s+upport.md) · exact · 1 relation of a part inside · [`app/Http/Controllers/RecipeController.php:5`](../../../../../../../app/Http/Controllers/RecipeController.php#L5)
+- [templates `resources/views`](../../../resources-views.md) · exact · 1 relation of a part inside · [`app/Http/Controllers/RecipeController.php:18`](../../../../../../../app/Http/Controllers/RecipeController.php#L18)
 
 ## Used by
 
-None.
+- [routes `routes`](../../../routes.md) · exact · runs `GET /recipes` · [`routes/web.php:6`](../../../../../../../routes/web.php#L6)
 
 ## Neighbours
 
@@ -37,7 +38,11 @@ None.
 flowchart TB
   php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pr_Pecipe_Pc_Pontroller_T2ephp["PHP file RecipeController.php"]:::this
   php_app___Aroot__app___Ps_Pupport["folder Support"]:::outside
+  php_app___Aroot__routes["routes routes"]:::outside
+  php_app___Aroot__resources_views["templates resources/views"]:::outside
   php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pr_Pecipe_Pc_Pontroller_T2ephp --> php_app___Aroot__app___Ps_Pupport
+  php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pr_Pecipe_Pc_Pontroller_T2ephp --> php_app___Aroot__resources_views
+  php_app___Aroot__routes --> php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pr_Pecipe_Pc_Pontroller_T2ephp
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

@@ -1,8 +1,13 @@
 use std::collections::BTreeSet;
 
-use ikarita_model::{FOLDER_NOT_FIXED, Fact, FactName, Facts, LeftOutReason, Place, ReaderError};
+use ikarita_model::{
+    FOLDER_NOT_FIXED, Fact, FactName, Facts, LeftOutReason, NO_WAY_IN, Place, ReaderError, Station,
+};
+
+use crate::apps::Source;
 
 use crate::child::PhpFiles;
+use crate::classes::Classes;
 use crate::entries::{
     self, CONTAINER, DATA, OVER_FILES, SERVER_CRON, TEMPLATES, UNREADABLE, entry,
 };
@@ -13,6 +18,7 @@ use crate::lines::lines;
 use crate::parts::{name, parts};
 use crate::paths::{folders_below, is_php};
 use crate::reads;
+use crate::request;
 use crate::run::Run;
 use crate::services::services;
 
@@ -46,8 +52,16 @@ pub(crate) fn facts(
             found.extend(reads::of_file(repo, run, at, path, file)?);
         }
     }
-    let (entries, jobs) = entry_points::add(repo, run, &kept, files, &mut parts)?;
+    let folders = request::add_folders(repo, run, &mut parts)?;
+    let entry_points::Found {
+        entries,
+        jobs,
+        passes,
+    } = entry_points::add(repo, run, &kept, files, &folders, &mut parts)?;
     list.extend(entries);
+    let classes = Classes::new(repo, run, &kept, files);
+    request::add_stations(run, &kept, files, &classes, &folders, &passes, &mut parts);
+    let of_request = request::uses(repo, run, &kept, files, &folders, &passes, &parts)?;
     list.extend(jobs.entries);
     let lines = lines(repo, run, &kept, files)?;
     list.extend(lines.entries);
@@ -63,6 +77,16 @@ pub(crate) fn facts(
                 name: FactName::BaseClass,
                 value: name.clone(),
             }));
+        }
+    }
+    for (at, app) in run.apps.list.iter().enumerate() {
+        let owner = |path: &str| run.apps.owner(path) == Some(at);
+        let known = parts
+            .iter()
+            .any(|part| part.stations.contains(&Station::WayIn) && owner(&part.code.path));
+        if matches!(app.source, Source::Laravel | Source::Cake) && !known {
+            let place = app.manifest.as_deref().map(Place::file);
+            list.push(entry(NO_WAY_IN, place));
         }
     }
     list.extend(entries::loose(run.loose.iter()));
@@ -105,23 +129,26 @@ pub(crate) fn facts(
     let own_files: BTreeSet<&String> = parts.iter().flat_map(|part| &part.own_files).collect();
     let not_owned = repo
         .iter()
-        .filter(|path| !own_files.contains(path) && is_not_owned(run, path))
+        .filter(|path| !own_files.contains(path) && !request::is_template(run, path))
+        .filter(|path| is_not_owned(run, path))
         .cloned()
         .collect();
     let left = repo
         .iter()
+        .filter(|path| !own_files.contains(path) && !request::is_template(run, path))
         .filter_map(|path| Some((path.clone(), left_out(run, path)?)))
         .collect();
     let mut facts = Facts {
         parts,
         hosts,
         left,
-        uses: lines.uses.into_iter().chain(jobs.uses).collect(),
+        uses: [lines.uses, jobs.uses, of_request].concat(),
         packages: services.packages,
         variables: services.variables,
         addresses: services.addresses,
         local_calls: services.locals,
         reads: found,
+        shown: request::shown(run, &passes),
         not_owned,
         not_looked_for: list,
         ..Facts::default()

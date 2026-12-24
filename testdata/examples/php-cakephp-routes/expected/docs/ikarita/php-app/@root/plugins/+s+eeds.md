@@ -36,17 +36,23 @@ None.
 
 ## Inside
 
-This part has 1 part inside, 0 related parts outside and 0 relations.
+This part has 2 parts inside, 0 related parts outside and 1 relation.
 
 ```mermaid
 flowchart TB
   subgraph php_app___Aroot__plugins___Ps_Peeds ["folder Seeds"]
     php_app___Aroot__plugins___Ps_Peeds__src["folder src"]
+    php_app___Aroot__plugins___Ps_Peeds__templates["templates templates"]
   end
+  php_app___Aroot__plugins___Ps_Peeds__src --> php_app___Aroot__plugins___Ps_Peeds__templates
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 
 ### Row 1
 
-- [folder `plugins/Seeds/src`](+s+eeds/src.md) · No description yet. · uses 0, used by 0
+- [folder `plugins/Seeds/src`](+s+eeds/src.md) · No description yet. · uses 1, used by 0
+
+### Row 2
+
+- [templates `plugins/Seeds/templates`](+s+eeds/templates.md) · No description yet. · uses 0, used by 1

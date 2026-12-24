@@ -198,9 +198,11 @@ impl Symfony<'_> {
             Some(name) => controller(name),
             None => return,
         };
-        self.out
-            .views
-            .extend(route.template.map(|name| ViewName::Twig(name.to_owned())));
+        self.out.views.extend(
+            route
+                .template
+                .map(|name| (ViewName::Twig(name.to_owned()), route.place.clone())),
+        );
         for prefix in prefixes {
             let path = below(prefix, &route.path);
             self.out.route(&list, &path, &target, &route.place);

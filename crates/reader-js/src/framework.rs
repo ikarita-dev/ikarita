@@ -220,6 +220,7 @@ fn add(found: &mut Found, path: &str, kind: Kind, reads: &HashMap<String, Read>)
         found.items.push((
             path.to_owned(),
             Listed::Entry(EntryPoint {
+                page: None,
                 interface: Interface::Rest,
                 label: format!("{method} {}", kind.route),
                 pattern: kind.pattern.to_owned(),

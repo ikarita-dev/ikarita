@@ -169,6 +169,7 @@ pub(crate) fn add(
             };
             let place = action_place(files, &path, route.action.as_deref(), &class);
             let point = EntryPoint {
+                page: None,
                 interface: Interface::Rest,
                 label: format!("{} {}", route.method, route.path),
                 pattern: ROUTE.to_owned(),
@@ -209,6 +210,7 @@ pub(crate) fn add(
                 None => (name(&RUBY_APP, &app.folder)?, mount.place),
             };
             let point = EntryPoint {
+                page: None,
                 interface: Interface::Rest,
                 label,
                 pattern: MOUNT.to_owned(),

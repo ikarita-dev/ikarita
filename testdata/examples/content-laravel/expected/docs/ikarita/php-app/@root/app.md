@@ -27,10 +27,11 @@ No description yet.
 
 - [content folder `content`](../../data-store/content-folder-content.md) · approximate · reads `content`, 1 relation of a part inside · [`app/Support/RecipeBook.php:14`](../../../../app/Support/RecipeBook.php#L14)
 - [content folder `resources/data`](../../data-store/content-folder-resources~2fdata.md) · approximate · reads `resources/data`, 1 relation of a part inside · [`app/Support/RecipeBook.php:24`](../../../../app/Support/RecipeBook.php#L24)
+- [templates `resources/views`](resources-views.md) · exact · 1 relation of a part inside · [`app/Http/Controllers/RecipeController.php:18`](../../../../app/Http/Controllers/RecipeController.php#L18)
 
 ## Used by
 
-None.
+- [routes `routes`](routes.md) · exact · 1 relation of a part inside · [`routes/web.php:6`](../../../../routes/web.php#L6)
 
 ## Neighbours
 
@@ -39,27 +40,35 @@ flowchart TB
   data_store__content_folder_content[("content folder content")]:::outside
   data_store__content_folder_resources_T2fdata[("content folder resources/data")]:::outside
   php_app___Aroot__app["folder app"]:::this
+  php_app___Aroot__routes["routes routes"]
+  php_app___Aroot__resources_views["templates resources/views"]
   php_app___Aroot__app -.-> data_store__content_folder_content
   php_app___Aroot__app -.-> data_store__content_folder_resources_T2fdata
+  php_app___Aroot__app --> php_app___Aroot__resources_views
+  php_app___Aroot__routes --> php_app___Aroot__app
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```
 
 ## Inside
 
-This part has 2 parts inside, 2 related parts outside and 3 relations.
+This part has 2 parts inside, 4 related parts outside and 5 relations.
 
 ```mermaid
 flowchart TB
   data_store__content_folder_content[("content folder content")]:::outside
   data_store__content_folder_resources_T2fdata[("content folder resources/data")]:::outside
+  php_app___Aroot__routes["routes routes"]:::outside
+  php_app___Aroot__resources_views["templates resources/views"]:::outside
   subgraph php_app___Aroot__app ["folder app"]
     php_app___Aroot__app___Ph_Pttp["folder Http"]
     php_app___Aroot__app___Ps_Pupport["folder Support"]
   end
   php_app___Aroot__app___Ph_Pttp --> php_app___Aroot__app___Ps_Pupport
+  php_app___Aroot__app___Ph_Pttp --> php_app___Aroot__resources_views
   php_app___Aroot__app___Ps_Pupport -.-> data_store__content_folder_content
   php_app___Aroot__app___Ps_Pupport -.-> data_store__content_folder_resources_T2fdata
+  php_app___Aroot__routes --> php_app___Aroot__app___Ph_Pttp
   classDef outside stroke-dasharray:4 3
 ```
 
@@ -67,7 +76,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [folder `app/Http`](app/+h+ttp.md) · No description yet. · uses 1, used by 0
+- [folder `app/Http`](app/+h+ttp.md) · No description yet. · uses 2, used by 1
 
 ### Row 2
 

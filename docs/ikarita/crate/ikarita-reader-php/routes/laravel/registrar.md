@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Reads the calls of the class Route of Laravel: groups, verbs, and routes with no controller.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 5cf9771.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 5cf9771. The code changed after this text.
 
 ## Entry points and pages
 

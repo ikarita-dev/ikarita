@@ -24,6 +24,8 @@ None.
 
 - [folder `app`](../../app.md) · approximate · 3 relations of parts inside · [`resources/js/cakes.js:7`](../../../../../../resources/js/cakes.js#L7)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
 - [JavaScript file `resources/js/app.js`](app~2ejs.md) · exact · import · [`resources/js/app.js:1`](../../../../../../resources/js/app.js#L1)

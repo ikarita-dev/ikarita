@@ -69,7 +69,11 @@
         "boxes": [
           {
             "part": "php-folder:app",
-            "mark": "uses-direct"
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
@@ -77,6 +81,26 @@
             "from": "js-folder:resources/js",
             "to": "php-folder:app",
             "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app",
+            "to": "js-folder:resources/js",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app",
+            "to": "template-folder:resources/views",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "js-folder:resources/js",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "template-folder:resources/views",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -85,7 +109,15 @@
         "boxes": [
           {
             "part": "php-folder:app",
-            "mark": "uses-direct"
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:resources/views",
+            "mark": "uses-indirect"
           }
         ],
         "lines": [
@@ -93,6 +125,21 @@
             "from": "js-folder:resources/js",
             "to": "php-folder:app",
             "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app",
+            "to": "js-folder:resources/js",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app",
+            "to": "template-folder:resources/views",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "js-folder:resources/js",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -102,12 +149,123 @@
           {
             "part": "js-folder:resources/js",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "template-folder:resources/views",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "js-folder:resources/js",
             "to": "php-folder:app",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app",
+            "to": "js-folder:resources/js",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app",
+            "to": "template-folder:resources/views",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "js-folder:resources/js",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "route-file:routes",
+        "boxes": [
+          {
+            "part": "js-folder:resources/js",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:resources/views",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:resources/js",
+            "to": "php-folder:app",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app",
+            "to": "js-folder:resources/js",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app",
+            "to": "template-folder:resources/views",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "js-folder:resources/js",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "template-folder:resources/views",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:resources/views",
+        "boxes": [
+          {
+            "part": "js-folder:resources/js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:resources/js",
+            "to": "php-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app",
+            "to": "js-folder:resources/js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app",
+            "to": "template-folder:resources/views",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "js-folder:resources/js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "template-folder:resources/views",
             "mark": "used-by-direct"
           }
         ]
@@ -125,6 +283,10 @@
             "mark": "uses-direct"
           },
           {
+            "part": "js-folder:resources/js/Pages",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "php-folder:app",
             "mark": "uses-indirect"
           }
@@ -138,6 +300,11 @@
           {
             "from": "js-file:resources/js/cakes.js",
             "to": "php-folder:app",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app",
+            "to": "js-folder:resources/js/Pages",
             "mark": "uses-indirect"
           }
         ]
@@ -150,6 +317,10 @@
             "mark": "used-by-direct"
           },
           {
+            "part": "js-folder:resources/js/Pages",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "php-folder:app",
             "mark": "uses-direct"
           }
@@ -164,6 +335,11 @@
             "from": "js-file:resources/js/cakes.js",
             "to": "php-folder:app",
             "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app",
+            "to": "js-folder:resources/js/Pages",
+            "mark": "uses-indirect"
           }
         ]
       },
@@ -172,7 +348,11 @@
         "boxes": [
           {
             "part": "php-folder:app",
-            "mark": "uses-direct"
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
@@ -180,13 +360,61 @@
             "from": "js-file:resources/js/cakes.js",
             "to": "php-folder:app",
             "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app",
+            "to": "js-folder:resources/js/Pages",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "js-folder:resources/js/Pages",
+            "mark": "used-by-direct"
           }
         ]
       },
       {
         "part": "js-folder:resources/js/Pages",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-file:resources/js/app.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:resources/js/cakes.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:resources/js/app.js",
+            "to": "js-file:resources/js/cakes.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:resources/js/cakes.js",
+            "to": "php-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app",
+            "to": "js-folder:resources/js/Pages",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "js-folder:resources/js/Pages",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:app",
@@ -198,6 +426,10 @@
           {
             "part": "js-file:resources/js/cakes.js",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:resources/js/Pages",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -210,6 +442,27 @@
             "from": "js-file:resources/js/cakes.js",
             "to": "php-folder:app",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app",
+            "to": "js-folder:resources/js/Pages",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "route-file:routes",
+        "boxes": [
+          {
+            "part": "js-folder:resources/js/Pages",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:routes",
+            "to": "js-folder:resources/js/Pages",
+            "mark": "uses-direct"
           }
         ]
       }
@@ -225,13 +478,51 @@
       },
       {
         "part": "js-folder:resources/js/Pages",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app",
+            "to": "js-folder:resources/js/Pages/Cakes",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "js-folder:resources/js/Pages/Cakes",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app",
+            "to": "js-folder:resources/js/Pages/Cakes",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app",
+        "boxes": [
+          {
+            "part": "js-folder:resources/js/Pages/Cakes",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app",
+            "to": "js-folder:resources/js/Pages/Cakes",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   },
@@ -257,24 +548,309 @@
         "part": "database:postgresql",
         "boxes": [
           {
+            "part": "js-file:resources/js/app.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:resources/js/cakes.js",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "js-folder:resources",
             "mark": "used-by-indirect"
           },
           {
-            "part": "php-folder:app",
+            "part": "php-folder:app/Console",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Mail",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Models",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
           }
         ],
         "lines": [
           {
-            "from": "js-folder:resources",
-            "to": "php-folder:app",
+            "from": "js-file:resources/js/app.js",
+            "to": "js-file:resources/js/cakes.js",
             "mark": "used-by-indirect"
           },
           {
-            "from": "php-folder:app",
+            "from": "js-file:resources/js/cakes.js",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:resources",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Console",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Mail",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Models",
             "to": "database:postgresql",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:resources/js/Pages/Team.vue",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:resources/js/app.js",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:resources/js/cakes.js",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:resources",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:resources/js/Pages/Cakes",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Mail",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:resources/views/cakes",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:resources/views/mail",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:resources/js/app.js",
+            "to": "js-file:resources/js/cakes.js",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:resources/js/cakes.js",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:resources",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "js-folder:resources",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "js-folder:resources/js/Pages/Cakes",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Mail",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views/cakes",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "js-folder:resources",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "template-folder:resources/views/mail",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:resources/js/cakes.js",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:resources/js/app.js",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:resources",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:resources/js/Pages/Cakes",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Mail",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:resources/views/cakes",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:resources/views/mail",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:resources/js/app.js",
+            "to": "js-file:resources/js/cakes.js",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:resources/js/cakes.js",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:resources",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "js-folder:resources",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "js-folder:resources/js/Pages/Cakes",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Mail",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views/cakes",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "js-folder:resources",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "template-folder:resources/views/mail",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
           }
         ]
       },
@@ -286,20 +862,209 @@
             "mark": "uses-indirect"
           },
           {
-            "part": "php-folder:app",
-            "mark": "uses-direct"
+            "part": "js-file:resources/js/app.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:resources/js/cakes.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:resources/js/Pages/Cakes",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Mail",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:resources/views/cakes",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:resources/views/mail",
+            "mark": "uses-indirect"
           }
         ],
         "lines": [
           {
+            "from": "js-file:resources/js/app.js",
+            "to": "js-file:resources/js/cakes.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:resources/js/cakes.js",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          },
+          {
             "from": "js-folder:resources",
-            "to": "php-folder:app",
+            "to": "php-folder:app/Http/Controllers",
             "mark": "uses-direct"
           },
           {
-            "from": "php-folder:app",
+            "from": "php-folder:app/Http/Controllers",
+            "to": "js-folder:resources",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "js-folder:resources/js/Pages/Cakes",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Mail",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views/cakes",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "js-folder:resources",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "template-folder:resources/views/mail",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Models",
             "to": "database:postgresql",
             "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "js-folder:resources",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:resources/js",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:resources/js/Pages",
+        "boxes": [
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:routes",
+            "to": "js-folder:resources/js/Pages",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:resources/js/Pages/Cakes",
+        "boxes": [
+          {
+            "part": "js-file:resources/js/app.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:resources/js/cakes.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Mail",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:resources/js/app.js",
+            "to": "js-file:resources/js/cakes.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:resources/js/cakes.js",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:resources",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "js-folder:resources/js/Pages/Cakes",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Mail",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
           }
         ]
       },
@@ -308,39 +1073,782 @@
         "boxes": [
           {
             "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:resources/js/app.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:resources/js/cakes.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:resources/js/Pages",
             "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:resources/js/Pages/Cakes",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Mail",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:resources/views",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:resources/views/cakes",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:resources/views/mail",
+            "mark": "uses-indirect"
           }
         ],
         "lines": [
           {
-            "from": "php-folder:app",
+            "from": "js-file:resources/js/app.js",
+            "to": "js-file:resources/js/cakes.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:resources/js/cakes.js",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:resources",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "js-folder:resources",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "js-folder:resources/js/Pages/Cakes",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Mail",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views/cakes",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "js-folder:resources",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "template-folder:resources/views/mail",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Models",
             "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "js-folder:resources/js/Pages",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "template-folder:resources/views",
             "mark": "uses-direct"
           }
         ]
       },
       {
         "part": "php-folder:app",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:app/Console",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Console",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Http",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:app/Http/Controllers",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:resources/js/app.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:resources/js/cakes.js",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:resources",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:resources/js/Pages/Cakes",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Mail",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:resources/views/cakes",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:resources/views/mail",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:resources/js/app.js",
+            "to": "js-file:resources/js/cakes.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:resources/js/cakes.js",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:resources",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "js-folder:resources",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "js-folder:resources/js/Pages/Cakes",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Mail",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views/cakes",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "template-folder:resources/views/mail",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Mail",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:resources/js/app.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:resources/js/cakes.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:resources",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:resources/js/Pages/Cakes",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "template-folder:resources/views/cakes",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:resources/views/mail",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:resources/js/app.js",
+            "to": "js-file:resources/js/cakes.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:resources/js/cakes.js",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:resources",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "js-folder:resources/js/Pages/Cakes",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Mail",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views/cakes",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "js-folder:resources",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "template-folder:resources/views/mail",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Models",
         "boxes": [
           {
             "part": "database:postgresql",
             "mark": "uses-direct"
           },
           {
+            "part": "js-file:resources/js/app.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:resources/js/cakes.js",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Console",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Mail",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:resources/js/app.js",
+            "to": "js-file:resources/js/cakes.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:resources/js/cakes.js",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:resources",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Console",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Mail",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "route-file:routes",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:resources",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:resources/js/Pages",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:resources/js/Pages/Cakes",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Mail",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:resources/views",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:resources/views/cakes",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:resources/views/mail",
+            "mark": "uses-indirect"
           }
         ],
         "lines": [
           {
             "from": "js-folder:resources",
-            "to": "php-folder:app",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "js-folder:resources",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "js-folder:resources/js/Pages/Cakes",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Mail",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views/cakes",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "js-folder:resources",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "template-folder:resources/views/mail",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "js-folder:resources",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "js-folder:resources/js/Pages",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "template-folder:resources/views",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:resources/views",
+        "boxes": [
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:routes",
+            "to": "template-folder:resources/views",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:resources/views/cakes",
+        "boxes": [
+          {
+            "part": "js-file:resources/js/app.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:resources/js/cakes.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Http/Controllers",
             "mark": "used-by-direct"
           },
           {
-            "from": "php-folder:app",
-            "to": "database:postgresql",
-            "mark": "uses-direct"
+            "part": "php-folder:app/Mail",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:resources/js/app.js",
+            "to": "js-file:resources/js/cakes.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:resources/js/cakes.js",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:resources",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Mail",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views/cakes",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:resources/views/layouts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "template-folder:resources/views/mail",
+        "boxes": [
+          {
+            "part": "js-file:resources/js/app.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:resources/js/cakes.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Mail",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:resources/js/app.js",
+            "to": "js-file:resources/js/cakes.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:resources/js/cakes.js",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:resources",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Mail",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "template-folder:resources/views/mail",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
           }
         ]
       }
@@ -386,6 +1894,10 @@
           {
             "part": "php-folder:app/Models",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
           }
         ],
         "lines": [
@@ -401,12 +1913,22 @@
           },
           {
             "from": "php-folder:app/Http",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
             "to": "php-folder:app/Mail",
             "mark": "used-by-indirect"
           },
           {
             "from": "php-folder:app/Http",
             "to": "php-folder:app/Models",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "js-folder:resources",
             "mark": "used-by-indirect"
           },
           {
@@ -418,6 +1940,11 @@
             "from": "php-folder:app/Models",
             "to": "database:postgresql",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http",
+            "mark": "used-by-indirect"
           }
         ]
       },
@@ -430,15 +1957,19 @@
           },
           {
             "part": "php-folder:app/Http",
-            "mark": "uses-direct"
+            "mark": "used-by-direct"
           },
           {
             "part": "php-folder:app/Mail",
-            "mark": "uses-indirect"
+            "mark": "used-by-direct"
           },
           {
             "part": "php-folder:app/Models",
             "mark": "uses-indirect"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
           }
         ],
         "lines": [
@@ -449,13 +1980,23 @@
           },
           {
             "from": "php-folder:app/Http",
+            "to": "js-folder:resources",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
             "to": "php-folder:app/Mail",
-            "mark": "uses-indirect"
+            "mark": "used-by-indirect"
           },
           {
             "from": "php-folder:app/Http",
             "to": "php-folder:app/Models",
             "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "js-folder:resources",
+            "mark": "used-by-direct"
           },
           {
             "from": "php-folder:app/Mail",
@@ -466,6 +2007,11 @@
             "from": "php-folder:app/Models",
             "to": "database:postgresql",
             "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http",
+            "mark": "used-by-indirect"
           }
         ]
       },
@@ -479,6 +2025,10 @@
           {
             "part": "js-folder:resources",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
@@ -488,9 +2038,24 @@
             "mark": "used-by-direct"
           },
           {
+            "from": "php-folder:app/Http",
+            "to": "js-folder:resources",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "js-folder:resources",
+            "mark": "uses-direct"
+          },
+          {
             "from": "php-folder:app/Models",
             "to": "database:postgresql",
             "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -537,6 +2102,10 @@
           {
             "part": "php-folder:app/Models",
             "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
@@ -544,6 +2113,11 @@
             "from": "js-folder:resources",
             "to": "php-folder:app/Http",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "js-folder:resources",
+            "mark": "uses-direct"
           },
           {
             "from": "php-folder:app/Http",
@@ -557,6 +2131,11 @@
           },
           {
             "from": "php-folder:app/Mail",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Mail",
             "to": "php-folder:app/Models",
             "mark": "uses-indirect"
           },
@@ -564,6 +2143,11 @@
             "from": "php-folder:app/Models",
             "to": "database:postgresql",
             "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -576,7 +2160,7 @@
           },
           {
             "part": "js-folder:resources",
-            "mark": "used-by-indirect"
+            "mark": "uses-direct"
           },
           {
             "part": "php-folder:app/Http",
@@ -585,6 +2169,10 @@
           {
             "part": "php-folder:app/Models",
             "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
           }
         ],
         "lines": [
@@ -595,8 +2183,23 @@
           },
           {
             "from": "php-folder:app/Http",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
             "to": "php-folder:app/Mail",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "js-folder:resources",
+            "mark": "uses-direct"
           },
           {
             "from": "php-folder:app/Mail",
@@ -607,6 +2210,11 @@
             "from": "php-folder:app/Models",
             "to": "database:postgresql",
             "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http",
+            "mark": "used-by-indirect"
           }
         ]
       },
@@ -632,6 +2240,10 @@
           {
             "part": "php-folder:app/Mail",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
           }
         ],
         "lines": [
@@ -647,6 +2259,11 @@
           },
           {
             "from": "php-folder:app/Http",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
             "to": "php-folder:app/Mail",
             "mark": "used-by-indirect"
           },
@@ -657,12 +2274,89 @@
           },
           {
             "from": "php-folder:app/Mail",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Mail",
             "to": "php-folder:app/Models",
             "mark": "used-by-direct"
           },
           {
             "from": "php-folder:app/Models",
             "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "route-file:routes",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:resources",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Mail",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:resources",
+            "to": "php-folder:app/Http",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "js-folder:resources",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Mail",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "js-folder:resources",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Mail",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http",
             "mark": "uses-direct"
           }
         ]
@@ -788,7 +2482,7 @@
         "boxes": [
           {
             "part": "php-folder:app/Http/Controllers",
-            "mark": "uses-direct"
+            "mark": "used-by-direct"
           },
           {
             "part": "php-folder:app/Mail",
@@ -797,6 +2491,10 @@
           {
             "part": "php-folder:app/Models",
             "mark": "uses-indirect"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
           }
         ],
         "lines": [
@@ -807,6 +2505,11 @@
           },
           {
             "from": "php-folder:app/Http/Controllers",
+            "to": "js-folder:resources",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
             "to": "php-folder:app/Mail",
             "mark": "uses-indirect"
           },
@@ -814,6 +2517,11 @@
             "from": "php-folder:app/Http/Controllers",
             "to": "php-folder:app/Models",
             "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
           }
         ]
       },
@@ -831,6 +2539,10 @@
           {
             "part": "php-folder:app/Models",
             "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
@@ -841,6 +2553,11 @@
           },
           {
             "from": "php-folder:app/Http/Controllers",
+            "to": "js-folder:resources",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
             "to": "php-folder:app/Mail",
             "mark": "uses-direct"
           },
@@ -848,6 +2565,11 @@
             "from": "php-folder:app/Http/Controllers",
             "to": "php-folder:app/Models",
             "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -865,6 +2587,10 @@
           {
             "part": "php-folder:app/Models",
             "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
@@ -875,6 +2601,11 @@
           },
           {
             "from": "php-folder:app/Http/Controllers",
+            "to": "js-folder:resources",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
             "to": "php-folder:app/Mail",
             "mark": "uses-direct"
           },
@@ -882,6 +2613,11 @@
             "from": "php-folder:app/Http/Controllers",
             "to": "php-folder:app/Models",
             "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -895,6 +2631,10 @@
           {
             "part": "php-folder:app/Http/Controllers",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
           }
         ],
         "lines": [
@@ -905,8 +2645,18 @@
           },
           {
             "from": "php-folder:app/Http/Controllers",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
             "to": "php-folder:app/Mail",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
           }
         ]
       },
@@ -920,6 +2670,10 @@
           {
             "part": "php-folder:app/Http/Controllers",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
           }
         ],
         "lines": [
@@ -930,8 +2684,66 @@
           },
           {
             "from": "php-folder:app/Http/Controllers",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
             "to": "php-folder:app/Models",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "route-file:routes",
+        "boxes": [
+          {
+            "part": "js-folder:resources",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Mail",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:resources",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "js-folder:resources",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Mail",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "uses-direct"
           }
         ]
       }
@@ -945,7 +2757,11 @@
         "boxes": [
           {
             "part": "php-file:app/Http/Controllers/CakeController.php",
-            "mark": "uses-direct"
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:app/Http/Controllers/OrderController.php",
+            "mark": "used-by-direct"
           },
           {
             "part": "php-file:app/Http/Controllers/PayController.php",
@@ -962,6 +2778,10 @@
           {
             "part": "php-folder:app/Models",
             "mark": "uses-indirect"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
           }
         ],
         "lines": [
@@ -982,8 +2802,18 @@
           },
           {
             "from": "php-file:app/Http/Controllers/CakeController.php",
+            "to": "js-folder:resources",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/CakeController.php",
             "to": "php-folder:app/Models",
             "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/OrderController.php",
+            "to": "js-folder:resources",
+            "mark": "used-by-direct"
           },
           {
             "from": "php-file:app/Http/Controllers/PayController.php",
@@ -999,6 +2829,16 @@
             "from": "php-folder:app/Http/Controllers/Admin",
             "to": "php-folder:app/Models",
             "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/CakeController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/OrderController.php",
+            "mark": "used-by-indirect"
           }
         ]
       },
@@ -1010,8 +2850,28 @@
             "mark": "used-by-direct"
           },
           {
+            "part": "php-file:app/Http/Controllers/OrderController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-file:app/Http/Controllers/PayController.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Http/Controllers/Admin",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Mail",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "php-folder:app/Models",
             "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
@@ -1021,9 +2881,54 @@
             "mark": "used-by-direct"
           },
           {
+            "from": "js-folder:resources",
+            "to": "php-file:app/Http/Controllers/PayController.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:resources",
+            "to": "php-folder:app/Http/Controllers/Admin",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/CakeController.php",
+            "to": "js-folder:resources",
+            "mark": "uses-direct"
+          },
+          {
             "from": "php-file:app/Http/Controllers/CakeController.php",
             "to": "php-folder:app/Models",
             "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/OrderController.php",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/PayController.php",
+            "to": "php-folder:app/Mail",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/PayController.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers/Admin",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/CakeController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/OrderController.php",
+            "mark": "used-by-indirect"
           }
         ]
       },
@@ -1036,15 +2941,89 @@
         "part": "php-file:app/Http/Controllers/OrderController.php",
         "boxes": [
           {
+            "part": "js-folder:resources",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Http/Controllers/CakeController.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Http/Controllers/PayController.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Http/Controllers/Admin",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Mail",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "php-folder:app/Models",
             "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
+            "from": "js-folder:resources",
+            "to": "php-file:app/Http/Controllers/CakeController.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:resources",
+            "to": "php-file:app/Http/Controllers/PayController.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:resources",
+            "to": "php-folder:app/Http/Controllers/Admin",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/CakeController.php",
+            "to": "js-folder:resources",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/CakeController.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/OrderController.php",
+            "to": "js-folder:resources",
+            "mark": "uses-direct"
+          },
+          {
             "from": "php-file:app/Http/Controllers/OrderController.php",
             "to": "php-folder:app/Models",
             "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/PayController.php",
+            "to": "php-folder:app/Mail",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/PayController.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers/Admin",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/OrderController.php",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -1056,19 +3035,46 @@
             "mark": "used-by-direct"
           },
           {
+            "part": "php-file:app/Http/Controllers/CakeController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-file:app/Http/Controllers/OrderController.php",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "php-folder:app/Mail",
             "mark": "uses-direct"
           },
           {
             "part": "php-folder:app/Models",
             "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
             "from": "js-folder:resources",
+            "to": "php-file:app/Http/Controllers/CakeController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:resources",
             "to": "php-file:app/Http/Controllers/PayController.php",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/CakeController.php",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/OrderController.php",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
           },
           {
             "from": "php-file:app/Http/Controllers/PayController.php",
@@ -1079,6 +3085,21 @@
             "from": "php-file:app/Http/Controllers/PayController.php",
             "to": "php-folder:app/Models",
             "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/CakeController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/OrderController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/PayController.php",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -1096,6 +3117,10 @@
           {
             "part": "php-folder:app/Models",
             "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
@@ -1116,7 +3141,17 @@
           },
           {
             "from": "php-file:app/Http/Controllers/CakeController.php",
+            "to": "js-folder:resources",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/CakeController.php",
             "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/OrderController.php",
+            "to": "js-folder:resources",
             "mark": "uses-direct"
           },
           {
@@ -1138,6 +3173,26 @@
             "from": "php-folder:app/Http/Controllers/Admin",
             "to": "php-folder:app/Models",
             "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/CakeController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/OrderController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/PayController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers/Admin",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -1149,20 +3204,62 @@
             "mark": "used-by-direct"
           },
           {
+            "part": "php-file:app/Http/Controllers/CakeController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-file:app/Http/Controllers/OrderController.php",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "php-folder:app/Models",
             "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "js-folder:resources",
+            "to": "php-file:app/Http/Controllers/CakeController.php",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "js-folder:resources",
             "to": "php-folder:app/Http/Controllers/Admin",
             "mark": "used-by-direct"
           },
           {
+            "from": "php-file:app/Http/Controllers/CakeController.php",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/OrderController.php",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
             "from": "php-folder:app/Http/Controllers/Admin",
             "to": "php-folder:app/Models",
             "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/CakeController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/OrderController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers/Admin",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -1174,20 +3271,62 @@
             "mark": "used-by-indirect"
           },
           {
+            "part": "php-file:app/Http/Controllers/CakeController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-file:app/Http/Controllers/OrderController.php",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "php-file:app/Http/Controllers/PayController.php",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
           }
         ],
         "lines": [
+          {
+            "from": "js-folder:resources",
+            "to": "php-file:app/Http/Controllers/CakeController.php",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "js-folder:resources",
             "to": "php-file:app/Http/Controllers/PayController.php",
             "mark": "used-by-indirect"
           },
           {
+            "from": "php-file:app/Http/Controllers/CakeController.php",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/OrderController.php",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
             "from": "php-file:app/Http/Controllers/PayController.php",
             "to": "php-folder:app/Mail",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/CakeController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/OrderController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/PayController.php",
+            "mark": "used-by-indirect"
           }
         ]
       },
@@ -1213,6 +3352,10 @@
           {
             "part": "php-folder:app/Http/Controllers/Admin",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
           }
         ],
         "lines": [
@@ -1233,8 +3376,18 @@
           },
           {
             "from": "php-file:app/Http/Controllers/CakeController.php",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/CakeController.php",
             "to": "php-folder:app/Models",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/OrderController.php",
+            "to": "js-folder:resources",
+            "mark": "used-by-indirect"
           },
           {
             "from": "php-file:app/Http/Controllers/OrderController.php",
@@ -1250,6 +3403,131 @@
             "from": "php-folder:app/Http/Controllers/Admin",
             "to": "php-folder:app/Models",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/CakeController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/OrderController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/PayController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers/Admin",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "route-file:routes",
+        "boxes": [
+          {
+            "part": "js-folder:resources",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Http/Controllers/CakeController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Http/Controllers/OrderController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Http/Controllers/PayController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Http/Controllers/Admin",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Mail",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:resources",
+            "to": "php-file:app/Http/Controllers/CakeController.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:resources",
+            "to": "php-file:app/Http/Controllers/PayController.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:resources",
+            "to": "php-folder:app/Http/Controllers/Admin",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/CakeController.php",
+            "to": "js-folder:resources",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/CakeController.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/OrderController.php",
+            "to": "js-folder:resources",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/OrderController.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/PayController.php",
+            "to": "php-folder:app/Mail",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/PayController.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers/Admin",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/CakeController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/OrderController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/PayController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers/Admin",
+            "mark": "uses-direct"
           }
         ]
       }
@@ -1293,6 +3571,10 @@
           {
             "part": "php-folder:app/Models",
             "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
@@ -1305,13 +3587,29 @@
             "from": "php-file:app/Http/Controllers/Admin/OrderController.php",
             "to": "php-folder:app/Models",
             "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/Admin/OrderController.php",
+            "mark": "used-by-direct"
           }
         ]
       },
       {
         "part": "php-file:app/Http/Controllers/Admin/OvenController.php",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/Admin/OvenController.php",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:app/Http/Controllers/Admin",
@@ -1323,6 +3621,10 @@
           {
             "part": "php-folder:app/Models",
             "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
@@ -1335,6 +3637,16 @@
             "from": "php-file:app/Http/Controllers/Admin/OrderController.php",
             "to": "php-folder:app/Models",
             "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/Admin/OrderController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/Admin/OvenController.php",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -1348,6 +3660,10 @@
           {
             "part": "php-file:app/Http/Controllers/Admin/OrderController.php",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
           }
         ],
         "lines": [
@@ -1360,6 +3676,45 @@
             "from": "php-file:app/Http/Controllers/Admin/OrderController.php",
             "to": "php-folder:app/Models",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/Admin/OrderController.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "route-file:routes",
+        "boxes": [
+          {
+            "part": "php-file:app/Http/Controllers/Admin/OrderController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Http/Controllers/Admin/OvenController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/Admin/OrderController.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/Admin/OrderController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/Admin/OvenController.php",
+            "mark": "uses-direct"
           }
         ]
       }
@@ -1369,8 +3724,37 @@
     "open": "php-folder:app/Mail",
     "selected": [
       {
+        "part": "js-folder:resources",
+        "boxes": [
+          {
+            "part": "php-file:app/Mail/OrderPaid.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Mail/OrderPaid.php",
+            "to": "js-folder:resources",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Mail/OrderPaid.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
         "part": "php-file:app/Mail/OrderPaid.php",
         "boxes": [
+          {
+            "part": "js-folder:resources",
+            "mark": "uses-direct"
+          },
           {
             "part": "php-folder:app/Http",
             "mark": "used-by-direct"
@@ -1381,6 +3765,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "php-file:app/Mail/OrderPaid.php",
+            "to": "js-folder:resources",
+            "mark": "uses-direct"
+          },
           {
             "from": "php-file:app/Mail/OrderPaid.php",
             "to": "php-folder:app/Models",
@@ -1397,6 +3786,10 @@
         "part": "php-folder:app/Http",
         "boxes": [
           {
+            "part": "js-folder:resources",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "php-file:app/Mail/OrderPaid.php",
             "mark": "uses-direct"
           },
@@ -1406,6 +3799,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "php-file:app/Mail/OrderPaid.php",
+            "to": "js-folder:resources",
+            "mark": "uses-indirect"
+          },
           {
             "from": "php-file:app/Mail/OrderPaid.php",
             "to": "php-folder:app/Models",
@@ -1422,6 +3820,10 @@
         "part": "php-folder:app/Mail",
         "boxes": [
           {
+            "part": "js-folder:resources",
+            "mark": "uses-direct"
+          },
+          {
             "part": "php-folder:app/Http",
             "mark": "used-by-direct"
           },
@@ -1431,6 +3833,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "php-file:app/Mail/OrderPaid.php",
+            "to": "js-folder:resources",
+            "mark": "uses-direct"
+          },
           {
             "from": "php-file:app/Mail/OrderPaid.php",
             "to": "php-folder:app/Models",
@@ -1759,6 +4166,165 @@
         "part": "php-folder:packages/loyalty/src",
         "boxes": [],
         "lines": []
+      }
+    ]
+  },
+  {
+    "open": "template-folder:resources/views",
+    "selected": [
+      {
+        "part": "php-folder:app",
+        "boxes": [
+          {
+            "part": "template-folder:resources/views/cakes",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:resources/views/mail",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:resources/views/orders",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app",
+            "to": "template-folder:resources/views/cakes",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app",
+            "to": "template-folder:resources/views/mail",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app",
+            "to": "template-folder:resources/views/orders",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "route-file:routes",
+        "boxes": [
+          {
+            "part": "template-folder:resources/views/pages",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:routes",
+            "to": "template-folder:resources/views/pages",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:resources/views",
+        "boxes": [
+          {
+            "part": "php-folder:app",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app",
+            "to": "template-folder:resources/views/cakes",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app",
+            "to": "template-folder:resources/views/mail",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app",
+            "to": "template-folder:resources/views/orders",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "template-folder:resources/views/pages",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:resources/views/cakes",
+        "boxes": [
+          {
+            "part": "php-folder:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app",
+            "to": "template-folder:resources/views/cakes",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:resources/views/layouts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "template-folder:resources/views/mail",
+        "boxes": [
+          {
+            "part": "php-folder:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app",
+            "to": "template-folder:resources/views/mail",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:resources/views/orders",
+        "boxes": [
+          {
+            "part": "php-folder:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app",
+            "to": "template-folder:resources/views/orders",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:resources/views/pages",
+        "boxes": [
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:routes",
+            "to": "template-folder:resources/views/pages",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   }

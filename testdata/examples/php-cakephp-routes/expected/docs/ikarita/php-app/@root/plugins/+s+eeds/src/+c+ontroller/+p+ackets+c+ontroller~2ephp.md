@@ -24,12 +24,21 @@ No description yet.
 
 ## Uses
 
-None.
+- [templates `plugins/Seeds/templates`](../../templates.md) · exact · 1 relation of a part inside · [`plugins/Seeds/src/Controller/PacketsController.php:10`](../../../../../../../../plugins/Seeds/src/Controller/PacketsController.php#L10)
 
 ## Used by
 
-None.
+- [PHP file `plugins/Seeds/src/SeedsPlugin.php`](../+s+eeds+p+lugin~2ephp.md) · exact · runs `ANY /seeds/packets` · [`plugins/Seeds/src/SeedsPlugin.php:14`](../../../../../../../../plugins/Seeds/src/SeedsPlugin.php#L14)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__plugins___Ps_Peeds__src___Pc_Pontroller___Pp_Packets_Pc_Pontroller_T2ephp["PHP file PacketsController.php"]:::this
+  php_app___Aroot__plugins___Ps_Peeds__src___Ps_Peeds_Pp_Plugin_T2ephp["PHP file SeedsPlugin.php"]:::outside
+  php_app___Aroot__plugins___Ps_Peeds__templates["templates templates"]:::outside
+  php_app___Aroot__plugins___Ps_Peeds__src___Pc_Pontroller___Pp_Packets_Pc_Pontroller_T2ephp --> php_app___Aroot__plugins___Ps_Peeds__templates
+  php_app___Aroot__plugins___Ps_Peeds__src___Ps_Peeds_Pp_Plugin_T2ephp --> php_app___Aroot__plugins___Ps_Peeds__src___Pc_Pontroller___Pp_Packets_Pc_Pontroller_T2ephp
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

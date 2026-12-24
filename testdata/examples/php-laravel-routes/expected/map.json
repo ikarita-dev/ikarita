@@ -1,5 +1,5 @@
 {
-  "format": 8,
+  "format": 9,
   "parts": [
     {
       "name": "database:postgresql",
@@ -166,20 +166,7 @@
         "line": null
       },
       "span": null,
-      "files": [
-        "resources/views/cakes/_row.blade.php",
-        "resources/views/cakes/form.blade.php",
-        "resources/views/cakes/gone.blade.php",
-        "resources/views/cakes/old.blade.php",
-        "resources/views/cakes/show.blade.php",
-        "resources/views/home.blade.php",
-        "resources/views/layouts/app.blade.php",
-        "resources/views/mail/paid-text.blade.php",
-        "resources/views/mail/paid.blade.php",
-        "resources/views/orders/index.blade.php",
-        "resources/views/orders/show.blade.php",
-        "resources/views/pages/about.blade.php"
-      ]
+      "files": []
     },
     {
       "name": "js-folder:resources/js",
@@ -209,6 +196,9 @@
       "form": "plain",
       "word": "folder",
       "label": "Pages",
+      "stations": [
+        "page"
+      ],
       "parent": "js-folder:resources/js",
       "outputs": [],
       "description": null,
@@ -278,76 +268,15 @@
       "entryPoints": [
         {
           "interface": "rest",
-          "label": "GET /",
-          "pattern": "laravel-route",
-          "place": {
-            "path": "routes/web.php",
-            "line": 11
-          }
-        },
-        {
-          "interface": "rest",
-          "label": "GET /about",
-          "pattern": "laravel-route",
-          "place": {
-            "path": "routes/web.php",
-            "line": 12
-          }
-        },
-        {
-          "interface": "rest",
-          "label": "GET /team",
-          "pattern": "laravel-route",
-          "place": {
-            "path": "routes/web.php",
-            "line": 13
-          }
-        },
-        {
-          "interface": "rest",
           "label": "GET /up",
           "pattern": "laravel-route",
           "place": {
             "path": "bootstrap/app.php",
             "line": 7
           }
-        },
-        {
-          "interface": "cli",
-          "label": "oven:clean",
-          "pattern": "laravel-command",
-          "place": {
-            "path": "routes/console.php",
-            "line": 5
-          }
         }
       ],
-      "pages": [
-        {
-          "label": "Team.vue",
-          "pattern": "inertia-page",
-          "place": {
-            "path": "resources/js/Pages/Team.vue",
-            "line": null
-          }
-        },
-        {
-          "label": "home.blade.php",
-          "pattern": "laravel-view",
-          "place": {
-            "path": "resources/views/home.blade.php",
-            "line": null
-          }
-        },
-        {
-          "label": "pages/about.blade.php",
-          "pattern": "laravel-view",
-          "place": {
-            "path": "resources/views/pages/about.blade.php",
-            "line": null
-          }
-        }
-      ],
+      "pages": [],
       "code": {
         "path": "composer.json",
         "line": null
@@ -357,12 +286,7 @@
         "artisan",
         "bootstrap/app.php",
         "composer.json",
-        "package.json",
-        "routes/api.php",
-        "routes/console.php",
-        "routes/kitchen.php",
-        "routes/old.php",
-        "routes/web.php"
+        "package.json"
       ]
     },
     {
@@ -639,7 +563,8 @@
           "place": {
             "path": "app/Http/Controllers/CakeController.php",
             "line": 45
-          }
+          },
+          "page": "cakes/gone.blade.php"
         },
         {
           "interface": "rest",
@@ -657,7 +582,8 @@
           "place": {
             "path": "app/Http/Controllers/CakeController.php",
             "line": 13
-          }
+          },
+          "page": "Cakes/Index.vue"
         },
         {
           "interface": "rest",
@@ -666,7 +592,8 @@
           "place": {
             "path": "app/Http/Controllers/CakeController.php",
             "line": 28
-          }
+          },
+          "page": "cakes/old.blade.php"
         },
         {
           "interface": "rest",
@@ -675,7 +602,8 @@
           "place": {
             "path": "app/Http/Controllers/CakeController.php",
             "line": 13
-          }
+          },
+          "page": "Cakes/Index.vue"
         },
         {
           "interface": "rest",
@@ -684,7 +612,8 @@
           "place": {
             "path": "app/Http/Controllers/CakeController.php",
             "line": 18
-          }
+          },
+          "page": "cakes/form.blade.php"
         },
         {
           "interface": "rest",
@@ -693,7 +622,8 @@
           "place": {
             "path": "app/Http/Controllers/CakeController.php",
             "line": 28
-          }
+          },
+          "page": "cakes/old.blade.php"
         },
         {
           "interface": "rest",
@@ -702,7 +632,8 @@
           "place": {
             "path": "app/Http/Controllers/CakeController.php",
             "line": 33
-          }
+          },
+          "page": "cakes/form.blade.php"
         },
         {
           "interface": "rest",
@@ -849,7 +780,8 @@
           "place": {
             "path": "app/Http/Controllers/OrderController.php",
             "line": 9
-          }
+          },
+          "page": "orders/index.blade.php"
         },
         {
           "interface": "rest",
@@ -858,7 +790,8 @@
           "place": {
             "path": "app/Http/Controllers/OrderController.php",
             "line": 14
-          }
+          },
+          "page": "orders/show.blade.php"
         }
       ],
       "pages": [
@@ -1201,6 +1134,9 @@
       "form": "plain",
       "word": "Laravel controllers",
       "label": "Controllers",
+      "stations": [
+        "answer"
+      ],
       "parent": "php-folder:app/Http",
       "outputs": [],
       "description": null,
@@ -1264,6 +1200,9 @@
       "form": "plain",
       "word": "Eloquent models",
       "label": "Models",
+      "stations": [
+        "data"
+      ],
       "parent": "php-folder:app",
       "outputs": [],
       "description": null,
@@ -1298,6 +1237,283 @@
       },
       "span": null,
       "files": []
+    },
+    {
+      "name": "route-file:routes",
+      "kind": "route-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "routes",
+      "label": "routes",
+      "stations": [
+        "way-in"
+      ],
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "urls",
+          "value": "22"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "routes/web.php",
+            "line": 11
+          },
+          "page": "home.blade.php"
+        },
+        {
+          "interface": "rest",
+          "label": "GET /about",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "routes/web.php",
+            "line": 12
+          },
+          "page": "pages/about.blade.php"
+        },
+        {
+          "interface": "rest",
+          "label": "GET /team",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "routes/web.php",
+            "line": 13
+          },
+          "page": "Team.vue"
+        },
+        {
+          "interface": "cli",
+          "label": "oven:clean",
+          "pattern": "laravel-command",
+          "place": {
+            "path": "routes/console.php",
+            "line": 5
+          }
+        }
+      ],
+      "pages": [
+        {
+          "label": "Team.vue",
+          "pattern": "inertia-page",
+          "place": {
+            "path": "resources/js/Pages/Team.vue",
+            "line": null
+          }
+        },
+        {
+          "label": "home.blade.php",
+          "pattern": "laravel-view",
+          "place": {
+            "path": "resources/views/home.blade.php",
+            "line": null
+          }
+        },
+        {
+          "label": "pages/about.blade.php",
+          "pattern": "laravel-view",
+          "place": {
+            "path": "resources/views/pages/about.blade.php",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "routes/api.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "routes/api.php",
+        "routes/console.php",
+        "routes/kitchen.php",
+        "routes/old.php",
+        "routes/web.php"
+      ]
+    },
+    {
+      "name": "template-folder:resources/views",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "views",
+      "stations": [
+        "page"
+      ],
+      "parent": "js-folder:resources",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "resources/views/home.blade.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "resources/views/home.blade.php"
+      ]
+    },
+    {
+      "name": "template-folder:resources/views/cakes",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "cakes",
+      "parent": "template-folder:resources/views",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "5 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "resources/views/cakes/_row.blade.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "resources/views/cakes/_row.blade.php",
+        "resources/views/cakes/form.blade.php",
+        "resources/views/cakes/gone.blade.php",
+        "resources/views/cakes/old.blade.php",
+        "resources/views/cakes/show.blade.php"
+      ]
+    },
+    {
+      "name": "template-folder:resources/views/layouts",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "layouts",
+      "parent": "template-folder:resources/views",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "resources/views/layouts/app.blade.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "resources/views/layouts/app.blade.php"
+      ]
+    },
+    {
+      "name": "template-folder:resources/views/mail",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "mail",
+      "parent": "template-folder:resources/views",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "resources/views/mail/paid-text.blade.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "resources/views/mail/paid-text.blade.php",
+        "resources/views/mail/paid.blade.php"
+      ]
+    },
+    {
+      "name": "template-folder:resources/views/orders",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "orders",
+      "parent": "template-folder:resources/views",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "resources/views/orders/index.blade.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "resources/views/orders/index.blade.php",
+        "resources/views/orders/show.blade.php"
+      ]
+    },
+    {
+      "name": "template-folder:resources/views/pages",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "pages",
+      "parent": "template-folder:resources/views",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "resources/views/pages/about.blade.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "resources/views/pages/about.blade.php"
+      ]
     }
   ],
   "relations": [
@@ -1408,6 +1624,21 @@
     },
     {
       "from": "php-file:app/Http/Controllers/CakeController.php",
+      "to": "js-folder:resources/js/Pages/Cakes",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "app/Http/Controllers/CakeController.php",
+            "line": 15
+          },
+          "name": "Cakes/Index.vue"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Http/Controllers/CakeController.php",
       "to": "php-file:app/Models/Cake.php",
       "exact": true,
       "found": [
@@ -1418,6 +1649,21 @@
             "line": 5
           },
           "name": "App\\Models\\Cake"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Http/Controllers/CakeController.php",
+      "to": "template-folder:resources/views/cakes",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "app/Http/Controllers/CakeController.php",
+            "line": 20
+          },
+          "name": "cakes/form.blade.php"
         }
       ]
     },
@@ -1433,6 +1679,21 @@
             "line": 5
           },
           "name": "App\\Models\\Order"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Http/Controllers/OrderController.php",
+      "to": "template-folder:resources/views/orders",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "app/Http/Controllers/OrderController.php",
+            "line": 11
+          },
+          "name": "orders/index.blade.php"
         }
       ]
     },
@@ -1482,6 +1743,21 @@
       ]
     },
     {
+      "from": "php-file:app/Mail/OrderPaid.php",
+      "to": "template-folder:resources/views/mail",
+      "exact": true,
+      "found": [
+        {
+          "fact": "sends-mail",
+          "place": {
+            "path": "app/Mail/OrderPaid.php",
+            "line": 20
+          },
+          "name": "mail/paid.blade.php"
+        }
+      ]
+    },
+    {
       "from": "php-file:app/Models/Cake.php",
       "to": "database:postgresql",
       "exact": true,
@@ -1508,6 +1784,126 @@
             "line": 5
           },
           "name": "laravel/framework"
+        }
+      ]
+    },
+    {
+      "from": "route-file:routes",
+      "to": "js-folder:resources/js/Pages",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "routes/web.php",
+            "line": 13
+          },
+          "name": "Team.vue"
+        }
+      ]
+    },
+    {
+      "from": "route-file:routes",
+      "to": "php-file:app/Http/Controllers/Admin/OrderController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "routes/web.php",
+            "line": 24
+          },
+          "name": "GET /admin/orders"
+        }
+      ]
+    },
+    {
+      "from": "route-file:routes",
+      "to": "php-file:app/Http/Controllers/Admin/OvenController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "routes/kitchen.php",
+            "line": 6
+          },
+          "name": "POST /kitchen/oven/{oven}/open"
+        }
+      ]
+    },
+    {
+      "from": "route-file:routes",
+      "to": "php-file:app/Http/Controllers/CakeController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "routes/api.php",
+            "line": 6
+          },
+          "name": "GET /api/cakes"
+        }
+      ]
+    },
+    {
+      "from": "route-file:routes",
+      "to": "php-file:app/Http/Controllers/OrderController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "routes/web.php",
+            "line": 17
+          },
+          "name": "GET /orders"
+        }
+      ]
+    },
+    {
+      "from": "route-file:routes",
+      "to": "php-file:app/Http/Controllers/PayController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "routes/web.php",
+            "line": 20
+          },
+          "name": "GET /pay/{order}/{step?}"
+        }
+      ]
+    },
+    {
+      "from": "route-file:routes",
+      "to": "template-folder:resources/views",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "routes/web.php",
+            "line": 11
+          },
+          "name": "home.blade.php"
+        }
+      ]
+    },
+    {
+      "from": "route-file:routes",
+      "to": "template-folder:resources/views/pages",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "routes/web.php",
+            "line": 12
+          },
+          "name": "pages/about.blade.php"
         }
       ]
     }
@@ -1624,7 +2020,7 @@
     {
       "app": "php-app:.",
       "reason": "configuration",
-      "files": 6
+      "files": 1
     },
     {
       "app": "php-app:packages/loyalty",

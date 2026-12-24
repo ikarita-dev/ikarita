@@ -1,5 +1,5 @@
 {
-  "format": 8,
+  "format": 9,
   "parts": [
     {
       "name": "js-file:assets/app.js",
@@ -137,7 +137,8 @@
           "place": {
             "path": "config/routes.yaml",
             "line": 12
-          }
+          },
+          "page": "page/about.html.twig"
         },
         {
           "interface": "rest",
@@ -146,7 +147,8 @@
           "place": {
             "path": "config/routes.yaml",
             "line": 12
-          }
+          },
+          "page": "page/about.html.twig"
         }
       ],
       "pages": [
@@ -342,7 +344,8 @@
           "place": {
             "path": "src/Controller/BookController.php",
             "line": 26
-          }
+          },
+          "page": "book/show.html.twig"
         },
         {
           "interface": "rest",
@@ -401,7 +404,8 @@
           "place": {
             "path": "src/Controller/HomeController.php",
             "line": 12
-          }
+          },
+          "page": "home.html.twig"
         }
       ],
       "pages": [
@@ -476,7 +480,8 @@
           "place": {
             "path": "src/Desk/ReturnController.php",
             "line": 12
-          }
+          },
+          "page": "desk/returns.html.twig"
         }
       ],
       "pages": [

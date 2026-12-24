@@ -39,11 +39,17 @@ x-ikarita-format: "1"
 
 ## Uses
 
+- [folder `resources`](../../../resources.md) · exact · 2 relations of parts inside · [`app/Http/Controllers/CakeController.php:15`](../../../../../../../app/Http/Controllers/CakeController.php#L15)
 - [Eloquent models `app/Models`](../../+m+odels.md) · exact · 1 relation of a part inside · [`app/Http/Controllers/CakeController.php:5`](../../../../../../../app/Http/Controllers/CakeController.php#L5)
+
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
 - [folder `resources`](../../../resources.md) · approximate · 1 relation of a part inside · [`resources/js/cakes.js:3`](../../../../../../../resources/js/cakes.js#L3)
+- [routes `routes`](../../../routes.md) · exact · runs `GET /api/cakes` · [`routes/api.php:6`](../../../../../../../routes/api.php#L6)
+
+Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 
@@ -52,8 +58,11 @@ flowchart TB
   php_app___Aroot__resources["folder resources"]:::outside
   php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pc_Pake_Pc_Pontroller_T2ephp["PHP file CakeController.php"]:::this
   php_app___Aroot__app___Pm_Podels["Eloquent models Models"]:::outside
+  php_app___Aroot__routes["routes routes"]:::outside
   php_app___Aroot__resources -.-> php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pc_Pake_Pc_Pontroller_T2ephp
+  php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pc_Pake_Pc_Pontroller_T2ephp --> php_app___Aroot__resources
   php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pc_Pake_Pc_Pontroller_T2ephp --> php_app___Aroot__app___Pm_Podels
+  php_app___Aroot__routes --> php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pc_Pake_Pc_Pontroller_T2ephp
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

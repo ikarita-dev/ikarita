@@ -1,5 +1,5 @@
 {
-  "format": 8,
+  "format": 9,
   "parts": [
     {
       "name": "database:postgresql",
@@ -206,7 +206,8 @@
           "place": {
             "path": "api/src/Controller/TicketController.php",
             "line": 22
-          }
+          },
+          "page": "ticket/show.html.twig"
         }
       ],
       "pages": [

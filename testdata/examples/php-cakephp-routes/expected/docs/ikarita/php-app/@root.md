@@ -18,7 +18,7 @@ x-ikarita-format: "1"
 
 The `description` in `composer.json`: The beds and the harvests of a shared garden.
 
-Not on the map: 1 script, 2 configuration files.
+Not on the map: 1 script, 1 configuration file.
 
 ## Entry points and pages
 
@@ -64,25 +64,31 @@ None.
 
 ## Inside
 
-This part has 3 parts inside, 0 related parts outside and 1 relation.
+This part has 5 parts inside, 0 related parts outside and 3 relations.
 
 ```mermaid
 flowchart TB
   subgraph php_app___Aroot ["CakePHP app garden · website"]
+    php_app___Aroot__config["settings config"]
     php_app___Aroot__assets["browser code assets"]
     php_app___Aroot__plugins["CakePHP plugins plugins"]
     php_app___Aroot__src["folder src"]
+    php_app___Aroot__templates["templates templates"]
   end
+  php_app___Aroot__config --> php_app___Aroot__src
   php_app___Aroot__assets -.-> php_app___Aroot__src
+  php_app___Aroot__src --> php_app___Aroot__templates
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 
 ### Row 1
 
+- [settings `config`](@root/config.md) · No description yet. · uses 1, used by 0
 - [browser code `assets`](@root/assets.md) · No description yet. · uses 1, used by 0
 - [CakePHP plugins `plugins`](@root/plugins.md) · No description yet. · uses 0, used by 0
 
 ### Row 2
 
-- [folder `src`](@root/src.md) · No description yet. · uses 0, used by 1
+- [folder `src`](@root/src.md) · No description yet. · uses 1, used by 2
+- [templates `templates`](@root/templates.md) · No description yet. · uses 0, used by 1

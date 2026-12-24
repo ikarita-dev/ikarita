@@ -143,6 +143,11 @@ impl<'t> Walk<'_, 't> {
                 }
             }
             "const_element" => {
+                if let Some(name) = node.named_child(0)
+                    && !above.iter().any(|node| node.kind() == "declaration_list")
+                {
+                    self.file.defines.push(text(name, self.source).to_owned());
+                }
                 if let Some((name, path)) = constant(node, self.source, &self.constants) {
                     self.constants.insert(name, path);
                 }
@@ -172,6 +177,7 @@ impl<'t> Walk<'_, 't> {
         let Some(parent) = above.last() else {
             return;
         };
+        super::setting_names::constant(node, *parent, self.source, &mut self.file);
         let naming = match (parent.kind(), field) {
             ("base_clause", _) => {
                 let anonymous = above
@@ -251,6 +257,11 @@ impl<'t> Walk<'_, 't> {
 
     fn call(&mut self, node: Node<'_>, call: Node<'_>) {
         let written = text(node, self.source);
+        if written.eq_ignore_ascii_case("define")
+            && let Some(name) = super::setting_names::defined(call, self.source)
+        {
+            self.file.defines.push(name);
+        }
         if written.eq_ignore_ascii_case("define")
             && let Some((name, path)) = define(call, self.source, &self.constants)
         {

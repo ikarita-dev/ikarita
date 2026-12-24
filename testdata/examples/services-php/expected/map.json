@@ -1,6 +1,63 @@
 {
-  "format": 8,
+  "format": 9,
   "parts": [
+    {
+      "name": "config-folder:chosen/config",
+      "kind": "config-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "settings",
+      "label": "config",
+      "parent": "php-app:chosen",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "chosen/config/database.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "chosen/config/database.php",
+        "chosen/config/services.php"
+      ]
+    },
+    {
+      "name": "config-folder:fixed/config",
+      "kind": "config-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "settings",
+      "label": "config",
+      "parent": "php-app:fixed",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "fixed/config/database.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "fixed/config/database.php"
+      ]
+    },
     {
       "name": "database:mysql",
       "kind": "database",
@@ -148,9 +205,7 @@
       "span": null,
       "files": [
         "chosen/artisan",
-        "chosen/composer.json",
-        "chosen/config/database.php",
-        "chosen/config/services.php"
+        "chosen/composer.json"
       ]
     },
     {
@@ -232,8 +287,7 @@
       "span": null,
       "files": [
         "fixed/artisan",
-        "fixed/composer.json",
-        "fixed/config/database.php"
+        "fixed/composer.json"
       ]
     },
     {
@@ -609,6 +663,9 @@
       "form": "plain",
       "word": "Eloquent models",
       "label": "Models",
+      "stations": [
+        "data"
+      ],
       "parent": "php-folder:chosen/app",
       "outputs": [],
       "description": null,
@@ -693,6 +750,9 @@
       "form": "plain",
       "word": "Eloquent models",
       "label": "Models",
+      "stations": [
+        "data"
+      ],
       "parent": "php-folder:fixed/app",
       "outputs": [],
       "description": null,
@@ -905,6 +965,21 @@
     },
     {
       "from": "php-file:chosen/app/Pay.php",
+      "to": "config-folder:chosen/config",
+      "exact": false,
+      "found": [
+        {
+          "fact": "uses-setting",
+          "place": {
+            "path": "chosen/app/Pay.php",
+            "line": 12
+          },
+          "name": "chosen/config/services.php"
+        }
+      ]
+    },
+    {
+      "from": "php-file:chosen/app/Pay.php",
       "to": "service:stripe",
       "exact": true,
       "found": [
@@ -1105,19 +1180,22 @@
     {
       "text": "the difference between a read and a write",
       "place": null
-    }
-  ],
-  "leftOut": [
-    {
-      "app": "php-app:chosen",
-      "reason": "configuration",
-      "files": 2
     },
     {
-      "app": "php-app:fixed",
-      "reason": "configuration",
-      "files": 1
+      "text": "the way in of this app: no pattern of this tool knows its routes",
+      "place": {
+        "path": "chosen/composer.json",
+        "line": null
+      }
+    },
+    {
+      "text": "the way in of this app: no pattern of this tool knows its routes",
+      "place": {
+        "path": "fixed/composer.json",
+        "line": null
+      }
     }
   ],
+  "leftOut": [],
   "notRead": []
 }

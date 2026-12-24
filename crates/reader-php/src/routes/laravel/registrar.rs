@@ -116,7 +116,7 @@ impl Laravel<'_> {
                         inner.target(uses.and_then(|link| link.arg(0, "action")).or(action))
                     }
                 };
-                self.views(name, action);
+                self.views(name, action, &place);
                 path = joined(&scope.prefix, &path);
                 path = joined(&front, &path);
                 for later in after.iter().filter(|link| link.is("prefix")) {
@@ -148,17 +148,20 @@ impl Laravel<'_> {
     }
 
     /// The views that a route shows with no controller.
-    fn views(&mut self, name: &str, action: Option<&Value>) {
+    fn views(&mut self, name: &str, action: Option<&Value>, place: &Place) {
+        let mut add = |view| self.out.views.push((view, place.clone()));
         match (name, action) {
             ("view", Some(view)) => {
-                self.out
-                    .views
-                    .extend(view.text().map(|t| ViewName::Blade(t.to_owned())));
+                view.text()
+                    .map(|t| ViewName::Blade(t.to_owned()))
+                    .into_iter()
+                    .for_each(add);
             }
             ("inertia", Some(page)) => {
-                self.out
-                    .views
-                    .extend(page.text().map(|t| ViewName::Inertia(t.to_owned())));
+                page.text()
+                    .map(|t| ViewName::Inertia(t.to_owned()))
+                    .into_iter()
+                    .for_each(add);
             }
             (_, Some(Value::Closure(body))) => {
                 for value in body {
@@ -180,7 +183,7 @@ impl Laravel<'_> {
                         }
                         _ => continue,
                     };
-                    self.out.views.push(view);
+                    add(view);
                 }
             }
             _ => {}

@@ -18,7 +18,7 @@ x-ikarita-format: "1"
 
 No description yet.
 
-Not on the map: 1 script, 3 configuration files.
+Not on the map: 1 script, 1 configuration file.
 
 ## Entry points and pages
 
@@ -46,20 +46,24 @@ flowchart TB
 
 ## Inside
 
-This part has 3 parts inside, 1 related part outside and 4 relations.
+This part has 5 parts inside, 1 related part outside and 6 relations.
 
 ```mermaid
 flowchart TB
   data_store__database_mysql[("MySQL database MySQL")]:::outside
   subgraph php_app___Aroot ["CakePHP app . · website"]
+    php_app___Aroot__config["settings config"]
     php_app___Aroot__plugins["CakePHP plugins plugins"]
     php_app___Aroot__src["folder src"]
     php_app___Aroot__webroot["static folder webroot"]
+    php_app___Aroot__templates["templates templates"]
   end
+  php_app___Aroot__config --> php_app___Aroot__src
   php_app___Aroot__plugins --> data_store__database_mysql
   php_app___Aroot__plugins -.-> php_app___Aroot__src
   php_app___Aroot__src --> data_store__database_mysql
   php_app___Aroot__src -.-> php_app___Aroot__plugins
+  php_app___Aroot__src --> php_app___Aroot__templates
   classDef outside stroke-dasharray:4 3
 ```
 
@@ -67,9 +71,11 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [CakePHP plugins `plugins`](@root/plugins.md) · No description yet. · uses 2, used by 1
+- [settings `config`](@root/config.md) · Settings: files `1 .php`. · uses 1, used by 0
 - [static folder `webroot`](@root/webroot.md) · Static folder: files `1 .css`. · uses 0, used by 0
 
 ### Row 2
 
-- [folder `src`](@root/src.md) · No description yet. · uses 2, used by 1
+- [CakePHP plugins `plugins`](@root/plugins.md) · No description yet. · uses 2, used by 1
+- [folder `src`](@root/src.md) · No description yet. · uses 3, used by 2
+- [templates `templates`](@root/templates.md) · No description yet. · uses 0, used by 1

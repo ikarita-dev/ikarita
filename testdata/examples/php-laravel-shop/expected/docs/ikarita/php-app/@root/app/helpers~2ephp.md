@@ -28,7 +28,7 @@ None.
 
 - [folder `app/Services`](+s+ervices.md) · approximate · 1 relation of a part inside · [`app/Services/Billing/Receipt.php:16`](../../../../../app/Services/Billing/Receipt.php#L16)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 

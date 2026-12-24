@@ -1,5 +1,5 @@
 {
-  "format": 8,
+  "format": 9,
   "parts": [
     {
       "name": "js-app:chat",
@@ -395,6 +395,9 @@
       "form": "plain",
       "word": "static folder",
       "label": "public",
+      "stations": [
+        "browser"
+      ],
       "parent": "php-app:.",
       "outputs": [],
       "description": null,
@@ -496,6 +499,13 @@
     {
       "text": "the difference between a read and a write",
       "place": null
+    },
+    {
+      "text": "the way in of this app: no pattern of this tool knows its routes",
+      "place": {
+        "path": "composer.json",
+        "line": null
+      }
     }
   ],
   "leftOut": [

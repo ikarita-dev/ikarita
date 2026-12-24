@@ -30,6 +30,8 @@ None.
 - [CakePHP plugins `plugins`](../plugins.md) · approximate · 1 relation of a part inside · [`plugins/Fines/src/Controller/FinesController.php:14`](../../../../../plugins/Fines/src/Controller/FinesController.php#L14)
 - [CakePHP controllers `src/Controller`](+c+ontroller.md) · approximate · 2 relations of parts inside · [`src/Controller/BooksController.php:14`](../../../../../src/Controller/BooksController.php#L14)
 
+Indirect: 1 more part, through the parts above.
+
 ## Neighbours
 
 ```mermaid

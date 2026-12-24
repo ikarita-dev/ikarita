@@ -32,7 +32,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-4 of 7 parts have no description.
+5 of 8 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
@@ -40,6 +40,7 @@ The description of a part is its entry in `docs/ikarita/descriptions/`, else its
 - [folder `app/Http`](php-app/@root/app/+h+ttp.md) · [`app/Http/Controllers/RecipeController.php`](../../app/Http/Controllers/RecipeController.php)
 - [Laravel controllers `app/Http/Controllers`](php-app/@root/app/+h+ttp/+c+ontrollers.md) · [`app/Http/Controllers/RecipeController.php`](../../app/Http/Controllers/RecipeController.php)
 - [folder `app/Support`](php-app/@root/app/+s+upport.md) · [`app/Support/RecipeBook.php`](../../app/Support/RecipeBook.php)
+- [templates `resources/views`](php-app/@root/resources-views.md) · [`resources/views/recipes/index.blade.php`](../../resources/views/recipes/index.blade.php)
 
 ## The top of the repository
 

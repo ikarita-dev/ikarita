@@ -30,7 +30,7 @@ Indirect: 1 more part, through the parts above.
 
 - [Eloquent models `app/Models`](+m+odels.md) · exact · 1 relation of a part inside · [`app/Models/Order.php:5`](../../../../../app/Models/Order.php#L5)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Neighbours
 

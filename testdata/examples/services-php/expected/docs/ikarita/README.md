@@ -33,6 +33,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - the database engine that the environment chooses: the map shows the default of the configuration
   - [`chosen/.env.example:2`](../../chosen/.env.example#L2)
 - the difference between a read and a write
+- the way in of this app: no pattern of this tool knows its routes
+  - [`chosen/composer.json`](../../chosen/composer.json)
+  - [`fixed/composer.json`](../../fixed/composer.json)
 
 ## Descriptions
 

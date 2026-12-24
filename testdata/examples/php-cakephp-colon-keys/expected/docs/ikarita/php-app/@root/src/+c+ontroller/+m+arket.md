@@ -30,27 +30,38 @@ None.
 
 ## Used by
 
-None.
+- [settings `config`](../../config.md) · exact · 2 relations of parts inside · [`config/routes.php:16`](../../../../../../config/routes.php#L16)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__config["settings config"]:::outside
+  php_app___Aroot__src___Pc_Pontroller___Pm_Parket["folder Market"]:::this
+  php_app___Aroot__config --> php_app___Aroot__src___Pc_Pontroller___Pm_Parket
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```
 
 ## Inside
 
-This part has 2 parts inside, 0 related parts outside and 0 relations.
+This part has 2 parts inside, 1 related part outside and 2 relations.
 
 ```mermaid
 flowchart TB
+  php_app___Aroot__config["settings config"]:::outside
   subgraph php_app___Aroot__src___Pc_Pontroller___Pm_Parket ["folder Market"]
     php_app___Aroot__src___Pc_Pontroller___Pm_Parket___Pb_Paskets_Pc_Pontroller_T2ephp["PHP file BasketsController.php"]
     php_app___Aroot__src___Pc_Pontroller___Pm_Parket___Pf_Pruits_Pc_Pontroller_T2ephp["PHP file FruitsController.php"]
   end
+  php_app___Aroot__config --> php_app___Aroot__src___Pc_Pontroller___Pm_Parket___Pb_Paskets_Pc_Pontroller_T2ephp
+  php_app___Aroot__config --> php_app___Aroot__src___Pc_Pontroller___Pm_Parket___Pf_Pruits_Pc_Pontroller_T2ephp
+  classDef outside stroke-dasharray:4 3
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 
 ### Row 1
 
-- [PHP file `src/Controller/Market/BasketsController.php`](+m+arket/+b+askets+c+ontroller~2ephp.md) · No description yet. · uses 0, used by 0
-- [PHP file `src/Controller/Market/FruitsController.php`](+m+arket/+f+ruits+c+ontroller~2ephp.md) · No description yet. · uses 0, used by 0
+- [PHP file `src/Controller/Market/BasketsController.php`](+m+arket/+b+askets+c+ontroller~2ephp.md) · No description yet. · uses 0, used by 1
+- [PHP file `src/Controller/Market/FruitsController.php`](+m+arket/+f+ruits+c+ontroller~2ephp.md) · No description yet. · uses 0, used by 1

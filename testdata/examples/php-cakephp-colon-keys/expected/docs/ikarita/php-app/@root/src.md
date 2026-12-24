@@ -39,22 +39,31 @@ None.
 
 ## Used by
 
-None.
+- [settings `config`](config.md) · exact · 7 relations of parts inside · [`config/routes.php:14`](../../../../config/routes.php#L14)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__config["settings config"]
+  php_app___Aroot__src["folder src"]:::this
+  php_app___Aroot__config --> php_app___Aroot__src
+  classDef this stroke-width:3px
+```
 
 ## Inside
 
-This part has 2 parts inside, 0 related parts outside and 0 relations.
+This part has 2 parts inside, 1 related part outside and 1 relation.
 
 ```mermaid
 flowchart TB
+  php_app___Aroot__config["settings config"]:::outside
   subgraph php_app___Aroot__src ["folder src"]
     php_app___Aroot__src___Pa_Ppplication_T2ephp["PHP file Application.php"]
     php_app___Aroot__src___Pc_Pontroller["CakePHP controllers Controller"]
   end
+  php_app___Aroot__config --> php_app___Aroot__src___Pc_Pontroller
+  classDef outside stroke-dasharray:4 3
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
@@ -62,4 +71,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [PHP file `src/Application.php`](src/+a+pplication~2ephp.md) · No description yet. · uses 0, used by 0
-- [CakePHP controllers `src/Controller`](src/+c+ontroller.md) · No description yet. · uses 0, used by 0
+- [CakePHP controllers `src/Controller`](src/+c+ontroller.md) · No description yet. · uses 0, used by 1

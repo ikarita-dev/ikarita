@@ -53,6 +53,7 @@ No description yet.
 
 ## Uses
 
+- [folder `resources`](../resources.md) · exact · 3 relations of parts inside · [`app/Http/Controllers/CakeController.php:15`](../../../../../app/Http/Controllers/CakeController.php#L15)
 - [Laravel mails `app/Mail`](+m+ail.md) · exact · 1 relation of a part inside · [`app/Http/Controllers/PayController.php:5`](../../../../../app/Http/Controllers/PayController.php#L5)
 - [Eloquent models `app/Models`](+m+odels.md) · exact · 4 relations of parts inside · [`app/Http/Controllers/Admin/OrderController.php:6`](../../../../../app/Http/Controllers/Admin/OrderController.php#L6)
 
@@ -61,6 +62,9 @@ Indirect: 1 more part, through the parts above.
 ## Used by
 
 - [folder `resources`](../resources.md) · approximate · 3 relations of parts inside · [`resources/js/cakes.js:7`](../../../../../resources/js/cakes.js#L7)
+- [routes `routes`](../routes.md) · exact · 5 relations of parts inside · [`routes/web.php:24`](../../../../../routes/web.php#L24)
+
+Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 
@@ -70,28 +74,34 @@ flowchart TB
   php_app___Aroot__app___Ph_Pttp["folder Http"]:::this
   php_app___Aroot__app___Pm_Pail["Laravel mails Mail"]
   php_app___Aroot__app___Pm_Podels["Eloquent models Models"]
+  php_app___Aroot__routes["routes routes"]:::outside
   php_app___Aroot__resources -.-> php_app___Aroot__app___Ph_Pttp
+  php_app___Aroot__app___Ph_Pttp --> php_app___Aroot__resources
   php_app___Aroot__app___Ph_Pttp --> php_app___Aroot__app___Pm_Pail
   php_app___Aroot__app___Ph_Pttp --> php_app___Aroot__app___Pm_Podels
+  php_app___Aroot__routes --> php_app___Aroot__app___Ph_Pttp
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```
 
 ## Inside
 
-This part has 1 part inside, 3 related parts outside and 3 relations.
+This part has 1 part inside, 4 related parts outside and 5 relations.
 
 ```mermaid
 flowchart TB
   php_app___Aroot__resources["folder resources"]:::outside
   php_app___Aroot__app___Pm_Pail["Laravel mails Mail"]:::outside
   php_app___Aroot__app___Pm_Podels["Eloquent models Models"]:::outside
+  php_app___Aroot__routes["routes routes"]:::outside
   subgraph php_app___Aroot__app___Ph_Pttp ["folder Http"]
     php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers["Laravel controllers Controllers"]
   end
   php_app___Aroot__resources -.-> php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers
+  php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers --> php_app___Aroot__resources
   php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers --> php_app___Aroot__app___Pm_Pail
   php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers --> php_app___Aroot__app___Pm_Podels
+  php_app___Aroot__routes --> php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers
   classDef outside stroke-dasharray:4 3
 ```
 
@@ -99,4 +109,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [Laravel controllers `app/Http/Controllers`](+h+ttp/+c+ontrollers.md) · No description yet. · uses 2, used by 1
+- [Laravel controllers `app/Http/Controllers`](+h+ttp/+c+ontrollers.md) · No description yet. · uses 3, used by 2

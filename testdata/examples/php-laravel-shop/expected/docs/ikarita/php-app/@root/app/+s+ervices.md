@@ -34,6 +34,8 @@ Indirect: 2 more parts, through the parts above.
 - [folder `app/Http`](+h+ttp.md) · exact · 1 relation of a part inside · [`app/Http/Controllers/OrderController.php:7`](../../../../../app/Http/Controllers/OrderController.php#L7)
 - [service providers `app/Providers`](+p+roviders.md) · exact · 1 relation of a part inside · [`app/Providers/AppServiceProvider.php:6`](../../../../../app/Providers/AppServiceProvider.php#L6)
 
+Indirect: 1 more part, through the parts above.
+
 ## Neighbours
 
 ```mermaid

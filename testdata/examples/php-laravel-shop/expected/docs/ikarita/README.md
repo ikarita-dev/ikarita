@@ -32,7 +32,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-21 of 31 parts have no description.
+22 of 32 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
@@ -57,6 +57,7 @@ The description of a part is its entry in `docs/ikarita/descriptions/`, else its
 - [service providers `app/Providers`](php-app/@root/app/+p+roviders.md) · [`app/Providers/AppServiceProvider.php`](../../app/Providers/AppServiceProvider.php)
 - [folder `app/Services`](php-app/@root/app/+s+ervices.md) · [`app/Services/Billing/Receipt.php`](../../app/Services/Billing/Receipt.php)
 - [folder `app/Services/Billing`](php-app/@root/app/+s+ervices/+b+illing.md) · [`app/Services/Billing/Receipt.php`](../../app/Services/Billing/Receipt.php)
+- [templates `resources/views`](php-app/@root/resources/views.md) · [`resources/views/orders/show.blade.php`](../../resources/views/orders/show.blade.php)
 
 ## The top of the repository
 

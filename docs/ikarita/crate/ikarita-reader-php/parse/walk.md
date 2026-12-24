@@ -36,6 +36,7 @@ None.
 - [module `ikarita-reader-php::parse::names`](names.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-php/src/parse/walk.rs:12`](../../../../../crates/reader-php/src/parse/walk.rs#L12)
 - [module `ikarita-reader-php::parse::path`](path.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parse/walk.rs:13`](../../../../../crates/reader-php/src/parse/walk.rs#L13)
 - [module `ikarita-reader-php::parse::reads`](reads.md) · approximate · `use` line · [`crates/reader-php/src/parse/walk.rs:14`](../../../../../crates/reader-php/src/parse/walk.rs#L14)
+- [module `ikarita-reader-php::parse::setting_names`](setting_names.md) · approximate · path in the code · [`crates/reader-php/src/parse/walk.rs:180`](../../../../../crates/reader-php/src/parse/walk.rs#L180)
 - [module `ikarita-reader-php::parse::settings`](settings.md) · approximate · `use` line · [`crates/reader-php/src/parse/walk.rs:15`](../../../../../crates/reader-php/src/parse/walk.rs#L15)
 
 Indirect: 3 more parts, through the parts above.

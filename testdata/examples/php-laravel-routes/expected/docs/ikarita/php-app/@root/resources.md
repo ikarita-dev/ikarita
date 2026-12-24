@@ -28,7 +28,8 @@ Indirect: 1 more part, through the parts above.
 
 ## Used by
 
-None.
+- [folder `app`](app.md) · exact · 4 relations of parts inside · [`app/Http/Controllers/CakeController.php:15`](../../../../app/Http/Controllers/CakeController.php#L15)
+- [routes `routes`](routes.md) · exact · 3 relations of parts inside · [`routes/web.php:13`](../../../../routes/web.php#L13)
 
 ## Neighbours
 
@@ -36,21 +37,30 @@ None.
 flowchart TB
   php_app___Aroot__resources["folder resources"]:::this
   php_app___Aroot__app["folder app"]
+  php_app___Aroot__routes["routes routes"]
   php_app___Aroot__resources -.-> php_app___Aroot__app
+  php_app___Aroot__app --> php_app___Aroot__resources
+  php_app___Aroot__routes --> php_app___Aroot__resources
   classDef this stroke-width:3px
 ```
 
 ## Inside
 
-This part has 1 part inside, 1 related part outside and 1 relation.
+This part has 2 parts inside, 2 related parts outside and 5 relations.
 
 ```mermaid
 flowchart TB
   php_app___Aroot__app["folder app"]:::outside
+  php_app___Aroot__routes["routes routes"]:::outside
   subgraph php_app___Aroot__resources ["folder resources"]
     php_app___Aroot__resources__js["browser code js"]
+    php_app___Aroot__resources__views["templates views"]
   end
   php_app___Aroot__resources__js -.-> php_app___Aroot__app
+  php_app___Aroot__app --> php_app___Aroot__resources__js
+  php_app___Aroot__app --> php_app___Aroot__resources__views
+  php_app___Aroot__routes --> php_app___Aroot__resources__js
+  php_app___Aroot__routes --> php_app___Aroot__resources__views
   classDef outside stroke-dasharray:4 3
 ```
 
@@ -58,4 +68,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [browser code `resources/js`](resources/js.md) · No description yet. · uses 1, used by 0
+- [browser code `resources/js`](resources/js.md) · No description yet. · uses 1, used by 2
+- [templates `resources/views`](resources/views.md) · Templates: files `1 .php`. · uses 0, used by 2

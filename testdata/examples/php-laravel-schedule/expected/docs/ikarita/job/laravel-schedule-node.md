@@ -28,7 +28,7 @@ x-ikarita-format: "1"
 
 ## Uses
 
-- [Laravel app `weather`](../php-app/@root.md) · exact · runs `node bin/chart.js` · [`routes/console.php:18`](../../../routes/console.php#L18)
+- [Laravel app `weather`](../php-app/@root.md) · exact · 1 relation of a part inside · [`routes/console.php:18`](../../../routes/console.php#L18)
 
 ## Used by
 

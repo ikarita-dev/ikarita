@@ -1,5 +1,5 @@
 {
-  "format": 8,
+  "format": 9,
   "parts": [
     {
       "name": "content-folder:content",
@@ -108,10 +108,7 @@
       "span": null,
       "files": [
         "artisan",
-        "composer.json",
-        "resources/views/recipes/index.blade.php",
-        "resources/views/recipes/show.blade.php",
-        "routes/web.php"
+        "composer.json"
       ]
     },
     {
@@ -146,7 +143,8 @@
           "place": {
             "path": "app/Http/Controllers/RecipeController.php",
             "line": 16
-          }
+          },
+          "page": "recipes/index.blade.php"
         },
         {
           "interface": "rest",
@@ -155,7 +153,8 @@
           "place": {
             "path": "app/Http/Controllers/RecipeController.php",
             "line": 21
-          }
+          },
+          "page": "recipes/show.blade.php"
         }
       ],
       "pages": [
@@ -269,6 +268,9 @@
       "form": "plain",
       "word": "Laravel controllers",
       "label": "Controllers",
+      "stations": [
+        "answer"
+      ],
       "parent": "php-folder:app/Http",
       "outputs": [],
       "description": null,
@@ -303,6 +305,90 @@
       },
       "span": null,
       "files": []
+    },
+    {
+      "name": "route-file:routes",
+      "kind": "route-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "routes",
+      "label": "routes",
+      "stations": [
+        "way-in"
+      ],
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "urls",
+          "value": "2"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "routes/web.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "routes/web.php"
+      ]
+    },
+    {
+      "name": "template-folder:resources/views",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "resources/views",
+      "stations": [
+        "page"
+      ],
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "resources/views/recipes/index.blade.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "template-folder:resources/views/recipes",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "recipes",
+      "parent": "template-folder:resources/views",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "resources/views/recipes/index.blade.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "resources/views/recipes/index.blade.php",
+        "resources/views/recipes/show.blade.php"
+      ]
     }
   ],
   "relations": [
@@ -318,6 +404,21 @@
             "line": 5
           },
           "name": "App\\Support\\RecipeBook"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Http/Controllers/RecipeController.php",
+      "to": "template-folder:resources/views/recipes",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "app/Http/Controllers/RecipeController.php",
+            "line": 18
+          },
+          "name": "recipes/index.blade.php"
         }
       ]
     },
@@ -348,6 +449,21 @@
             "line": 24
           },
           "name": "resources/data"
+        }
+      ]
+    },
+    {
+      "from": "route-file:routes",
+      "to": "php-file:app/Http/Controllers/RecipeController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "routes/web.php",
+            "line": 6
+          },
+          "name": "GET /recipes"
         }
       ]
     }
@@ -421,12 +537,6 @@
       "place": null
     }
   ],
-  "leftOut": [
-    {
-      "app": "php-app:.",
-      "reason": "configuration",
-      "files": 1
-    }
-  ],
+  "leftOut": [],
   "notRead": []
 }

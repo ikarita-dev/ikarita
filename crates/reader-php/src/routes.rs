@@ -37,8 +37,9 @@ pub(crate) struct Route {
 pub(crate) struct Drawn {
     pub routes: Vec<Route>,
     pub entries: Vec<NotLookedFor>,
-    /// The names of the views that the route files show themselves.
-    pub views: Vec<ViewName>,
+    /// The names of the views that the route files show themselves, with
+    /// the place of the route.
+    pub views: Vec<(ViewName, Place)>,
     /// The commands with their code in a route file.
     pub commands: Vec<(String, Place)>,
     pub tasks: Vec<Task>,

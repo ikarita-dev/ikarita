@@ -34,7 +34,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-15 of 21 parts have no description.
+17 of 23 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
@@ -53,6 +53,8 @@ The description of a part is its entry in `docs/ikarita/descriptions/`, else its
 - [folder `src/Model`](php-app/@root/src/+m+odel.md) · [`src/Model/Entity/Book.php`](../../src/Model/Entity/Book.php)
 - [CakePHP entities `src/Model/Entity`](php-app/@root/src/+m+odel/+e+ntity.md) · [`src/Model/Entity/Book.php`](../../src/Model/Entity/Book.php)
 - [CakePHP tables `src/Model/Table`](php-app/@root/src/+m+odel/+t+able.md) · [`src/Model/Table/AuthorsTable.php`](../../src/Model/Table/AuthorsTable.php)
+- [templates `plugins/Fines/templates`](php-app/@root/plugins/+f+ines/templates.md) · [`plugins/Fines/templates/Fines/index.php`](../../plugins/Fines/templates/Fines/index.php)
+- [templates `templates`](php-app/@root/templates.md) · [`templates/Books/index.php`](../../templates/Books/index.php)
 
 ## The top of the repository
 

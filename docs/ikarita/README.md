@@ -90,11 +90,17 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-1 of 657 parts has no description.
+7 of 664 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [module `ikarita-model::values::station`](crate/ikarita-model/values/station.md) · [`crates/model/src/values/station.rs`](../../crates/model/src/values/station.rs)
+- [module `ikarita-reader-php::parse::setting_names`](crate/ikarita-reader-php/parse/setting_names.md) · [`crates/reader-php/src/parse/setting_names.rs`](../../crates/reader-php/src/parse/setting_names.rs)
+- [module `ikarita-reader-php::request::folders`](crate/ikarita-reader-php/request/folders.md) · [`crates/reader-php/src/request/folders.rs`](../../crates/reader-php/src/request/folders.rs)
+- [module `ikarita-reader-php::request::lines`](crate/ikarita-reader-php/request/lines.md) · [`crates/reader-php/src/request/lines.rs`](../../crates/reader-php/src/request/lines.rs)
+- [module `ikarita-reader-php::request::settings`](crate/ikarita-reader-php/request/settings.md) · [`crates/reader-php/src/request/settings.rs`](../../crates/reader-php/src/request/settings.rs)
+- [module `ikarita-reader-php::request::stations`](crate/ikarita-reader-php/request/stations.md) · [`crates/reader-php/src/request/stations.rs`](../../crates/reader-php/src/request/stations.rs)
+- [module `ikarita-reader-php::request::templates`](crate/ikarita-reader-php/request/templates.md) · [`crates/reader-php/src/request/templates.rs`](../../crates/reader-php/src/request/templates.rs)
 
 ## The top of the repository
 

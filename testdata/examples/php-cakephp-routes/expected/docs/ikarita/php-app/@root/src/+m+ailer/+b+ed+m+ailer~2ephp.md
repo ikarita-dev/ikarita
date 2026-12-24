@@ -23,7 +23,7 @@ No description yet.
 
 ## Uses
 
-None.
+- [templates `templates`](../../templates.md) · exact · 2 relations of parts inside · [`src/Mailer/BedMailer.php:12`](../../../../../../src/Mailer/BedMailer.php#L12)
 
 ## Used by
 
@@ -31,4 +31,11 @@ None.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__src___Pm_Pailer___Pb_Ped_Pm_Pailer_T2ephp["PHP file BedMailer.php"]:::this
+  php_app___Aroot__templates["templates templates"]:::outside
+  php_app___Aroot__src___Pm_Pailer___Pb_Ped_Pm_Pailer_T2ephp --> php_app___Aroot__templates
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

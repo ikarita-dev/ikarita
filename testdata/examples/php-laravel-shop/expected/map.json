@@ -1,6 +1,35 @@
 {
-  "format": 8,
+  "format": 9,
   "parts": [
+    {
+      "name": "config-folder:config",
+      "kind": "config-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "settings",
+      "label": "config",
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/database.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config/database.php",
+        "config/services.php"
+      ]
+    },
     {
       "name": "database:mysql",
       "kind": "database",
@@ -96,9 +125,7 @@
         "line": null
       },
       "span": null,
-      "files": [
-        "resources/views/orders/show.blade.php"
-      ]
+      "files": []
     },
     {
       "name": "js-folder:resources/js",
@@ -161,10 +188,7 @@
         "artisan",
         "bootstrap/app.php",
         "composer.json",
-        "config/database.php",
-        "config/services.php",
         "package.json",
-        "routes/web.php",
         "vite.config.js"
       ]
     },
@@ -298,7 +322,8 @@
           "place": {
             "path": "app/Http/Controllers/OrderController.php",
             "line": 14
-          }
+          },
+          "page": "orders/show.blade.php"
         },
         {
           "interface": "rest",
@@ -722,6 +747,9 @@
       "form": "plain",
       "word": "Laravel controllers",
       "label": "Controllers",
+      "stations": [
+        "answer"
+      ],
       "parent": "php-folder:app/Http",
       "outputs": [],
       "description": null,
@@ -785,6 +813,9 @@
       "form": "plain",
       "word": "Eloquent models",
       "label": "Models",
+      "stations": [
+        "data"
+      ],
       "parent": "php-folder:app",
       "outputs": [],
       "description": null,
@@ -884,6 +915,37 @@
       "files": []
     },
     {
+      "name": "route-file:routes",
+      "kind": "route-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "routes",
+      "label": "routes",
+      "stations": [
+        "way-in"
+      ],
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "urls",
+          "value": "2"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "routes/web.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "routes/web.php"
+      ]
+    },
+    {
       "name": "service:s3",
       "kind": "service",
       "role": "outside",
@@ -946,6 +1008,9 @@
       "form": "plain",
       "word": "static folder",
       "label": "public",
+      "stations": [
+        "browser"
+      ],
       "parent": "php-app:.",
       "outputs": [],
       "description": null,
@@ -969,6 +1034,58 @@
       "span": null,
       "files": [
         "public/favicon.ico"
+      ]
+    },
+    {
+      "name": "template-folder:resources/views",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "views",
+      "stations": [
+        "page"
+      ],
+      "parent": "js-folder:resources",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "resources/views/orders/show.blade.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "template-folder:resources/views/orders",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "orders",
+      "parent": "template-folder:resources/views",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "resources/views/orders/show.blade.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "resources/views/orders/show.blade.php"
       ]
     }
   ],
@@ -1075,6 +1192,21 @@
             "line": 7
           },
           "name": "App\\Services\\Billing\\RefundOrder"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Http/Controllers/OrderController.php",
+      "to": "template-folder:resources/views/orders",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "app/Http/Controllers/OrderController.php",
+            "line": 16
+          },
+          "name": "orders/show.blade.php"
         }
       ]
     },
@@ -1347,6 +1479,21 @@
           "name": "stripe/stripe-php"
         }
       ]
+    },
+    {
+      "from": "route-file:routes",
+      "to": "php-file:app/Http/Controllers/OrderController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "routes/web.php",
+            "line": 6
+          },
+          "name": "GET /orders/{order}"
+        }
+      ]
     }
   ],
   "notLookedFor": [
@@ -1432,7 +1579,7 @@
     {
       "app": "php-app:.",
       "reason": "configuration",
-      "files": 6
+      "files": 3
     }
   ],
   "notRead": []
