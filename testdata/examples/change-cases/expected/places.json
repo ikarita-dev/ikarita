@@ -92,13 +92,13 @@
     },
     {
       "open": "crate:app",
-      "width": 747,
+      "width": 751,
       "height": 480,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 687,
+        "width": 691,
         "height": 192,
         "heightNow": 192
       },
@@ -185,30 +185,31 @@
         }
       ],
       "quiet": {
-        "width": 141,
+        "width": 145,
         "boxes": [
           [
             "crates/app/src",
             552,
-            182
+            182,
+            "3 parts inside"
           ],
           [
             "crates/app/templates",
             552,
-            234
+            232
           ]
         ]
       }
     },
     {
       "open": "crate:data",
-      "width": 726,
+      "width": 745,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 666,
+        "width": 685,
         "height": 192,
         "heightNow": 192
       },
@@ -272,25 +273,26 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/data/src",
             552,
-            182
+            182,
+            "3 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:notes",
-      "width": 533,
+      "width": 545,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 46.4,
         "y": 134,
-        "width": 456.4,
+        "width": 468.4,
         "height": 192,
         "heightNow": 192
       },
@@ -343,12 +345,13 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 120,
+        "width": 132,
         "boxes": [
           [
             "crates/notes/src",
             358.8,
-            182
+            182,
+            "1 part inside"
           ]
         ]
       }
@@ -792,13 +795,13 @@
     },
     {
       "open": "crate:app",
-      "width": 747,
+      "width": 751,
       "height": 480,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 687,
+        "width": 691,
         "height": 192,
         "heightNow": 192
       },
@@ -885,30 +888,31 @@
         }
       ],
       "quiet": {
-        "width": 141,
+        "width": 145,
         "boxes": [
           [
             "crates/app/src",
             552,
-            182
+            182,
+            "3 parts inside"
           ],
           [
             "crates/app/templates",
             552,
-            234
+            232
           ]
         ]
       }
     },
     {
       "open": "crate:data",
-      "width": 726,
+      "width": 745,
       "height": 480,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 666,
+        "width": 685,
         "height": 192,
         "heightNow": 192
       },
@@ -995,25 +999,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/data/src",
             552,
-            182
+            182,
+            "3 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:notes",
-      "width": 533,
+      "width": 545,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 46.4,
         "y": 134,
-        "width": 456.4,
+        "width": 468.4,
         "height": 192,
         "heightNow": 192
       },
@@ -1066,12 +1071,13 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 120,
+        "width": 132,
         "boxes": [
           [
             "crates/notes/src",
             358.8,
-            182
+            182,
+            "1 part inside"
           ]
         ]
       }
@@ -1362,13 +1368,13 @@
     },
     {
       "open": "go-module:tools",
-      "width": 546,
+      "width": 558,
       "height": 356,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 485.2,
+        "width": 497.2,
         "height": 220,
         "heightNow": 82
       },
@@ -1413,24 +1419,25 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 120,
+        "width": 132,
         "boxes": [
           [
             "tools/a/b",
             371.2,
-            182
+            182,
+            "1 part inside"
           ]
         ]
       },
       "now": {
         "open": "go-module:tools",
-        "width": 546,
+        "width": 558,
         "height": 278,
         "rowCount": 2,
         "frame": {
           "x": 30,
           "y": 134,
-          "width": 485.2,
+          "width": 497.2,
           "height": 114,
           "heightNow": 114
         },
@@ -1463,12 +1470,13 @@
         "boxes": [],
         "lines": [],
         "quiet": {
-          "width": 120,
+          "width": 132,
           "boxes": [
             [
               "tools/a/b",
               371.2,
-              182
+              182,
+              "1 part inside"
             ]
           ]
         }

@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 546,
+      "width": 565,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 485.2,
+        "width": 504.2,
         "height": 342,
         "heightNow": 342
       },
@@ -68,12 +68,13 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "src",
             371.2,
-            182
+            182,
+            "2 parts inside"
           ]
         ]
       }
@@ -178,13 +179,13 @@
     },
     {
       "open": "js-app:.",
-      "width": 582,
+      "width": 601,
       "height": 480,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 521.2,
+        "width": 540.2,
         "height": 192,
         "heightNow": 192
       },
@@ -252,12 +253,13 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "packages",
             407.2,
-            182
+            182,
+            "8 parts inside"
           ]
         ]
       }

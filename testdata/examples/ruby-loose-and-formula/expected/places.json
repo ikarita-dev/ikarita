@@ -48,14 +48,14 @@
     {
       "open": "go-module:.",
       "width": 661,
-      "height": 382,
+      "height": 378,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 600.4,
-        "height": 218,
-        "heightNow": 218
+        "height": 214,
+        "heightNow": 214
       },
       "head": {
         "x": 44,
@@ -108,12 +108,12 @@
           [
             "scripts",
             450.4,
-            234
+            232
           ],
           [
             "tools",
             450.4,
-            286
+            282
           ]
         ]
       }

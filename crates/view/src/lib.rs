@@ -81,6 +81,7 @@ const SCRIPT: &[(&str, &str)] = listed!(
     "js/treerows.js",
     "js/tree.js",
     "js/cardlists.js",
+    "js/routes.js",
     "js/usedfor.js",
     "js/limits.js",
     "js/card.js",

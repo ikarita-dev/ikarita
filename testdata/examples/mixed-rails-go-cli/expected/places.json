@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 734,
+      "width": 745,
       "height": 628,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 674,
+        "width": 685,
         "height": 492,
         "heightNow": 492
       },
@@ -145,22 +145,24 @@
         }
       ],
       "quiet": {
-        "width": 128,
+        "width": 139,
         "boxes": [
           [
             "app/models",
             552,
-            182
+            182,
+            "4 parts inside"
           ],
           [
             "config",
             552,
-            234
+            232
           ],
           [
             "lib",
             552,
-            286
+            282,
+            "1 part inside"
           ]
         ]
       }
@@ -220,13 +222,13 @@
     },
     {
       "open": "ruby-app:.",
-      "width": 517,
+      "width": 529,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 456.4,
+        "width": 468.4,
         "height": 342,
         "heightNow": 342
       },
@@ -294,17 +296,18 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 132,
         "boxes": [
           [
             "cli",
             342.4,
-            182
+            182,
+            "1 part inside"
           ],
           [
             "config",
             342.4,
-            234
+            232
           ]
         ]
       }

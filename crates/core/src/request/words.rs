@@ -24,6 +24,12 @@ impl Taken<'_> {
                 .windows(2)
                 .any(|pair| rect.is_crossed(pair[0], pair[1]))
         };
+        // Not close to a border either.
+        let wide = Rect {
+            x: rect.x - SPACE,
+            width: rect.width + 2 * SPACE,
+            ..*rect
+        };
         let on_border = |frame: &Rect| {
             let (x0, x1) = (frame.x, frame.right());
             let (y0, y1) = (frame.y, frame.bottom());
@@ -34,7 +40,7 @@ impl Taken<'_> {
                 ((x1, y0), (x1, y1)),
             ]
             .iter()
-            .any(|(a, b)| rect.is_crossed(*a, *b))
+            .any(|(a, b)| wide.is_crossed(*a, *b))
         };
         !self.rects.iter().any(|other| rect.meets(other))
             && !self.routes.iter().any(crossed)

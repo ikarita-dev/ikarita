@@ -66,7 +66,8 @@
           [
             "internal/soil",
             552,
-            234
+            232,
+            "1 file"
           ]
         ]
       }
@@ -157,7 +158,8 @@
           [
             "tools/planner",
             464.8,
-            234
+            232,
+            "2 parts inside"
           ]
         ]
       }
@@ -243,7 +245,8 @@
           [
             "tools/planner/templates",
             428.8,
-            182
+            182,
+            "1 file"
           ]
         ]
       }

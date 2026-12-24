@@ -312,13 +312,13 @@
     },
     {
       "open": "php-app:.",
-      "width": 595,
+      "width": 599,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 535,
+        "width": 539,
         "height": 342,
         "heightNow": 342
       },
@@ -408,7 +408,7 @@
         }
       ],
       "quiet": {
-        "width": 141,
+        "width": 145,
         "boxes": [
           [
             "bin",
@@ -418,17 +418,17 @@
           [
             "config",
             400,
-            234
+            232
           ],
           [
             "public",
             400,
-            286
+            282
           ],
           [
             "templates",
             400,
-            338
+            332
           ]
         ]
       }

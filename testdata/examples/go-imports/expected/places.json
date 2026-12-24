@@ -84,27 +84,32 @@
           [
             "audit",
             552,
-            182
+            182,
+            "1 file"
           ],
           [
             "ledger",
             552,
-            234
+            232,
+            "1 file"
           ],
           [
             "orders",
             552,
-            286
+            282,
+            "3 files"
           ],
           [
             "queue",
             552,
-            338
+            332,
+            "1 file"
           ],
           [
             "units",
             552,
-            390
+            382,
+            "1 file"
           ]
         ]
       }
@@ -175,13 +180,13 @@
     },
     {
       "open": "go-module:.",
-      "width": 1210,
+      "width": 1221,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 1150,
+        "width": 1161,
         "height": 342,
         "heightNow": 342
       },
@@ -348,17 +353,19 @@
         }
       ],
       "quiet": {
-        "width": 128,
+        "width": 139,
         "boxes": [
           [
             "dup",
             1028,
-            182
+            182,
+            "4 parts inside"
           ],
           [
             "tools/feed",
             1028,
-            234
+            232,
+            "1 part inside"
           ]
         ]
       }

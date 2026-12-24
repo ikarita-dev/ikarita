@@ -64,7 +64,7 @@ pub use pages::{MapFile, PAGE_FORMAT, map_files, map_folder, page_paths, part_su
 pub use places::checks as places_checks;
 pub use places::{
     Arrow, BoxPlace, Decimal, Direction, FramePlace, HeadPlace, LevelPlaces, LinePlace, OpenPlace,
-    PathPlace, QuietPlaces, RequestPlace, RowPlace, WordPlace, places,
+    PathPlace, QuietPlace, QuietPlaces, RequestPlace, RowPlace, WordPlace, places,
 };
 pub use request::{Item, LineLook, Look, Request, Row as FrameRow};
 pub use run::{ReaderFacts, run_readers};

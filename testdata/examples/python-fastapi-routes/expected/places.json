@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 726,
+      "width": 751,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 666,
+        "width": 691,
         "height": 192,
         "heightNow": 192
       },
@@ -56,17 +56,19 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 120,
+        "width": 145,
         "boxes": [
           [
             "booking",
             552,
-            182
+            182,
+            "13 parts inside"
           ],
           [
             "report",
             552,
-            234
+            232,
+            "3 parts inside"
           ]
         ]
       }
@@ -126,13 +128,13 @@
     },
     {
       "open": "python-app:.",
-      "width": 726,
+      "width": 738,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 666,
+        "width": 678,
         "height": 192,
         "heightNow": 192
       },
@@ -188,12 +190,13 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 120,
+        "width": 132,
         "boxes": [
           [
             "static",
             552,
-            182
+            182,
+            "1 part inside"
           ]
         ]
       }

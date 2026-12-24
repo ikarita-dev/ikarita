@@ -1,7 +1,7 @@
 //! The top folders of a picture (33a, D759): each folder at the top of the
 //! App, or of the repository, has a box; one with no part gets a quiet box.
 
-use ikarita_model::{Map, Part, Role};
+use ikarita_model::{Map, Part, Role, StableName};
 
 use crate::levels::{FOLDER_PREFIX, LevelPicture, home_open};
 use crate::tree::{PartTree, TopFolder, TreeFacts};
@@ -16,10 +16,11 @@ impl LevelPicture {
             let at = map.parts.binary_search_by(|part| part.name.cmp(name));
             at.ok().map(|at| &map.parts[at])
         };
+        let is_root = |app: &StableName| facts.folders.get(app).is_none_or(|folder| folder == ".");
         let folder = match &self.open {
-            // Above the only App there is nothing to find: the page opens
-            // the App (33a).
-            None if home_open(map).is_some() => return self,
+            // The page opens the only App: when it is the root folder, its
+            // picture has the same folders (D774).
+            None if home_open(map).is_some_and(|app| is_root(&app)) => return self,
             None => ".",
             Some(open) => {
                 let is_app = find(open).is_some_and(|part| part.role == Role::App);
@@ -48,6 +49,7 @@ impl LevelPicture {
                     |row: &&TopFolder| path.is_some_and(|path| rows_of(row).any(|r| r == path));
                 if let (false, Some(folder)) = (item.is_big(), top.folders.iter().find(row)) {
                     item.name.clone_from(&folder.name);
+                    item.text = Some(folder.text.clone());
                 }
             }
         }

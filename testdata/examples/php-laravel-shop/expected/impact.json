@@ -198,24 +198,12 @@
         "part": "database:mysql",
         "boxes": [
           {
-            "part": "php-folder:app/Events",
-            "mark": "used-by-indirect"
-          },
-          {
             "part": "php-folder:app/Http/Controllers",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "php-folder:app/Listeners",
             "mark": "used-by-indirect"
           },
           {
             "part": "php-folder:app/Models",
             "mark": "used-by-direct"
-          },
-          {
-            "part": "php-folder:app/Observers",
-            "mark": "used-by-indirect"
           },
           {
             "part": "route-file:routes",
@@ -224,39 +212,14 @@
         ],
         "lines": [
           {
-            "from": "php-folder:app/Events",
-            "to": "php-folder:app/Models",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "php-folder:app/Http/Controllers",
-            "to": "php-folder:app/Events",
-            "mark": "used-by-indirect"
-          },
-          {
             "from": "php-folder:app/Http/Controllers",
             "to": "php-folder:app/Models",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "php-folder:app/Listeners",
-            "to": "php-folder:app/Events",
             "mark": "used-by-indirect"
           },
           {
             "from": "php-folder:app/Models",
             "to": "database:mysql",
             "mark": "used-by-direct"
-          },
-          {
-            "from": "php-folder:app/Models",
-            "to": "php-folder:app/Observers",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "php-folder:app/Observers",
-            "to": "php-folder:app/Models",
-            "mark": "used-by-indirect"
           },
           {
             "from": "route-file:routes",
@@ -267,28 +230,8 @@
       },
       {
         "part": "js-folder:resources",
-        "boxes": [
-          {
-            "part": "php-folder:app/Http/Controllers",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "route-file:routes",
-            "mark": "used-by-indirect"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-folder:app/Http/Controllers",
-            "to": "js-folder:resources",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "route-file:routes",
-            "to": "php-folder:app/Http/Controllers",
-            "mark": "used-by-indirect"
-          }
-        ]
+        "boxes": [],
+        "lines": []
       },
       {
         "part": "js-folder:resources/js",
@@ -303,19 +246,15 @@
             "mark": "uses-indirect"
           },
           {
-            "part": "php-folder:app/Events",
-            "mark": "uses-indirect"
-          },
-          {
             "part": "php-folder:app/Http/Controllers",
-            "mark": "used-by-direct"
+            "mark": "uses-direct"
           },
           {
             "part": "php-folder:app/Models",
             "mark": "uses-indirect"
           },
           {
-            "part": "php-folder:app/Observers",
+            "part": "template-folder:resources/views",
             "mark": "uses-indirect"
           },
           {
@@ -325,23 +264,13 @@
         ],
         "lines": [
           {
-            "from": "php-folder:app/Events",
+            "from": "php-folder:app/Http/Controllers",
             "to": "php-folder:app/Models",
             "mark": "uses-indirect"
           },
           {
             "from": "php-folder:app/Http/Controllers",
-            "to": "js-folder:resources",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "php-folder:app/Http/Controllers",
-            "to": "php-folder:app/Events",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:app/Http/Controllers",
-            "to": "php-folder:app/Models",
+            "to": "template-folder:resources/views",
             "mark": "uses-indirect"
           },
           {
@@ -352,16 +281,6 @@
           {
             "from": "php-folder:app/Models",
             "to": "database:mysql",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:app/Models",
-            "to": "php-folder:app/Observers",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:app/Observers",
-            "to": "php-folder:app/Models",
             "mark": "uses-indirect"
           },
           {
@@ -382,72 +301,6 @@
         "lines": []
       },
       {
-        "part": "php-folder:app/Events",
-        "boxes": [
-          {
-            "part": "database:mysql",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "php-folder:app/Http/Controllers",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "php-folder:app/Listeners",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "php-folder:app/Models",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "php-folder:app/Observers",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "route-file:routes",
-            "mark": "used-by-indirect"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-folder:app/Events",
-            "to": "php-folder:app/Models",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:app/Http/Controllers",
-            "to": "php-folder:app/Events",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "php-folder:app/Listeners",
-            "to": "php-folder:app/Events",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "php-folder:app/Models",
-            "to": "database:mysql",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:app/Models",
-            "to": "php-folder:app/Observers",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:app/Observers",
-            "to": "php-folder:app/Models",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "route-file:routes",
-            "to": "php-folder:app/Http/Controllers",
-            "mark": "used-by-indirect"
-          }
-        ]
-      },
-      {
         "part": "php-folder:app/Http",
         "boxes": [],
         "lines": []
@@ -460,24 +313,16 @@
             "mark": "uses-indirect"
           },
           {
-            "part": "js-folder:resources",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "php-folder:app/Events",
-            "mark": "uses-direct"
-          },
-          {
             "part": "php-folder:app/Models",
             "mark": "uses-direct"
           },
           {
-            "part": "php-folder:app/Observers",
-            "mark": "uses-indirect"
-          },
-          {
             "part": "route-file:routes",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:resources/views",
+            "mark": "uses-direct"
           },
           {
             "part": "template-folder:resources/views/orders",
@@ -486,23 +331,13 @@
         ],
         "lines": [
           {
-            "from": "php-folder:app/Events",
-            "to": "php-folder:app/Models",
-            "mark": "uses-indirect"
-          },
-          {
             "from": "php-folder:app/Http/Controllers",
-            "to": "js-folder:resources",
+            "to": "php-folder:app/Models",
             "mark": "uses-direct"
           },
           {
             "from": "php-folder:app/Http/Controllers",
-            "to": "php-folder:app/Events",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:app/Http/Controllers",
-            "to": "php-folder:app/Models",
+            "to": "template-folder:resources/views",
             "mark": "uses-direct"
           },
           {
@@ -516,110 +351,9 @@
             "mark": "uses-indirect"
           },
           {
-            "from": "php-folder:app/Models",
-            "to": "php-folder:app/Observers",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:app/Observers",
-            "to": "php-folder:app/Models",
-            "mark": "uses-indirect"
-          },
-          {
             "from": "route-file:routes",
             "to": "php-folder:app/Http/Controllers",
             "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
-        "part": "php-folder:app/Jobs",
-        "boxes": [
-          {
-            "part": "php-folder:app/Listeners",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "service:s3",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-folder:app/Jobs",
-            "to": "service:s3",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:app/Listeners",
-            "to": "php-folder:app/Jobs",
-            "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
-        "part": "php-folder:app/Listeners",
-        "boxes": [
-          {
-            "part": "database:mysql",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "php-folder:app/Events",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "php-folder:app/Jobs",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "php-folder:app/Models",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "php-folder:app/Observers",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "service:s3",
-            "mark": "uses-indirect"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-folder:app/Events",
-            "to": "php-folder:app/Models",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:app/Jobs",
-            "to": "service:s3",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:app/Listeners",
-            "to": "php-folder:app/Events",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:app/Listeners",
-            "to": "php-folder:app/Jobs",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:app/Models",
-            "to": "database:mysql",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:app/Models",
-            "to": "php-folder:app/Observers",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:app/Observers",
-            "to": "php-folder:app/Models",
-            "mark": "uses-indirect"
           }
         ]
       },
@@ -631,19 +365,7 @@
             "mark": "uses-direct"
           },
           {
-            "part": "php-folder:app/Events",
-            "mark": "used-by-direct"
-          },
-          {
             "part": "php-folder:app/Http/Controllers",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "php-folder:app/Listeners",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "php-folder:app/Observers",
             "mark": "used-by-direct"
           },
           {
@@ -653,109 +375,13 @@
         ],
         "lines": [
           {
-            "from": "php-folder:app/Events",
-            "to": "php-folder:app/Models",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "php-folder:app/Http/Controllers",
-            "to": "php-folder:app/Events",
-            "mark": "used-by-indirect"
-          },
-          {
             "from": "php-folder:app/Http/Controllers",
             "to": "php-folder:app/Models",
             "mark": "used-by-direct"
-          },
-          {
-            "from": "php-folder:app/Listeners",
-            "to": "php-folder:app/Events",
-            "mark": "used-by-indirect"
           },
           {
             "from": "php-folder:app/Models",
             "to": "database:mysql",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:app/Models",
-            "to": "php-folder:app/Observers",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:app/Observers",
-            "to": "php-folder:app/Models",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "route-file:routes",
-            "to": "php-folder:app/Http/Controllers",
-            "mark": "used-by-indirect"
-          }
-        ]
-      },
-      {
-        "part": "php-folder:app/Observers",
-        "boxes": [
-          {
-            "part": "database:mysql",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "php-folder:app/Events",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "php-folder:app/Http/Controllers",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "php-folder:app/Listeners",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "php-folder:app/Models",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "route-file:routes",
-            "mark": "used-by-indirect"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-folder:app/Events",
-            "to": "php-folder:app/Models",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "php-folder:app/Http/Controllers",
-            "to": "php-folder:app/Events",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "php-folder:app/Http/Controllers",
-            "to": "php-folder:app/Models",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "php-folder:app/Listeners",
-            "to": "php-folder:app/Events",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "php-folder:app/Models",
-            "to": "database:mysql",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:app/Models",
-            "to": "php-folder:app/Observers",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "php-folder:app/Observers",
-            "to": "php-folder:app/Models",
             "mark": "uses-direct"
           },
           {
@@ -773,14 +399,6 @@
             "mark": "uses-indirect"
           },
           {
-            "part": "js-folder:resources",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "php-folder:app/Events",
-            "mark": "uses-indirect"
-          },
-          {
             "part": "php-folder:app/Http/Controllers",
             "mark": "uses-direct"
           },
@@ -789,7 +407,7 @@
             "mark": "uses-indirect"
           },
           {
-            "part": "php-folder:app/Observers",
+            "part": "template-folder:resources/views",
             "mark": "uses-indirect"
           },
           {
@@ -799,23 +417,13 @@
         ],
         "lines": [
           {
-            "from": "php-folder:app/Events",
-            "to": "php-folder:app/Models",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:app/Http/Controllers",
-            "to": "js-folder:resources",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:app/Http/Controllers",
-            "to": "php-folder:app/Events",
-            "mark": "uses-indirect"
-          },
-          {
             "from": "php-folder:app/Http/Controllers",
             "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views",
             "mark": "uses-indirect"
           },
           {
@@ -829,44 +437,9 @@
             "mark": "uses-indirect"
           },
           {
-            "from": "php-folder:app/Models",
-            "to": "php-folder:app/Observers",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:app/Observers",
-            "to": "php-folder:app/Models",
-            "mark": "uses-indirect"
-          },
-          {
             "from": "route-file:routes",
             "to": "php-folder:app/Http/Controllers",
             "mark": "uses-direct"
-          }
-        ]
-      },
-      {
-        "part": "service:s3",
-        "boxes": [
-          {
-            "part": "php-folder:app/Jobs",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "php-folder:app/Listeners",
-            "mark": "used-by-indirect"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-folder:app/Jobs",
-            "to": "service:s3",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "php-folder:app/Listeners",
-            "to": "php-folder:app/Jobs",
-            "mark": "used-by-indirect"
           }
         ]
       },
@@ -877,8 +450,28 @@
       },
       {
         "part": "template-folder:resources/views",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          }
+        ]
       },
       {
         "part": "template-folder:resources/views/orders",

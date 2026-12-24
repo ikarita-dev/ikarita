@@ -243,6 +243,11 @@ fn the_snapshot_holds_no_key_that_the_page_never_reads() {
                 sorted(&["height", "frame", "head", "contains", "y", "lines"])
             );
         }
+        // The boxes of the top folders with no part (33a, D759).
+        if let Some(quiet) = places.get("quiet") {
+            expected.push("quiet");
+            assert_eq!(keys(quiet), ["boxes", "width"]);
+        }
         assert_eq!(keys(places), sorted(&expected));
         for item in places["boxes"].as_array().expect("the boxes") {
             assert!(item.get("row").is_none());

@@ -25,9 +25,9 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/core/src/request/layout.rs:5`](../../../../../crates/core/src/request/layout.rs#L5)
-- [module `ikarita-core::places`](../places.md) · approximate · `use` line, path in the code · [`crates/core/src/request/layout.rs:9`](../../../../../crates/core/src/request/layout.rs#L9)
+- [module `ikarita-core::places`](../places.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/layout/quiet.rs:5`](../../../../../crates/core/src/request/layout/quiet.rs#L5)
 - [module `ikarita-core::request::shapes`](shapes.md) · approximate · `use` line, path in the code · [`crates/core/src/request/layout.rs:7`](../../../../../crates/core/src/request/layout.rs#L7)
-- [module `ikarita-core::tree`](../tree.md) · approximate · `use` line · [`crates/core/src/request/layout.rs:10`](../../../../../crates/core/src/request/layout.rs#L10)
+- [module `ikarita-core::tree`](../tree.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/request/layout.rs:9`](../../../../../crates/core/src/request/layout.rs#L9)
 
 Indirect: 6 more parts, through the parts above.
 
@@ -61,14 +61,20 @@ flowchart TB
 
 ## Inside
 
-This part has 1 part inside, 1 related part outside and 1 relation.
+This part has 2 parts inside, 3 related parts outside and 4 relations.
 
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita_core__places["module places"]:::outside
+  crate__ikarita_core__tree["module tree"]:::outside
   subgraph crate__ikarita_core__request__layout ["module layout"]
+    crate__ikarita_core__request__layout__quiet["module quiet"]
     crate__ikarita_core__request__layout__sizes["module sizes"]
   end
+  crate__ikarita_core__request__layout__quiet -.-> crate__ikarita_core__places
+  crate__ikarita_core__request__layout__quiet -.-> crate__ikarita_core__request__layout__sizes
+  crate__ikarita_core__request__layout__quiet -.-> crate__ikarita_core__tree
   crate__ikarita_core__request__layout__sizes -.-> crate__ikarita_model
   classDef outside stroke-dasharray:4 3
 ```
@@ -77,4 +83,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-core::request::layout::sizes`](layout/sizes.md) · What an item needs: its width, and the order of the boxes in a frame. · uses 1, used by 0
+- [module `ikarita-core::request::layout::quiet`](layout/quiet.md) · The place of the quiet boxes in the picture of a request (33a, D759). · uses 3, used by 0
+
+### Row 2
+
+- [module `ikarita-core::request::layout::sizes`](layout/sizes.md) · What an item needs: its width, and the order of the boxes in a frame. · uses 1, used by 1

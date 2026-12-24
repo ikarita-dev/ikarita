@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 789,
+      "width": 786,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 729,
+        "width": 726,
         "height": 342,
         "heightNow": 342
       },
@@ -101,35 +101,37 @@
         }
       ],
       "quiet": {
-        "width": 183,
+        "width": 180,
         "boxes": [
           [
             "app",
             552,
-            182
+            182,
+            "24 parts inside"
           ],
           [
             "components",
             552,
-            234
+            232,
+            "2 parts inside"
           ],
           [
             "public/help/forms",
             552,
-            286
+            282
           ]
         ]
       }
     },
     {
       "open": "js-app:.",
-      "width": 726,
+      "width": 745,
       "height": 586,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 242,
-        "width": 666,
+        "width": 685,
         "height": 342,
         "heightNow": 342
       },
@@ -241,12 +243,13 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "legacy",
             552,
-            290
+            290,
+            "7 parts inside"
           ]
         ]
       }

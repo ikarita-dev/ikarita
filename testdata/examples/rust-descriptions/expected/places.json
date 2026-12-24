@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 964,
+      "width": 989,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 904,
+        "width": 929,
         "height": 342,
         "heightNow": 342
       },
@@ -78,25 +78,26 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 120,
+        "width": 145,
         "boxes": [
           [
             "crates",
             790,
-            182
+            182,
+            "16 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:shop-text",
-      "width": 1202,
+      "width": 1227,
       "height": 628,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 1142,
+        "width": 1167,
         "height": 492,
         "heightNow": 492
       },
@@ -262,12 +263,13 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 120,
+        "width": 145,
         "boxes": [
           [
             "crates/shop-text/src",
             1028,
-            182
+            182,
+            "12 parts inside"
           ]
         ]
       }

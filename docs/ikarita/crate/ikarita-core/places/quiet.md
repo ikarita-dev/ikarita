@@ -26,7 +26,7 @@ None.
 
 - [module `ikarita-core::levels`](../levels.md) · approximate · `use` line · [`crates/core/src/places/quiet.rs:7`](../../../../../crates/core/src/places/quiet.rs#L7)
 - [module `ikarita-core::places::aspect`](aspect.md) · approximate · `use` line · [`crates/core/src/places/quiet.rs:5`](../../../../../crates/core/src/places/quiet.rs#L5)
-- [module `ikarita-core::places::number`](number.md) · approximate · path in the code · [`crates/core/src/places/quiet.rs:176`](../../../../../crates/core/src/places/quiet.rs#L176)
+- [module `ikarita-core::places::number`](number.md) · approximate · path in the code · [`crates/core/src/places/quiet.rs:197`](../../../../../crates/core/src/places/quiet.rs#L197)
 - [module `ikarita-core::tree`](../tree.md) · approximate · `use` line · [`crates/core/src/places/quiet.rs:8`](../../../../../crates/core/src/places/quiet.rs#L8)
 
 Indirect: 4 more parts, through the parts above.

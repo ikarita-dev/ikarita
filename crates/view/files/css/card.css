@@ -157,7 +157,7 @@
    content is 760 px wide or more. */
 .card-columns, .column-a, .column-b { display: contents; }
 .card-content { display: flex; flex-direction: column; }
-.about, .not-known { order: 1; }
+.routes, .about, .not-known { order: 1; }
 .tags { order: 2; }
 .entries { order: 3; }
 .uses { order: 4; }

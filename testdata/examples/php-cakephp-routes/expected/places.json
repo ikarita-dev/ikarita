@@ -215,20 +215,20 @@
     },
     {
       "open": "php-app:.",
-      "width": 1476,
-      "height": 492,
+      "width": 1224,
+      "height": 708,
       "rowCount": 1,
       "frame": {
-        "x": 96,
-        "y": 96,
-        "width": 1356,
-        "height": 372,
-        "heightNow": 372
+        "x": 84,
+        "y": 84,
+        "width": 1116,
+        "height": 600,
+        "heightNow": 600
       },
       "head": {
-        "x": 120,
-        "y": 106,
-        "width": 300.8,
+        "x": 108,
+        "y": 94,
+        "width": 313,
         "height": 28,
         "text": "CakePHP app garden · 2 files at the top"
       },
@@ -236,7 +236,7 @@
         {
           "name": null,
           "text": "php-cakephp-routes",
-          "x": 630.4,
+          "x": 498.4,
           "y": 24,
           "width": 164.4,
           "height": 34
@@ -244,13 +244,13 @@
         {
           "name": "php-app:.",
           "text": "garden",
-          "x": 828.8,
+          "x": 696.8,
           "y": 24,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M873.2 58V96",
+      "contains": "M741.2 58V84",
       "boxes": [
         {
           "part": "config-folder:config",
@@ -258,8 +258,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 120,
-          "y": 144,
+          "x": 108,
+          "y": 132,
           "width": 276,
           "height": 168,
           "look": "frame",
@@ -271,8 +271,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 144,
-          "y": 192,
+          "x": 132,
+          "y": 180,
           "width": 228,
           "height": 96,
           "look": "large",
@@ -285,8 +285,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 480,
-          "y": 144,
+          "x": 444,
+          "y": 132,
           "width": 396,
           "height": 264,
           "look": "frame",
@@ -298,8 +298,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 504,
-          "y": 192,
+          "x": 468,
+          "y": 180,
           "width": 348,
           "height": 96,
           "look": "large",
@@ -312,8 +312,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 504,
-          "y": 321,
+          "x": 468,
+          "y": 309,
           "width": 168,
           "height": 30,
           "look": "small",
@@ -325,8 +325,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 684,
-          "y": 321,
+          "x": 648,
+          "y": 309,
           "width": 168,
           "height": 30,
           "look": "small",
@@ -338,8 +338,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 504,
-          "y": 357,
+          "x": 468,
+          "y": 345,
           "width": 168,
           "height": 30,
           "look": "small",
@@ -351,8 +351,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 960,
-          "y": 144,
+          "x": 900,
+          "y": 132,
           "width": 264,
           "height": 276,
           "look": "frame",
@@ -364,8 +364,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 984,
-          "y": 189,
+          "x": 924,
+          "y": 177,
           "width": 216,
           "height": 30,
           "look": "small",
@@ -378,8 +378,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 984,
-          "y": 225,
+          "x": 924,
+          "y": 213,
           "width": 216,
           "height": 30,
           "look": "small",
@@ -392,8 +392,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 984,
-          "y": 261,
+          "x": 924,
+          "y": 249,
           "width": 216,
           "height": 30,
           "look": "small",
@@ -406,8 +406,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 984,
-          "y": 297,
+          "x": 924,
+          "y": 285,
           "width": 216,
           "height": 30,
           "look": "small",
@@ -420,8 +420,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 984,
-          "y": 333,
+          "x": 924,
+          "y": 321,
           "width": 216,
           "height": 30,
           "look": "small",
@@ -434,8 +434,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 984,
-          "y": 369,
+          "x": 924,
+          "y": 357,
           "width": 216,
           "height": 30,
           "look": "small",
@@ -448,12 +448,13 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 1272,
-          "y": 144,
-          "width": 156,
+          "x": 900,
+          "y": 456,
+          "width": 264,
           "height": 42,
           "look": "small",
-          "name": "assets/"
+          "name": "assets/",
+          "text": "1 part inside"
         },
         {
           "part": "php-folder:plugins",
@@ -461,12 +462,13 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 1272,
-          "y": 248,
-          "width": 156,
+          "x": 900,
+          "y": 556,
+          "width": 264,
           "height": 42,
           "look": "small",
-          "name": "plugins/Seeds/"
+          "name": "plugins/Seeds/",
+          "text": "8 parts inside"
         }
       ],
       "lines": [
@@ -474,11 +476,11 @@
           "from": "js-folder:assets",
           "to": "php-folder:src/Controller",
           "removed": false,
-          "path": "M1272 180L846 180Q840 180 840 186L840 185",
+          "path": "M900 468L428 468Q420 468 420 460L420 272Q420 264 428 264L461 264",
           "arrow": {
-            "x": 840,
-            "y": 192,
-            "direction": "down"
+            "x": 468,
+            "y": 264,
+            "direction": "right"
           },
           "quiet": true
         },
@@ -486,10 +488,10 @@
           "from": "php-file:src/Application.php",
           "to": "php-folder:src/Command",
           "removed": false,
-          "path": "M504 360L498 360Q492 360 492 354L492 354Q492 348 498 348L497 348",
+          "path": "M468 348L462 348Q456 348 456 342L456 342Q456 336 462 336L461 336",
           "arrow": {
-            "x": 504,
-            "y": 348,
+            "x": 468,
+            "y": 336,
             "direction": "right"
           },
           "quiet": true
@@ -498,26 +500,26 @@
           "from": "php-folder:src/Controller",
           "to": "template-folder:templates",
           "removed": false,
-          "path": "M852 240L953 240",
+          "path": "M816 228L893 228",
           "arrow": {
-            "x": 960,
-            "y": 240,
+            "x": 900,
+            "y": 228,
             "direction": "right"
           },
           "word": {
             "text": "shows",
-            "x": 888,
-            "y": 231
+            "x": 846,
+            "y": 219
           }
         },
         {
           "from": "php-folder:src/Controller",
           "to": "template-folder:templates/Admin",
           "removed": false,
-          "path": "M852 216L977 216",
+          "path": "M816 204L917 204",
           "arrow": {
-            "x": 984,
-            "y": 216,
+            "x": 924,
+            "y": 204,
             "direction": "right"
           },
           "quiet": true
@@ -526,10 +528,10 @@
           "from": "php-folder:src/Controller",
           "to": "template-folder:templates/GardenBeds",
           "removed": false,
-          "path": "M852 252L977 252",
+          "path": "M816 240L917 240",
           "arrow": {
-            "x": 984,
-            "y": 252,
+            "x": 924,
+            "y": 240,
             "direction": "right"
           },
           "quiet": true
@@ -538,10 +540,10 @@
           "from": "php-folder:src/Mailer",
           "to": "template-folder:templates",
           "removed": false,
-          "path": "M852 348L953 348",
+          "path": "M816 336L893 336",
           "arrow": {
-            "x": 960,
-            "y": 348,
+            "x": 900,
+            "y": 336,
             "direction": "right"
           },
           "quiet": true
@@ -550,60 +552,60 @@
           "from": "php-folder:src/Mailer",
           "to": "template-folder:templates/email",
           "removed": false,
-          "path": "M852 336L977 336",
+          "path": "M816 324L917 324",
           "arrow": {
-            "x": 984,
-            "y": 336,
+            "x": 924,
+            "y": 324,
             "direction": "right"
           },
           "word": {
             "text": "sends e-mails",
-            "x": 870,
-            "y": 327
+            "x": 822,
+            "y": 315
           }
         },
         {
           "from": "route-file:config/routes.php",
           "to": "php-folder:src/Controller",
           "removed": false,
-          "path": "M372 240L497 240",
+          "path": "M360 228L461 228",
           "arrow": {
-            "x": 504,
-            "y": 240,
+            "x": 468,
+            "y": 228,
             "direction": "right"
           },
           "word": {
             "text": "runs",
-            "x": 423,
-            "y": 231
+            "x": 399,
+            "y": 219
           }
         }
       ],
       "request": {
-        "path": "M12 240L137 240",
+        "path": "M12 228L125 228",
         "arrow": {
-          "x": 144,
-          "y": 240,
+          "x": 132,
+          "y": 228,
           "direction": "right"
         },
         "word": {
           "text": "request",
           "x": 12,
-          "y": 231
+          "y": 219
         }
       },
       "quiet": {
-        "width": 156,
+        "width": 264,
         "boxes": [
           [
             "bin",
-            1272,
-            196
+            900,
+            506
           ],
           [
             "webroot",
-            1272,
-            300
+            900,
+            606
           ]
         ]
       }

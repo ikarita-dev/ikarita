@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 553,
+      "width": 578,
       "height": 628,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 492.4,
+        "width": 517.4,
         "height": 492,
         "heightNow": 492
       },
@@ -90,30 +90,31 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 145,
         "boxes": [
           [
             "app",
             378.4,
-            182
+            182,
+            "27 parts inside"
           ],
           [
             "config",
             378.4,
-            234
+            232
           ]
         ]
       }
     },
     {
       "open": "ruby-app:.",
-      "width": 564,
+      "width": 562,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 503.4,
+        "width": 501.4,
         "height": 192,
         "heightNow": 192
       },
@@ -158,7 +159,7 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 167,
+        "width": 165,
         "boxes": [
           [
             "config",
@@ -168,7 +169,8 @@
           [
             "engines/reports",
             342.4,
-            234
+            232,
+            "8 parts inside"
           ]
         ]
       }

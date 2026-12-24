@@ -29,9 +29,9 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 3 relations of parts inside · [`crates/core/src/places.rs:25`](../../../../crates/core/src/places.rs#L25)
-- [module `ikarita-core::levels`](levels.md) · approximate · `use` line, and 6 relations of parts inside · [`crates/core/src/places.rs:27`](../../../../crates/core/src/places.rs#L27)
-- [module `ikarita-core::request`](request.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/core/src/places.rs:28`](../../../../crates/core/src/places.rs#L28)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 3 relations of parts inside · [`crates/core/src/places.rs:26`](../../../../crates/core/src/places.rs#L26)
+- [module `ikarita-core::levels`](levels.md) · approximate · `use` line, and 6 relations of parts inside · [`crates/core/src/places.rs:28`](../../../../crates/core/src/places.rs#L28)
+- [module `ikarita-core::request`](request.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/core/src/places.rs:29`](../../../../crates/core/src/places.rs#L29)
 - [module `ikarita-core::tree`](tree.md) · approximate · 1 relation of a part inside · [`crates/core/src/places/quiet.rs:8`](../../../../crates/core/src/places/quiet.rs#L8)
 
 Indirect: 23 more parts, through the parts above.
@@ -40,7 +40,7 @@ Indirect: 23 more parts, through the parts above.
 
 - [crate `ikarita`](../ikarita.md) · approximate · 1 relation of a part inside · [`src/snapshot.rs:9`](../../../../src/snapshot.rs#L9)
 - [module `ikarita-core::pages`](pages.md) · approximate · 1 relation of a part inside · [`crates/core/src/pages/levels.rs:15`](../../../../crates/core/src/pages/levels.rs#L15)
-- [module `ikarita-core::request`](request.md) · approximate · 3 relations of parts inside · [`crates/core/src/request/layout.rs:9`](../../../../crates/core/src/request/layout.rs#L9)
+- [module `ikarita-core::request`](request.md) · approximate · 3 relations of parts inside · [`crates/core/src/request/layout/quiet.rs:5`](../../../../crates/core/src/request/layout/quiet.rs#L5)
 
 Indirect: 20 more parts, through the parts above.
 
@@ -68,7 +68,7 @@ flowchart TB
 
 ## Inside
 
-This part has 13 parts inside, 4 related parts outside and 42 relations.
+This part has 14 parts inside, 4 related parts outside and 42 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -76,6 +76,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
+- [module `ikarita-core::places::arrow`](places/arrow.md) · The arrow head of a line (08a). · uses 0, used by 0
 - [module `ikarita-core::places::checks`](places/checks.md) · The rules that the tests check on the places of a level (08b, "Tests", checks 2 to 5, and the rule of the words of a mark of 12b). · uses 3, used by 0
 - [module `ikarita-core::places::now`](places/now.md) · The places of now (08a, "The places of now"; D271): the places that the structure view and the impact view draw. · uses 6, used by 0
 - [module `ikarita-core::places::of_request`](places/of_request.md) · The places that only the picture of a request has (33a): the rows of the frames, the words and the line of the request. · uses 2, used by 0

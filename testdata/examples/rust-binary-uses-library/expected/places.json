@@ -47,13 +47,13 @@
     },
     {
       "open": "crate:tool",
-      "width": 964,
+      "width": 983,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 904,
+        "width": 923,
         "height": 342,
         "heightNow": 342
       },
@@ -187,12 +187,13 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "src",
             790,
-            182
+            182,
+            "5 parts inside"
           ]
         ]
       }

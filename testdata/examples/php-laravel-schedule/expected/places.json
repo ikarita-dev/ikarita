@@ -180,20 +180,20 @@
     },
     {
       "open": "php-app:.",
-      "width": 600,
-      "height": 762,
+      "width": 576,
+      "height": 702,
       "rowCount": 2,
       "frame": {
-        "x": 96,
-        "y": 96,
-        "width": 480,
+        "x": 84,
+        "y": 84,
+        "width": 468,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 120,
-        "y": 106,
-        "width": 308,
+        "x": 108,
+        "y": 94,
+        "width": 320,
         "height": 28,
         "text": "Laravel app weather · 2 files at the top"
       },
@@ -201,7 +201,7 @@
         {
           "name": null,
           "text": "php-laravel-schedule",
-          "x": 180.7,
+          "x": 162.7,
           "y": 24,
           "width": 180,
           "height": 34
@@ -209,13 +209,13 @@
         {
           "name": "php-app:.",
           "text": "weather",
-          "x": 394.7,
+          "x": 376.7,
           "y": 24,
           "width": 96.6,
           "height": 34
         }
       ],
-      "contains": "M443 58V96",
+      "contains": "M425 58V84",
       "boxes": [
         {
           "part": "route-file:routes",
@@ -223,8 +223,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 120,
-          "y": 144,
+          "x": 108,
+          "y": 132,
           "width": 228,
           "height": 96,
           "look": "large",
@@ -237,12 +237,24 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 396,
-          "y": 144,
+          "x": 372,
+          "y": 132,
           "width": 156,
           "height": 42,
           "look": "small",
-          "name": "app/"
+          "name": "app/",
+          "text": "5 parts inside"
+        },
+        {
+          "part": "laravel-schedule:MeasureTowns",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 84,
+          "y": 336,
+          "width": 204,
+          "height": 54
         },
         {
           "part": "laravel-schedule:closure at line 16",
@@ -250,8 +262,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 96,
-          "y": 360,
+          "x": 84,
+          "y": 432,
           "width": 252,
           "height": 54
         },
@@ -261,8 +273,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 384,
-          "y": 360,
+          "x": 372,
+          "y": 432,
           "width": 180,
           "height": 54
         },
@@ -272,31 +284,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 108,
-          "y": 468,
+          "x": 84,
+          "y": 528,
           "width": 252,
-          "height": 54
-        },
-        {
-          "part": "laravel-schedule:towns:count",
-          "band": "uses-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 1,
-          "x": 132,
-          "y": 576,
-          "width": 204,
-          "height": 54
-        },
-        {
-          "part": "laravel-schedule:MeasureTowns",
-          "band": "uses-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 1,
-          "x": 372,
-          "y": 576,
-          "width": 204,
           "height": 54
         },
         {
@@ -305,8 +295,19 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 372,
-          "y": 684,
+          "x": 84,
+          "y": 624,
+          "width": 204,
+          "height": 54
+        },
+        {
+          "part": "laravel-schedule:towns:count",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 324,
+          "y": 624,
           "width": 204,
           "height": 54
         }
@@ -316,80 +317,86 @@
           "from": "laravel-schedule:MeasureTowns",
           "to": "php-folder:app",
           "removed": false,
-          "path": "M576 588L582 588Q588 588 588 582L588 188Q588 180 580 180L559 180",
+          "path": "M288 348L352 348Q360 348 360 340L360 174Q360 168 366 168L365 168",
           "arrow": {
-            "x": 552,
-            "y": 180,
-            "direction": "left"
-          }
+            "x": 372,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
         },
         {
           "from": "laravel-schedule:closure at line 16",
           "to": "route-file:routes",
           "removed": false,
-          "path": "M228 360L228 247",
+          "path": "M300 432L300 235",
           "arrow": {
-            "x": 228,
-            "y": 240,
+            "x": 300,
+            "y": 228,
             "direction": "up"
-          }
+          },
+          "quiet": true
         },
         {
           "from": "laravel-schedule:node",
           "to": "route-file:routes",
           "removed": false,
-          "path": "M384 372L368 372Q360 372 360 364L360 234Q360 228 354 228L355 228",
+          "path": "M372 444L356 444Q348 444 348 436L348 222Q348 216 342 216L343 216",
           "arrow": {
-            "x": 348,
-            "y": 228,
+            "x": 336,
+            "y": 216,
             "direction": "left"
-          }
+          },
+          "quiet": true
         },
         {
           "from": "laravel-schedule:prune old measures",
           "to": "route-file:routes",
           "removed": false,
-          "path": "M108 480L92 480Q84 480 84 472L84 236Q84 228 92 228L113 228",
+          "path": "M84 540L68 540Q60 540 60 532L60 224Q60 216 68 216L101 216",
           "arrow": {
-            "x": 120,
-            "y": 228,
+            "x": 108,
+            "y": 216,
             "direction": "right"
-          }
+          },
+          "quiet": true
         },
         {
           "from": "laravel-schedule:storms:warn",
           "to": "php-folder:app",
           "removed": false,
-          "path": "M576 696L592 696Q600 696 600 688L600 176Q600 168 592 168L559 168",
+          "path": "M276 624L276 596Q276 588 284 588L352 588Q360 588 360 580L360 174Q360 168 366 168L365 168",
           "arrow": {
-            "x": 552,
+            "x": 372,
             "y": 168,
-            "direction": "left"
-          }
+            "direction": "right"
+          },
+          "quiet": true
         },
         {
           "from": "laravel-schedule:towns:count",
           "to": "route-file:routes",
           "removed": false,
-          "path": "M132 588L80 588Q72 588 72 580L72 224Q72 216 80 216L113 216",
+          "path": "M348 624L348 222Q348 216 342 216L343 216",
           "arrow": {
-            "x": 120,
+            "x": 336,
             "y": 216,
-            "direction": "right"
-          }
+            "direction": "left"
+          },
+          "quiet": true
         }
       ],
       "request": {
-        "path": "M12 192L113 192",
+        "path": "M12 180L101 180",
         "arrow": {
-          "x": 120,
-          "y": 192,
+          "x": 108,
+          "y": 180,
           "direction": "right"
         },
         "word": {
           "text": "request",
           "x": 12,
-          "y": 183
+          "y": 171
         }
       },
       "quiet": {
@@ -397,8 +404,8 @@
         "boxes": [
           [
             "bootstrap",
-            396,
-            196
+            372,
+            182
           ]
         ]
       }

@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 726,
+      "width": 745,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 666,
+        "width": 685,
         "height": 192,
         "heightNow": 192
       },
@@ -56,25 +56,26 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "src",
             552,
-            182
+            182,
+            "4 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:notes",
-      "width": 964,
+      "width": 983,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 904,
+        "width": 923,
         "height": 342,
         "heightNow": 342
       },
@@ -152,17 +153,19 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "src",
             790,
-            182
+            182,
+            "4 parts inside"
           ],
           [
             "tools/fmt",
             790,
-            234
+            232,
+            "1 part inside"
           ]
         ]
       }

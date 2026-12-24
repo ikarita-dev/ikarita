@@ -47,13 +47,13 @@
     },
     {
       "open": "crate:loops",
-      "width": 517,
+      "width": 536,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 456.4,
+        "width": 475.4,
         "height": 342,
         "heightNow": 342
       },
@@ -132,12 +132,13 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/loops/src",
             342.4,
-            182
+            182,
+            "2 parts inside"
           ]
         ]
       }

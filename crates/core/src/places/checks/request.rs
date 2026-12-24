@@ -56,14 +56,14 @@ pub(super) fn quiet(placed: &LevelPlaces) -> Vec<(String, Rect)> {
     let Some(quiet) = &placed.quiet else {
         return Vec::new();
     };
-    let boxes = quiet.boxes.iter().map(|(path, x, y)| {
+    let boxes = quiet.boxes.iter().map(|place| {
         let rect = Rect {
-            x: x.value(),
-            y: y.value(),
+            x: place.x.value(),
+            y: place.y.value(),
             width: quiet.width.value(),
             height: f64::from(QUIET_HEIGHT),
         };
-        (format!("(folder {path})"), rect)
+        (format!("(folder {})", place.path), rect)
     });
     boxes.collect()
 }

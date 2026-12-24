@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 559,
+      "width": 563,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 499,
+        "width": 503,
         "height": 192,
         "heightNow": 192
       },
@@ -45,7 +45,7 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 141,
+        "width": 145,
         "boxes": [
           [
             "scripts",

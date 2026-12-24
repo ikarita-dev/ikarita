@@ -12,8 +12,11 @@ pub struct TopFolder {
     pub path: String,
     /// The name of the row, with a final `/`.
     pub name: String,
-    /// Why no part is in it; `None` for a folder with a part.
-    pub word: Option<String>,
+    /// Why no part is in it; for a folder with a part or with no reason, the
+    /// number of its parts or of its files (D773).
+    pub text: String,
+    /// True when `text` is such a number.
+    pub is_counted: bool,
 }
 
 /// What is directly in one folder of the list.
@@ -54,6 +57,28 @@ fn folder(row: &Row) -> Option<(Text<'_>, &[Row])> {
     };
     let text = read(text);
     (!text.removed).then_some((text, items))
+}
+
+/// `12 parts inside`, or `3 files`: what is below the row.
+fn inside(items: &[Row]) -> String {
+    let own = usize::from(matches!(items.first(), Some(Row::Part(_))));
+    let (mut parts, mut files) = (0, 0);
+    let mut open = vec![&items[own..]];
+    while let Some(rows) = open.pop() {
+        for row in rows {
+            match row {
+                Row::Part(at) => parts += usize::from(*at >= 0),
+                Row::File(_) => files += usize::from(is_file(row)),
+                Row::Folder(_) => open.extend(folder(row).map(|(_, items)| items)),
+            }
+        }
+    }
+    match (parts, files) {
+        (0, 1) => "1 file".to_owned(),
+        (0, _) => format!("{files} files"),
+        (1, _) => "1 part inside".to_owned(),
+        _ => format!("{parts} parts inside"),
+    }
 }
 
 fn is_file(row: &Row) -> bool {
@@ -113,10 +138,12 @@ impl PartTree {
             name = format!("{name}{}/", inner.name);
             (last, items) = (next, below);
         }
+        let last = last.filter(|word| !word.is_empty());
         TopFolder {
             path: format!("{above}{}", name.trim_end_matches('/')),
             name,
-            word: last.filter(|word| !word.is_empty()),
+            is_counted: last.is_none(),
+            text: last.unwrap_or_else(|| inside(items)),
         }
     }
 }
@@ -158,14 +185,14 @@ mod tests {
         let all: Vec<_> = top
             .folders
             .iter()
-            .map(|f| (f.path.as_str(), f.word.as_deref()))
+            .map(|f| (f.path.as_str(), f.text.as_str()))
             .collect();
         assert_eq!(
             all,
             [
-                (".github/workflows", Some("test code")),
-                ("bin", Some("empty")),
-                ("src/api", None)
+                (".github/workflows", "test code"),
+                ("bin", "empty"),
+                ("src/api", "2 files")
             ]
         );
         assert_eq!(top.files, 1);

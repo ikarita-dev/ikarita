@@ -169,10 +169,13 @@ fn named_settings(name: &str) -> bool {
         || (name.starts_with("tsconfig") && name.ends_with(".json"))
 }
 
+/// The files that a service for CI reads.
+pub(super) const CI: &str = "CI";
+
 /// What a file is by its name, or `None`.
 pub(super) fn kind(path: &str) -> Option<&'static str> {
     if path.starts_with(".github/workflows/") || path == ".gitlab-ci.yml" {
-        return Some("CI");
+        return Some(CI);
     }
     let name = path.rsplit('/').next().unwrap_or(path).to_ascii_lowercase();
     let stem = name.split(['.', '-']).next().unwrap_or(&name);

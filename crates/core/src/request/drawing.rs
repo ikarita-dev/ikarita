@@ -48,8 +48,7 @@ impl<'a> Drawing<'a> {
             Some(app) => Layout::new(app, items, request.more, LEFT, TOP),
             None => Layout::default(),
         };
-        let has_outside = picture.boxes.iter().any(|item| item.band != Band::Code);
-        let below = if has_outside { outside::ROOM } else { 0 };
+        let below = outside::height(&picture.boxes, layout.frame.width);
         layout.quiet(items, &picture.quiet, |width, height| {
             (
                 f64::from(width + outside::SIDES),

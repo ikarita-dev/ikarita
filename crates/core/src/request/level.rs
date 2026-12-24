@@ -40,30 +40,23 @@ pub(crate) fn with_request(now: &MapLevels, before: Option<&MapLevels>, level: L
         return level;
     }
     let all = builder.items(at);
-    let mut items = Vec::new();
-    let mut more = 0;
+    let old = before.map(|before| &before.index);
+    let mut best = level.clone();
     for most in MOST {
-        items.clone_from(&all);
-        more = cut_top(&mut items, most);
-        let layout = Layout::new(&app, &items, more, 0, 0);
-        let outside = if index.map.parts.iter().any(|part| part.role == Role::Data) {
-            outside::ROOM
-        } else {
-            0
+        let mut items = all.clone();
+        let more = cut_top(&mut items, most);
+        best = make(index, old, level.clone(), items, more);
+        let Some(request) = &best.request else {
+            break;
         };
-        if layout.frame.width + outside::SIDES <= WIDTH
-            && layout.frame.height + outside + outside::ABOVE <= HEIGHT
+        let frame = Layout::new(&app, &request.items, more, 0, 0).frame;
+        let below = outside::height(&best.boxes, frame.width);
+        if frame.width + outside::SIDES <= WIDTH && frame.height + below + outside::ABOVE <= HEIGHT
         {
             break;
         }
     }
-    make(
-        index,
-        before.map(|before| &before.index),
-        level,
-        items,
-        more,
-    )
+    best
 }
 
 fn make(

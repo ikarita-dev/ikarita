@@ -27,13 +27,7 @@ function sendFailure(name, detail) {
 
 // Bytes as base64url with no padding (RFC 4648, section 5).
 function base64urlText(bytes) {
-  let text = '';
-  for (let at = 0; at < bytes.length; at += 3) {
-    const n = (bytes[at] << 16) | ((bytes[at + 1] || 0) << 8) | (bytes[at + 2] || 0);
-    const count = Math.ceil((Math.min(3, bytes.length - at) * 8) / 6);
-    for (let c = 0; c < count; c += 1) text += BASE64URL[(n >> (18 - 6 * c)) & 63];
-  }
-  return text;
+  return btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
 }
 
 // The snapshot as `share` makes it (14c, step 3): the mode `shared`, no

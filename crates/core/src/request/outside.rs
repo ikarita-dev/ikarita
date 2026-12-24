@@ -7,22 +7,38 @@ use std::collections::BTreeMap;
 use ikarita_model::StableName;
 
 use super::shapes::{GRID, Rect, on_grid};
-use crate::levels::{LevelPicture, PictureBox};
+use crate::levels::{Band, LevelPicture, PictureBox};
 use crate::places::outside_size;
 
 /// The space between the frame of the App and the boxes below it.
-const BELOW: i32 = 72;
+const BELOW: i32 = 60;
 const GAP: i32 = 36;
-const ROW_GAP: i32 = 48;
-/// The room of one row below the frame, of the sides of the frame, and of
-/// the path above it with the last margin.
-pub(super) const ROOM: i32 = BELOW + 96;
+const ROW_GAP: i32 = 36;
+/// The room of the sides of the frame, and of the path above it with the
+/// last margin.
 pub(super) const SIDES: i32 = LEFT + MARGIN;
 pub(super) const ABOVE: i32 = TOP + MARGIN;
 /// The place of the frame: the line of the request is at its left.
-pub(super) const LEFT: i32 = 96;
-pub(super) const TOP: i32 = 96;
+pub(super) const LEFT: i32 = 84;
+pub(super) const TOP: i32 = 84;
 pub(super) const MARGIN: i32 = 24;
+
+/// About the height of the boxes below a frame of this width: the stores
+/// have their rows, then the others.
+pub(super) fn height(boxes: &[PictureBox], width: i32) -> i32 {
+    let rows = |outside: bool, one: i32, tall: i32| {
+        let found = boxes
+            .iter()
+            .filter(|item| item.band != Band::Code && item.band.is_outside() == outside);
+        let count = i32::try_from(found.count()).unwrap_or(0);
+        let in_row = (width / (one + GAP)).max(1);
+        (count + in_row - 1) / in_row * (tall + ROW_GAP)
+    };
+    match rows(false, 204, 96) + rows(true, 210, 60) {
+        0 => 0,
+        all => BELOW + all - ROW_GAP,
+    }
+}
 
 /// Places the boxes that are in no frame. `middles` are the x of the boxes
 /// that each one has a line with; the nearest row goes first.

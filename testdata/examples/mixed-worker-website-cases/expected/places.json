@@ -430,7 +430,8 @@
           [
             "bundle/worker",
             400,
-            182
+            182,
+            "2 files"
           ]
         ]
       }
@@ -638,7 +639,8 @@
           [
             "one/crates/api",
             414.4,
-            182
+            182,
+            "2 files"
           ]
         ]
       }
@@ -721,13 +723,13 @@
     },
     {
       "open": "js-app:two",
-      "width": 597,
+      "width": 608,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 536.4,
+        "width": 547.4,
         "height": 192,
         "heightNow": 192
       },
@@ -772,17 +774,19 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 128,
+        "width": 139,
         "boxes": [
           [
             "two/admin",
             414.4,
-            182
+            182,
+            "2 parts inside"
           ],
           [
             "two/crates/api",
             414.4,
-            234
+            232,
+            "2 files"
           ]
         ]
       }

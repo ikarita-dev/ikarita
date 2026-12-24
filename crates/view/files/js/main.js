@@ -28,12 +28,9 @@ function startMap(data) {
     }
   }
   const lift = (part) => [part.name, held.has(part.name) ? { ...part, parent: held.get(part.name) } : part];
-  const folders = data.folders.map((folder) => [folder.name, {
-    name: folder.name, role: 'folder', word: 'folder', label: folder.label, parent: folder.holder, folder,
-    facts: [], outputs: [], tags: [], entryPoints: [], pages: [], code: { path: folder.path, line: null },
-  }]);
+  const folders = data.folders.map((folder) => folderPart(folder.name, folder.label, folder.holder, folder.path, { folder }));
   const quiet = new Map(quietParts(data.levels, models.plain));
-  const parts = new Map([...data.now.parts.map(lift), ...folders, ...quiet]);
+  const parts = new Map([...data.now.parts.map(lift), ...quiet, ...folders]);
   const change = readChange(data);
   const removed = new Map((change ? change.removedParts : []).map(lift));
   const counts = new Map(data.change ? data.change.folders.map((item) => [item.folder, item]) : []);
@@ -127,7 +124,7 @@ function startMap(data) {
     nodes: models.plain.nodes,
     parts, removed, levels, change, links, relations: data.now.relations, compared: data.compared,
     ages: new Map(data.ages.map((age) => [age.part, age])),
-    limits: limitsOf(data.now.notLookedFor, parts),
+    limits: limitsOf(data.now.notLookedFor, models.plain, parts),
     leftOut: (data.now.leftOut || []).reduce((all, item) => all.set(item.app, [...(all.get(item.app) || []), item]), new Map()),
     // A related part in the card: its box in the view, else the part (12e).
     go: (name) => (boxesOf(svg, name).length > 0 ? select(name) : showPart(name)),
@@ -141,7 +138,7 @@ function startMap(data) {
   function describe(name, description) {
     const sent = JSON.parse(dataText());
     const part = parts.get(name);
-    const first = !part.description && isCode(part) && !hasFiles(part);
+    const first = !part.description && isCode(part) && !hasFacts(part);
     for (const { now, levels: all } of [data, sent]) {
       now.parts.find((item) => item.name === name).description = description;
       for (const { data: level } of all) if (first && level.parts.includes(name)) level.facts.noDescription -= 1;
@@ -176,7 +173,11 @@ function startMap(data) {
     document.title = `{{NAME}} — ${texts.join(' › ')}`;
     // A part that the view does not show is not selected (12f).
     if (state.sel !== null && boxesOf(svg, state.sel).length === 0) state.sel = null;
-    if (state.view === 'change') paintChange(svg, changeMarks(change, level, parts, levels), frameOf(level.places, true));
+    if (state.view === 'change') {
+      const marks = changeMarks(change, level, parts, levels);
+      for (const { part } of quietPlaces(level.places, models.plain)) marks.boxes.set(part, quietMark(models.plain.nodes.get(part), models.plain.nodes));
+      paintChange(svg, marks, frameOf(level.places, true));
+    }
     drawFacts();
     showLegendFor();
     const picture = pictureOf(placesOf(level, state.view === 'change'), state.view === 'change');

@@ -7,6 +7,7 @@
 //! order that the spec gives, so the same level gives the same bytes on
 //! each computer (08b, "Numbers and sameness").
 
+mod arrow;
 mod aspect;
 #[cfg(any(test, feature = "reference"))]
 pub mod checks;
@@ -27,12 +28,13 @@ use ikarita_model::StableName;
 use crate::levels::{Band, LevelPicture};
 use crate::request::Look;
 
+pub use arrow::{Arrow, Direction};
 pub(crate) use items::{outside_size, path_width};
 pub use number::Decimal;
+pub(crate) use of_request::path_places;
 pub use of_request::{RequestPlace, RowPlace, WordPlace};
-pub(crate) use of_request::{head_width, path_places};
-pub use quiet::QuietPlaces;
-pub(crate) use quiet::{Block, QUIET_HEIGHT, quiet_width};
+pub(crate) use quiet::{Block, QUIET_HEIGHT, QUIET_STEP, fit, quiet_width};
+pub use quiet::{QuietPlace, QuietPlaces};
 
 /// The size of a box of the band `code` or `store`, and of the box of the
 /// open part (08a).
@@ -235,36 +237,6 @@ pub struct LinePlace {
     pub word: Option<WordPlace>,
     /// True for a line that shows only with a selected end (33a).
     pub quiet: bool,
-}
-
-/// The point and the direction of the arrow head of a line.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct Arrow {
-    pub x: Decimal,
-    pub y: Decimal,
-    pub direction: Direction,
-}
-
-/// The direction of an arrow head.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Direction {
-    Down,
-    Up,
-    Right,
-    Left,
-}
-
-impl Direction {
-    /// The machine value: `down`, `up`, `right` or `left`.
-    #[must_use]
-    pub const fn as_str(self) -> &'static str {
-        match self {
-            Direction::Down => "down",
-            Direction::Up => "up",
-            Direction::Right => "right",
-            Direction::Left => "left",
-        }
-    }
 }
 
 /// The places of the picture of one level (08a, 08b). The order of the

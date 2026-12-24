@@ -3,14 +3,14 @@
     {
       "open": null,
       "width": 726,
-      "height": 434,
+      "height": 428,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 666,
-        "height": 270,
-        "heightNow": 270
+        "height": 264,
+        "heightNow": 264
       },
       "head": {
         "x": 44,
@@ -61,35 +61,39 @@
           [
             "empty",
             552,
-            182
+            182,
+            "1 file"
           ],
           [
             "labels",
             552,
-            234
+            232,
+            "1 file"
           ],
           [
             "prices",
             552,
-            286
+            282,
+            "1 file"
           ],
           [
             "stock",
             552,
-            338
+            332,
+            "1 file"
           ]
         ]
       }
     },
     {
       "open": "go-module:.",
-      "width": 988,
+      "width": 987,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 928,
+        "width": 927,
         "height": 342,
         "heightNow": 342
       },
@@ -178,12 +182,13 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 144,
+        "width": 143,
         "boxes": [
           [
             "tools/export",
             790,
-            182
+            182,
+            "1 part inside"
           ]
         ]
       }

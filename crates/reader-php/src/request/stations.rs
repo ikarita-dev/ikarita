@@ -2,7 +2,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use ikarita_model::{PartFact, STATIC_FOLDER, StableName, Station};
 
-use super::{Folders, Passes, find};
+use super::{Answer, Folders, Passes, find};
 use crate::apps::{App, Source};
 use crate::child::PhpFiles;
 use crate::classes::Classes;
@@ -60,8 +60,19 @@ pub(crate) fn add(
             let own = folders[at].way_in.as_ref().map(|(_, name)| name.clone());
             own.filter(closures)
         });
+        // The code that this way in runs: a plugin with routes of its own is
+        // not the answer of the App.
+        let of_way_in = |answer: &&Answer| {
+            way_in.as_ref() == Some(&self::way_in(&folders[at], &answer.place.path))
+        };
+        let answer = common(
+            app,
+            answers()
+                .filter(of_way_in)
+                .map(|answer| answer.file.as_str())
+                .collect(),
+        );
         stations.extend(way_in.map(|name| (name, Station::WayIn)));
-        let answer = common(app, answers().map(|answer| answer.file.as_str()).collect());
         match (&answer, stations.first().cloned()) {
             (Some(answer), _) => stations.push((part_of(answer), Station::Answer)),
             // The file of the routes answers each route itself.
@@ -126,30 +137,28 @@ fn is_model(files: &PhpFiles, classes: &Classes<'_>, at: usize, path: &str) -> b
     false
 }
 
-/// The folder that holds at least four fifths of the files: the known
-/// folder of the framework when it is there, else the deepest one. With no
-/// such folder, the one with the most files. A file directly in the folder
+/// The folder that holds at least four fifths of the files, the deepest one;
+/// with no such folder, the one with the most files. The known folder of the
+/// framework comes first when it holds as many. A file directly in the folder
 /// of the App is itself the station.
 fn common(app: &App, files: BTreeSet<&str>) -> Option<String> {
-    let enough = |folder: &str| {
-        let count = files
-            .iter()
-            .filter(|path| at_or_below(folder, path))
-            .count();
-        count * 5 >= files.len() * 4
+    let held = |folder: &str| {
+        let below = files.iter().filter(|path| at_or_below(folder, path));
+        below.count()
     };
+    let enough = |folder: &str| held(folder) * 5 >= files.len() * 4;
     let known = known(app).map(|path| in_folder(&app.folder, path));
-    if let Some(known) = known
-        .into_iter()
-        .find(|folder| !files.is_empty() && enough(folder))
-    {
-        return Some(known);
-    }
     let mut counts: BTreeMap<&str, usize> = BTreeMap::new();
     for path in &files {
         *counts.entry(folder_of(path)).or_default() += 1;
     }
-    let (most, _) = counts.into_iter().rev().max_by_key(|(_, count)| *count)?;
+    let (most, count) = counts.into_iter().rev().max_by_key(|(_, count)| *count)?;
+    if let Some(known) = known
+        .into_iter()
+        .find(|folder| enough(folder) || held(folder) >= count)
+    {
+        return Some(known);
+    }
     if most == app.folder {
         return files.first().map(|path| (*path).to_owned());
     }

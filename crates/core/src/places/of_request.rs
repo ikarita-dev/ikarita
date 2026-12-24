@@ -3,10 +3,7 @@
 
 use ikarita_model::StableName;
 
-use super::{
-    Arrow, Decimal, GAP_X, HEAD_CHAR, HEAD_CHARS, HEAD_PAD, PATH_HEIGHT, PathPlace, path_width,
-    text_width,
-};
+use super::{Arrow, Decimal, GAP_X, PATH_HEIGHT, PathPlace, path_width};
 use crate::levels::LevelPicture;
 
 /// One row of a frame: a file or a folder with no box of its own.
@@ -37,11 +34,6 @@ pub struct WordPlace {
     pub text: String,
     pub x: Decimal,
     pub y: Decimal,
-}
-
-/// The width of the head of a frame with this text (20b).
-pub(crate) fn head_width(text: &str) -> Decimal {
-    Decimal::of(text_width(text, HEAD_PAD, HEAD_CHAR, HEAD_CHARS))
 }
 
 /// The boxes of the path of a picture, with their middle at `middle` (20b).

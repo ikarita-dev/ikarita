@@ -24,7 +24,7 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`crates/core/src/places/of_request.rs:4`](../../../../../crates/core/src/places/of_request.rs#L4)
-- [module `ikarita-core::levels`](../levels.md) · approximate · `use` line · [`crates/core/src/places/of_request.rs:10`](../../../../../crates/core/src/places/of_request.rs#L10)
+- [module `ikarita-core::levels`](../levels.md) · approximate · `use` line · [`crates/core/src/places/of_request.rs:7`](../../../../../crates/core/src/places/of_request.rs#L7)
 
 ## Used by
 

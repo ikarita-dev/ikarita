@@ -244,13 +244,13 @@
     },
     {
       "open": "php-app:desk",
-      "width": 600,
+      "width": 598,
       "height": 480,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 539.4,
+        "width": 537.4,
         "height": 192,
         "heightNow": 192
       },
@@ -318,7 +318,7 @@
         }
       ],
       "quiet": {
-        "width": 167,
+        "width": 165,
         "boxes": [
           [
             "desk/bin",
@@ -328,7 +328,7 @@
           [
             "desk/config/packages",
             378.4,
-            234
+            232
           ]
         ]
       }

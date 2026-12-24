@@ -92,20 +92,20 @@
     },
     {
       "open": "php-app:.",
-      "width": 1224,
-      "height": 684,
+      "width": 1152,
+      "height": 660,
       "rowCount": 2,
       "frame": {
-        "x": 96,
-        "y": 96,
-        "width": 1104,
+        "x": 84,
+        "y": 84,
+        "width": 1044,
         "height": 396,
         "heightNow": 396
       },
       "head": {
-        "x": 120,
-        "y": 106,
-        "width": 308,
+        "x": 108,
+        "y": 94,
+        "width": 320,
         "height": 28,
         "text": "Laravel app recipes · 2 files at the top"
       },
@@ -113,7 +113,7 @@
         {
           "name": null,
           "text": "content-laravel",
-          "x": 512.2,
+          "x": 470.2,
           "y": 24,
           "width": 141,
           "height": 34
@@ -121,13 +121,13 @@
         {
           "name": "php-app:.",
           "text": "recipes",
-          "x": 687.2,
+          "x": 645.2,
           "y": 24,
           "width": 96.6,
           "height": 34
         }
       ],
-      "contains": "M735.5 58V96",
+      "contains": "M693.5 58V84",
       "boxes": [
         {
           "part": "route-file:routes",
@@ -135,8 +135,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 120,
-          "y": 240,
+          "x": 108,
+          "y": 228,
           "width": 228,
           "height": 96,
           "look": "large",
@@ -149,8 +149,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 432,
-          "y": 144,
+          "x": 396,
+          "y": 132,
           "width": 324,
           "height": 300,
           "look": "frame",
@@ -162,8 +162,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 456,
-          "y": 192,
+          "x": 420,
+          "y": 180,
           "width": 276,
           "height": 168,
           "look": "frame",
@@ -175,8 +175,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 480,
-          "y": 240,
+          "x": 444,
+          "y": 228,
           "width": 228,
           "height": 96,
           "look": "large",
@@ -189,8 +189,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 456,
-          "y": 393,
+          "x": 420,
+          "y": 381,
           "width": 276,
           "height": 30,
           "look": "small",
@@ -202,8 +202,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 840,
-          "y": 144,
+          "x": 780,
+          "y": 132,
           "width": 312,
           "height": 96,
           "look": "frame",
@@ -215,8 +215,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 864,
-          "y": 189,
+          "x": 804,
+          "y": 177,
           "width": 264,
           "height": 30,
           "look": "small",
@@ -229,8 +229,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 372,
-          "y": 564,
+          "x": 336,
+          "y": 540,
           "width": 204,
           "height": 96
         },
@@ -240,8 +240,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 612,
-          "y": 564,
+          "x": 576,
+          "y": 540,
           "width": 204,
           "height": 96
         }
@@ -251,10 +251,10 @@
           "from": "php-folder:app/Http/Controllers",
           "to": "php-folder:app/Support",
           "removed": false,
-          "path": "M480 324L452 324Q444 324 444 332L444 390Q444 396 450 396L449 396",
+          "path": "M444 312L416 312Q408 312 408 320L408 378Q408 384 414 384L413 384",
           "arrow": {
-            "x": 456,
-            "y": 396,
+            "x": 420,
+            "y": 384,
             "direction": "right"
           },
           "quiet": true
@@ -263,26 +263,26 @@
           "from": "php-folder:app/Http/Controllers",
           "to": "template-folder:resources/views",
           "removed": false,
-          "path": "M696 240L696 234Q696 228 702 228L833 228",
+          "path": "M660 228L660 222Q660 216 666 216L773 216",
           "arrow": {
-            "x": 840,
-            "y": 228,
+            "x": 780,
+            "y": 216,
             "direction": "right"
           },
           "word": {
             "text": "shows",
-            "x": 756,
-            "y": 219
+            "x": 726,
+            "y": 207
           }
         },
         {
           "from": "php-folder:app/Http/Controllers",
           "to": "template-folder:resources/views/recipes",
           "removed": false,
-          "path": "M708 252L844 252Q852 252 852 244L852 222Q852 216 858 216L857 216",
+          "path": "M672 252L784 252Q792 252 792 244L792 210Q792 204 798 204L797 204",
           "arrow": {
-            "x": 864,
-            "y": 216,
+            "x": 804,
+            "y": 204,
             "direction": "right"
           },
           "quiet": true
@@ -291,10 +291,10 @@
           "from": "php-folder:app/Support",
           "to": "content-folder:content",
           "removed": false,
-          "path": "M456 420L450 420Q444 420 444 426L444 557",
+          "path": "M420 408L414 408Q408 408 408 414L408 533",
           "arrow": {
-            "x": 444,
-            "y": 564,
+            "x": 408,
+            "y": 540,
             "direction": "down"
           }
         },
@@ -302,10 +302,10 @@
           "from": "php-folder:app/Support",
           "to": "content-folder:resources/data",
           "removed": false,
-          "path": "M732 420L738 420Q744 420 744 426L744 557",
+          "path": "M696 408L702 408Q708 408 708 414L708 533",
           "arrow": {
-            "x": 744,
-            "y": 564,
+            "x": 708,
+            "y": 540,
             "direction": "down"
           }
         },
@@ -313,30 +313,30 @@
           "from": "route-file:routes",
           "to": "php-folder:app/Http/Controllers",
           "removed": false,
-          "path": "M348 288L473 288",
+          "path": "M336 276L437 276",
           "arrow": {
-            "x": 480,
-            "y": 288,
+            "x": 444,
+            "y": 276,
             "direction": "right"
           },
           "word": {
             "text": "runs",
-            "x": 399,
-            "y": 279
+            "x": 357,
+            "y": 267
           }
         }
       ],
       "request": {
-        "path": "M12 288L113 288",
+        "path": "M12 276L101 276",
         "arrow": {
-          "x": 120,
-          "y": 288,
+          "x": 108,
+          "y": 276,
           "direction": "right"
         },
         "word": {
           "text": "request",
           "x": 12,
-          "y": 279
+          "y": 267
         }
       }
     },

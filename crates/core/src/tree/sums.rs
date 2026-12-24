@@ -4,7 +4,7 @@ use std::collections::BTreeMap;
 
 use ikarita_model::StableName;
 
-use super::words::{EMPTY, HIDDEN, MAP, THIRD_PARTY, UNKNOWN, new_word};
+use super::words::{CI, EMPTY, HIDDEN, MAP, THIRD_PARTY, UNKNOWN, new_word};
 
 /// The reason of one file, for the count of a folder.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
@@ -57,6 +57,11 @@ impl Sum {
         }
         if self.reasons.is_empty() {
             return Some(EMPTY.to_owned());
+        }
+        // What a person looks for there (D772).
+        let ci = Why::Word(CI.to_owned());
+        if names.first() == Some(&".github") && self.reasons.contains_key(&ci) {
+            return Some(new_word(CI, names).to_owned());
         }
         let weak = |why: &Why| matches!(why, Why::Word(word) if [HIDDEN, UNKNOWN, MAP].contains(&word.as_str()));
         let mut known: Vec<(&Why, usize)> = self.reasons.iter().map(|(w, n)| (w, *n)).collect();

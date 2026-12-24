@@ -6,6 +6,12 @@ function section(cls, title, count, content) {
   return element('section', `card-section ${cls}`, [heading, content]);
 }
 
+// The first 30 rows, then the rest behind `and N more` (D314).
+function longList(cls, rows) {
+  return [element('ul', cls, rows.slice(0, 30)),
+    rows.length > 30 && element('details', 'more-items', [element('summary', null, `and ${rows.length - 30} more`), element('ul', cls, rows.slice(30))])];
+}
+
 // The lines of now of the level of the parent, and the parts at depth 2
 // or more of the impact walk (07b).
 function neighboursOf(part, { levels, relations, parts }) {
@@ -66,7 +72,8 @@ function entrySection(part, world) {
   const items = [];
   const owners = [part, ...insideParts(part.name, world.parts)];
   for (const owner of owners) {
-    for (const item of owner.entryPoints) items.push({ item, owner, page: false, change: null });
+    // The card of the way in has the routes in their own list (33a).
+    for (const item of owner.entryPoints) if (item.interface !== 'rest' || !hasFacts(part) || hasFiles(part)) items.push({ item, owner, page: false, change: null });
     for (const item of owner.pages) items.push({ item, owner, page: true, change: null });
   }
   const changes = world.view === 'change' && world.change
@@ -93,9 +100,5 @@ function entrySection(part, world) {
     ]),
     element('div', 'entry-place', placeNode(world.links, item.place, change === 'removed')),
   ]));
-  // The first 30 items, then the rest behind `and N more` (D314).
-  return section('entries', 'Entry points and pages', items.length, [
-    element('ul', 'entry-list', rows.slice(0, 30)),
-    rows.length > 30 && element('details', 'more-items', [element('summary', null, `and ${rows.length - 30} more`), element('ul', 'entry-list', rows.slice(30))]),
-  ]);
+  return section('entries', 'Entry points and pages', items.length, longList('entry-list', rows));
 }

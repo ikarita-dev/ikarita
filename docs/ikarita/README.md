@@ -90,7 +90,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-7 of 666 parts have no description.
+7 of 668 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
@@ -149,6 +149,6 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 7
 
 - [content folder `crates/model/catalog`](data-store/content-folder-crates~2fmodel~2fcatalog.md) · Content folder: files `3 .txt`. · uses 0, used by 1
-- [content folder `crates/view/files`](data-store/content-folder-crates~2fview~2ffiles.md) · Content folder: files `35 .js, 11 .css, 1 .html`. · uses 0, used by 1
+- [content folder `crates/view/files`](data-store/content-folder-crates~2fview~2ffiles.md) · Content folder: files `36 .js, 11 .css, 1 .html`. · uses 0, used by 1
 - [content folder `skill`](data-store/content-folder-skill.md) · Content folder: files `1 .md`. · uses 0, used by 1
 - [R2 bucket `ikarita-shares`](data-store/r2-ikarita-shares.md) · R2 bucket: binding `SHARES`, bucket name `ikarita-shares`. · uses 0, used by 1

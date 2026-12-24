@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 726,
+      "width": 745,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 666,
+        "width": 685,
         "height": 342,
         "heightNow": 342
       },
@@ -101,12 +101,13 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates",
             552,
-            182
+            182,
+            "2 parts inside"
           ]
         ]
       }

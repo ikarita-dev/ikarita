@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 602,
+      "width": 598,
       "height": 628,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 541.8,
+        "width": 537.8,
         "height": 492,
         "heightNow": 492
       },
@@ -90,7 +90,7 @@
         }
       ],
       "quiet": {
-        "width": 191,
+        "width": 187,
         "boxes": [
           [
             "examples/shop-demo",
@@ -100,17 +100,17 @@
           [
             "target/debug/build",
             356.8,
-            234
+            232
           ],
           [
             "tools/shop-orphan",
             356.8,
-            286
+            282
           ],
           [
             "vendor",
             356.8,
-            338
+            332
           ]
         ]
       }

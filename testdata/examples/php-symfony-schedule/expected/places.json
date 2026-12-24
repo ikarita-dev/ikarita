@@ -120,7 +120,7 @@
       "frame": {
         "x": 191.6,
         "y": 242,
-        "width": 501.6,
+        "width": 505.6,
         "height": 192,
         "heightNow": 192
       },
@@ -232,7 +232,7 @@
         }
       ],
       "quiet": {
-        "width": 122,
+        "width": 126,
         "boxes": [
           [
             "bin",

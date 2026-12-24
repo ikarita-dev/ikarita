@@ -47,15 +47,15 @@
     },
     {
       "open": "go-module:.",
-      "width": 679,
-      "height": 538,
+      "width": 677,
+      "height": 528,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 618.6,
-        "height": 374,
-        "heightNow": 374
+        "width": 616.6,
+        "height": 364,
+        "heightNow": 364
       },
       "head": {
         "x": 44,
@@ -98,7 +98,7 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 167,
+        "width": 165,
         "boxes": [
           [
             ".hidden",
@@ -108,27 +108,27 @@
           [
             "_examples/demo",
             457.6,
-            234
+            232
           ],
           [
             "node_modules",
             457.6,
-            286
+            282
           ],
           [
             "target/build",
             457.6,
-            338
+            332
           ],
           [
             "testdata/sample",
             457.6,
-            390
+            382
           ],
           [
             "vendor",
             457.6,
-            442
+            432
           ]
         ]
       }

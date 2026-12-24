@@ -36,16 +36,16 @@ function itemGroup(place, part, look) {
 }
 
 // The box of a top folder with no part in the picture (D759): the name and
-// the reason of its row in the list.
+// the reason of its row in the list, or how much is inside (D773).
 function quietGroup(place, part, node) {
-  return itemGroup({ ...place, look: 'small', height: QUIET_HEIGHT, name: node.label, text: node.part ? '' : node.why }, part, {});
+  return itemGroup({ ...place, look: 'small', height: QUIET_HEIGHT, name: node.label, text: place.inside || node.why }, part, {});
 }
 
 // The quiet boxes of a level, as `{ part, x, y, width }`. A folder that is
 // a part of another picture keeps the name of the part.
 function quietPlaces(places, model) {
   const { width, boxes } = places.quiet || { boxes: [] };
-  return boxes.map(([path, x, y]) => ({ part: model.nodes.get(model.folders.get(path)).key, x, y, width }));
+  return boxes.map(([path, x, y, inside]) => ({ part: model.nodes.get(model.paths.get(path)).key, x, y, width, inside }));
 }
 
 // The files and the folders of a frame with no box of their own; a click
@@ -69,29 +69,27 @@ function requestNode({ path, arrow, word }) {
   ]);
 }
 
-// The top folders with a quiet box as parts of the page, each with its row
-// of the list: the box, the row and the card say the same.
-function quietParts(levels, model) {
-  const { nodes } = model;
-  return levels.flatMap((level) => quietPlaces(level.places, model).filter(({ part }) => !nodes.get(part).part).map(({ part: name }) => [name, {
-    name, role: 'folder', word: 'folder', label: nodes.get(name).label, parent: level.open, quiet: nodes.get(name),
-    facts: [], outputs: [], tags: [], entryPoints: [], pages: [], code: { path: `${name.slice(4)}/`, line: null },
-  }]));
+// A folder as a part of the page (20a).
+function folderPart(name, label, parent, path, more) {
+  return [name, {
+    name, role: 'folder', word: 'folder', label, parent, ...more,
+    facts: [], outputs: [], tags: [], entryPoints: [], pages: [], code: { path, line: null },
+  }];
 }
 
-// The card of such a folder: its reason and its rows.
-function quietSections(part, world) {
-  const { why, children } = part.quiet;
-  const rows = children.map((key) => {
-    const node = world.nodes.get(key);
-    return element('li', null, node.part ? partLink(node.part, 'inside-part', world.show)
-      : [pathName(node.label, 'row-name'), node.why && element('span', 'item-text', node.why)]);
-  });
-  return [
-    why && section('about', 'Why it has no part on the map', null, element('p', null, `${why}.`)),
-    rows.length > 0 && section('inside-items', 'Inside', rows.length, [
-      element('ul', 'inside-list rows', rows.slice(0, 30)),
-      rows.length > 30 && element('p', 'inside-relations', `and ${rows.length - 30} more, in the list "Parts".`),
-    ]),
-  ];
+// The top folders with a quiet box, each with its row of the list: the box,
+// the row and the card say the same.
+function quietParts(levels, model) {
+  const { nodes } = model;
+  return levels.flatMap((level) => quietPlaces(level.places, model).filter(({ part }) => !nodes.get(part).part)
+    .map(({ part }) => folderPart(part, nodes.get(part).label, level.open, `${part.slice(4)}/`, { quiet: nodes.get(part) })));
+}
+
+// The mark of a quiet box in the change view: its own sign, or a sign below
+// it (12c).
+function quietMark(node, nodes) {
+  const own = SIGN_MARKS[node.sign];
+  if (own) return { ...CHANGE_MARKS[own], stale: false };
+  const below = (at) => at.children.map((key) => nodes.get(key)).some((child) => child.sign || below(child));
+  return below(node) ? { cls: 'm-changed', word: CHANGED_INSIDE, stale: false } : null;
 }

@@ -6,9 +6,9 @@ use ikarita_model::{StableName, Station};
 
 use super::shapes::{GRID, Rect, on_grid, text_width};
 use super::{Item, Look};
-use crate::places::{Block, QUIET_HEIGHT, quiet_width};
 use crate::tree::TopFolder;
 
+mod quiet;
 mod sizes;
 
 use sizes::{len, need, rows, split};
@@ -25,15 +25,15 @@ const ROW_STEP: i32 = 24;
 pub(super) const HEAD: i32 = 48;
 const PAD: i32 = 24;
 /// The space between two columns: a line with its word passes there.
-const COLUMN_GAP: i32 = 84;
+const COLUMN_GAP: i32 = 60;
 /// The space between two large items of a column.
 const GAP: i32 = 48;
 /// The lanes beside the small boxes between two stations: the lines from
 /// one to the other, with their words, are at the left.
-const LANE_LEFT: i32 = 96;
-const LANE_RIGHT: i32 = 36;
+const LANE_LEFT: i32 = 72;
+const LANE_RIGHT: i32 = 24;
 /// The lanes inside the frame of the App, right of its columns and below.
-const APP_RIGHT: i32 = 48;
+const APP_RIGHT: i32 = 36;
 const APP_BOTTOM: i32 = 48;
 /// The tenths of a point of one character of a name, of a line of facts,
 /// and of a row.
@@ -69,6 +69,8 @@ pub(super) struct Layout<'a> {
     pub rows: Vec<PlacedRow<'a>>,
     /// The top folders with no part, and the size of their boxes.
     pub quiet: Vec<(&'a TopFolder, Rect)>,
+    /// The free space below each column: its x, its y and its width.
+    pub below: Vec<(i32, i32, i32)>,
 }
 
 impl<'a> Layout<'a> {
@@ -105,6 +107,7 @@ impl<'a> Layout<'a> {
                 layout.align(first.0, first.1);
             }
             bottom = bottom.max(next - GAP);
+            layout.below.push((left, next, width));
             left += width + COLUMN_GAP;
         }
         for placed in &layout.boxes {
@@ -120,62 +123,6 @@ impl<'a> Layout<'a> {
             height: bottom + APP_BOTTOM - y,
         };
         layout
-    }
-
-    /// Places the quiet boxes at the right in the frame, where no line
-    /// passes (33a, D759): the top folders with no part, and the parts at the
-    /// top that are no station, together in the order of the list. `size`
-    /// gives the size of the picture for a size of the frame.
-    pub(super) fn quiet(
-        &mut self,
-        items: &'a [Item],
-        folders: &'a [TopFolder],
-        size: impl Fn(i32, i32) -> (f64, f64),
-    ) {
-        let mut all: Vec<(bool, bool, &str, Result<&'a Item, &'a TopFolder>)> = items
-            .iter()
-            .filter(|item| !item.is_big())
-            .map(|item| {
-                let is_file = !item.name.ends_with('/');
-                (item.removed, is_file, item.name.as_str(), Ok(item))
-            })
-            .chain(
-                folders
-                    .iter()
-                    .map(|f| (false, false, f.name.as_str(), Err(f))),
-            )
-            .collect();
-        if all.is_empty() {
-            return;
-        }
-        all.sort_by_key(|(removed, is_file, name, _)| (*removed, *is_file, *name));
-        let widths = all.iter().map(|(.., name, one)| {
-            let text = match one {
-                Ok(item) => item.text.as_deref(),
-                Err(folder) => folder.word.as_deref(),
-            };
-            quiet_width(name, text)
-        });
-        let width = on_grid(widths.max().unwrap_or(0));
-        let frame = self.frame;
-        let block = Block::best(all.len(), width, f64::from(frame.height), |more, least| {
-            size(frame.width + more, frame.height.max(least))
-        });
-        for (number, (.., one)) in all.into_iter().enumerate() {
-            let (x, y) = block.at(number);
-            let rect = Rect {
-                x: frame.right() + x,
-                y: frame.y + y,
-                width,
-                height: QUIET_HEIGHT,
-            };
-            match one {
-                Ok(item) => self.boxes.push(Placed { item, rect }),
-                Err(folder) => self.quiet.push((folder, rect)),
-            }
-        }
-        self.frame.width = on_grid(frame.width + block.width);
-        self.frame.height = on_grid(frame.height.max(block.height));
     }
 
     /// Moves the first column down, so that the line from the way in to the
@@ -201,6 +148,9 @@ impl<'a> Layout<'a> {
             }
             for row in &mut self.rows[..rows] {
                 row.rect.y += answer - way_in;
+            }
+            for column in &mut self.below {
+                column.1 += answer - way_in;
             }
         }
     }

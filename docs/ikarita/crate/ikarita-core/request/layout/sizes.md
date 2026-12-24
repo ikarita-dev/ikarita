@@ -26,14 +26,16 @@ None.
 
 ## Used by
 
-None.
+- [module `ikarita-core::request::layout::quiet`](quiet.md) · approximate · `use` line · [`crates/core/src/request/layout/quiet.rs:3`](../../../../../../crates/core/src/request/layout/quiet.rs#L3)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita_core__request__layout__quiet["module quiet"]
   crate__ikarita_core__request__layout__sizes["module sizes"]:::this
+  crate__ikarita_core__request__layout__quiet -.-> crate__ikarita_core__request__layout__sizes
   crate__ikarita_core__request__layout__sizes -.-> crate__ikarita_model
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

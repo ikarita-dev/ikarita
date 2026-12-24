@@ -9,7 +9,7 @@ use crate::tree::TopFolder;
 
 /// The height of a quiet box: its name and its reason, each on one line.
 pub(crate) const QUIET_HEIGHT: i32 = 42;
-const STEP: i32 = 52;
+pub(crate) const QUIET_STEP: i32 = 50;
 const GAP: i32 = 12;
 /// The space above the first box (the head of the frame is there), below
 /// the last one, and right of the block.
@@ -21,16 +21,36 @@ const PAD: i32 = 24;
 const LEAST: i32 = 120;
 const MOST: i32 = 260;
 const MOST_REASON: i32 = 156;
-const SIDES: i32 = 42;
-const NAME: i32 = 78;
+const SIDES: i32 = 46;
+const NAME: i32 = 74;
 const REASON: i32 = 66;
 
 /// The places of the quiet boxes: they have one size.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct QuietPlaces {
     pub width: Decimal,
-    /// The path of each folder, its x and its y.
-    pub boxes: Vec<(String, Decimal, Decimal)>,
+    pub boxes: Vec<QuietPlace>,
+}
+
+/// The place of the box of one top folder.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct QuietPlace {
+    pub path: String,
+    pub x: Decimal,
+    pub y: Decimal,
+    /// What is in the folder, when its row of the list has no reason (D773).
+    pub inside: Option<String>,
+}
+
+impl QuietPlace {
+    pub(crate) fn new(folder: &TopFolder, x: Decimal, y: Decimal) -> Self {
+        QuietPlace {
+            path: folder.path.clone(),
+            x,
+            y,
+            inside: folder.is_counted.then(|| folder.text.clone()),
+        }
+    }
 }
 
 /// The columns and the size of the block.
@@ -55,6 +75,13 @@ pub(crate) fn quiet_width(name: &str, text: Option<&str>) -> i32 {
         .clamp(LEAST, MOST)
 }
 
+/// The scale of a picture of this size in the stage of 20b.
+pub(crate) fn fit((width, height): (f64, f64)) -> f64 {
+    (STAGE_WIDTH / width)
+        .min(STAGE_HEIGHT / height)
+        .min(LARGEST_FIT)
+}
+
 impl Block {
     /// The block of `count` boxes with the columns that show the picture
     /// largest in the stage of 20b; then the one that makes the frame the
@@ -74,12 +101,9 @@ impl Block {
                 box_width,
                 rows,
                 width: columns * (box_width + GAP) - GAP + PAD,
-                height: TOP + rows * STEP - (STEP - QUIET_HEIGHT) + PAD,
+                height: TOP + rows * QUIET_STEP - (QUIET_STEP - QUIET_HEIGHT) + PAD,
             };
-            let (width, height) = size(block.width, block.height);
-            let fit = (STAGE_WIDTH / width)
-                .min(STAGE_HEIGHT / height)
-                .min(LARGEST_FIT);
+            let fit = fit(size(block.width, block.height));
             let more = (f64::from(block.height) - frame).max(0.0);
             let is_better = best
                 .as_ref()
@@ -106,7 +130,7 @@ impl Block {
         let number = i32::try_from(number).unwrap_or(0);
         (
             number / self.rows * (self.box_width + GAP),
-            TOP + number % self.rows * STEP,
+            TOP + number % self.rows * QUIET_STEP,
         )
     }
 }
@@ -121,7 +145,7 @@ pub(super) fn with_block(picture: &LevelPicture, make: impl Fn(f64) -> LevelPlac
     let widths = picture
         .quiet
         .iter()
-        .map(|folder: &TopFolder| quiet_width(&folder.name, folder.word.as_deref()));
+        .map(|folder: &TopFolder| quiet_width(&folder.name, Some(&folder.text)));
     // The size of a picture is far below 2⁵³.
     #[allow(clippy::cast_precision_loss)]
     let (width, height) = (placed.width as f64, placed.height as f64);
@@ -161,11 +185,8 @@ fn add(placed: &mut LevelPlaces, picture: &LevelPicture, block: &Block) {
             .enumerate()
             .map(|(number, folder)| {
                 let (x, y) = block.at(number);
-                (
-                    folder.path.clone(),
-                    Decimal::of(right + f64::from(x)),
-                    Decimal::of(frame.y.value() + f64::from(y)),
-                )
+                let (x, y) = (right + f64::from(x), frame.y.value() + f64::from(y));
+                QuietPlace::new(folder, Decimal::of(x), Decimal::of(y))
             })
             .collect(),
     });

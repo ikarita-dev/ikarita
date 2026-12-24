@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 452,
+      "width": 626,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 391.6,
+        "width": 565.6,
         "height": 192,
         "heightNow": 192
       },
@@ -43,7 +43,22 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 150,
+        "boxes": [
+          [
+            "packages",
+            421.6,
+            182
+          ],
+          [
+            "templates/new",
+            421.6,
+            232
+          ]
+        ]
+      }
     },
     {
       "open": "js-app:good",

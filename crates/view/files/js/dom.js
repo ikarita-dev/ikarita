@@ -9,12 +9,12 @@ const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
 function append(node, content) {
   if (Array.isArray(content)) for (const item of content) append(node, item);
   else if (content !== undefined && content !== null && content !== false) node.append(content);
+  return node;
 }
 
 function filled(node, attributes, content) {
   for (const [key, value] of Object.entries(attributes || {})) node.setAttribute(key, String(value));
-  append(node, content);
-  return node;
+  return append(node, content);
 }
 
 function element(tag, className, content, attributes) {
@@ -24,8 +24,8 @@ function element(tag, className, content, attributes) {
 }
 
 // A path or a route that breaks only after a `/` (D444).
-function breakable(text) {
-  return text.split(/(?<=\/)/).map((piece) => [piece, element('wbr')]);
+function breakable(text, after = /(?<=\/)/) {
+  return text.split(after).map((piece) => [piece, element('wbr')]);
 }
 
 function svgElement(tag, attributes, content) {
@@ -82,10 +82,7 @@ function withCode(text) {
 // The byte order of two texts: the order of their UTF-8 bytes, which is
 // the order of their code points (the order of the stable names, 02c).
 function codeOrder(a, b) {
-  const x = Array.from(a, (c) => c.codePointAt(0));
-  const y = Array.from(b, (c) => c.codePointAt(0));
-  for (let i = 0; i < x.length && i < y.length; i += 1) {
-    if (x[i] !== y[i]) return x[i] - y[i];
-  }
-  return x.length - y.length;
+  const [x, y] = [[...a], [...b]];
+  const at = x.findIndex((c, i) => c !== y[i]);
+  return at === -1 || at >= y.length ? x.length - y.length : x[at].codePointAt(0) - y[at].codePointAt(0);
 }

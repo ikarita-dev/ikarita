@@ -120,12 +120,20 @@ impl<'a> WordData<'a> {
     }
 }
 
-/// `{ width, boxes: [[path, x, y]] }`: the page takes the name and the
-/// reason from the row of the list with this path.
+/// `{ width, boxes: [[path, x, y, inside?]] }`: the page takes the name and
+/// the reason from the row of the list with this path; `inside` says how
+/// much is in a folder with no reason.
 #[derive(Serialize)]
 struct QuietData<'a> {
     width: Number,
-    boxes: Vec<(&'a str, Number, Number)>,
+    boxes: Vec<QuietBox<'a>>,
+}
+
+#[derive(Serialize)]
+#[serde(untagged)]
+enum QuietBox<'a> {
+    Row(&'a str, Number, Number),
+    Counted(&'a str, Number, Number, &'a str),
 }
 
 impl<'a> QuietData<'a> {
@@ -135,7 +143,13 @@ impl<'a> QuietData<'a> {
             boxes: quiet
                 .boxes
                 .iter()
-                .map(|(path, x, y)| (path.as_str(), Number(*x), Number(*y)))
+                .map(|place| {
+                    let (path, x, y) = (place.path.as_str(), Number(place.x), Number(place.y));
+                    match &place.inside {
+                        Some(inside) => QuietBox::Counted(path, x, y, inside),
+                        None => QuietBox::Row(path, x, y),
+                    }
+                })
                 .collect(),
         }
     }

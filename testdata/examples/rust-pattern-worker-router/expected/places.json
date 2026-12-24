@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 618,
+      "width": 637,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 557.2,
+        "width": 576.2,
         "height": 342,
         "heightNow": 342
       },
@@ -79,25 +79,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "src",
             443.2,
-            182
+            182,
+            "2 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:items-worker",
-      "width": 726,
+      "width": 745,
       "height": 436,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 242,
-        "width": 666,
+        "width": 685,
         "height": 192,
         "heightNow": 192
       },
@@ -176,17 +177,19 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "src",
             552,
-            290
+            290,
+            "2 parts inside"
           ],
           [
             "web",
             552,
-            342
+            340,
+            "2 parts inside"
           ]
         ]
       }

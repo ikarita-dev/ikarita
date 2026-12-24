@@ -197,7 +197,7 @@ function drawLevel(svg, view, entering) {
     lines.classList.add('entering');
     boxes.classList.add('entering');
   }
-  svg.setAttribute('class', `map view-${view.view}`);
+  svg.setAttribute('class', `map view-${view.view}${places.request ? ' has-request' : ''}`);
   svg.replaceChildren(path, frames, lines, words, boxes);
 }
 

@@ -358,20 +358,21 @@
           [
             "apps/guide/docs",
             385.6,
-            182
+            182,
+            "1 file"
           ]
         ]
       }
     },
     {
       "open": "js-app:apps/lessons",
-      "width": 621,
+      "width": 619,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 561,
+        "width": 559,
         "height": 342,
         "heightNow": 342
       },
@@ -461,7 +462,7 @@
         }
       ],
       "quiet": {
-        "width": 167,
+        "width": 165,
         "boxes": [
           [
             "apps/lessons/content/lessons",
@@ -638,20 +639,21 @@
           [
             "apps/pages/posts",
             385.6,
-            182
+            182,
+            "1 file"
           ]
         ]
       }
     },
     {
       "open": "js-app:apps/paths",
-      "width": 599,
+      "width": 597,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 538.6,
+        "width": 536.6,
         "height": 342,
         "heightNow": 342
       },
@@ -741,22 +743,23 @@
         }
       ],
       "quiet": {
-        "width": 159,
+        "width": 157,
         "boxes": [
           [
             "apps/paths/data",
             385.6,
-            182
+            182,
+            "2 files"
           ],
           [
             "apps/paths/public",
             385.6,
-            234
+            232
           ],
           [
             "apps/paths/tests/fixtures",
             385.6,
-            286
+            282
           ]
         ]
       }
@@ -962,7 +965,8 @@
           [
             "apps/tool/words",
             443.2,
-            182
+            182,
+            "1 file"
           ]
         ]
       }
@@ -1070,7 +1074,8 @@
           [
             "apps/walk/notes",
             378.4,
-            182
+            182,
+            "1 file"
           ]
         ]
       }

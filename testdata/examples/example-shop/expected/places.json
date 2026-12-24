@@ -103,13 +103,13 @@
     },
     {
       "open": "crate:shop-admin",
-      "width": 618,
+      "width": 616,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 47.9,
         "y": 134,
-        "width": 539.4,
+        "width": 537.4,
         "height": 192,
         "heightNow": 192
       },
@@ -162,30 +162,31 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 167,
+        "width": 165,
         "boxes": [
           [
             "crates/shop-admin/src",
             396.3,
-            182
+            182,
+            "1 part inside"
           ],
           [
             "crates/shop-admin/templates/pages",
             396.3,
-            234
+            232
           ]
         ]
       }
     },
     {
       "open": "crate:shop-api",
-      "width": 1011,
+      "width": 1030,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 77,
         "y": 134,
-        "width": 904,
+        "width": 923,
         "height": 342,
         "heightNow": 342
       },
@@ -470,25 +471,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/shop-api/src",
             837,
-            182
+            182,
+            "8 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:shop-core",
-      "width": 964,
+      "width": 983,
       "height": 628,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 904,
+        "width": 923,
         "height": 492,
         "heightNow": 492
       },
@@ -608,25 +610,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/shop-core/src",
             790,
-            182
+            182,
+            "5 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:shop-store",
-      "width": 964,
+      "width": 983,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 904,
+        "width": 923,
         "height": 342,
         "heightNow": 342
       },
@@ -801,12 +804,13 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/shop-store/src",
             790,
-            182
+            182,
+            "4 parts inside"
           ]
         ]
       }
@@ -1600,13 +1604,13 @@
     },
     {
       "open": "crate:shop-admin",
-      "width": 618,
+      "width": 616,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 47.9,
         "y": 134,
-        "width": 539.4,
+        "width": 537.4,
         "height": 192,
         "heightNow": 192
       },
@@ -1659,30 +1663,31 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 167,
+        "width": 165,
         "boxes": [
           [
             "crates/shop-admin/src",
             396.3,
-            182
+            182,
+            "1 part inside"
           ],
           [
             "crates/shop-admin/templates/pages",
             396.3,
-            234
+            232
           ]
         ]
       }
     },
     {
       "open": "crate:shop-api",
-      "width": 1011,
+      "width": 1030,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 77,
         "y": 134,
-        "width": 904,
+        "width": 923,
         "height": 342,
         "heightNow": 342
       },
@@ -1967,25 +1972,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/shop-api/src",
             837,
-            182
+            182,
+            "8 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:shop-core",
-      "width": 964,
+      "width": 983,
       "height": 628,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 904,
+        "width": 923,
         "height": 492,
         "heightNow": 492
       },
@@ -2105,25 +2111,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/shop-core/src",
             790,
-            182
+            182,
+            "5 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:shop-store",
-      "width": 964,
+      "width": 983,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 904,
+        "width": 923,
         "height": 342,
         "heightNow": 342
       },
@@ -2298,12 +2305,13 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/shop-store/src",
             790,
-            182
+            182,
+            "4 parts inside"
           ]
         ]
       }

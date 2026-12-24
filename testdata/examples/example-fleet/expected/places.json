@@ -169,13 +169,13 @@
     },
     {
       "open": "crate:fleet-admin",
-      "width": 726,
+      "width": 745,
       "height": 780,
       "rowCount": 6,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 666,
+        "width": 685,
         "height": 492,
         "heightNow": 492
       },
@@ -350,12 +350,13 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-admin/src",
             552,
-            182
+            182,
+            "4 parts inside"
           ]
         ]
       }
@@ -368,7 +369,7 @@
       "frame": {
         "x": 219.4,
         "y": 134,
-        "width": 666,
+        "width": 685,
         "height": 492,
         "heightNow": 492
       },
@@ -587,25 +588,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-api/src",
             741.4,
-            182
+            182,
+            "4 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-auth",
-      "width": 1202,
+      "width": 1221,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 1142,
+        "width": 1161,
         "height": 342,
         "heightNow": 342
       },
@@ -835,25 +837,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-auth/src",
             1028,
-            182
+            182,
+            "6 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-billing",
-      "width": 1202,
+      "width": 1221,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 1142,
+        "width": 1161,
         "height": 342,
         "heightNow": 342
       },
@@ -1083,25 +1086,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-billing/src",
             1028,
-            182
+            182,
+            "6 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-cli",
-      "width": 726,
+      "width": 745,
       "height": 780,
       "rowCount": 6,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 666,
+        "width": 685,
         "height": 492,
         "heightNow": 492
       },
@@ -1287,25 +1291,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-cli/src",
             552,
-            182
+            182,
+            "5 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-config",
-      "width": 726,
+      "width": 745,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 666,
+        "width": 685,
         "height": 342,
         "heightNow": 342
       },
@@ -1480,25 +1485,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-config/src",
             552,
-            182
+            182,
+            "4 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-dispatch",
-      "width": 964,
+      "width": 983,
       "height": 780,
       "rowCount": 6,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 904,
+        "width": 923,
         "height": 492,
         "heightNow": 492
       },
@@ -1728,25 +1734,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-dispatch/src",
             790,
-            182
+            182,
+            "6 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-domain",
-      "width": 726,
+      "width": 745,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 666,
+        "width": 685,
         "height": 342,
         "heightNow": 342
       },
@@ -1921,25 +1928,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-domain/src",
             552,
-            182
+            182,
+            "4 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-drivers",
-      "width": 1202,
+      "width": 1221,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 1142,
+        "width": 1161,
         "height": 342,
         "heightNow": 342
       },
@@ -2147,25 +2155,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-drivers/src",
             1028,
-            182
+            182,
+            "6 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-errors",
-      "width": 1202,
+      "width": 1221,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 1142,
+        "width": 1161,
         "height": 342,
         "heightNow": 342
       },
@@ -2351,25 +2360,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-errors/src",
             1028,
-            182
+            182,
+            "6 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-events",
-      "width": 964,
+      "width": 983,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 904,
+        "width": 923,
         "height": 342,
         "heightNow": 342
       },
@@ -2577,25 +2587,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-events/src",
             790,
-            182
+            182,
+            "5 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-geo",
-      "width": 1202,
+      "width": 1221,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 1142,
+        "width": 1161,
         "height": 342,
         "heightNow": 342
       },
@@ -2803,25 +2814,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-geo/src",
             1028,
-            182
+            182,
+            "6 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-http-kit",
-      "width": 964,
+      "width": 983,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 904,
+        "width": 923,
         "height": 342,
         "heightNow": 342
       },
@@ -3007,25 +3019,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-http-kit/src",
             790,
-            182
+            182,
+            "5 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-notifications",
-      "width": 964,
+      "width": 983,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 904,
+        "width": 923,
         "height": 342,
         "heightNow": 342
       },
@@ -3211,25 +3224,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-notifications/src",
             790,
-            182
+            182,
+            "5 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-orders",
-      "width": 726,
+      "width": 745,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 666,
+        "width": 685,
         "height": 342,
         "heightNow": 342
       },
@@ -3404,25 +3418,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-orders/src",
             552,
-            182
+            182,
+            "4 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-reports",
-      "width": 805,
+      "width": 824,
       "height": 780,
       "rowCount": 6,
       "frame": {
         "x": 108.4,
         "y": 134,
-        "width": 666,
+        "width": 685,
         "height": 492,
         "heightNow": 492
       },
@@ -3630,25 +3645,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-reports/src",
             630.4,
-            182
+            182,
+            "5 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-routing",
-      "width": 801,
+      "width": 820,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 104.5,
         "y": 134,
-        "width": 666,
+        "width": 685,
         "height": 342,
         "heightNow": 342
       },
@@ -3845,25 +3861,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-routing/src",
             626.5,
-            182
+            182,
+            "4 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-simulator",
-      "width": 726,
+      "width": 745,
       "height": 780,
       "rowCount": 6,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 666,
+        "width": 685,
         "height": 492,
         "heightNow": 492
       },
@@ -4038,12 +4055,13 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-simulator/src",
             552,
-            182
+            182,
+            "4 parts inside"
           ]
         ]
       }
@@ -4056,7 +4074,7 @@
       "frame": {
         "x": 238.9,
         "y": 134,
-        "width": 666,
+        "width": 685,
         "height": 342,
         "heightNow": 342
       },
@@ -4297,25 +4315,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-storage/src",
             760.9,
-            182
+            182,
+            "4 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-telemetry",
-      "width": 726,
+      "width": 745,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 666,
+        "width": 685,
         "height": 342,
         "heightNow": 342
       },
@@ -4490,25 +4509,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-telemetry/src",
             552,
-            182
+            182,
+            "4 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-tracking",
-      "width": 1202,
+      "width": 1221,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 1142,
+        "width": 1161,
         "height": 342,
         "heightNow": 342
       },
@@ -4738,25 +4758,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-tracking/src",
             1028,
-            182
+            182,
+            "6 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-types",
-      "width": 964,
+      "width": 983,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 904,
+        "width": 923,
         "height": 342,
         "heightNow": 342
       },
@@ -4898,25 +4919,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-types/src",
             790,
-            182
+            182,
+            "5 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-vehicles",
-      "width": 964,
+      "width": 983,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 904,
+        "width": 923,
         "height": 342,
         "heightNow": 342
       },
@@ -5102,25 +5124,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-vehicles/src",
             790,
-            182
+            182,
+            "5 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-webhooks",
-      "width": 793,
+      "width": 812,
       "height": 780,
       "rowCount": 6,
       "frame": {
         "x": 96.5,
         "y": 134,
-        "width": 666,
+        "width": 685,
         "height": 492,
         "heightNow": 492
       },
@@ -5328,12 +5351,13 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-webhooks/src",
             618.5,
-            182
+            182,
+            "5 parts inside"
           ]
         ]
       }
@@ -7665,13 +7689,13 @@
     },
     {
       "open": "crate:fleet-admin",
-      "width": 726,
+      "width": 745,
       "height": 780,
       "rowCount": 6,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 666,
+        "width": 685,
         "height": 492,
         "heightNow": 492
       },
@@ -7846,12 +7870,13 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-admin/src",
             552,
-            182
+            182,
+            "4 parts inside"
           ]
         ]
       }
@@ -7864,7 +7889,7 @@
       "frame": {
         "x": 219.4,
         "y": 134,
-        "width": 666,
+        "width": 685,
         "height": 492,
         "heightNow": 492
       },
@@ -8083,25 +8108,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-api/src",
             741.4,
-            182
+            182,
+            "4 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-auth",
-      "width": 1202,
+      "width": 1221,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 1142,
+        "width": 1161,
         "height": 342,
         "heightNow": 342
       },
@@ -8331,25 +8357,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-auth/src",
             1028,
-            182
+            182,
+            "6 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-billing",
-      "width": 1202,
+      "width": 1221,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 1142,
+        "width": 1161,
         "height": 342,
         "heightNow": 342
       },
@@ -8579,25 +8606,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-billing/src",
             1028,
-            182
+            182,
+            "6 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-cli",
-      "width": 726,
+      "width": 745,
       "height": 780,
       "rowCount": 6,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 666,
+        "width": 685,
         "height": 492,
         "heightNow": 492
       },
@@ -8783,25 +8811,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-cli/src",
             552,
-            182
+            182,
+            "5 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-config",
-      "width": 726,
+      "width": 745,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 666,
+        "width": 685,
         "height": 342,
         "heightNow": 342
       },
@@ -8976,25 +9005,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-config/src",
             552,
-            182
+            182,
+            "4 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-dispatch",
-      "width": 964,
+      "width": 983,
       "height": 780,
       "rowCount": 6,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 904,
+        "width": 923,
         "height": 492,
         "heightNow": 492
       },
@@ -9224,25 +9254,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-dispatch/src",
             790,
-            182
+            182,
+            "6 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-domain",
-      "width": 726,
+      "width": 745,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 666,
+        "width": 685,
         "height": 342,
         "heightNow": 342
       },
@@ -9417,25 +9448,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-domain/src",
             552,
-            182
+            182,
+            "4 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-drivers",
-      "width": 1202,
+      "width": 1221,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 1142,
+        "width": 1161,
         "height": 342,
         "heightNow": 342
       },
@@ -9643,25 +9675,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-drivers/src",
             1028,
-            182
+            182,
+            "6 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-errors",
-      "width": 1202,
+      "width": 1221,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 1142,
+        "width": 1161,
         "height": 342,
         "heightNow": 342
       },
@@ -9847,25 +9880,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-errors/src",
             1028,
-            182
+            182,
+            "6 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-events",
-      "width": 964,
+      "width": 983,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 904,
+        "width": 923,
         "height": 342,
         "heightNow": 342
       },
@@ -10073,25 +10107,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-events/src",
             790,
-            182
+            182,
+            "5 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-geo",
-      "width": 1202,
+      "width": 1221,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 1142,
+        "width": 1161,
         "height": 342,
         "heightNow": 342
       },
@@ -10299,25 +10334,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-geo/src",
             1028,
-            182
+            182,
+            "6 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-http-kit",
-      "width": 964,
+      "width": 983,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 904,
+        "width": 923,
         "height": 342,
         "heightNow": 342
       },
@@ -10503,25 +10539,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-http-kit/src",
             790,
-            182
+            182,
+            "5 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-notifications",
-      "width": 964,
+      "width": 983,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 904,
+        "width": 923,
         "height": 342,
         "heightNow": 342
       },
@@ -10707,25 +10744,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-notifications/src",
             790,
-            182
+            182,
+            "5 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-orders",
-      "width": 726,
+      "width": 745,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 666,
+        "width": 685,
         "height": 342,
         "heightNow": 342
       },
@@ -10900,25 +10938,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-orders/src",
             552,
-            182
+            182,
+            "4 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-reports",
-      "width": 805,
+      "width": 824,
       "height": 780,
       "rowCount": 6,
       "frame": {
         "x": 108.4,
         "y": 134,
-        "width": 666,
+        "width": 685,
         "height": 492,
         "heightNow": 492
       },
@@ -11126,25 +11165,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-reports/src",
             630.4,
-            182
+            182,
+            "5 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-routing",
-      "width": 801,
+      "width": 820,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 104.5,
         "y": 134,
-        "width": 666,
+        "width": 685,
         "height": 342,
         "heightNow": 342
       },
@@ -11341,25 +11381,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-routing/src",
             626.5,
-            182
+            182,
+            "4 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-simulator",
-      "width": 726,
+      "width": 745,
       "height": 780,
       "rowCount": 6,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 666,
+        "width": 685,
         "height": 492,
         "heightNow": 492
       },
@@ -11534,12 +11575,13 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-simulator/src",
             552,
-            182
+            182,
+            "4 parts inside"
           ]
         ]
       }
@@ -11552,7 +11594,7 @@
       "frame": {
         "x": 238.9,
         "y": 134,
-        "width": 666,
+        "width": 685,
         "height": 342,
         "heightNow": 342
       },
@@ -11793,25 +11835,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-storage/src",
             760.9,
-            182
+            182,
+            "4 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-telemetry",
-      "width": 726,
+      "width": 745,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 666,
+        "width": 685,
         "height": 342,
         "heightNow": 342
       },
@@ -11986,25 +12029,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-telemetry/src",
             552,
-            182
+            182,
+            "4 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-tracking",
-      "width": 1202,
+      "width": 1221,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 1142,
+        "width": 1161,
         "height": 342,
         "heightNow": 342
       },
@@ -12234,25 +12278,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-tracking/src",
             1028,
-            182
+            182,
+            "6 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-types",
-      "width": 964,
+      "width": 983,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 904,
+        "width": 923,
         "height": 342,
         "heightNow": 342
       },
@@ -12394,25 +12439,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-types/src",
             790,
-            182
+            182,
+            "5 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-vehicles",
-      "width": 964,
+      "width": 983,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 904,
+        "width": 923,
         "height": 342,
         "heightNow": 342
       },
@@ -12598,25 +12644,26 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-vehicles/src",
             790,
-            182
+            182,
+            "5 parts inside"
           ]
         ]
       }
     },
     {
       "open": "crate:fleet-webhooks",
-      "width": 793,
+      "width": 812,
       "height": 780,
       "rowCount": 6,
       "frame": {
         "x": 96.5,
         "y": 134,
-        "width": 666,
+        "width": 685,
         "height": 492,
         "heightNow": 492
       },
@@ -12824,12 +12871,13 @@
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "crates/fleet-webhooks/src",
             618.5,
-            182
+            182,
+            "5 parts inside"
           ]
         ]
       }

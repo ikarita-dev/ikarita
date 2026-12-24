@@ -51,15 +51,12 @@ function changeMark(change, levelChange, name) {
 // The level where the open part is a box: of its parent, else up to
 // level 1 (12c).
 function levelAbove(name, parts, levels) {
-  const self = parts.get(name);
-  let parent = self ? self.parent : null;
-  for (;;) {
-    const level = levels.get(parent === null ? '' : parent);
+  for (let up = name; up !== null;) {
+    up = (parts.get(up) || { parent: null }).parent;
+    const level = levels.get(up === null ? '' : up);
     if (level && level.places.boxes.some((place) => place.part === name)) return level;
-    if (parent === null) return null;
-    const part = parts.get(parent);
-    parent = part ? part.parent : null;
   }
+  return null;
 }
 
 // The marks of the change view on one level, with the mark of the box of

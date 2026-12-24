@@ -69,13 +69,13 @@
     },
     {
       "open": "crate:xtask@tools/release",
-      "width": 517,
+      "width": 529,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 456.4,
+        "width": 468.4,
         "height": 192,
         "heightNow": 192
       },
@@ -120,25 +120,26 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 120,
+        "width": 132,
         "boxes": [
           [
             "tools/release/src",
             342.4,
-            182
+            182,
+            "1 part inside"
           ]
         ]
       }
     },
     {
       "open": "crate:xtask@xtask",
-      "width": 517,
+      "width": 529,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 456.4,
+        "width": 468.4,
         "height": 192,
         "heightNow": 192
       },
@@ -183,12 +184,13 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 120,
+        "width": 132,
         "boxes": [
           [
             "xtask/src",
             342.4,
-            182
+            182,
+            "1 part inside"
           ]
         ]
       }

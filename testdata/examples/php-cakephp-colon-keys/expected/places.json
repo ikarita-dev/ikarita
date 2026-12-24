@@ -131,20 +131,20 @@
     },
     {
       "open": "php-app:.",
-      "width": 972,
-      "height": 444,
+      "width": 780,
+      "height": 516,
       "rowCount": 1,
       "frame": {
-        "x": 96,
-        "y": 96,
-        "width": 852,
-        "height": 324,
-        "heightNow": 324
+        "x": 84,
+        "y": 84,
+        "width": 672,
+        "height": 408,
+        "heightNow": 408
       },
       "head": {
-        "x": 120,
-        "y": 106,
-        "width": 293.6,
+        "x": 108,
+        "y": 94,
+        "width": 306,
         "height": 28,
         "text": "CakePHP app market · 1 file at the top"
       },
@@ -152,7 +152,7 @@
         {
           "name": null,
           "text": "php-cakephp-colon-keys",
-          "x": 362.8,
+          "x": 260.8,
           "y": 24,
           "width": 195.6,
           "height": 34
@@ -160,13 +160,13 @@
         {
           "name": "php-app:.",
           "text": "market",
-          "x": 592.4,
+          "x": 490.4,
           "y": 24,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M636.8 58V96",
+      "contains": "M534.8 58V84",
       "boxes": [
         {
           "part": "config-folder:config",
@@ -174,8 +174,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 120,
-          "y": 144,
+          "x": 108,
+          "y": 132,
           "width": 276,
           "height": 168,
           "look": "frame",
@@ -187,8 +187,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 144,
-          "y": 192,
+          "x": 132,
+          "y": 180,
           "width": 228,
           "height": 96,
           "look": "large",
@@ -201,8 +201,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 480,
-          "y": 144,
+          "x": 444,
+          "y": 132,
           "width": 276,
           "height": 228,
           "look": "frame",
@@ -214,8 +214,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 504,
-          "y": 192,
+          "x": 468,
+          "y": 180,
           "width": 228,
           "height": 96,
           "look": "large",
@@ -228,8 +228,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 504,
-          "y": 321,
+          "x": 468,
+          "y": 309,
           "width": 228,
           "height": 30,
           "look": "small",
@@ -241,39 +241,39 @@
           "from": "route-file:config/routes.php",
           "to": "php-folder:src/Controller",
           "removed": false,
-          "path": "M372 240L497 240",
+          "path": "M360 228L461 228",
           "arrow": {
-            "x": 504,
-            "y": 240,
+            "x": 468,
+            "y": 228,
             "direction": "right"
           },
           "word": {
             "text": "runs",
-            "x": 423,
-            "y": 231
+            "x": 399,
+            "y": 219
           }
         }
       ],
       "request": {
-        "path": "M12 240L137 240",
+        "path": "M12 228L125 228",
         "arrow": {
-          "x": 144,
-          "y": 240,
+          "x": 132,
+          "y": 228,
           "direction": "right"
         },
         "word": {
           "text": "request",
           "x": 12,
-          "y": 231
+          "y": 219
         }
       },
       "quiet": {
-        "width": 120,
+        "width": 276,
         "boxes": [
           [
             "webroot",
-            804,
-            144
+            444,
+            408
           ]
         ]
       }

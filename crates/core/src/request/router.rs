@@ -16,6 +16,8 @@ const ON_LINE: u32 = 160;
 const BESIDE_SAME: u32 = 1;
 const CROSSING: u32 = 14;
 const BORDER: u32 = 5;
+/// A step in the lane beside a border: a line there looks like the border.
+const NEAR: u32 = 2;
 /// A port away from the middle of its side costs a little.
 const OFF_MIDDLE: u32 = 1;
 
@@ -38,6 +40,7 @@ pub(super) struct Router {
     rows: i32,
     blocked: Vec<bool>,
     border: Vec<bool>,
+    near: Vec<bool>,
     /// The lines on each step to the right and down, by their two ends.
     used: [HashMap<usize, Vec<(usize, usize)>>; 2],
 }
@@ -52,6 +55,7 @@ impl Router {
             rows,
             blocked: vec![false; count],
             border: vec![false; count],
+            near: vec![false; count],
             used: Default::default(),
         }
     }
@@ -98,8 +102,23 @@ impl Router {
 
     /// A line passes this border only when it must.
     pub(super) fn frame(&mut self, rect: &Rect) {
-        for (at, x, y) in self.cells(rect) {
+        let wide = Rect {
+            x: rect.x - GRID,
+            y: rect.y - GRID,
+            width: rect.width + 2 * GRID,
+            height: rect.height + 2 * GRID,
+        };
+        for (at, x, y) in self.cells(&wide) {
             let (x, y) = (x * GRID, y * GRID);
+            let beside = |value: i32, side: i32| (value - side).abs() <= GRID;
+            if [rect.x, rect.right()].iter().any(|side| beside(x, *side))
+                || [rect.y, rect.bottom()].iter().any(|side| beside(y, *side))
+            {
+                self.near[at] = true;
+            }
+            if !rect.has(x, y) {
+                continue;
+            }
             if x == rect.x || x == rect.right() || y == rect.y || y == rect.bottom() {
                 self.border[at] = true;
             }
@@ -203,6 +222,9 @@ impl Router {
                 let mut price = cost + STEP + if turn == 0 { 0 } else { CORNER };
                 if self.border[next] && !goal {
                     price += BORDER;
+                }
+                if self.near[next] && !goal {
+                    price += NEAR;
                 }
                 if let Some(lines) = self.used[axis].get(&low) {
                     let joined = lines.iter().all(|line| line.1 == ends.1);

@@ -51,7 +51,7 @@ function aboutSection(part, removed, world) {
   const code = (word, value) => (word === FACT_WORDS['shown-at'] ? itemLines(value.split(', ')) : element('code', null, value));
   const facts = part.facts.length > 0 && element('ul', 'facts-list', [changedFiles(part, world), ...storeFacts(part).map(([word, value]) => element('li', 'fact', [`${word} `, code(word, value)]))]);
   const text = part.description;
-  const bare = !isCode(part) || hasFiles(part);
+  const bare = !isCode(part) || hasFacts(part);
   if (bare && !text) return section('about', 'Facts', null, world.edit(part, facts || element('p', 'none-here', 'None.')));
   let content = [];
   if (!text) {
@@ -88,6 +88,7 @@ function cardSections(part, removed, world) {
   const left = [part.folder ? insideSection(part, world) : aboutSection(part, removed, world)];
   // "Used for" comes first: what the app uses the service for (D322).
   if (!removed && (part.role === 'outside' || part.role === 'data')) left.unshift(usedForSection(part, world));
+  if (!removed) left.unshift(routesSection(part, world), filesSection(part, world));
   const unknown = !hasFiles(part) && NOT_KNOWN[part.role];
   if (unknown) {
     // A host in the code does not prove a call in production (D308).
@@ -99,7 +100,7 @@ function cardSections(part, removed, world) {
   }
   if (!removed) left.push(entrySection(part, world));
   left.push(section('code', 'Code', null, [
-    element('div', null, placeNode(world.links, hasFiles(part) ? { path: `${part.name.replace(/.*?:/, '')}/`, line: null } : part.code, removed)),
+    element('div', null, placeNode(world.links, hasFiles(part) || (hasFacts(part) && part.code.path !== pathOf(part)) ? { path: `${pathOf(part)}/`, line: null } : part.code, removed)),
     element('p', 'stable-name', [part.folder ? 'Name: ' : 'Stable name: ', element('code', null, part.name)]),
   ]));
   if (!removed) left.push(limitSection(world.limits.get(part.name), world.links));

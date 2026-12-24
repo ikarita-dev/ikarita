@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Finds the packages that one PHP file uses: by the namespace of a class, a function that opens a database, or a PDO address.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit f30c41b.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit f30c41b. The code changed after this text.
 
 ## Entry points and pages
 

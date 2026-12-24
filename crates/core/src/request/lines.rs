@@ -2,12 +2,15 @@
 //! two boxes that hold its ends, and the look of each line (33a, "The words
 //! on the lines").
 
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, HashMap, HashSet};
 
 use ikarita_model::{FactKind, Map, Role, StableName, Station};
 
 use super::{Item, LineLook, Look, all_items};
 use crate::levels::Index;
+
+/// The most jobs with a line to one box.
+const JOBS: usize = 3;
 
 /// The lines of one map in the picture: for each pair of boxes, the numbers
 /// of the relations behind the line.
@@ -17,6 +20,8 @@ pub(super) type Pairs = BTreeMap<(StableName, StableName), Vec<usize>>;
 pub(super) struct Boxes<'a> {
     pub items: HashMap<&'a StableName, &'a Item>,
     pub app: &'a StableName,
+    /// The quiet boxes at the top of the App.
+    quiet: HashSet<&'a StableName>,
 }
 
 impl<'a> Boxes<'a> {
@@ -27,6 +32,11 @@ impl<'a> Boxes<'a> {
                 .map(|item| (&item.part, item))
                 .collect(),
             app,
+            quiet: items
+                .iter()
+                .filter(|item| !item.is_big())
+                .map(|item| &item.part)
+                .collect(),
         }
     }
 
@@ -55,7 +65,7 @@ impl<'a> Boxes<'a> {
         // folder of the pages; no other frame has a line for it.
         let whole = |name: &&StableName| {
             let item = self.items[*name];
-            item.look == Look::Frame && item.stations.contains(&Station::Page)
+            item.look == Look::Frame && is_pages(index.map, name)
         };
         let pages = drawn.iter().copied().find(whole);
         let deepest = chain.last().map(|&at| index.name(at));
@@ -122,14 +132,39 @@ impl<'a> Boxes<'a> {
                 }
             }
         }
+        let ends: Vec<_> = pairs.keys().collect();
         let sizes: Vec<usize> = pairs.values().map(Vec::len).collect();
         for (end, lines) in outside {
+            // A line to a quiet box shows only with the box (D759).
+            let from_quiet = |at: usize| {
+                let (from, to) = ends[at];
+                self.quiet.contains(from) || self.quiet.contains(to)
+            };
+            let mut others = lines.iter().rev().filter(|&&at| !from_quiet(at));
             if lines.iter().all(|&at| looks[at].quiet)
-                && let Some(&most) = lines.iter().rev().max_by_key(|&&at| sizes[at])
+                && let Some(&most) = others.by_ref().max_by_key(|&&at| sizes[at])
             {
                 looks[most].quiet = false;
                 looks[most].word = store_word(map, end);
             }
+        }
+        // The lines of many jobs to one box would hide the path of the
+        // request (D775).
+        let is_job = |name: &StableName| {
+            let found = map.parts.binary_search_by(|part| part.name.cmp(name));
+            found.is_ok_and(|at| map.parts[at].role == Role::Job)
+        };
+        let mut jobs: BTreeMap<&StableName, Vec<usize>> = BTreeMap::new();
+        for (at, (from, to)) in pairs.keys().enumerate() {
+            if !looks[at].quiet && is_job(from) {
+                jobs.entry(to).or_default().push(at);
+            }
+        }
+        for at in jobs.into_values().filter(|all| all.len() > JOBS).flatten() {
+            looks[at] = LineLook {
+                word: None,
+                quiet: true,
+            };
         }
         looks
     }
@@ -155,9 +190,9 @@ impl<'a> Boxes<'a> {
             return quiet;
         }
         let is_page = |name: &StableName| {
-            self.items.get(name).is_some_and(|item| {
-                item.look == Look::Frame && item.stations.contains(&Station::Page)
-            })
+            self.items
+                .get(name)
+                .is_some_and(|item| item.look == Look::Frame && is_pages(map, name))
         };
         let (a, b) = (self.station(from), self.station(to));
         if any(FactKind::SendsMail) && !is_page(to) {
@@ -193,6 +228,13 @@ impl<'a> Boxes<'a> {
         };
         LineLook { word, quiet: false }
     }
+}
+
+/// True for the folder of the pages itself: a frame also has the stations
+/// of the parts in it.
+fn is_pages(map: &Map, name: &StableName) -> bool {
+    let found = map.parts.binary_search_by(|part| part.name.cmp(name));
+    found.is_ok_and(|at| map.parts[at].stations.contains(&Station::Page))
 }
 
 /// `reads and writes` for a line to a database.

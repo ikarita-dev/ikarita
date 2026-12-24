@@ -2,12 +2,12 @@
 //! draws them.
 
 use super::drawing::Drawing;
-use super::shapes::Rect;
+use super::shapes::{Rect, text_width};
 use super::{Item, Request};
 use crate::levels::{Band, LevelPicture};
 use crate::places::{
-    Arrow, BoxPlace, Decimal, Direction, FramePlace, HeadPlace, LevelPlaces, LinePlace,
-    QuietPlaces, RequestPlace, RowPlace, WordPlace, head_width, path_places,
+    Arrow, BoxPlace, Decimal, Direction, FramePlace, HeadPlace, LevelPlaces, LinePlace, QuietPlace,
+    QuietPlaces, RequestPlace, RowPlace, WordPlace, path_places,
 };
 
 /// The length of an arrow head: the path ends at its start.
@@ -101,7 +101,7 @@ impl Drawing<'_> {
         let head = HeadPlace {
             x: decimal(frame.x + 24),
             y: decimal(frame.y + 10),
-            width: head_width(&head_text),
+            width: decimal(text_width(&head_text, 74) + 24).min(decimal(frame.width - 48)),
             height: decimal(28),
             text: head_text,
         };
@@ -162,7 +162,7 @@ impl Drawing<'_> {
         Some(QuietPlaces {
             width: decimal(first.width),
             boxes: boxes
-                .map(|(folder, rect)| (folder.path.clone(), decimal(rect.x), decimal(rect.y)))
+                .map(|(folder, rect)| QuietPlace::new(folder, decimal(rect.x), decimal(rect.y)))
                 .collect(),
         })
     }

@@ -2,15 +2,15 @@
   "now": [
     {
       "open": null,
-      "width": 747,
-      "height": 434,
+      "width": 751,
+      "height": 428,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 687,
-        "height": 270,
-        "heightNow": 270
+        "width": 691,
+        "height": 264,
+        "heightNow": 264
       },
       "head": {
         "x": 44,
@@ -56,42 +56,45 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 141,
+        "width": 145,
         "boxes": [
           [
             "lib",
             552,
-            182
+            182,
+            "3 parts inside"
           ],
           [
             "scripts",
             552,
-            234
+            232
           ],
           [
             "tools",
             552,
-            286
+            282,
+            "1 part inside"
           ],
           [
             "web",
             552,
-            338
+            332,
+            "1 part inside"
           ]
         ]
       }
     },
     {
       "open": "go-module:.",
-      "width": 660,
-      "height": 434,
+      "width": 664,
+      "height": 428,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 599.8,
-        "height": 270,
-        "heightNow": 270
+        "width": 603.8,
+        "height": 264,
+        "heightNow": 264
       },
       "head": {
         "x": 44,
@@ -134,40 +137,43 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 141,
+        "width": 145,
         "boxes": [
           [
             "lib",
             464.8,
-            182
+            182,
+            "3 parts inside"
           ],
           [
             "scripts",
             464.8,
-            234
+            232
           ],
           [
             "tools",
             464.8,
-            286
+            282,
+            "1 part inside"
           ],
           [
             "web",
             464.8,
-            338
+            332,
+            "1 part inside"
           ]
         ]
       }
     },
     {
       "open": "php-app:.",
-      "width": 747,
+      "width": 751,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 687,
+        "width": 691,
         "height": 342,
         "heightNow": 342
       },
@@ -246,7 +252,7 @@
         }
       ],
       "quiet": {
-        "width": 141,
+        "width": 145,
         "boxes": [
           [
             "scripts",

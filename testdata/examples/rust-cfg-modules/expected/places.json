@@ -47,13 +47,13 @@
     },
     {
       "open": "crate:shop-os",
-      "width": 531,
+      "width": 550,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 470.8,
+        "width": 489.8,
         "height": 192,
         "heightNow": 192
       },
@@ -98,12 +98,13 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 120,
+        "width": 139,
         "boxes": [
           [
             "src",
             356.8,
-            182
+            182,
+            "2 parts inside"
           ]
         ]
       }

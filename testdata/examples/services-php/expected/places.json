@@ -366,13 +366,13 @@
     },
     {
       "open": "php-app:driver",
-      "width": 622,
+      "width": 620,
       "height": 480,
       "rowCount": 4,
       "frame": {
         "x": 37.6,
         "y": 134,
-        "width": 553.8,
+        "width": 551.8,
         "height": 192,
         "heightNow": 192
       },
@@ -462,7 +462,7 @@
         }
       ],
       "quiet": {
-        "width": 167,
+        "width": 165,
         "boxes": [
           [
             "driver/bin",
@@ -472,7 +472,7 @@
           [
             "driver/config/packages",
             400.4,
-            234
+            232
           ]
         ]
       }
@@ -762,13 +762,13 @@
     },
     {
       "open": "php-app:unknown",
-      "width": 621,
+      "width": 619,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 561,
+        "width": 559,
         "height": 192,
         "heightNow": 192
       },
@@ -813,7 +813,7 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 167,
+        "width": 165,
         "boxes": [
           [
             "unknown/bin",
@@ -823,7 +823,7 @@
           [
             "unknown/config/packages",
             400,
-            234
+            232
           ]
         ]
       }

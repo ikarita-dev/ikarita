@@ -1,12 +1,5 @@
 // The list "Parts" in the aside (12d): its rows, clicks and keys.
 
-// The outline of a folder or of a file; a part that is neither has the
-// shape of its box (12d).
-function rowIcon(node) {
-  if (node.alone) return partIcon(node.part);
-  return pathIcon(node.folder);
-}
-
 // The marks of a file and a folder with no box in the change view.
 const SIGN_MARKS = { '+': 'new', '?': 'new', '~': 'changed', '-': 'removed' };
 
@@ -91,7 +84,8 @@ function makeTree(aside, world) {
     append(item, [
       key === '' ? element('span', 'repo-icon', null, { 'aria-hidden': 'true' })
         : element('span', `chev${has ? '' : ' none'}${open ? ' turned' : ''}`, has ? '›' : null, { 'aria-hidden': 'true' }),
-      !top && rowIcon(node),
+      // A part that is no folder and no file has the shape of its box.
+      !top && (node.alone ? partIcon(node.part) : pathIcon(node.folder)),
       element('span', 'name', names, { title: node.title }),
       node.why && element('span', 'why', node.why),
       markNode(ownMark(node) || (has && !open && state.view !== 'structure' && folderMark(state.view, marksBelow(node)))),

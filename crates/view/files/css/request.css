@@ -4,7 +4,8 @@
 .item .text { flex-direction: row; align-items: center; gap: 7px; padding: 0 11px; white-space: nowrap; }
 .item .label { flex-shrink: 1; min-width: 0; margin: 0; font-size: 12px; }
 .open-folder .label { font-size: 14px; }
-.item .inside { line-height: 17px; }
+.has-request .inside { font-size: 11px; line-height: 17px; }
+.has-request .kind, .has-request .badge, .has-request .chip { font-size: 10.5px; }
 .item .icon { flex-shrink: 0; }
 .words .icon, .item .icon, .inside-list .icon { fill: none; stroke: var(--muted); }
 .slash { color: var(--quiet); }
@@ -16,7 +17,7 @@
 .frame-row .item-text { margin-left: 5px; font-size: 11px; }
 .more-row { border: 0; background: none; color: var(--accent-fill); cursor: pointer; }
 .more-row:hover { color: var(--text); }
-.line-word { fill: var(--soft); font: 11px var(--mono); pointer-events: none; }
+.line-word { fill: var(--soft); font: 12px var(--mono); pointer-events: none; }
 .quiet-line:not(.chosen, .marked) { display: none; }
 .request .path { fill: none; stroke: var(--accent); opacity: var(--rest); }
 .request .head { fill: var(--accent); opacity: var(--rest); }
@@ -24,5 +25,15 @@
 .quiet-box .shape { fill: none; stroke: var(--line-bright); }
 .quiet-box .text { display: grid; grid-template-columns: auto 1fr; align-content: center; gap: 0 7px; }
 .quiet-box .label { font-weight: 400; color: var(--soft); }
-.quiet-box .item-text { grid-column: 2; margin: 0; overflow: hidden; font-size: 10.5px; text-overflow: ellipsis; }
+.quiet-box .item-text { grid-column: 2; margin: 0; overflow: hidden; font-size: 11px; text-overflow: ellipsis; }
 .inside-list.rows li { display: flex; align-items: center; gap: 7px; }
+/* The card of the routes. */
+.route-field { width: 100%; padding: 6px 9px; border: 1px solid var(--line-bright); background: var(--panel-3); font: 12.5px var(--mono); color: var(--text); }
+.route-field:focus { outline: 1px solid var(--text); }
+.route-hint { margin-top: 6px !important; font-size: 11.5px; color: var(--quiet); }
+.route-group { padding: 8px 0 4px; border-top: 1px dashed var(--line); content-visibility: auto; contain-intrinsic-size: auto 120px; }
+.route { display: flex; justify-content: space-between; gap: 14px; width: 100%; padding: 2px 0; border: 0; background: none; font: 11.5px/1.35 var(--mono); text-align: left; color: var(--text); overflow-wrap: anywhere; cursor: pointer; }
+.route:hover { background: var(--panel-3); }
+.route-method { color: var(--quiet); }
+.route-page { flex: 0 1 46%; text-align: right; color: var(--soft); }
+.inside-list .item-text { flex-shrink: 1; font-size: 11.5px; text-align: right; }

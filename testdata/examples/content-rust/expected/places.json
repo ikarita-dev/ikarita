@@ -139,32 +139,33 @@
           [
             "assets",
             790,
-            182
+            182,
+            "1 file"
           ],
           [
             "notes",
             790,
-            234
+            232
           ],
           [
             "samples",
             790,
-            286
+            282
           ]
         ]
       }
     },
     {
       "open": "crate:api",
-      "width": 964,
-      "height": 506,
+      "width": 976,
+      "height": 502,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 904,
-        "height": 218,
-        "heightNow": 218
+        "width": 916,
+        "height": 214,
+        "heightNow": 214
       },
       "head": {
         "x": 44,
@@ -233,7 +234,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 193.5,
-          "y": 422,
+          "y": 418,
           "width": 172,
           "height": 54
         },
@@ -244,7 +245,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 399.5,
-          "y": 422,
+          "y": 418,
           "width": 227,
           "height": 54
         }
@@ -254,10 +255,10 @@
           "from": "module:api::plants",
           "to": "content-folder:content",
           "removed": false,
-          "path": "M133.2 298L133.2 344L133.2 360C133.2 387.5 279.5 387.5 279.5 415",
+          "path": "M133.2 298L133.2 340L133.2 356C133.2 383.5 279.5 383.5 279.5 411",
           "arrow": {
             "x": 279.5,
-            "y": 422,
+            "y": 418,
             "direction": "down"
           }
         },
@@ -265,31 +266,33 @@
           "from": "module:api::plants",
           "to": "content-folder:crates/api/data",
           "removed": false,
-          "path": "M210.8 298L210.8 344L210.8 360C210.8 387.5 513 387.5 513 415",
+          "path": "M210.8 298L210.8 340L210.8 356C210.8 383.5 513 383.5 513 411",
           "arrow": {
             "x": 513,
-            "y": 422,
+            "y": 418,
             "direction": "down"
           }
         }
       ],
       "quiet": {
-        "width": 120,
+        "width": 132,
         "boxes": [
           [
             "crates/api/data",
             790,
-            182
+            182,
+            "1 file"
           ],
           [
             "crates/api/notes",
             790,
-            234
+            232
           ],
           [
             "crates/api/src",
             790,
-            286
+            282,
+            "1 part inside"
           ]
         ]
       }
@@ -357,7 +360,8 @@
           [
             "crates/guide/tips",
             342.4,
-            234
+            232,
+            "1 file"
           ]
         ]
       }

@@ -3,14 +3,14 @@
     {
       "open": null,
       "width": 800,
-      "height": 382,
+      "height": 378,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 739.6,
-        "height": 218,
-        "heightNow": 218
+        "height": 214,
+        "heightNow": 214
       },
       "head": {
         "x": 44,
@@ -55,12 +55,12 @@
           [
             "examples/demo",
             421.6,
-            234
+            232
           ],
           [
             "node_modules",
             421.6,
-            286
+            282
           ],
           [
             "tests/fixture",
@@ -70,7 +70,7 @@
           [
             "workers/main",
             589.6,
-            234
+            232
           ]
         ]
       }
