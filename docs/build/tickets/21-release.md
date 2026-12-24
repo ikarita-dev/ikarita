@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T22:34:35+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T00:47:05+09:00" }
 ---
 
 ## Question
@@ -737,8 +737,9 @@ keeps format 8 and the snapshot version 10:
     names its old text and `ikarita describe --prune`.
 
 The release `0.1.0-alpha.27` (the releases A and B of the new map, `33a` and
-`33b`, D740 to D759 and D770 to D784; the faster Python reader, `32e`) is
-prepared, and nothing is published. The branch starts from the merge of
+`33b`, D740 to D759 and D770 to D784; the faster Python reader, `32e`) was
+followed on 2026-12-25 (run 51612677493), with the tag on 2f03ecf3. The fifteen
+crates are on crates.io, and the public install was tested. The branch starts from the merge of
 `feat/request-map` into `development` (2e5fc45f). It adds no crate: the list of
 `.github/release/publish-new-crates.sh` is empty (its dry run says "nothing to
 publish"), and the job `crates` publishes the fifteen crates with Trusted
@@ -774,9 +775,9 @@ and the snapshot version 12 (D770):
   changed files and `codeLinks.notCommitted`. It counts them too. Files that
   git ignores are not named. The build of this branch names none.
 - **The text of the GitHub Release.** The workflow writes only "ikarita
-  <version>." After the publication the lead adds the section "Fixed: a shared
-  map could name files that you never committed" of the README to it, with
-  `gh release edit`.
+  <version>." After the publication the lead added the section "New since" of
+  the README to it, with "Fixed: a shared map could name files that you never
+  committed" and the notes for the update.
 
 **What is built.** `.github/workflows/release.yml`, as
 [16b](/spec/16b-tests-release.md) says ("The release" and "The workflow

@@ -3,10 +3,10 @@ type: Handoff
 title: "Handoff — the state of 2026-12-24"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T22:34:35+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T00:47:05+09:00" }
 ---
 
-# Handoff — the state of 2026-12-24
+# Handoff — the state of 2026-12-25
 
 Read this first when the work resumes. Then read the
 [brief](/brief.md) (the four questions), the [build map](/build/map.md)
@@ -14,10 +14,10 @@ and the newest entries of the [log](/log.md).
 
 ## 1. State
 
-- **Published:** `0.1.0-alpha.26` (2026-12-24, run 51578594693), tag
-  `v0.1.0-alpha.26` on `88b19791`. Fifteen crates on crates.io, the GitHub Release with the
+- **Published:** `0.1.0-alpha.27` (2026-12-25, run 51612677493), tag
+  `v0.1.0-alpha.27` on `2f03ecf3`. Fifteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
-- **Prepared, not published:** `0.1.0-alpha.27` (section 2).
+- **Prepared, not published:** nothing.
 - **Ruby, PHP and Python are complete as planned.** Ruby (issue #8, closed):
   `0.1.0-alpha.13` to `0.1.0-alpha.15`. PHP (issue #9, closed):
   `0.1.0-alpha.20` to `0.1.0-alpha.22`. Python (issue #10, closed):
@@ -25,9 +25,8 @@ and the newest entries of the [log](/log.md).
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `release/0.1.0-alpha.27` (section 2) and the
-  branches of the audit (below).
-  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.26`, for example
+- **Branches with work on them:** only the branches of the audit (below).
+  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.27`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the
   new map (`docs/request-map-spec` and `feat/request-map`) are
   merged into `development`; delete them only with the owner's yes.
@@ -38,14 +37,15 @@ and the newest entries of the [log](/log.md).
   Keep these branches.
 - **CI:** the speed tests have their own test binary and run alone
   (D495); their limit in the debug build is 15 s (D496). The slowest
-  runner (macOS Intel) takes about 4 to 6.5 s. The browser setup has a
+  runner (macOS Intel) takes about 4 to 7 s, and on 2026-12-24 a slow machine
+  passed a limit two times with no slower code. A test that compares two sizes
+  on one machine, as D712 does for the page, is an open idea. The browser setup has a
   flaky start of `wrangler dev` (see the log of 2026-12-21); its repair
   is on `fix/browser-service-ports`.
 
 ## 2. The last releases
 
-- **`0.1.0-alpha.27`** (prepared on `release/0.1.0-alpha.27`, not
-  published): the releases A and B of the new map
+- **`0.1.0-alpha.27`** (run 51612677493): the releases A and B of the new map
   ([33a](/spec/33a-request-map.md), [33b](/spec/33b-request-map-work.md)). The
   list "Parts" is the file list of the repository as GitHub shows it (D740 to
   D758), each top folder has a box (D759), and the first picture of a CakePHP
@@ -101,12 +101,12 @@ and the newest entries of the [log](/log.md).
   ([29a](/spec/29a-description-file.md) to
   [29c](/spec/29c-description-file-page.md)).
 
-The map data is format 8 and the snapshot is version 10 (D575). A share of
+The map data is format 9 and the snapshot is version 12 (D770). A share of
 an older version opens with the view of its version (D84). The records are
 in [ticket 21](/build/tickets/21-release.md). The owner gave the lead the
 open decisions and the publication of each finished release until release C
-of the Python reader was published. This ended with `0.1.0-alpha.25`: ask the
-owner before the next publication. There is no Windows and no
+of the Python reader was published, and then for `0.1.0-alpha.27`. This ended
+with `0.1.0-alpha.27`: ask the owner before the next publication. There is no Windows and no
 Homebrew yet.
 
 ## 3. Next: each piece that makes the app
