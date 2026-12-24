@@ -1,0 +1,474 @@
+{
+  "format": 8,
+  "parts": [
+    {
+      "name": "content-folder:content",
+      "kind": "content-folder",
+      "role": "data",
+      "form": "plain",
+      "word": "content folder",
+      "label": "content",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .md"
+        },
+        {
+          "name": "folders",
+          "value": "plants"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "content/plants/oak.md",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "content/plants/oak.md",
+        "content/plants/rose.md"
+      ]
+    },
+    {
+      "name": "content-folder:crates/api/data",
+      "kind": "content-folder",
+      "role": "data",
+      "form": "plain",
+      "word": "content folder",
+      "label": "crates/api/data",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .json"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/api/data/months.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/api/data/months.json"
+      ]
+    },
+    {
+      "name": "content-folder:crates/guide/tips",
+      "kind": "content-folder",
+      "role": "data",
+      "form": "plain",
+      "word": "content folder",
+      "label": "crates/guide/tips",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .md"
+        },
+        {
+          "name": "shown-at",
+          "value": "GET /plants/{name}, GET /tips"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/guide/tips/water.md",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/guide/tips/water.md"
+      ]
+    },
+    {
+      "name": "crate:api",
+      "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
+      "label": "api",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "The server of the garden.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The server of the garden.",
+          "place": {
+            "path": "crates/api/src/main.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "axum"
+      ],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /plants/{name}",
+          "pattern": "axum-route",
+          "place": {
+            "path": "crates/api/src/main.rs",
+            "line": 12
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /tips",
+          "pattern": "axum-route",
+          "place": {
+            "path": "crates/api/src/main.rs",
+            "line": 13
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "crates/api/src/main.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/api/Cargo.toml",
+        "crates/api/src/main.rs"
+      ]
+    },
+    {
+      "name": "crate:guide",
+      "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
+      "label": "guide",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "The guide of the gardener.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The guide of the gardener.",
+          "place": {
+            "path": "crates/guide/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/guide/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/guide/Cargo.toml",
+        "crates/guide/src/lib.rs"
+      ]
+    },
+    {
+      "name": "module:api::plants",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "plants",
+      "parent": "crate:api",
+      "outputs": [],
+      "description": {
+        "summary": "The plants of the garden.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The plants of the garden.",
+          "place": {
+            "path": "crates/api/src/plants.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/api/src/plants.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/api/src/plants.rs"
+      ]
+    },
+    {
+      "name": "static-folder:assets",
+      "kind": "static-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "static folder",
+      "label": "assets",
+      "parent": "crate:api",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .css"
+        },
+        {
+          "name": "served-at",
+          "value": "/assets"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "assets/garden.css",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "assets/garden.css"
+      ]
+    },
+    {
+      "name": "static-folder:crates/api/site",
+      "kind": "static-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "static folder",
+      "label": "site",
+      "parent": "crate:api",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .html"
+        },
+        {
+          "name": "served-at",
+          "value": "/"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/api/site/index.html",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/api/site/index.html"
+      ]
+    },
+    {
+      "name": "static-folder:crates/guide/files",
+      "kind": "static-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "static folder",
+      "label": "files",
+      "parent": "crate:guide",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .css"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/guide/files/guide.css",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/guide/files/guide.css"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "crate:api",
+      "to": "crate:guide",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "crates/api/Cargo.toml",
+            "line": 10
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "crates/api/src/main.rs",
+            "line": 13
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:guide",
+      "to": "content-folder:crates/guide/tips",
+      "exact": false,
+      "found": [
+        {
+          "fact": "reads-folder",
+          "place": {
+            "path": "crates/guide/src/lib.rs",
+            "line": 6
+          },
+          "name": "crates/guide/tips"
+        }
+      ]
+    },
+    {
+      "from": "module:api::plants",
+      "to": "content-folder:content",
+      "exact": false,
+      "found": [
+        {
+          "fact": "reads-folder",
+          "place": {
+            "path": "crates/api/src/plants.rs",
+            "line": 8
+          },
+          "name": "content"
+        }
+      ]
+    },
+    {
+      "from": "module:api::plants",
+      "to": "content-folder:crates/api/data",
+      "exact": false,
+      "found": [
+        {
+          "fact": "reads-folder",
+          "place": {
+            "path": "crates/api/src/plants.rs",
+            "line": 5
+          },
+          "name": "crates/api/data"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Axum routes from .merge, .route_service, .nest_service and .fallback, and .nest prefixes across functions",
+      "place": null
+    },
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "content folders that the code names by a path that is not a fixed text",
+      "place": {
+        "path": "crates/api/src/plants.rs",
+        "line": 13
+      }
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "folders that the code names by a path that fits two places of the repository",
+      "place": {
+        "path": "crates/api/src/plants.rs",
+        "line": 17
+      }
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static folders of Rust code in a library other than tower-http, Actix, Rocket, Warp, rust-embed and include_dir",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

@@ -58,6 +58,7 @@ pub fn build_map(
     // The Apps that only build the code of another App go into it (D423).
     join_hosted(&mut all);
     crate::local::join_local(&mut all);
+    folder_parts::add_served(&mut all, &tree.files);
     folder_parts::join_static(&mut all);
     let (mut uses, mut joined) = joined_uses(&all, &tree.files);
     let (served, entries, servers) = served_uses(&all, &tree.files);

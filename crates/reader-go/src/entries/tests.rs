@@ -31,6 +31,7 @@ fn package(folder: &str, imports: &[&str], broken: &[&str], second: &[&str]) -> 
             .iter()
             .map(|path| Import {
                 path: Some((*path).to_owned()),
+                name: None,
                 line: 3,
             })
             .collect(),
@@ -38,6 +39,7 @@ fn package(folder: &str, imports: &[&str], broken: &[&str], second: &[&str]) -> 
         variables: Vec::new(),
         addresses: Vec::new(),
         host_dynamic: None,
+        folders: crate::folders::GoFolders::default(),
     };
     let texts = |items: &[&str]| items.iter().map(|item| (*item).to_owned()).collect();
     ReadPackage {
@@ -119,6 +121,10 @@ fn each_case_gives_its_entry() {
             owned("files with a syntax error", Some("b/b.go")),
             owned(
                 "net/http routes on a mux that the map does not know by its type or its constructor",
+                None
+            ),
+            owned(
+                "static folders of Go code in a library other than net/http, Gin, Echo and Fiber",
                 None
             ),
         ]

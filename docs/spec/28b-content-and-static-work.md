@@ -4,7 +4,7 @@ title: "ikarita spec 28b — content folders and static folders: the needs, the 
 description: "What the model, the core and the page need for the content folders (data parts on level 1) and the static folders (parts inside their App) of 28a, and for the fact `shown at`; the example repositories and the tests that the worker adds; the size of the page; the order of work; the places of the decisions. The owner accepted the design on 2026-12-23; release A (JavaScript and Ruby) is built."
 tags: [ikarita, spec, content, static, map-every-piece]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:53:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T16:53:32+09:00" }
 ---
 
 This file is the second of two files on the pieces of an app that are
@@ -101,9 +101,18 @@ folder part). The core needs (6 to 11b) are Rust code, not page code.
 | `content-shared` | A root `content/`; `packages/lessons` reads it; `apps/web` (Next.js) imports `packages/lessons` in `app/learn/page.tsx`; a Rails app also reads `content/` | one part `content-folder:content`, two lines "reads"; `shown-at` has `/learn` (across Apps) and the Rails route |
 | `content-cases` | A read of `src/terms.json` (no part); a read of `tests/fixtures/a.json` (no part, left out); a read of `docs/guide.md` by kept code (`content-folder:docs`); in another App a read of `docs/old.md` only by `scripts/seed.ts` (no part); a read with a variable (one entry with its place); a glob `data/**/*.json`; a path that leaves the repository (nothing); `public/` with only `.gitkeep` (no part); `public/js/menu.js` that `index.html` loads (inside `static-folder:public`, no `js-folder:public`); a folder that only `cli.ts` reads (no `shown-at`); two files that import each other and read a folder (the walk ends); a page 7 steps away (not listed); 7 pages at one step (5 items and `+2 more`); a static folder that `lib/prices.ts` reads (one box, one line "reads"); a static folder of `apps/shop` that `apps/web/lib/prices.ts` reads (on level 1 the line from `apps/web` to `apps/shop` says "reads `public`"); a changed `content/lessons/lesson-07.mdx` and 6 other changed lessons (the content folder changes; its card lists 5 paths and `+2 more`; `lib/content.ts` gets "may be affected") | each case as written |
 
+Release B adds:
+
+| Example | Content | The map must show |
+| --- | --- | --- |
+| `content-go` | One module: `cmd/shop`, `internal/recipes`, `internal/pages`, `web`; `os.ReadFile` with a `filepath.Join`; `//go:embed` of translations, templates, migrations and a website that `cmd/shop` serves through `web.Files()`; `http.Dir("static")` with `StripPrefix`; a read in a test; a read of a parameter | `content-folder:content` with `shown-at`, `content-folder:internal/pages/locales`; `static-folder:static` (`served-at` = `/static`) and `static-folder:web/site` (`/`) in `go-module:.`, each with a line "serves"; nothing for the templates, the migrations and `samples/`; one entry with its place |
+| `content-rust` | A workspace with `crates/api` and the library `crates/guide`: `ServeDir` at the root and in the crate, `include_str!`, `format!`, `include_dir!`, rust-embed, a doc comment with `include_str!`, a read in a test, `notes/` at the root and in the crate | three content folders; `static-folder:assets` and `static-folder:crates/api/site` in `crate:api`, `static-folder:crates/guide/files` in `crate:guide`; nothing for `README.md` and `samples/`; an entry for `notes/a.md`, which fits two places |
+| `content-worker` | A Worker with `assets.directory` = `./public`; a second Wrangler file with no `main` | `static-folder:public` in `js-app:.` with the line "serves" of `src/index.ts`; nothing for the second file (19d) |
+
 The fleet example (`example-fleet`) gets no change: its page is 284 800 of
 285 000 bytes. The shop example (`example-shop`) gets no change either:
-it has only Rust and Go code, which release A does not read (D545). The
+it has only Rust and Go code, which release A does not read (D545). Release
+B reads it, and the example has no such folder, so only the entries change. The
 browser tests see both kinds in `content-next` and `content-cases`.
 
 ## Tests
@@ -144,7 +153,9 @@ browser tests see both kinds in `content-next` and `content-cases`.
    model, the readers (JavaScript, Ruby), the core, the CLI, the page,
    the examples, the tests. Release A.
 4. Release B (Go, Rust, the Wrangler source folder) on its own branch
-   after release A: the owner prefers small releases.
+   after release A: the owner prefers small releases. Built on
+   `feat/folders-go-rust` (D713 to D719); the page, the map data and the
+   snapshot do not change.
 
 # Out of scope
 
@@ -162,7 +173,8 @@ browser tests see both kinds in `content-next` and `content-cases`.
 
 # The decisions
 
-The rows D500 to D512, and the rows D541 to D546 of the build, are in
+The rows D500 to D512, the rows D541 to D546 of the build of release A and
+the rows D713 to D719 of the build of release B are in
 [decisions](/decisions.md).
 
 # Open questions for the owner

@@ -23,7 +23,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - route files whose methods the map cannot read
   - [`app/api/broken/route.ts`](../../app/api/broken/route.ts)
 - services that the code reaches by an address from configuration or a variable
-- static and content folders of Go and Rust code
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 

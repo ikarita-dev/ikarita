@@ -1,0 +1,5 @@
+{
+  "name": "library",
+  "main": "src/index.ts",
+  "assets": { "directory": "./public", "binding": "ASSETS" }
+}

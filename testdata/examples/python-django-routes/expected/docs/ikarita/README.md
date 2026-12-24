@@ -29,7 +29,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - routes whose path is not a fixed text
   - [`ferry/urls.py:20`](../../ferry/urls.py#L20)
 - services that the code reaches by an address from configuration or a variable
-- static and content folders of Go and Rust code
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 - views with a name that is not a fixed text

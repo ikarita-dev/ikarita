@@ -34,7 +34,7 @@ None.
 - [module `ikarita-model::map`](map.md) · approximate · `use` line · [`crates/model/src/map.rs:11`](../../../../crates/model/src/map.rs#L11)
 - [module `ikarita-model::stable_name`](stable_name.md) · approximate · `use` line · [`crates/model/src/stable_name.rs:9`](../../../../crates/model/src/stable_name.rs#L9)
 
-Indirect: 9 more parts, through the parts above.
+Indirect: 10 more parts, through the parts above.
 
 ## Neighbours
 

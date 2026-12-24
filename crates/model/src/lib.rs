@@ -10,6 +10,7 @@ mod check;
 mod code_files;
 mod comments;
 mod description;
+mod folder_call;
 mod folder_part;
 mod json;
 mod kind;
@@ -43,6 +44,10 @@ pub use code_files::{
 };
 pub use comments::{COMMENTS_LIMIT, Comments, CommentsRequest, unix_bytes, unix_text};
 pub use description::{Description, EntryText, Text, writer_words};
+pub use folder_call::{
+    FolderCall, FolderFacts, FolderUse, SERVED_NOT_FIXED, SERVED_NOT_HERE, SERVED_WITH_CODE,
+    TWO_FOLDERS, folder_facts, not_fixed, whole_folder,
+};
 pub use folder_part::{CONTENT_FOLDER, FOLDER_NOT_FIXED, ReadFact, STATIC_FOLDER};
 pub use json::ReadError;
 pub use kind::{Kind, PartKind};

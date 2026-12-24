@@ -6,9 +6,13 @@
 
 use std::collections::{HashMap, HashSet};
 
-use ikarita_model::{FactKind, NotLookedFor, Output, PartFact, Role, ServedFact, StableName};
+use ikarita_model::{
+    FactKind, NotLookedFor, Output, PartFact, Role, SERVED_NOT_HERE, SERVED_WITH_CODE, ServedFact,
+    StableName,
+};
 
 use crate::calls::Servers;
+use crate::folder_parts::is_static;
 use crate::merge::Use;
 use crate::run::ReaderFacts;
 
@@ -21,7 +25,7 @@ pub(crate) fn folder_of(path: &str) -> &str {
 }
 
 /// True when the folder `upper` is at or above the path `lower`.
-fn at_or_above(upper: &str, lower: &str) -> bool {
+pub(crate) fn at_or_above(upper: &str, lower: &str) -> bool {
     upper == lower
         || upper == "."
         || lower
@@ -29,7 +33,7 @@ fn at_or_above(upper: &str, lower: &str) -> bool {
             .is_some_and(|rest| rest.starts_with('/'))
 }
 
-fn depth(folder: &str) -> usize {
+pub(crate) fn depth(folder: &str) -> usize {
     if folder == "." {
         0
     } else {
@@ -37,7 +41,7 @@ fn depth(folder: &str) -> usize {
     }
 }
 
-fn is_website(part: &PartFact) -> bool {
+pub(crate) fn is_website(part: &PartFact) -> bool {
     part.outputs.contains(&Output::Website)
 }
 
@@ -46,7 +50,7 @@ fn is_website(part: &PartFact) -> bool {
 pub(crate) struct Parts<'a> {
     pub(crate) by_name: HashMap<&'a StableName, &'a PartFact>,
     /// Each code part with a folder.
-    folders: Vec<&'a PartFact>,
+    pub(crate) folders: Vec<&'a PartFact>,
     pub(crate) owners: HashMap<&'a str, &'a StableName>,
 }
 
@@ -71,7 +75,7 @@ impl<'a> Parts<'a> {
         }
     }
 
-    fn folder(part: &PartFact) -> &str {
+    pub(crate) fn folder(part: &PartFact) -> &str {
         part.folder.as_ref().map_or(".", |folder| folder.as_str())
     }
 
@@ -90,6 +94,16 @@ impl<'a> Parts<'a> {
                     std::cmp::Reverse(&part.name),
                 )
             })
+    }
+
+    /// The part that serves the folder of the fact (19d, step 1): the part
+    /// that owns the file, else the App with the deepest folder above it.
+    pub(crate) fn server(&self, fact: &ServedFact) -> Option<&'a StableName> {
+        let path = fact.from_path.as_str();
+        self.owners.get(path).copied().or_else(|| {
+            self.app_above(folder_of(path), false)
+                .map(|part| &part.name)
+        })
     }
 
     /// The part of level 1 that contains the part.
@@ -132,7 +146,6 @@ pub(crate) fn served_uses(
     files: &[String],
 ) -> (Vec<Use>, Vec<NotLookedFor>, Servers) {
     let parts = Parts::new(all);
-    let listed: HashSet<&str> = files.iter().map(String::as_str).collect();
     let mut tree: HashSet<&str> = HashSet::new();
     for path in files {
         let mut folder = folder_of(path);
@@ -149,17 +162,9 @@ pub(crate) fn served_uses(
             to_path,
             place,
             name,
+            served_at: _,
         } = fact;
-        let from = if listed.contains(from_path.as_str()) {
-            parts.owners.get(from_path.as_str()).copied()
-        } else {
-            None
-        };
-        let Some(from) = from.or_else(|| {
-            parts
-                .app_above(folder_of(from_path), false)
-                .map(|p| &p.name)
-        }) else {
+        let Some(from) = parts.server(fact) else {
             continue;
         };
         let in_tree = tree.contains(to_path.as_str());
@@ -167,7 +172,10 @@ pub(crate) fn served_uses(
             .folders
             .iter()
             .copied()
-            .filter(|part| Parts::folder(part) == to_path)
+            .filter(|part| {
+                let folder = Parts::folder(part);
+                folder == to_path || (is_static(part) && at_or_above(folder, to_path))
+            })
             .collect();
         let exact_folder = same_folder
             .iter()
@@ -190,6 +198,19 @@ pub(crate) fn served_uses(
                         FactKind::ServedFolder
                     };
                     (app, kind)
+                }
+                // The code itself names the folder (28a, D716).
+                None if place.path == *from_path => {
+                    let text = if in_tree {
+                        SERVED_WITH_CODE
+                    } else {
+                        SERVED_NOT_HERE
+                    };
+                    entries.push(NotLookedFor {
+                        text: text.to_owned(),
+                        place: Some(place.clone()),
+                    });
+                    continue;
                 }
                 None => {
                     let own = parts.top(from);

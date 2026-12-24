@@ -156,6 +156,7 @@ impl ModuleFacts<'_, '_> {
         }
         self.extra.variables(self.from, code, self.bindings, file);
         self.extra.addresses(self.from, code, file);
+        self.extra.folders(self.from, self.krate, code, file);
         if !self.bindings {
             return;
         }

@@ -1,0 +1,107 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:.",
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src",
+        "boxes": [
+          {
+            "part": "static-folder:public",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:src",
+            "to": "static-folder:public",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "static-folder:public",
+        "boxes": [
+          {
+            "part": "js-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:src",
+            "to": "static-folder:public",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src",
+    "selected": [
+      {
+        "part": "js-file:src/index.ts",
+        "boxes": [
+          {
+            "part": "static-folder:public",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/index.ts",
+            "to": "static-folder:public",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src",
+        "boxes": [
+          {
+            "part": "static-folder:public",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/index.ts",
+            "to": "static-folder:public",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "static-folder:public",
+        "boxes": [
+          {
+            "part": "js-file:src/index.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/index.ts",
+            "to": "static-folder:public",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

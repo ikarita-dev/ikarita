@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Go reader: entry-point patterns and what it did 
 description: "The three entry-point patterns of the Go reader of ikarita v0 (net/http, chi, cobra), the entries of what the Go reader did not look for, and the example repositories that the Go reader needs."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T13:39:51+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T16:53:32+09:00" }
 ---
 
 This file is the third of three files on the Go reader. It specifies the
@@ -291,6 +291,7 @@ give them. The order is that of the model: by text, then by place.
 | a Go module exists | `Go code that build constraints exclude for linux/amd64` | null |
 | a Go module exists | `Go imports that a replace directive sends to a different module` | null |
 | a Go module exists | `net/http routes on a mux that the map does not know by its type or its constructor` | null |
+| a Go module exists | `static folders of Go code in a library other than net/http, Gin, Echo and Fiber` | null |
 | a Go package imports chi | `chi routes in a router that Mount or Route gets from a variable or a function` | null |
 | a Go package imports cobra | `cobra command trees across Go packages` | null |
 | each case | `files with a syntax error` | the file, line null |
@@ -303,6 +304,7 @@ give them. The order is that of the model: by text, then by place.
 | each case | `chi route patterns that the map cannot read` | the argument |
 | each case | `cobra subcommands that the map does not find` | the argument |
 | each case | `cobra commands whose Use is not a string literal` | the literal |
+| each file | the four entries of the folders of [28a](/spec/28a-content-and-static-folders.md) | the first call |
 
 For the folder case, the reader looks at each file of the list whose name
 ends in `.go` and not in `_test.go`, and does not start with `.` or `_`,

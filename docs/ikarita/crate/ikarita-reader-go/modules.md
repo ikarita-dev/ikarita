@@ -32,6 +32,7 @@ None.
 ## Used by
 
 - [module `ikarita-reader-go::entries`](entries.md) · approximate · `use` line · [`crates/reader-go/src/entries.rs:10`](../../../../crates/reader-go/src/entries.rs#L10)
+- [module `ikarita-reader-go::folders`](folders.md) · approximate · 1 relation of a part inside · [`crates/reader-go/src/folders/resolve.rs:9`](../../../../crates/reader-go/src/folders/resolve.rs#L9)
 - [module `ikarita-reader-go::package`](package.md) · approximate · `use` line · [`crates/reader-go/src/package.rs:11`](../../../../crates/reader-go/src/package.rs#L11)
 - [module `ikarita-reader-go::packages`](packages.md) · approximate · `use` line · [`crates/reader-go/src/packages.rs:13`](../../../../crates/reader-go/src/packages.rs#L13)
 
@@ -43,12 +44,14 @@ Indirect: 6 more parts, through the parts above.
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_reader_go__entries["module entries"]
+  crate__ikarita_reader_go__folders["module folders"]
   crate__ikarita_reader_go__golist["module golist"]
   crate__ikarita_reader_go__modules["module modules"]:::this
   crate__ikarita_reader_go__package["module package"]
   crate__ikarita_reader_go__packages["module packages"]
   crate__ikarita_reader_go__paths["module paths"]
   crate__ikarita_reader_go__entries -.-> crate__ikarita_reader_go__modules
+  crate__ikarita_reader_go__folders -.-> crate__ikarita_reader_go__modules
   crate__ikarita_reader_go__modules -.-> crate__ikarita_model
   crate__ikarita_reader_go__modules -.-> crate__ikarita_reader_go__golist
   crate__ikarita_reader_go__modules -.-> crate__ikarita_reader_go__paths

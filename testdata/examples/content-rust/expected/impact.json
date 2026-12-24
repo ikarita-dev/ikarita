@@ -1,0 +1,244 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "content-folder:content",
+        "boxes": [
+          {
+            "part": "crate:api",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:api",
+            "to": "content-folder:content",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "content-folder:crates/api/data",
+        "boxes": [
+          {
+            "part": "crate:api",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:api",
+            "to": "content-folder:crates/api/data",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "content-folder:crates/guide/tips",
+        "boxes": [
+          {
+            "part": "crate:api",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:guide",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:api",
+            "to": "crate:guide",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:guide",
+            "to": "content-folder:crates/guide/tips",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:api",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "content-folder:crates/api/data",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "content-folder:crates/guide/tips",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "crate:guide",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:api",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:api",
+            "to": "content-folder:crates/api/data",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:api",
+            "to": "crate:guide",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:guide",
+            "to": "content-folder:crates/guide/tips",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "crate:guide",
+        "boxes": [
+          {
+            "part": "content-folder:crates/guide/tips",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:api",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:api",
+            "to": "crate:guide",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:guide",
+            "to": "content-folder:crates/guide/tips",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "crate:api",
+    "selected": [
+      {
+        "part": "content-folder:content",
+        "boxes": [
+          {
+            "part": "module:api::plants",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:api::plants",
+            "to": "content-folder:content",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "content-folder:crates/api/data",
+        "boxes": [
+          {
+            "part": "module:api::plants",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:api::plants",
+            "to": "content-folder:crates/api/data",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:api",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "content-folder:crates/api/data",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:api::plants",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:api::plants",
+            "to": "content-folder:crates/api/data",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:api::plants",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "content-folder:crates/api/data",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:api::plants",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:api::plants",
+            "to": "content-folder:crates/api/data",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "static-folder:assets",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "static-folder:crates/api/site",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:guide",
+    "selected": [
+      {
+        "part": "crate:guide",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "static-folder:crates/guide/files",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

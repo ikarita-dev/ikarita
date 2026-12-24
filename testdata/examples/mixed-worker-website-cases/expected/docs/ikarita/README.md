@@ -25,7 +25,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - outside services and databases that no package of the catalog names
 - pages that show a content folder through more than 6 steps, or with no line of the map
 - services that the code reaches by an address from configuration or a variable
-- static and content folders of Go and Rust code
+- static folders of Rust code in a library other than tower-http, Actix, Rocket, Warp, rust-embed and include_dir
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 - which Rust code a cfg condition or a feature turns off
@@ -33,7 +33,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-26 of 32 parts have no description.
+25 of 31 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
@@ -59,7 +59,6 @@ The description of a part is its entry in `docs/ikarita/descriptions/`, else its
 - [folder `mono/apps/web/src`](js-app/mono-apps-web/src.md) · [`mono/apps/web/src/main.ts`](../../mono/apps/web/src/main.ts)
 - [folder `mono/apps/worker/src`](js-app/mono-apps-worker/src.md) · [`mono/apps/worker/src/index.ts`](../../mono/apps/worker/src/index.ts)
 - [folder `one/src`](js-app/one/src.md) · [`one/src/main.ts`](../../one/src/main.ts)
-- [folder `own/public`](js-app/own/public.md) · [`own/public/app.js`](../../own/public/app.js)
 - [folder `own/src`](js-app/own/src.md) · [`own/src/index.ts`](../../own/src/index.ts)
 - [folder `two/admin/src`](js-app/two-admin/src.md) · [`two/admin/src/main.ts`](../../two/admin/src/main.ts)
 - [folder `two/src`](js-app/two/src.md) · [`two/src/main.ts`](../../two/src/main.ts)

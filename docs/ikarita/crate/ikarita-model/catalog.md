@@ -26,6 +26,7 @@ None.
 
 ## Uses
 
+- [content folder `crates/model/catalog`](../../data-store/content-folder-crates~2fmodel~2fcatalog.md) · approximate · reads `crates/model/catalog` · [`crates/model/src/catalog.rs:14`](../../../../crates/model/src/catalog.rs#L14)
 - [module `ikarita-model::values`](values.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/model/src/catalog.rs:11`](../../../../crates/model/src/catalog.rs#L11)
 
 ## Used by

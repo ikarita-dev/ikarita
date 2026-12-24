@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-24"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T15:57:51+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T16:53:32+09:00" }
 ---
 
 # Handoff — the state of 2026-12-24
@@ -97,7 +97,9 @@ app and what a person does not need to understand it.
 The plan of the owner of 2026-12-23 (PHP, then Python) is built. Next:
 
 1. **Release B of the content folders and the static folders:** Go, Rust
-   and the source folder of a Wrangler file (D510).
+   and the source folder of a Wrangler file (D510). Built on
+   `feat/folders-go-rust`; the review and the release are open. The owner
+   has not confirmed D713 to D719.
 2. **A command `ikarita uninstall`** (section 4). It needs a spec first.
 
 ## 4. Other open items

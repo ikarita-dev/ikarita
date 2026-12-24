@@ -157,6 +157,10 @@ impl ikarita_model::Reader for RustReader {
             let (addresses, address_entries) = extra.address_facts();
             facts.addresses = addresses;
             facts.not_looked_for.extend(address_entries);
+            let folders = extra.folder_facts(&tree.files);
+            facts.reads = folders.reads;
+            facts.served = folders.served;
+            facts.not_looked_for.extend(folders.entries);
             let (used, variables, more) = extra.finish(&found);
             facts.packages = declared;
             facts.packages.extend(used);
@@ -175,6 +179,8 @@ impl ikarita_model::Reader for RustReader {
         facts.packages = parts.packages;
         facts.variables = parts.variables;
         facts.addresses = parts.addresses;
+        facts.reads = parts.reads;
+        facts.served = parts.served;
         facts.not_owned = parts.not_owned;
         facts.not_owned.extend(split.not_owned);
         facts.not_looked_for.extend(parts.not_looked_for);

@@ -9,7 +9,15 @@ fn parse(text: &[u8]) -> Option<super::GoFile> {
 fn import(path: &str, line: u32) -> Import {
     Import {
         path: Some(path.to_owned()),
+        name: None,
         line,
+    }
+}
+
+fn named(path: &str, name: &str, line: u32) -> Import {
+    Import {
+        name: Some(name.to_owned()),
+        ..import(path, line)
     }
 }
 
@@ -24,9 +32,9 @@ fn a_file_gives_its_package_its_imports_and_its_doc_comment() {
         file.imports,
         [
             import("C", 4),
-            import("a/b", 7),
-            import("a/c", 8),
-            import("a/d", 9),
+            named("a/b", "_", 7),
+            named("a/c", ".", 8),
+            named("a/d", "q", 9),
             import("a/e", 10),
             import("a/b", 13),
         ]

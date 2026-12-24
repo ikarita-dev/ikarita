@@ -84,8 +84,9 @@ pub struct Facts {
     /// the reader knows (02b).
     pub not_owned: Vec<String>,
     pub not_looked_for: Vec<NotLookedFor>,
-    /// The folders that a Worker serves (19d): the core joins each one to
-    /// the parts of their paths.
+    /// The folders that a Worker or a program serves (19d, 28a): the core
+    /// joins each one to the parts of their paths, or makes the static
+    /// folder.
     pub served: Vec<ServedFact>,
     /// The packages of the catalog that the parts declare or use (21a).
     pub packages: Vec<PackageFact>,
@@ -140,14 +141,18 @@ pub struct FolderWord {
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct ServedFact {
     /// The `main` of the Worker: a file of the repository, in the tree or
-    /// not (a file that a build writes).
+    /// not (a file that a build writes). For Go and Rust code, the file
+    /// with the call.
     pub from_path: String,
     /// The served folder.
     pub to_path: String,
-    /// The key of the folder in the Wrangler file.
+    /// The key of the folder in the Wrangler file, or the call.
     pub place: Place,
     /// The folder as the file writes it.
     pub name: String,
+    /// The path where the website serves the folder, when the code says it
+    /// by a fixed text (28a).
+    pub served_at: Option<String>,
 }
 
 /// One part as a reader gives it. Each field that `Part` also has has its

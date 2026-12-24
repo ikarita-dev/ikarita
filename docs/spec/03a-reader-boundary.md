@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the reader boundary"
 description: "Specifies what a reader is, what it receives and gives back, its errors, the rules that each reader obeys, the outside commands, and the patterns."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T08:03:02+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T16:53:32+09:00" }
 ---
 
 This file specifies the boundary between the readers and the core: what a
@@ -134,7 +134,8 @@ FolderWord     { folder: Path, word: string }  // the word of a known folder of 
 LocalCallFact  { from: StableName, port: u16, address: string, variable: string?, place: Place }  // a local address (27c)
 ReadFact       { from: StableName, path: Path, open: bool, place: Place }  // path: from the root, in the tree or not; open: the code adds names to it (28a)
 ListenFact     { app: StableName, port: u16 }  // a program that listens on a port (27c)
-ServedFact     { fromPath: Path, toPath: Path, place: Place, name: string }  // served-folder (19d)
+ServedFact     { fromPath: Path, toPath: Path, place: Place, name: string,
+                 servedAt: string? }  // served-folder (19d); also of the Go and the Rust reader (28a, D715); servedAt: where the code serves the folder, when a fixed text says it
 WorkerMainFact { file: Path, main: Path, place: Place }  // the main of one scope of a Wrangler file, from the root (07e)
 PartFact       { name, kind, role, form, word, label, parent: StableName | null, outputs: [string],
                  docComment: Text | null, manifestDescription: Text | null,

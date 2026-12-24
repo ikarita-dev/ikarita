@@ -21,6 +21,7 @@ fn file(doc: Option<(&str, u32, u32)>) -> GoFile {
         variables: Vec::new(),
         addresses: Vec::new(),
         host_dynamic: None,
+        folders: crate::folders::GoFolders::default(),
     }
 }
 

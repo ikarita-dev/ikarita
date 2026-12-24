@@ -27,7 +27,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - outside services and databases that no package of the catalog names
 - pages that show a content folder through more than 6 steps, or with no line of the map
 - services that the code reaches by an address from configuration or a variable
-- static and content folders of Go and Rust code
+- static folders of Go code in a library other than net/http, Gin, Echo and Fiber
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 

@@ -402,8 +402,8 @@ TypeScript and JavaScript reader also reads the import map of a Rails or a
 Symfony app. The core finds in them the packages and the hosts of the
 catalog of outside services and databases (`crates/model/catalog/`). A reader only reads files; the Rust reader also runs `cargo metadata`, and
 the Go reader `go list`. No reader builds or runs your code. The TypeScript and
-JavaScript reader and the readers of Ruby, PHP and Python also give the static
-folder of a website and the paths of the files that the code reads; the core finds
+JavaScript reader and the readers of Ruby, PHP, Python, Go and Rust also give the static
+folder of a website or a program and the paths of the files that the code reads; the core finds
 the content folders from these paths. The core
 turns the facts of the readers into the map data: the parts, their
 relations, the parts inside each part and the place of each box. The same map data gives
@@ -511,13 +511,16 @@ job of the app. The first page of the map lists what the map did not look
 for.
 
 
-The map shows the content folders that TypeScript, JavaScript, Ruby, PHP
-and Python code reads, and the static folders of their websites. It does
-not show yet:
+The map shows the content folders that TypeScript, JavaScript, Ruby, PHP,
+Python, Go and Rust code reads, and the static folders of their websites
+and programs, also the assets folder of a Cloudflare Worker. It does not
+show yet:
 
-
-- the content and static folders of Go and
-  Rust code, and the source folder of a Wrangler file;
+- in Go, a static folder of a library other than net/http, Gin, Echo and
+  Fiber; in Rust, of a library other than tower-http, Actix, Rocket, Warp,
+  rust-embed and include_dir;
+- a folder of Go or Rust code whose path fits two places of the
+  repository. The first page of the map names the call;
 - a content folder whose path is not a fixed text in the code. The first
   page of the map names the call;
 - a static folder that a configuration moves, for example `publicDir` of

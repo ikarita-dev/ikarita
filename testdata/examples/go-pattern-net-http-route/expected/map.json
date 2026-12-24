@@ -199,6 +199,13 @@
       "place": null
     },
     {
+      "text": "folders that the code serves or holds and that are not in the repository",
+      "place": {
+        "path": "api/api.go",
+        "line": 13
+      }
+    },
+    {
       "text": "net/http route patterns that the map cannot read",
       "place": {
         "path": "admin/admin.go",
@@ -229,7 +236,7 @@
       "place": null
     },
     {
-      "text": "static and content folders of Go and Rust code",
+      "text": "static folders of Go code in a library other than net/http, Gin, Echo and Fiber",
       "place": null
     },
     {

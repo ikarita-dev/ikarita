@@ -7,6 +7,7 @@ use tree_sitter::{Node, Parser, Tree};
 use crate::address::GoAddress;
 use crate::doc::{Comment, FileDoc, file_doc};
 use crate::env::GoVariable;
+use crate::folders::GoFolders;
 use crate::literal::string_value;
 
 /// What the reader takes from a Go file that parses.
@@ -24,6 +25,8 @@ pub(crate) struct GoFile {
     pub addresses: Vec<GoAddress>,
     /// The first line of an address whose host is not a fixed text.
     pub host_dynamic: Option<u32>,
+    /// The folders that the code reads or serves (28a).
+    pub folders: GoFolders,
 }
 
 /// One `import_spec`: the value of its path (`None` when the literal has
@@ -31,6 +34,8 @@ pub(crate) struct GoFile {
 #[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub(crate) struct Import {
     pub path: Option<String>,
+    /// The alias, when the file gives one.
+    pub name: Option<String>,
     pub line: u32,
 }
 
@@ -127,6 +132,7 @@ fn facts_of(tree: &Tree, source: &str) -> Option<GoFile> {
         package,
         addresses,
         host_dynamic,
+        folders: crate::folders::folders(tree, source, &imports),
         imports,
         doc: file_doc(&comments, line_of(clause.start_position().row)),
         variables: crate::env::variables(tree, source),
@@ -149,8 +155,13 @@ fn import_specs(node: Node<'_>, source: &str, imports: &mut Vec<Import>) {
                     .child_by_field_name("path")
                     .and_then(|path| path.utf8_text(source.as_bytes()).ok())
                     .and_then(string_value);
+                let name = child
+                    .child_by_field_name("name")
+                    .and_then(|name| name.utf8_text(source.as_bytes()).ok())
+                    .map(str::to_owned);
                 imports.push(Import {
                     path,
+                    name,
                     line: line_of(child.start_position().row),
                 });
             }
