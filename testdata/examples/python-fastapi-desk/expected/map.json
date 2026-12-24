@@ -233,7 +233,17 @@
       "description": null,
       "facts": [],
       "tags": [],
-      "entryPoints": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /api/v1/agents/",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "backend/app/api/routes/agents.py",
+            "line": 9
+          }
+        }
+      ],
       "pages": [],
       "code": {
         "path": "backend/app/api/routes/agents.py",
@@ -268,7 +278,17 @@
       },
       "facts": [],
       "tags": [],
-      "entryPoints": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /api/v1/tickets/{ticket_id}",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "backend/app/api/routes/tickets.py",
+            "line": 13
+          }
+        }
+      ],
       "pages": [],
       "code": {
         "path": "backend/app/api/routes/tickets.py",
@@ -789,10 +809,6 @@
     }
   ],
   "notLookedFor": [
-    {
-      "text": "Python routes, templates and commands",
-      "place": null
-    },
     {
       "text": "Python schedules, addresses, content folders and notebooks",
       "place": null

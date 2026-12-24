@@ -25,7 +25,7 @@ Not on the map: 1 test, 2 examples, 1 configuration file.
 
 ## Entry points and pages
 
-None.
+- CLI `parcel` · [Python file `src/parcel/cli.py`](@root/src/parcel/cli~2epy.md) · [`src/parcel/cli.py:9`](../../../src/parcel/cli.py#L9)
 
 ## Uses
 

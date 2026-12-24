@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Finds the Python Apps of a repository from their manifests, manage.py and code with no manifest, and says which App owns a file.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4d469bb.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4d469bb. The code changed after this text.
 
 ## Entry points and pages
 
@@ -33,9 +33,11 @@ None.
 ## Used by
 
 - [module `ikarita-reader-python::databases`](databases.md) · approximate · `use` line · [`crates/reader-python/src/databases.rs:5`](../../../../crates/reader-python/src/databases.rs#L5)
+- [module `ikarita-reader-python::entry_points`](entry_points.md) · approximate · `use` line · [`crates/reader-python/src/entry_points.rs:5`](../../../../crates/reader-python/src/entry_points.rs#L5)
 - [module `ikarita-reader-python::facts`](facts.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/facts.rs:5`](../../../../crates/reader-python/src/facts.rs#L5)
 - [module `ikarita-reader-python::keep`](keep.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/keep.rs:5`](../../../../crates/reader-python/src/keep.rs#L5)
 - [module `ikarita-reader-python::lines`](lines.md) · approximate · `use` line · [`crates/reader-python/src/lines.rs:5`](../../../../crates/reader-python/src/lines.rs#L5)
+- [module `ikarita-reader-python::look`](look.md) · approximate · `use` line · [`crates/reader-python/src/look.rs:3`](../../../../crates/reader-python/src/look.rs#L3)
 - [module `ikarita-reader-python::parts`](parts.md) · approximate · `use` line · [`crates/reader-python/src/parts.rs:8`](../../../../crates/reader-python/src/parts.rs#L8)
 - [module `ikarita-reader-python::resolve`](resolve.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-python/src/resolve.rs:4`](../../../../crates/reader-python/src/resolve.rs#L4)
 - [module `ikarita-reader-python::run`](run.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/run.rs:5`](../../../../crates/reader-python/src/run.rs#L5)
@@ -43,7 +45,7 @@ None.
 - [module `ikarita-reader-python::statics`](statics.md) · approximate · `use` line · [`crates/reader-python/src/statics.rs:5`](../../../../crates/reader-python/src/statics.rs#L5)
 - [module `ikarita-reader-python::words`](words.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/words.rs:5`](../../../../crates/reader-python/src/words.rs#L5)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Neighbours
 

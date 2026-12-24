@@ -50,7 +50,7 @@ fn a_project_of_the_standard() {
         [("django", Some(">=5"), 7), ("stripe", None, 8)]
     );
     assert_eq!(names(&manifest.optional), [("psycopg", None, 12)]);
-    assert!(manifest.package && manifest.scripts && !manifest.dynamic);
+    assert!(manifest.package && !manifest.dynamic);
     assert_eq!(manifest.roots, ["api/src"]);
 }
 
@@ -113,7 +113,11 @@ fn the_older_files() {
         names(&cfg.requires),
         [("django", Some(">=5"), 8), ("stripe", None, 9)]
     );
-    assert_eq!((cfg.roots, cfg.scripts), (vec!["src".to_owned()], true));
+    let script = ("shop".to_owned(), "shop:main".to_owned());
+    assert_eq!(
+        (cfg.roots, cfg.scripts),
+        (vec!["src".to_owned()], vec![script])
+    );
     assert_eq!(
         setup_cfg("setup.cfg", "[flake8]\nmax-line-length = 100\n"),
         None

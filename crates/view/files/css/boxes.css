@@ -19,7 +19,7 @@
 .path-box.crumb { cursor: pointer; }
 .path-box.crumb:hover .shape { stroke: var(--soft); }
 .path-box .text { padding: 8px 10px 0; font-size: 12.5px; font-weight: 600; }
-.path-box .l1 { height: 18px; justify-content: center; }
+.path-box .l1 { flex-wrap: nowrap; height: 18px; justify-content: center; }
 .path-box .stale-word { display: none; }
 .path-box .label { min-width: 0; overflow: hidden; font-size: 12.5px; line-height: 16px; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -42,9 +42,13 @@
    stays inside the shape. */
 .outside-service > foreignObject .text { padding-left: 17px; padding-right: 17px; }
 .job > foreignObject .text { padding-right: 17px; }
+/* A chip or a badge that does not fit goes to a line that is not seen: it
+   is never cut (D677). */
 .l1 {
   flex-shrink: 0;
   display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
   align-items: center;
   gap: 6px;
   height: 14px;
@@ -101,7 +105,7 @@
   height: 17px;
   margin-top: auto;
 }
-.badges { display: flex; gap: 4px; min-width: 0; overflow: hidden; }
+.badges { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; height: 15px; overflow: hidden; }
 .badge {
   flex-shrink: 0;
   padding: 0 4px;

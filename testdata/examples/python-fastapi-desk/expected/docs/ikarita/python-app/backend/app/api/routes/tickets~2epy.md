@@ -18,7 +18,7 @@ x-ikarita-format: "1"
 
 ## Entry points and pages
 
-None.
+- REST `GET /api/v1/tickets/{ticket_id}` · [`backend/app/api/routes/tickets.py:13`](../../../../../../../backend/app/api/routes/tickets.py#L13)
 
 ## Uses
 

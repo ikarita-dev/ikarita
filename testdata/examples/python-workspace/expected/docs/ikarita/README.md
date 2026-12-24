@@ -14,7 +14,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 - Python manifests that cannot be read
   - [`broken/pyproject.toml`](../../broken/pyproject.toml)
-- Python routes, templates and commands
 - Python schedules, addresses, content folders and notebooks
 - SQL tables
 - UTCP entry points

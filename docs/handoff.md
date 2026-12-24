@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-24"
 description: "The state of the work on ikarita: the published version, the release that is prepared, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T11:18:02+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T11:25:05+09:00" }
 ---
 
 # Handoff — the state of 2026-12-24
@@ -104,8 +104,8 @@ The order of the next releases (the owner, 2026-12-23):
 
 ## 4. Other open items
 
-- **Languages:** PHP and Python (section 3): their releases B and C. Each
-  gets tests on real projects.
+- **Languages:** Python (section 3): its releases. Each gets tests on real
+  projects.
 - **A command `ikarita uninstall`**, in a later release (the owner,
   2026-12-23): the steps by hand are too many. It needs a spec first. It
   removes from the computer the binary (of the install script or of

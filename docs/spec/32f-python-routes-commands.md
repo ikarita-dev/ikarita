@@ -4,7 +4,7 @@ title: "ikarita spec 32f — the Python reader, release B: routes, templates, co
 description: "How release B of the Python reader reads the routes of FastAPI (decorators, APIRouter, include_router), Flask (route, blueprints, add_url_rule, MethodView), Django (urls.py with include, class-based views) and the routers of Django REST framework into REST entry points on the function that answers, lists the templates that a view renders and the pages of Streamlit, the commands (project.scripts, manage.py, Click, Typer, Flask) and the tools of an MCP server; with the forms that give nothing. The sixth of eight files on the Python reader. A draft."
 tags: [ikarita, spec, python, issue-10]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T00:43:33+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T09:56:24+09:00" }
 ---
 
 This file is the sixth of eight files on the Python reader (release B). It
@@ -30,11 +30,10 @@ box (D630).
   its one fixed value, also in another file, and an attribute of an object
   of a settings class to the fixed default of its field: the FastAPI
   template writes `prefix=settings.API_V1_STR`. When the prefix stays
-  unknown, the item is there with `…` in its place (`GET …/items/{id}`),
-  and the entry `routes whose prefix is not a fixed text`. Reason: 350
-  routes with an unknown start say more than no route.
-- A route whose own path is not a fixed text gives no item, and the entry
-  `routes whose path is not a fixed text`.
+  unknown, the item is there with `…` in its place (`GET /…/items/{id}`),
+  and the entry `routes whose path is not a fixed text`, the words of 31e
+  (D650). Reason: 350 routes with an unknown start say more than no route.
+- A part of the path itself that is not a fixed text is `…` too.
 - A function that no kept file holds gives no item, and the entry `routes
   whose controller is not on the map` (27e).
 - An `if` around routes: each branch counts.
@@ -77,8 +76,9 @@ the default, so the reader takes it, as for the engine (32d).
 `HEAD` and `OPTIONS`, which Flask adds itself, give no item. Two decorators
 on one function give two items. An endpoint of a package
 (`Flask-RESTful`, `Flask-AppBuilder` with `@expose`) gives the entry `routes
-that a package adds with a method`: superset has 387 of them, so this is
-the first form to add when a person asks (32h, "Out of scope").
+that a package adds` one time for each file, the words of 31e: superset has
+387 such routes, so this is the first form to add when a person asks (32h,
+"Out of scope").
 
 # Django
 
@@ -99,7 +99,8 @@ beside the settings, and walks `urlpatterns`.
 **The methods.** Django does not write the method in `urls.py`, so the
 label has `ANY`, unless the view says it: `@require_POST`, `@require_GET`,
 `@require_http_methods([…])`, `@api_view([…])` of the API framework, or the
-methods of its own class.
+methods of its own class and of its base classes, also those of the generic
+views of Django and of the API framework (D669).
 
 **The routers of Django REST framework.** `router.register(r"orders",
 OrderViewSet)`, and `include(router.urls)` for the prefix:
@@ -116,7 +117,9 @@ OrderViewSet)`, and `include(router.urls)` for the prefix:
   `DefaultRouter` is a route of the framework: no item.
 - A class whose bases are in another kept file is followed (32c). With an
   unknown base, only the declared actions count.
-- A router class of the app itself gives the entry of a package.
+- A router class of the app itself with the base `DefaultRouter` or
+  `SimpleRouter` counts as that router; with methods of its own, the entry
+  `routes that a package adds` names it (D672).
 
 # Templates (D632)
 
@@ -155,7 +158,8 @@ A command is an entry point of the interface `cli` on its file.
 | `__main__.py` of a package, when no script starts the same function | `python -m parcel` |
 
 - **The program** is the script of the manifest that starts the group; with
-  none, `python -m <package>` or `python <file>`.
+  none, `python -m <package>` or `python <file>`; with none of them, the
+  label starts with `…` (D675).
 - `argparse` with sub-commands gives only the program. The entry `commands
   of argparse` says it.
 - A description of a command (`help=`, the docstring of the function) is a
@@ -170,12 +174,51 @@ are in Python.
 | --- | --- |
 | `@mcp.tool()`, `@mcp.tool("name")`, `name=`, `mcp.add_tool(f)` on an object that `MCPServer` (`mcp`, version 2) or `FastMCP` (`mcp` before version 2, and `fastmcp`) made | an entry point of the interface `mcp`, label `tool <name>`; with no name, the name of the function |
 
+- `main.mount(jira, namespace="jira")` puts `jira_` before the names (D676).
 - Its owner is the file of the function. A resource and a prompt give
   nothing in this release: the list of 02b has only `tool`. The entry
   `resources and prompts of an MCP server` says it.
 - A tool of an agent library (`@tool` of LangChain or smolagents) is no
   entry point: only the program itself calls it. The file and its import
   are on the map.
+
+# The order of work
+
+Each slice ends with its own commit and with passing tests. The tests of a
+slice are in the same commit.
+
+| # | Slice | Its proof |
+| --- | --- | --- |
+| 1 | **The parse.** The calls, the decorators, the lists of `path(…)` and the fixed texts of a file as small expressions; the methods of a class; the search gives the file and the name of an item | The unit tests of each form |
+| 2 | **The routes of FastAPI and Flask,** with the prefixes of routers and blueprints | `python-fastapi-routes`, `python-flask-routes` |
+| 3 | **The routes of Django** and of Django REST framework | `python-django-routes` |
+| 4 | **The templates** and the pages of Streamlit | the same three examples |
+| 5 | **The commands** | `python-commands` |
+| 6 | **The tools of an MCP server** | `python-mcp-server` |
+| 7 | **The badge** of an output that does not fit in its box (12g) | A browser test in three engines |
+| 8 | **The end.** The speed test, the real apps with a count of found, missing and wrong routes, the pictures, the README, the guide, `llms.txt`, 32h and the rows of the other specs | All tests, also the browser suite in three engines |
+
+# What the build found
+
+The build added D668 to D678. The proof on public apps, read only as text:
+
+| App | The list to compare | Found | Missing | Wrong |
+| --- | --- | --- | --- | --- |
+| the FastAPI template (`full-stack-fastapi-template`) | the generated client of its website | 23 of 23 | 0 | 0 |
+| open-webui | its 827 route decorators with the prefixes of the routers, by a separate script | all, 855 routes | 0 | 0 |
+| microblog | its 27 route decorators | all, 35 routes | 0 | 0 |
+| healthchecks | the paths of its `urls.py`, by a separate script | 179 of 179 | 0 | 0 |
+| NetBox, the API | its `contrib/openapi.json` | 858 of 1 256 | 398 | 0 |
+| mcp-atlassian | its 98 tool decorators | 98 of 98 | 0 | 0 |
+| llm | its 47 command decorators | 47 of 47 | 0 | 0 |
+
+- Of the 398 of NetBox, 396 are the methods for many items at once that its
+  own router adds (D672), and two come from a package and from a method of
+  a view set. The map names the router.
+- Three routes of the NetBox map are not in its file, but its code has
+  them: the file leaves out two pages of plugins and the first page.
+- Many views of NetBox come from its function `get_model_urls`: the map
+  shows their addresses with `*` (D671).
 
 # What release B adds to the lists
 
@@ -184,8 +227,12 @@ are in Python.
   `fastapi-template`, `streamlit-page` (`page`); `python-script`,
   `django-command`, `click-command`, `typer-command`, `flask-command`
   (`cli`); `python-mcp-tool` (`mcp`).
-- **Entries:** those named above, and `routes that a package adds with a
-  method`.
+- **Entries:** those of 31e: `routes whose path is not a fixed text`,
+  `routes whose controller is not on the map`, `routes that a package
+  adds`, `views with a name that is not a fixed text` and `commands with a
+  name that is not a fixed text`; and `commands of argparse`, `tools with a
+  name that is not a fixed text` and `resources and prompts of an MCP
+  server`.
 - **Examples:** `python-fastapi-routes`, `python-flask-routes`,
   `python-django-routes`, `python-commands`, `python-mcp-server` show each
   form of the tables.

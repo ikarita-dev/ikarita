@@ -22,7 +22,8 @@ Not on the map: 1 test, 2 scripts.
 
 ## Entry points and pages
 
-None.
+- REST `GET /api/v1/agents/` · [FastAPI router `backend/app/api/routes/agents.py`](backend/app/api/routes/agents~2epy.md) · [`backend/app/api/routes/agents.py:9`](../../../backend/app/api/routes/agents.py#L9)
+- REST `GET /api/v1/tickets/{ticket_id}` · [FastAPI router `backend/app/api/routes/tickets.py`](backend/app/api/routes/tickets~2epy.md) · [`backend/app/api/routes/tickets.py:13`](../../../backend/app/api/routes/tickets.py#L13)
 
 ## Uses
 

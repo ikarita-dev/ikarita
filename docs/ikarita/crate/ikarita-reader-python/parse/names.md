@@ -28,16 +28,17 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-python::parse::classes`](classes.md) · approximate · `use` line · [`crates/reader-python/src/parse/classes.rs:7`](../../../../../crates/reader-python/src/parse/classes.rs#L7)
+- [module `ikarita-reader-python::parse::classes`](classes.md) · approximate · `use` line · [`crates/reader-python/src/parse/classes.rs:8`](../../../../../crates/reader-python/src/parse/classes.rs#L8)
 - [module `ikarita-reader-python::parse::databases`](databases.md) · approximate · `use` line · [`crates/reader-python/src/parse/databases.rs:4`](../../../../../crates/reader-python/src/parse/databases.rs#L4)
 - [module `ikarita-reader-python::parse::env`](env.md) · approximate · `use` line · [`crates/reader-python/src/parse/env.rs:4`](../../../../../crates/reader-python/src/parse/env.rs#L4)
+- [module `ikarita-reader-python::parse::expr`](expr.md) · approximate · `use` line · [`crates/reader-python/src/parse/expr.rs:4`](../../../../../crates/reader-python/src/parse/expr.rs#L4)
 - [module `ikarita-reader-python::parse::path`](path.md) · approximate · `use` line · [`crates/reader-python/src/parse/path.rs:6`](../../../../../crates/reader-python/src/parse/path.rs#L6)
 - [module `ikarita-reader-python::parse::refs`](refs.md) · approximate · `use` line · [`crates/reader-python/src/parse/refs.rs:4`](../../../../../crates/reader-python/src/parse/refs.rs#L4)
 - [module `ikarita-reader-python::parse::settings`](settings.md) · approximate · `use` line · [`crates/reader-python/src/parse/settings.rs:4`](../../../../../crates/reader-python/src/parse/settings.rs#L4)
-- [module `ikarita-reader-python::parse::top`](top.md) · approximate · `use` line · [`crates/reader-python/src/parse/top.rs:5`](../../../../../crates/reader-python/src/parse/top.rs#L5)
+- [module `ikarita-reader-python::parse::top`](top.md) · approximate · `use` line · [`crates/reader-python/src/parse/top.rs:6`](../../../../../crates/reader-python/src/parse/top.rs#L6)
 - [module `ikarita-reader-python::parse::walk`](walk.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/walk.rs:6`](../../../../../crates/reader-python/src/parse/walk.rs#L6)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 

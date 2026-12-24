@@ -1,0 +1,11 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tide"
+description = "Gives an assistant the tides of a harbour."
+dependencies = ["fastmcp>=3.4"]
+
+[project.scripts]
+tide = "tide.server:main"

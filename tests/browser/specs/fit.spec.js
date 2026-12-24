@@ -207,3 +207,43 @@ test('a small picture fits up to 150 %', async ({ page }) => {
   await expect(page.locator('#percent')).toHaveText('150%');
   await expect(page.locator('#title')).toHaveCount(0);
 });
+
+// A chip of line 1 and a badge of line 4 show whole or not at all: an app
+// with two outputs had the chip `website` cut at the right side (D677).
+test('a chip or a badge that does not fit in its box does not show, and none is cut', async ({ page }) => {
+  const file = pages().shop;
+  const watched = await watch(page, file);
+  await open(page, file, CRATES);
+  const rows = await page.evaluate(() => [...document.querySelectorAll('#map .box:not(.path-box)')].flatMap((box) => {
+    const found = [];
+    for (const [row, cls, words] of [['.l1', 'chip', ['library', 'website', 'binary']], ['.badges', 'badge', ['REST', 'MCP', 'UTCP', 'CLI', 'Worker', 'Desktop', 'Page']]]) {
+      const line = box.querySelector(row);
+      if (!line) continue;
+      const kind = [...line.children].map((child) => child.textContent);
+      for (const word of words) {
+        const chip = document.createElement('span');
+        chip.className = cls;
+        chip.textContent = word;
+        line.append(chip);
+      }
+      const side = line.getBoundingClientRect();
+      const states = [...line.children].filter((child) => !child.hidden).map((child) => {
+        const place = child.getBoundingClientRect();
+        const whole = place.left >= side.left - 0.5 && place.right <= side.right + 0.5
+          && place.top >= side.top - 1 && place.bottom <= side.bottom + 1;
+        const away = place.top >= side.bottom - 0.5;
+        return whole ? 'whole' : away ? 'away' : 'cut';
+      });
+      found.push({ part: box.dataset.part, row, kind, states });
+    }
+    return found;
+  }));
+  expect(rows.length).toBeGreaterThan(4);
+  for (const { part, row, kind, states } of rows) {
+    expect(states, `${part} ${row}`).not.toContain('cut');
+    expect(states[0], `the first of ${part} ${row} (${kind})`).toBe('whole');
+  }
+  // The case is real: some of them have no room.
+  expect(rows.some(({ states }) => states.includes('away'))).toBe(true);
+  expect(await watched.all()).toEqual([]);
+});

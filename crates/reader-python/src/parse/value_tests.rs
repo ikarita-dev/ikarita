@@ -194,7 +194,11 @@ fn the_call_of_a_setup_file_and_the_block_of_a_script() {
         setup.requires,
         [("a>=1".to_owned(), 2), ("b[c]".to_owned(), 2)]
     );
-    assert!(setup.scripts);
+    assert_eq!(setup.scripts, [("x".to_owned(), "x:main".to_owned())]);
+    let ini =
+        read("from setuptools import setup\nsetup(entry_points='''\n[console_scripts]\na = b.c:d\n[other]\ne = f\n''')\n").setup;
+    let ini = ini.expect("a call").scripts;
+    assert_eq!(ini, [("a".to_owned(), "b.c:d".to_owned())]);
     assert_eq!(read("def setup(): pass\nsetup()\n").setup, None);
     let script = read("#!/usr/bin/env python\n# /// script\n# requires-python = \">=3.12\"\n# dependencies = [\n#   \"celery[redis]\",\n#   \"wandb\",\n# ]\n# ///\nimport wandb\n").script;
     assert_eq!(

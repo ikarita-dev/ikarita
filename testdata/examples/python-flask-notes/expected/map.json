@@ -202,8 +202,27 @@
       "description": null,
       "facts": [],
       "tags": [],
-      "entryPoints": [],
-      "pages": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /",
+          "pattern": "flask-route",
+          "place": {
+            "path": "app/main/routes.py",
+            "line": 9
+          }
+        }
+      ],
+      "pages": [
+        {
+          "label": "index.html",
+          "pattern": "flask-template",
+          "place": {
+            "path": "app/templates/index.html",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "app/main/routes.py",
         "line": null
@@ -564,10 +583,6 @@
     }
   ],
   "notLookedFor": [
-    {
-      "text": "Python routes, templates and commands",
-      "place": null
-    },
     {
       "text": "Python schedules, addresses, content folders and notebooks",
       "place": null

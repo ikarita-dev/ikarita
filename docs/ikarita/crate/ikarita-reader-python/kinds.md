@@ -28,12 +28,12 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-python::facts`](facts.md) · approximate · `use` line · [`crates/reader-python/src/facts.rs:8`](../../../../crates/reader-python/src/facts.rs#L8)
+- [module `ikarita-reader-python::facts`](facts.md) · approximate · `use` line · [`crates/reader-python/src/facts.rs:9`](../../../../crates/reader-python/src/facts.rs#L9)
 - [module `ikarita-reader-python::lines`](lines.md) · approximate · `use` line · [`crates/reader-python/src/lines.rs:7`](../../../../crates/reader-python/src/lines.rs#L7)
 - [module `ikarita-reader-python::parts`](parts.md) · approximate · `use` line · [`crates/reader-python/src/parts.rs:11`](../../../../crates/reader-python/src/parts.rs#L11)
 - [module `ikarita-reader-python::services`](services.md) · approximate · `use` line · [`crates/reader-python/src/services.rs:10`](../../../../crates/reader-python/src/services.rs#L10)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Neighbours
 

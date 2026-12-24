@@ -1,25 +1,31 @@
 #![forbid(unsafe_code)]
 
 mod apps;
+mod commands;
 mod comments;
 mod databases;
 mod describe;
 mod entries;
+mod entry_points;
 mod facts;
 mod keep;
 mod kinds;
 mod lines;
+mod look;
 mod manifest;
+mod pages;
 mod parse;
 mod parts;
 mod paths;
 mod resolve;
+mod routes;
 mod run;
 mod services;
 mod statics;
 mod strings;
 #[cfg(test)]
 mod token_tests;
+mod tools;
 mod words;
 
 pub use entries::not_looked_for_texts;

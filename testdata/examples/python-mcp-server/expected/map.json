@@ -1,0 +1,385 @@
+{
+  "format": 8,
+  "parts": [
+    {
+      "name": "python-app:.",
+      "kind": "python-app",
+      "role": "app",
+      "form": "plain",
+      "word": "MCP server",
+      "label": "tide",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "Gives an assistant the tides of a harbour.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "Gives an assistant the tides of a harbour.",
+          "place": {
+            "path": "pyproject.toml",
+            "line": 7
+          },
+          "lastLine": 7
+        }
+      },
+      "facts": [],
+      "tags": [
+        "fastmcp"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "pyproject.toml",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "pyproject.toml"
+      ]
+    },
+    {
+      "name": "python-file:tide/harbours.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "harbours.py",
+      "parent": "python-folder:tide",
+      "outputs": [],
+      "description": {
+        "summary": "Knows the harbours.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Knows the harbours.",
+          "place": {
+            "path": "tide/harbours.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "mcp",
+          "label": "tool find_harbour",
+          "pattern": "python-mcp-tool",
+          "place": {
+            "path": "tide/harbours.py",
+            "line": 7
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "tide/harbours.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tide/harbours.py"
+      ]
+    },
+    {
+      "name": "python-file:tide/moon.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "moon.py",
+      "parent": "python-folder:tide",
+      "outputs": [],
+      "description": {
+        "summary": "Knows the moon.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Knows the moon.",
+          "place": {
+            "path": "tide/moon.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tide/moon.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tide/moon.py"
+      ]
+    },
+    {
+      "name": "python-file:tide/next.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "next.py",
+      "parent": "python-folder:tide",
+      "outputs": [],
+      "description": {
+        "summary": "Finds the next high water.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Finds the next high water.",
+          "place": {
+            "path": "tide/next.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "mcp",
+          "label": "tool next_high_water",
+          "pattern": "python-mcp-tool",
+          "place": {
+            "path": "tide/next.py",
+            "line": 4
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "tide/next.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tide/next.py"
+      ]
+    },
+    {
+      "name": "python-file:tide/server.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "server.py",
+      "parent": "python-folder:tide",
+      "outputs": [],
+      "description": {
+        "summary": "Starts the MCP server and gives it its tools.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Starts the MCP server and gives it its tools.",
+          "place": {
+            "path": "tide/server.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "mcp",
+          "label": "tool compare-days",
+          "pattern": "python-mcp-tool",
+          "place": {
+            "path": "tide/server.py",
+            "line": 19
+          }
+        },
+        {
+          "interface": "mcp",
+          "label": "tool tide_at",
+          "pattern": "python-mcp-tool",
+          "place": {
+            "path": "tide/server.py",
+            "line": 13
+          }
+        },
+        {
+          "interface": "mcp",
+          "label": "tool …",
+          "pattern": "python-mcp-tool",
+          "place": {
+            "path": "tide/server.py",
+            "line": 25
+          }
+        },
+        {
+          "interface": "cli",
+          "label": "tide",
+          "pattern": "python-script",
+          "place": {
+            "path": "tide/server.py",
+            "line": 40
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "tide/server.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tide/server.py"
+      ]
+    },
+    {
+      "name": "python-folder:tide",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "tide",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tide/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tide/__init__.py"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "python-file:tide/server.py",
+      "to": "python-file:tide/harbours.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "tide/server.py",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:tide/server.py",
+      "to": "python-file:tide/moon.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "tide/server.py",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:tide/server.py",
+      "to": "python-file:tide/next.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "tide/server.py",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Python schedules, addresses, content folders and notebooks",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "functions and classes that a signal, a plugin or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "resources and prompts of an MCP server",
+      "place": {
+        "path": "tide/server.py",
+        "line": 30
+      }
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "tools with a name that is not a fixed text",
+      "place": {
+        "path": "tide/server.py",
+        "line": 25
+      }
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the patterns"
 description: "Specifies what a pattern is, what it receives and gives back, when a reader runs it, the identifiers of the patterns of v0, and how a contributor adds a pattern."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T08:02:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T09:56:24+09:00" }
 ---
 
 This file specifies the boundary of a pattern: what a pattern receives,
@@ -121,6 +121,18 @@ and `php-cakephp-routes`:
 | `laravel-route`, `symfony-route`, `cakephp-route` | `php` | `rest` | an app of that framework, and a package for it |
 | `laravel-view`, `inertia-page`, `symfony-template`, `cakephp-template` | `php` | `page` | the same |
 | `laravel-command`, `symfony-command`, `cakephp-command` | `php` | `cli` | the same |
+
+From Python release B ([32f](/spec/32f-python-routes-commands.md), D630 to
+D634) the reader `python` has patterns for its frameworks. Their unit is one
+App; they share the examples `python-fastapi-routes`, `python-flask-routes`,
+`python-django-routes`, `python-commands` and `python-mcp-server`:
+
+| Identifier | Reader | Gives | App |
+| --- | --- | --- | --- |
+| `fastapi-route`, `flask-route`, `django-route`, `drf-route` | `python` | `rest` | an App with code of that framework |
+| `django-template`, `flask-template`, `fastapi-template`, `streamlit-page` | `python` | `page` | the same |
+| `python-script`, `django-command`, `click-command`, `typer-command`, `flask-command` | `python` | `cli` | each Python App |
+| `python-mcp-tool` | `python` | `mcp` | an App with an MCP server |
 
 UTCP has no pattern in v0, and the map says so (D106). The reader files
 give the exact rules of each pattern:

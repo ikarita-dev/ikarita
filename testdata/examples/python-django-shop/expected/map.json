@@ -254,7 +254,17 @@
       "description": null,
       "facts": [],
       "tags": [],
-      "entryPoints": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /admin/*",
+          "pattern": "django-route",
+          "place": {
+            "path": "config/urls.py",
+            "line": 5
+          }
+        }
+      ],
       "pages": [],
       "code": {
         "path": "config/urls.py",
@@ -416,7 +426,17 @@
       },
       "facts": [],
       "tags": [],
-      "entryPoints": [],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "manage.py close_orders",
+          "pattern": "django-command",
+          "place": {
+            "path": "orders/management/commands/close_orders.py",
+            "line": 6
+          }
+        }
+      ],
       "pages": [],
       "code": {
         "path": "orders/management/commands/close_orders.py",
@@ -590,8 +610,36 @@
       "description": null,
       "facts": [],
       "tags": [],
-      "entryPoints": [],
-      "pages": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /orders/",
+          "pattern": "django-route",
+          "place": {
+            "path": "orders/views.py",
+            "line": 7
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /orders/<int:pk>/refund/",
+          "pattern": "django-route",
+          "place": {
+            "path": "orders/views.py",
+            "line": 11
+          }
+        }
+      ],
+      "pages": [
+        {
+          "label": "orders/list.html",
+          "pattern": "django-template",
+          "place": {
+            "path": "orders/templates/orders/list.html",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "orders/views.py",
         "line": null
@@ -1225,10 +1273,6 @@
     }
   ],
   "notLookedFor": [
-    {
-      "text": "Python routes, templates and commands",
-      "place": null
-    },
     {
       "text": "Python schedules, addresses, content folders and notebooks",
       "place": null

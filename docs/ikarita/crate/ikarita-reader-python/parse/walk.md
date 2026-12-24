@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Visits each node of a parsed file one time and collects its facts.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4d469bb.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4d469bb. The code changed after this text.
 
 ## Entry points and pages
 
@@ -32,15 +32,20 @@ None.
 - [module `ikarita-reader-python::parse::path`](path.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/walk.rs:7`](../../../../../crates/reader-python/src/parse/walk.rs#L7)
 - [module `ikarita-reader-python::parse::refs`](refs.md) · approximate · `use` line · [`crates/reader-python/src/parse/walk.rs:8`](../../../../../crates/reader-python/src/parse/walk.rs#L8)
 - [module `ikarita-reader-python::parse::script`](script.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/walk.rs:11`](../../../../../crates/reader-python/src/parse/walk.rs#L11)
-- [module `ikarita-reader-python::parse::settings`](settings.md) · approximate · path in the code · [`crates/reader-python/src/parse/walk.rs:198`](../../../../../crates/reader-python/src/parse/walk.rs#L198)
+- [module `ikarita-reader-python::parse::settings`](settings.md) · approximate · path in the code · [`crates/reader-python/src/parse/walk.rs:211`](../../../../../crates/reader-python/src/parse/walk.rs#L211)
 - [module `ikarita-reader-python::parse::setup`](setup.md) · approximate · `use` line · [`crates/reader-python/src/parse/walk.rs:9`](../../../../../crates/reader-python/src/parse/walk.rs#L9)
 - [module `ikarita-reader-python::parse::top`](top.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/walk.rs:10`](../../../../../crates/reader-python/src/parse/walk.rs#L10)
+- [module `ikarita-reader-python::parse::web`](web.md) · approximate · path in the code · [`crates/reader-python/src/parse/walk.rs:76`](../../../../../crates/reader-python/src/parse/walk.rs#L76)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-python::parse::calls`](calls.md) · approximate · `use` line · [`crates/reader-python/src/parse/calls.rs:4`](../../../../../crates/reader-python/src/parse/calls.rs#L4)
+- [module `ikarita-reader-python::parse::sets`](sets.md) · approximate · `use` line · [`crates/reader-python/src/parse/sets.rs:4`](../../../../../crates/reader-python/src/parse/sets.rs#L4)
+- [module `ikarita-reader-python::parse::web`](web.md) · approximate · `use` line · [`crates/reader-python/src/parse/web.rs:5`](../../../../../crates/reader-python/src/parse/web.rs#L5)
+
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

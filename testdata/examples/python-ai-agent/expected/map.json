@@ -197,7 +197,17 @@
       },
       "facts": [],
       "tags": [],
-      "entryPoints": [],
+      "entryPoints": [
+        {
+          "interface": "mcp",
+          "label": "tool ask",
+          "pattern": "python-mcp-tool",
+          "place": {
+            "path": "server.py",
+            "line": 12
+          }
+        }
+      ],
       "pages": [],
       "code": {
         "path": "server.py",
@@ -573,10 +583,6 @@
     }
   ],
   "notLookedFor": [
-    {
-      "text": "Python routes, templates and commands",
-      "place": null
-    },
     {
       "text": "Python schedules, addresses, content folders and notebooks",
       "place": null

@@ -18,7 +18,9 @@ No description yet.
 
 ## Entry points and pages
 
-None.
+- REST `ANY /orders/` · [`orders/views.py:7`](../../../../../orders/views.py#L7)
+- REST `ANY /orders/<int:pk>/refund/` · [`orders/views.py:11`](../../../../../orders/views.py#L11)
+- Page `orders/list.html` · [`orders/templates/orders/list.html`](../../../../../orders/templates/orders/list.html)
 
 ## Uses
 

@@ -106,7 +106,17 @@
       },
       "facts": [],
       "tags": [],
-      "entryPoints": [],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "parcel",
+          "pattern": "python-script",
+          "place": {
+            "path": "src/parcel/cli.py",
+            "line": 9
+          }
+        }
+      ],
       "pages": [],
       "code": {
         "path": "src/parcel/cli.py",
@@ -361,10 +371,6 @@
     }
   ],
   "notLookedFor": [
-    {
-      "text": "Python routes, templates and commands",
-      "place": null
-    },
     {
       "text": "Python schedules, addresses, content folders and notebooks",
       "place": null

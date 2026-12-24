@@ -18,7 +18,7 @@ No description yet.
 
 ## Entry points and pages
 
-None.
+- REST `ANY /admin/*` · [`config/urls.py:5`](../../../../../config/urls.py#L5)
 
 ## Uses
 

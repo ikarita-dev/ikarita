@@ -38,8 +38,9 @@ to wait for a yes. This page is the reference of the commands.
   routes, views, commands and declared schedules of the frameworks. Not
   yet: the routes that a package adds. Not planned: the hooks of WordPress.
 - For Python: Django projects, FastAPI and Flask apps, packages and scripts,
-  with their imports, services, database engine and static folders. Not yet:
-  the routes, commands, schedules, content folders and notebooks.
+  with their imports, services, database engine and static folders, their
+  routes, templates and commands, and the tools of an MCP server. Not yet:
+  the schedules, content folders and notebooks.
 - Not covered yet: content and static folders of Go and Rust, and the
   source folder of a Wrangler file.
 

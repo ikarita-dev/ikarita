@@ -1,0 +1,312 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "python-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "python-app:.",
+    "selected": [
+      {
+        "part": "python-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "python-file:weigh.py",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "python-folder:depot",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "python-folder:parcel",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "python-folder:depot",
+    "selected": [
+      {
+        "part": "python-folder:depot",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "python-folder:depot/management",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "python-folder:depot/management",
+    "selected": [
+      {
+        "part": "python-folder:depot/management",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "python-folder:depot/management/commands",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "python-folder:depot/management/commands",
+    "selected": [
+      {
+        "part": "python-file:depot/management/commands/_shared.py",
+        "boxes": [
+          {
+            "part": "python-file:depot/management/commands/close_day.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:depot/management/commands/close_day.py",
+            "to": "python-file:depot/management/commands/_shared.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:depot/management/commands/close_day.py",
+        "boxes": [
+          {
+            "part": "python-file:depot/management/commands/_shared.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:depot/management/commands/close_day.py",
+            "to": "python-file:depot/management/commands/_shared.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:depot/management/commands",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "python-folder:parcel",
+    "selected": [
+      {
+        "part": "python-file:parcel/__main__.py",
+        "boxes": [
+          {
+            "part": "python-file:parcel/cli.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:parcel/config.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:parcel/labels.py",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:parcel/__main__.py",
+            "to": "python-file:parcel/cli.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:parcel/cli.py",
+            "to": "python-file:parcel/labels.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:parcel/labels.py",
+            "to": "python-file:parcel/config.py",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:parcel/admin.py",
+        "boxes": [
+          {
+            "part": "python-file:parcel/users.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:parcel/admin.py",
+            "to": "python-file:parcel/users.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:parcel/cli.py",
+        "boxes": [
+          {
+            "part": "python-file:parcel/__main__.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:parcel/config.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:parcel/labels.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:parcel/__main__.py",
+            "to": "python-file:parcel/cli.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:parcel/cli.py",
+            "to": "python-file:parcel/labels.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:parcel/labels.py",
+            "to": "python-file:parcel/config.py",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:parcel/config.py",
+        "boxes": [
+          {
+            "part": "python-file:parcel/__main__.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:parcel/cli.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:parcel/labels.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:parcel/__main__.py",
+            "to": "python-file:parcel/cli.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:parcel/cli.py",
+            "to": "python-file:parcel/labels.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:parcel/labels.py",
+            "to": "python-file:parcel/config.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:parcel/labels.py",
+        "boxes": [
+          {
+            "part": "python-file:parcel/__main__.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:parcel/cli.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:parcel/config.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:parcel/__main__.py",
+            "to": "python-file:parcel/cli.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:parcel/cli.py",
+            "to": "python-file:parcel/labels.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:parcel/labels.py",
+            "to": "python-file:parcel/config.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:parcel/users.py",
+        "boxes": [
+          {
+            "part": "python-file:parcel/admin.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:parcel/admin.py",
+            "to": "python-file:parcel/users.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:parcel/web.py",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "python-folder:parcel",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "python-folder:parcel/report",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "python-folder:parcel/report",
+    "selected": [
+      {
+        "part": "python-file:parcel/report/__main__.py",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "python-folder:parcel/report",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

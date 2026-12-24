@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Gives each App and part its word, for example FastAPI app, Django models or Flask blueprint, and the App its tags.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4d469bb.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4d469bb. The code changed after this text.
 
 ## Entry points and pages
 
@@ -39,7 +39,7 @@ Indirect: 2 more parts, through the parts above.
 - [module `ikarita-reader-python::statics`](statics.md) · approximate · `use` line · [`crates/reader-python/src/statics.rs:10`](../../../../crates/reader-python/src/statics.rs#L10)
 - [module `ikarita-reader-python::strings`](strings.md) · approximate · `use` line · [`crates/reader-python/src/strings.rs:8`](../../../../crates/reader-python/src/strings.rs#L8)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Neighbours
 

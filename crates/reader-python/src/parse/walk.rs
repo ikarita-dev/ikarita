@@ -24,6 +24,8 @@ pub(super) struct Walk<'s> {
     pub(super) gradio: bool,
     pub(super) launch: bool,
     statements: Statements,
+    /// The expressions that can still be read.
+    pub(super) left: usize,
 }
 
 /// Visits each node of a tree with a cursor, not by recursion, and gives
@@ -71,6 +73,7 @@ pub(super) fn facts_of(tree: &Tree, source: &str) -> PyFile {
         gradio: false,
         launch: false,
         statements: Statements::new(),
+        left: super::web::EXPRESSIONS,
     };
     // The imports first: a name means what an import of any place gives it.
     each(tree, limit, |node, _| walk.import(node));
@@ -87,6 +90,7 @@ pub(super) fn facts_of(tree: &Tree, source: &str) -> PyFile {
         &walk.names,
         &statements,
         limit,
+        &mut walk.left,
         &mut walk.file,
     );
     walk.file.quiet &= !partial;
@@ -126,7 +130,15 @@ impl Walk<'_> {
         }
         match node.kind() {
             "import_statement" | "import_from_statement" | "comment" => return false,
-            "call" => self.call(node),
+            "call" => self.call(node, above),
+            "decorated_definition" => self.decorated(node),
+            "for_statement" => self.each_of(node),
+            "if_statement" if above.is_empty() || above == ["module"] => {
+                let test = node.child_by_field_name("condition");
+                self.file.web.runs |=
+                    test.is_some_and(|test| text(test, self.source).starts_with("__name__"));
+            }
+            "typed_parameter" => self.parameter(node),
             "class_definition" => {
                 self.made_class(node);
                 if classes::is_settings(node, self.source, &self.names) {
@@ -155,6 +167,13 @@ impl Walk<'_> {
         ) else {
             return;
         };
+        let choice = above.iter().any(|kind| {
+            matches!(
+                *kind,
+                "if_statement" | "elif_clause" | "else_clause" | "try_statement"
+            )
+        });
+        self.set(node, choice, above);
         // `app.config["SQLALCHEMY_DATABASE_URI"]`, `DATABASES["default"]`
         let name = match left.kind() {
             "identifier" => text(left, self.source).to_owned(),
@@ -164,12 +183,6 @@ impl Walk<'_> {
                 .unwrap_or_default(),
             _ => return,
         };
-        let choice = above.iter().any(|kind| {
-            matches!(
-                *kind,
-                "if_statement" | "elif_clause" | "else_clause" | "try_statement"
-            )
-        });
         if let Some(word) = databases::of_value(&name, right, self.source, choice) {
             self.file.engines.push(word);
         }

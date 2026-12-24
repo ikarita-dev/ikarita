@@ -42,8 +42,9 @@ pub(crate) struct Manifest {
     pub locals: Vec<(String, String, u32)>,
     /// True when a build system makes a package of the project.
     pub package: bool,
-    /// True when it installs a command.
-    pub scripts: bool,
+    /// The commands that it installs, each with what it starts:
+    /// `("shop", "shop.cli:main")`.
+    pub scripts: Vec<(String, String)>,
     /// The folders where a module name starts, from the root of the
     /// repository (32c, "The roots").
     pub roots: Vec<String>,
@@ -79,7 +80,7 @@ impl Manifest {
     /// Takes from a `setup.py` what the manifest does not have.
     pub(crate) fn add_setup(&mut self, path: &str, setup: &Setup) {
         self.package = true;
-        self.scripts |= setup.scripts;
+        self.scripts.extend(setup.scripts.iter().cloned());
         self.name = self.name.take().or_else(|| setup.name.clone());
         if self.description.is_none() {
             self.description = setup

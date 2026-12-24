@@ -94,6 +94,11 @@ impl<'r> Modules<'r> {
         }
     }
 
+    /// The folders where the module names of an App start.
+    pub(crate) fn roots(&self, app: usize) -> &[String] {
+        &self.roots[app]
+    }
+
     /// The module of a path in a root: a package, a file, then a namespace,
     /// in the order of Python.
     pub(super) fn at(&self, path: &str) -> Option<Module> {

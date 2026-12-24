@@ -1,0 +1,1158 @@
+{
+  "format": 8,
+  "parts": [
+    {
+      "name": "js-app:static",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "JavaScript program",
+      "label": "static",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "static/app.js",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-file:static/app.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "app.js",
+      "parent": "js-app:static",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "static/app.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "static/app.js"
+      ]
+    },
+    {
+      "name": "python-app:.",
+      "kind": "python-app",
+      "role": "app",
+      "form": "plain",
+      "word": "FastAPI app",
+      "label": "booking",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "Books rooms and desks.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "Books rooms and desks.",
+          "place": {
+            "path": "pyproject.toml",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [
+        "fastapi",
+        "starlette",
+        "streamlit"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "pyproject.toml",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "pyproject.toml"
+      ]
+    },
+    {
+      "name": "python-file:booking/admin.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "admin.py",
+      "parent": "python-folder:booking",
+      "outputs": [],
+      "description": {
+        "summary": "The app of the staff, below /admin.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The app of the staff, below /admin.",
+          "place": {
+            "path": "booking/admin.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /admin/bookings",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "booking/admin.py",
+            "line": 8
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "booking/admin.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "booking/admin.py"
+      ]
+    },
+    {
+      "name": "python-file:booking/api.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "FastAPI router",
+      "label": "api.py",
+      "parent": "python-folder:booking",
+      "outputs": [],
+      "description": {
+        "summary": "Collects the routers of the first version of the API.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Collects the routers of the first version of the API.",
+          "place": {
+            "path": "booking/api.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "booking/api.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "booking/api.py"
+      ]
+    },
+    {
+      "name": "python-file:booking/cache.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "cache.py",
+      "parent": "python-folder:booking",
+      "outputs": [],
+      "description": {
+        "summary": "Keeps the answers of slow questions.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Keeps the answers of slow questions.",
+          "place": {
+            "path": "booking/cache.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "booking/cache.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "booking/cache.py"
+      ]
+    },
+    {
+      "name": "python-file:booking/config.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "config.py",
+      "parent": "python-folder:booking",
+      "outputs": [],
+      "description": {
+        "summary": "Reads the settings of the app from the environment.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Reads the settings of the app from the environment.",
+          "place": {
+            "path": "booking/config.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "booking/config.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "booking/config.py"
+      ]
+    },
+    {
+      "name": "python-file:booking/health.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "health.py",
+      "parent": "python-folder:booking",
+      "outputs": [],
+      "description": {
+        "summary": "Says if the app answers.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Says if the app answers.",
+          "place": {
+            "path": "booking/health.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /health",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "booking/health.py",
+            "line": 4
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "HEAD /health",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "booking/health.py",
+            "line": 4
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "booking/health.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "booking/health.py"
+      ]
+    },
+    {
+      "name": "python-file:booking/live.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "FastAPI router",
+      "label": "live.py",
+      "parent": "python-folder:booking",
+      "outputs": [],
+      "description": {
+        "summary": "Sends each new booking to the open pages.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Sends each new booking to the open pages.",
+          "place": {
+            "path": "booking/live.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "WS /live/bookings",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "booking/live.py",
+            "line": 8
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "booking/live.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "booking/live.py"
+      ]
+    },
+    {
+      "name": "python-file:booking/main.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "main.py",
+      "parent": "python-folder:booking",
+      "outputs": [],
+      "description": {
+        "summary": "Starts the app and puts each router in its place.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Starts the app and puts each router in its place.",
+          "place": {
+            "path": "booking/main.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "booking/main.py",
+            "line": 27
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /echo",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "booking/main.py",
+            "line": 32
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /echo",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "booking/main.py",
+            "line": 32
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "booking/main.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "booking/main.py"
+      ]
+    },
+    {
+      "name": "python-file:booking/pages.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "FastAPI router",
+      "label": "pages.py",
+      "parent": "python-folder:booking",
+      "outputs": [],
+      "description": {
+        "summary": "Shows the page of one room.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Shows the page of one room.",
+          "place": {
+            "path": "booking/pages.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /rooms/{room_id}/page",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "booking/pages.py",
+            "line": 10
+          }
+        }
+      ],
+      "pages": [
+        {
+          "label": "room.html",
+          "pattern": "fastapi-template",
+          "place": {
+            "path": "booking/templates/room.html",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "booking/pages.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "booking/pages.py"
+      ]
+    },
+    {
+      "name": "python-file:booking/routers/desks.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "FastAPI router",
+      "label": "desks.py",
+      "parent": "python-folder:booking/routers",
+      "outputs": [],
+      "description": {
+        "summary": "Lists the desks of a room.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Lists the desks of a room.",
+          "place": {
+            "path": "booking/routers/desks.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /desks",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "booking/routers/desks.py",
+            "line": 9
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /desks/{desk_id}",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "booking/routers/desks.py",
+            "line": 14
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "booking/routers/desks.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "booking/routers/desks.py"
+      ]
+    },
+    {
+      "name": "python-file:booking/routers/drafts.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "FastAPI router",
+      "label": "drafts.py",
+      "parent": "python-folder:booking/routers",
+      "outputs": [],
+      "description": {
+        "summary": "Tries new answers.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Tries new answers. No app includes this router.",
+          "place": {
+            "path": "booking/routers/drafts.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /…/drafts/{draft_id}",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "booking/routers/drafts.py",
+            "line": 8
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "booking/routers/drafts.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "booking/routers/drafts.py"
+      ]
+    },
+    {
+      "name": "python-file:booking/routers/reports.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "FastAPI router",
+      "label": "reports.py",
+      "parent": "python-folder:booking/routers",
+      "outputs": [],
+      "description": {
+        "summary": "Makes the reports of a month.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Makes the reports of a month.",
+          "place": {
+            "path": "booking/routers/reports.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /api/v1…/{month}",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "booking/routers/reports.py",
+            "line": 10
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "booking/routers/reports.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "booking/routers/reports.py"
+      ]
+    },
+    {
+      "name": "python-file:booking/routers/rooms.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "FastAPI router",
+      "label": "rooms.py",
+      "parent": "python-folder:booking/routers",
+      "outputs": [],
+      "description": {
+        "summary": "Lists the rooms and changes one room.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Lists the rooms and changes one room.",
+          "place": {
+            "path": "booking/routers/rooms.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "DELETE /api/v1/rooms/{room_id}",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "booking/routers/rooms.py",
+            "line": 30
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "DELETE /old/rooms/{room_id}",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "booking/routers/rooms.py",
+            "line": 30
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /api/v1/rooms",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "booking/routers/rooms.py",
+            "line": 10
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /old/rooms",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "booking/routers/rooms.py",
+            "line": 10
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "PATCH /api/v1/rooms/{room_id}",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "booking/routers/rooms.py",
+            "line": 22
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "PATCH /old/rooms/{room_id}",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "booking/routers/rooms.py",
+            "line": 22
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /api/v1/rooms/",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "booking/routers/rooms.py",
+            "line": 16
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /old/rooms/",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "booking/routers/rooms.py",
+            "line": 16
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "PUT /api/v1/rooms/{room_id}",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "booking/routers/rooms.py",
+            "line": 22
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "PUT /old/rooms/{room_id}",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "booking/routers/rooms.py",
+            "line": 22
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "booking/routers/rooms.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "booking/routers/rooms.py"
+      ]
+    },
+    {
+      "name": "python-file:report/app.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "app.py",
+      "parent": "python-folder:report",
+      "outputs": [],
+      "description": {
+        "summary": "Starts the reports for the staff.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Starts the reports for the staff.",
+          "place": {
+            "path": "report/app.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "report/app.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "report/app.py"
+      ]
+    },
+    {
+      "name": "python-file:report/pages/1_Rooms.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "1_Rooms.py",
+      "parent": "python-folder:report/pages",
+      "outputs": [],
+      "description": {
+        "summary": "Shows how often each room was used.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Shows how often each room was used.",
+          "place": {
+            "path": "report/pages/1_Rooms.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/Rooms",
+          "pattern": "streamlit-page",
+          "place": {
+            "path": "report/pages/1_Rooms.py",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "report/pages/1_Rooms.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "report/pages/1_Rooms.py"
+      ]
+    },
+    {
+      "name": "python-folder:booking",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "booking",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "booking/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "booking/__init__.py"
+      ]
+    },
+    {
+      "name": "python-folder:booking/routers",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "routers",
+      "parent": "python-folder:booking",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "booking/routers/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "booking/routers/__init__.py"
+      ]
+    },
+    {
+      "name": "python-folder:report",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "report",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "report/app.py",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "python-folder:report/pages",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "pages",
+      "parent": "python-folder:report",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "report/pages/1_Rooms.py",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "python-file:booking/api.py",
+      "to": "python-file:booking/routers/reports.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "booking/api.py",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:booking/api.py",
+      "to": "python-file:booking/routers/rooms.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "booking/api.py",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:booking/main.py",
+      "to": "python-file:booking/admin.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "booking/main.py",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:booking/main.py",
+      "to": "python-file:booking/api.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "booking/main.py",
+            "line": 7
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:booking/main.py",
+      "to": "python-file:booking/config.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "booking/main.py",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:booking/main.py",
+      "to": "python-file:booking/health.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "booking/main.py",
+            "line": 9
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:booking/main.py",
+      "to": "python-file:booking/live.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "booking/main.py",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:booking/main.py",
+      "to": "python-file:booking/pages.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "booking/main.py",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:booking/main.py",
+      "to": "python-file:booking/routers/desks.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "booking/main.py",
+            "line": 10
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:booking/main.py",
+      "to": "python-file:booking/routers/rooms.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "booking/main.py",
+            "line": 10
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:booking/routers/reports.py",
+      "to": "python-file:booking/config.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "booking/routers/reports.py",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:booking/routers/rooms.py",
+      "to": "python-file:booking/cache.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "booking/routers/rooms.py",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Python schedules, addresses, content folders and notebooks",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "functions and classes that a signal, a plugin or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "routes that a package adds",
+      "place": {
+        "path": "booking/main.py",
+        "line": 20
+      }
+    },
+    {
+      "text": "routes whose path is not a fixed text",
+      "place": {
+        "path": "booking/routers/drafts.py",
+        "line": 4
+      }
+    },
+    {
+      "text": "routes whose path is not a fixed text",
+      "place": {
+        "path": "booking/routers/reports.py",
+        "line": 6
+      }
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

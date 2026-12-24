@@ -229,7 +229,7 @@ pub(crate) fn find(repo: &Repo<'_>, files: &mut PyFiles) -> Result<Apps, ReaderE
 /// have.
 fn merge(manifest: &mut Manifest, other: Manifest) {
     manifest.package |= other.package;
-    manifest.scripts |= other.scripts;
+    manifest.scripts.extend(other.scripts);
     manifest.name = manifest.name.take().or(other.name);
     manifest.description = manifest.description.take().or(other.description);
     if manifest.requires.is_empty() {

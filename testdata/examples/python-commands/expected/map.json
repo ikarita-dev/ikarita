@@ -1,0 +1,833 @@
+{
+  "format": 8,
+  "parts": [
+    {
+      "name": "python-app:.",
+      "kind": "python-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Flask app",
+      "label": "parcel",
+      "parent": null,
+      "outputs": [
+        "binary",
+        "website"
+      ],
+      "description": {
+        "summary": "Sends parcels and follows them from a terminal.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "Sends parcels and follows them from a terminal.",
+          "place": {
+            "path": "pyproject.toml",
+            "line": 7
+          },
+          "lastLine": 7
+        }
+      },
+      "facts": [],
+      "tags": [
+        "click",
+        "django",
+        "flask",
+        "typer"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "pyproject.toml",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "pyproject.toml"
+      ]
+    },
+    {
+      "name": "python-file:depot/management/commands/_shared.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "_shared.py",
+      "parent": "python-folder:depot/management/commands",
+      "outputs": [],
+      "description": {
+        "summary": "What two commands share.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "What two commands share.",
+          "place": {
+            "path": "depot/management/commands/_shared.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "depot/management/commands/_shared.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "depot/management/commands/_shared.py"
+      ]
+    },
+    {
+      "name": "python-file:depot/management/commands/close_day.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "close_day.py",
+      "parent": "python-folder:depot/management/commands",
+      "outputs": [],
+      "description": {
+        "summary": "Closes the day in the books.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Closes the day in the books.",
+          "place": {
+            "path": "depot/management/commands/close_day.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "manage.py close_day",
+          "pattern": "django-command",
+          "place": {
+            "path": "depot/management/commands/close_day.py",
+            "line": 7
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "depot/management/commands/close_day.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "depot/management/commands/close_day.py"
+      ]
+    },
+    {
+      "name": "python-file:parcel/__main__.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "__main__.py",
+      "parent": "python-folder:parcel",
+      "outputs": [],
+      "description": {
+        "summary": "Runs the same program as the command parcel.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Runs the same program as the command parcel.",
+          "place": {
+            "path": "parcel/__main__.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "parcel/__main__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "parcel/__main__.py"
+      ]
+    },
+    {
+      "name": "python-file:parcel/admin.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "admin.py",
+      "parent": "python-folder:parcel",
+      "outputs": [],
+      "description": {
+        "summary": "The commands of the depot, with Typer.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The commands of the depot, with Typer.",
+          "place": {
+            "path": "parcel/admin.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "parcel-admin",
+          "pattern": "python-script",
+          "place": {
+            "path": "parcel/admin.py",
+            "line": 15
+          }
+        },
+        {
+          "interface": "cli",
+          "label": "parcel-admin close-depot",
+          "pattern": "typer-command",
+          "place": {
+            "path": "parcel/admin.py",
+            "line": 11
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "parcel/admin.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "parcel/admin.py"
+      ]
+    },
+    {
+      "name": "python-file:parcel/cli.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "cli.py",
+      "parent": "python-folder:parcel",
+      "outputs": [],
+      "description": {
+        "summary": "The commands that a sender types.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The commands that a sender types.",
+          "place": {
+            "path": "parcel/cli.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "parcel",
+          "pattern": "python-script",
+          "place": {
+            "path": "parcel/cli.py",
+            "line": 8
+          }
+        },
+        {
+          "interface": "cli",
+          "label": "parcel print-all",
+          "pattern": "click-command",
+          "place": {
+            "path": "parcel/cli.py",
+            "line": 24
+          }
+        },
+        {
+          "interface": "cli",
+          "label": "parcel send",
+          "pattern": "click-command",
+          "place": {
+            "path": "parcel/cli.py",
+            "line": 14
+          }
+        },
+        {
+          "interface": "cli",
+          "label": "parcel where",
+          "pattern": "click-command",
+          "place": {
+            "path": "parcel/cli.py",
+            "line": 19
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "parcel/cli.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "parcel/cli.py"
+      ]
+    },
+    {
+      "name": "python-file:parcel/config.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "config.py",
+      "parent": "python-folder:parcel",
+      "outputs": [],
+      "description": {
+        "summary": "Reads the settings.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Reads the settings.",
+          "place": {
+            "path": "parcel/config.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "parcel/config.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "parcel/config.py"
+      ]
+    },
+    {
+      "name": "python-file:parcel/labels.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "labels.py",
+      "parent": "python-folder:parcel",
+      "outputs": [],
+      "description": {
+        "summary": "Makes the labels of the parcels.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Makes the labels of the parcels.",
+          "place": {
+            "path": "parcel/labels.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "parcel labels new",
+          "pattern": "click-command",
+          "place": {
+            "path": "parcel/labels.py",
+            "line": 13
+          }
+        },
+        {
+          "interface": "cli",
+          "label": "parcel labels …",
+          "pattern": "click-command",
+          "place": {
+            "path": "parcel/labels.py",
+            "line": 18
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "parcel/labels.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "parcel/labels.py"
+      ]
+    },
+    {
+      "name": "python-file:parcel/report/__main__.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "__main__.py",
+      "parent": "python-folder:parcel/report",
+      "outputs": [],
+      "description": {
+        "summary": "Writes the report of the day.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Writes the report of the day.",
+          "place": {
+            "path": "parcel/report/__main__.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "python -m parcel.report",
+          "pattern": "python-script",
+          "place": {
+            "path": "parcel/report/__main__.py",
+            "line": null
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "parcel/report/__main__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "parcel/report/__main__.py"
+      ]
+    },
+    {
+      "name": "python-file:parcel/users.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "users.py",
+      "parent": "python-folder:parcel",
+      "outputs": [],
+      "description": {
+        "summary": "Adds and removes the people of the depot.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Adds and removes the people of the depot.",
+          "place": {
+            "path": "parcel/users.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "parcel-admin users add",
+          "pattern": "typer-command",
+          "place": {
+            "path": "parcel/users.py",
+            "line": 8
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "parcel/users.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "parcel/users.py"
+      ]
+    },
+    {
+      "name": "python-file:parcel/web.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "web.py",
+      "parent": "python-folder:parcel",
+      "outputs": [],
+      "description": {
+        "summary": "A small site with its own commands.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "A small site with its own commands.",
+          "place": {
+            "path": "parcel/web.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "flask seed",
+          "pattern": "flask-command",
+          "place": {
+            "path": "parcel/web.py",
+            "line": 9
+          }
+        },
+        {
+          "interface": "cli",
+          "label": "flask stock count",
+          "pattern": "flask-command",
+          "place": {
+            "path": "parcel/web.py",
+            "line": 14
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "parcel/web.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "parcel/web.py"
+      ]
+    },
+    {
+      "name": "python-file:weigh.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "weigh.py",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": {
+        "summary": "Weighs one parcel.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Weighs one parcel.",
+          "place": {
+            "path": "weigh.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "python weigh.py",
+          "pattern": "typer-command",
+          "place": {
+            "path": "weigh.py",
+            "line": 8
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "weigh.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "weigh.py"
+      ]
+    },
+    {
+      "name": "python-folder:depot",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "depot",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "depot/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "depot/__init__.py"
+      ]
+    },
+    {
+      "name": "python-folder:depot/management",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "management",
+      "parent": "python-folder:depot",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "depot/management/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "depot/management/__init__.py"
+      ]
+    },
+    {
+      "name": "python-folder:depot/management/commands",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django commands",
+      "label": "commands",
+      "parent": "python-folder:depot/management",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "depot/management/commands/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "depot/management/commands/__init__.py"
+      ]
+    },
+    {
+      "name": "python-folder:parcel",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "parcel",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "parcel/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "parcel/__init__.py"
+      ]
+    },
+    {
+      "name": "python-folder:parcel/report",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "report",
+      "parent": "python-folder:parcel",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "parcel/report/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "parcel/report/__init__.py"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "python-file:depot/management/commands/close_day.py",
+      "to": "python-file:depot/management/commands/_shared.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "depot/management/commands/close_day.py",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:parcel/__main__.py",
+      "to": "python-file:parcel/cli.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "parcel/__main__.py",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:parcel/admin.py",
+      "to": "python-file:parcel/users.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "parcel/admin.py",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:parcel/cli.py",
+      "to": "python-file:parcel/labels.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "parcel/cli.py",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:parcel/labels.py",
+      "to": "python-file:parcel/config.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "parcel/labels.py",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Python schedules, addresses, content folders and notebooks",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "commands of argparse",
+      "place": {
+        "path": "parcel/report/__main__.py",
+        "line": 7
+      }
+    },
+    {
+      "text": "commands with a name that is not a fixed text",
+      "place": {
+        "path": "parcel/labels.py",
+        "line": 18
+      }
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "functions and classes that a signal, a plugin or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

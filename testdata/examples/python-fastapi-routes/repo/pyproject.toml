@@ -1,0 +1,4 @@
+[project]
+name = "booking"
+description = "Books rooms and desks."
+dependencies = ["fastapi>=0.140", "pydantic-settings>=2.12", "jinja2>=3.1"]

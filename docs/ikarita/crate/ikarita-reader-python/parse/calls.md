@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Takes from each call what it makes or names: a web app, a served folder, a dynamic import, a service of AWS, a model of Hugging Face.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4d469bb.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4d469bb. The code changed after this text.
 
 ## Entry points and pages
 
@@ -27,10 +27,10 @@ None.
 - [module `ikarita-reader-python::parse::databases`](databases.md) · approximate · path in the code · [`crates/reader-python/src/parse/calls.rs:52`](../../../../../crates/reader-python/src/parse/calls.rs#L52)
 - [module `ikarita-reader-python::parse::path`](path.md) · approximate · `use` line · [`crates/reader-python/src/parse/calls.rs:3`](../../../../../crates/reader-python/src/parse/calls.rs#L3)
 - [module `ikarita-reader-python::parse::refs`](refs.md) · approximate · path in the code · [`crates/reader-python/src/parse/calls.rs:55`](../../../../../crates/reader-python/src/parse/calls.rs#L55)
-- [module `ikarita-reader-python::parse::setup`](setup.md) · approximate · path in the code · [`crates/reader-python/src/parse/calls.rs:115`](../../../../../crates/reader-python/src/parse/calls.rs#L115)
+- [module `ikarita-reader-python::parse::setup`](setup.md) · approximate · path in the code · [`crates/reader-python/src/parse/calls.rs:116`](../../../../../crates/reader-python/src/parse/calls.rs#L116)
 - [module `ikarita-reader-python::parse::walk`](walk.md) · approximate · `use` line · [`crates/reader-python/src/parse/calls.rs:4`](../../../../../crates/reader-python/src/parse/calls.rs#L4)
 
-Indirect: 8 more parts, through the parts above.
+Indirect: 11 more parts, through the parts above.
 
 ## Used by
 

@@ -18,7 +18,7 @@ No description yet.
 
 ## Entry points and pages
 
-None.
+- CLI `parcel` · [Python file `src/parcel/cli.py`](src/parcel/cli~2epy.md) · [`src/parcel/cli.py:9`](../../../../src/parcel/cli.py#L9)
 
 ## Uses
 

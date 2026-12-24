@@ -38,7 +38,7 @@ Indirect: 6 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-python::facts`](facts.md) · approximate · `use` line · [`crates/reader-python/src/facts.rs:9`](../../../../crates/reader-python/src/facts.rs#L9)
+- [module `ikarita-reader-python::facts`](facts.md) · approximate · `use` line · [`crates/reader-python/src/facts.rs:10`](../../../../crates/reader-python/src/facts.rs#L10)
 
 ## Neighbours
 
