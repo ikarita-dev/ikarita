@@ -1,14 +1,35 @@
 // The speed of the page (12g, "The size and the speed"): in Chromium, the
 // first picture of `example-fleet` shows in less than 300 ms, also with
 // the CPU 4 times slower, and a change of the view, of the level or of the
-// selected part draws again in less than 100 ms; each the median of 5
-// runs. Each run of the first picture is a new page load (D339). 16b runs
-// it in the job `browser` on Linux; on another computer it runs the same.
+// selected part draws again in less than 100 ms. Each run of the first
+// picture is a new page load (D339). 16b runs it in the job `browser` on
+// Linux; on another computer it runs the same.
+//
+// With the slower CPU, the time is near the limit, and one runner of
+// GitHub is two times faster than another one. So that test measures the
+// page against a fixed reference page on the same machine, and not against
+// the clock (D712).
 
 const { test, expect } = require('@playwright/test');
 const { pages, fileUrl } = require('../support/page');
 
 const RUNS = 5;
+
+// The most time of the first picture, in ms (D339).
+const LIMIT = 300;
+
+// How many times slower the CPU runs. Another rate stands for another
+// machine: the result must be the same (`SPEED_TEST_CPU=8`).
+const SLOWER = Number(process.env.SPEED_TEST_CPU || 4);
+
+// The time of the reference page on the normal machine, in ms: a slow
+// runner of GitHub with the CPU 4 times slower. The page took 227, 249 and
+// 287 ms there in December 2026, and the reference page takes about 3 %
+// more than that page (D712).
+const REFERENCE = 260;
+
+// The runs of each page that the test compares.
+const COMPARED = 9;
 
 const median = (list) => [...list].sort((a, b) => a - b)[Math.floor(list.length / 2)];
 
@@ -17,53 +38,87 @@ test.skip(({ browserName }) => browserName !== 'chromium', 'The speed is measure
 // The page draws in its main script, at the end of the body, so before
 // the event DOMContentLoaded; the measure starts when the file is read
 // (`responseEnd` of the navigation) and ends at the first frame after the
-// first SVG of the level is in the page.
-function watchFirstPicture() {
+// first SVG of the level is in the page. `extra` keeps the page at work for
+// that part of the time that it took until then.
+function watchFirstPicture(extra) {
   new MutationObserver((records, observer) => {
     const map = document.getElementById('map');
     if (map && map.querySelector('.box')) {
       observer.disconnect();
+      const drawn = performance.now();
+      const end = drawn + extra * (drawn - performance.getEntriesByType('navigation')[0].responseEnd);
+      while (performance.now() < end);
       requestAnimationFrame(() => { window.__drawn = performance.now(); });
     }
   }).observe(document, { childList: true, subtree: true });
 }
 
-// The first picture in 5 runs, each in a new page, so each is a new page
-// load (a second `goto` to the same address only moves to its `#`). With
-// `slower`, Chromium runs the CPU that many times slower (CDP).
-async function firstPictures(context, slower) {
-  const times = [];
-  const origins = new Set();
-  for (let run = 0; run < RUNS; run += 1) {
-    const page = await context.newPage();
-    await page.addInitScript(watchFirstPicture);
-    if (slower) {
-      const cdp = await context.newCDPSession(page);
-      await cdp.send('Emulation.setCPUThrottlingRate', { rate: slower });
-    }
-    await page.goto(`${fileUrl(pages().fleet)}#`);
-    await page.waitForFunction(() => window.__drawn !== undefined);
-    const [time, origin] = await page.evaluate(() => [
-      window.__drawn - performance.getEntriesByType('navigation')[0].responseEnd,
-      performance.timeOrigin,
-    ]);
-    times.push(time);
-    origins.add(origin);
-    await page.close();
+// The time of the first picture of a file in a new page, so each run is a
+// new page load (a second `goto` to the same address only moves to its
+// `#`). With `slower`, Chromium runs the CPU that many times slower (CDP).
+// With `extra`, the page works that part of its own time longer.
+async function firstPicture(context, file, { slower, extra } = {}) {
+  const page = await context.newPage();
+  await page.addInitScript(watchFirstPicture, extra || 0);
+  if (slower) {
+    const cdp = await context.newCDPSession(page);
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: slower });
   }
-  expect(origins.size, 'each run is a new page load').toBe(RUNS);
-  return times;
+  await page.goto(`${fileUrl(file)}#`);
+  await page.waitForFunction(() => window.__drawn !== undefined);
+  const [time, origin] = await page.evaluate(() => [
+    window.__drawn - performance.getEntriesByType('navigation')[0].responseEnd,
+    performance.timeOrigin,
+  ]);
+  await page.close();
+  return { time, origin };
 }
 
-for (const slower of [null, 4]) {
-  const how = slower ? ` with the CPU ${slower} times slower` : '';
-  test(`the first picture of example-fleet shows in less than 300 ms${how}`, async ({ context }) => {
-    const times = await firstPictures(context, slower);
-    const list = times.map((t) => t.toFixed(1)).join(', ');
-    console.log(`first picture${how}: median ${median(times).toFixed(1)} ms of ${list}`);
-    expect(median(times), `the runs took ${list} ms`).toBeLessThan(300);
-  });
-}
+const newLoads = (runs) => expect(new Set(runs.map((run) => run.origin)).size, 'each run is a new page load').toBe(runs.length);
+const listed = (times) => times.map((time) => time.toFixed(1)).join(', ');
+
+test('the first picture of example-fleet shows in less than 300 ms', async ({ context }) => {
+  const runs = [];
+  for (let run = 0; run < RUNS; run += 1) runs.push(await firstPicture(context, pages().fleet));
+  newLoads(runs);
+  const times = runs.map((run) => run.time);
+  console.log(`first picture: median ${median(times).toFixed(1)} ms of ${listed(times)}`);
+  expect(median(times), `the runs took ${listed(times)} ms`).toBeLessThan(LIMIT);
+});
+
+// The first picture of a page as the normal machine shows it: the reference
+// page takes `REFERENCE` ms there, so the time is the ratio of the page to
+// the reference page, times `REFERENCE`. The two load one after the other,
+// so a machine that is slow, or slow for a moment, changes both.
+const onNormalMachine = (times, references) => median(times.map((time, run) => time / references[run])) * REFERENCE;
+
+test(`the first picture of example-fleet shows in less than 300 ms with the CPU ${SLOWER} times slower`, async ({ context }) => {
+  const kinds = [
+    ['reference', pages().reference, {}],
+    ['page', pages().fleet, {}],
+    ['slow', pages().fleet, { extra: 0.4 }],
+  ];
+  const runs = { reference: [], page: [], slow: [] };
+  // Each kind is the first one in turn, so no kind has the best place.
+  for (let run = 0; run < COMPARED; run += 1) {
+    for (let at = 0; at < kinds.length; at += 1) {
+      const [kind, file, how] = kinds[(run + at) % kinds.length];
+      runs[kind].push(await firstPicture(context, file, { slower: SLOWER, ...how }));
+    }
+  }
+  newLoads(Object.values(runs).flat());
+  const times = Object.fromEntries(Object.entries(runs).map(([kind, list]) => [kind, list.map((run) => run.time)]));
+  const real = onNormalMachine(times.page, times.reference);
+  const slow = onNormalMachine(times.slow, times.reference);
+  for (const [kind, list] of Object.entries(times)) {
+    console.log(`first picture with the CPU ${SLOWER} times slower, ${kind}: median ${median(list).toFixed(1)} ms of ${listed(list)}`);
+  }
+  console.log(`first picture on the normal machine: ${real.toFixed(0)} ms; 40 % slower: ${slow.toFixed(0)} ms`);
+  expect(real, `the page took ${listed(times.page)} ms, the reference page ${listed(times.reference)} ms`).toBeLessThan(LIMIT);
+  // The test finds a slower page: the same page fails when it works 40 %
+  // longer on purpose.
+  expect(slow, 'a page 40 % slower is over the limit').toBeGreaterThan(LIMIT);
+});
 
 // The time from a click to the first frame after it.
 function clickTime(selector) {
