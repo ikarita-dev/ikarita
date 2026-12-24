@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T20:28:44+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T04:19:31+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -90,7 +90,7 @@ runs. The layout of the repository is in
 | Unit tests | each crate, in files named `tests.rs` next to the code | `cargo test` | `cargo` | each file |
 | The example repositories | `tests/examples.rs` | `cargo test` | `cargo`, `go` | `03b`, `03d`, `04a`–`09e` |
 | The commands | `tests/commands/` | `cargo test` | `cargo`, `go`, `git` | `10a`–`10e`, `15` |
-| The speed | `tests/speed.rs` with `tests/speed/` | `cargo test` | `cargo`, `git` | `19e`, `21d`, `22d`, `25b`, `27d` |
+| The speed | `tests/speed.rs` with `tests/speed/` | `cargo test` | `cargo`, `git` | `04a`, `05a`, `09a`, `19e`, `21d`, `22d`, `25b`, `27d`, `31d`, `32e` |
 | Freshness and history | `tests/freshness/`, `tests/history/` | `cargo test` | `cargo`, `git` | `11a`–`11d`, `13a`, `13b` |
 | The share service | the unit tests in `share-service/src/` (`*_tests.rs`, natively, with a stand-in of the runtime), and `tests/share.rs` with `tests/share/` (`test = false`) | `cargo test -p ikarita-share-service`; `cargo test --test share` | the above, Node.js, `npm ci` in `share-service/`, `worker-build` | `14b`, `14c`, `14e`, `14f` |
 | The page | `tests/browser/` | `npm test` there | Node.js, Playwright and its browsers, a release build of `ikarita`, `cargo`, `go`, `git`, `wrangler` (M4) | `12a`–`12g`, `14a`, `14d`, `14e` |
@@ -123,9 +123,9 @@ of `example-fleet` (below). The reference walk of `07d` is in the core
 crate and only the tests use it; the test of the page compares the
 marks of the script with `expected/impact.json`.
 
-`example-fleet` proves the speed: `ikarita map --dry-run` on it must end
-in less than 5 seconds on a runner of the CI, the time of `cargo
-metadata` included.
+`ikarita map --dry-run` on `example-fleet` must end in less than 60
+seconds. This is only a guard against a hang (D801); the speed tests
+(below) find slower code.
 
 ## The commands, freshness and history
 
@@ -179,31 +179,79 @@ parse. The test measured the build and not the tool.
 
 ## The speed tests
 
-Each speed test makes a tree of 1 000 files, runs `ikarita map --json
---dry-run` of the debug build on it, and checks the time and the counts
-of the map: TypeScript files (19e, 21d, 22d), component files (25b),
-Ruby files (27d), PHP files (31d) and Python files (32e). The time limit is 15 seconds on any runner (D496).
-The limit only finds work that grows much faster than the files. The goal of 1
-second (D318) is measured with the release build. In four CI runs after
-D495, the slowest test took at most 6.5 seconds on the shared runner
-of macOS x86-64, and about 1 second on Linux, so the limit keeps more
-than two times the slowest time.
+A speed test finds code that is slower, and not a machine that is slower
+(D800). It compares no time with a number of seconds, because the shared
+runner of macOS x86-64 takes up to four times the time of Linux, and up to
+two times its own time of another day. On 2026-12-24 it passed two limits
+with no slower code.
 
-The speed tests are in their own test binary, `tests/speed.rs` (D495).
-Cargo runs the test binaries one after the other, so no other test
-runs at the same time as a speed test. Inside the binary, each speed
-test holds one lock from its first file to its last check, so the speed
-tests run one after the other. The time then measures the map, not the
-load of other tests. Before, the speed tests ran in the binary of the
-commands, next to about 160 other tests: on the shared runner of macOS
-x86-64 the same code took 32.6 seconds in one run and passed in the run
-before it.
+`tests/speed.rs` with `tests/speed/` makes two trees for each language, one
+of 250 files and one of 1 000 files of about 5 KB, and runs `ikarita map
+--json --dry-run` of the debug build on them in turns: Rust and Go (04a,
+05a), TypeScript (19e, 21d, 22d: three kinds of tree), component files (25b),
+Ruby (27d), PHP (31d) and Python (32e). It checks the counts of each map. It
+measures the **time of the processor** for the run and for each process that
+it starts (`times` of the shell), and not the time of the clock, which also
+counts the wait for other programs.
 
-Each speed test writes its time on the standard error of the test
-process (`speed: ruby: the map took 0.96s`), so the log of each CI run
-shows it. Measured with `cargo test --locked` on a computer of 10
-cores: 0.3 s to 1.0 s for each test; with the binary of the commands
-at the same time, up to 4.0 s.
+| Test | The number | At most | What it finds |
+| --- | --- | --- | --- |
+| Growth of a language | the work of 1 000 files, divided by the work of 250 files | 4.0 (sound: 1.9 to 3.6) | a rule that grows with the square of the files |
+| Share of a language | its work divided by the work of the other languages, against its usual share | 1.5 | one language that is about 2 times slower, also when its work grows in step with the files |
+| All languages | their work divided by a fixed work, against the usual number | 2.5 | code of all languages that is about 3 times slower |
+| Growth of the pages | the pages of 4 000 parts with 4 relations each against 1 000 parts, and of 1 000 parts with 40 relations against 250 | 12 and 8 (sound: 6.3 to 8.4 and 5 to 6.1) | a rule of the pages that grows faster than the pairs of parts |
+| The pages | their work divided by the fixed work, against the usual number | 2.5 | pages that are about 3 times slower |
+
+- **The other languages are the reference of one language**, because they do
+  the same kind of work: files, git, a parse child. On the four kinds of
+  runner of CI, a share was 0.79 to 1.20 of the share on the computer of the
+  measures (the medians of three CI runs).
+- **The fixed work** (`tests/speed/reference.rs`) has no code of the tool. It
+  is another kind of work, so a machine changes this number more, and its
+  limit is higher. Never change it: the usual numbers count it.
+- **Rounds** (D800): a round measures each large tree two times and each
+  small tree one time. When a number is over its limit, the test measures
+  all of them again, at most 6 rounds, and compares the least work of each
+  tree: another program can only add work. Sound code needs one round.
+- **The guard** (D801): a run that takes more than 120 seconds by the clock
+  is stopped, and the test fails. Only a hang or a very bad fault reaches it.
+- **The faults that the tests found** (made in the product for the measure,
+  then removed): each file compared with each other file, in one language and
+  in all of them; the Python files read two times (1.8 times the work); all
+  readers four times; the pages three times. Pages made two times are not
+  found.
+- The rules have their own tests on numbers (`tests/speed/rules.rs`): a
+  machine that is 20 times slower gives no finding; a square, a language that
+  is 2 times slower, and all languages 3 times slower give one.
+
+**What no speed test sees:** all languages together less than about 2.5 times
+slower; one language less than about 1.5 times slower; a square that adds less than
+about half of the work at 1 000 files; a cost that starts
+only above 1 000 files; the size of a real repository. The goal of 1 second
+(D318) is measured with the release build, by hand. A change that makes one
+language slower or faster on purpose needs a new usual number in
+`tests/speed/languages.rs`, with the reason in the commit.
+
+The speed tests are in their own test binary (D495). Cargo runs the test
+binaries one after the other, so no other test runs next to them. Each line
+is on the standard error of the test process, so the log of CI shows it:
+`speed: round 1 of 6: Python, growth (0.38 s to 1.19 s): 3.14 (at most 4)`.
+
+**The measures** (2026-12-25, a computer of 10 cores): 20 runs on the quiet
+computer and 20 runs with a loop on each core (a load of 17 to 53) all
+passed, and 39 of the 40 needed one round. The growth of a language was 1.95
+to 3.55. Its share was 0.90 to 1.08 of the usual one on the quiet computer and
+0.84 to 1.11 on the busy one. In three quiet runs other work probably started
+in the middle: the share was 0.72 to 1.46 in two of them, and the third one passed
+in its second round. Three runs on the slow cores only, up to 5 times slower,
+passed in one round. In a complete `cargo xtask ci`, next to a build of
+another program, sound code needed three rounds, so the limit is 6 and not 4.
+The speed tests take about 32 s here. Before, they took
+14 to 23 s, and the two tests of the core that moved took 5.5 s.
+
+**The other limits in seconds** (D801) are guards against a hang or against
+work that grows without end, or they test a time-out. On the computer of the
+measures, sound work takes less than 3 % of each guard against slow work.
 
 ## The share service
 
@@ -695,7 +743,7 @@ the permissions that it needs (`permissions: {}` at the top):
 | D201 | The release (the version of the site: the address of the style and the script) |
 | D248 | The release (the release profile) |
 | D342, D343 | The CI of the repository of ikarita (the job `map`) |
-| D495 | The speed tests |
+| D495, D496, D800, D801 | The speed tests |
 | D712 | The page (the speed) |
 
 # Related

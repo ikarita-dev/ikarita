@@ -1,16 +1,16 @@
+use crate::count;
 use crate::harness::TestRepo;
-use crate::{alone, map_in_time};
 
 /// The path and the text of the file `n` of a Django project of about 5 KB:
 /// it imports the class of the next file, and the class of a file 60 files
 /// on through the `__init__.py` of its app, and its method shows a template.
-fn python_file(n: usize) -> (String, String) {
+fn python_file(n: usize, all: usize) -> (String, String) {
     let place = |n: usize| {
         let folder = ["models", "services", "views"][n % 3];
         format!("area{}.{folder}.item{n}", n % 20)
     };
-    let next = (n + 1) % 1_000;
-    let near = (n + 60) % 1_000;
+    let next = (n + 1) % all;
+    let near = (n + 60) % all;
     let methods: String = (0..45)
         .map(|k| {
             format!(
@@ -58,12 +58,14 @@ fn notebook(n: usize) -> String {
     )
 }
 
-/// The number of the files of routes, each with four routes but the last.
-const LISTS: usize = 300;
+/// The number of the files of routes, each with three or four routes.
+fn lists(all: usize) -> usize {
+    all * 3 / 10
+}
 
-/// The routes of the file `at`: 1 000 in all, each to a view of an item.
-fn routes(at: usize) -> String {
-    let mine: Vec<usize> = (0..1_000).filter(|n| n % LISTS == at).collect();
+/// The routes of the file `at`, each to a view of an item.
+fn routes(at: usize, all: usize) -> String {
+    let mine: Vec<usize> = (0..all).filter(|n| n % lists(all) == at).collect();
     let mut text = String::from("from django.urls import path\n\n");
     for n in &mine {
         let folder = ["models", "services", "views"][n % 3];
@@ -76,10 +78,7 @@ fn routes(at: usize) -> String {
     text + "]\n"
 }
 
-#[test]
-fn a_thousand_python_files_have_their_map_in_time() {
-    let _alone = alone();
-    let repo = TestRepo::new();
+pub fn write(repo: &TestRepo, all: usize) {
     repo.write(
         "manage.py",
         "import os\n\nos.environ.setdefault(\"DJANGO_SETTINGS_MODULE\", \"site.settings\")\n",
@@ -93,7 +92,7 @@ fn a_thousand_python_files_have_their_map_in_time() {
         ),
     );
     for area in 0..20 {
-        let names: String = (0..1_000)
+        let names: String = (0..all)
             .filter(|n| n % 20 == area)
             .map(|n| {
                 let folder = ["models", "services", "views"][n % 3];
@@ -102,40 +101,41 @@ fn a_thousand_python_files_have_their_map_in_time() {
             .collect();
         repo.write(&format!("area{area}/__init__.py"), &names);
     }
-    for n in 0..1_000 {
-        let (path, text) = python_file(n);
+    for n in 0..all {
+        let (path, text) = python_file(n, all);
         repo.write(&path, &text);
         repo.write(&format!("pages/item{n}.html"), "<p>An item.</p>\n");
     }
-    let includes: String = (0..LISTS)
+    let includes: String = (0..lists(all))
         .map(|at| format!("    path(\"list{at}/\", include(\"routes.list{at}\")),\n"))
         .collect();
     repo.write(
         "site/urls.py",
         &format!("from django.urls import include, path\n\nurlpatterns = [\n{includes}]\n"),
     );
-    for n in 0..100 {
+    for n in 0..all / 10 {
         repo.write(&format!("lessons/lesson{n}.ipynb"), &notebook(n));
         repo.write(&format!("data/item{}.csv", n * 10), "a,b\n");
     }
-    for at in 0..LISTS {
-        repo.write(&format!("routes/list{at}.py"), &routes(at));
+    for at in 0..lists(all) {
+        repo.write(&format!("routes/list{at}.py"), &routes(at, all));
     }
-    repo.commit_all();
-    let ran = map_in_time(&repo, "python");
-    let count = |word: &str| ran.stdout.matches(word).count();
+}
+
+/// The map has each part and each fact.
+pub fn check(map: &str, all: usize) {
     assert_eq!(
-        count("\"kind\": \"python-file\"") + count("\"kind\":\"python-file\""),
-        1_002 + LISTS,
+        count(map, "\"kind\":\"python-file\""),
+        all + 2 + lists(all),
         "each Python file but a quiet `__init__.py` is a part"
     );
     // Each file imports the next one and one through its package, and a
     // route imports its view.
-    assert_eq!(count("\"import\""), 3_000);
-    assert_eq!(count("\"django-route\""), 1_000);
-    assert_eq!(count("\"django-template\""), 1_000);
-    assert_eq!(count("\"python-notebook\""), 100);
-    assert_eq!(count("\"reads-folder\""), 100);
-    assert_eq!(count("\"address\""), 100);
-    assert!(ran.stdout.contains("database:mysql"), "the models use it");
+    assert_eq!(count(map, "\"import\""), all * 3);
+    assert_eq!(count(map, "\"django-route\""), all);
+    assert_eq!(count(map, "\"django-template\""), all);
+    assert_eq!(count(map, "\"python-notebook\""), all / 10);
+    assert_eq!(count(map, "\"reads-folder\""), all / 10);
+    assert_eq!(count(map, "\"address\""), all / 10);
+    assert!(map.contains("database:mysql"), "the models use it");
 }

@@ -34,6 +34,8 @@ needed):
 2. Read the page of each part that you change: follow the path and "Inside".
 3. Read "Used by" on these pages: these parts can break with your change;
    check them after it. "Indirect" counts those that use it through others.
+   Read "Addresses to check" too, when a page has it: open these addresses
+   after the change. The map has it only for CakePHP and Laravel yet.
 4. Read "What the map did not look for": two parts with no line can still be
    related (a call over the network). `approximate`: a parse, no type-check;
    `exact`: a Cargo dependency, an import, a `require`, a class name of PHP

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the skill"
 description: "Specifies the skill of ikarita: what it is, its complete text and header, where the command ikarita skill installs it, how the first ikarita map installs it and a later map updates it, and how a new version of the tool updates it."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T02:20:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T03:29:44+09:00" }
 ---
 
 This file specifies the skill, the text that tells an agent how to use
@@ -132,6 +132,8 @@ needed):
 2. Read the page of each part that you change: follow the path and "Inside".
 3. Read "Used by" on these pages: these parts can break with your change;
    check them after it. "Indirect" counts those that use it through others.
+   Read "Addresses to check" too, when a page has it: open these addresses
+   after the change. The map has it only for CakePHP and Laravel yet.
 4. Read "What the map did not look for": two parts with no line can still be
    related (a call over the network). `approximate`: a parse, no type-check;
    `exact`: a Cargo dependency, an import, a `require`, a class name of PHP
@@ -201,7 +203,7 @@ that setting by yourself.
   person asks: it sets up the map, the hooks, a CI job and this skill.
 ````
 
-The text has 102 lines, the header included (at most 115: the skill stays
+The text has 105 lines, the header included (at most 115: the skill stays
 short; the limit was 100 before the section "Show the map to the person",
 D537). From `0.1.0-alpha.19`, "Write a missing description" has one way,
 `ikarita describe`, so it needs no rule for each language (D590, D591).
