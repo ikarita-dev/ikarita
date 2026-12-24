@@ -30,6 +30,10 @@ None.
 - [folder `app/Http`](../+h+ttp.md) · exact · 3 relations of parts inside · [`app/Http/Controllers/Admin/OrderController.php:6`](../../../../../../app/Http/Controllers/Admin/OrderController.php#L6)
 - [Laravel mails `app/Mail`](../+m+ail.md) · exact · 1 relation of a part inside · [`app/Mail/OrderPaid.php:5`](../../../../../../app/Mail/OrderPaid.php#L5)
 
+## Addresses to check
+
+- `/admin/orders`, `/admin/orders/{order}`, `/line-items/{line_item}`, `/orders`, `/orders/{order}`, `/pay/{order}/{step?}`
+
 ## Neighbours
 
 ```mermaid

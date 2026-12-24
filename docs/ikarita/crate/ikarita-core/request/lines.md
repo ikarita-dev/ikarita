@@ -29,7 +29,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-core::request::level`](level.md) · approximate · `use` line, path in the code · [`crates/core/src/request/level.rs:11`](../../../../../crates/core/src/request/level.rs#L11)
+- [module `ikarita-core::request::level`](level.md) · approximate · `use` line, path in the code · [`crates/core/src/request/level.rs:12`](../../../../../crates/core/src/request/level.rs#L12)
 
 ## Neighbours
 

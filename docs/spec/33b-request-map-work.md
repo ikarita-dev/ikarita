@@ -4,7 +4,7 @@ title: "ikarita spec 33b — the map follows the folder tree and the path of a r
 description: "What the map data, the core, the readers, the page, the committed map and a share need for the picture of 33a, the layout of frames in the core, the size of the page, the releases, the test that a person finds the parts, the decisions that change and the answers of the owner."
 tags: [ikarita, spec, page, layout, tree, work]
 status: stable
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T21:12:24+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T02:52:41+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-24T17:16:40+09:00" }
 ---
 
@@ -56,9 +56,8 @@ work**, so they come with their own tests before a reader uses them.
 8. **Below the App** the stores are first, then the boxes with a line, then
    the others. With more than two rows, the others start beside the stores.
 
-The walk from a changed file to its routes is in the core too. It follows
-`includes-template`, `shows-page` and `runs-route` backwards, visits each
-file one time, and gives the complete list; the page cuts it.
+The walk from each route to its files is in the core too: see "Release C"
+below. It gives the complete list; the page cuts it.
 
 # The readers
 
@@ -104,7 +103,7 @@ The owner prefers small releases (D213). Each one helps a person alone.
 | --- | --- | --- |
 | A | The list "Parts" is the complete tree, with the reason of each folder with no box. Each language. | Find each folder, and see why it has no box |
 | B | The frames, the stations, the words, the card of the routes: **CakePHP and Laravel** | See the path of a request in the first picture |
-| C | The pages to check after a change, for CakePHP and Laravel | Know which addresses to test |
+| C | The addresses to check after a change, for CakePHP and Laravel | Know which addresses to test |
 | D | Rails, Django, Symfony, FastAPI and Flask | The same for these apps |
 | E | Next.js, Astro, SvelteKit, Nuxt, Go and Rust | The same for these apps |
 
@@ -144,17 +143,63 @@ judges before the publication.
 | D578 | A view is an item on a card, with no box and no line | The folders of the templates are parts with lines; a view is still no box on the first picture |
 | D92, 08a | A part is above the parts that it uses | In an App with stations, the path goes from left to right |
 
-The new rows are D740 to D749, D759 and D770 to D784 in
+The new rows are D740 to D749, D759 and D770 to D784, and D786 to D794 for release C, in
 [decisions](/decisions.md).
 
 # What release B leaves for later
 
 - The scripts of a static folder with no `package.json` (issue #11).
 - A Laravel app with its models directly in `app/` has no station `data`.
-- The layout that CakePHP uses with no name in the code has no line
-  (release C).
 - A plugin with its own routes is a quiet box. The way in counts the URLs of
   the whole App, and the box of the controllers only its own.
+
+# Release C: how the map finds the addresses
+
+**The data of the reader.** The PHP reader gives a graph. A *stop* is a file,
+or one method of a file; a *step* goes from a stop to the next one and is
+exact or approximate; a *start* is a route with the method that answers it.
+
+- A method goes to the methods of its class that it calls, to the class
+  around it, to its traits and its base classes, and to the methods that the
+  framework runs by itself (`initialize`, `beforeFilter`, a constructor,
+  `rules`).
+- A call goes to one method of the next class when the code says the class of
+  the object: the type of a parameter or of a property, `new`, a static call,
+  the type of a result, `app(X::class)`, or a table or a component of CakePHP
+  by its name. `find('open')` of CakePHP runs `findOpen`. Else each method of
+  the class can run, and the step is approximate.
+- A method goes to the settings that it reads, to the page that it shows and
+  to the layout around it (D787). A template goes to the templates, the
+  scripts and the styles that it names.
+- A call of an interface goes to the class that has it. With more than one
+  such class the step is approximate.
+- A model does not go to another model (D788).
+
+**The core** walks from each route, first only the exact steps, then all. It
+gives for each file the exact routes and the approximate ones. The result is
+in the snapshot (D786) and in the pages of the committed map (D791), not in
+the map data.
+
+**What the reader does not follow** (D793) is one sentence for each App, with
+the end of the paths of its code. The page shows it on the card and the
+committed map in its README.
+
+**The view Change of a full frame** (D794): the level has a second picture
+only when the first one hides something that changed. It keeps the number of
+the items of the first one.
+
+**For the next step** (follow one address) the same graph says which method
+uses which file of a table. Missing: if it reads or writes, and the name of
+the table in the database.
+
+**Compared by hand** on 2026-12-25 with four public apps: tatoeba2 and
+passbolt_api (CakePHP), BookStack and monica (Laravel). It is a sample: two
+to four tables, models, elements or templates of each app, compared with a
+search in the code. The exact addresses of the sample were in the code. The
+addresses that the list did not have come from the ways of "What the map does
+not follow" (33a). In passbolt_api and monica many files have also
+approximate addresses, and some of these are false. A repository of plugins of
+CakePHP with no app (croogo) has no path of a request and no list.
 
 # Out of scope
 

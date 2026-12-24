@@ -23,8 +23,8 @@ pub const VERSION: &str = "0.0.0";
 /// A text that names the first file that is different or the first rule
 /// that a file breaks.
 pub fn check_committed(example: &Path, made: &CoreMap, run: &Run) -> Result<(), String> {
-    let files = map_files(&made.map, VERSION);
-    if map_files(&made.map, VERSION) != files {
+    let files = map_files(&made.map, &made.reach, VERSION);
+    if map_files(&made.map, &made.reach, VERSION) != files {
         return Err("a second run of the pages gave different bytes".to_owned());
     }
     let problems = problems(&made.map, &files, &example.join("repo"));

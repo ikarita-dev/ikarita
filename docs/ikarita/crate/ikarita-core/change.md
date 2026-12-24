@@ -29,13 +29,15 @@ None.
 - [module `ikarita-core::build`](build.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/change.rs:14`](../../../../crates/core/src/change.rs#L14)
 - [module `ikarita-core::content`](content.md) · approximate · 1 relation of a part inside · [`crates/core/src/change/parts.rs:11`](../../../../crates/core/src/change/parts.rs#L11)
 - [module `ikarita-core::levels`](levels.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/change.rs:15`](../../../../crates/core/src/change.rs#L15)
-- [module `ikarita-core::request`](request.md) · approximate · 1 relation of a part inside · [`crates/core/src/change/level.rs:125`](../../../../crates/core/src/change/level.rs#L125)
+- [module `ikarita-core::request`](request.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/core/src/change.rs:16`](../../../../crates/core/src/change.rs#L16)
 
-Indirect: 23 more parts, through the parts above.
+Indirect: 24 more parts, through the parts above.
 
 ## Used by
 
-None.
+- [module `ikarita-core::request`](request.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/changed.rs:7`](../../../../crates/core/src/request/changed.rs#L7)
+
+Indirect: 22 more parts, through the parts above.
 
 ## Neighbours
 
@@ -52,6 +54,7 @@ flowchart TB
   crate__ikarita_core__change -.-> crate__ikarita_core__content
   crate__ikarita_core__change -.-> crate__ikarita_core__levels
   crate__ikarita_core__change -.-> crate__ikarita_core__request
+  crate__ikarita_core__request -.-> crate__ikarita_core__change
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

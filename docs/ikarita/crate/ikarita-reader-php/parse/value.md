@@ -30,10 +30,11 @@ None.
 
 - [module `ikarita-reader-php::parse::annotation`](annotation.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parse/annotation.rs:3`](../../../../../crates/reader-php/src/parse/annotation.rs#L3)
 - [module `ikarita-reader-php::parse::eval`](eval.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`crates/reader-php/src/parse/eval.rs:6`](../../../../../crates/reader-php/src/parse/eval.rs#L6)
+- [module `ikarita-reader-php::parse::inside`](inside.md) · approximate · `use` line · [`crates/reader-php/src/parse/inside.rs:10`](../../../../../crates/reader-php/src/parse/inside.rs#L10)
 - [module `ikarita-reader-php::parse::members`](members.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parse/members.rs:6`](../../../../../crates/reader-php/src/parse/members.rs#L6)
 - [module `ikarita-reader-php::parse::script`](script.md) · approximate · `use` line · [`crates/reader-php/src/parse/script.rs:8`](../../../../../crates/reader-php/src/parse/script.rs#L8)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 
@@ -42,11 +43,13 @@ flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_reader_php__parse__annotation["module annotation"]
   crate__ikarita_reader_php__parse__eval["module eval"]
+  crate__ikarita_reader_php__parse__inside["module inside"]
   crate__ikarita_reader_php__parse__members["module members"]
   crate__ikarita_reader_php__parse__script["module script"]
   crate__ikarita_reader_php__parse__value["module value"]:::this
   crate__ikarita_reader_php__parse__annotation -.-> crate__ikarita_reader_php__parse__value
   crate__ikarita_reader_php__parse__eval -.-> crate__ikarita_reader_php__parse__value
+  crate__ikarita_reader_php__parse__inside -.-> crate__ikarita_reader_php__parse__value
   crate__ikarita_reader_php__parse__members -.-> crate__ikarita_reader_php__parse__value
   crate__ikarita_reader_php__parse__script -.-> crate__ikarita_reader_php__parse__value
   crate__ikarita_reader_php__parse__value -.-> crate__ikarita_model

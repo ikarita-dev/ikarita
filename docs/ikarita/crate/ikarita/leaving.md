@@ -38,7 +38,7 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`src/leaving.rs:11`](../../../../src/leaving.rs#L11)
 - [module `ikarita::history`](history.md) · approximate · 1 relation of a part inside · [`src/leaving.rs:14`](../../../../src/leaving.rs#L14)
 
-Indirect: 38 more parts, through the parts above.
+Indirect: 39 more parts, through the parts above.
 
 ## Used by
 

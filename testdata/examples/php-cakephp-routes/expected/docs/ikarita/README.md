@@ -18,6 +18,10 @@ In [CakePHP app `garden`](php-app/@root.md):
 - The code that answers: [CakePHP controllers `src/Controller`](php-app/@root/src/+c+ontroller.md)
 - The pages: [templates `templates`](php-app/@root/templates.md)
 
+## Addresses to check
+
+A page with the section "Addresses to check" names the addresses that use its file: check them after a change of it.
+
 ## What the map did not look for
 
 - PHP code in configuration files

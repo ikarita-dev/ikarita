@@ -28,6 +28,11 @@ None.
 
 - [folder `app`](../../app.md) · exact · 1 relation of a part inside · [`app/Mail/OrderPaid.php:20`](../../../../../../app/Mail/OrderPaid.php#L20)
 
+## Addresses to check
+
+- `paid-text.blade.php`: approximate: `/pay/{order}/{step?}`
+- `paid.blade.php`: approximate: `/pay/{order}/{step?}`
+
 ## Neighbours
 
 ```mermaid

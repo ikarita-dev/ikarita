@@ -3,7 +3,7 @@ type: Spec
 title: "ikarita v0 spec — the interactive page: the card"
 description: "Specifies the card of the selected part: when it shows, where it lies, each section in order with its exact words, what the map did not look for in the code of the part, how a place in the code shows and when it is a link, and the large card."
 tags: [ikarita, spec]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T01:40:25+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T02:23:35+09:00" }
 ---
 
 This file specifies the card: the detail of the selected part (D43). It
@@ -147,6 +147,9 @@ or a link shows as written.
 
 ## The cards of the picture of a request
 
+- **Each part of an App whose requests the map follows** has, first in the
+  views Change and Impact, the section `Addresses to check` (33a, "What a
+  change means"; D790, D792).
 - **The way in** (a part with the fact `urls`) has the section `All routes`:
   the field `Paste or type a URL`, then the routes of the App by the file that
   answers them. A route has its path and its methods at the left, and the

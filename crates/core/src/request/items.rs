@@ -6,6 +6,7 @@ use std::collections::{BTreeSet, HashSet};
 
 use ikarita_model::{FactName, Part, Role, StableName, Station, TEMPLATE_FOLDER};
 
+use super::changed::{Changed, Choice, More, choose};
 use super::numbers::{count, line_of};
 use super::{Item, Look, Row};
 use crate::levels::Index;
@@ -103,7 +104,7 @@ impl<'m> Builder<'_, 'm> {
                 text: None,
                 items: Vec::new(),
                 rows: Vec::new(),
-                more: 0,
+                more: More::default(),
                 removed: true,
                 calls: false,
             })
@@ -138,7 +139,7 @@ impl<'m> Builder<'_, 'm> {
             },
             items: if opens { self.items(at) } else { Vec::new() },
             rows: if opens { self.rows(part) } else { Vec::new() },
-            more: 0,
+            more: More::default(),
             removed: false,
             calls: self.callers.contains(&part.name)
                 || inside.iter().any(|part| self.callers.contains(&part.name)),
@@ -193,55 +194,88 @@ fn template_files(part: &Part, inside: &[&Part]) -> Option<String> {
     })
 }
 
-/// Keeps at most `most` items in each frame, the stations first (33a): the
-/// others are the number of the last row.
-pub(super) fn cut(items: &mut Vec<Item>, rows: &mut Vec<Row>, most: usize) -> usize {
-    cut_but(items, rows, most, Item::is_big)
-}
-
-/// The same for the items of the App: each folder at the top stays (D759).
-pub(super) fn cut_top(items: &mut Vec<Item>, most: usize) -> usize {
-    cut_but(items, &mut Vec::new(), most, |item| {
-        item.is_big() || item.name.ends_with('/')
-    })
+/// How a full frame leaves items out.
+#[derive(Clone, Copy)]
+pub(super) struct Cut<'a> {
+    /// The most items of a frame.
+    pub most: usize,
+    /// The changes, only for the picture of the view Change.
+    pub changed: Option<&'a Changed<'a>>,
 }
 
 /// The folders of a frame that call an outside service: this many stay, also
 /// in a full frame, so the picture shows the service (D776).
 const CALLERS: usize = 4;
 
-fn cut_but(
-    items: &mut Vec<Item>,
-    rows: &mut Vec<Row>,
-    most: usize,
-    stays: impl Fn(&Item) -> bool,
-) -> usize {
-    let big = items.iter().filter(|item| stays(item)).count();
-    let room = most.saturating_sub(big);
-    let small = items.len() - big;
-    let mut more = 0;
-    // A row that says how many are not there needs its place too.
-    let room = if small + rows.len() > room {
-        room.saturating_sub(1)
-    } else {
-        room
-    };
-    let callers = items.iter().filter(|item| !stays(item) && item.calls);
-    let room = room.max(callers.count().min(CALLERS));
-    let mut order: Vec<&Item> = items.iter().filter(|item| !stays(item)).collect();
-    order.sort_by_key(|item| !item.calls);
-    let gone: HashSet<StableName> = order
-        .into_iter()
-        .skip(room)
-        .map(|item| item.part.clone())
-        .collect();
-    more += gone.len();
-    items.retain(|item| !gone.contains(&item.part));
-    let left = room.saturating_sub(small);
-    more += rows.len().saturating_sub(left);
-    rows.truncate(left);
-    for item in items {
-        item.more = cut(&mut item.items, &mut item.rows, most);
+impl Cut<'_> {
+    /// Cuts the items of the App: each folder at the top stays (D759).
+    pub(super) fn top(self, items: &mut Vec<Item>) -> More {
+        let stays = |item: &Item| item.is_big() || item.name.ends_with('/');
+        self.cut(items, &mut Vec::new(), "", stays)
     }
-    more
+
+    /// Keeps at most `most` items in each frame, the stations first (33a):
+    /// the others are the number of the last row.
+    fn cut(
+        self,
+        items: &mut Vec<Item>,
+        rows: &mut Vec<Row>,
+        folder: &str,
+        stays: impl Fn(&Item) -> bool,
+    ) -> More {
+        let small: Vec<usize> = (0..items.len()).filter(|at| !stays(&items[*at])).collect();
+        let room = self.most.saturating_sub(items.len() - small.len());
+        // A row that says how many are not there needs its place too.
+        let room = if small.len() + rows.len() > room {
+            room.saturating_sub(1)
+        } else {
+            room
+        };
+        let callers = small.iter().filter(|at| items[**at].calls);
+        let room = room.max(callers.count().min(CALLERS));
+        let choices: Vec<Choice> = items
+            .iter()
+            .map(|item| Choice {
+                first: item.calls,
+                changed: self.changed.is_some_and(|all| all.part(&item.part)),
+            })
+            .collect();
+        let mut order = small.clone();
+        order.sort_by_key(|at| !choices[*at].first);
+        let (shown, hidden) = choose(&choices, &order, room);
+        let mut more = More {
+            count: small.len().saturating_sub(shown.len()),
+            changed: hidden,
+        };
+        let gone: HashSet<usize> = small
+            .iter()
+            .copied()
+            .filter(|at| !shown.contains(at))
+            .collect();
+        keep(items, |at| !gone.contains(&at));
+        let choices: Vec<Choice> = rows
+            .iter()
+            .map(|row| Choice {
+                first: row.note.is_some(),
+                changed: self
+                    .changed
+                    .is_some_and(|all| all.path(&format!("{folder}/{}", row.name))),
+            })
+            .collect();
+        let order: Vec<usize> = (0..rows.len()).collect();
+        let (shown, hidden) = choose(&choices, &order, room.saturating_sub(small.len()));
+        more.count += rows.len() - shown.len();
+        more.changed += hidden;
+        keep(rows, |at| shown.contains(&at));
+        for item in items {
+            let folder = item.part.key().to_owned();
+            item.more = self.cut(&mut item.items, &mut item.rows, &folder, Item::is_big);
+        }
+        more
+    }
+}
+
+fn keep<T>(list: &mut Vec<T>, stays: impl Fn(usize) -> bool) {
+    let mut at = 0..;
+    list.retain(|_| at.next().is_some_and(&stays));
 }

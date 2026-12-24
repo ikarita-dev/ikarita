@@ -28,6 +28,10 @@ None.
 
 - [Eloquent models `app/Models`](../+m+odels.md) · exact · 1 relation of a part inside · [`app/Models/Order.php:5`](../../../../../../app/Models/Order.php#L5)
 
+## Addresses to check
+
+- `/orders/{order}`, `/orders/{order}/refund`
+
 ## Neighbours
 
 ```mermaid

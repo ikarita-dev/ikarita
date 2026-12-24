@@ -20,7 +20,7 @@ function cardHead(part, removed, box, world) {
     ? [...box.querySelectorAll('.mark-word, .stale-word')].filter((word) => !word.hidden) : [];
   if (words.length > 0) {
     const marks = [...box.classList].filter((cls) => /^(m|i)-/.test(cls)).join(' ');
-    append(head, element('div', `card-marks ${marks}`, words.map((word) => element('span', word.className, word.textContent))));
+    append(head, element('div', `card-marks ${marks}`, words.map((word) => element('span', word.className, word.dataset.word || word.textContent))));
   }
   const buttons = [];
   const outside = box && box.classList.contains('outside');
@@ -90,7 +90,7 @@ function cardSections(part, removed, world) {
   const left = [part.folder ? insideSection(part, world) : aboutSection(part, removed, world)];
   // "Used for" comes first: what the app uses the service for (D322).
   if (!removed && (part.role === 'outside' || part.role === 'data')) left.unshift(usedForSection(part, world));
-  if (!removed) left.unshift(routesSection(part, world), filesSection(part, world));
+  if (!removed) left.unshift(reachSection(part, world), routesSection(part, world), filesSection(part, world));
   const unknown = !hasFiles(part) && NOT_KNOWN[part.role];
   if (unknown) {
     // A host in the code does not prove a call in production (D308).

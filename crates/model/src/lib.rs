@@ -22,6 +22,7 @@ mod parse_bound;
 mod path;
 mod pattern;
 pub mod repo_path;
+mod request_path;
 mod route;
 mod runner;
 mod stable_name;
@@ -65,6 +66,7 @@ pub use parse::{
 pub use parse_bound::ParseBound;
 pub use path::is_relative_path;
 pub use pattern::{Budget, Gives, Listed, PatternFound, PatternItem, over_the_limit};
+pub use request_path::{NotFollowed, RouteStart, StepFact, Stop};
 pub use route::{HOLE, route_match};
 pub use runner::{CommandRunner, ReaderError, RunError, RunOutput};
 pub use stable_name::{CrateKey, Folder, NameError, Qualifier, StableName};

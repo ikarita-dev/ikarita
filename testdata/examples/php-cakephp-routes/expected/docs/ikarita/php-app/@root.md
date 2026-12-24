@@ -64,7 +64,7 @@ None.
 
 ## Inside
 
-This part has 5 parts inside, 0 related parts outside and 3 relations.
+This part has 5 parts inside, 0 related parts outside and 4 relations.
 
 ```mermaid
 flowchart TB
@@ -77,6 +77,7 @@ flowchart TB
   end
   php_app___Aroot__config --> php_app___Aroot__src
   php_app___Aroot__assets -.-> php_app___Aroot__src
+  php_app___Aroot__plugins --> php_app___Aroot__templates
   php_app___Aroot__src --> php_app___Aroot__templates
 ```
 
@@ -86,9 +87,9 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [settings `config`](@root/config.md) · Settings: files `1 .php`. · uses 1, used by 0
 - [browser code `assets`](@root/assets.md) · No description yet. · uses 1, used by 0
-- [CakePHP plugins `plugins`](@root/plugins.md) · No description yet. · uses 0, used by 0
+- [CakePHP plugins `plugins`](@root/plugins.md) · No description yet. · uses 1, used by 0
 
 ### Row 2
 
 - [folder `src`](@root/src.md) · No description yet. · uses 1, used by 2
-- [templates `templates`](@root/templates.md) · Templates: files `10 .php`. · uses 0, used by 1
+- [templates `templates`](@root/templates.md) · Templates: files `10 .php`. · uses 0, used by 2

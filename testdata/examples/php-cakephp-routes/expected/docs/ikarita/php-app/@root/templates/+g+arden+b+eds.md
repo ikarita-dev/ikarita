@@ -22,11 +22,18 @@ None.
 
 ## Uses
 
-None.
+- [templates `templates/layout`](layout.md) · exact · includes `layout/default.php` · [`templates/GardenBeds/edit.php`](../../../../../templates/GardenBeds/edit.php)
 
 ## Used by
 
 - [folder `src`](../src.md) · exact · 1 relation of a part inside · [`src/Controller/GardenBedsController.php:15`](../../../../../src/Controller/GardenBedsController.php#L15)
+
+## Addresses to check
+
+- `edit.php`: approximate: `/garden-beds/edit/*`
+- `form.php`: `/garden-beds/edit/*`
+- `index.php`: `/garden-beds`
+- `view_all.php`: `/garden-beds/view-all/*`
 
 ## Neighbours
 
@@ -34,7 +41,9 @@ None.
 flowchart TB
   php_app___Aroot__src["folder src"]:::outside
   php_app___Aroot__templates___Pg_Parden_Pb_Peds["templates GardenBeds"]:::this
+  php_app___Aroot__templates__layout["templates layout"]
   php_app___Aroot__src --> php_app___Aroot__templates___Pg_Parden_Pb_Peds
+  php_app___Aroot__templates___Pg_Parden_Pb_Peds --> php_app___Aroot__templates__layout
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

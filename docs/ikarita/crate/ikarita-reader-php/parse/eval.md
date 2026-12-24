@@ -37,7 +37,7 @@ Indirect: 1 more part, through the parts above.
 - [module `ikarita-reader-php::parse::script`](script.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parse/script.rs:5`](../../../../../crates/reader-php/src/parse/script.rs#L5)
 - [module `ikarita-reader-php::parse::walk`](walk.md) · approximate · `use` line · [`crates/reader-php/src/parse/walk.rs:10`](../../../../../crates/reader-php/src/parse/walk.rs#L10)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 

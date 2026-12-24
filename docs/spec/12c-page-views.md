@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the views and the marks"
 description: "Specifies the three views of the interactive page, each mark with its colour on ink and on paper, its sign, its word and its border, the marks on boxes, on lines and in the tree, the summary of the change view, the impact view and its sentence, the legend panel and the legend of each view, and the rule of contrast."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T17:52:43+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T01:29:36+09:00" }
 ---
 
 This file specifies what each view of the interactive page shows, and how
@@ -72,6 +72,10 @@ lines at rest (the accent) is `#22c55e` on ink and `#2e7de9` on paper
   the line. On a box with a mark, the kind word and each chip after the
   word show only when they fit whole on line 1 (they stay in the tooltip,
   the aria label and the card).
+- A mark never cuts a name (D789). A small box, an open folder and a path
+  box ([33a](/spec/33a-request-map.md)) show only the sign, 14 points wide.
+  In a small box and an open folder it takes the place of the icon. The
+  complete words are in the tooltip, the aria label and the card.
 - The words of a mark are never on a border of the box: see "Where a line
   meets a box" in [The map of a level](/spec/12b-page-map.md).
 - The kind word on a box with a mark takes `--soft`.

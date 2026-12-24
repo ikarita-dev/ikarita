@@ -17,6 +17,10 @@ In [CakePHP app `market`](php-app/@root.md):
 - The way in: [routes `config/routes.php`](php-app/@root/config/routes~2ephp.md) · URLs: 14, 5 of them under /admins
 - The code that answers: [CakePHP controllers `src/Controller`](php-app/@root/src/+c+ontroller.md)
 
+## Addresses to check
+
+A page with the section "Addresses to check" names the addresses that use its file: check them after a change of it.
+
 ## What the map did not look for
 
 - PHP code in configuration files

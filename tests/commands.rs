@@ -30,6 +30,7 @@ mod commands {
     pub mod open_tree;
     pub mod other_repository;
     pub mod other_repository_case;
+    pub mod pages_to_check;
     pub mod parse_child;
     pub mod process;
     pub mod readers;

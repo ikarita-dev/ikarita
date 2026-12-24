@@ -13,17 +13,45 @@ function clearMarks(svg) {
   }
   // Only the signs of the lines: the button `<n> inside ›` has a sign too.
   for (const sign of svg.querySelectorAll('.line > .sign')) sign.remove();
-  for (const box of svg.querySelectorAll('.box')) box.setAttribute('aria-label', box.dataset.label);
+  for (const count of svg.querySelectorAll('.route-count')) count.remove();
+  for (const box of svg.querySelectorAll('.box')) {
+    box.classList.remove('counted');
+    sayBox(box, '');
+  }
+}
+
+// The words of a box for a screen reader and in its tooltip.
+function sayBox(box, words) {
+  box.setAttribute('aria-label', box.dataset.label + words);
+  const title = box.querySelector(':scope > title');
+  if (title) title.textContent = box.dataset.label + words;
+}
+
+// The number of the routes to check: at the end of a small box, else at the
+// bottom left, else after the words of the mark.
+function countBox(box, words) {
+  const node = element('span', 'route-count', words);
+  const [small, badges] = ['.item-line', '.badges'].map((cls) => box.querySelector(cls));
+  if (small) small.append(node);
+  else if (badges) {
+    badges.prepend(node);
+    // Beside the button of a large folder: `208 routes`, never a cut number.
+    if (node.offsetWidth > badges.clientWidth) node.textContent = plural(parseInt(words, 10), 'route', 'routes');
+  }
+  else box.querySelector('.mark-word').after(node);
+  box.classList.add('counted');
+  sayBox(box, `${box.getAttribute('aria-label').slice(box.dataset.label.length)}, ${words}`);
 }
 
 // `mark` is { classes, word, stale }.
 function markBox(box, mark) {
   box.classList.add('marked', ...mark.classes);
   const word = box.querySelector('.mark-word');
-  // The last path box shows the sign of the mark (20b); the frame takes
-  // its colour and its pattern.
+  // A path box, an open folder and a small box show the sign of the mark
+  // (20b, D789): the name needs the room. The frame takes its colour.
   const path = box.classList.contains('path-box');
-  word.textContent = path ? mark.word[0] : mark.word;
+  word.textContent = path || box.matches('.item:not(.quiet-box)') ? mark.word[0] : mark.word;
+  word.dataset.word = mark.word;
   if (path) box.ownerSVGElement.querySelector('.frame').classList.add('marked', ...mark.classes);
   word.hidden = false;
   if (mark.stale) {
@@ -32,7 +60,7 @@ function markBox(box, mark) {
     stale.textContent = NOT_UPDATED;
     stale.hidden = false;
   }
-  box.setAttribute('aria-label', `${box.dataset.label}, ${mark.word}${mark.stale ? `, ${NOT_UPDATED}` : ''}`);
+  sayBox(box, `, ${mark.word}${mark.stale ? `, ${NOT_UPDATED}` : ''}`);
 }
 
 // The first of 0.5, 0.4, 0.6, 0.3, 0.7 of the length of the line not

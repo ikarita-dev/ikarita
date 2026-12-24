@@ -87,7 +87,7 @@ fn the_core_makes_a_map_of_the_five_roles() {
 #[test]
 fn the_committed_pages_show_the_word_the_role_and_the_shape() {
     let made = made("pages");
-    let files: BTreeMap<String, String> = map_files(&made.map, "0.0.0")
+    let files: BTreeMap<String, String> = map_files(&made.map, &made.reach, "0.0.0")
         .into_iter()
         .map(|file| (file.path, String::from_utf8(file.bytes).expect("UTF-8")))
         .collect();

@@ -34,7 +34,7 @@ None.
 - [module `ikarita-core::pages::items`](items.md) · approximate · `use` line · [`crates/core/src/pages/items.rs:12`](../../../../../crates/core/src/pages/items.rs#L12)
 - [module `ikarita-core::pages::levels`](levels.md) · approximate · `use` line · [`crates/core/src/pages/levels.rs:12`](../../../../../crates/core/src/pages/levels.rs#L12)
 - [module `ikarita-core::pages::mermaid`](mermaid.md) · approximate · `use` line · [`crates/core/src/pages/mermaid.rs:9`](../../../../../crates/core/src/pages/mermaid.rs#L9)
-- [module `ikarita-core::pages::part_page`](part_page.md) · approximate · `use` line · [`crates/core/src/pages/part_page.rs:15`](../../../../../crates/core/src/pages/part_page.rs#L15)
+- [module `ikarita-core::pages::part_page`](part_page.md) · approximate · `use` line · [`crates/core/src/pages/part_page.rs:16`](../../../../../crates/core/src/pages/part_page.rs#L16)
 - [module `ikarita-core::pages::relations`](relations.md) · approximate · `use` line · [`crates/core/src/pages/relations.rs:12`](../../../../../crates/core/src/pages/relations.rs#L12)
 - [module `ikarita-core::pages::used_for`](used_for.md) · approximate · `use` line · [`crates/core/src/pages/used_for.rs:12`](../../../../../crates/core/src/pages/used_for.rs#L12)
 

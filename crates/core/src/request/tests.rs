@@ -10,6 +10,7 @@ use crate::tests::name;
 
 use super::Look;
 
+mod changed;
 mod maps;
 mod tops;
 

@@ -3,12 +3,14 @@ use tree_sitter::{Node, Parser, Tree};
 
 mod address;
 mod annotation;
+mod calls;
 mod collect;
 mod convention;
 mod doc;
 mod env;
 mod errors;
 mod eval;
+mod inside;
 mod members;
 mod names;
 mod path;
@@ -24,6 +26,7 @@ pub(crate) use convention::{Convention, Named};
 pub(crate) use doc::Doc;
 pub(crate) use env::EnvRead;
 pub(crate) use errors::has_error;
+pub(crate) use inside::{Inside, Kind as SiteKind, Member};
 pub(crate) use members::{Attribute, Method, REST_BUNDLE, Recurring, ViewCall};
 pub(crate) use path::Start;
 pub(crate) use reads::{FoundRead, ReadFrom};
@@ -88,6 +91,8 @@ pub(crate) struct Require {
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub(crate) struct PhpFile {
     pub decls: Vec<Decl>,
+    /// What each method names (33b).
+    pub inside: Inside,
     pub classes: Vec<ClassRef>,
     /// The full names of the functions that the file declares, in
     /// lowercase.
@@ -102,6 +107,8 @@ pub(crate) struct PhpFile {
     pub pdo: Vec<(String, u32)>,
     /// The settings of a file that returns an array (31c, D573).
     pub settings: Vec<Keyed>,
+    /// The first keys of that array, with any value (33a, "The settings").
+    pub setting_words: Vec<String>,
     pub views: Vec<ViewCall>,
     /// The settings that the file reads: the first word of each key, and
     /// its first line (33a, "The settings").
