@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T02:52:41+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T03:31:43+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -706,9 +706,14 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D813 | 2026-12-25 | **Each file is hostile** (34a, "Safety"; it extends D348): only an exact name of the list, no symbolic link on the way, one step for a listed link and only to its real path in the list, no HTML of the file, only `http`, `https` and `mailto` links, nothing loaded, at most 1 MB, 64 levels and 50 000 elements. A file that usually holds a secret never shows, by its name, also when git has it, because a person can show the page to others. Proposed by the lead; the owner has not confirmed it. |
 | D814 | 2026-12-25 | **A block of HTML in a Markdown file shows its plain text, and nothing when it has only images and tags** (34a). Many README files start with a logo, badges and a title in HTML; their source looked broken to a person, and to draw HTML of a stranger is not safe. Proposed by the lead; the owner has not confirmed it. |
 | D815 | 2026-12-25 | **Each open text has an entry in the history of the browser, with the address of the map** (34a, 12f). Back goes to the text before, then to the map; before, it left the position of the map. The entries go when the text closes, and `Share` never sends the name of the file. Proposed by the lead; the owner has not confirmed it. |
+| D840 | 2026-12-25 | **A picture with more than 40 lines shows only the lines of an answer** (12b, 12c, I8; it amends D145 for these pictures). The impact view shows the lines of the selected part; in a public CakePHP app with 30 tables it goes from 210 lines to 13. No box moves, and the snapshot and the committed map do not change. Proposed by the lead; the owner has not confirmed it. |
+| D841 | 2026-12-25 | **In the impact view, "used by" is strong and "uses" is quieter** (12c; it details D47 and D49): the question is what can break. An indirect box shows only the sign of its mark. Under the pointer or with the focus, a box shows its shortest ways to the selected part, and its label says one of them in words. The sentence gives the direct number first, then the number through them, and says `It uses`, because the number is of the direct parts only. Proposed by the lead; the owner has not confirmed it. |
+| D842 | 2026-12-25 | **The structure of a picture with many lines is faint at rest (0.13), not empty** (12b): with no lines, a full folder looks as if its parts have no relations. One part at a time shows its lines, by the pointer, the focus or a selection, and the note says it. The change view shows the new and the removed lines only, and none when more than 40 lines are new or removed. Proposed by the lead; the owner has not confirmed it. |
+| D843 | 2026-12-25 | **"May be affected" has the light look in each picture of the change view** (12c): no wash, and a word with no fill. In a full folder most boxes have this mark, and the changed parts did not stand out. One mark has one look, in a small and in a full picture. Proposed by the lead; the owner has not confirmed it. |
 
 # Notes
 
+- D840–D843 come from the build of I8 (a readable picture of the impact) on 2026-12-25. The lead proposed them; the owner has not confirmed them.
 - D786–D794 come from the build of release C of 33a (the addresses to check, initiative I1) on 2026-12-25. The lead proposed them; the owner has not confirmed them.
 - D810–D815 come from the build of I7 (34a, read a file in the map) on 2026-12-25. The owner asked for the feature; the details are proposals of the lead.
 - D785 is the first decision of the initiatives of the lead ([initiatives](/initiatives.md)), on 2026-12-25.

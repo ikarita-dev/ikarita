@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the views and the marks"
 description: "Specifies the three views of the interactive page, each mark with its colour on ink and on paper, its sign, its word and its border, the marks on boxes, on lines and in the tree, the summary of the change view, the impact view and its sentence, the legend panel and the legend of each view, and the rule of contrast."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T01:29:36+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T03:31:43+09:00" }
 ---
 
 This file specifies what each view of the interactive page shows, and how
@@ -48,7 +48,7 @@ and some have a border pattern (D99). The colours are those of D115.
 | changed | `--changed` | `#e0af68` | `#7e590d` | `~` | `~ changed` | solid |
 | changed inside | `--changed` | `#e0af68` | `#7e590d` | `~` | `~ changed inside` | solid |
 | removed | `--removed` | `#f7768e` | `#b81d45` | `−` (U+2212) | `− removed` | dashed: `7 4` |
-| may be affected | `--affected` | `#bb9af7` | `#7a3fbf` | `!` | `! may be affected` | dotted: `1.6 3.4`, round ends, 2 points |
+| may be affected | `--affected` | `#bb9af7` | `#7a3fbf` | `!` | `! may be affected` | dotted: `1.6 3.4`, round ends, 2 points; the light look (below) |
 | used by | `--usedby` | `#7dcfff` | `#016675` | `▲` | `▲ used by · direct`, `▲ used by · indirect` | solid |
 | uses | `--uses` | `#ff77c6` | `#b02a6b` | `▼` | `▼ uses · direct`, `▼ uses · indirect` | solid |
 
@@ -64,6 +64,11 @@ lines at rest (the accent) is `#22c55e` on ink and `#2e7de9` on paper
   same colour.
 - The fill is the **wash** of the mark: `color-mix(in srgb, <mark> 16%,
   --box)` on ink and 12 % on paper (the token `--wash`).
+- **The light look** (D843): the fill is `--box`, and the word of the mark
+  has the background `--box`, with its text and its border in the colour of
+  the mark. "May be affected" has it in each picture, because it can be on
+  most boxes, and then the new, the changed and the removed parts must
+  stand out. The impact view uses it too (below).
 - The word of the mark is the first item of line 1 of the text of the
   box ([The map of a level](/spec/12b-page-map.md)), so at the top left,
   inside the box. Its look: 700 10px, line height 12 px (14 px high with
@@ -116,6 +121,11 @@ only.
   tries the points at 0.4, 0.6, 0.3 and 0.7 of the length, in this order,
   and takes the first that is not near a border; else the half.
 - The lines with a mark are drawn above the lines with no change.
+- A picture with many lines ([The map of a level](/spec/12b-page-map.md))
+  shows only the new and the removed lines at rest (D842). When more than
+  40 lines are new or removed (a new crate, for example), it shows none at
+  rest: "all is new" is on the boxes. The lines of the part under the
+  pointer, with the focus, or selected always show.
 - The lines of the part under the pointer, and of the selected part, keep
   the look of [The map of a level](/spec/12b-page-map.md) (strength 1).
 
@@ -158,17 +168,39 @@ that the script and the core give the same marks (see
 
 | Thing | Direct (strong) | Indirect (light) |
 | --- | --- | --- |
-| box border | the mark colour, 1.6 points | the mark colour, 1 point |
-| box fill | the wash | `--box` (no wash) |
-| word of the mark on the box | background in the mark colour, text `--bg` | background `--box`, text and border in the mark colour |
-| line | the mark colour, 2.4 points, strength 1 | the mark colour, 1.2 points, strength 0.8 |
+| "used by": the box | the border 1.6 points, the wash, the filled word | the border 1 point, the light look, and only the sign `▲` (D841) |
+| "uses": the box | the border 1 point, the light look, with the word | the same with only the sign `▼`, and the opacity 0.4 |
+| "used by": a line | the mark colour, 2.4 points, strength 1 | the mark colour, 1.2 points, strength 0.8 |
+| "uses": a line | the mark colour, 1.2 points, strength 0.8 | the same |
+
+**The view answers one question: what can break if I change this part?**
+So "used by" is strong, and "uses", which is not the question, is quieter
+(D841). The complete word of a mark with only its sign is in the tooltip,
+the aria label and the card.
+
+In a picture with many lines ([The map of a level](/spec/12b-page-map.md))
+only the direct lines show at rest: the lines of the selected part (D840).
+When the open part is selected and more than 40 lines are direct, none
+shows at rest. No box moves: the places are those of the structure (D38).
+
+**The way of a box** (D841). A box with a mark that is under the pointer
+(on the map or in the tree) or has the focus of the keyboard shows why it
+has the mark: each shortest way of lines between it and the selected part.
+The lines of the ways take the colour of their mark, 2.4 points, strength
+1; the boxes on them take the look "under the pointer", with the opacity
+1; the other direct lines take the strength 0.3. Its other lines do not
+show with it. An indirect box says one of these ways in words, after the
+word of its mark in the tooltip and the aria label, in the direction of
+"uses": `▲ used by · indirect: AudiosTable.php → SentencesTable.php →
+TagsTable.php`. A tap on a touch screen selects a box, so it shows the
+lines of that box and not its way.
 
 - Each line with no mark has the strength 0.2 (D145). Each box that is not a
   seed, not the box of the open part and has no mark has the opacity 0.4.
 - The selected box has the look "selected". When the box of the open part
   is selected, the boxes inside the frame are not dimmed.
-- The lines of the part under the pointer take `--accent` at strength 1,
-  with their width of this view (D93, D115).
+- The lines of a box with no mark under the pointer, or with the focus,
+  take `--accent` at strength 1 (D93, D115).
 - With no selected part, the impact view shows no mark, and the note says
   `Select a part to see what can break if you change it.`
 - A box that the change view only shows is never selected in the impact
@@ -179,21 +211,24 @@ that the script and the core give the same marks (see
 With a selected part, the note under the bar says the message of the
 view in one item (D187): "If I change this part, what can break?" It is
 in the note, so it covers no part of the map. X is the label of the
-selected part, in bold (`--text`); n is the number of parts of the walk
-"used by" and m of the walk "uses", direct and indirect
-([The core: the impact](/spec/07d-core-impact.md)).
+selected part, in bold (`--text`); n is the number of parts that use it
+directly, i the number of the other parts of the walk "used by", and m the
+number of parts that it uses directly
+([The core: the impact](/spec/07d-core-impact.md)). The direct number is
+first, because these parts break first (D841). The parts that it uses
+indirectly are only on the card.
 
 | Case | Words |
 | --- | --- |
-| n > 0 | `▲ If you change X, <n> parts that use it may break.` (n = 1: `1 part that uses it`) |
+| n > 0 | `▲ If you change X, <n> parts that use it may break.` (n = 1: `1 part that uses it`); with i > 0, `, and <i> more through them` before the full stop |
 | n = 0 | `Nothing on the map uses X.` |
-| m > 0 | then ` ▼ It needs <m> parts.` (m = 1: `1 part`) |
-| m = 0 | then ` It needs no other part on the map.` |
+| m > 0 | then ` ▼ It uses <m> parts.` (m = 1: `1 part`) |
+| m = 0 | then ` It uses no other part on the map.` |
 
 The text is `--soft`. The signs `▲` and `▼` are 700, in `--usedby` and
 `--uses`, and hidden from a screen reader (`aria-hidden`): the words say
 the same. For example: `▲ If you change shop-core, 5 parts that use it
-may break. It needs no other part on the map.`
+may break. It uses no other part on the map.`
 
 # The marks in the tree
 
@@ -283,9 +318,9 @@ the legend never relies on a colour only (D99).
 | change | the word `description not updated` | `The part changed, and its description did not.` |
 | change | a new line with `+` | `a new relation: a "+" sign on the line` |
 | change | a removed line with `−` | `a removed relation: a "−" sign, and the line is dashed` |
-| change | a quiet line | `a relation that did not change: quieter in this view` |
+| change | a quiet line | `a relation that did not change: quieter, or hidden in a picture with many lines` |
 | impact | a box, used by, direct | `▲ used by, direct: it uses the selected part` |
-| impact | a box, used by, indirect | `▲ used by, indirect: through other parts` |
+| impact | a box, used by, indirect | `▲ used by, indirect: through other parts. Point at it to see the way.` |
 | impact | a box, uses, direct | `▼ uses, direct: the selected part uses it` |
 | impact | a box, uses, indirect | `▼ uses, indirect: through other parts` |
 | each, only when the map has an outside service | the sign of the role ([The map of a level](/spec/12b-page-map.md)) | `An outside service: a service of another owner that the code calls.` |
@@ -297,8 +332,9 @@ description, and m the number of code parts
 ([The core: the map data](/spec/07a-core-map.md), D52).
 
 The samples: a box is 26 × 16 px with a 2 px border in the mark colour and
-the wash (dashed for removed, dotted for may be affected; 1 px and
-`--box` for indirect; 1 px `--line-bright` and `--box-out` for an outside
+the wash (dashed for removed; dotted and `--box` for may be affected; 1 px
+and `--box` for indirect and for uses, and the opacity 0.5 for uses,
+indirect; 1 px `--line-bright` and `--box-out` for an outside
 box). A line is 26 px wide, 2 px, `--accent` at strength 0.55 (dashed when
 approximate; `--new` or `--removed` at strength 1 with the sign in a
 12 × 12 px square for a new or a removed line; strength 0.32 for a quiet
@@ -349,8 +385,8 @@ These rules complete the sections above (slice 17b):
   part).
 - In the impact view, the lines of the selected part keep the look of
   their mark (they do not take the look of a selected line). With no
-  selected part, the lines under the pointer take `--accent` at strength
-  1 and width 1.
+  selected part, the lines under the pointer have the look of the
+  structure view.
 - The tooltip of a removed line is `<label> uses <label> — removed`.
 - The tooltip of the words of the compared point is the full commit, then
   ` · ` and the time of the case; only the full commit when the time is
@@ -379,6 +415,9 @@ These rules complete the sections above (slice 17b):
 | D145 | A mark on a line in the change view; The impact view |
 | D167 | The marks in the tree (folder rows) |
 | D191 | The three views (a new view fits again) |
+| D840, D841 | The impact view; The sentence of the impact view |
+| D842 | A mark on a line in the change view |
+| D843 | A mark on a box (the light look) |
 
 # Related
 
