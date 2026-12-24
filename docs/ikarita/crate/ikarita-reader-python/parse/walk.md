@@ -40,7 +40,7 @@ None.
 - [module `ikarita-reader-python::parse::top`](top.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/walk.rs:13`](../../../../../crates/reader-python/src/parse/walk.rs#L13)
 - [module `ikarita-reader-python::parse::web`](web.md) · approximate · path in the code · [`crates/reader-python/src/parse/walk.rs:95`](../../../../../crates/reader-python/src/parse/walk.rs#L95)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Used by
 

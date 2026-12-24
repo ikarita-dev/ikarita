@@ -22,6 +22,7 @@ mod names;
 mod path;
 mod reads;
 mod refs;
+mod returns;
 mod script;
 mod sets;
 mod settings;

@@ -182,6 +182,13 @@ at = 2026-12-24T10:27:46+09:00
 commit = "bb55c5b7606ae0ad0bdf34f6070033767ee60cd0"
 code = "sha256:aeab7358d76aa45d"
 
+["module:ikarita-reader-python::parse::address::head"]
+text = "Finds the fixed start of a text that the code builds from names, templates and defaults."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T10:58:19+09:00
+commit = "3d2115ea461fc142e5d8245de438ca0ab75cd7c7"
+code = "sha256:04ade03e78426ae5"
+
 ["module:ikarita-reader-python::parse::calls"]
 text = "Takes from each call what it makes or names: a web app, a served folder, a dynamic import, a service of AWS, a model of Hugging Face."
 by = "claude-code/claude-opus-5-6"
@@ -266,12 +273,26 @@ at = 2026-12-24T10:35:42+09:00
 commit = "904fc59cf0f76e825b7653ed89144b92d8ac39e7"
 code = "sha256:fcf5106fa679a05f"
 
+["module:ikarita-reader-python::parse::reads::calls"]
+text = "Knows which calls read a file or a folder, and which argument is the path."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T10:58:20+09:00
+commit = "3d2115ea461fc142e5d8245de438ca0ab75cd7c7"
+code = "sha256:fea575eb13e1b5db"
+
 ["module:ikarita-reader-python::parse::refs"]
 text = "Finds the names of models, modules and classes that Django, SQLAlchemy and Celery take as strings."
 by = "claude-code/claude-opus-5-6"
 at = 2026-12-24T07:57:41+09:00
 commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
 code = "sha256:1e3127caec732008"
+
+["module:ikarita-reader-python::parse::returns"]
+text = "Finds the parameter at the end of each value of a small function, so that the end of a path stays known."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T10:54:43+09:00
+commit = "e8ccc4c051c5172b65fbafd9914d851f974df2d8"
+code = "sha256:e17632f573f67160"
 
 ["module:ikarita-reader-python::parse::script"]
 text = "Reads the packages in the inline metadata of a script."

@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Finds the addresses of other services in the code of a file, and which of them a request reaches.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit bb55c5b.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit bb55c5b. The code changed after this text.
 
 ## Entry points and pages
 
@@ -24,9 +24,9 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/address.rs:3`](../../../../../crates/reader-python/src/parse/address.rs#L3)
-- [module `ikarita-reader-python::parse::collect`](collect.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/address.rs:7`](../../../../../crates/reader-python/src/parse/address.rs#L7)
-- [module `ikarita-reader-python::parse::names`](names.md) · approximate · `use` line · [`crates/reader-python/src/parse/address.rs:8`](../../../../../crates/reader-python/src/parse/address.rs#L8)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/address.rs:6`](../../../../../crates/reader-python/src/parse/address.rs#L6)
+- [module `ikarita-reader-python::parse::collect`](collect.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-python/src/parse/address.rs:3`](../../../../../crates/reader-python/src/parse/address.rs#L3)
+- [module `ikarita-reader-python::parse::names`](names.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-python/src/parse/address.rs:4`](../../../../../crates/reader-python/src/parse/address.rs#L4)
 
 ## Used by
 
@@ -53,3 +53,25 @@ flowchart TB
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```
+
+## Inside
+
+This part has 1 part inside, 2 related parts outside and 2 relations.
+
+```mermaid
+flowchart TB
+  crate__ikarita_reader_python__parse__collect["module collect"]:::outside
+  crate__ikarita_reader_python__parse__names["module names"]:::outside
+  subgraph crate__ikarita_reader_python__parse__address ["module address"]
+    crate__ikarita_reader_python__parse__address__head["module head"]
+  end
+  crate__ikarita_reader_python__parse__address__head -.-> crate__ikarita_reader_python__parse__collect
+  crate__ikarita_reader_python__parse__address__head -.-> crate__ikarita_reader_python__parse__names
+  classDef outside stroke-dasharray:4 3
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita-reader-python::parse::address::head`](address/head.md) · Finds the fixed start of a text that the code builds from names, templates and defaults. · uses 2, used by 0

@@ -28,8 +28,9 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-python::parse::address`](address.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/address.rs:7`](../../../../../crates/reader-python/src/parse/address.rs#L7)
-- [module `ikarita-reader-python::parse::reads`](reads.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/reads.rs:5`](../../../../../crates/reader-python/src/parse/reads.rs#L5)
+- [module `ikarita-reader-python::parse::address`](address.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-python/src/parse/address.rs:3`](../../../../../crates/reader-python/src/parse/address.rs#L3)
+- [module `ikarita-reader-python::parse::reads`](reads.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-python/src/parse/reads.rs:5`](../../../../../crates/reader-python/src/parse/reads.rs#L5)
+- [module `ikarita-reader-python::parse::returns`](returns.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/returns.rs:3`](../../../../../crates/reader-python/src/parse/returns.rs#L3)
 - [module `ikarita-reader-python::parse::walk`](walk.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/walk.rs:6`](../../../../../crates/reader-python/src/parse/walk.rs#L6)
 
 Indirect: 6 more parts, through the parts above.
@@ -41,9 +42,11 @@ flowchart TB
   crate__ikarita_reader_python__parse__address["module address"]
   crate__ikarita_reader_python__parse__collect["module collect"]:::this
   crate__ikarita_reader_python__parse__reads["module reads"]
+  crate__ikarita_reader_python__parse__returns["module returns"]
   crate__ikarita_reader_python__parse__walk["module walk"]
   crate__ikarita_reader_python__parse__address -.-> crate__ikarita_reader_python__parse__collect
   crate__ikarita_reader_python__parse__reads -.-> crate__ikarita_reader_python__parse__collect
+  crate__ikarita_reader_python__parse__returns -.-> crate__ikarita_reader_python__parse__collect
   crate__ikarita_reader_python__parse__walk -.-> crate__ikarita_reader_python__parse__collect
   classDef this stroke-width:3px
 ```

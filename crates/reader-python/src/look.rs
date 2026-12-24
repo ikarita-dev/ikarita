@@ -145,6 +145,16 @@ impl<'r> Look<'r> {
                 }
                 self.field(path, name, line, left).unwrap_or_else(hole)
             }
+            // A function of the app puts something before a text.
+            Expr::Call(call) => {
+                let end = || {
+                    let (_, function) = self.function(path, &call.name)?;
+                    let given = call.args.get(function.end?)?;
+                    let text = self.text_in(path, given, line, left);
+                    Some(format!("{HOLE}{text}").replace("……", "…"))
+                };
+                end().unwrap_or_else(hole)
+            }
             _ => hole(),
         }
     }

@@ -25,6 +25,7 @@ None.
 ## Uses
 
 - [module `ikarita-reader-python::parse::expr`](expr.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/web.rs:4`](../../../../../crates/reader-python/src/parse/web.rs#L4)
+- [module `ikarita-reader-python::parse::returns`](returns.md) · approximate · path in the code · [`crates/reader-python/src/parse/web.rs:156`](../../../../../crates/reader-python/src/parse/web.rs#L156)
 - [module `ikarita-reader-python::parse::walk`](walk.md) · approximate · `use` line · [`crates/reader-python/src/parse/web.rs:5`](../../../../../crates/reader-python/src/parse/web.rs#L5)
 
 Indirect: 16 more parts, through the parts above.
@@ -44,6 +45,7 @@ Indirect: 2 more parts, through the parts above.
 flowchart TB
   crate__ikarita_reader_python__parse__classes["module classes"]
   crate__ikarita_reader_python__parse__expr["module expr"]
+  crate__ikarita_reader_python__parse__returns["module returns"]
   crate__ikarita_reader_python__parse__sets["module sets"]
   crate__ikarita_reader_python__parse__top["module top"]
   crate__ikarita_reader_python__parse__walk["module walk"]
@@ -53,6 +55,7 @@ flowchart TB
   crate__ikarita_reader_python__parse__top -.-> crate__ikarita_reader_python__parse__web
   crate__ikarita_reader_python__parse__walk -.-> crate__ikarita_reader_python__parse__web
   crate__ikarita_reader_python__parse__web -.-> crate__ikarita_reader_python__parse__expr
+  crate__ikarita_reader_python__parse__web -.-> crate__ikarita_reader_python__parse__returns
   crate__ikarita_reader_python__parse__web -.-> crate__ikarita_reader_python__parse__walk
   classDef this stroke-width:3px
 ```

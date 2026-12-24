@@ -60,6 +60,8 @@ pub(crate) struct Function {
     pub line: u32,
     /// The decorators of `METHODS`.
     pub decorators: Vec<Call>,
+    /// The parameter that each value of a small function ends with.
+    pub end: Option<usize>,
 }
 
 /// The decorators that say which methods a view answers, or that make a
@@ -151,6 +153,7 @@ pub(super) fn functions(body: Node<'_>, eval: &mut Eval<'_>) -> Vec<Function> {
                 name: text(name, eval.source).to_owned(),
                 line: line_of(name),
                 decorators,
+                end: super::returns::end_of(function, eval.source),
             })
         })
         .collect()
