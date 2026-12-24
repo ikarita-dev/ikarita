@@ -16,6 +16,8 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - SQL tables
 - UTCP entry points
 - a static folder that a configuration of the framework moves
+- actions whose name no address reaches: DashedRoute of CakePHP changes it
+  - [`src/Controller/Admins/TradersController.php:18`](../../src/Controller/Admins/TradersController.php#L18)
 - calls over the network with no fixed address or path in the code
 - calls through a trait
 - classes and functions that a service container, a facade, a hook or a name in a string gives

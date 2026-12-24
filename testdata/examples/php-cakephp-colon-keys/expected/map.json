@@ -549,6 +549,13 @@
       "place": null
     },
     {
+      "text": "actions whose name no address reaches: DashedRoute of CakePHP changes it",
+      "place": {
+        "path": "src/Controller/Admins/TradersController.php",
+        "line": 18
+      }
+    },
+    {
       "text": "calls over the network with no fixed address or path in the code",
       "place": null
     },

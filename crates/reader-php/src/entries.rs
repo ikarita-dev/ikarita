@@ -21,6 +21,8 @@ pub(crate) const REFUSED: &str = "files too large or too deeply nested to read";
 pub(crate) const OVER_FILES: &str = "code files over the limit of the map";
 pub(crate) const NOT_ON_MAP: &str = "routes whose controller is not on the map";
 pub(crate) const NO_ROUTE: &str = "controllers that no route of the map reaches";
+pub(crate) const NAME_NOT_REACHED: &str =
+    "actions whose name no address reaches: DashedRoute of CakePHP changes it";
 pub(crate) const PATH_NOT_FIXED: &str = "routes whose path is not a fixed text";
 pub(crate) const PACKAGE_ROUTES: &str = "routes that a package adds";
 pub(crate) const NOT_LOADED: &str = "route files that no code loads by a fixed path";
@@ -53,6 +55,7 @@ pub fn not_looked_for_texts() -> Vec<String> {
         OVER_FILES,
         NOT_ON_MAP,
         NO_ROUTE,
+        NAME_NOT_REACHED,
         PATH_NOT_FIXED,
         PACKAGE_ROUTES,
         NOT_LOADED,

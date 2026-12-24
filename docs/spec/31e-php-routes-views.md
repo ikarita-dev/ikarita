@@ -4,7 +4,7 @@ title: "ikarita spec 31e — the PHP reader, release B: routes, views and comman
 description: "How release B of the PHP reader reads the routes of Laravel (routes/*.php), Symfony (the attribute Route, routes.yaml, routes.php) and CakePHP (config/routes.php with its fallbacks) into REST entry points on the controller files, lists the Blade, Twig and CakePHP templates and the Inertia pages that a controller renders as its pages, and lists the commands of the three frameworks as CLI entry points; with the forms that give nothing and their entries. The fifth of seven files on the PHP reader; the owner accepted the plan on 2026-12-23."
 tags: [ikarita, spec, php, issue-9]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T16:51:50+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T17:15:49+09:00" }
 ---
 
 This file is the fifth of seven files on the PHP reader (release B,
@@ -171,12 +171,18 @@ shorter route reaches it.
 **A scope with no `/`** (D733): `scope('admins', …)` at the root gives no
 route, because CakePHP never reaches it.
 
+**A name that no address reaches** (D736): `DashedRoute` reads `add-agency`
+and `add_agency` as the action `addAgency`, also in the options of a
+`connect`. So a method `add_agency` has no route with that class. With
+`InflectedRoute` and `Route` it has one (`/orders/add_agency/*`).
+
 **What the map says** when it finds no way in:
 
 | Case | Entry |
 | --- | --- |
 | A controller that no route reaches, in an app with routes (D734) | `controllers that no route of the map reaches` |
 | A target that the code makes when it runs, or that the map does not have | `routes whose controller is not on the map` |
+| An action whose name `DashedRoute` changes (D736) | `actions whose name no address reaches: DashedRoute of CakePHP changes it` |
 | `require $file` | `requires whose path is not a fixed text` |
 
 An action that comes from a base class or from a trait still gives no route

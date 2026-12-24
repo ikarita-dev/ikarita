@@ -48,6 +48,15 @@ impl Class {
         })
     }
 
+    /// True when the address of an action comes back as its name:
+    /// `DashedRoute` reads `add-plant` and `add_plant` as `addPlant`, so no
+    /// address reaches a method `add_plant`. Before CakePHP 4 the capital
+    /// letters do not count.
+    pub(super) fn reaches(self, action: &str, old: bool) -> bool {
+        let name = self.method_name(action);
+        name == action || old && name.eq_ignore_ascii_case(action)
+    }
+
     pub(super) fn controller(self, name: &str) -> String {
         match self {
             Class::Dashed => delimited(name, '-'),

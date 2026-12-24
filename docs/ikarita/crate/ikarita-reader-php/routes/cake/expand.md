@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Turns the connected routes of a CakePHP app into the routes of the map: one for each controller and each action that a key such as :controller can name. It leaves out a route that another one always answers first, and names each controller that no route reaches.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4e6b92e.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4e6b92e. The code changed after this text.
 
 ## Entry points and pages
 

@@ -1,5 +1,5 @@
 use super::{app_of, lines};
-use crate::entries::{DYNAMIC, NO_ROUTE, NOT_HELD, NOT_ON_MAP};
+use crate::entries::{DYNAMIC, NAME_NOT_REACHED, NO_ROUTE, NOT_HELD, NOT_ON_MAP};
 use crate::routes::Drawn;
 
 /// The class of a controller with these actions.
@@ -246,4 +246,68 @@ fn the_routes_of_an_included_file_count() {
     );
     assert_eq!(said(&drawn, DYNAMIC), ["config/routes.php"]);
     assert_eq!(said(&drawn, NOT_HELD), ["config/routes.php"]);
+}
+
+/// The lines of the entries with this text.
+fn said_at(drawn: &Drawn, text: &str) -> Vec<Option<u32>> {
+    let entries = drawn.entries.iter().filter(|entry| entry.text == text);
+    let mut lines: Vec<_> = entries
+        .filter_map(|entry| Some(entry.place.as_ref()?.line))
+        .collect();
+    lines.sort_unstable();
+    lines
+}
+
+#[test]
+fn a_dashed_route_reaches_no_action_with_an_underscore_in_its_name() {
+    let beds: &[(&str, &[&str])] = &[("Beds", &["index", "add_plant", "waterAll", "OpenGate"])];
+    let with = |class: &str| format!("$builder->setRouteClass('{class}'); $builder->fallbacks();");
+    let to = "App\\Controller\\BedsController";
+    let water = format!("ANY /beds/water-all/* {to}::waterAll");
+    let index = format!("ANY /beds {to}::index");
+    for (version, last) in [("^3.8", 1), ("^4.1", 2), ("^5.1", 2)] {
+        let drawn = routed(version, beds, &with("DashedRoute"));
+        let mut want = vec![index.clone(), water.clone()];
+        // A name differs only by its capital letters: CakePHP 3 calls it.
+        if version == "^3.8" {
+            want.push(format!("ANY /beds/open-gate/* {to}::OpenGate"));
+        }
+        assert_eq!(lines(&drawn), want, "{version}");
+        let lines = [Some(5), Some(7)];
+        assert_eq!(
+            said_at(&drawn, NAME_NOT_REACHED),
+            lines[..last],
+            "{version}"
+        );
+        // The other classes give the action as the address writes it.
+        for class in ["InflectedRoute", "Route"] {
+            let drawn = routed(version, beds, &with(class));
+            assert!(
+                lines_have(&drawn, "/add_plant/* ") && lines_have(&drawn, "/OpenGate/* "),
+                "{version} {class}"
+            );
+            assert!(said(&drawn, NAME_NOT_REACHED).is_empty());
+        }
+    }
+}
+
+fn lines_have(drawn: &Drawn, part: &str) -> bool {
+    lines(drawn).iter().any(|line| line.contains(part))
+}
+
+#[test]
+fn a_named_action_with_an_underscore_needs_a_class_that_keeps_it() {
+    let beds: &[(&str, &[&str])] = &[("Beds", &["add_plant"])];
+    let named = "$builder->connect('/new', ['controller' => 'Beds', 'action' => 'add_plant']";
+    // `DashedRoute` changes the action of the options too.
+    let dashed = format!("{named}, ['routeClass' => 'DashedRoute']);");
+    let drawn = routed("^4.1", beds, &dashed);
+    assert!(lines(&drawn).is_empty());
+    assert_eq!(said_at(&drawn, NAME_NOT_REACHED), [Some(4)]);
+    // Another route reaches the action: no entry.
+    let both = format!("{dashed}\n{named}, ['routeClass' => 'InflectedRoute']);");
+    let drawn = routed("^4.1", beds, &both);
+    let want = "ANY /new App\\Controller\\BedsController::add_plant";
+    assert_eq!(lines(&drawn), [want]);
+    assert!(said(&drawn, NAME_NOT_REACHED).is_empty());
 }

@@ -1,7 +1,7 @@
 use std::collections::BTreeSet;
 
 use crate::child::PhpFiles;
-use crate::parse::Decl;
+use crate::parse::{Decl, Method};
 use crate::paths::file_name;
 
 /// The public methods of a controller of CakePHP that are no action.
@@ -17,6 +17,13 @@ const NO_ACTION: [&str; 9] = [
     "startupProcess",
 ];
 
+/// One action, with the line of its method.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(super) struct Action {
+    pub name: String,
+    pub line: u32,
+}
+
 /// One controller of the kept files.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(super) struct Controller {
@@ -24,7 +31,7 @@ pub(super) struct Controller {
     pub folder: String,
     /// Its name without `Controller`.
     pub name: String,
-    pub actions: Vec<String>,
+    pub actions: Vec<Action>,
     /// Its file and its line.
     pub path: String,
     pub line: u32,
@@ -43,11 +50,14 @@ impl Controller {
 
 /// The actions that a controller declares itself.
 pub(crate) fn actions(decl: &Decl) -> impl Iterator<Item = &str> {
-    decl.methods
-        .iter()
-        .filter(|method| method.public)
-        .map(|method| method.name.as_str())
-        .filter(|name| !name.starts_with('_') && !NO_ACTION.contains(name))
+    action_methods(decl).map(|method| method.name.as_str())
+}
+
+fn action_methods(decl: &Decl) -> impl Iterator<Item = &Method> {
+    decl.methods.iter().filter(|method| {
+        let name = method.name.as_str();
+        method.public && !name.starts_with('_') && !NO_ACTION.contains(&name)
+    })
 }
 
 /// The namespace and the name of a class that is a controller with routes: a
@@ -73,7 +83,12 @@ pub(super) fn find(mine: &[&str], files: &PhpFiles) -> Vec<Controller> {
     let mut found: Vec<Controller> = decls()
         .filter_map(|(path, decl)| {
             let (folder, name) = controller(decl)?;
-            let actions: Vec<String> = actions(decl).map(str::to_owned).collect();
+            let actions: Vec<Action> = action_methods(decl)
+                .map(|method| Action {
+                    name: method.name.clone(),
+                    line: method.line,
+                })
+                .collect();
             let is_own = file_name(path).strip_suffix("Controller.php") == Some(name);
             let is_base = actions.is_empty() && bases.contains(decl.name.as_str());
             Some(Controller {
