@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Finds the paths that PHP code reads, as far as the text of the code fixes them.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 86ad929.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 86ad929. The code changed after this text.
 
 ## Entry points and pages
 

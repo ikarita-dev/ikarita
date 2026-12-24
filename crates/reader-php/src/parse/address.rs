@@ -1,4 +1,5 @@
 use std::collections::HashSet;
+use std::ops::Range;
 
 use ikarita_model::{Address, address_of, local_port};
 use serde::{Deserialize, Serialize};
@@ -52,9 +53,14 @@ const REQUEST: [&str; 17] = [
 ];
 const REQUEST_CLASSES: [&str; 2] = ["Request", "SoapClient"];
 
-/// True when the text of a file can hold an address.
-pub(super) fn has_address(source: &str) -> bool {
-    source.contains("://")
+/// True when the code of a file can hold an address. Many files have one only
+/// in the comment of their licence: those are not walked again. The comments
+/// are in the order of the file.
+pub(super) fn has_address(source: &str, comments: &[Range<usize>]) -> bool {
+    source.match_indices("://").any(|(at, _)| {
+        let next = comments.partition_point(|comment| comment.end <= at);
+        comments.get(next).is_none_or(|comment| at < comment.start)
+    })
 }
 
 /// The name of a function, a method or a class of a call, with no

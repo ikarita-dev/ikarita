@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Finds the web addresses in PHP code, which of them a request reaches, and the local addresses with a port.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 86ad929.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 86ad929. The code changed after this text.
 
 ## Entry points and pages
 
@@ -24,8 +24,8 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parse/address.rs:3`](../../../../../crates/reader-php/src/parse/address.rs#L3)
-- [module `ikarita-reader-php::parse::collect`](collect.md) · approximate · `use` line · [`crates/reader-php/src/parse/address.rs:7`](../../../../../crates/reader-php/src/parse/address.rs#L7)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parse/address.rs:4`](../../../../../crates/reader-php/src/parse/address.rs#L4)
+- [module `ikarita-reader-php::parse::collect`](collect.md) · approximate · `use` line · [`crates/reader-php/src/parse/address.rs:8`](../../../../../crates/reader-php/src/parse/address.rs#L8)
 
 ## Used by
 

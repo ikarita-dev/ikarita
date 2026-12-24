@@ -83,20 +83,28 @@ const CONSTANTS: [(&str, &str); 5] = [
 ];
 const PROJECT: &str = "kernel.project_dir";
 
-/// True when the text of a file can hold one of the calls.
+/// True when the text of a file can hold one of the calls: one look at the
+/// name before each `(`.
 pub(super) fn has_read(source: &str) -> bool {
-    FUNCTIONS[1..]
-        .iter()
-        .chain(&CLASSES)
-        .chain(&["file_get_contents", "File::", "Yaml::", "->in("])
-        .any(|name| {
-            source.match_indices(name).any(|(at, _)| {
-                // `file(` and `glob(`, not `profile(` and `file_exists(`.
-                name.ends_with(['(', ':'])
-                    || (source[at + name.len()..].starts_with('(')
-                        && !source[..at].ends_with(|c: char| c.is_alphanumeric() || c == '_'))
-            })
-        })
+    source.match_indices('(').any(|(at, _)| {
+        let before = &source[..at];
+        let start = before
+            .char_indices()
+            .rev()
+            .take_while(|(_, c)| c.is_ascii_alphanumeric() || *c == '_')
+            .last()
+            .map_or(at, |(start, _)| start);
+        let (on, name) = before.split_at(start);
+        match name {
+            "" => false,
+            "in" => on.ends_with("->"),
+            _ if FUNCTIONS.contains(&name) => !on.ends_with("->") && !on.ends_with("::"),
+            _ if CLASSES.contains(&name) => true,
+            _ => STATIC.iter().any(|(class, methods)| {
+                methods.contains(&name) && on.ends_with(&format!("{class}::"))
+            }),
+        }
+    })
 }
 
 /// A path as far as the code fixes it.

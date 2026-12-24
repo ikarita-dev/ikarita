@@ -92,3 +92,15 @@ fn a_local_address_has_its_port_and_its_variable() {
     assert_eq!(found, [(4100, Some("AGENT_URL"), 2), (9200, None, 3)]);
     assert!(file.addresses.is_empty());
 }
+
+#[test]
+fn an_address_in_a_comment_only_gives_no_second_walk() {
+    let has = |source: &str| {
+        let start = source.find("/*").expect("a comment");
+        let end = source.find("*/").expect("its end") + 2;
+        super::has_address(source, std::slice::from_ref(&(start..end)))
+    };
+    assert!(!has("<?php /* https://a.dev */ $a = 1;"));
+    assert!(has("<?php /* https://a.dev */ $a = 'https://b.dev';"));
+    assert!(has("<?php $a = 'https://b.dev'; /* x */"));
+}

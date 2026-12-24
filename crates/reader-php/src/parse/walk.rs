@@ -301,7 +301,9 @@ impl<'t> Walk<'_, 't> {
     }
 
     fn finish(mut self, tree: &Tree) -> PhpFile {
-        let (address, read) = (has_address(self.source), has_read(self.source));
+        let comments: Vec<_> = self.comments.iter().map(|c| c.range.clone()).collect();
+        let address = has_address(self.source, &comments);
+        let read = has_read(self.source);
         if address || read {
             let found = collect(tree, self.source);
             if address {
