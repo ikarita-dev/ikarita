@@ -83,6 +83,9 @@ pub struct Facts {
     /// The files of tests, examples, benchmarks and build scripts that
     /// the reader knows (02b).
     pub not_owned: Vec<String>,
+    /// The reason of each file that the reader leaves out (33a, D750),
+    /// also of the other files in a folder that it leaves out by its name.
+    pub left: Vec<(String, LeftOutReason)>,
     pub not_looked_for: Vec<NotLookedFor>,
     /// The folders that a Worker serves (19d): the core joins each one to
     /// the parts of their paths.
@@ -289,6 +292,7 @@ impl Facts {
         self.parts.sort_by(|a, b| a.name.cmp(&b.name));
         sort_unique(&mut self.uses);
         sort_unique(&mut self.not_owned);
+        sort_unique(&mut self.left);
         sort_unique(&mut self.not_looked_for);
         sort_unique(&mut self.served);
         sort_unique(&mut self.packages);

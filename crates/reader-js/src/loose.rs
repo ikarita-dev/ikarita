@@ -72,18 +72,43 @@ pub(crate) fn not_owned(repo: &Repo<'_>, run: &Run) -> Vec<String> {
         })
         .map(|(path, _)| path.clone())
         .collect();
-    for path in repo.files.iter().filter(|path| !is_source(path)) {
-        if let Owner::App(at) = run.apps.owner(repo, path) {
-            let app = &run.apps.list[at];
-            let place = leave::Place {
-                base: &app.folder,
-                website: app.source == Source::Website,
-                configuration: false,
-            };
-            if leave::by_folder(path, place).is_some() {
-                list.push(path.clone());
-            }
-        }
-    }
+    list.extend(other_files(repo, run).map(|(path, _)| path));
     list
+}
+
+/// Each file that is no code, in a folder that its App leaves out by its
+/// name, with the reason.
+fn other_files<'a>(
+    repo: &'a Repo<'_>,
+    run: &'a Run,
+) -> impl Iterator<Item = (String, LeftOutReason)> + 'a {
+    let files = repo.files.iter().filter(|path| !is_source(path));
+    files.filter_map(|path| {
+        let Owner::App(at) = run.apps.owner(repo, path) else {
+            return None;
+        };
+        let app = &run.apps.list[at];
+        let place = leave::Place {
+            base: &app.folder,
+            website: app.source == Source::Website,
+            configuration: false,
+        };
+        Some((path.clone(), leave::by_folder(path, place)?))
+    })
+}
+
+/// Why the map leaves out each file (33a, D750), also a code file of no
+/// App.
+pub(crate) fn left(repo: &Repo<'_>, run: &Run) -> Vec<(String, LeftOutReason)> {
+    let loose = run
+        .plan
+        .iter()
+        .filter(|(_, code)| code.app.is_none())
+        .filter_map(|(path, code)| Some((path.clone(), code.reason?)));
+    let of_apps = run.status.left.iter();
+    of_apps
+        .map(|(path, reason)| (path.clone(), *reason))
+        .chain(loose)
+        .chain(other_files(repo, run))
+        .collect()
 }

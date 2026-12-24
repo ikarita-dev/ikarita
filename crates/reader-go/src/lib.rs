@@ -34,7 +34,7 @@ pub use kinds::GO_MODULE;
 mod support;
 
 use ikarita_model::{
-    CommandRunner, Facts, ParseServer, PartKind, Reader, ReaderError, ReaderId, Tree,
+    CommandRunner, Facts, LeftOutReason, ParseServer, PartKind, Reader, ReaderError, ReaderId, Tree,
 };
 
 use crate::child::GoPackages;
@@ -123,6 +123,10 @@ impl Reader for GoReader {
         let mut facts = Facts {
             parts,
             uses,
+            left: not_owned
+                .iter()
+                .map(|path| (path.clone(), LeftOutReason::Tests))
+                .collect(),
             not_owned,
             not_looked_for,
             served: Vec::new(),

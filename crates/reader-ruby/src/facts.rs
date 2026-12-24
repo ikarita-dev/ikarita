@@ -6,7 +6,8 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use ikarita_jsonc::inflect::Inflections;
 use ikarita_model::{
-    Fact, FactKind, FactName, Facts, NotLookedFor, Place, ReaderError, UsesFact, UsesTarget,
+    Fact, FactKind, FactName, Facts, LeftOutReason, NotLookedFor, Place, ReaderError, UsesFact,
+    UsesTarget,
 };
 
 use crate::associations;
@@ -273,14 +274,24 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<F
         .filter(|(path, code)| code.plan != Plan::Kept && !own_files.contains(path))
         .map(|(path, _)| path.clone())
         .collect();
+    // Why the map leaves out each file (33a, D750).
+    let mut left: Vec<(String, LeftOutReason)> = run
+        .plan
+        .iter()
+        .filter_map(|(path, code)| match code.plan {
+            Plan::Left(reason) => Some((path.clone(), reason)),
+            Plan::Kept | Plan::Outside => None,
+        })
+        .collect();
     for path in repo
         .iter()
         .filter(|path| !is_rb(path) && !run.plan.contains_key(*path))
     {
         if let Some(at) = run.apps.owner(path)
-            && by_folder(&folders_below(&run.apps.list[at].folder, path)).is_some()
+            && let Some(reason) = by_folder(&folders_below(&run.apps.list[at].folder, path))
         {
             not_owned.push(path.clone());
+            left.push((path.clone(), reason));
         }
     }
     let app_names = run
@@ -300,6 +311,7 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<F
         parts,
         uses: all,
         not_owned,
+        left,
         not_looked_for: list,
         packages: services.packages,
         variables: services.variables,
