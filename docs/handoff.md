@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-24"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T00:52:41+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T03:56:29+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -17,7 +17,8 @@ and the newest entries of the [log](/log.md).
 - **Published:** `0.1.0-alpha.27` (2026-12-25, run 51612677493), tag
   `v0.1.0-alpha.27` on `2f03ecf3`. Fifteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
-- **Prepared, not published:** nothing.
+- **Prepared, not published:** `0.1.0-alpha.28` on `release/0.1.0-alpha.28`
+  (section 2).
 - **Ruby, PHP and Python are complete as planned.** Ruby (issue #8, closed):
   `0.1.0-alpha.13` to `0.1.0-alpha.15`. PHP (issue #9, closed):
   `0.1.0-alpha.20` to `0.1.0-alpha.22`. Python (issue #10, closed):
@@ -25,7 +26,8 @@ and the newest entries of the [log](/log.md).
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** only the branches of the audit (below).
+- **Branches with work on them:** `release/0.1.0-alpha.28`, `fix/speed-tests`
+  (I3 of the [initiatives](/initiatives.md)) and the branches of the audit (below).
   The branches of `0.1.0-alpha.19` to `0.1.0-alpha.27`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the
   new map (`docs/request-map-spec` and `feat/request-map`) are
@@ -45,6 +47,12 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.28`** (prepared, not published): the text of a file in the map
+  ([34a](/spec/34a-read-files.md), D810 to D815), and release C of the new map:
+  the addresses to check after a change of a file, for CakePHP and Laravel
+  ([33a](/spec/33a-request-map.md), D785 to D794). The view Change hides no
+  change. Map data format 9, snapshot 13. No new crate. The owner has not
+  confirmed D785 to D794 and D810 to D815.
 - **`0.1.0-alpha.27`** (run 51612677493): the releases A and B of the new map
   ([33a](/spec/33a-request-map.md), [33b](/spec/33b-request-map-work.md)). The
   list "Parts" is the file list of the repository as GitHub shows it (D740 to
@@ -101,7 +109,7 @@ and the newest entries of the [log](/log.md).
   ([29a](/spec/29a-description-file.md) to
   [29c](/spec/29c-description-file-page.md)).
 
-The map data is format 9 and the snapshot is version 12 (D770). A share of
+The map data is format 9 (D770) and the snapshot is version 13 (D786). A share of
 an older version opens with the view of its version (D84). The records are
 in [ticket 21](/build/tickets/21-release.md). The owner gave the lead the
 open decisions and the publication of each finished release until release C
@@ -118,13 +126,11 @@ app and what a person does not need to understand it.
 
 The plan of the owner of 2026-12-23 (PHP, then Python) is built. Next:
 
-1. **Release C of the new map** ([33b](/spec/33b-request-map-work.md), "The
-   releases"): the pages to check after a change, for CakePHP and Laravel. The
-   style and the script have 665 of 192 000 bytes free; the page leaves out the
-   comments of its source to get room (I2 of the
-   [initiatives](/initiatives.md)).
-2. **Release D** (Rails, Django, Symfony, FastAPI and Flask), then **release E**
-   (Next.js, Astro, SvelteKit, Nuxt, Go and Rust).
+1. **The path of a request for Rust, then Go** (I6 of the
+   [initiatives](/initiatives.md)), for `0.1.0-alpha.29`.
+2. **The other frameworks** ([33b](/spec/33b-request-map-work.md), "The
+   releases"): Rails, Django, Symfony, FastAPI and Flask, then Next.js, Astro,
+   SvelteKit and Nuxt.
 3. **A command `ikarita uninstall`** (section 4). It needs a spec first.
 
 ## 4. Other open items
@@ -143,8 +149,8 @@ The plan of the owner of 2026-12-23 (PHP, then Python) is built. Next:
   repositories), #20 (polish the grid of dots; it waits for the end of the
   holidays).
 - **Sizes:** the data and the HTML of the page `example-fleet` are 283 928 of
-  285 000 bytes. The page script and style in mode `local` are 191 335 of
-  192 000 bytes. The page of one very large app is 11.8 MB.
+  285 000 bytes. The page script and style in mode `local` are 169 503 of
+  192 000 bytes, with no comments (D785). The page of one very large app is 11.8 MB.
 - **An idea, not built:** a speed test that compares 500 and 1 000 files on one
   machine, so that it finds a slower tool and not a slower machine.
 - **A share of the button `Share`** has no list: when its message is closed, a

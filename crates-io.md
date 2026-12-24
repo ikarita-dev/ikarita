@@ -57,8 +57,8 @@ The committed map changes one time:
   and the CI job file together.
 - **With CakePHP or Laravel,** the pages of the templates and of the code that
   the routes reach get the section "Addresses to check", and the first page says
-  what it is. With CakePHP, a line goes from the controllers to the layout that
-  the framework uses with no name in the code.
+  what it is. With CakePHP, new lines can come: from the code to a setting that
+  it reads, and to the layout that the framework uses with no name in the code.
 - **With other code,** nothing else changes but the version.
 - Your descriptions stay as they are, and none becomes old by the update
   itself. Two kinds of text can say "The code changed after this text" with no
