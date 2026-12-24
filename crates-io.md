@@ -184,9 +184,10 @@ cargo binstall ikarita@0.1.0-alpha.27
 Each version is a pre-release for now, so both cargo commands name it.
 
 ikarita needs git 2.31 or later. To read Rust code it also needs `cargo`,
-and to read Go code it needs `go`. TypeScript, JavaScript, Ruby, PHP
-and Python need nothing more, not even Node.js, Ruby, PHP, Composer or
-Python.
+and to read Go code it uses `go` when the computer has it: with no `go`,
+or an old one, it reads the files alone and says so. TypeScript,
+JavaScript, Ruby, PHP and Python need nothing more, not even Node.js,
+Ruby, PHP, Composer or Python.
 
 The reference of the commands for an agent is
 [llms.txt](https://ikarita.dev/llms.txt).

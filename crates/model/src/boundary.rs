@@ -138,6 +138,21 @@ pub struct Facts {
     pub steps: Vec<StepFact>,
     /// The ways of a request that the steps leave out (33b).
     pub not_followed: Vec<NotFollowed>,
+    /// The manifests that the reader read with no answer of the command of
+    /// the language (05a); never in the map data.
+    pub from_files: Vec<FromFiles>,
+}
+
+/// A manifest whose parts come from the files alone: the command is
+/// missing, or too old for the manifest (05a). The command `map` says it.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub struct FromFiles {
+    pub manifest: String,
+    pub command: crate::values::Program,
+    /// True when the command is not on the `PATH`.
+    pub missing: bool,
+    /// The version of the language that the manifest asks for.
+    pub version: Option<String>,
 }
 
 /// The word of a known folder of an App of `hosts` (27b, D431), for
