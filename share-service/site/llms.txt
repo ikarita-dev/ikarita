@@ -45,8 +45,9 @@ to wait for a yes. This page is the reference of the commands.
   content folders and the notebooks (never an output).
 - For a website and an API in one repository: a dashed line from a call by
   path to the file that answers.
-- Not covered yet: a static folder that Go or Rust code serves through a
-  library that the first page of the map does not name.
+- Not covered yet: a static folder of a Go library other than net/http, Gin,
+  Echo and Fiber, or of a Rust library other than tower-http, Actix, Rocket,
+  Warp, rust-embed and include_dir.
 
 ## The commands for an agent
 

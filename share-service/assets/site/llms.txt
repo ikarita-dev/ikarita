@@ -3,7 +3,7 @@
 > ikarita is a CLI tool. It reads the Rust, Go, TypeScript, JavaScript,
 > Ruby, PHP and Python code of one git repository and draws a map of its parts. The map
 > answers four questions: What is the architecture now? What does each part
-> do? What changed? What does each part impact? Version 0.1.0-alpha.25, for
+> do? What changed? What does each part impact? Version 0.1.0-alpha.26, for
 > macOS and Linux. Windows is not supported yet.
 
 To install ikarita and open the map for a person, follow
@@ -14,7 +14,7 @@ to wait for a yes. This page is the reference of the commands.
 
     curl -fsSL https://ikarita.dev/install.sh | sh
 
-- The script installs ikarita 0.1.0-alpha.25 in ~/.local/bin after it checks
+- The script installs ikarita 0.1.0-alpha.26 in ~/.local/bin after it checks
   the SHA-256 of the download. Then it runs `ikarita skill`, which installs
   the skill for coding agents. It needs no Rust.
 - IKARITA_VERSION=<version> installs another version.
@@ -22,18 +22,18 @@ to wait for a yes. This page is the reference of the commands.
   IKARITA_NO_SKILL=1 does not install the skill.
 - When the folder is not in PATH, the script prints the line to add. Until
   a new shell reads it, run ~/.local/bin/ikarita.
-- With Rust: `cargo install ikarita --locked --version 0.1.0-alpha.25` builds
+- With Rust: `cargo install ikarita --locked --version 0.1.0-alpha.26` builds
   ikarita in one to two minutes. It needs Rust 1.89 or later and a C
   compiler. With cargo-binstall, an extra tool of cargo, there is no build:
-  `cargo binstall ikarita@0.1.0-alpha.25`.
+  `cargo binstall ikarita@0.1.0-alpha.26`.
 
 ## What the map shows
 
 - The parts of the code and the lines between them, and the outside
   services, databases and jobs that the code proves.
-- For TypeScript, JavaScript, Ruby and PHP: each content folder that the code
+- For TypeScript, JavaScript, Ruby, PHP, Python, Go and Rust: each content folder that the code
   reads, with the pages that show it (`shown at`), and the static folder
-  of a website. One box for each folder.
+  of a website or a program. One box for each folder.
 - For PHP: the apps of Laravel, Symfony and CakePHP, Composer packages and
   plain PHP, with their classes, services and static folder, and the
   routes, views, commands and declared schedules of the frameworks. Not
@@ -45,8 +45,9 @@ to wait for a yes. This page is the reference of the commands.
   content folders and the notebooks (never an output).
 - For a website and an API in one repository: a dashed line from a call by
   path to the file that answers.
-- Not covered yet: content and static folders of Go and Rust, and the
-  source folder of a Wrangler file.
+- Not covered yet: a static folder of a Go library other than net/http, Gin,
+  Echo and Fiber, or of a Rust library other than tower-http, Actix, Rocket,
+  Warp, rust-embed and include_dir.
 
 ## The commands for an agent
 
