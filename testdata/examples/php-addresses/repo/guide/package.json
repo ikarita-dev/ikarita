@@ -1,0 +1,5 @@
+{
+  "name": "guide",
+  "private": true,
+  "scripts": { "start": "node server.js --port 4100" }
+}

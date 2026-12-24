@@ -32,14 +32,16 @@ No description yet.
 
 ## Used by
 
-None.
+- [folder `resources`](../../../resources.md) · approximate · 1 relation of a part inside · [`resources/js/cakes.js:7`](../../../../../../../resources/js/cakes.js#L7)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  php_app___Aroot__resources["folder resources"]:::outside
   php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pa_Pdmin["folder Admin"]:::this
   php_app___Aroot__app___Pm_Podels["Eloquent models Models"]:::outside
+  php_app___Aroot__resources -.-> php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pa_Pdmin
   php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pa_Pdmin --> php_app___Aroot__app___Pm_Podels
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
@@ -47,15 +49,17 @@ flowchart TB
 
 ## Inside
 
-This part has 2 parts inside, 1 related part outside and 1 relation.
+This part has 2 parts inside, 2 related parts outside and 2 relations.
 
 ```mermaid
 flowchart TB
+  php_app___Aroot__resources["folder resources"]:::outside
   php_app___Aroot__app___Pm_Podels["Eloquent models Models"]:::outside
   subgraph php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pa_Pdmin ["folder Admin"]
     php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pa_Pdmin___Po_Prder_Pc_Pontroller_T2ephp["PHP file OrderController.php"]
     php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pa_Pdmin___Po_Pven_Pc_Pontroller_T2ephp["PHP file OvenController.php"]
   end
+  php_app___Aroot__resources -.-> php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pa_Pdmin___Po_Prder_Pc_Pontroller_T2ephp
   php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pa_Pdmin___Po_Prder_Pc_Pontroller_T2ephp --> php_app___Aroot__app___Pm_Podels
   classDef outside stroke-dasharray:4 3
 ```
@@ -64,5 +68,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [PHP file `app/Http/Controllers/Admin/OrderController.php`](+a+dmin/+o+rder+c+ontroller~2ephp.md) · No description yet. · uses 1, used by 0
+- [PHP file `app/Http/Controllers/Admin/OrderController.php`](+a+dmin/+o+rder+c+ontroller~2ephp.md) · No description yet. · uses 1, used by 1
 - [PHP file `app/Http/Controllers/Admin/OvenController.php`](+a+dmin/+o+ven+c+ontroller~2ephp.md) · No description yet. · uses 0, used by 0

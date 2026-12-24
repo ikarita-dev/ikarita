@@ -23,8 +23,8 @@ None.
 
 ## Uses
 
-- [module `ikarita-reader-ruby::entries`](../entries.md) · approximate · `use` line · [`crates/reader-ruby/src/routes/verbs.rs:6`](../../../../../crates/reader-ruby/src/routes/verbs.rs#L6)
-- [module `ikarita-reader-ruby::parse`](../parse.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/routes/verbs.rs:7`](../../../../../crates/reader-ruby/src/routes/verbs.rs#L7)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`crates/reader-ruby/src/routes/verbs.rs:7`](../../../../../crates/reader-ruby/src/routes/verbs.rs#L7)
+- [module `ikarita-reader-ruby::parse`](../parse.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/routes/verbs.rs:6`](../../../../../crates/reader-ruby/src/routes/verbs.rs#L6)
 - [module `ikarita-reader-ruby::routes::scope`](scope.md) · approximate · `use` line · [`crates/reader-ruby/src/routes/verbs.rs:4`](../../../../../crates/reader-ruby/src/routes/verbs.rs#L4)
 
 ## Used by
@@ -35,11 +35,11 @@ None.
 
 ```mermaid
 flowchart TB
-  crate__ikarita_reader_ruby__entries["module entries"]:::outside
+  crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_reader_ruby__parse["module parse"]:::outside
   crate__ikarita_reader_ruby__routes__scope["module scope"]
   crate__ikarita_reader_ruby__routes__verbs["module verbs"]:::this
-  crate__ikarita_reader_ruby__routes__verbs -.-> crate__ikarita_reader_ruby__entries
+  crate__ikarita_reader_ruby__routes__verbs -.-> crate__ikarita_model
   crate__ikarita_reader_ruby__routes__verbs -.-> crate__ikarita_reader_ruby__parse
   crate__ikarita_reader_ruby__routes__verbs -.-> crate__ikarita_reader_ruby__routes__scope
   classDef this stroke-width:3px

@@ -10,8 +10,77 @@
     ]
   },
   {
+    "open": "js-folder:assets",
+    "selected": [
+      {
+        "part": "js-file:assets/beds.js",
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:assets/beds.js",
+            "to": "php-folder:src",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:assets",
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:assets/beds.js",
+            "to": "php-folder:src",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [
+          {
+            "part": "js-file:assets/beds.js",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:assets/beds.js",
+            "to": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "open": "php-app:.",
     "selected": [
+      {
+        "part": "js-folder:assets",
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:assets",
+            "to": "php-folder:src",
+            "mark": "uses-direct"
+          }
+        ]
+      },
       {
         "part": "php-app:.",
         "boxes": [],
@@ -24,8 +93,19 @@
       },
       {
         "part": "php-folder:src",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-folder:assets",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:assets",
+            "to": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   },
@@ -118,6 +198,22 @@
     "open": "php-folder:src",
     "selected": [
       {
+        "part": "js-folder:assets",
+        "boxes": [
+          {
+            "part": "php-folder:src/Controller",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:assets",
+            "to": "php-folder:src/Controller",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
         "part": "php-file:src/Application.php",
         "boxes": [
           {
@@ -135,8 +231,19 @@
       },
       {
         "part": "php-folder:src",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-folder:assets",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:assets",
+            "to": "php-folder:src/Controller",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:src/Command",
@@ -156,8 +263,19 @@
       },
       {
         "part": "php-folder:src/Controller",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-folder:assets",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:assets",
+            "to": "php-folder:src/Controller",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:src/Mailer",
@@ -238,14 +356,50 @@
     "open": "php-folder:src/Controller",
     "selected": [
       {
+        "part": "js-folder:assets",
+        "boxes": [
+          {
+            "part": "php-file:src/Controller/GardenBedsController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:src/Controller/Api",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:assets",
+            "to": "php-file:src/Controller/GardenBedsController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:assets",
+            "to": "php-folder:src/Controller/Api",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
         "part": "php-file:src/Controller/AppController.php",
         "boxes": [],
         "lines": []
       },
       {
         "part": "php-file:src/Controller/GardenBedsController.php",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-folder:assets",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:assets",
+            "to": "php-file:src/Controller/GardenBedsController.php",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "php-file:src/Controller/PagesController.php",
@@ -254,8 +408,24 @@
       },
       {
         "part": "php-folder:src/Controller",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-folder:assets",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:assets",
+            "to": "php-file:src/Controller/GardenBedsController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:assets",
+            "to": "php-folder:src/Controller/Api",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:src/Controller/Admin",
@@ -264,8 +434,19 @@
       },
       {
         "part": "php-folder:src/Controller/Api",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-folder:assets",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:assets",
+            "to": "php-folder:src/Controller/Api",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   },
@@ -308,14 +489,52 @@
     "open": "php-folder:src/Controller/Api",
     "selected": [
       {
+        "part": "js-folder:assets",
+        "boxes": [
+          {
+            "part": "php-file:src/Controller/Api/HarvestsController.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:assets",
+            "to": "php-file:src/Controller/Api/HarvestsController.php",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
         "part": "php-file:src/Controller/Api/HarvestsController.php",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-folder:assets",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:assets",
+            "to": "php-file:src/Controller/Api/HarvestsController.php",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:src/Controller/Api",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-folder:assets",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:assets",
+            "to": "php-file:src/Controller/Api/HarvestsController.php",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   },

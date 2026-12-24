@@ -74,7 +74,7 @@
 <li>When a file has no text in the description file, its description is the block of <code>#</code> lines directly above its class or module. A gem uses the <code>summary</code> of its gemspec.</li>
 <li>A gem of the catalog gives the box of its service or database, for example <code>stripe</code> or <code>sidekiq</code> to Redis. Active Record gives the database of <code>config/database.yml</code>. The card shows the names of the variables of <code>ENV</code>, never their values.</li>
 <li>A local address such as <code>http://127.0.0.1:4100</code> in Ruby code gives a dashed line to the program of the repository that listens on that port.</li>
-<li>Each route of <code>config/routes.rb</code> is an entry point of its controller file, for example <code>GET /orders/:id</code> on <code>orders_controller.rb</code>, at the line of <code>def show</code>. The card of the controller lists its routes under <strong>Entry points and pages</strong>. A route that a gem adds with a method, such as <code>devise_for</code>, is not read: the first page of the map names it.</li>
+<li>Each route of <code>config/routes.rb</code> is an entry point of its controller file, for example <code>GET /orders/:id</code> on <code>orders_controller.rb</code>, at the line of <code>def show</code>. The card of the controller lists its routes under <strong>Entry points and pages</strong>. A route that a gem adds with a method, such as <code>devise_for</code>, is not read: the first page of the map names it. A part of a path that the code gives only when it runs shows as <code>…</code>.</li>
 <li>Each view in <code>app/views/orders/</code>, for example <code>orders/show.html.erb</code>, is a page of <code>orders_controller.rb</code>. A partial and a layout are no page.</li>
 <li>An association of a model, such as <code>has_many :line_items</code>, gives a dashed line to the model of that name. The line says its call. The names follow the inflection rules of Rails and of <code>config/initializers/inflections.rb</code>.</li>
 <li>Each task of <code>config/recurring.yml</code> (Solid Queue), each job of sidekiq-cron or sidekiq-scheduler, and each time of the <code>every</code> blocks of whenever is a job box, with a line to the file of its class. Its card shows the schedule as written, the environments and the class or the command. The schedule has no <code>(UTC)</code>: it runs in the time zone of the app.</li>
@@ -88,7 +88,7 @@
 <ul class="g-list">
 <li>An outside service, for example <code>Stripe</code>, has its own box when a package of the catalog of {{NAME}} names it: a dependency, an import, a crate or a gem. A package that is not in the catalog never makes a service.</li>
 <li>A database, for example <code>PostgreSQL</code>, has one box for each engine that a package of the catalog names. The data and the outside services are in the last rows of the frame.</li>
-<li>A job runs on a schedule or on a message: a cron of a Wrangler file or of <code>vercel.json</code>, a schedule of Solid Queue, sidekiq-cron, sidekiq-scheduler or whenever, or a consumer of a queue. Its box is in the first row of the frame, above the code that it runs, with a line to that code.</li>
+<li>A job runs on a schedule or on a message: a cron of a Wrangler file or of <code>vercel.json</code>, a schedule of Solid Queue, sidekiq-cron, sidekiq-scheduler, whenever, Laravel or Symfony, or a consumer of a queue. Its box is in the first row of the frame, above the code that it runs, with a line to that code.</li>
 <li>The card of each of these parts gives its facts, for example the package, the names of the variables that the code reads, or the schedule. The map reads the names of variables, never their values.</li>
 <li>The card also has the section <strong>Not known from the code</strong>. It lists what the code cannot prove, for example whether a key is set in production, or what the app does when the service fails.</li>
 <li>The card of a service, a web address and a database starts with <strong>Used for</strong>: each part of your code that uses it, with the description of that part and how it reaches it. The parts are grouped by their folder. The parts with no description show as one line.</li>
@@ -121,22 +121,25 @@
 <li>A class name gives a line to the file of the class, by the rules of PHP and of Composer. In CakePHP, a name that the framework finds by its convention, for example <code>belongsTo('Members')</code>, gives a dashed line. A base class of the app gives no line.</li>
 <li>Each route is an entry point of the file of its controller, for example <code>GET /orders/{order}</code> on <code>OrderController.php</code>, at the line of its method. It comes from the route files of Laravel, the <code>Route</code> attributes and the route files of Symfony, and <code>config/routes.php</code> of CakePHP with its fallbacks. A route with its code in the route file is on the card of the app. A part of a path that the code gives only when it runs shows as <code>…</code>.</li>
 <li>Each view that a file shows, for example <code>orders/show.blade.php</code>, is on its card under <strong>Entry points and pages</strong>; so is a page of Inertia. A command shows its name, for example <code>orders:close</code>.</li>
-<li>The description of a file is the <code>/** … */</code> block of its class. A block that only repeats the name, such as <code>Class Order</code>, counts as no description.</li>
+<li>When a file has no text in the description file, its description is the <code>/** … */</code> block of its class. A block that only repeats the name, such as <code>Class Order</code>, counts as no description.</li>
 <li>A Composer package of the catalog gives the box of its service, for example <code>stripe/stripe-php</code>. The database engine comes from the configuration. When only a default names it, the card says so: the server can use another engine. {{NAME}} reads the name of the engine from <code>.env.example</code> and never opens <code>.env</code>.</li>
-<li>Not found yet: the routes that a package adds, for example the ones of Filament or API Platform, and the schedules. <a href="#not-there">All the limits of PHP</a></li>
+<li>A request to a fixed address, for example with <code>Http::get</code>, Guzzle or curl, gives a line to the service of its host.</li>
+<li>Each schedule of Laravel (<code>Schedule::command(…)-&gt;daily()</code>) and of the Scheduler of Symfony (<code>#[AsCronTask]</code>) is a job box, with a line to the code that it runs. Its card shows the time as the code writes it.</li>
+<li>A <code>fetch('/api/orders')</code> in the browser code gives a dashed line to the controller of that route.</li>
+<li>Not found yet: the routes that a package adds, for example the ones of Filament or API Platform. <a href="#not-there">All the limits of PHP</a></li>
 </ul>
 </section>
 <section aria-labelledby="folders">
 <h2 id="folders"><a href="#folders">Content and static folders</a></h2>
-<p>An app is more than its code. The map also shows two kinds of folder: content folders for TypeScript, JavaScript and Ruby, and static folders for these languages and PHP. Each folder is one box, never one box for each file.</p>
+<p>An app is more than its code. The map also shows two kinds of folder: content folders and static folders, for TypeScript, JavaScript, Ruby and PHP. Each folder is one box, never one box for each file.</p>
 <ul class="g-list">
-<li>A <strong>content folder</strong> holds files that the code reads while the app runs, for example the lessons in <code>content/</code>. Its box is on the first picture, with a dashed line from the app that reads it. The path must be a fixed text in the code, for example <code>path.join(process.cwd(), "content")</code> or <code>Rails.root.join("content")</code>.</li>
+<li>A <strong>content folder</strong> holds files that the code reads while the app runs, for example the lessons in <code>content/</code>. Its box is on the first picture, with a dashed line from the app that reads it. The path must be a fixed text in the code, for example <code>path.join(process.cwd(), "content")</code>, <code>Rails.root.join("content")</code> or <code>base_path('content')</code>.</li>
 <li>A <strong>static folder</strong> holds files that a website sends to the browser as they are, for example fonts and pictures. Its box is inside the app. It is <code>public/</code> of Next.js, Astro, Nuxt, React Router, Vite, Vue, Svelte, Rails, Laravel and Symfony, <code>static/</code> of SvelteKit, and <code>webroot/</code> of CakePHP.</li>
 <li>The box counts the files, for example <code>files 92 .mdx, 15 .md</code>. The card also gives the folders inside, and <strong>served at</strong> for a static folder.</li>
 <li><strong>shown at</strong>, on the card of a content folder, lists the pages and the routes that show the content, for example <code>/learn/[slug]</code> or <code>GET /api/search</code>. It is approximate: it follows the lines of the map from the file that reads the folder. It lists at most 5.</li>
 <li>These folders need no description, and the map never asks for one.</li>
 </ul>
-<p>Not covered yet: the folders that Go or Rust code reads or serves, the source folder of a Wrangler file, and the content folders of PHP. A folder that only a test or a script reads has no box.</p>
+<p>Not covered yet: the folders that Go or Rust code reads or serves, and the source folder of a Wrangler file. A folder that only a test or a script reads has no box.</p>
 </section>
 <section aria-labelledby="not-there">
 <h2 id="not-there"><a href="#not-there">What is not on the map</a></h2>
@@ -155,12 +158,11 @@
 <li>a static folder that a configuration of the framework moves</li>
 <li>pages that show a content folder through more than 6 steps, or with no line of the map</li>
 <li>static and content folders of Go and Rust code</li>
-<li>content folders of PHP code</li>
 </ul>
 <p>For Rust, it also does not look for code inside macro calls, relations through a re-export, a glob import or a method call, and code that a <code>cfg</code> condition or a feature turns off.</p>
 <p>For TypeScript and JavaScript, it does not find yet the routes of Express, Hono, Fastify, Remix and React Router, the server routes of Nuxt, the code that uses a database of Cloudflare, and the template of a Vue, Svelte or Astro component.</p>
 <p>For Ruby, it does not find yet the routes that a gem adds with a method, the content of a template, the tables and the queries of Active Record, a schedule in code, and a constant that Ruby finds through an ancestor or by a name in a string.</p>
-<p>For PHP, it does not find yet the routes that a package adds, the routes of a framework other than Laravel, Symfony and CakePHP, the schedules, the services by address, the content of a template, and a class that a service container, a facade, a hook of WordPress or a name in a string gives.</p>
+<p>For PHP, it does not find yet the routes that a package adds, the routes of a framework other than Laravel, Symfony and CakePHP, a schedule whose time or command the code makes when it runs, the content of a template, and a class that a service container, a facade, a hook of WordPress or a name in a string gives.</p>
 <p>The line at the bottom of the first picture names the languages that {{NAME}} cannot read, for example <code>not read: Shell 10 files</code>.</p>
 <p>When a limit applies to one place in the code, for example a file with a syntax error, the card of that part shows it under <strong>Not looked for here</strong>. The first page of the map, <code>docs/{{NAME}}/README.md</code>, lists each limit of your map.</p>
 </section>

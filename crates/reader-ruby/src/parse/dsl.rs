@@ -6,6 +6,7 @@
 //! branches of an `if` and the block of a loop are walked: the map shows
 //! the code. The list is flat, so a deep file needs no deep reply.
 
+use ikarita_model::HOLE;
 use serde::{Deserialize, Serialize};
 use tree_sitter::{Node, Tree};
 
@@ -26,6 +27,8 @@ pub(crate) enum Arg {
     Sym(String),
     /// A string with no interpolation.
     Str(String),
+    /// A string with an interpolation: `…` for each part that is not fixed.
+    Open(String),
     /// `[…]`, `%w[…]`, `%i[…]`.
     List(Vec<Arg>),
     /// `key: value`, `:key => value`, `"path" => "c#a"`.
@@ -33,7 +36,7 @@ pub(crate) enum Arg {
     Bool(bool),
     /// A constant path (`Accounts::Engine`).
     Const(String),
-    /// Each other value: a call, a lambda, an interpolation, a hash.
+    /// Each other value: a call, a lambda, a hash.
     Other,
 }
 
@@ -182,6 +185,21 @@ fn arguments(list: Node<'_>, source: &str) -> Vec<Arg> {
         .collect()
 }
 
+/// The text of a string with `…` for each interpolation; `None` for a string
+/// with an escape.
+fn open_text(string: Node<'_>, source: &str) -> Option<String> {
+    let mut cursor = string.walk();
+    let mut found = String::new();
+    for child in string.named_children(&mut cursor) {
+        match child.kind() {
+            "string_content" => found.push_str(text(child, source)),
+            "interpolation" => found.push(HOLE),
+            _ => return None,
+        }
+    }
+    Some(found)
+}
+
 /// One argument.
 fn arg(node: Node<'_>, source: &str, depth: usize) -> Arg {
     if depth > DEPTH {
@@ -199,7 +217,10 @@ fn arg(node: Node<'_>, source: &str, depth: usize) -> Arg {
                 Arg::Other
             }
         }
-        "string" | "bare_string" => fixed_text(node, source).map_or(Arg::Other, Arg::Str),
+        "string" | "bare_string" => match fixed_text(node, source) {
+            Some(fixed) => Arg::Str(fixed),
+            None => open_text(node, source).map_or(Arg::Other, Arg::Open),
+        },
         "true" => Arg::Bool(true),
         "false" => Arg::Bool(false),
         "constant" | "scope_resolution" => {

@@ -4,7 +4,7 @@ title: "ikarita spec 31c — the PHP reader: relations, packages, services, data
 description: "Which relations the PHP reader gives: a class name that the name rules of PHP and the autoload map of composer.json resolve to a file (exact), a require of a fixed path (exact with __DIR__), the names that CakePHP resolves by its convention and function calls (approximate), the packages of the repository; what facades, container bindings and configuration give and do not give; and the facts for the catalog join: the packages of composer.json, the engine of the database, the environment variables, the new ecosystem packagist and its first rows. The third of seven files on the PHP reader; the owner accepted the plan on 2026-12-23."
 tags: [ikarita, spec, php, issue-9]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T08:02:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T09:06:49+09:00" }
 ---
 
 This file is the third of seven files on the PHP reader (release A).
@@ -304,7 +304,8 @@ call `env` only there. `$_SERVER` is not read: it mostly holds the request.
 | `requires of a file that the repository does not hold` | each line |
 | `the database engine that the environment chooses: the map shows the default of the configuration` | the line of the default |
 | `database packages that do not name their engine`, `environment variables with a name that is not a fixed text` | as 21a |
-| `PHP schedules, addresses and content folders` | until release C |
+| `cron jobs of the server: no file of the repository declares them` | the repository (general), from release C (31f) |
+| `addresses whose host is not a fixed text`, `content folders that the code names by a path that is not a fixed text`, `job schedules in code` | as 22a, 28a and 27e, from release C |
 
 SQL tables stay out (D45): an Eloquent model, a Doctrine entity and a
 CakePHP table are files of the map, not tables.

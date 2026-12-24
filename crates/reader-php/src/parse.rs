@@ -1,7 +1,9 @@
 use serde::{Deserialize, Serialize};
 use tree_sitter::{Node, Parser, Tree};
 
+mod address;
 mod annotation;
+mod collect;
 mod convention;
 mod doc;
 mod env;
@@ -10,17 +12,20 @@ mod eval;
 mod members;
 mod names;
 mod path;
+mod reads;
 mod script;
 mod settings;
 mod value;
 mod walk;
 
+pub(crate) use address::{FoundAddress, LocalAddress};
 pub(crate) use convention::{Convention, Named};
 pub(crate) use doc::Doc;
 pub(crate) use env::EnvRead;
 pub(crate) use errors::has_error;
-pub(crate) use members::{Attribute, Method, REST_BUNDLE, ViewCall};
+pub(crate) use members::{Attribute, Method, REST_BUNDLE, Recurring, ViewCall};
 pub(crate) use path::Start;
+pub(crate) use reads::{FoundRead, ReadFrom};
 pub(crate) use script::Script;
 pub(crate) use settings::{Keyed, Setting};
 pub(crate) use value::{Base, Chain, HOLE, Link, Root, Value, argument};
@@ -99,6 +104,16 @@ pub(crate) struct PhpFile {
     pub views: Vec<ViewCall>,
     /// The words and the classes of `$commands->add('x', X::class)`.
     pub added: Vec<(String, String)>,
+    /// The recurring messages of a schedule of Symfony (31f).
+    pub recurring: Vec<Recurring>,
+    pub addresses: Vec<FoundAddress>,
+    /// The first line of an address whose host is not a fixed text.
+    pub host_dynamic: Option<u32>,
+    pub locals: Vec<LocalAddress>,
+    /// The paths that the file reads (31f, D583).
+    pub reads: Vec<FoundRead>,
+    /// The first line of a read whose path is not a fixed text.
+    pub read_dynamic: Option<u32>,
     /// The first line of a `require` whose path is not a fixed text.
     pub dynamic: Option<u32>,
     /// The first PHPDoc block of the file before any code (31b, step 3).
@@ -143,7 +158,17 @@ impl PhpParser {
         )
     }
 
+    /// The facts of a code file, and its calls from the same tree.
+    pub(crate) fn both(&mut self, source: &str, calls: bool) -> (PhpFile, Option<Script>) {
+        let Some(tree) = self.tree(source) else {
+            return (self.code(source), calls.then(|| self.script(source)));
+        };
+        let script = calls.then(|| script::script(&tree, source));
+        (walk::facts_of(&tree, source), script)
+    }
+
     /// The facts of a code file.
+    #[cfg_attr(not(test), allow(dead_code))]
     pub(crate) fn code(&mut self, source: &str) -> PhpFile {
         self.tree(source).map_or_else(
             || PhpFile {

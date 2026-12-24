@@ -4,7 +4,7 @@ title: "ikarita spec 31g — the PHP reader: the decisions, out of scope and the
 description: "The decision rows D552 to D586 of the PHP reader, each with its mark (confirmed by the owner on 2026-12-23, or a proposal of the lead), what stays out of all three releases and which platforms are not covered, the pages of the official documentation that each rule comes from with their versions, and what the author did not verify. The last of seven files on the PHP reader."
 tags: [ikarita, spec, php, issue-9]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T08:02:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T09:06:49+09:00" }
 ---
 
 This file is the last of seven files on the PHP reader (issue 9).
@@ -18,8 +18,9 @@ the owner did not confirm one by one. The rows go to
 [decisions](/decisions.md), with the same numbers and marks, when the build
 of their release starts.
 
-Release A and release B are built. The rows that the build added are D597
-to D608 (release A) and D650 to D655 (release B).
+Releases A, B and C are built. The rows that the build added are D597
+to D608 (release A) D650 to D655
+(release B) and D656 to D659 (release C).
 
 There is no open question.
 

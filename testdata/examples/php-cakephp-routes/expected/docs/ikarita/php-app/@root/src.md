@@ -50,25 +50,34 @@ None.
 
 ## Used by
 
-None.
+- [browser code `assets`](assets.md) · approximate · 2 relations of parts inside · [`assets/beds.js:7`](../../../../assets/beds.js#L7)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__assets["browser code assets"]
+  php_app___Aroot__src["folder src"]:::this
+  php_app___Aroot__assets -.-> php_app___Aroot__src
+  classDef this stroke-width:3px
+```
 
 ## Inside
 
-This part has 4 parts inside, 0 related parts outside and 1 relation.
+This part has 4 parts inside, 1 related part outside and 2 relations.
 
 ```mermaid
 flowchart TB
+  php_app___Aroot__assets["browser code assets"]:::outside
   subgraph php_app___Aroot__src ["folder src"]
     php_app___Aroot__src___Pa_Ppplication_T2ephp["PHP file Application.php"]
     php_app___Aroot__src___Pc_Pommand["CakePHP commands Command"]
     php_app___Aroot__src___Pc_Pontroller["CakePHP controllers Controller"]
     php_app___Aroot__src___Pm_Pailer["CakePHP mailers Mailer"]
   end
+  php_app___Aroot__assets -.-> php_app___Aroot__src___Pc_Pontroller
   php_app___Aroot__src___Pa_Ppplication_T2ephp --> php_app___Aroot__src___Pc_Pommand
+  classDef outside stroke-dasharray:4 3
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
@@ -76,7 +85,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [PHP file `src/Application.php`](src/+a+pplication~2ephp.md) · No description yet. · uses 1, used by 0
-- [CakePHP controllers `src/Controller`](src/+c+ontroller.md) · No description yet. · uses 0, used by 0
+- [CakePHP controllers `src/Controller`](src/+c+ontroller.md) · No description yet. · uses 0, used by 1
 - [CakePHP mailers `src/Mailer`](src/+m+ailer.md) · No description yet. · uses 0, used by 0
 
 ### Row 2

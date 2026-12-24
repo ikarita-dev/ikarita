@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Takes from a PHP class its methods, its attributes, the views that it names and the texts that name a command.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4319349. The code changed after this text.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 41f3510.
 
 ## Entry points and pages
 
@@ -28,12 +28,12 @@ None.
 - [module `ikarita-reader-php::parse::names`](names.md) · approximate · `use` line · [`crates/reader-php/src/parse/members.rs:5`](../../../../../crates/reader-php/src/parse/members.rs#L5)
 - [module `ikarita-reader-php::parse::value`](value.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parse/members.rs:6`](../../../../../crates/reader-php/src/parse/members.rs#L6)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-php::parse::annotation`](annotation.md) · approximate · `use` line · [`crates/reader-php/src/parse/annotation.rs:1`](../../../../../crates/reader-php/src/parse/annotation.rs#L1)
-- [module `ikarita-reader-php::parse::walk`](walk.md) · approximate · `use` line · [`crates/reader-php/src/parse/walk.rs:9`](../../../../../crates/reader-php/src/parse/walk.rs#L9)
+- [module `ikarita-reader-php::parse::walk`](walk.md) · approximate · `use` line · [`crates/reader-php/src/parse/walk.rs:11`](../../../../../crates/reader-php/src/parse/walk.rs#L11)
 
 ## Neighbours
 

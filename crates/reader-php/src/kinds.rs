@@ -9,5 +9,19 @@ pub const PHP_FOLDER: PartKind = PartKind::new("php-folder", Role::Inside, "fold
 /// A kept code file (31b).
 pub const PHP_FILE: PartKind = PartKind::new("php-file", Role::Inside, "PHP file");
 
+/// A schedule of `Schedule` of Laravel (31f).
+pub const LARAVEL_SCHEDULE: PartKind =
+    PartKind::new("laravel-schedule", Role::Job, "Laravel schedule");
+/// A schedule of the Scheduler of Symfony (31f).
+pub const SYMFONY_SCHEDULE: PartKind =
+    PartKind::new("symfony-schedule", Role::Job, "Symfony schedule");
+
 /// Each kind of the reader; the static folder is a kind of the model.
-pub(crate) const KINDS: &[PartKind] = &[PHP_APP, PHP_FOLDER, PHP_FILE, STATIC_FOLDER];
+pub(crate) const KINDS: &[PartKind] = &[
+    PHP_APP,
+    PHP_FOLDER,
+    PHP_FILE,
+    LARAVEL_SCHEDULE,
+    SYMFONY_SCHEDULE,
+    STATIC_FOLDER,
+];

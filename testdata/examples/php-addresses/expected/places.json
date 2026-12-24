@@ -1,0 +1,802 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 1058,
+      "height": 778,
+      "rowCount": 6,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 998,
+        "height": 642,
+        "heightNow": 642
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "php-addresses · 8 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-addresses",
+          "x": 466.3,
+          "y": 30,
+          "width": 125.4,
+          "height": 34
+        }
+      ],
+      "contains": "M529 64C529 95 136.8 95 136.8 126L136.8 142L136.8 148",
+      "boxes": [
+        {
+          "part": "php-app:desk",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-app:travel",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:guide",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 427,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:github",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 70,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:stripe",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 308,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:google",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 546,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:openai",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 784,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "web-address:acme.io",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 427,
+          "y": 652,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-app:desk",
+          "to": "service:github",
+          "removed": false,
+          "path": "M371.2 298C371.2 321 291 321 291 344L291 456C291 475.5 172 475.5 172 495",
+          "arrow": {
+            "x": 172,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-app:desk",
+          "to": "service:stripe",
+          "removed": false,
+          "path": "M448.8 298C448.8 321 410 321 410 344L410 456L410 495",
+          "arrow": {
+            "x": 410,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-app:travel",
+          "to": "js-app:guide",
+          "removed": false,
+          "path": "M589.9 298C589.9 321.5 529 321.5 529 345",
+          "arrow": {
+            "x": 529,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-app:travel",
+          "to": "service:google",
+          "removed": false,
+          "path": "M628.6 298C628.6 321 648 321 648 344L648 456L648 495",
+          "arrow": {
+            "x": 648,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-app:travel",
+          "to": "service:openai",
+          "removed": false,
+          "path": "M706.1 298C706.1 321 767 321 767 344L767 456C767 475.5 886 475.5 886 495",
+          "arrow": {
+            "x": 886,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-app:travel",
+          "to": "web-address:acme.io",
+          "removed": false,
+          "path": "M667.4 298C667.4 321 648 321 648 344L648 456C648 475 529 475 529 494L529 606L529 645",
+          "arrow": {
+            "x": 529,
+            "y": 652,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-app:guide",
+      "width": 445,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 384.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 250.4,
+        "height": 28,
+        "text": "Node.js program guide · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-addresses",
+          "x": 102,
+          "y": 30,
+          "width": 125.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:guide",
+          "text": "guide",
+          "x": 261.4,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M301.9 64C301.9 95 169.2 95 169.2 126L169.2 142L169.2 148",
+      "boxes": [
+        {
+          "part": "js-file:guide/server.js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 120.2,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "php-app:desk",
+      "width": 409,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 348.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 214.4,
+        "height": 28,
+        "text": "Symfony app desk · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-addresses",
+          "x": 87.9,
+          "y": 30,
+          "width": 125.4,
+          "height": 34
+        },
+        {
+          "name": "php-app:desk",
+          "text": "desk",
+          "x": 247.3,
+          "y": 30,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M283.9 64C283.9 95 151.2 95 151.2 126L151.2 142L151.2 148",
+      "boxes": [
+        {
+          "part": "php-folder:desk/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 102.2,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:stripe",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 118.2,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-folder:desk/src",
+          "to": "service:stripe",
+          "removed": false,
+          "path": "M204.2 298L204.2 318L204.2 334L204.2 389",
+          "arrow": {
+            "x": 204.2,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-app:travel",
+      "width": 699,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 168.1,
+        "y": 134,
+        "width": 362.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 182.1,
+        "y": 148,
+        "width": 228.8,
+        "height": 28,
+        "text": "Laravel app travel · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-addresses",
+          "x": 225.4,
+          "y": 30,
+          "width": 125.4,
+          "height": 34
+        },
+        {
+          "name": "php-app:travel",
+          "text": "travel",
+          "x": 384.8,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M429.2 64C429.2 95 296.5 95 296.5 126L296.5 142L296.5 148",
+      "boxes": [
+        {
+          "part": "php-folder:travel/app",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 247.5,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:guide",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 30,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "service:openai",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 236,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "web-address:acme.io",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 442,
+          "y": 396,
+          "width": 227,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-folder:travel/app",
+          "to": "js-app:guide",
+          "removed": false,
+          "path": "M297.8 298L297.8 318L297.8 334C297.8 361.5 116 361.5 116 389",
+          "arrow": {
+            "x": 116,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:travel/app",
+          "to": "service:openai",
+          "removed": false,
+          "path": "M349.5 298L349.5 318L349.5 334C349.5 361.5 322 361.5 322 389",
+          "arrow": {
+            "x": 322,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:travel/app",
+          "to": "web-address:acme.io",
+          "removed": false,
+          "path": "M401.2 298L401.2 318L401.2 334C401.2 361.5 555.5 361.5 555.5 389",
+          "arrow": {
+            "x": 555.5,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-folder:desk/src",
+      "width": 398,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 46.1,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 60.1,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-addresses",
+          "x": 30,
+          "y": 30,
+          "width": 125.4,
+          "height": 34
+        },
+        {
+          "name": "php-app:desk",
+          "text": "desk",
+          "x": 189.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:desk/src",
+          "text": "src",
+          "x": 295.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M331.4 64C331.4 95 145.7 95 145.7 126L145.7 142L145.7 148",
+      "boxes": [
+        {
+          "part": "php-file:desk/src/Pay.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 96.7,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:stripe",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 112.7,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-file:desk/src/Pay.php",
+          "to": "service:stripe",
+          "removed": false,
+          "path": "M198.7 298L198.7 318L198.7 334L198.7 389",
+          "arrow": {
+            "x": 198.7,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-folder:travel/app",
+      "width": 699,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 196.9,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 210.9,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder app · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-addresses",
+          "x": 180.8,
+          "y": 30,
+          "width": 125.4,
+          "height": 34
+        },
+        {
+          "name": "php-app:travel",
+          "text": "travel",
+          "x": 340.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:travel/app",
+          "text": "app",
+          "x": 446.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M482.2 64C482.2 95 296.5 95 296.5 126L296.5 142L296.5 148",
+      "boxes": [
+        {
+          "part": "php-folder:travel/app/Services",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 247.5,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:guide",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 30,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "service:openai",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 236,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "web-address:acme.io",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 442,
+          "y": 396,
+          "width": 227,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-folder:travel/app/Services",
+          "to": "js-app:guide",
+          "removed": false,
+          "path": "M297.8 298L297.8 318L297.8 334C297.8 361.5 116 361.5 116 389",
+          "arrow": {
+            "x": 116,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:travel/app/Services",
+          "to": "service:openai",
+          "removed": false,
+          "path": "M349.5 298L349.5 318L349.5 334C349.5 361.5 322 361.5 322 389",
+          "arrow": {
+            "x": 322,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:travel/app/Services",
+          "to": "web-address:acme.io",
+          "removed": false,
+          "path": "M401.2 298L401.2 318L401.2 334C401.2 361.5 555.5 361.5 555.5 389",
+          "arrow": {
+            "x": 555.5,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-folder:travel/app/Services",
+      "width": 699,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 88.5,
+        "y": 134,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 102.5,
+        "y": 148,
+        "width": 207.2,
+        "height": 28,
+        "text": "folder Services · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-addresses",
+          "x": 111.6,
+          "y": 30,
+          "width": 125.4,
+          "height": 34
+        },
+        {
+          "name": "php-app:travel",
+          "text": "travel",
+          "x": 271,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:travel/app",
+          "text": "app",
+          "x": 377,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:travel/app/Services",
+          "text": "Services",
+          "x": 483,
+          "y": 30,
+          "width": 104.4,
+          "height": 34
+        }
+      ],
+      "contains": "M535.2 64C535.2 95 206.1 95 206.1 126L206.1 142L206.1 148",
+      "boxes": [
+        {
+          "part": "php-file:travel/app/Services/Answers.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 128.5,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-file:travel/app/Services/Weather.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 366.5,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:openai",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 30,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "js-app:guide",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 236,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "web-address:acme.io",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 442,
+          "y": 396,
+          "width": 227,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-file:travel/app/Services/Answers.php",
+          "to": "service:openai",
+          "removed": false,
+          "path": "M230.5 298L230.5 318L230.5 334C230.5 361.5 116 361.5 116 389",
+          "arrow": {
+            "x": 116,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:travel/app/Services/Weather.php",
+          "to": "js-app:guide",
+          "removed": false,
+          "path": "M429.7 298L429.7 318L429.7 334C429.7 361.5 322 361.5 322 389",
+          "arrow": {
+            "x": 322,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:travel/app/Services/Weather.php",
+          "to": "web-address:acme.io",
+          "removed": false,
+          "path": "M507.3 298L507.3 318L507.3 334C507.3 361.5 555.5 361.5 555.5 389",
+          "arrow": {
+            "x": 555.5,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

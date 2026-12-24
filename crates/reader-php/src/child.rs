@@ -30,7 +30,13 @@ pub(crate) enum Read {
     Refused,
     /// The facts of a code file; `generated` when one of its first 5 lines
     /// says that a tool wrote it (31b).
-    Code { generated: bool, file: Box<PhpFile> },
+    Code {
+        generated: bool,
+        file: Box<PhpFile>,
+        /// The calls too, for a file that the reader needs in both ways: so
+        /// it is parsed one time (31f).
+        script: Option<Box<Script>>,
+    },
     /// The calls of a file of routes, commands or providers (31e).
     Script(Box<Script>),
 }
@@ -78,7 +84,7 @@ impl PhpServer {
                 };
                 return (Err(failure), work);
             }
-            let (read, tokens) = self.content(&bytes, scripts);
+            let (read, tokens) = self.content(path, &bytes, scripts);
             work = work.saturating_add(tokens);
             match read {
                 Ok(read) => reads.push(read),
@@ -89,7 +95,12 @@ impl PhpServer {
     }
 
     /// The facts of the bytes of one file, and its tokens.
-    fn content(&mut self, bytes: &[u8], scripts: bool) -> (Result<Read, Failure>, usize) {
+    fn content(
+        &mut self,
+        path: &str,
+        bytes: &[u8],
+        scripts: bool,
+    ) -> (Result<Read, Failure>, usize) {
         if bytes.len() as u64 > LIMIT {
             return (Ok(Read::Refused), 0);
         }
@@ -111,10 +122,29 @@ impl PhpServer {
         if scripts {
             return (Ok(Read::Script(Box::new(parser.script(source)))), count);
         }
-        let file = Box::new(parser.code(source));
+        let (file, script) = parser.both(source, has_calls(path));
         let generated = is_generated(source);
-        (Ok(Read::Code { generated, file }), count)
+        (
+            Ok(Read::Code {
+                generated,
+                file: Box::new(file),
+                script: script.map(Box::new),
+            }),
+            count,
+        )
     }
+}
+
+/// True for a code file or a configuration file whose calls the reader needs
+/// too: a provider, a kernel, a plugin class or a route file.
+fn has_calls(path: &str) -> bool {
+    let name = path.rsplit('/').next().unwrap_or(path);
+    ["ServiceProvider.php", "Plugin.php"]
+        .iter()
+        .any(|end| name.ends_with(end))
+        || matches!(name, "Kernel.php" | "Application.php")
+        || path.ends_with("config/routes.php")
+        || path.contains("config/routes/")
 }
 
 /// True when one of the first 5 lines says that a tool made the file (31b).

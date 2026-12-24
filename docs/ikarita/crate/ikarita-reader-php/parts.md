@@ -35,13 +35,17 @@ None.
 - [module `ikarita-reader-php::run`](run.md) · approximate · `use` line · [`crates/reader-php/src/parts.rs:15`](../../../../crates/reader-php/src/parts.rs#L15)
 - [module `ikarita-reader-php::word`](word.md) · approximate · `use` line · [`crates/reader-php/src/parts.rs:16`](../../../../crates/reader-php/src/parts.rs#L16)
 
-Indirect: 9 more parts, through the parts above.
+Indirect: 14 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-php::entry_points`](entry_points.md) · approximate · `use` line · [`crates/reader-php/src/entry_points.rs:14`](../../../../crates/reader-php/src/entry_points.rs#L14)
-- [module `ikarita-reader-php::facts`](facts.md) · approximate · `use` line · [`crates/reader-php/src/facts.rs:11`](../../../../crates/reader-php/src/facts.rs#L11)
+- [module `ikarita-reader-php::entry_points`](entry_points.md) · approximate · `use` line · [`crates/reader-php/src/entry_points.rs:16`](../../../../crates/reader-php/src/entry_points.rs#L16)
+- [module `ikarita-reader-php::facts`](facts.md) · approximate · `use` line · [`crates/reader-php/src/facts.rs:13`](../../../../crates/reader-php/src/facts.rs#L13)
+- [module `ikarita-reader-php::jobs`](jobs.md) · approximate · `use` line · [`crates/reader-php/src/jobs.rs:12`](../../../../crates/reader-php/src/jobs.rs#L12)
 - [module `ikarita-reader-php::lines`](lines.md) · approximate · `use` line · [`crates/reader-php/src/lines.rs:12`](../../../../crates/reader-php/src/lines.rs#L12)
+- [module `ikarita-reader-php::reads`](reads.md) · approximate · `use` line · [`crates/reader-php/src/reads.rs:9`](../../../../crates/reader-php/src/reads.rs#L9)
+
+Indirect: 20 more parts, through the parts above.
 
 ## Neighbours
 

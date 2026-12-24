@@ -15,13 +15,13 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - Go code that build constraints exclude for linux/amd64
 - Go imports that a replace directive sends to a different module
 - PHP code in configuration files
-- PHP schedules, addresses and content folders
 - SQL tables
 - UTCP entry points
 - a static folder that a configuration of the framework moves
 - calls over the network with no fixed address or path in the code
 - calls through a trait
 - classes and functions that a service container, a facade, a hook or a name in a string gives
+- cron jobs of the server: no file of the repository declares them
 - entry points of frameworks with no pattern
 - net/http routes on a mux that the map does not know by its type or its constructor
 - outside services and databases that no package of the catalog names

@@ -159,6 +159,19 @@ fn is_local(host: &str) -> bool {
             .all(|c| c.is_ascii_alphanumeric() || c == '.' || c == '-')
 }
 
+/// The port of a local address, `http://127.0.0.1:<port>` or
+/// `http://localhost:<port>` (27c, D441); `None` for another text.
+#[must_use]
+pub fn local_port(address: &str) -> Option<u16> {
+    let rest = address
+        .strip_prefix("http://127.0.0.1:")
+        .or_else(|| address.strip_prefix("http://localhost:"))?;
+    let end = rest
+        .find(|c: char| !c.is_ascii_digit())
+        .unwrap_or(rest.len());
+    rest[..end].parse().ok().filter(|port| *port > 0)
+}
+
 /// True for a reserved name (RFC 2606, RFC 6761): a last label `test`,
 /// `example`, `invalid`, `local` or `internal`, and `example.com`,
 /// `example.net`, `example.org` and each host under them (D302). The core

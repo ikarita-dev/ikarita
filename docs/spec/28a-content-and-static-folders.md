@@ -4,7 +4,7 @@ title: "ikarita spec 28a — content folders and static folders: the rule, the p
 description: "How the map shows the pieces of an app that are not code: a folder of content that the code reads (lessons, articles, data files) as a data part on level 1, and the static folder that a website serves (fonts, pictures, text files) as a part inside its App. One box for each folder, with facts in place of a description, a line from the parts that read it, and the fact `shown at`: the pages and routes that show the content. The stacks of the first release and of the second release. The owner accepted the design on 2026-12-23; release A (JavaScript and Ruby) is built."
 tags: [ikarita, spec, content, static, map-every-piece]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T02:09:10+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T09:06:49+09:00" }
 ---
 
 This file is the first of two files on the pieces of an app that are not
@@ -255,7 +255,7 @@ the folder. From a part P it goes to each part that uses P (the relation
 | Go | `http.FileServer(http.Dir("<dir>"))`, `//go:embed <dir>` with `http.FS` | `<dir>` |
 | Rust | `ServeDir::new("<dir>")` (tower-http), `include_dir!("<dir>")`, `#[folder = "<dir>"]` of rust-embed | `<dir>` |
 | Cloudflare Worker | `assets.directory` of a Wrangler file, when the folder is in the tree and holds no code part (19d) | the folder |
-| PHP | — | built with release A of the PHP reader (above); its content folders come with release C (31f) |
+| PHP | — | built with release A of the PHP reader (above); its content folders with release C ([31f](/spec/31f-php-jobs-addresses.md), D583) |
 
 # How a reader finds a content folder
 
@@ -268,6 +268,7 @@ reads files. It resolves the path to a file or a folder of the tree.
 | --- | --- | --- |
 | JavaScript | `readFile`, `readFileSync`, `readdir`, `readdirSync`, `opendir`, `createReadStream`, `stat`, `existsSync` of `fs`, `node:fs`, `fs/promises`, `node:fs/promises`; `import.meta.glob(…)`; `glob(…)` of `astro/loaders` (key `base`) | a string; `path.join` or `path.resolve` of `process.cwd()`, `__dirname` or `import.meta.dirname` and strings |
 | Ruby | `File.read`, `File.readlines`, `File.open`, `File.foreach`, `Dir.glob`, `Dir[…]`, `Dir.children`, `Dir.each_child`, `YAML.load_file`, `JSON.load_file` | a string; `Rails.root.join(…)` or `File.join(…)` of `Rails.root`, `__dir__` or `File.dirname(__FILE__)` and strings |
+| PHP | the table of [31f](/spec/31f-php-jobs-addresses.md), "Content folders" | the same place |
 
 - A path from `process.cwd()` or `Rails.root` starts at the App folder.
   A path from `__dirname`, `import.meta.dirname` or `__dir__` starts at
@@ -315,6 +316,9 @@ the folder of an App.
   folder, the new fact `reads-folder`, approximate (dashed), word
   "reads". The reader parses the text of the code with no type check, as
   for `calls` (22c).
+- **A folder that holds a template that a part shows** (a view of Rails or
+  PHP, 31e) counts as a folder with code: `resources/data` of a Laravel app
+  is the content folder, not `resources` with its views (D658).
 - Two reads of the same folder by one file give one line.
 
 ## The second release

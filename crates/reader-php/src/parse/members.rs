@@ -3,7 +3,7 @@ use tree_sitter::Node;
 
 use super::eval::{Eval, Members, ROOM};
 use super::names::Names;
-use super::value::{Arg, HOLE, Value, argument};
+use super::value::{Arg, Base, HOLE, Value, argument};
 use super::{PhpFile, line_of, text};
 
 /// One method that a class declares itself.
@@ -35,8 +35,26 @@ pub(crate) struct ViewCall {
     pub line: u32,
 }
 
+/// One `RecurringMessage::every('1 day', new Message())` of Symfony (31f).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub(crate) struct Recurring {
+    pub time: String,
+    /// The class of the message; `None` when the text does not name it.
+    pub class: Option<String>,
+    pub line: u32,
+}
+
 /// The attributes whose arguments count, by their last word.
-const ATTRIBUTES: [&str; 5] = ["Route", "AsCommand", "Template", "Signature", "ApiResource"];
+const ATTRIBUTES: [&str; 8] = [
+    "AsCronTask",
+    "AsPeriodicTask",
+    "AsSchedule",
+    "Route",
+    "AsCommand",
+    "Template",
+    "Signature",
+    "ApiResource",
+];
 /// The attributes of this bundle are routes too, with their method as name.
 pub(crate) const REST_BUNDLE: &str = "FOS\\RestBundle\\Controller\\Annotations\\";
 /// The methods of an object that name a view.
@@ -176,6 +194,28 @@ impl Seen<'_, '_> {
         }
     }
 
+    /// The time and the message; the message inside another one, for example
+    /// inside `new RedispatchMessage(…)`.
+    fn recurring(&self, node: Node<'_>) -> Recurring {
+        let args = self.args(node);
+        let mut class = None;
+        let mut message = args.get(1).map(|arg| &arg.value);
+        while let Some(Value::Chain(chain)) = message {
+            let (Base::New(name), Some(link)) = (&chain.base, chain.links.first()) else {
+                break;
+            };
+            class = Some(name.clone());
+            message = link.args.first().map(|arg| &arg.value);
+        }
+        Recurring {
+            time: args
+                .first()
+                .map_or(HOLE.to_string(), |arg| arg.value.open()),
+            class,
+            line: line_of(node),
+        }
+    }
+
     fn call(&self, node: Node<'_>, file: &mut PhpFile) {
         let field = |name: &str| {
             node.child_by_field_name(name)
@@ -189,6 +229,10 @@ impl Seen<'_, '_> {
             },
             "scoped_call_expression" => match (last(field("scope")), field("name")) {
                 ("View", "make") => ("view()".to_owned(), "view"),
+                ("RecurringMessage", "every" | "cron") => {
+                    file.recurring.push(self.recurring(node));
+                    return;
+                }
                 ("Inertia", "render") => ("Inertia::render".to_owned(), "component"),
                 _ => return,
             },

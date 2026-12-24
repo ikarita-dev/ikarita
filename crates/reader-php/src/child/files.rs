@@ -87,11 +87,26 @@ impl PhpFiles {
     ///
     /// As `read_all`.
     pub(crate) fn script(&mut self, path: &String) -> Result<Option<&Script>, ReaderError> {
-        self.read([path], true)?;
-        Ok(match self.scripts.get(path) {
-            Some(Read::Script(script)) => Some(script),
-            _ => None,
-        })
+        let known = matches!(
+            self.done.get(path),
+            Some(Read::Code {
+                script: Some(_),
+                ..
+            })
+        );
+        if !known {
+            self.read([path], true)?;
+        }
+        Ok(
+            match self.scripts.get(path).or_else(|| self.done.get(path)) {
+                Some(Read::Code {
+                    script: Some(script),
+                    ..
+                }) => Some(script),
+                Some(Read::Script(script)) => Some(script),
+                _ => None,
+            },
+        )
     }
 
     fn done(&self, scripts: bool) -> &HashMap<String, Read> {
@@ -171,7 +186,7 @@ impl PhpFiles {
             let mut reads = Vec::with_capacity(files.len());
             for path in files {
                 let bytes = memory.get(path).cloned().unwrap_or_default();
-                reads.push(self.here.content(&bytes, scripts).0?);
+                reads.push(self.here.content(path, &bytes, scripts).0?);
             }
             return Ok(Some(reads));
         }
