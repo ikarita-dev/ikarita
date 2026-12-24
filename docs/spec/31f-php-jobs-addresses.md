@@ -4,7 +4,7 @@ title: "ikarita spec 31f — the PHP reader, release C: jobs, addresses, content
 description: "What release C of the PHP reader adds: the declared schedules of Laravel and Symfony as jobs (CakePHP declares none), why a queue and an event are no job, the services that PHP code reaches by an address, the content folders that PHP code reads with the fact shown at, the dashed line from the JavaScript of an app to its PHP route, and the import map of Symfony. The sixth of seven files on the PHP reader; the owner accepted the plan on 2026-12-23."
 tags: [ikarita, spec, php, issue-9]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T09:06:49+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T09:28:00+09:00" }
 ---
 
 This file is the sixth of seven files on the PHP reader (release C,
@@ -162,6 +162,19 @@ JavaScript to the controller, each one right, and 3 content folders.
 Passbolt: GitHub and Google by address. wallabag: its own update address.
 Monolog: Telegram, IFTTT and Mandrill. A Laravel 9 app with a Nuxt 2
 frontend: no schedule (its one line is a comment) and no false service.
+
+# Size and speed
+
+- **The binary:** 19 942 416 bytes, 0.17 MB more than release B. The whole
+  PHP reader adds 2.29 MB; the limit is 2.6 MB (the lead, 2026-12-24).
+- **The speed:** release C does more work with the same processor time as
+  release B: Monica 7 % less, Passbolt and BookStack the same, wallabag 1 %
+  more (2026-12-24, the third best of 9 runs). The savings: a provider, a
+  kernel, a plugin class and a route file of `config/` are parsed one time
+  and not two, and a file with an address only in a comment (for example
+  the one of its licence) is not walked again.
+- The speed test of 31d took 1.04 to 1.30 s for the first run in its new
+  repository, on a computer with other work (release B: 1.02 to 1.16 s).
 
 # Related
 
