@@ -39,6 +39,7 @@ fn site(root: PathBuf) -> Site<'static> {
         page: std::sync::Mutex::new("<!doctype html>{\"served\":true}".to_owned()),
         policy: "default-src 'none'; connect-src 'self'".to_owned(),
         view: ikarita_view::served::files("0.1.0"),
+        reader: super::read::Reader::new(root.clone(), &["lib/a.ts".to_owned()]),
         editor: super::describe::Editor::new(root, Vec::new()),
         map: ikarita_model::Map {
             format: ikarita_model::FORMAT,
@@ -119,6 +120,7 @@ fn each_call_but_the_page_needs_the_key() {
             ("POST", "/description"),
             ("POST", "/commit"),
             ("POST", "/share"),
+            ("POST", "/read"),
         ] {
             let answer = site.answer(&request(method, path, &headers, b"{}"));
             assert_eq!(answer.status, 403, "{method} {path} {key:?}");
@@ -128,6 +130,8 @@ fn each_call_but_the_page_needs_the_key() {
     for (path, kind) in [
         ("/edit.js", "text/javascript; charset=utf-8"),
         ("/edit.css", "text/css; charset=utf-8"),
+        ("/read.js", "text/javascript; charset=utf-8"),
+        ("/read.css", "text/css; charset=utf-8"),
     ] {
         let file = site.answer(&request("GET", path, &[HOST], b""));
         assert_eq!((file.status, file.kind), (200, kind));
@@ -186,6 +190,37 @@ fn a_post_from_another_origin_is_refused() {
         assert_eq!(post(origin), 403, "{origin}");
     }
     assert_eq!(post("http://127.0.0.1:4400"), 201);
+}
+
+/// The text of a file has the rules of each other call (34a), and no
+/// browser keeps it.
+#[test]
+fn read_needs_the_host_the_key_and_the_origin_and_is_never_kept() {
+    let site = site(folder("read"));
+    let body = br#"{"file":"lib/a.ts"}"#;
+    let read = |headers: &[(&str, &str)]| site.answer(&request("POST", "/read", headers, body));
+    let good = read(&[HOST, WITH_KEY, ("origin", "http://127.0.0.1:4400")]);
+    assert_eq!((good.status, good.kind), (200, "application/json"));
+    let bytes = String::from_utf8(answer_bytes(&good)).expect("text");
+    assert!(bytes.contains("\r\nCache-Control: no-store\r\n"));
+    assert!(bytes.contains("\r\nX-Content-Type-Options: nosniff\r\n"));
+    assert!(bytes.contains("use client"));
+    assert_eq!(read(&[HOST]).status, 403);
+    assert_eq!(read(&[("host", "evil.example"), WITH_KEY]).status, 421);
+    for origin in ["null", "http://evil.example", "http://127.0.0.1:4401"] {
+        let answer = read(&[HOST, WITH_KEY, ("origin", origin)]);
+        assert_eq!((answer.status, answer.body.len()), (403, 0), "{origin}");
+    }
+    // Only `POST /read` reads, and no path is in an address.
+    for path in [
+        "/read",
+        "/read/lib/a.ts",
+        "/lib/a.ts",
+        "/read?file=lib/a.ts",
+    ] {
+        let answer = site.answer(&request("GET", path, &[HOST, WITH_KEY], b""));
+        assert_eq!((answer.status, answer.body.len()), (404, 0), "{path}");
+    }
 }
 
 #[test]

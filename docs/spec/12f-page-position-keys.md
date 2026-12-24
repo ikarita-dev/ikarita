@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the position and the keys"
 description: "Specifies the position of the interactive page: its exact text in the address, the encoding, the defaults, home, the start, a position that names a part that does not exist, the history of the browser, Share position and the button Share of a local page, and the keys and the rules of accessibility."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T17:43:39+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T01:40:25+09:00" }
 ---
 
 This file specifies the position of the interactive page (D81): its text,
@@ -158,6 +158,7 @@ does not scroll (12g).
 | an action that changes only `sel` (a click on a box, Close, Escape that closes the card, a link of the card to a box of the same level) | the same entry (`history.replaceState`) |
 | the start, and the canonical text after the steps of a position | the same entry (`history.replaceState`) |
 | the reader goes back or forward, or changes the text after `#` | the page reads the address and draws it (`popstate` and `hashchange`); no new entry |
+| a text of a file opens over the map ([34a](/spec/34a-read-files.md), D815) | a new entry with the same address; it goes when the text closes |
 
 So the Back key of the browser goes back one level or one view, and a
 series of selected parts does not fill the history. An action that does

@@ -2,6 +2,7 @@
 
 ## 2026-12-25
 
+- Read a file in the map (I7) is built on the branch `feat/read-files`; the version is not raised and nothing is published. A click on a file of the list opens its text over the map of `ikarita open`: Markdown as a document, each other text file with line numbers; a part has the button `Read the file` on its card. The server gives the text (`POST /read`), with `pulldown-cmark` as a new library. The new spec is [34a](/spec/34a-read-files.md), and the rows are D810 to D815.
 - The owner asked to read the Markdown files of the list in the browser. It is I7 of the [initiatives](/initiatives.md): a click on a file opens its text through the local server; a shared map never holds the text of a file.
 - The path of a request for Rust and Go moves up (I6 of the [initiatives](/initiatives.md)): the owner saw that a CakePHP app shows how a request moves and a Rust app does not. A picture of a real Rust app comes first, then the spec.
 - The owner asked the lead to keep improving ikarita and to document each initiative. The new page [initiatives](/initiatives.md) has the list, with the reason of each one and how to take it back. Planned for `0.1.0-alpha.28`: the pages to check after a change (33a), a page with no comments of its source, and speed tests that compare two sizes on one machine.

@@ -7,6 +7,7 @@ use serde_json::json;
 
 use super::describe::{BODY as DESCRIPTION_BODY, Editor};
 use super::http::{Answer, Request};
+use super::read::Reader;
 use crate::description_file::Homes;
 use crate::sharing::client::{self, Failure};
 use crate::snapshot::DescriptionFiles;
@@ -46,11 +47,14 @@ pub struct Site<'a> {
     pub files: Mutex<DescriptionFiles>,
     /// The content policy of the page.
     pub policy: String,
-    /// The files of the edit of a description (D526).
+    /// The files of the edit of a description and of the text of a
+    /// file (D526, 34a).
     pub view: Vec<ikarita_view::served::ServedFile>,
     pub forward: Forward,
     /// Save and Commit of a description (29c).
     pub editor: Editor,
+    /// The text of a file (34a).
+    pub reader: Reader,
     /// The map of the page, for the names of its parts.
     pub map: ikarita_model::Map,
     pub remake: Remake<'a>,
@@ -60,7 +64,7 @@ pub struct Site<'a> {
 #[must_use]
 pub fn body_limit(method: &str, path: &str) -> usize {
     match (method, path) {
-        ("POST", "/description" | "/commit") => DESCRIPTION_BODY,
+        ("POST", "/description" | "/commit" | "/read") => DESCRIPTION_BODY,
         ("POST", "/share") => SHARE_BODY,
         _ => 0,
     }
@@ -104,7 +108,7 @@ impl Site<'_> {
                 policy: self.policy.clone(),
             };
         }
-        // The files of the edit hold no data: no key (D391, D526).
+        // These files hold no data: no key (D391, D526).
         let file = self.view.iter().find(|file| file.path == request.path);
         if let (Some(file), "GET") = (file, request.method.as_str()) {
             return Answer {
@@ -139,6 +143,7 @@ impl Site<'_> {
             ("POST", "/commit") => self
                 .editor
                 .commit(&request.body, &self.map, |part| self.file_of(part)),
+            ("POST", "/read") => self.reader.answer(&request.body),
             ("POST", "/share") => self.share_post(request),
             ("DELETE", _) if path.starts_with("/share/") => {
                 self.share_delete(&path["/share/".len()..], request)

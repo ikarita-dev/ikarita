@@ -27,14 +27,14 @@ None.
 
 - [crate `ikarita-core`](../ikarita-core.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:8`](../../../../src/serve/describe.rs#L8)
 - [crate `ikarita-git`](../ikarita-git.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:9`](../../../../src/serve/describe.rs#L9)
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · 2 relations of parts inside · [`src/serve/describe.rs:10`](../../../../src/serve/describe.rs#L10)
-- [crate `ikarita-share`](../ikarita-share.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:194`](../../../../src/serve/routes.rs#L194)
-- [crate `ikarita-view`](../ikarita-view.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:50`](../../../../src/serve/routes.rs#L50)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · 3 relations of parts inside · [`src/serve/describe.rs:10`](../../../../src/serve/describe.rs#L10)
+- [crate `ikarita-share`](../ikarita-share.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:199`](../../../../src/serve/routes.rs#L199)
+- [crate `ikarita-view`](../ikarita-view.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:52`](../../../../src/serve/routes.rs#L52)
 - [module `ikarita::description_file`](description_file.md) · approximate · 2 relations of parts inside · [`src/serve/describe.rs:15`](../../../../src/serve/describe.rs#L15)
 - [module `ikarita::errors`](errors.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:16`](../../../../src/serve/describe.rs#L16)
 - [module `ikarita::messages`](messages.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:17`](../../../../src/serve/describe.rs#L17)
 - [module `ikarita::repository`](repository.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:18`](../../../../src/serve/describe.rs#L18)
-- [module `ikarita::sharing`](sharing.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:11`](../../../../src/serve/routes.rs#L11)
+- [module `ikarita::sharing`](sharing.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:12`](../../../../src/serve/routes.rs#L12)
 - [module `ikarita::shown`](shown.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:19`](../../../../src/serve/describe.rs#L19)
 - [module `ikarita::snapshot`](snapshot.md) · approximate · 2 relations of parts inside · [`src/serve/describe.rs:20`](../../../../src/serve/describe.rs#L20)
 - [module `ikarita::snapshot_map`](snapshot_map.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:21`](../../../../src/serve/describe.rs#L21)
@@ -43,7 +43,7 @@ Indirect: 29 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · 3 relations of parts inside · [`src/commands/open/served.rs:17`](../../../../src/commands/open/served.rs#L17)
+- [module `ikarita::commands`](commands.md) · approximate · 4 relations of parts inside · [`src/commands/open/served.rs:18`](../../../../src/commands/open/served.rs#L18)
 
 Indirect: 17 more parts, through the parts above.
 
@@ -53,7 +53,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 3 parts inside, 14 related parts outside and 22 relations.
+This part has 4 parts inside, 14 related parts outside and 27 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -65,5 +65,9 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [module `ikarita::serve::http`](serve/http.md) · The HTTP/1.1 of the local server (23b, D348): one request on one connection, read with limits of size and time, and one answer with `Connection: close`. · uses 0, used by 2
-- [module `ikarita::serve::routes`](serve/routes.md) · The routes of the local server and its safety rules (23b, D348): the `Host`, the key, the `Origin`, `OPTIONS`, no path from the request. · uses 8, used by 2
+- [module `ikarita::serve::routes`](serve/routes.md) · The routes of the local server and its safety rules (23b, D348): the `Host`, the key, the `Origin`, `OPTIONS`, no path from the request. · uses 9, used by 3
+
+### Row 3
+
+- [module `ikarita::serve::http`](serve/http.md) · The HTTP/1.1 of the local server (23b, D348): one request on one connection, read with limits of size and time, and one answer with `Connection: close`. · uses 0, used by 3
+- [module `ikarita::serve::read`](serve/read.md) · Gives the page the text of one file at the click of a person, so they can read a document or the code of a part in the map. · uses 3, used by 2

@@ -125,7 +125,10 @@ fn the_page_starts_at_the_position_of_the_address_else_at_start() {
     assert!(code.contains("href.includes('#')"));
     assert!(!code.contains("view: 'structure', open: data.homeOpen, sel: null };\n  draw"));
     // The history: pushState for a new view or level, replaceState else.
-    assert!(code.contains("window.history[push ? 'pushState' : 'replaceState']"));
+    // The entry of a text that closes is replaced (34a).
+    assert!(code.contains(
+        "window.history[push && !window.history.state?.read ? 'pushState' : 'replaceState']"
+    ));
     assert!(code.contains("!how.replace && (level || view)"));
     assert!(code.contains("window.addEventListener('popstate',"));
     assert!(code.contains("window.addEventListener('hashchange',"));

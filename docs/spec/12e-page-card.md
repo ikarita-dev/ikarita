@@ -3,7 +3,7 @@ type: Spec
 title: "ikarita v0 spec — the interactive page: the card"
 description: "Specifies the card of the selected part: when it shows, where it lies, each section in order with its exact words, what the map did not look for in the code of the part, how a place in the code shows and when it is a link, and the large card."
 tags: [ikarita, spec]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T20:54:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T01:40:25+09:00" }
 ---
 
 This file specifies the card: the detail of the selected part (D43). It
@@ -87,6 +87,9 @@ after it (600, background `--panel-3`, a 1 px border `--line`, padding 0
      of [The map of a level](/spec/12b-page-map.md).
    - `Go to this part`, the main button, for an outside box. It shows the
      part: the level that it is on, with the part selected.
+   - `Read the file`, for a part whose place is in a file. It opens the text
+     of this file; only a page of the local server has it
+     ([34a](/spec/34a-read-files.md), D811).
    - `Close`, always. It removes the selection; the card closes at each
      size.
    A button: a 1 px border `--line-bright`, background `--panel`, padding
