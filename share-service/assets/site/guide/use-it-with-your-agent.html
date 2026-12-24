@@ -1,16 +1,17 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.22 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.23 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>Use it with your agent: the guide of ikarita</title>
-<meta name="description" content="Let a coding agent install ikarita and open the map for you, then ask it what a change can break before it writes code.">
+<meta name="description" content="What to ask your coding agent when ikarita is installed: open the map, share it, and say what a change can break before it writes code.">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
+<link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.22">
-<script src="/site/site.js?v=0.1.0-alpha.22"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.23">
+<script src="/site/site.js?v=0.1.0-alpha.23"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -19,7 +20,7 @@
 <meta property="og:image:alt" content="ikarita: Understand any codebase at a glance.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Use it with your agent: the guide of ikarita">
-<meta property="og:description" content="Let a coding agent install ikarita and open the map for you, then ask it what a change can break before it writes code.">
+<meta property="og:description" content="What to ask your coding agent when ikarita is installed: open the map, share it, and say what a change can break before it writes code.">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -62,16 +63,23 @@
 </nav>
 <main id="main" class="g-text">
 <h1>Use it with your agent</h1>
-<p class="g-lede">A coding agent can install ikarita and open the map for you. The map is also text in the repository, so the agent can read it before it changes the code.</p>
-<section aria-labelledby="prompt">
-<h2 id="prompt"><a href="#prompt">Prompt for your agent</a></h2>
-<p>Copy this prompt into your coding agent, for example Claude Code or Codex. The agent reads the <a href="/llms.txt">page for agents</a>, installs ikarita when it is missing, and gives you a link to the map of each repository that you name.</p>
-<div class="command ask agent-ask"><code>Read https://ikarita.dev/llms.txt. If `ikarita` is not installed, install it with the install script that the page gives. Then, in each repository that I name, run `ikarita open` to show me the map, and `ikarita share` to give me a link I can copy. Both make the map from the code and change no file. Do not run `ikarita map`: it writes the map into the repository.</code><button type="button" class="copy" data-copy="Read https://ikarita.dev/llms.txt. If `ikarita` is not installed, install it with the install script that the page gives. Then, in each repository that I name, run `ikarita open` to show me the map, and `ikarita share` to give me a link I can copy. Both make the map from the code and change no file. Do not run `ikarita map`: it writes the map into the repository." hidden>Copy</button></div>
-<p>When you are at the same computer, the agent runs <code>ikarita open</code>, and the map opens in your browser. For a link that you can copy, or when the agent runs in the cloud, it also runs <code>ikarita share <span class="nw">--days 7</span> <span class="nw">--json</span></code>: the link stops after 7 days. Each person with the complete link can open the map, so the agent gives the link only to you.</p>
-<p><code>open</code> and <code>share</code> make the map themselves, from the code, and change no file of your working folder; in a repository that already has <code>docs/ikarita/</code>, they also install the git hooks and the merge driver, inside <code>.git</code>, when they are missing. <code>ikarita map</code> writes the map into the repository, so the agent does not run it. Run it yourself when you want the map there, kept current at each commit.</p>
+<p class="g-lede">With ikarita installed, your agent can open the map for you, and read it before it changes the code.</p>
+<p id="prompt">Not installed yet? Your agent can do that too: <a href="/guide/#agent">paste one line</a>.</p>
+<section aria-labelledby="next">
+<h2 id="next"><a href="#next">What to ask next</a></h2>
+<p>Start a new session of your agent in the repository, so that it finds the skill. Then ask in your own words, for example:</p>
+<div class="command ask"><code>Open the ikarita map of this repository.</code><button type="button" class="copy" data-copy="Open the ikarita map of this repository." hidden>Copy</button></div>
+<p class="g-does">The agent runs <code>ikarita open</code>, and the map opens in your browser. It is the map of the code as it is now, also with no map in the repository. No file of your working folder changes.</p>
+<div class="command ask"><code>Give me a link to the map that I can send to a colleague.</code><button type="button" class="copy" data-copy="Give me a link to the map that I can send to a colleague." hidden>Copy</button></div>
+<p class="g-does">The agent runs <code>ikarita share <span class="nw">--days 7</span> <span class="nw">--json</span></code> and gives you the link. It stops after 7 days, and each person with the complete link can open the map. This also works when your agent runs in the cloud.</p>
+<div class="command ask"><code>I want to change shop-store. Which parts use it, and what can my change break?</code><button type="button" class="copy" data-copy="I want to change shop-store. Which parts use it, and what can my change break?" hidden>Copy</button></div>
+<p class="g-does">The agent reads the page of the part, with “Used by” and “Uses”, then checks the code. Use the names of your own parts.</p>
+<div class="command ask"><code>Keep the map in this repository.</code><button type="button" class="copy" data-copy="Keep the map in this repository." hidden>Copy</button></div>
+<p class="g-does">The agent runs <code>ikarita map</code>. This one writes files into the repository, and git hooks then keep the map current at each commit. <a href="/guide/#map">What it writes</a></p>
+<p>In a repository that already has <code>docs/ikarita/</code>, <code>open</code> and <code>share</code> also install the git hooks and the merge driver, inside <code>.git</code>, when they are missing.</p>
 </section>
 <section aria-labelledby="skill">
-<h2 id="skill"><a href="#skill">Install the skill</a></h2>
+<h2 id="skill"><a href="#skill">The skill</a></h2>
 <p>The skill tells an agent how to show you the map, how to read it, how to keep it, and how to write a missing description. The <a href="/guide/#install">install script</a> installs it. The first <code>ikarita map</code> in a repository also installs it for you, as it installs the git hooks:</p>
 <div class="command"><code>ikarita map</code><button type="button" class="copy" data-copy="ikarita map" hidden>Copy</button></div>
 <p>It writes <code>~/.claude/skills/ikarita/SKILL.md</code> when you have <code>~/.claude</code>, and <code>~/.agents/skills/ikarita/SKILL.md</code> when you have <code>~/.agents</code>, which other agent tools read. It never writes over a skill that ikarita did not write, and it prints where it wrote. After an update of ikarita, the next <code>ikarita map</code> updates the skill. It does nothing in CI, with <code>ikarita map --no-skill</code>, or when <code>IKARITA_NO_SKILL=1</code> is set.</p>
@@ -81,9 +89,8 @@
 </section>
 <section aria-labelledby="before">
 <h2 id="before"><a href="#before">Ask before a change</a></h2>
-<p>Use the names of your own parts. The agent reads the page of the part, with “Used by” and “Uses”.</p>
+<p>These use the map in the repository, <code>docs/ikarita/</code>.</p>
 <div class="command ask"><code>Read the map in docs/ikarita/ and explain the architecture of this repository in ten lines.</code><button type="button" class="copy" data-copy="Read the map in docs/ikarita/ and explain the architecture of this repository in ten lines." hidden>Copy</button></div>
-<div class="command ask"><code>I want to change shop-store. Which parts use it, and what can my change break?</code><button type="button" class="copy" data-copy="I want to change shop-store. Which parts use it, and what can my change break?" hidden>Copy</button></div>
 <div class="command ask"><code>I want to add a discount code to an order. Which parts must change? Use the map, then check the code.</code><button type="button" class="copy" data-copy="I want to add a discount code to an order. Which parts must change? Use the map, then check the code." hidden>Copy</button></div>
 <div class="command ask"><code>Which parts use the database shop-production, and where in the code?</code><button type="button" class="copy" data-copy="Which parts use the database shop-production, and where in the code?" hidden>Copy</button></div>
 </section>
@@ -124,6 +131,7 @@
 <div class="foot-cols">
 <nav aria-labelledby="foot-get"><h2 id="foot-get">Get it</h2><ul><li><a href="https://github.com/ikarita-dev/ikarita">GitHub</a></li><li><a href="https://crates.io/crates/ikarita">crates.io</a></li><li><a href="https://github.com/ikarita-dev/ikarita/releases">Releases</a></li></ul></nav>
 <nav aria-labelledby="foot-read"><h2 id="foot-read">Read</h2><ul><li><a href="/guide/">Guide</a></li><li><a href="https://github.com/ikarita-dev/ikarita#licence">Licence: <span class="nw">MIT OR Apache-2.0</span></a></li></ul></nav>
+<nav aria-labelledby="foot-agents"><h2 id="foot-agents">For agents</h2><ul><li><a href="/setup.md">setup.md</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></nav>
 <nav aria-labelledby="foot-shared"><h2 id="foot-shared">Shared maps</h2><ul><li><a href="/privacy">Privacy</a></li><li><a href="/privacy#report">Report a map</a></li></ul></nav>
 </div>
 </div>
