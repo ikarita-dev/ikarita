@@ -43,9 +43,9 @@ packages, scripts and notebooks are complete as planned.
 - **The install with Rust** shows `cargo install` first, which each person
   with Rust has. `cargo binstall` needs an extra tool.
 
-We compared the map with public projects: in khoj, all 44 lines from the
-website to the API are right, and all 44 notebooks of fastbook have their
-title.
+We compared the map with public projects: in khoj, the 44 lines from
+the website to the API are all right, and 11 calls with `useSWR` have no line
+yet. All 44 notebooks of fastbook have their title.
 
 **What the map does not find in Python:**
 
@@ -525,6 +525,7 @@ code files, and the imports between them. It does not find yet:
   server routes of Nuxt (the pages and routes of Next.js, Astro and
   SvelteKit, and the pages of Nuxt, are on the map);
 - the code that uses a database of a Wrangler file of Cloudflare;
+- a call by path through `useSWR`;
 - the template of a Vue, Svelte or Astro component: a component that a
   template uses with no import line (global registration, the
   auto-imports of Nuxt) has no line to it. The first page of the map says

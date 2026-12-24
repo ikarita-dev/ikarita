@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T12:52:45+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T13:34:52+09:00" }
 ---
 
 ## Question
@@ -647,6 +647,35 @@ which the release `0.1.0-alpha.23` adds after its publish by hand.
   - In `python-django-routes`, `open` on the old map gives exit 0, `check` of
     `0.1.0-alpha.23` on the new map gives exit 2, and a text that
     `0.1.0-alpha.23` wrote stays, with no mark that the code changed.
+
+The release `0.1.0-alpha.25` (release C of the Python reader, `32g`, D635 to
+D639, D679 and D700 to D710: the schedules, the services by address, the
+content and model files, the notebooks and the line from a website to the
+app beside it; `cargo install` first with Rust, D711) is prepared, and
+nothing is published. The branch starts from the merge of
+`fix/binstall-note` into `development` (b84127a6). It adds no crate: the list
+of `.github/release/publish-new-crates.sh` is empty (its dry run says
+"nothing to publish"), and the job `crates` publishes the fifteen crates with
+Trusted Publishing. `cargo xtask view --check 0.1.0-alpha.25` passes; the
+views of `0.1.0-alpha.2` to `0.1.0-alpha.24` do not change. The map data
+keeps format 8 and the snapshot version 10:
+
+- **An older share.** The live map that `0.1.0-alpha.24` made for its site
+  differs from the one of `0.1.0-alpha.20` only in `made`, so the test of
+  the older shares gives both the same file (`snapshot-10.json`). A real
+  share that a release build of `0.1.0-alpha.24` (52fbc0f9) sent to a local
+  service with this commit also opened with its view.
+- **A repository on `0.1.0-alpha.24`.** A release build of `0.1.0-alpha.24`
+  (52fbc0f9) made the map of each example of `testdata/examples/` that it can
+  read (172), then a release build of this commit ran on each.
+  - The 150 examples with no Python change only their version. No example has
+    a website beside an API in another language, so the new lines of D708 at
+    an update show only in the two examples with FastAPI.
+  - New pages come in 7 of the 22 examples with Python: jobs, services,
+    content folders and notebooks. No page goes.
+  - In `mixed-react-fastapi`, `open` on the old map gives exit 0, `check` of
+    `0.1.0-alpha.24` on the new map gives exit 2, and a text that
+    `0.1.0-alpha.24` wrote stays, with no mark that the code changed.
 
 **What is built.** `.github/workflows/release.yml`, as
 [16b](/spec/16b-tests-release.md) says ("The release" and "The workflow
