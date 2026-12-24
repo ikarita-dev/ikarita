@@ -1,16 +1,20 @@
 # ikarita
 
 > ikarita is a CLI tool. It reads the Rust, Go, TypeScript, JavaScript,
-> Ruby and PHP code of one git repository and draws a map of its parts. The map
+> Ruby, PHP and Python code of one git repository and draws a map of its parts. The map
 > answers four questions: What is the architecture now? What does each part
-> do? What changed? What does each part impact? Version 0.1.0-alpha.22, for
+> do? What changed? What does each part impact? Version 0.1.0-alpha.23, for
 > macOS and Linux. Windows is not supported yet.
+
+To install ikarita and open the map for a person, follow
+https://ikarita.dev/setup.md. It says what to show the person first, and when
+to wait for a yes. This page is the reference of the commands.
 
 ## Install
 
     curl -fsSL https://ikarita.dev/install.sh | sh
 
-- The script installs ikarita 0.1.0-alpha.22 in ~/.local/bin after it checks
+- The script installs ikarita 0.1.0-alpha.23 in ~/.local/bin after it checks
   the SHA-256 of the download. Then it runs `ikarita skill`, which installs
   the skill for coding agents. It needs no Rust.
 - IKARITA_VERSION=<version> installs another version.
@@ -18,8 +22,8 @@
   IKARITA_NO_SKILL=1 does not install the skill.
 - When the folder is not in PATH, the script prints the line to add. Until
   a new shell reads it, run ~/.local/bin/ikarita.
-- With Rust: `cargo binstall ikarita@0.1.0-alpha.22` (no build), or
-  `cargo install ikarita --locked --version 0.1.0-alpha.22` (it needs Rust
+- With Rust: `cargo binstall ikarita@0.1.0-alpha.23` (no build), or
+  `cargo install ikarita --locked --version 0.1.0-alpha.23` (it needs Rust
   1.89 or later and a C compiler).
 
 ## What the map shows
@@ -33,6 +37,9 @@
   plain PHP, with their classes, services and static folder, and the
   routes, views, commands and declared schedules of the frameworks. Not
   yet: the routes that a package adds. Not planned: the hooks of WordPress.
+- For Python: Django projects, FastAPI and Flask apps, packages and scripts,
+  with their imports, services, database engine and static folders. Not yet:
+  the routes, commands, schedules, content folders and notebooks.
 - Not covered yet: content and static folders of Go and Rust, and the
   source folder of a Wrangler file.
 
@@ -75,6 +82,7 @@ Run each command in a folder of the git repository.
 
 ## More
 
-- The guide: https://ikarita.dev/guide/
-- Use it with your agent: https://ikarita.dev/guide/use-it-with-your-agent
-- The source: https://github.com/ikarita-dev/ikarita
+- [Set up ikarita for a person](https://ikarita.dev/setup.md): the steps for an agent
+- [The guide](https://ikarita.dev/guide/): for a person, each step with its output
+- [Use it with your agent](https://ikarita.dev/guide/use-it-with-your-agent): what to ask
+- [The source](https://github.com/ikarita-dev/ikarita)

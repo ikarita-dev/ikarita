@@ -8,6 +8,7 @@
 #![allow(clippy::disallowed_types)]
 
 mod install {
+    mod profile;
     pub mod setup;
 }
 

@@ -1,16 +1,17 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.22 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.23 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>ikarita: the map of your code</title>
-<meta name="description" content="ikarita is a CLI tool. It reads Rust, Go, TypeScript, JavaScript, Ruby and PHP code and draws a map of its parts. Git hooks and CI keep it current.">
+<meta name="description" content="ikarita is a CLI tool. It reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python code and draws a map of its parts. Git hooks and CI keep it current.">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
+<link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.22">
-<script src="/site/site.js?v=0.1.0-alpha.22"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.23">
+<script src="/site/site.js?v=0.1.0-alpha.23"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -19,7 +20,7 @@
 <meta property="og:image:alt" content="ikarita: Understand any codebase at a glance.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="ikarita: the map of your code">
-<meta property="og:description" content="ikarita is a CLI tool. It reads Rust, Go, TypeScript, JavaScript, Ruby and PHP code and draws a map of its parts. Git hooks and CI keep it current.">
+<meta property="og:description" content="ikarita is a CLI tool. It reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python code and draws a map of its parts. Git hooks and CI keep it current.">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -41,11 +42,16 @@
 <div>
 <h1 id="title">Understand any codebase at a glance.</h1>
 <p class="subtitle">The map of your code</p>
-<p class="lede">ikarita is a CLI tool. It reads Rust, Go, TypeScript, JavaScript, Ruby and PHP code and draws a map of its parts. Git hooks and CI keep it current.</p>
+<p class="lede">ikarita is a CLI tool. It reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python code and draws a map of its parts. Git hooks and CI keep it current.</p>
 <p class="lede-note"><span class="nw">For macOS and Linux.</span> <span class="nw">Windows is not supported yet.</span></p>
+<div class="hero-agent">
+<h2>Let your agent do it</h2>
+<div class="command ask agent-ask"><code>Read <span class="nw">https://ikarita.dev/setup.md</span> <span class="nw">and follow it.</span></code><button type="button" class="copy" data-copy="Read https://ikarita.dev/setup.md and follow it." hidden>Copy</button></div>
+<p>Paste this line into Claude Code, Codex or another coding agent. Nothing is installed or changed until you say yes.</p>
+</div>
 <div class="actions">
-<a class="btn" href="#install">Install</a>
-<a class="btn btn-quiet" href="https://github.com/ikarita-dev/ikarita">GitHub</a>
+<a class="btn btn-quiet" href="#install">What it will do</a>
+<a class="btn btn-quiet" href="#by-hand">Do it yourself</a>
 </div>
 </div>
 <div class="term" role="figure" aria-label="The main commands">
@@ -121,6 +127,23 @@
 <section class="install" id="install" aria-labelledby="install-title">
 <div class="in">
 <h2 class="section-title" id="install-title">Install</h2>
+<div class="agent-way" id="prompt">
+<h3 class="way-title">Let your agent do it</h3>
+<p class="agent-lede">Open Claude Code, Codex or another coding agent in your repository, and paste this line:</p>
+<div class="command ask agent-ask"><code>Read <span class="nw">https://ikarita.dev/setup.md</span> <span class="nw">and follow it.</span></code><button type="button" class="copy" data-copy="Read https://ikarita.dev/setup.md and follow it." hidden>Copy</button></div>
+<h4 id="agent-steps">What your agent will do</h4>
+<ol class="agent-steps" aria-labelledby="agent-steps">
+<li><strong>It looks first.</strong> It checks your system, git, your <code>PATH</code> and what is there already.</li>
+<li><strong>It shows a list and stops.</strong> The list says what it installs and what it changes. <a href="/guide/#agent-list">See an example</a></li>
+<li><strong>It installs after your yes.</strong> <span class="nw">ikarita 0.1.0-alpha.23</span> and its skill for agents, with the official script.</li>
+<li><strong>It opens the map.</strong> It says what the map shows, and what it installed and changed.</li>
+</ol>
+<p class="agent-promise">Nothing is installed or changed until you say yes.</p>
+<p class="agent-never">No <code>sudo</code>, no password, no change in your code. ikarita sends nothing unless you ask for a link.</p>
+<p class="agent-read">You can read all of it before you paste: <a href="/setup.md">setup.md</a>, the instructions, and <a href="/install.sh">install.sh</a>, the script.</p>
+</div>
+<div class="by-hand" id="by-hand">
+<h3 class="way-title">Or do it yourself</h3>
 <ul class="platforms" aria-label="Platforms">
 <li><span class="platform" role="group" tabindex="0" aria-label="macOS: Supported" aria-describedby="platform-macos">
 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4.5"/><path d="M12.6 3c-1.6 3.4-2.1 6.6-1.6 9.6h1.8c-.1 2.9.3 5.7 1 8.4"/><path d="M8 8.2v1.6M16 8.2v1.6"/><path d="M7.6 15.4c2.7 1.8 6.1 1.8 8.8 0"/></svg>
@@ -138,26 +161,21 @@
 <span class="platform-tip" role="tooltip" id="platform-windows">Windows is not supported yet</span>
 </span></li>
 </ul>
-<p class="needs">It needs git 2.31 or later. Rust code also needs <code>cargo</code>, and Go code needs <code>go</code>. TypeScript, JavaScript, Ruby and PHP need nothing more.</p>
+<p class="needs">It needs git 2.31 or later. Rust code also needs <code>cargo</code>, and Go code needs <code>go</code>. TypeScript, JavaScript, Ruby, PHP and Python need nothing more.</p>
 <div class="options">
 <div class="option">
-<h3>macOS and Linux</h3>
+<h4>macOS and Linux</h4>
 <div class="command"><code><span class="nw">curl -fsSL</span> <span class="nw">https://ikarita.dev/install.sh</span> <span class="nw">| sh</span></code><button type="button" class="copy" data-copy="curl -fsSL https://ikarita.dev/install.sh | sh" hidden>Copy</button></div>
-<p class="option-note">It checks the download, and installs <span class="nw">ikarita 0.1.0-alpha.22</span> and the skill for your agents. No Rust needed.</p>
+<p class="option-note">It checks the download, and installs <span class="nw">ikarita 0.1.0-alpha.23</span> and the skill for your agents. No Rust needed.</p>
 </div>
 <div class="option">
-<h3>With Rust</h3>
-<div class="command"><code><span class="nw">cargo binstall</span> <span class="nw">ikarita@0.1.0-alpha.22</span></code><button type="button" class="copy" data-copy="cargo binstall ikarita@0.1.0-alpha.22" hidden>Copy</button></div>
+<h4>With Rust</h4>
+<div class="command"><code><span class="nw">cargo binstall</span> <span class="nw">ikarita@0.1.0-alpha.23</span></code><button type="button" class="copy" data-copy="cargo binstall ikarita@0.1.0-alpha.23" hidden>Copy</button></div>
 <p class="option-note">The same binary, with no build. <a href="/guide/#install">Build from source</a></p>
 </div>
 </div>
-<div class="agent-prompt" id="prompt">
-<h3>Or ask your agent</h3>
-<p>Paste this into Claude Code, Codex or another coding agent. It installs ikarita and gives you a link to the map. It changes no file of your code.</p>
-<div class="command ask agent-ask"><code>Read https://ikarita.dev/llms.txt. If `ikarita` is not installed, install it with the install script that the page gives. Then, in each repository that I name, run `ikarita open` to show me the map, and `ikarita share` to give me a link I can copy. Both make the map from the code and change no file. Do not run `ikarita map`: it writes the map into the repository.</code><button type="button" class="copy" data-copy="Read https://ikarita.dev/llms.txt. If `ikarita` is not installed, install it with the install script that the page gives. Then, in each repository that I name, run `ikarita open` to show me the map, and `ikarita share` to give me a link I can copy. Both make the map from the code and change no file. Do not run `ikarita map`: it writes the map into the repository." hidden>Copy</button></div>
-</div>
 <div class="then">
-<h3>Then, in your repository</h3>
+<h4>Then, in your repository</h4>
 <ol class="then-steps">
 <li><code>ikarita map</code><span>writes the map and the git hooks; commit it</span></li>
 <li><code>ikarita open</code><span>opens the map in the browser</span></li>
@@ -165,12 +183,13 @@
 <a class="guide-link" href="/guide/">Read the guide <span class="arrow" aria-hidden="true">&rarr;</span></a>
 </div>
 </div>
+</div>
 </section>
 
 <section class="limits" aria-label="Limits">
 <div class="in">
-<p><strong>On the map:</strong> the code, the outside services, databases and jobs that it proves, the <a href="/guide/read-the-map#folders">static files that a website serves</a> and the content that the code reads (TypeScript, JavaScript, Ruby and PHP).</p>
-<p><strong>Not on the map yet:</strong> the routes that a PHP package adds, the content and static folders of Go, Rust and a Wrangler file, the cron jobs of a server, and the routes of Express, Hono, Fastify, Remix and React Router. <a href="/guide/read-the-map#not-there">All the limits</a></p>
+<p><strong>On the map:</strong> the code, the outside services, databases and jobs that it proves, the <a href="/guide/read-the-map#folders">static files that a website serves</a> (TypeScript, JavaScript, Ruby, PHP and Python), and the content that the code reads (not for Python yet).</p>
+<p><strong>Not on the map yet:</strong> the routes, commands and schedules of Python, the routes that a PHP package adds, the content and static folders of Go, Rust and a Wrangler file, the cron jobs of a server, and the routes of Express, Hono, Fastify, Remix and React Router. <a href="/guide/read-the-map#not-there">All the limits</a></p>
 <p><strong>PHP is complete as planned:</strong> Laravel, Symfony, CakePHP and plain PHP. The map does not follow the hooks of WordPress, and this is not planned.</p>
 </div>
 </section>
@@ -184,6 +203,7 @@
 <div class="foot-cols">
 <nav aria-labelledby="foot-get"><h2 id="foot-get">Get it</h2><ul><li><a href="https://github.com/ikarita-dev/ikarita">GitHub</a></li><li><a href="https://crates.io/crates/ikarita">crates.io</a></li><li><a href="https://github.com/ikarita-dev/ikarita/releases">Releases</a></li></ul></nav>
 <nav aria-labelledby="foot-read"><h2 id="foot-read">Read</h2><ul><li><a href="/guide/">Guide</a></li><li><a href="https://github.com/ikarita-dev/ikarita#licence">Licence: <span class="nw">MIT OR Apache-2.0</span></a></li></ul></nav>
+<nav aria-labelledby="foot-agents"><h2 id="foot-agents">For agents</h2><ul><li><a href="/setup.md">setup.md</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></nav>
 <nav aria-labelledby="foot-shared"><h2 id="foot-shared">Shared maps</h2><ul><li><a href="/privacy">Privacy</a></li><li><a href="/privacy#report">Report a map</a></li></ul></nav>
 </div>
 </div>

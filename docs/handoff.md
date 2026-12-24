@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-24"
 description: "The state of the work on ikarita: the published version, the release that is prepared, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T10:35:45+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T11:25:05+09:00" }
 ---
 
 # Handoff — the state of 2026-12-24
@@ -17,15 +17,16 @@ and the newest entries of the [log](/log.md).
 - **Published:** `0.1.0-alpha.21` (2026-12-24), tag `v0.1.0-alpha.21` on
   `b2738dca`. Fourteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
-- **Prepared, not published:** `0.1.0-alpha.22` (section 2).
+- **In publication:** `0.1.0-alpha.22`. **Prepared, not published:**
+  `0.1.0-alpha.23` (section 2).
 - **Ruby is complete:** releases A, B and C (specs `27a` to `27e`) are in
   `0.1.0-alpha.13`, `0.1.0-alpha.14` and `0.1.0-alpha.15`. Issue #8 is
   closed.
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `release/0.1.0-alpha.22`, `feat/python-a` and
-  `feat/python-b` (section 3), and the branches of the audit (below). `feat/description-file`, `chore/ci-macos-and-prompt` and
+- **Branches with work on them:** `release/0.1.0-alpha.23`, `feat/python-b` and
+  `feat/python-c` (section 3), and the branches of the audit (below). `feat/description-file`, `chore/ci-macos-and-prompt` and
   `release/0.1.0-alpha.19` are merged into `development`; delete them only
   with the owner's yes.
 - **The audit of December** runs on its own branches. Its reports are on
@@ -41,6 +42,17 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.23`** (prepared on `release/0.1.0-alpha.23`, not
+  published): release A of the Python reader
+  ([32a](/spec/32a-python-reader.md) to
+  [32e](/spec/32e-python-examples.md)): the Django, FastAPI and Flask apps,
+  packages and scripts, their imports, descriptions, services, database
+  engine and static folders; and the install by an agent
+  ([30b](/spec/30b-agent-install.md)): the line to paste, `setup.md` and the
+  sitemap. **It adds the fifteenth crate, `ikarita-reader-python`,** which
+  needs a first publish by hand, with a token for `ikarita-model` and
+  `ikarita-reader-python`, then its trusted publisher (`16b`, "A new
+  crate").
 - **`0.1.0-alpha.22`** (prepared on `release/0.1.0-alpha.22`, not
   published): release C of the PHP reader
   ([31f](/spec/31f-php-jobs-addresses.md), D580 to D584 and D656 to D659):
@@ -82,12 +94,11 @@ The order of the next releases (the owner, 2026-12-23):
    schedules, the addresses, the content folders and the
    calls of the JavaScript. Issue #9 closes with this release.
 2. **Python (issue #10), in three small releases** (specs `32a` to `32h`).
-   Release A is built on the branch `feat/python-a`, and release B (the
-   routes, the templates, the commands and the MCP tools) on
-   `feat/python-b`, which starts from it. Both wait for their merge and
-   their release. The new crate `ikarita-reader-python` needs a first
-   publish by hand. Release C is the schedules, the addresses, the
-   content folders, the notebooks and the calls of the JavaScript.
+   Release A, `0.1.0-alpha.23`, is prepared (section 2). Release B is ready
+   on `feat/python-b`: the routes, the templates, the commands and the MCP
+   tools. Release C is in build on `feat/python-c`: the schedules, the
+   addresses, the content folders, the notebooks and the calls of the
+   JavaScript. Issue #10 stays open until release C.
 3. **Release B of the content folders and the static folders:** Go, Rust
    and the source folder of a Wrangler file (D510).
 

@@ -54,16 +54,16 @@
 
 .arrow { flex: none; color: var(--accent-strong); font-size: 20px; line-height: 1; transition: transform 0.12s; }
 
-/* The footer: its columns sit on the grid of the home page. */
+/* The footer: the name, and four columns of links. */
 .foot { border-top: 1px solid var(--line); }
 .foot .in {
   display: grid;
-  grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
   gap: var(--s-4) var(--gap);
   padding-block: 64px 72px;
 }
 .foot-brand p { margin-top: var(--s-2); color: var(--muted); font-size: 15px; }
-.foot-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); }
+.foot-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3); }
 .foot h2 { margin-bottom: var(--s-2); color: var(--strong); font-size: 15px; font-weight: 650; letter-spacing: 0; }
 .foot ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .foot a:not(.name) { color: var(--muted); font-size: 15px; text-decoration: none; }

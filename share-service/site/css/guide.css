@@ -37,9 +37,15 @@
 .g-text section { margin-top: 64px; }
 .g-text h2 { font-size: 1.6rem; font-weight: 650; line-height: 1.2; letter-spacing: -0.02em; scroll-margin-top: 24px; }
 .g-text h2 a { color: var(--strong); text-decoration: none; }
-.g-text h2 a::after { content: " #"; color: var(--line-bright); font-weight: 500; }
-.g-text h2 a:hover::after, .g-text h2 a:focus-visible::after { color: var(--accent); }
-.g-text h3 { margin-top: var(--s-4); font-size: 1.15rem; font-weight: 650; }
+.g-text h2 a::after, .g-text h3 a::after { content: " #"; color: var(--line-bright); font-weight: 500; }
+.g-text :is(h2, h3) a:is(:hover, :focus-visible)::after { color: var(--accent); }
+.g-text h3 { margin-top: var(--s-4); font-size: 1.15rem; font-weight: 650; scroll-margin-top: 24px; }
+/* A step of the way by hand on the page Start: its headings are one level
+   lower. */
+.g-text .g-part { margin-top: 48px; }
+.g-part h3 { margin-top: 0; font-size: 1.35rem; line-height: 1.25; letter-spacing: -0.015em; }
+.g-part h3 a { color: var(--strong); text-decoration: none; }
+.g-part h4 { margin: var(--s-3) 0 0; color: var(--strong); font-size: 1.05rem; font-weight: 650; }
 .g-text p, .g-list { margin-top: var(--s-2); color: var(--soft); }
 .g-text .command { margin-top: var(--s-3); }
 /* A piece of code in a text stays on one line, also on a phone: write
@@ -111,8 +117,5 @@
   .g-text section { margin-top: 48px; }
   .g-lede { font-size: 17.5px; }
   .g-text .command:not(.ask) code { font-size: 14px; }
-  /* The long prompt for an agent: Copy goes under the text. */
-  .agent-ask { flex-direction: column; }
-  .agent-ask .copy { min-height: 44px; border-left: 0; border-top: 1px solid var(--line-bright); }
   .g-out { padding: 14px; font-size: 12.5px; }
 }

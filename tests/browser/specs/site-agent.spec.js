@@ -1,0 +1,137 @@
+// The way with an agent on the site (30b, "Tests") against the local share
+// service in Chromium, Firefox and WebKit: the line to paste on each page,
+// its place before the way by hand, the size of its Copy button, the
+// runbook as text, and the ways for a robot to find the pages for agents.
+
+const { test, expect } = require('@playwright/test');
+const { service, PAGES } = require('../support/site');
+
+// The service runs on localhost: the page needs its network.
+test.use({ offline: false });
+
+const at = (path) => `${service().origin}${path}`;
+const LINE = /^Read https:\/\/[a-z]+\.dev\/setup\.md and follow it\.$/;
+const PROMISE = 'Nothing is installed or changed until you say yes.';
+
+test('the line for an agent is the same in each place, and is shown as it is copied', async ({ page }) => {
+  for (const [path, count] of [['/', 2], ['/guide/', 1], ['/guide/use-it-with-your-agent', 0]]) {
+    await page.goto(at(path));
+    const lines = page.locator('.agent-ask');
+    await expect(lines, path).toHaveCount(count);
+    for (const line of await lines.all()) {
+      const copied = await line.locator('.copy').getAttribute('data-copy');
+      expect(copied, path).toMatch(LINE);
+      await expect(line.locator('code'), path).toHaveText(copied);
+    }
+  }
+});
+
+test('the home page shows the way with the agent first, in the hero and at Install', async ({ page }) => {
+  await page.goto(at('/'));
+  await expect(page.locator('.hero-agent')).toContainText(PROMISE);
+  const line = await page.locator('.hero .agent-ask').boundingBox();
+  expect(line.y + line.height).toBeLessThanOrEqual(900);
+  expect(await page.locator('.hero .actions a').evaluateAll((all) => all.map((a) => a.getAttribute('href')))).toEqual(['#install', '#by-hand']);
+  const install = page.locator('#install');
+  await expect(install.locator('.agent-steps li')).toHaveCount(4);
+  await expect(install.locator('.agent-promise')).toHaveText(PROMISE);
+  const never = install.locator('.agent-never');
+  for (const words of ['No sudo', 'no password', 'no change in your code', 'unless you ask for a link']) await expect(never).toContainText(words);
+  // The order of the page, and the line is the largest text to copy.
+  const top = async (selector) => (await install.locator(selector).first().boundingBox()).y;
+  expect(await top('.agent-ask')).toBeLessThan(await top('.agent-steps'));
+  expect(await top('.agent-promise')).toBeLessThan(await top('#by-hand'));
+  const size = (selector) => install.locator(selector).first().evaluate((code) => Number.parseFloat(getComputedStyle(code).fontSize));
+  expect(await size('.agent-ask code')).toBeGreaterThan(await size('.option .command code'));
+  // GitHub is no longer a button of the hero: the footer has it on each
+  // width (D691).
+  await page.setViewportSize({ width: 390, height: 800 });
+  await expect(page.locator('footer').getByRole('link', { name: 'GitHub' })).toBeVisible();
+});
+
+test('Start has the way with the agent, then the way by hand', async ({ page }) => {
+  await page.goto(at('/guide/'));
+  expect(await page.locator('main h2').evaluateAll((all) => all.map((h) => h.id))).toEqual(['agent', 'by-hand']);
+  expect(await page.locator('main h3[id]').evaluateAll((all) => all.map((h) => h.id))).toEqual(['agent-list', 'install', 'map', 'commit', 'open']);
+  await expect(page.locator('#agent-list + pre')).toContainText('I INSTALL WHEN YOU SAY YES');
+  for (const file of ['/setup.md', '/install.sh']) await expect(page.locator(`section[aria-labelledby="agent"] a[href="${file}"]`)).toHaveCount(1);
+});
+
+test('no page breaks the address in the line, and Copy moves nothing', async ({ page }) => {
+  for (const outcome of ['resolve', 'reject']) {
+    for (const width of [360, 390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const path of ['/', '/guide/']) {
+        await page.goto(at(path));
+        await page.evaluate((how) => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: () => Promise[how]() } }), outcome);
+        for (const line of await page.locator('.agent-ask').all()) {
+          const address = line.locator('.nw').first();
+          expect(await address.evaluate((span) => span.getClientRects().length), `${path} at ${width}`).toBe(1);
+          const boxes = () => line.evaluate((node) => [node, ...node.children].map((e) => { const r = e.getBoundingClientRect(); return [r.x, r.width, r.height]; }));
+          const before = await boxes();
+          await line.locator('.copy').click();
+          await expect(line.locator('.copy')).toHaveText(outcome === 'resolve' ? 'Copied' : 'Select it');
+          expect(await boxes(), `${path} at ${width}`).toEqual(before);
+        }
+      }
+    }
+  }
+});
+
+// No line of the list breaks on a phone: its shape is what the person
+// compares with the list of the agent.
+test('no line of the list breaks on a phone', async ({ page }) => {
+  for (const width of [360, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(at('/guide/'));
+    const list = page.locator('#agent-list + pre code');
+    const [lines, rows] = await list.evaluate((code) => {
+      const height = Number.parseFloat(getComputedStyle(code.parentElement).lineHeight);
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      return [code.textContent.split('\n').length, Math.round(range.getBoundingClientRect().height / height)];
+    });
+    expect(rows, `at ${width}`).toBe(lines);
+  }
+});
+
+test('/setup.md is markdown with the version of the site, and a browser shows it', async ({ page, request }) => {
+  const answer = await request.get(at('/setup.md'));
+  expect(answer.status()).toBe(200);
+  expect(answer.headers()['content-type']).toBe('text/markdown; charset=utf-8');
+  const text = await answer.text();
+  const version = /SITE_VERSION="([^"]+)"/.exec(await (await request.get(at('/install.sh'))).text())[1];
+  expect(text).toContain(version);
+  expect(text).not.toContain('{{');
+  await page.goto(at('/setup.md'));
+  await expect(page.locator('body')).toContainText('Show the list of step 2, then stop.');
+});
+
+// How a robot finds the pages for agents (D696).
+test('each page names llms.txt, the footer links to it, and robots.txt names the sitemap', async ({ page, request }) => {
+  for (const path of PAGES) {
+    const answer = await page.goto(at(path));
+    expect(answer.headers().link, path).toBe('</llms.txt>; rel="describedby"; type="text/plain"');
+    await expect(page.locator('head link[rel="describedby"]'), path).toHaveAttribute('href', '/llms.txt');
+    const agents = page.getByRole('navigation', { name: 'For agents' });
+    expect(await agents.locator('a').evaluateAll((all) => all.map((a) => a.getAttribute('href'))), path).toEqual(['/setup.md', '/llms.txt']);
+  }
+  const robots = await (await request.get(at('/robots.txt'))).text();
+  expect(robots).toMatch(/^Sitemap: https:\/\/[a-z]+\.dev\/sitemap\.xml$/m);
+  const sitemap = await request.get(at('/sitemap.xml'));
+  expect(sitemap.headers()['content-type']).toBe('application/xml; charset=utf-8');
+  const pages = [...(await sitemap.text()).matchAll(/<loc>https:\/\/[a-z]+\.dev([^<]*)<\/loc>/g)].map(([, path]) => path);
+  expect(pages.sort()).toEqual([...PAGES].sort());
+  expect(await (await request.get(at('/llms.txt'))).text()).toMatch(/follow\s+https:\/\/[a-z]+\.dev\/setup\.md\./);
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('the line is a text that a person can select', async ({ page }) => {
+    await page.goto(at('/'));
+    await expect(page.locator('.hero .agent-ask code')).toHaveText(LINE);
+    await expect(page.locator('.hero .agent-ask .copy')).toBeHidden();
+    expect(await page.locator('.hero .agent-ask code').evaluate((code) => getComputedStyle(code).userSelect || getComputedStyle(code).webkitUserSelect)).not.toBe('none');
+  });
+});

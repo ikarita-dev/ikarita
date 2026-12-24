@@ -21,72 +21,73 @@ always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.22`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.23`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.21`: the map shows what a PHP app does with no user,
-and what it reaches outside. This is the last of three releases for PHP:
-Laravel, Symfony, CakePHP and plain PHP are complete as planned.
+New since `0.1.0-alpha.22`: ikarita reads Python, and your coding agent can
+install ikarita for you.
 
-- **Schedules.** Each schedule that a Laravel or a Symfony app declares, for
-  example `Schedule::command('orders:close')->daily()` or `#[AsCronTask]`,
-  is a job box. A line goes to the code that it runs, and the card shows
-  the time as the code writes it.
-- **Services by address.** A request to a fixed address, for example with
-  `Http::get`, Guzzle or curl, gives a line to the service of its host.
-- **Content folders.** A folder of files that the PHP code reads is one box,
-  and its card lists the routes that show the content (`shown at`).
-- **From the browser to the controller.** A `fetch('/api/orders')` in the
-  JavaScript of a PHP app gives a dashed line to the controller of that
-  route.
+**Python.** This is the first of three small releases for Python.
 
-For each language:
+- **Python apps.** Each Django project, FastAPI or Flask app, Streamlit app,
+  MCP server, package and folder of scripts is one box. ikarita runs no
+  Python code and needs no Python.
+- **The words of your framework.** Open the app to see its folders and
+  files, for example `Django models`, `FastAPI router` or `Flask
+  blueprint`.
+- **What uses what.** Each import gives an exact line to the file that
+  defines the name, also when an `__init__.py` repeats it. So you see what
+  can break when you change a model.
+- **What each part does.** The docstring of a file is its description.
+  `ikarita describe` writes a missing one, with no change to the code.
+- **Services and data.** The packages give the outside services, also the AI
+  services and the vector databases, for example Anthropic or Qdrant. The
+  settings give the database engine; when only a default names it, the card
+  says so. ikarita never opens `.env`.
+- **Static folders.** The folders that Django, Flask or FastAPI serves are
+  boxes inside the app.
 
-- A Rails route with a part of its path that is not a fixed text now shows,
-  with `…` for that part, as in PHP.
-- A folder with a template that a part shows is no content folder.
-- The button that makes a card large covers no text of the card.
+**What the map does not find yet in Python:**
 
-**What the map does not find in PHP:**
-
-- the routes that a package adds, for example `Auth::routes()`, Filament or
-  API Platform, and the routes of another framework, for example Slim;
-- a schedule whose time or command the code makes when it runs. CakePHP
-  declares no schedule in its code;
-- the content of a Blade, Twig or CakePHP template;
-- the class that a service container, a facade or a hook gives. A WordPress
-  site gets boxes for its files, but no line for its hooks. This is not
-  planned.
+- the routes, the templates, the commands and the tools of an MCP server:
+  the next release;
+- the schedules, the services that the code reaches by an address, the
+  content folders and the notebooks: the release after it;
+- a function that a signal, a plugin or a name in another string gives.
 
 "Known limits" has the complete list.
 
-**When you update from `0.1.0-alpha.21`,** the committed map changes one
+**The install by your agent.** Paste one line into your coding agent:
+`Read https://ikarita.dev/setup.md and follow it.` The agent shows you a list
+and stops. It installs after your yes, and opens the map. The commands by
+hand are the same as before. The install script now names the right file for
+the `PATH` line with bash on macOS: `~/.bash_profile`, not `~/.bashrc`.
+
+**When you update from `0.1.0-alpha.22`,** the committed map changes one
 time:
 
 - CI installs the version that the CI job file names. So CI stays on
-  `0.1.0-alpha.21` until you commit the new map.
-- With `0.1.0-alpha.22`, `ikarita check` fails until you run
+  `0.1.0-alpha.22` until you commit the new map.
+- With `0.1.0-alpha.23`, `ikarita check` fails until you run
   `ikarita map`, or commit, one time. Commit `docs/ikarita/`, `AGENTS.md`
   and the CI job file together.
-- **With PHP code,** the map gets a page for each schedule, each new service
-  and each content folder. The pages of the parts around them change, and
-  so does "What the map did not look for" on the first page.
-- **With a Rails app,** a route with a part that is not fixed comes into the
-  page of its controller.
-- **With other code,** most repositories change only their version. When a
-  content folder holds a template that a part shows, its page goes.
-- Then each person of the team needs `0.1.0-alpha.22`: an older ikarita
+- **With no Python code,** only the version changes.
+- **With Python code,** the map gets a page for each app, folder and file of
+  Python, and for each new service and database. Before, the first page only
+  said `Python: 28 files` under "Languages that the map cannot read". JavaScript
+  with a `package.json` in the folder of a Python app can move into the box
+  of that app, with its pages.
+- **With only Python code,** `ikarita map` stopped with an error before. Now
+  it makes the map.
+- Your descriptions stay, also when their part moves into another box.
+- Then each person of the team needs `0.1.0-alpha.23`: an older ikarita
   never writes over the map of a newer one, and its `ikarita check` says
   which version to install.
 - A link that an older ikarita shared still opens, with the view of its
   own version. The map data keeps format 8 (`ikarita map --json`).
-
-An update from `0.1.0-alpha.19` or older changes more, because
-`0.1.0-alpha.20` was the first version that reads PHP: see the
-[README of 0.1.0-alpha.20](https://github.com/ikarita-dev/ikarita/blob/v0.1.0-alpha.20/README.md#status).
 
 ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python, Wrangler
 files and `vercel.json`, on any host: the catalog has 82 services and
@@ -112,6 +113,23 @@ What ikarita does not find yet is in "Known limits".
 ikarita runs on macOS and Linux, on arm64 and x86-64. Windows is not
 supported yet.
 
+### Let your agent do it
+
+Paste this line into Claude Code, Codex or another coding agent, in your
+repository:
+
+```text
+Read https://ikarita.dev/setup.md and follow it.
+```
+
+The agent looks at what is there, shows you a list and stops. It installs
+after your yes, opens the map, and reports. Nothing is installed or changed
+until you say yes: no `sudo`, no password, and no change in your code. The
+[guide](https://ikarita.dev/guide/#agent) shows an example of the list, and
+you can read [setup.md](https://ikarita.dev/setup.md) before you paste it.
+
+### Or do it yourself
+
 On macOS and Linux, with no Rust:
 
 ```sh
@@ -132,14 +150,14 @@ With Rust and [cargo-binstall](https://github.com/cargo-bins/cargo-binstall),
 cargo downloads the same binary, with no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.22
+cargo binstall ikarita@0.1.0-alpha.23
 ```
 
 Or build it from source. `cargo install` needs Rust 1.89 or later and a C
 compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.22
+cargo install ikarita --locked --version 0.1.0-alpha.23
 ```
 
 Each version is a pre-release for now, so both cargo commands name it.
@@ -149,9 +167,8 @@ and to read Go code it needs `go`. TypeScript, JavaScript, Ruby, PHP
 and Python need nothing more, not even Node.js, Ruby, PHP, Composer or
 Python.
 
-To let a coding agent install ikarita and open the map for you, give it
-the [prompt for your agent](https://ikarita.dev/guide/use-it-with-your-agent#prompt).
-The page for agents is [llms.txt](https://ikarita.dev/llms.txt).
+The reference of the commands for an agent is
+[llms.txt](https://ikarita.dev/llms.txt).
 
 ### Binaries
 
@@ -604,7 +621,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.22+source`). The first release
+with `+source` (for example `0.1.0-alpha.23+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that

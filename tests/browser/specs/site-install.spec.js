@@ -1,7 +1,8 @@
 // The tests of the smooth start on the site (30a, "Tests", 4) against the
 // local share service in Chromium, Firefox and WebKit: the order of the
 // ways to install, the install script and the page for agents as text, and
-// the one prompt for an agent, and no broken inline code on a phone.
+// no broken inline code on a phone. The way with an agent is in
+// site-agent.spec.js.
 
 const { test, expect } = require('@playwright/test');
 const { service, PAGES } = require('../support/site');
@@ -25,7 +26,6 @@ test('the install commands come in their order and name the version of the site'
   expect(start[1]).toBe(home[1]);
   expect(start[2]).toMatch(/^cargo install [a-z]+ --locked --version \d+\.\d+\.\d+/);
   await expect(page.locator('section[aria-labelledby="install"]')).toContainText('needs Rust 1.89 or later and a C compiler');
-  await expect(page.locator('section[aria-labelledby="install"] a[href="/guide/use-it-with-your-agent#prompt"]')).toHaveCount(1);
 });
 
 // The install script and the page for agents are text at the top of the
@@ -47,24 +47,6 @@ test('/install.sh and /llms.txt are text, with the version of the site', async (
   const llms = await (await request.get(at('/llms.txt'))).text();
   expect(llms).toContain('/install.sh | sh');
   expect(llms).toContain('share --days 7 --json');
-});
-
-// The prompt for an agent (D538, D551): the same text on the home page and
-// in the guide, shown as it is copied. It names the page for agents and the
-// two commands to run, and says why not to run `map`.
-test('the prompt for an agent is the same on the home page and in the guide', async ({ page }) => {
-  const prompts = [];
-  for (const path of ['/', '/guide/use-it-with-your-agent']) {
-    await page.goto(at(path));
-    await expect(page.locator('.agent-ask'), path).toHaveCount(1);
-    prompts.push(await page.locator('.agent-ask .copy').getAttribute('data-copy'));
-    await expect(page.locator('.agent-ask code'), path).toHaveText(prompts.at(-1));
-  }
-  expect(prompts[0]).toBe(prompts[1]);
-  expect(prompts[0]).toMatch(/^Read https:\/\/[a-z]+\.dev\/llms\.txt\. /);
-  expect(prompts[0]).toMatch(/run `[a-z]+ open` to show me the map, and `[a-z]+ share` to give me a link I can copy\./);
-  expect(prompts[0]).toMatch(/Do not run `[a-z]+ map`: it writes the map into the repository\.$/);
-  await expect(page.locator('#prompt')).toBeVisible();
 });
 
 // A command that breaks over two lines is hard to read and to copy.

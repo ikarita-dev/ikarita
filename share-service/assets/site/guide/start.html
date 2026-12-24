@@ -1,16 +1,17 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.22 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.23 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>Start: the guide of ikarita</title>
-<meta name="description" content="Install ikarita, make the first map of a repository, commit it and open it.">
+<meta name="description" content="Let your coding agent install ikarita and open the map, or do it by hand: install, make the first map, commit it and open it.">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
+<link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.22">
-<script src="/site/site.js?v=0.1.0-alpha.22"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.23">
+<script src="/site/site.js?v=0.1.0-alpha.23"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -19,7 +20,7 @@
 <meta property="og:image:alt" content="ikarita: Understand any codebase at a glance.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Start: the guide of ikarita">
-<meta property="og:description" content="Install ikarita, make the first map of a repository, commit it and open it.">
+<meta property="og:description" content="Let your coding agent install ikarita and open the map, or do it by hand: install, make the first map, commit it and open it.">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -62,13 +63,62 @@
 </nav>
 <main id="main" class="g-text">
 <h1>Start</h1>
-<p class="g-lede">Install ikarita, make the first map of a repository, and open it. It takes a few minutes.</p>
-<section aria-labelledby="install">
-<h2 id="install"><a href="#install">Install</a></h2>
-<p>ikarita needs git 2.31 or later. To read Rust code it also needs <code>cargo</code>, and to read Go code it needs <code>go</code>. TypeScript, JavaScript, Ruby and PHP need nothing more, not even Node.js, Ruby or PHP.</p>
-<h3>macOS and Linux</h3>
+<p class="g-lede">There are two ways to install ikarita and open the map of a repository: your coding agent does it, or you do it by hand. It takes a few minutes.</p>
+<section aria-labelledby="agent">
+<h2 id="agent"><a href="#agent">With your agent</a></h2>
+<p>Open Claude Code, Codex or another coding agent in your repository, and paste this line:</p>
+<div class="command ask agent-ask"><code>Read <span class="nw">https://ikarita.dev/setup.md</span> <span class="nw">and follow it.</span></code><button type="button" class="copy" data-copy="Read https://ikarita.dev/setup.md and follow it." hidden>Copy</button></div>
+<p>Here is what happens next:</p>
+<ol class="g-steps">
+<li><strong>It looks first.</strong> It checks your system, git, your <code>PATH</code>, and if ikarita and its skill are there already. It looks at the languages of the repository.</li>
+<li><strong>It shows a list and stops.</strong> Nothing is installed or changed until you say yes. You can also tell it what to leave out.</li>
+<li><strong>It installs after your yes.</strong> It uses the official install script, checks the version, and adds the <code>PATH</code> line when it was in the list.</li>
+<li><strong>It opens the map.</strong> It says in a few sentences which apps, services and databases are on it.</li>
+<li><strong>It offers two things.</strong> A link for a colleague, which stops after 7 days, and the map in your repository. It does each one only after a yes.</li>
+<li><strong>It reports.</strong> What it installed and changed, and what it did not do.</li>
+</ol>
+<h3 id="agent-list">The list looks like this</h3>
+<pre class="g-out"><code>ALREADY HERE
+  git 2.50.1
+  cargo and go, for the code of shop
+
+I INSTALL WHEN YOU SAY YES
+  ikarita 0.1.0-alpha.23, in ~/.local/bin
+  its skill for agents, in ~/.claude/skills
+  and ~/.agents/skills
+
+I CHANGE
+  ~/.zshrc: one line, to add it to your PATH
+
+THEN I OPEN THE MAP
+  of shop (Rust and Go), in your browser
+
+I DO NOT
+  use sudo or ask for a password
+  change a file or make a commit in shop
+  send the map, unless you ask for a link
+
+Say yes to start, or say what to leave out.</code></pre>
+<h3>You can read what you are pasting</h3>
+<p>The line points to a text file, <a href="/setup.md">setup.md</a>. It has all the instructions for your agent, and it uses one script, <a href="/install.sh">install.sh</a>. The rules that matter most:</p>
+<ul class="g-list">
+<li>No <code>sudo</code>, and no question about a password.</li>
+<li>Only the official script. It checks the <span class="nw">SHA-256</span> of the download.</li>
+<li>The <code>PATH</code> line is the only setting that it changes, and only when you approved it.</li>
+<li>No change and no commit in your repository, unless you ask for it.</li>
+<li>No link unless you say yes, because a link sends a locked map to ikarita.dev.</li>
+<li>It reports a step that fails, and does not go around it.</li>
+</ul>
+</section>
+<section aria-labelledby="by-hand">
+<h2 id="by-hand"><a href="#by-hand">By hand</a></h2>
+<p>Install ikarita, make the first map, commit it, and open it.</p>
+<section class="g-part" aria-labelledby="install">
+<h3 id="install"><a href="#install">Install</a></h3>
+<p>ikarita needs git 2.31 or later. To read Rust code it also needs <code>cargo</code>, and to read Go code it needs <code>go</code>. TypeScript, JavaScript, Ruby, PHP and Python need nothing more, not even Node.js, Ruby, PHP or Python.</p>
+<h4>macOS and Linux</h4>
 <div class="command"><code><span class="nw">curl -fsSL</span> <span class="nw">https://ikarita.dev/install.sh</span> <span class="nw">| sh</span></code><button type="button" class="copy" data-copy="curl -fsSL https://ikarita.dev/install.sh | sh" hidden>Copy</button></div>
-<p>The <a href="/install.sh">install script</a> downloads <span class="nw">ikarita 0.1.0-alpha.22</span> from GitHub, checks its SHA-256, and puts it in <code>~/.local/bin</code>. Then it installs the skill for your coding agents. It needs no Rust and no <code>sudo</code>, and it changes no shell profile: when the folder is not in your <code>PATH</code>, it prints the line to add.</p>
+<p>The <a href="/install.sh">install script</a> downloads <span class="nw">ikarita 0.1.0-alpha.23</span> from GitHub, checks its SHA-256, and puts it in <code>~/.local/bin</code>. Then it installs the skill for your coding agents. It needs no Rust and no <code>sudo</code>, and it changes no shell profile: when the folder is not in your <code>PATH</code>, it prints the line to add.</p>
 <ul class="platforms" aria-label="Platforms">
 <li><span class="platform" role="group" tabindex="0" aria-label="macOS: Supported" aria-describedby="platform-macos">
 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4.5"/><path d="M12.6 3c-1.6 3.4-2.1 6.6-1.6 9.6h1.8c-.1 2.9.3 5.7 1 8.4"/><path d="M8 8.2v1.6M16 8.2v1.6"/><path d="M7.6 15.4c2.7 1.8 6.1 1.8 8.8 0"/></svg>
@@ -86,20 +136,19 @@
 <span class="platform-tip" role="tooltip" id="platform-windows">Windows is not supported yet</span>
 </span></li>
 </ul>
-<p class="g-see">You see: <code>Installed ikarita 0.1.0-alpha.22</code> with its folder, the folders of the skill, and a first question for your agent. In a new terminal, <code>ikarita --version</code> prints <code>ikarita 0.1.0-alpha.22</code>.</p>
+<p class="g-see">You see: <code>Installed ikarita 0.1.0-alpha.23</code> with its folder, the folders of the skill, and a first question for your agent. In a new terminal, <code>ikarita --version</code> prints <code>ikarita 0.1.0-alpha.23</code>.</p>
 <p><code>IKARITA_VERSION=&lt;version&gt;</code> installs another version, <code>IKARITA_INSTALL_DIR=&lt;folder&gt;</code> another folder, and <code>IKARITA_NO_SKILL=1</code> no skill. Put the variable before <code>sh</code>, for example <code>| IKARITA_NO_SKILL=1 sh</code>.</p>
-<p>Or let your agent install it and open the map for you: copy the <a href="/guide/use-it-with-your-agent#prompt">prompt for your agent</a>.</p>
-<h3>With Rust</h3>
+<h4>With Rust</h4>
 <p>With <a href="https://github.com/cargo-bins/cargo-binstall">cargo-binstall</a>, cargo downloads the same binary, with no build:</p>
-<div class="command"><code><span class="nw">cargo binstall</span> <span class="nw">ikarita@0.1.0-alpha.22</span></code><button type="button" class="copy" data-copy="cargo binstall ikarita@0.1.0-alpha.22" hidden>Copy</button></div>
+<div class="command"><code><span class="nw">cargo binstall</span> <span class="nw">ikarita@0.1.0-alpha.23</span></code><button type="button" class="copy" data-copy="cargo binstall ikarita@0.1.0-alpha.23" hidden>Copy</button></div>
 <p>Or build it from source. <code>cargo install</code> needs Rust 1.89 or later and a C compiler:</p>
-<div class="command"><code><span class="nw">cargo install ikarita --locked</span> <span class="nw">--version 0.1.0-alpha.22</span></code><button type="button" class="copy" data-copy="cargo install ikarita --locked --version 0.1.0-alpha.22" hidden>Copy</button></div>
-<h3>Check the download yourself</h3>
-<p>The <a href="https://github.com/ikarita-dev/ikarita/releases/tag/v0.1.0-alpha.22">release v0.1.0-alpha.22</a> has an archive for each system, <code>SHA256SUMS</code>, and a signed record of the build. With the <a href="https://cli.github.com/">GitHub CLI</a>, check that GitHub Actions built an archive from the source of ikarita:</p>
-<div class="command"><code><span class="nw">gh attestation verify</span> <span class="nw">ikarita-0.1.0-alpha.22-&lt;target&gt;.tar.gz</span> <span class="nw">--repo ikarita-dev/ikarita</span></code></div>
+<div class="command"><code><span class="nw">cargo install ikarita --locked</span> <span class="nw">--version 0.1.0-alpha.23</span></code><button type="button" class="copy" data-copy="cargo install ikarita --locked --version 0.1.0-alpha.23" hidden>Copy</button></div>
+<h4>Check the download yourself</h4>
+<p>The <a href="https://github.com/ikarita-dev/ikarita/releases/tag/v0.1.0-alpha.23">release v0.1.0-alpha.23</a> has an archive for each system, <code>SHA256SUMS</code>, and a signed record of the build. With the <a href="https://cli.github.com/">GitHub CLI</a>, check that GitHub Actions built an archive from the source of ikarita:</p>
+<div class="command"><code><span class="nw">gh attestation verify</span> <span class="nw">ikarita-0.1.0-alpha.23-&lt;target&gt;.tar.gz</span> <span class="nw">--repo ikarita-dev/ikarita</span></code></div>
 </section>
-<section aria-labelledby="map">
-<h2 id="map"><a href="#map">Make the first map</a></h2>
+<section class="g-part" aria-labelledby="map">
+<h3 id="map"><a href="#map">Make the first map</a></h3>
 <p>Go to the folder of a git repository, and run:</p>
 <div class="command"><code>ikarita map</code><button type="button" class="copy" data-copy="ikarita map" hidden>Copy</button></div>
 <p class="g-see">You see, for the example repository (the list of new pages is shortened):</p>
@@ -122,18 +171,19 @@ Commit docs/ikarita/, .github/workflows/ikarita.yml and AGENTS.md with the code.
 <li>A block of rules for agents in <code>AGENTS.md</code>: read the map before a change, and write the missing descriptions. It makes <code>AGENTS.md</code> when there is none, and changes no line outside its block. <code>ikarita map <span class="nw">--no-agents</span></code> or <code>IKARITA_NO_AGENTS=1</code> stops it.</li>
 </ul>
 </section>
-<section aria-labelledby="commit">
-<h2 id="commit"><a href="#commit">Commit it</a></h2>
+<section class="g-part" aria-labelledby="commit">
+<h3 id="commit"><a href="#commit">Commit it</a></h3>
 <p>Commit the map, the CI job and <code>AGENTS.md</code> with the code. Do not edit <code>docs/ikarita/</code> by hand.</p>
 <div class="command"><code>git add docs/ikarita .github/workflows/ikarita.yml AGENTS.md &amp;&amp; git commit -m "Add the map"</code><button type="button" class="copy" data-copy="git add docs/ikarita .github/workflows/ikarita.yml AGENTS.md &amp;&amp; git commit -m &quot;Add the map&quot;" hidden>Copy</button></div>
 <p class="g-see">From now on, the hooks keep the map current. You do not run <code>ikarita map</code> before a commit.</p>
 </section>
-<section aria-labelledby="open">
-<h2 id="open"><a href="#open">Open it</a></h2>
+<section class="g-part" aria-labelledby="open">
+<h3 id="open"><a href="#open">Open it</a></h3>
 <p>Open the interactive map in the browser. It is one page on your computer. It uses no network until you click <code>Share</code>.</p>
 <div class="command"><code>ikarita open</code><button type="button" class="copy" data-copy="ikarita open" hidden>Copy</button></div>
 <p class="g-see">You see <code>Opened the map of shop in the browser.</code> and the map. This is the left part of the page:</p>
 <figure class="shot pan g-shot close" data-pan-start="0"><img src="/site/img/start.webp" width="768" height="505" loading="lazy" alt="The left part of the map of example-shop: the bar, the tree of parts with the folders of the repository, and the first picture: the frame shop · 4 parts with the folder crates/ closed as one box with 6 inside, a Go module and two data stores."></figure>
+</section>
 </section>
 <a class="g-next" href="/guide/read-the-map"><span class="g-next-label">Next</span><span class="g-next-name">Read the map <span class="arrow" aria-hidden="true">&rarr;</span></span></a>
 </main>
@@ -147,6 +197,7 @@ Commit docs/ikarita/, .github/workflows/ikarita.yml and AGENTS.md with the code.
 <div class="foot-cols">
 <nav aria-labelledby="foot-get"><h2 id="foot-get">Get it</h2><ul><li><a href="https://github.com/ikarita-dev/ikarita">GitHub</a></li><li><a href="https://crates.io/crates/ikarita">crates.io</a></li><li><a href="https://github.com/ikarita-dev/ikarita/releases">Releases</a></li></ul></nav>
 <nav aria-labelledby="foot-read"><h2 id="foot-read">Read</h2><ul><li><a href="/guide/">Guide</a></li><li><a href="https://github.com/ikarita-dev/ikarita#licence">Licence: <span class="nw">MIT OR Apache-2.0</span></a></li></ul></nav>
+<nav aria-labelledby="foot-agents"><h2 id="foot-agents">For agents</h2><ul><li><a href="/setup.md">setup.md</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></nav>
 <nav aria-labelledby="foot-shared"><h2 id="foot-shared">Shared maps</h2><ul><li><a href="/privacy">Privacy</a></li><li><a href="/privacy#report">Report a map</a></li></ul></nav>
 </div>
 </div>
