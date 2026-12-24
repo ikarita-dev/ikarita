@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T10:04:03+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T10:27:37+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -575,6 +575,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D696 | 2026-12-24 | **A robot finds the pages for agents by links.** Each page has `<link rel="describedby" type="text/plain" href="/llms.txt">` and the same as the header `Link`, as llmstxt.org v2.1 recommends; the site has a `/sitemap.xml`, `robots.txt` names it, and the footer has "For agents". By a check on 2026-12-24, most crawlers do not ask for `/llms.txt` by themselves (30b). Decided by the lead on 2026-12-24 from the wish of the owner. |
 | D697 | 2026-12-24 | **The service serves `/setup.md` as `text/markdown` and `/sitemap.xml` as `application/xml`, and the release checks them.** Both are files of the site, as `/llms.txt` (D539). The three browser engines show the markdown as text (30b, 16b). Decided by the lead on 2026-12-24 from the wish of the owner. |
 | D698 | 2026-12-24 | **The tests of the install by an agent.** Each command, option and variable of `setup.md` exists in the program or in the script; the order of the ways, the line, `Copy` with no move, and the list on a phone are checked in the three engines. When `setup.md` changes, an agent follows it by hand in a temporary home (30b). Decided by the lead on 2026-12-24 from the wish of the owner. |
+| D699 | 2026-12-24 | **The `PATH` line of the install script names the file that a new terminal window reads.** Terminal on macOS starts a login shell, and bash then reads the first of `~/.bash_profile`, `~/.bash_login` and `~/.profile`, not `~/.bashrc`; with none of them the script names `~/.bash_profile`. For bash on Linux it is `~/.bashrc`, for zsh `~/.zshrc` (in `ZDOTDIR` when it is set), and fish has its command. The script still changes no file (D533, 30a). Decided by the lead on 2026-12-24. |
 
 # Notes
 

@@ -4,7 +4,7 @@ title: "ikarita spec 30a — the smooth start: the install script, cargo binstal
 description: "How a person or a coding agent goes from nothing to a map with no Rust toolchain and no guess: the order of the ways to install, the install script at https://ikarita.dev/install.sh (its choices, its checks, its messages and its variables), the metadata of cargo binstall, the page https://ikarita.dev/llms.txt for agents, the section of the skill that says how to show the map to a person, the way with an agent (30b), the platforms covered and not covered, and the tests."
 tags: [ikarita, spec, install, site, skill]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T10:04:03+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T10:27:37+09:00" }
 ---
 
 This file specifies the smooth start: a person, or a coding agent for a
@@ -134,8 +134,12 @@ Rosetta reports `x86_64`; the script asks the system
    tool and the command to run later: the binary stays, and the exit code
    stays 0.
 8. **The `PATH`** (D533). When the folder is not in `PATH`, the script
-   prints the line to add to the profile of the shell, and changes no
-   profile file. When another `ikarita` comes first in `PATH`, it says
+   prints the line to add and the file that a new terminal window reads,
+   and changes no file (D699): for zsh `~/.zshrc` (in `ZDOTDIR` when it is
+   set); for bash on Linux `~/.bashrc`; for bash on macOS, where a new
+   window is a login shell, the first of `~/.bash_profile`, `~/.bash_login`
+   and `~/.profile` that is there, else `~/.bash_profile`; for fish the
+   command `fish_add_path`; for another shell `~/.profile`. When another `ikarita` comes first in `PATH`, it says
    which one.
 9. **The end.** The script prints, with the real folders (a folder in
    the home folder starts with `~`):
@@ -294,7 +298,8 @@ in the data folder of the user (14c). In a repository that already has
    a wrong checksum stops and installs nothing; a missing archive stops
    with the address; no `curl`; `IKARITA_VERSION` with a `v`; a bad
    version; `IKARITA_INSTALL_DIR`; no `HOME`; the line of `PATH` only
-   when the folder is not in `PATH`; `IKARITA_NO_SKILL` runs no
+   when the folder is not in `PATH`, with its file for zsh, bash on macOS,
+   bash on Linux and fish, under `sh` and `dash`; `IKARITA_NO_SKILL` runs no
    `ikarita skill`; a failed skill step keeps the binary and exits 0; the
    lines of the end name the folders of the skill.
 2. **The script against a published release** (`.github/ci/check-install.sh`:
@@ -330,7 +335,7 @@ in the data folder of the user (14c). In a repository that already has
 | D530 | The ways to install, in their order; The platforms |
 | D531 | The install script: The version; The gap of a release |
 | D532 | The install script: The steps (5) |
-| D533 | The install script: The steps (3, 8); What it does not do |
+| D533, D699 | The install script: The steps (3, 8); What it does not do |
 | D534 | The install script: The steps (7) |
 | D535 | cargo binstall |
 | D536 | The page for agents: /llms.txt |
