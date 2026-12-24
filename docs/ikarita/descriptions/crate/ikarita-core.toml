@@ -1,5 +1,12 @@
 # The descriptions of the parts of ikarita-core. Write them with: ikarita describe
 
+["module:ikarita-core::reach"]
+text = "Finds the routes that reach each file of an app, thus the pages that a person must check after a change. It follows the steps of the readers from each route, first the sure steps and then all."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T01:13:43+09:00
+commit = "57fb140ffabb306a09c959f9f217bcd95a00aa56"
+code = "sha256:e3984dc5aa40eaeb"
+
 ["module:ikarita-core::tree"]
 text = "Makes the list \"Parts\": the folders and files of the repository as GitHub lists them, with the row of each part and the reason of each folder with no part. The quiet boxes of a picture come from the same rows."
 by = "claude-code/claude-opus-5-6"

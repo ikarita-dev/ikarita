@@ -35,6 +35,13 @@ impl<'r> Classes<'r> {
         }
     }
 
+    /// The kept file of a function, by the names that PHP tries.
+    pub(crate) fn function(&self, at: usize, names: &[String]) -> Option<String> {
+        self.indexes[at]
+            .function(&self.declared, names)
+            .filter(|path| self.kept.contains(path.as_str()))
+    }
+
     /// The kept file of a class.
     pub(crate) fn file(&self, at: usize, class: &str) -> Option<String> {
         self.indexes[at]

@@ -12,7 +12,7 @@ use super::members::Seen;
 use super::names::Names;
 use super::path::{Constants, constant, define, fixed};
 use super::reads::{has_read, reads};
-use super::settings::settings;
+use super::settings::{settings, words};
 use super::{Call, ClassRef, PhpFile, REFERENCES, Require, doc, line_of, text};
 
 mod blocks;
@@ -341,6 +341,7 @@ impl<'t> Walk<'_, 't> {
             self.file.doc = self.first_block(tree);
             if !self.file.partial {
                 self.file.settings = settings(tree.root_node(), self.source);
+                self.file.setting_words = words(tree.root_node(), self.source);
             }
         }
         self.file

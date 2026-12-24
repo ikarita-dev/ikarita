@@ -61,7 +61,27 @@ pub(crate) fn facts(
     list.extend(entries);
     let classes = Classes::new(repo, run, &kept, files);
     request::add_stations(run, &kept, files, &classes, &folders, &passes, &mut parts);
-    let of_request = request::uses(repo, run, &kept, files, &folders, &passes, &parts)?;
+    let around = request::layouts(repo, run, files, &classes, &passes);
+    let (steps, routes) = {
+        let context = request::Context {
+            repo,
+            run,
+            kept: &kept,
+            files,
+            classes: &classes,
+            folders: &folders,
+        };
+        request::steps(&context, &passes, &around)?
+    };
+    let of_request = request::uses(
+        repo,
+        run,
+        &kept,
+        files,
+        &folders,
+        (&passes, &around),
+        &parts,
+    )?;
     list.extend(jobs.entries);
     let lines = lines(repo, run, &kept, files)?;
     list.extend(lines.entries);
@@ -149,6 +169,8 @@ pub(crate) fn facts(
         local_calls: services.locals,
         reads: found,
         shown: request::shown(run, &passes),
+        steps,
+        starts: routes,
         not_owned,
         not_looked_for: list,
         ..Facts::default()

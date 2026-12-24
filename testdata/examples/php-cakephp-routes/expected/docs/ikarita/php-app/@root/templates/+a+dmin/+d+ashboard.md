@@ -22,7 +22,7 @@ None.
 
 ## Uses
 
-None.
+- [templates `templates/layout`](../layout.md) · exact · includes `layout/default.php` · [`templates/Admin/Dashboard/index.php`](../../../../../../templates/Admin/Dashboard/index.php)
 
 ## Used by
 
@@ -34,7 +34,9 @@ None.
 flowchart TB
   php_app___Aroot__src["folder src"]:::outside
   php_app___Aroot__templates___Pa_Pdmin___Pd_Pashboard["templates Dashboard"]:::this
+  php_app___Aroot__templates__layout["templates layout"]:::outside
   php_app___Aroot__src --> php_app___Aroot__templates___Pa_Pdmin___Pd_Pashboard
+  php_app___Aroot__templates___Pa_Pdmin___Pd_Pashboard --> php_app___Aroot__templates__layout
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

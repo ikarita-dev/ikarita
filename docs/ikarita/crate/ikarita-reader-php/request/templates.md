@@ -29,7 +29,10 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-php::request::lines`](lines.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/request/lines.rs:11`](../../../../../crates/reader-php/src/request/lines.rs#L11)
+- [module `ikarita-reader-php::request::lines`](lines.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/request/lines.rs:12`](../../../../../crates/reader-php/src/request/lines.rs#L12)
+- [module `ikarita-reader-php::request::shown`](shown.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/request/shown.rs:8`](../../../../../crates/reader-php/src/request/shown.rs#L8)
+
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 
@@ -38,8 +41,10 @@ flowchart TB
   crate__ikarita_reader_php__apps["module apps"]:::outside
   crate__ikarita_reader_php__paths["module paths"]:::outside
   crate__ikarita_reader_php__request__lines["module lines"]
+  crate__ikarita_reader_php__request__shown["module shown"]
   crate__ikarita_reader_php__request__templates["module templates"]:::this
   crate__ikarita_reader_php__request__lines -.-> crate__ikarita_reader_php__request__templates
+  crate__ikarita_reader_php__request__shown -.-> crate__ikarita_reader_php__request__templates
   crate__ikarita_reader_php__request__templates -.-> crate__ikarita_reader_php__apps
   crate__ikarita_reader_php__request__templates -.-> crate__ikarita_reader_php__paths
   classDef this stroke-width:3px

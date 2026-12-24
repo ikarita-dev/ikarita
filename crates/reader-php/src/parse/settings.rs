@@ -29,17 +29,34 @@ pub(crate) struct Keyed {
 
 /// The settings of `return [ … ];` at the top of a file.
 pub(super) fn settings(root: Node<'_>, source: &str) -> Vec<Keyed> {
-    let mut cursor = root.walk();
-    let array = root
-        .named_children(&mut cursor)
-        .filter(|node| node.kind() == "return_statement")
-        .find_map(|node| node.named_child(0))
-        .filter(|node| node.kind() == "array_creation_expression");
+    let array = returned(root);
     let mut found = Vec::new();
     if let Some(array) = array {
         collect(array, source, &mut Vec::new(), &mut found);
     }
     found
+}
+
+/// The first keys of that array, with any value.
+pub(super) fn words(root: Node<'_>, source: &str) -> Vec<String> {
+    let Some(array) = returned(root) else {
+        return Vec::new();
+    };
+    let mut cursor = array.walk();
+    array
+        .named_children(&mut cursor)
+        .filter(|item| item.named_child_count() > 1)
+        .filter_map(|item| fixed_text(item.named_child(0)?, source))
+        .take(SETTINGS)
+        .collect()
+}
+
+fn returned(root: Node<'_>) -> Option<Node<'_>> {
+    let mut cursor = root.walk();
+    root.named_children(&mut cursor)
+        .filter(|node| node.kind() == "return_statement")
+        .find_map(|node| node.named_child(0))
+        .filter(|node| node.kind() == "array_creation_expression")
 }
 
 /// The recursion ends at `DEPTH` arrays.

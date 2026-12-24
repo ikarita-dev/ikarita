@@ -497,6 +497,30 @@
           "quiet": true
         },
         {
+          "from": "php-folder:plugins",
+          "to": "template-folder:templates",
+          "removed": false,
+          "path": "M1164 564L1170 564Q1176 564 1176 558L1176 402Q1176 396 1170 396L1171 396",
+          "arrow": {
+            "x": 1164,
+            "y": 396,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:plugins",
+          "to": "template-folder:templates/layout",
+          "removed": false,
+          "path": "M900 564L884 564Q876 564 876 556L876 392Q876 384 884 384L917 384",
+          "arrow": {
+            "x": 924,
+            "y": 384,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
           "from": "php-folder:src/Controller",
           "to": "template-folder:templates",
           "removed": false,
@@ -579,6 +603,30 @@
             "x": 399,
             "y": 219
           }
+        },
+        {
+          "from": "template-folder:templates/Admin",
+          "to": "template-folder:templates/layout",
+          "removed": false,
+          "path": "M1140 204L1146 204Q1152 204 1152 210L1152 354Q1152 360 1146 360L1147 360",
+          "arrow": {
+            "x": 1140,
+            "y": 360,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "template-folder:templates/GardenBeds",
+          "to": "template-folder:templates/layout",
+          "removed": false,
+          "path": "M1140 240L1146 240Q1152 240 1152 246L1152 354Q1152 360 1146 360L1147 360",
+          "arrow": {
+            "x": 1140,
+            "y": 360,
+            "direction": "left"
+          },
+          "quiet": true
         }
       ],
       "request": {
@@ -613,8 +661,8 @@
     {
       "open": "php-folder:plugins",
       "width": 461,
-      "height": 328,
-      "rowCount": 3,
+      "height": 480,
+      "rowCount": 4,
       "frame": {
         "x": 59.9,
         "y": 134,
@@ -667,15 +715,38 @@
           "y": 202,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "template-folder:templates",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 140.4,
+          "y": 396,
+          "width": 180.2,
+          "height": 54
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "php-folder:plugins/Seeds",
+          "to": "template-folder:templates",
+          "removed": false,
+          "path": "M230.5 298L230.5 318L230.5 334L230.5 389",
+          "arrow": {
+            "x": 230.5,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
     },
     {
       "open": "php-folder:plugins/Seeds",
       "width": 558,
-      "height": 478,
-      "rowCount": 4,
+      "height": 630,
+      "rowCount": 5,
       "frame": {
         "x": 119.2,
         "y": 134,
@@ -747,6 +818,17 @@
           "y": 352,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "template-folder:templates",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 188.9,
+          "y": 546,
+          "width": 180.2,
+          "height": 54
         }
       ],
       "lines": [
@@ -758,6 +840,17 @@
           "arrow": {
             "x": 279,
             "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "template-folder:plugins/Seeds/templates",
+          "to": "template-folder:templates",
+          "removed": false,
+          "path": "M279 448L279 468L279 484L279 539",
+          "arrow": {
+            "x": 279,
+            "y": 546,
             "direction": "down"
           }
         }
@@ -2156,8 +2249,8 @@
     {
       "open": "template-folder:plugins/Seeds/templates",
       "width": 696,
-      "height": 436,
-      "rowCount": 4,
+      "height": 588,
+      "rowCount": 5,
       "frame": {
         "x": 198.6,
         "y": 242,
@@ -2237,6 +2330,17 @@
           "y": 310,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "template-folder:templates",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 257.5,
+          "y": 504,
+          "width": 180.2,
+          "height": 54
         }
       ],
       "lines": [
@@ -2250,20 +2354,31 @@
             "y": 310,
             "direction": "down"
           }
+        },
+        {
+          "from": "template-folder:plugins/Seeds/templates/Packets",
+          "to": "template-folder:templates",
+          "removed": false,
+          "path": "M347.6 406L347.6 426L347.6 442L347.6 497",
+          "arrow": {
+            "x": 347.6,
+            "y": 504,
+            "direction": "down"
+          }
         }
       ]
     },
     {
       "open": "template-folder:templates",
-      "width": 820,
-      "height": 586,
-      "rowCount": 5,
+      "width": 1058,
+      "height": 736,
+      "rowCount": 6,
       "frame": {
         "x": 30,
         "y": 242,
-        "width": 760,
-        "height": 342,
-        "heightNow": 342
+        "width": 998,
+        "height": 492,
+        "heightNow": 492
       },
       "head": {
         "x": 44,
@@ -2276,7 +2391,7 @@
         {
           "name": null,
           "text": "php-cakephp-routes",
-          "x": 201.7,
+          "x": 320.7,
           "y": 30,
           "width": 164.4,
           "height": 34
@@ -2284,7 +2399,7 @@
         {
           "name": "php-app:.",
           "text": "garden",
-          "x": 400.1,
+          "x": 519.1,
           "y": 30,
           "width": 72,
           "height": 34
@@ -2292,13 +2407,13 @@
         {
           "name": "template-folder:templates",
           "text": "templates",
-          "x": 506.1,
+          "x": 625.1,
           "y": 30,
           "width": 112.2,
           "height": 34
         }
       ],
-      "contains": "M562.2 64C562.2 87 307 87 307 110L307 180C307 207 126 207 126 234L126 250L126 256",
+      "contains": "M681.2 64C681.2 87 529 87 529 110L529 180C529 207 126 207 126 234L126 250L126 256",
       "boxes": [
         {
           "part": "php-folder:src",
@@ -2306,7 +2421,18 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 324,
+          "x": 340,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "php-folder:plugins",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 546,
           "y": 118,
           "width": 172,
           "height": 54
@@ -2349,9 +2475,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 70,
-          "y": 460,
+          "row": 3,
+          "x": 784,
+          "y": 310,
           "width": 204,
           "height": 96
         },
@@ -2361,7 +2487,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 308,
+          "x": 427,
           "y": 460,
           "width": 204,
           "height": 96
@@ -2371,19 +2497,30 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 546,
-          "y": 460,
+          "row": 5,
+          "x": 427,
+          "y": 610,
           "width": 204,
           "height": 96
         }
       ],
       "lines": [
         {
+          "from": "php-folder:plugins",
+          "to": "template-folder:templates/layout",
+          "removed": false,
+          "path": "M632 172C632 203 609 203 609 234L609 250L609 248L609 292C609 297 530.6 297 530.6 302L530.6 414C530.6 433 648 433 648 452L648 564C648 583.5 580.7 583.5 580.7 603",
+          "arrow": {
+            "x": 580.7,
+            "y": 610,
+            "direction": "down"
+          }
+        },
+        {
           "from": "php-folder:src",
           "to": "template-folder:templates/Admin",
           "removed": false,
-          "path": "M366.4 172C366.4 203 241 203 241 234L241 250L241 248L241 292C241 297.5 172 297.5 172 303",
+          "path": "M382.4 172C382.4 203 245.6 203 245.6 234L245.6 250L245.6 248L245.6 292C245.6 297.5 172 297.5 172 303",
           "arrow": {
             "x": 172,
             "y": 310,
@@ -2394,7 +2531,7 @@
           "from": "php-folder:src",
           "to": "template-folder:templates/GardenBeds",
           "removed": false,
-          "path": "M410 172L410 234L410 250L410 248L410 292L410 303",
+          "path": "M426 172C426 203 414.6 203 414.6 234L414.6 250L414.6 248L414.6 292C414.6 297.5 410 297.5 410 303",
           "arrow": {
             "x": 410,
             "y": 310,
@@ -2405,10 +2542,32 @@
           "from": "php-folder:src",
           "to": "template-folder:templates/email",
           "removed": false,
-          "path": "M453.6 172C453.6 203 410 203 410 234L410 250L410 248L410 292C410 297 291 297 291 302L291 414C291 433.5 410 433.5 410 453",
+          "path": "M469.6 172C469.6 203 461 203 461 234L461 250L461 248L461 292C461 297 527.4 297 527.4 302L527.4 414C527.4 433.5 529 433.5 529 453",
           "arrow": {
-            "x": 410,
+            "x": 529,
             "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "template-folder:templates/Admin",
+          "to": "template-folder:templates/layout",
+          "removed": false,
+          "path": "M172 406C172 429 350.5 429 350.5 452L350.5 564C350.5 583.5 477.3 583.5 477.3 603",
+          "arrow": {
+            "x": 477.3,
+            "y": 610,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "template-folder:templates/GardenBeds",
+          "to": "template-folder:templates/layout",
+          "removed": false,
+          "path": "M410 406L410 452L410 564C410 583.5 529 583.5 529 603",
+          "arrow": {
+            "x": 529,
+            "y": 610,
             "direction": "down"
           }
         }
@@ -2417,8 +2576,8 @@
     {
       "open": "template-folder:templates/Admin",
       "width": 574,
-      "height": 436,
-      "rowCount": 4,
+      "height": 588,
+      "rowCount": 5,
       "frame": {
         "x": 116.2,
         "y": 242,
@@ -2490,6 +2649,17 @@
           "y": 310,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "template-folder:templates/layout",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 200.8,
+          "y": 504,
+          "width": 172,
+          "height": 54
         }
       ],
       "lines": [
@@ -2501,6 +2671,17 @@
           "arrow": {
             "x": 286.8,
             "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "template-folder:templates/Admin/Dashboard",
+          "to": "template-folder:templates/layout",
+          "removed": false,
+          "path": "M286.8 406L286.8 426L286.8 442L286.8 497",
+          "arrow": {
+            "x": 286.8,
+            "y": 504,
             "direction": "down"
           }
         }

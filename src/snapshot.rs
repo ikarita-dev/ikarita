@@ -16,12 +16,13 @@ use crate::history::time::utc_time;
 use crate::history::{Compared, DescriptionAge};
 use crate::levels_json::LevelData;
 use crate::places_json::SnapshotPlaces;
+use crate::reach_json::{ReachData, reach_data};
 use crate::snapshot_map::{MapData, People};
 use crate::tree_json::TreeData;
 
-/// The version of the snapshot document (14a): 12 since the picture of an App
-/// shows the path of a request (33b, D770).
-pub const SNAPSHOT: u32 = 12;
+/// The version of the snapshot document (14a): 13 since it holds the routes
+/// that reach each file (33b, D786).
+pub const SNAPSHOT: u32 = 13;
 
 /// The mode of a page (12a, "The three modes").
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -164,6 +165,10 @@ struct Snapshot<'a> {
     folders: Vec<FolderData<'a>>,
     tree: TreeData<'a>,
     now: MapData<'a>,
+    /// The routes that reach each file; not there for an app whose requests
+    /// the map does not follow (33b, D786).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    reach: ReachData<'a>,
     compared: &'a Compared,
     change: Option<ChangeData<'a>>,
     levels: Vec<SnapshotLevel<'a>>,
@@ -251,7 +256,7 @@ pub fn snapshot_json(
     leaving: &[Value],
 ) -> String {
     let places = views.places(now, header.repository, tree);
-    let now = &now.map;
+    let (now, reach) = (&now.map, &now.reach);
     // A share and a page in a file leave the computer (D596).
     let people = match header.mode {
         Mode::Local => People::Shown,
@@ -274,6 +279,7 @@ pub fn snapshot_json(
             .collect(),
         tree: TreeData::of(tree),
         now: MapData::of(now, people, &tree.in_files),
+        reach: reach_data(reach),
         compared: &header.compared,
         change: views
             .change

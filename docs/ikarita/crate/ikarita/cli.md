@@ -32,7 +32,7 @@ None.
 - [module `ikarita::messages`](messages.md) · approximate · 2 relations of parts inside · [`src/cli/args.rs:9`](../../../../src/cli/args.rs#L9)
 - [module `ikarita::output`](output.md) · approximate · `use` line, path in the code · [`src/cli.rs:21`](../../../../src/cli.rs#L21)
 
-Indirect: 34 more parts, through the parts above.
+Indirect: 35 more parts, through the parts above.
 
 ## Used by
 

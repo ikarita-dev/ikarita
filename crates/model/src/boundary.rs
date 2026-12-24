@@ -21,6 +21,7 @@ use crate::kind::{Kind, PartKind};
 use crate::map::{EntryPoint, Fact, NotLookedFor, Page, Place, Span};
 use crate::package::{PackageFact, RunsFact, VariableFact, WorkerMainFact};
 use crate::parse::ParseServer;
+use crate::request_path::{RouteStart, StepFact};
 use crate::runner::{CommandRunner, ReaderError};
 use crate::stable_name::{Folder, StableName};
 use crate::values::{
@@ -132,6 +133,9 @@ pub struct Facts {
     pub reads: Vec<ReadFact>,
     /// The pages in the folder of another reader (33b).
     pub shown: Vec<ShownFact>,
+    /// The path of each request, for the pages to check (33b).
+    pub starts: Vec<RouteStart>,
+    pub steps: Vec<StepFact>,
 }
 
 /// The word of a known folder of an App of `hosts` (27b, D431), for
@@ -304,6 +308,8 @@ impl Facts {
         sort_unique(&mut self.listens);
         sort_unique(&mut self.reads);
         sort_unique(&mut self.shown);
+        sort_unique(&mut self.starts);
+        sort_unique(&mut self.steps);
     }
 
     /// Checks that each stable name is unique (02d).

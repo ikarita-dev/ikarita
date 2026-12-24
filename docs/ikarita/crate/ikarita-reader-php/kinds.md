@@ -28,7 +28,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-php::entry_points`](entry_points.md) · approximate · `use` line · [`crates/reader-php/src/entry_points.rs:14`](../../../../crates/reader-php/src/entry_points.rs#L14)
+- [module `ikarita-reader-php::entry_points`](entry_points.md) · approximate · `use` line · [`crates/reader-php/src/entry_points.rs:15`](../../../../crates/reader-php/src/entry_points.rs#L15)
 - [module `ikarita-reader-php::facts`](facts.md) · approximate · `use` line · [`crates/reader-php/src/facts.rs:16`](../../../../crates/reader-php/src/facts.rs#L16)
 - [module `ikarita-reader-php::jobs`](jobs.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-php/src/jobs.rs:10`](../../../../crates/reader-php/src/jobs.rs#L10)
 - [module `ikarita-reader-php::lines`](lines.md) · approximate · `use` line · [`crates/reader-php/src/lines.rs:10`](../../../../crates/reader-php/src/lines.rs#L10)

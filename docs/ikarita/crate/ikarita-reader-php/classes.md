@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Finds the kept file of a PHP class for the routes, the views, the commands and the jobs of an app.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 41f3510.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 41f3510. The code changed after this text.
 
 ## Entry points and pages
 
@@ -34,10 +34,10 @@ Indirect: 19 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-php::entry_points`](entry_points.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/entry_points.rs:10`](../../../../crates/reader-php/src/entry_points.rs#L10)
+- [module `ikarita-reader-php::entry_points`](entry_points.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/entry_points.rs:11`](../../../../crates/reader-php/src/entry_points.rs#L11)
 - [module `ikarita-reader-php::facts`](facts.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/facts.rs:10`](../../../../crates/reader-php/src/facts.rs#L10)
 - [module `ikarita-reader-php::jobs`](jobs.md) · approximate · `use` line · [`crates/reader-php/src/jobs.rs:8`](../../../../crates/reader-php/src/jobs.rs#L8)
-- [module `ikarita-reader-php::request`](request.md) · approximate · 1 relation of a part inside · [`crates/reader-php/src/request/stations.rs:8`](../../../../crates/reader-php/src/request/stations.rs#L8)
+- [module `ikarita-reader-php::request`](request.md) · approximate · 3 relations of parts inside · [`crates/reader-php/src/request/layouts.rs:9`](../../../../crates/reader-php/src/request/layouts.rs#L9)
 
 Indirect: 22 more parts, through the parts above.
 

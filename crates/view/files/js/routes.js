@@ -58,43 +58,49 @@ function routeFinder(text) {
   };
 }
 
+// One row for each address and page of the code that answers: the methods
+// of the address together, the rows by the file of the code.
+function routeGroups(routes) {
+  const rows = new Map();
+  for (const { owner, item: { label, page = '—' }, sure } of routes) {
+    const [method, path] = label.split(/ (.*)/s);
+    const key = `${owner.name}\n${path}\n${page}`;
+    const row = rows.get(key) || { owner, path, page, methods: '', sure };
+    if (method !== 'ANY') row.methods += ` ${method}`;
+    rows.set(key, row);
+  }
+  return [...rows.values()].sort((a, b) => codeOrder(a.owner.code.path || '', b.owner.code.path || '') || codeOrder(a.path, b.path));
+}
+
+// The code, then each of its routes; `quiet` names no approximate row.
+function routeGroup(owner, rows, world, quiet = true) {
+  const words = (cls, text) => element('span', cls, breakable(text, /(?<=[/_])/));
+  return element('div', 'route-group', [
+    element('div', null, partLink(owner, 'owner', world.go)),
+    rows.map(({ path, page, methods, sure }) => actionButton('route', [
+      append(words('', path), element('span', 'route-method', [methods, !quiet && !sure && ' approximate'])),
+      words('route-page', page),
+    ], () => world.go(owner.name), { title: `Select ${owner.label}` })),
+  ]);
+}
+
 // All routes of the App, by the code that answers them, each with the page
 // that it shows (33a, "The routes").
 function routesSection(part, world) {
   if (!part.facts.some((fact) => fact.name === 'urls')) return null;
   const app = nearestApp(part, world.parts);
-  const groups = [...world.parts.values()].filter((owner) => nearestApp(owner, world.parts) === app).map((owner) => {
-    const routes = new Map();
-    for (const { interface: type, label, page = '—' } of owner.entryPoints) {
-      const [method, path] = label.split(/ (.*)/s);
-      if (type !== 'rest') continue;
-      const key = `${path}\n${page}`;
-      const route = routes.get(key) || { path, page, methods: '' };
-      if (method !== 'ANY') route.methods += ` ${method}`;
-      routes.set(key, route);
-    }
-    return { owner, routes: [...routes.values()].sort((a, b) => codeOrder(a.path, b.path)) };
-  }).sort((a, b) => codeOrder(a.owner.code.path || '', b.owner.code.path || ''));
+  const rows = routeGroups(world.reach.routes.filter(({ owner }) => nearestApp(owner, world.parts) === app));
   const list = element('div');
   const field = element('input', 'route-field', null, { placeholder: 'Paste or type a URL', 'aria-label': 'Paste or type a URL', spellcheck: 'false' });
   const card = section('routes', 'All routes', '', [field, element('p', 'route-hint', 'At the left the URL, at the right the page that it shows (— is no page).'), list]);
-  const words = (cls, text) => element('span', cls, text && breakable(text, /(?<=[/_])/));
   const draw = () => {
     const finds = routeFinder(field.value);
-    const paths = new Set();
-    list.replaceChildren(...groups.flatMap(({ owner, routes }) => {
-      const found = routes.filter((route) => finds(route.path));
-      found.forEach((route) => paths.add(route.path));
-      return found.length > 0 ? element('div', 'route-group', [
-        element('div', null, partLink(owner, 'owner', world.go)),
-        found.map((route) => actionButton('route', [
-          append(words('', route.path), element('span', 'route-method', route.methods)),
-          words('route-page', route.page),
-        ], () => world.go(owner.name), { title: `Select ${owner.label}` })),
-      ]) : [];
-    }));
-    card.querySelector('.count-chip').textContent = paths.size;
-    if (paths.size === 0) list.append(element('p', 'none-here', 'No route of this app has this URL.'));
+    const found = rows.filter((row) => finds(row.path));
+    const owners = [...new Set(found.map((row) => row.owner))];
+    list.replaceChildren(...owners.map((owner) => routeGroup(owner, found.filter((row) => row.owner === owner), world)));
+    const { size } = new Set(found.map((row) => row.path));
+    card.querySelector('.count-chip').textContent = size;
+    if (size === 0) list.append(element('p', 'none-here', 'No route of this app has this URL.'));
   };
   field.addEventListener('input', draw);
   draw();

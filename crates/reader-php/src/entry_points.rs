@@ -1,7 +1,8 @@
 use std::collections::{BTreeSet, HashMap};
 
 use ikarita_model::{
-    EntryPoint, Interface, NotLookedFor, Page, PartFact, Place, ReaderError, StableName,
+    EntryPoint, Interface, NotLookedFor, Page, PartFact, Place, ReaderError, RouteStart,
+    StableName, Stop,
 };
 
 use crate::apps::Source;
@@ -14,7 +15,7 @@ use crate::jobs::{self, Jobs, Task};
 use crate::kinds::{PHP_APP, PHP_FILE};
 use crate::parse::{Decl, HOLE};
 use crate::parts::name;
-use crate::request::{Answer, Folders, Passes, Shows, is_mailer};
+use crate::request::{Answer, Folders, Passes, RouteTo, Shows, is_mailer};
 use crate::routes::{Drawn, Target, cake, laravel, symfony};
 use crate::run::Run;
 use crate::views::{self, Shown, Views};
@@ -281,12 +282,14 @@ pub(crate) fn add(
         }
         for route in drawn.routes {
             let label = format!("{} {}", route.method, route.path);
-            let (part, place, page) = match &route.target {
+            let declared = route.place.clone();
+            let (part, place, page, to) = match &route.target {
                 Target::App => {
                     let page = of_routes.iter().find(|(place, _)| *place == route.place);
                     let page = page.map(|(_, label)| label.clone());
+                    let to = page.as_ref().and_then(|_| passes.page_at(at, &route.place));
                     let holder = folders[at].holder(&route.place.path, &app_name);
-                    (holder, route.place, page)
+                    (holder, route.place, page, to)
                 }
                 Target::Unknown => {
                     list.insert(entry(NOT_ON_MAP, Some(route.place)));
@@ -302,15 +305,26 @@ pub(crate) fn add(
                     let shown = of_files.get(path.as_str()).map_or(&[][..], Vec::as_slice);
                     let page = page_of(files, &path, class, method, shown);
                     let part = name(&PHP_FILE, &path)?;
+                    let to = Stop::member(&path, method.unwrap_or("__invoke"));
                     passes.answers.push(Answer {
                         app: at,
                         label: label.clone(),
                         place: route.place,
                         file: path,
                     });
-                    (part, place, page)
+                    (part, place, page, Some(to))
                 }
             };
+            passes.routes.push(RouteTo {
+                app: at,
+                start: RouteStart {
+                    owner: part.clone(),
+                    label: label.clone(),
+                    place: declared,
+                    to: None,
+                },
+                to,
+            });
             items.entry_point(
                 part.as_str(),
                 EntryPoint {

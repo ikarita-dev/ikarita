@@ -127,6 +127,7 @@ function startMap(data) {
     nodes: models.plain.nodes,
     parts, removed, levels, change, links, relations: data.now.relations, compared: data.compared,
     ages: new Map(data.ages.map((age) => [age.part, age])),
+    reach: readReach(data, parts),
     limits: limitsOf(data.now.notLookedFor, models.plain, parts),
     leftOut: (data.now.leftOut || []).reduce((all, item) => all.set(item.app, [...(all.get(item.app) || []), item]), new Map()),
     // A related part in the card: its box in the view, else the part (12e).

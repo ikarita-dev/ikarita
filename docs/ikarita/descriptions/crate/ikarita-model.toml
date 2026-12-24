@@ -28,6 +28,13 @@ at = 2026-12-24T07:36:44+09:00
 commit = "09b3bdb72b5c4f8db73ed4b8f0349bc5821afe2b"
 code = "sha256:d3d726c76d00a074"
 
+["module:ikarita-model::request_path"]
+text = "The facts of the path of a request: a stop is a file or one method of it, a step goes from one stop to the next, and a start is a route."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T01:13:44+09:00
+commit = "57fb140ffabb306a09c959f9f217bcd95a00aa56"
+code = "sha256:58dbb6af8d22b49c"
+
 ["module:ikarita-model::tokens"]
 text = "Counts the tokens of a code file before its parse, so that the readers of JavaScript, Ruby and PHP refuse a file that would take too much time or memory."
 by = "claude-code/claude-opus-5-6"

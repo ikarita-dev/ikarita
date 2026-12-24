@@ -21,6 +21,13 @@ at = 2026-12-24T21:30:39+09:00
 commit = "4871be2e24b268a52c545d6c819c68047e6afa1b"
 code = "sha256:00015ca31ea0d8fa"
 
+["module:ikarita::reach_json"]
+text = "Writes, in the data of the page, the routes that reach each file. The page reads it for the list Pages to check. Each file has the sure routes first, then the approximate ones, as runs of numbers."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T01:13:42+09:00
+commit = "57fb140ffabb306a09c959f9f217bcd95a00aa56"
+code = "sha256:7cf9437358140a5b"
+
 ["module:ikarita::tree_json"]
 text = "Gives the list \"Parts\" the paths and changes of git, and writes its rows into the snapshot of the page."
 by = "claude-code/claude-opus-5-6"

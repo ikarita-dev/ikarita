@@ -1,0 +1,1606 @@
+{
+  "format": 9,
+  "parts": [
+    {
+      "name": "config-folder:config",
+      "kind": "config-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "settings",
+      "label": "config",
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/app.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config/app.php"
+      ]
+    },
+    {
+      "name": "database:mysql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "MySQL database",
+      "label": "MySQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "cakephp/cakephp in composer.json"
+        },
+        {
+          "name": "default-of",
+          "value": "config/app.php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Model/Table/BooksTable.php",
+        "line": 5
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-app:.",
+      "kind": "php-app",
+      "role": "app",
+      "form": "plain",
+      "word": "CakePHP app",
+      "label": "reading-room",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "A reading room: its books, its members and its loans.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "A reading room: its books, its members and its loans.",
+          "place": {
+            "path": "composer.json",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [
+        "cakephp/cakephp"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "composer.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "bin/cake.php",
+        "composer.json"
+      ]
+    },
+    {
+      "name": "php-file:src/Application.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Application.php",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Application.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Application.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Controller/Admin/ReportsController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "ReportsController.php",
+      "parent": "php-folder:src/Controller/Admin",
+      "outputs": [],
+      "description": {
+        "summary": "Shows the numbers of the month to the staff.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Shows the numbers of the month to the staff.",
+          "place": {
+            "path": "src/Controller/Admin/ReportsController.php",
+            "line": 8
+          },
+          "lastLine": 8
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "AppController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /admin/reports",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/Admin/ReportsController.php",
+            "line": 12
+          },
+          "page": "Admin/Reports/index.php"
+        }
+      ],
+      "pages": [
+        {
+          "label": "Admin/Reports/index.php",
+          "pattern": "cakephp-template",
+          "place": {
+            "path": "templates/Admin/Reports/index.php",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "src/Controller/Admin/ReportsController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Controller/Admin/ReportsController.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Controller/AppController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "AppController.php",
+      "parent": "php-folder:src/Controller",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Controller/AppController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Controller/AppController.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Controller/BooksController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "BooksController.php",
+      "parent": "php-folder:src/Controller",
+      "outputs": [],
+      "description": {
+        "summary": "Shows the books and lends them.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Shows the books and lends them.",
+          "place": {
+            "path": "src/Controller/BooksController.php",
+            "line": 9
+          },
+          "lastLine": 9
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "AppController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/BooksController.php",
+            "line": 21
+          },
+          "page": "Books/index.php"
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /books",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/BooksController.php",
+            "line": 21
+          },
+          "page": "Books/index.php"
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /books/{id}",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/BooksController.php",
+            "line": 26
+          },
+          "page": "Books/view.php"
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /books/{id}/label",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/BooksController.php",
+            "line": 38
+          },
+          "page": "Books/label.php"
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /books/{id}/lend",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/BooksController.php",
+            "line": 32
+          },
+          "page": "Books/view.php"
+        }
+      ],
+      "pages": [
+        {
+          "label": "Books/index.php",
+          "pattern": "cakephp-template",
+          "place": {
+            "path": "templates/Books/index.php",
+            "line": null
+          }
+        },
+        {
+          "label": "Books/label.php",
+          "pattern": "cakephp-template",
+          "place": {
+            "path": "templates/Books/label.php",
+            "line": null
+          }
+        },
+        {
+          "label": "Books/view.php",
+          "pattern": "cakephp-template",
+          "place": {
+            "path": "templates/Books/view.php",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "src/Controller/BooksController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Controller/BooksController.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Controller/MembersController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "MembersController.php",
+      "parent": "php-folder:src/Controller",
+      "outputs": [],
+      "description": {
+        "summary": "Shows the members of the reading room.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Shows the members of the reading room.",
+          "place": {
+            "path": "src/Controller/MembersController.php",
+            "line": 6
+          },
+          "lastLine": 6
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "AppController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /members",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/MembersController.php",
+            "line": 10
+          },
+          "page": "Members/index.php"
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /members/{id}",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/MembersController.php",
+            "line": 15
+          },
+          "page": "Members/view.php"
+        }
+      ],
+      "pages": [
+        {
+          "label": "Members/index.php",
+          "pattern": "cakephp-template",
+          "place": {
+            "path": "templates/Members/index.php",
+            "line": null
+          }
+        },
+        {
+          "label": "Members/view.php",
+          "pattern": "cakephp-template",
+          "place": {
+            "path": "templates/Members/view.php",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "src/Controller/MembersController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Controller/MembersController.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Controller/NotesController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "NotesController.php",
+      "parent": "php-folder:src/Controller",
+      "outputs": [],
+      "description": {
+        "summary": "Shows the notes of the team.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Shows the notes of the team. It uses no table.",
+          "place": {
+            "path": "src/Controller/NotesController.php",
+            "line": 6
+          },
+          "lastLine": 6
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "AppController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /notes",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/NotesController.php",
+            "line": 10
+          },
+          "page": "Notes/index.php"
+        }
+      ],
+      "pages": [
+        {
+          "label": "Notes/index.php",
+          "pattern": "cakephp-template",
+          "place": {
+            "path": "templates/Notes/index.php",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "src/Controller/NotesController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Controller/NotesController.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Model/Table/BooksTable.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "BooksTable.php",
+      "parent": "php-folder:src/Model/Table",
+      "outputs": [],
+      "description": {
+        "summary": "The table of the books.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The table of the books.",
+          "place": {
+            "path": "src/Model/Table/BooksTable.php",
+            "line": 8
+          },
+          "lastLine": 8
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Model/Table/BooksTable.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Model/Table/BooksTable.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Model/Table/LoansTable.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "LoansTable.php",
+      "parent": "php-folder:src/Model/Table",
+      "outputs": [],
+      "description": {
+        "summary": "The table of the loans.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The table of the loans.",
+          "place": {
+            "path": "src/Model/Table/LoansTable.php",
+            "line": 8
+          },
+          "lastLine": 8
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Model/Table/LoansTable.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Model/Table/LoansTable.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Model/Table/MembersTable.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "MembersTable.php",
+      "parent": "php-folder:src/Model/Table",
+      "outputs": [],
+      "description": {
+        "summary": "The table of the members.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The table of the members.",
+          "place": {
+            "path": "src/Model/Table/MembersTable.php",
+            "line": 8
+          },
+          "lastLine": 8
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Model/Table/MembersTable.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Model/Table/MembersTable.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Service/Lender.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Lender.php",
+      "parent": "php-folder:src/Service",
+      "outputs": [],
+      "description": {
+        "summary": "Lends one book to one member and writes the loan.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Lends one book to one member and writes the loan.",
+          "place": {
+            "path": "src/Service/Lender.php",
+            "line": 8
+          },
+          "lastLine": 8
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Service/Lender.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Service/Lender.php"
+      ]
+    },
+    {
+      "name": "php-folder:src",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Application.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src/Controller",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "CakePHP controllers",
+      "label": "Controller",
+      "stations": [
+        "answer"
+      ],
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Controller/Admin/ReportsController.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src/Controller/Admin",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Admin",
+      "parent": "php-folder:src/Controller",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Controller/Admin/ReportsController.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src/Model",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Model",
+      "stations": [
+        "data"
+      ],
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Model/Table/BooksTable.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src/Model/Table",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "CakePHP tables",
+      "label": "Table",
+      "parent": "php-folder:src/Model",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Model/Table/BooksTable.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src/Service",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Service",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Service/Lender.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "route-file:config/routes.php",
+      "kind": "route-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "routes",
+      "label": "routes.php",
+      "stations": [
+        "way-in"
+      ],
+      "parent": "config-folder:config",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "urls",
+          "value": "9, 4 of them under /books"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/routes.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config/routes.php"
+      ]
+    },
+    {
+      "name": "static-folder:webroot",
+      "kind": "static-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "static folder",
+      "label": "webroot",
+      "stations": [
+        "browser"
+      ],
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .css"
+        },
+        {
+          "name": "folders",
+          "value": "css"
+        },
+        {
+          "name": "served-at",
+          "value": "/"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "webroot/css/main.css",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "webroot/css/main.css"
+      ]
+    },
+    {
+      "name": "template-folder:templates",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "templates",
+      "stations": [
+        "page"
+      ],
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "11 .php"
+        },
+        {
+          "name": "folders",
+          "value": "Admin, Books, Members, Notes, element, …"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "templates/Admin/Reports/index.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "template-folder:templates/Admin",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "Admin",
+      "parent": "template-folder:templates",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .php"
+        },
+        {
+          "name": "folders",
+          "value": "Reports, layout"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "templates/Admin/Reports/index.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "template-folder:templates/Admin/Reports",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "Reports",
+      "parent": "template-folder:templates/Admin",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "templates/Admin/Reports/index.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "templates/Admin/Reports/index.php"
+      ]
+    },
+    {
+      "name": "template-folder:templates/Admin/layout",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "layout",
+      "parent": "template-folder:templates/Admin",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "templates/Admin/layout/default.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "templates/Admin/layout/default.php"
+      ]
+    },
+    {
+      "name": "template-folder:templates/Books",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "Books",
+      "parent": "template-folder:templates",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "3 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "templates/Books/index.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "templates/Books/index.php",
+        "templates/Books/label.php",
+        "templates/Books/view.php"
+      ]
+    },
+    {
+      "name": "template-folder:templates/Members",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "Members",
+      "parent": "template-folder:templates",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "templates/Members/index.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "templates/Members/index.php",
+        "templates/Members/view.php"
+      ]
+    },
+    {
+      "name": "template-folder:templates/Notes",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "Notes",
+      "parent": "template-folder:templates",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "templates/Notes/index.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "templates/Notes/index.php"
+      ]
+    },
+    {
+      "name": "template-folder:templates/element",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "element",
+      "parent": "template-folder:templates",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "templates/element/book_row.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "templates/element/book_row.php",
+        "templates/element/loans.php"
+      ]
+    },
+    {
+      "name": "template-folder:templates/layout",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "layout",
+      "parent": "template-folder:templates",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "templates/layout/default.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "templates/layout/default.php"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "php-file:src/Controller/Admin/ReportsController.php",
+      "to": "php-file:src/Model/Table/LoansTable.php",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "src/Controller/Admin/ReportsController.php",
+            "line": 14
+          },
+          "name": "fetchTable Loans"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Controller/Admin/ReportsController.php",
+      "to": "template-folder:templates/Admin/Reports",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "src/Controller/Admin/ReportsController.php",
+            "line": 12
+          },
+          "name": "Admin/Reports/index.php"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Controller/BooksController.php",
+      "to": "config-folder:config",
+      "exact": false,
+      "found": [
+        {
+          "fact": "uses-setting",
+          "place": {
+            "path": "src/Controller/BooksController.php",
+            "line": 34
+          },
+          "name": "config/app.php"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Controller/BooksController.php",
+      "to": "php-file:src/Model/Table/BooksTable.php",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "src/Controller/BooksController.php",
+            "line": 23
+          },
+          "name": "table Books"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Controller/BooksController.php",
+      "to": "php-file:src/Model/Table/LoansTable.php",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "src/Controller/BooksController.php",
+            "line": 29
+          },
+          "name": "fetchTable Loans"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Controller/BooksController.php",
+      "to": "php-file:src/Service/Lender.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "src/Controller/BooksController.php",
+            "line": 5
+          },
+          "name": "App\\Service\\Lender"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Controller/BooksController.php",
+      "to": "template-folder:templates/Books",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "src/Controller/BooksController.php",
+            "line": 21
+          },
+          "name": "Books/index.php"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Controller/MembersController.php",
+      "to": "php-file:src/Model/Table/LoansTable.php",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "src/Controller/MembersController.php",
+            "line": 18
+          },
+          "name": "fetchTable Loans"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Controller/MembersController.php",
+      "to": "php-file:src/Model/Table/MembersTable.php",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "src/Controller/MembersController.php",
+            "line": 12
+          },
+          "name": "table Members"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Controller/MembersController.php",
+      "to": "template-folder:templates/Members",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "src/Controller/MembersController.php",
+            "line": 10
+          },
+          "name": "Members/index.php"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Controller/NotesController.php",
+      "to": "template-folder:templates/Notes",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "src/Controller/NotesController.php",
+            "line": 10
+          },
+          "name": "Notes/index.php"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Model/Table/BooksTable.php",
+      "to": "database:mysql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/Model/Table/BooksTable.php",
+            "line": 5
+          },
+          "name": "cakephp/cakephp"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Model/Table/BooksTable.php",
+      "to": "php-file:src/Model/Table/LoansTable.php",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "src/Model/Table/BooksTable.php",
+            "line": 14
+          },
+          "name": "hasMany Loans"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Model/Table/LoansTable.php",
+      "to": "database:mysql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/Model/Table/LoansTable.php",
+            "line": 5
+          },
+          "name": "cakephp/cakephp"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Model/Table/LoansTable.php",
+      "to": "php-file:src/Model/Table/BooksTable.php",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "src/Model/Table/LoansTable.php",
+            "line": 14
+          },
+          "name": "belongsTo Books"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Model/Table/MembersTable.php",
+      "to": "database:mysql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/Model/Table/MembersTable.php",
+            "line": 5
+          },
+          "name": "cakephp/cakephp"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Model/Table/MembersTable.php",
+      "to": "php-file:src/Model/Table/LoansTable.php",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "src/Model/Table/MembersTable.php",
+            "line": 14
+          },
+          "name": "hasMany Loans"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Service/Lender.php",
+      "to": "database:mysql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/Service/Lender.php",
+            "line": 5
+          },
+          "name": "cakephp/cakephp"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Service/Lender.php",
+      "to": "php-file:src/Model/Table/LoansTable.php",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "src/Service/Lender.php",
+            "line": 14
+          },
+          "name": "table Loans"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.php",
+      "to": "php-file:src/Controller/Admin/ReportsController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.php",
+            "line": 17
+          },
+          "name": "ANY /admin/reports"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.php",
+      "to": "php-file:src/Controller/BooksController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.php",
+            "line": 7
+          },
+          "name": "ANY /"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.php",
+      "to": "php-file:src/Controller/MembersController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.php",
+            "line": 12
+          },
+          "name": "ANY /members"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.php",
+      "to": "php-file:src/Controller/NotesController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.php",
+            "line": 14
+          },
+          "name": "ANY /notes"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:templates/Admin/Reports",
+      "to": "template-folder:templates/Admin/layout",
+      "exact": true,
+      "found": [
+        {
+          "fact": "includes-template",
+          "place": {
+            "path": "templates/Admin/Reports/index.php",
+            "line": null
+          },
+          "name": "Admin/layout/default.php"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:templates/Books",
+      "to": "template-folder:templates/element",
+      "exact": true,
+      "found": [
+        {
+          "fact": "includes-template",
+          "place": {
+            "path": "templates/Books/index.php",
+            "line": 1
+          },
+          "name": "element/book_row.php"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:templates/Books",
+      "to": "template-folder:templates/layout",
+      "exact": true,
+      "found": [
+        {
+          "fact": "includes-template",
+          "place": {
+            "path": "templates/Books/index.php",
+            "line": null
+          },
+          "name": "layout/default.php"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:templates/Members",
+      "to": "template-folder:templates/element",
+      "exact": true,
+      "found": [
+        {
+          "fact": "includes-template",
+          "place": {
+            "path": "templates/Members/view.php",
+            "line": 1
+          },
+          "name": "element/loans.php"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:templates/Members",
+      "to": "template-folder:templates/layout",
+      "exact": true,
+      "found": [
+        {
+          "fact": "includes-template",
+          "place": {
+            "path": "templates/Members/index.php",
+            "line": null
+          },
+          "name": "layout/default.php"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:templates/Notes",
+      "to": "template-folder:templates/layout",
+      "exact": true,
+      "found": [
+        {
+          "fact": "includes-template",
+          "place": {
+            "path": "templates/Notes/index.php",
+            "line": null
+          },
+          "name": "layout/default.php"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:templates/layout",
+      "to": "static-folder:webroot",
+      "exact": true,
+      "found": [
+        {
+          "fact": "loads-script",
+          "place": {
+            "path": "templates/layout/default.php",
+            "line": 1
+          },
+          "name": "css/main.css"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "PHP code in configuration files",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "classes and functions that a service container, a facade, a hook or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "cron jobs of the server: no file of the repository declares them",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the content of Blade, Twig and PHP templates",
+      "place": null
+    },
+    {
+      "text": "the database engine that the environment chooses: the map shows the default of the configuration",
+      "place": {
+        "path": "config/app.php",
+        "line": 4
+      }
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "the path of a request in an app of a framework other than CakePHP and Laravel",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "php-app:.",
+      "reason": "scripts",
+      "files": 1
+    },
+    {
+      "app": "php-app:.",
+      "reason": "configuration",
+      "files": 1
+    }
+  ],
+  "notRead": []
+}

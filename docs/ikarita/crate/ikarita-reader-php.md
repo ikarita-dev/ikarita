@@ -24,7 +24,7 @@ None.
 ## Uses
 
 - [crate `ikarita-jsonc`](ikarita-jsonc.md) · exact · Cargo dependency, and 6 relations of parts inside · [`crates/reader-php/Cargo.toml:11`](../../../crates/reader-php/Cargo.toml#L11)
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 42 relations of parts inside · [`crates/reader-php/Cargo.toml:12`](../../../crates/reader-php/Cargo.toml#L12)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 45 relations of parts inside · [`crates/reader-php/Cargo.toml:12`](../../../crates/reader-php/Cargo.toml#L12)
 
 Indirect: 1 more part, through the parts above.
 
@@ -48,7 +48,7 @@ flowchart TB
 
 ## Inside
 
-This part has 30 parts inside, 2 related parts outside and 171 relations.
+This part has 30 parts inside, 2 related parts outside and 173 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -76,13 +76,13 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 5
 
 - [module `ikarita-reader-php::child`](ikarita-reader-php/child.md) · Parses the PHP files in the parse child and refuses a file over a limit, so that one bad file never stops the map. · uses 2, used by 13
-- [module `ikarita-reader-php::parse`](ikarita-reader-php/parse.md) · Gives what the map takes from one PHP file: its classes with their descriptions, the class names and functions that it uses, and its require lines. · uses 2, used by 16
+- [module `ikarita-reader-php::parse`](ikarita-reader-php/parse.md) · Gives what the map takes from one PHP file: its classes with their descriptions, the class names and functions that it uses, and its require lines. · uses 2, used by 17
 - [module `ikarita-reader-php::reads`](ikarita-reader-php/reads.md) · Gives the paths that a PHP app reads as facts for the content folders, without the folders that the app writes or the framework reads. · uses 8, used by 1
 
 ### Row 6
 
 - [module `ikarita-reader-php::jobs`](ikarita-reader-php/jobs.md) · Makes the jobs of a PHP app from the schedules that its code declares, with the file or the app that each one runs. · uses 8, used by 3
-- [module `ikarita-reader-php::request`](ikarita-reader-php/request.md) · The path of a request in a CakePHP app and in a Laravel app (33a, 33b): the way in, the code that answers, the data, the pages and the files for the browser, with the lines between them. · uses 11, used by 3
+- [module `ikarita-reader-php::request`](ikarita-reader-php/request.md) · The path of a request in a CakePHP app and in a Laravel app (33a, 33b): the way in, the code that answers, the data, the pages and the files for the browser, with the lines between them. · uses 13, used by 3
 
 ### Row 7
 
@@ -103,7 +103,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 10
 
-- [module `ikarita-reader-php::cake`](ikarita-reader-php/cake.md) · Turns a word such as fetchTable('Orders') into the class that CakePHP finds for it. · uses 3, used by 6
+- [module `ikarita-reader-php::cake`](ikarita-reader-php/cake.md) · Turns a word such as fetchTable('Orders') into the class that CakePHP finds for it. · uses 3, used by 7
 - [module `ikarita-reader-php::composer`](ikarita-reader-php/composer.md) · Reads a composer.json: the name, the description, the packages, and the autoload map that says in which file each class is. · uses 2, used by 4
 - [module `ikarita-reader-php::engine`](ikarita-reader-php/engine.md) · Finds the engine of the database of a PHP app: from its configuration, its extensions, the example of the environment, or a default. · uses 6, used by 3
 - [module `ikarita-reader-php::frameworks`](ikarita-reader-php/frameworks.md) · The known folders of Laravel, Symfony and CakePHP with the word that a developer of the framework uses. · uses 2, used by 2

@@ -120,7 +120,7 @@ fn part_of(path: &str) -> StableName {
 
 /// True for a class that extends a class of the data, also through a base
 /// class of the app.
-fn is_model(files: &PhpFiles, classes: &Classes<'_>, at: usize, path: &str) -> bool {
+pub(super) fn is_model(files: &PhpFiles, classes: &Classes<'_>, at: usize, path: &str) -> bool {
     let Some(decl) = files.code(path).and_then(|file| file.decls.first()) else {
         return false;
     };

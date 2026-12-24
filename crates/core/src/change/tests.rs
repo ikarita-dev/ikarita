@@ -29,6 +29,7 @@ pub(super) fn core(map: Map) -> CoreMap {
         map,
         contents,
         tree: Default::default(),
+        reach: Default::default(),
     }
 }
 

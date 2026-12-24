@@ -27,13 +27,13 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, and 74 relations of parts inside · [`crates/core/Cargo.toml:11`](../../../crates/core/Cargo.toml#L11)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, and 75 relations of parts inside · [`crates/core/Cargo.toml:11`](../../../crates/core/Cargo.toml#L11)
 
 Indirect: 1 more part, through the parts above.
 
 ## Used by
 
-- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 35 relations of parts inside · [`Cargo.toml:87`](../../../Cargo.toml#L87)
+- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 36 relations of parts inside · [`Cargo.toml:87`](../../../Cargo.toml#L87)
 
 ## Neighbours
 
@@ -49,7 +49,7 @@ flowchart TB
 
 ## Inside
 
-This part has 33 parts inside, 1 related part outside and 131 relations.
+This part has 34 parts inside, 1 related part outside and 134 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -70,7 +70,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita-core::levels`](ikarita-core/levels.md) · The levels of the map (07b, D31, D41, D50): the parts of each level, its boxes and lines, the picture that the places need (08a), its counts, and where the page starts. · uses 3, used by 7
 - [module `ikarita-core::neighbours`](ikarita-core/neighbours.md) · The neighbours of each part, for the card and the committed map (07b, "The neighbours of a part", D40, D43, D48, D49): the direct parts that it uses and that use it, on the level that it is on, and the number of indirect parts. · uses 2, used by 2
-- [module `ikarita-core::run`](ikarita-core/run.md) · The run of the readers (07a, "The run"): which readers recognise the files, their run at the same time, and their errors. · uses 6, used by 14
+- [module `ikarita-core::run`](ikarita-core/run.md) · The run of the readers (07a, "The run"): which readers recognise the files, their run at the same time, and their errors. · uses 6, used by 15
 
 ### Row 4
 
@@ -79,7 +79,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 5
 
-- [module `ikarita-core::build`](ikarita-core/build.md) · The map data of one tree from the facts of the readers (07a): the check, the join of the hosted Apps (D423), the join (07e), the join of the jobs (21c), the address join (22a), the path join (22c), the catalog join (21a), the folders that the code reads (28a), the merge, the descriptions, the files and their hashes, what the map did not look for, and the final sort. · uses 23, used by 3
+- [module `ikarita-core::build`](ikarita-core/build.md) · The map data of one tree from the facts of the readers (07a): the check, the join of the hosted Apps (D423), the join (07e), the join of the jobs (21c), the address join (22a), the path join (22c), the catalog join (21a), the folders that the code reads (28a), the merge, the descriptions, the files and their hashes, what the map did not look for, and the final sort. · uses 24, used by 3
 - [module `ikarita-core::tree`](ikarita-core/tree.md) · Makes the list "Parts": the folders and files of the repository as GitHub lists them, with the row of each part and the reason of each folder with no part. · uses 4, used by 4
 
 ### Row 6
@@ -111,6 +111,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 9
 
 - [module `ikarita-core::not_read`](ikarita-core/not_read.md) · The languages that no reader reads (D209, D230): the core counts the files of the tree by their extension, with a fixed table, and leaves out the files in a skipped path (03a). · uses 1, used by 2
+- [module `ikarita-core::reach`](ikarita-core/reach.md) · Finds the routes that reach each file of an app, thus the pages that a person must check after a change. · uses 2, used by 1
 - [module `ikarita-core::sentence`](ikarita-core/sentence.md) · The first sentence of the text of a doc comment (02b, "The first sentence"). · uses 0, used by 2
 - [module `ikarita-core::shown_at`](ikarita-core/shown_at.md) · Where the website shows a content folder (28a, "Where the content is shown"; D508): the pages and the REST routes that the relations of the map reach from the parts that read the folder. · uses 1, used by 1
 - [module `ikarita-core::source`](ikarita-core/source.md) · The bytes of the files of a tree. · uses 0, used by 3

@@ -1,0 +1,57 @@
+---
+type: Part
+title: "module ikarita-core::reach"
+description: "Finds the routes that reach each file of an app, thus the pages that a person must check after a change."
+x-ikarita-format: "1"
+---
+
+[Map](../../README.md) › [crate `ikarita-core`](../ikarita-core.md) › module `ikarita-core::reach`
+
+# module `ikarita-core::reach`
+
+- Kind: module
+- Code: [`crates/core/src/reach.rs`](../../../../crates/core/src/reach.rs)
+
+## What it does
+
+The description file:
+
+> Finds the routes that reach each file of an app, thus the pages that a person must check after a change. It follows the steps of the readers from each route, first the sure steps and then all.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 57fb140.
+
+The doc comment:
+
+> The routes that reach each file, from the steps of the readers (33b, "The pages to check"): it answers which addresses a person must check after a change of a file.
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/reach.rs:5`](../../../../crates/core/src/reach.rs#L5)
+- [module `ikarita-core::run`](run.md) · approximate · `use` line · [`crates/core/src/reach.rs:7`](../../../../crates/core/src/reach.rs#L7)
+
+Indirect: 26 more parts, through the parts above.
+
+## Used by
+
+- [module `ikarita-core::build`](build.md) · approximate · `use` line, path in the code · [`crates/core/src/build.rs:23`](../../../../crates/core/src/build.rs#L23)
+
+Indirect: 22 more parts, through the parts above.
+
+## Neighbours
+
+```mermaid
+flowchart TB
+  crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita_core__build["module build"]
+  crate__ikarita_core__reach["module reach"]:::this
+  crate__ikarita_core__run["module run"]
+  crate__ikarita_core__build -.-> crate__ikarita_core__reach
+  crate__ikarita_core__reach -.-> crate__ikarita_model
+  crate__ikarita_core__reach -.-> crate__ikarita_core__run
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

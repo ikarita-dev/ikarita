@@ -6,6 +6,7 @@ use ikarita_model::{
 };
 
 use super::folders::is_template;
+use super::layouts::Around;
 use super::settings::Settings;
 use super::stations::way_in;
 use super::templates::{self, Named};
@@ -53,7 +54,7 @@ pub(crate) fn uses(
     kept: &[Vec<&str>],
     files: &PhpFiles,
     folders: &[Folders],
-    passes: &Passes,
+    (passes, around): (&Passes, &[Around]),
     parts: &[PartFact],
 ) -> Result<Vec<UsesFact>, ReaderError> {
     let mut lowest = Lowest::new();
@@ -83,6 +84,21 @@ pub(crate) fn uses(
             };
             let place = shows.place.clone();
             add(&mut lowest, (&shows.from, to), fact, place, &shows.label);
+        }
+    }
+    for item in around.iter().filter(|item| item.sure) {
+        let templates = &folders[item.app].templates;
+        let of = |path: &str| templates.get(folder_of(path));
+        if let (Some(from), Some(to)) = (of(&item.page), of(&item.layout)) {
+            let name = short(&run.apps.list[item.app], &item.layout);
+            let place = Place::file(&item.page);
+            add(
+                &mut lowest,
+                (from, to),
+                FactKind::IncludesTemplate,
+                place,
+                name,
+            );
         }
     }
     let holds = |path: &str| {

@@ -22,7 +22,7 @@ None.
 
 ## Uses
 
-None.
+- [templates `templates`](../../../templates.md) · exact · 1 relation of a part inside · [`plugins/Seeds/templates/Packets/index.php`](../../../../../../../plugins/Seeds/templates/Packets/index.php)
 
 ## Used by
 
@@ -34,7 +34,9 @@ None.
 flowchart TB
   php_app___Aroot__plugins___Ps_Peeds__src["folder src"]:::outside
   php_app___Aroot__plugins___Ps_Peeds__templates___Pp_Packets["templates Packets"]:::this
+  php_app___Aroot__templates["templates templates"]:::outside
   php_app___Aroot__plugins___Ps_Peeds__src --> php_app___Aroot__plugins___Ps_Peeds__templates___Pp_Packets
+  php_app___Aroot__plugins___Ps_Peeds__templates___Pp_Packets --> php_app___Aroot__templates
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

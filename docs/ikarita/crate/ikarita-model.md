@@ -33,11 +33,11 @@ None.
 ## Used by
 
 - [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 86 relations of parts inside · [`Cargo.toml:79`](../../../Cargo.toml#L79)
-- [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, `use` line, and 74 relations of parts inside · [`crates/core/Cargo.toml:11`](../../../crates/core/Cargo.toml#L11)
+- [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, `use` line, and 75 relations of parts inside · [`crates/core/Cargo.toml:11`](../../../crates/core/Cargo.toml#L11)
 - [crate `ikarita-exec`](ikarita-exec.md) · exact · Cargo dependency, and 4 relations of parts inside · [`crates/exec/Cargo.toml:11`](../../../crates/exec/Cargo.toml#L11)
 - [crate `ikarita-reader-go`](ikarita-reader-go.md) · exact · Cargo dependency, `use` line, path in the code, and 20 relations of parts inside · [`crates/reader-go/Cargo.toml:11`](../../../crates/reader-go/Cargo.toml#L11)
 - [crate `ikarita-reader-js`](ikarita-reader-js.md) · exact · Cargo dependency, `use` line, path in the code, and 24 relations of parts inside · [`crates/reader-js/Cargo.toml:12`](../../../crates/reader-js/Cargo.toml#L12)
-- [crate `ikarita-reader-php`](ikarita-reader-php.md) · exact · Cargo dependency, `use` line, path in the code, and 42 relations of parts inside · [`crates/reader-php/Cargo.toml:12`](../../../crates/reader-php/Cargo.toml#L12)
+- [crate `ikarita-reader-php`](ikarita-reader-php.md) · exact · Cargo dependency, `use` line, path in the code, and 45 relations of parts inside · [`crates/reader-php/Cargo.toml:12`](../../../crates/reader-php/Cargo.toml#L12)
 - [crate `ikarita-reader-python`](ikarita-reader-python.md) · exact · Cargo dependency, `use` line, path in the code, and 38 relations of parts inside · [`crates/reader-python/Cargo.toml:11`](../../../crates/reader-python/Cargo.toml#L11)
 - [crate `ikarita-reader-ruby`](ikarita-reader-ruby.md) · exact · Cargo dependency, `use` line, path in the code, and 29 relations of parts inside · [`crates/reader-ruby/Cargo.toml:12`](../../../crates/reader-ruby/Cargo.toml#L12)
 - [crate `ikarita-reader-rust`](ikarita-reader-rust.md) · exact · Cargo dependency, `use` line, path in the code, and 37 relations of parts inside · [`crates/reader-rust/Cargo.toml:11`](../../../crates/reader-rust/Cargo.toml#L11)
@@ -54,7 +54,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 25 parts inside, 8 related parts outside and 70 relations.
+This part has 26 parts inside, 8 related parts outside and 73 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -62,7 +62,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-model::boundary`](ikarita-model/boundary.md) · The reader boundary (03a): what a reader receives (`Tree`), what it gives back (`Facts`), and the trait `Reader`. · uses 11, used by 0
+- [module `ikarita-model::boundary`](ikarita-model/boundary.md) · The reader boundary (03a): what a reader receives (`Tree`), what it gives back (`Facts`), and the trait `Reader`. · uses 12, used by 0
 - [module `ikarita-model::catalog`](ikarita-model/catalog.md) · The catalog of known packages (21b, D273 to D275): the one table that maps a package of npm, crates.io or Go modules, or the host of an address (22b, D303), to an outside service or a database engine. · uses 2, used by 7
 - [module `ikarita-model::code_files`](ikarita-model/code_files.md) · Parses the code files of a reader in its parse child: the limits of a file, the reply for each file, and what a language must give. · uses 4, used by 0
 - [module `ikarita-model::folder_call`](ikarita-model/folder_call.md) · The folders that compiled code reads or serves (28a, "The second release"): from the calls of a Go or a Rust file to the paths that it reads, the folders that it serves, and the entries of a path that the map cannot know. · uses 4, used by 0
@@ -80,16 +80,20 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-model::address`](ikarita-model/address.md) · The addresses of the code (22a, D301, D302): what an address is, its host, the hosts that are never a service, and the facts of the readers that the core joins (the address join, the path join). · uses 2, used by 1
 - [module `ikarita-model::check`](ikarita-model/check.md) · The rules of the map data that a program can check on the data alone (02a, 02b, 02c): the order of each list, the fields that are never null or empty, the tree of parts, the relations and the form of each path and line. · uses 5, used by 1
 - [module `ikarita-model::folder_part`](ikarita-model/folder_part.md) · The folders that the running app needs and that are not code (28a): a content folder that the code reads and a static folder that a website serves, with the read of a path that gives them. · uses 4, used by 2
-- [module `ikarita-model::map`](ikarita-model/map.md) · The map data (02a, 02b, 02c): the one document that holds the model. · uses 4, used by 10
 - [module `ikarita-model::package`](ikarita-model/package.md) · The facts of the readers that the core joins after the parts (21a, 21c): a package of the catalog that a part declares or uses, an environment variable that a part reads, and the code that a job runs. · uses 3, used by 1
+- [module `ikarita-model::request_path`](ikarita-model/request_path.md) · The facts of the path of a request: a stop is a file or one method of it, a step goes from one stop to the next, and a start is a route. · uses 2, used by 1
 - [module `ikarita-model::runner`](ikarita-model/runner.md) · The outside commands of a reader and the errors of a reader (03a): the `CommandRunner`, its output and its errors, and `ReaderError`. · uses 4, used by 3
 
 ### Row 4
 
-- [module `ikarita-model::kind`](ikarita-model/kind.md) · The kind of a part (02a, D32, D204): an open list. · uses 1, used by 4
-- [module `ikarita-model::stable_name`](ikarita-model/stable_name.md) · The stable names of the parts (02d, D34): the grammar, the crate key, the folders. · uses 3, used by 8
+- [module `ikarita-model::map`](ikarita-model/map.md) · The map data (02a, 02b, 02c): the one document that holds the model. · uses 4, used by 11
 
 ### Row 5
+
+- [module `ikarita-model::kind`](ikarita-model/kind.md) · The kind of a part (02a, D32, D204): an open list. · uses 1, used by 4
+- [module `ikarita-model::stable_name`](ikarita-model/stable_name.md) · The stable names of the parts (02d, D34): the grammar, the crate key, the folders. · uses 3, used by 9
+
+### Row 6
 
 - [module `ikarita-model::comments`](ikarita-model/comments.md) · The comments of a code file (29a, "The hash of the code"; D595): a reader finds them with its parse, and the core leaves them out of the hash of the code, so that a comment that comes, changes or goes is no change of the code. · uses 0, used by 1
 - [module `ikarita-model::description`](ikarita-model/description.md) · The description of a part (02b, 29a): its summary, the text of its entry in a description file, and the texts of the code. · uses 1, used by 3
@@ -98,7 +102,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-model::path`](ikarita-model/path.md) · The form of a path in the model (02a, 02d, 03a): relative to the root of the repository, with `/` between the names, and never `.` or `..` as a name. · uses 0, used by 2
 - [module `ikarita-model::repo_path`](ikarita-model/repo_path.md) · The paths of a repository for a reader: the folder and the name of a path, a path from a folder, and the folders that each reader skips. · uses 0, used by 7
 
-### Row 6
+### Row 7
 
 - [module `ikarita-model::tokens`](ikarita-model/tokens.md) · Counts the tokens of a code file before its parse, so that the readers of JavaScript, Ruby and PHP refuse a file that would take too much time or memory. · uses 0, used by 5
 - [module `ikarita-model::values`](ikarita-model/values.md) · The closed lists of machine values of the model: roles, outputs, interface types, the names of the facts of a data store, the facts of the relation "uses" (02a, 02b), and the values of the reader boundary (03a). · uses 0, used by 10

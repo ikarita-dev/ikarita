@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Finds the file that gives each setting and each constant of a CakePHP app or a Laravel app. It never keeps a value.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit f5d29a1.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit f5d29a1. The code changed after this text.
 
 ## Entry points and pages
 
@@ -30,7 +30,10 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-php::request::lines`](lines.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/request/lines.rs:9`](../../../../../crates/reader-php/src/request/lines.rs#L9)
+- [module `ikarita-reader-php::request::lines`](lines.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/request/lines.rs:10`](../../../../../crates/reader-php/src/request/lines.rs#L10)
+- [module `ikarita-reader-php::request::steps`](steps.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/request/steps.rs:8`](../../../../../crates/reader-php/src/request/steps.rs#L8)
+
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 
@@ -41,10 +44,12 @@ flowchart TB
   crate__ikarita_reader_php__paths["module paths"]:::outside
   crate__ikarita_reader_php__request__lines["module lines"]
   crate__ikarita_reader_php__request__settings["module settings"]:::this
+  crate__ikarita_reader_php__request__steps["module steps"]
   crate__ikarita_reader_php__request__lines -.-> crate__ikarita_reader_php__request__settings
   crate__ikarita_reader_php__request__settings -.-> crate__ikarita_reader_php__apps
   crate__ikarita_reader_php__request__settings -.-> crate__ikarita_reader_php__child
   crate__ikarita_reader_php__request__settings -.-> crate__ikarita_reader_php__paths
+  crate__ikarita_reader_php__request__steps -.-> crate__ikarita_reader_php__request__settings
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

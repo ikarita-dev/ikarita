@@ -149,6 +149,7 @@ fn core(map: Map) -> CoreMap {
         map,
         contents: Vec::new(),
         tree: Default::default(),
+        reach: Default::default(),
     }
 }
 

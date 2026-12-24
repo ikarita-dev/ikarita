@@ -31,7 +31,7 @@ None.
 ## Uses
 
 - [content folder `skill`](../data-store/content-folder-skill.md) · approximate · reads `skill`, 1 relation of a part inside · [`src/skill.rs:19`](../../../src/skill.rs#L19)
-- [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, and 35 relations of parts inside · [`Cargo.toml:87`](../../../Cargo.toml#L87)
+- [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, and 36 relations of parts inside · [`Cargo.toml:87`](../../../Cargo.toml#L87)
 - [crate `ikarita-exec`](ikarita-exec.md) · exact · Cargo dependency, path in the code, and 9 relations of parts inside · [`Cargo.toml:88`](../../../Cargo.toml#L88)
 - [crate `ikarita-git`](ikarita-git.md) · exact · Cargo dependency, and 25 relations of parts inside · [`Cargo.toml:89`](../../../Cargo.toml#L89)
 - [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 86 relations of parts inside · [`Cargo.toml:79`](../../../Cargo.toml#L79)
@@ -57,7 +57,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 35 parts inside, 9 related parts outside and 205 relations.
+This part has 36 parts inside, 9 related parts outside and 207 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -111,7 +111,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita::errors`](ikarita/errors.md) · The messages of the errors that stop the core (10d, "The errors of the readers" and `internal`; 10a, "Standard output and standard error"): the code, the line `<reason>. <repair>`, and the detail lines. · uses 4, used by 13
 - [module `ikarita::messages`](ikarita/messages.md) · The messages of the commands `map` and `check` (10d): the common errors, the messages of map and check, and the usage errors. · uses 7, used by 17
 - [module `ikarita::parse_child`](ikarita/parse_child.md) · The parse child of the tool (03e, "The parse child"; D156, D163): the binary turns it on with the path of its own executable, and the runner of `cargo` and `go` then starts the tool again as a child for the parse of the files of a language. · uses 4, used by 3
-- [module `ikarita::snapshot`](ikarita/snapshot.md) · The snapshot (14a, "The snapshot"): the one JSON document that the interactive page draws. · uses 8, used by 3
+- [module `ikarita::snapshot`](ikarita/snapshot.md) · The snapshot (14a, "The snapshot"): the one JSON document that the interactive page draws. · uses 9, used by 3
 - [module `ikarita::tree_json`](ikarita/tree_json.md) · Gives the list "Parts" the paths and changes of git, and writes its rows into the snapshot of the page. · uses 3, used by 2
 
 ### Row 9
@@ -120,6 +120,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita::leaving`](ikarita/leaving.md) · Decides which new files a page or a share that leaves the computer must not name: each file in no commit, except the one that a part of code comes from and the file by which a reader finds an App. · uses 4, used by 2
 - [module `ikarita::levels_json`](ikarita/levels_json.md) · The JSON form of the levels (07b, "The lines of a level", "The data of a level for the views"): the names of the keys of 07b, in the form of the map data (02c). · uses 2, used by 1
 - [module `ikarita::places_json`](ikarita/places_json.md) · The JSON form of the places (08a, "The output"; 08b, "The text form"): the names of the keys of 08a, in the form of the map data (02c), and each number in the text form of 08b. · uses 2, used by 1
+- [module `ikarita::reach_json`](ikarita/reach_json.md) · Writes, in the data of the page, the routes that reach each file. · uses 1, used by 1
 - [module `ikarita::readers`](ikarita/readers.md) · The fixed list of readers (16a, 03a, D75): the core gets it as an argument, so it does not depend on a reader. · uses 1, used by 3
 - [module `ikarita::shown`](ikarita/shown.md) · The rule of the characters that cannot be printed (10a, "Standard output and standard error"): in a line of text, each control character and each other character that cannot be printed is its escape, so that a file name cannot add a line, move the cursor or change a colour. · uses 0, used by 7
 - [module `ikarita::snapshot_map`](ikarita/snapshot_map.md) · The map data in a snapshot (14a, "The map data in the snapshot"; D162): the map data of 02c, in its key order, without the keys that the page never reads: `kind`, `span` and `files` of a part, `place` and `lastLine` of a text of a description, and `pattern` of an entry point and of a page. · uses 1, used by 3

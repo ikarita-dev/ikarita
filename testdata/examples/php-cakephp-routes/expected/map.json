@@ -1622,6 +1622,51 @@
           "name": "ANY /"
         }
       ]
+    },
+    {
+      "from": "template-folder:plugins/Seeds/templates/Packets",
+      "to": "template-folder:templates/layout",
+      "exact": true,
+      "found": [
+        {
+          "fact": "includes-template",
+          "place": {
+            "path": "plugins/Seeds/templates/Packets/index.php",
+            "line": null
+          },
+          "name": "layout/default.php"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:templates/Admin/Dashboard",
+      "to": "template-folder:templates/layout",
+      "exact": true,
+      "found": [
+        {
+          "fact": "includes-template",
+          "place": {
+            "path": "templates/Admin/Dashboard/index.php",
+            "line": null
+          },
+          "name": "layout/default.php"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:templates/GardenBeds",
+      "to": "template-folder:templates/layout",
+      "exact": true,
+      "found": [
+        {
+          "fact": "includes-template",
+          "place": {
+            "path": "templates/GardenBeds/edit.php",
+            "line": null
+          },
+          "name": "layout/default.php"
+        }
+      ]
     }
   ],
   "notLookedFor": [

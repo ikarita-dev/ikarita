@@ -88,7 +88,7 @@ function cardSections(part, removed, world) {
   const left = [part.folder ? insideSection(part, world) : aboutSection(part, removed, world)];
   // "Used for" comes first: what the app uses the service for (D322).
   if (!removed && (part.role === 'outside' || part.role === 'data')) left.unshift(usedForSection(part, world));
-  if (!removed) left.unshift(routesSection(part, world), filesSection(part, world));
+  if (!removed) left.unshift(reachSection(part, world), routesSection(part, world), filesSection(part, world));
   const unknown = !hasFiles(part) && NOT_KNOWN[part.role];
   if (unknown) {
     // A host in the code does not prove a call in production (D308).
