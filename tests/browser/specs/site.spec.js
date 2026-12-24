@@ -300,7 +300,7 @@ test.describe('without JavaScript', () => {
     await page.goto(at('/'));
     await expect(page.locator('#panel-1 img')).toBeVisible();
     await expect(page.locator('.copy').first()).toBeHidden();
-    await expect(page.locator('#install .command code').first()).toContainText('/install.sh | sh');
+    await expect(page.locator('#by-hand .command code').first()).toContainText('/install.sh | sh');
     await page.goto(at('/guide/'));
     const menu = page.locator('.g-menu-small');
     await expect(menu.locator('a').first()).toBeHidden();

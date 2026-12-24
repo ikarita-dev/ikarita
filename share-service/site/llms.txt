@@ -6,6 +6,10 @@
 > do? What changed? What does each part impact? Version {{VERSION}}, for
 > macOS and Linux. Windows is not supported yet.
 
+To install {{NAME}} and open the map for a person, follow
+https://{{NAME}}.dev/setup.md. It says what to show the person first, and when
+to wait for a yes. This page is the reference of the commands.
+
 ## Install
 
     curl -fsSL https://{{NAME}}.dev/install.sh | sh
@@ -75,6 +79,7 @@ Run each command in a folder of the git repository.
 
 ## More
 
-- The guide: https://{{NAME}}.dev/guide/
-- Use it with your agent: https://{{NAME}}.dev/guide/use-it-with-your-agent
-- The source: https://github.com/{{NAME}}-dev/{{NAME}}
+- [Set up {{NAME}} for a person](https://{{NAME}}.dev/setup.md): the steps for an agent
+- [The guide](https://{{NAME}}.dev/guide/): for a person, each step with its output
+- [Use it with your agent](https://{{NAME}}.dev/guide/use-it-with-your-agent): what to ask
+- [The source](https://github.com/{{NAME}}-dev/{{NAME}})

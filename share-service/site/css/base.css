@@ -22,8 +22,8 @@ body {
 }
 
 img { display: block; max-width: 100%; height: auto; }
-h1, h2, h3, p, ol, ul, figure, dl, dd { margin: 0; }
-h1, h2, h3 { color: var(--strong); text-wrap: balance; }
+h1, h2, h3, h4, p, ol, ul, figure, dl, dd { margin: 0; }
+h1, h2, h3, h4 { color: var(--strong); text-wrap: balance; }
 p, li, dd { text-wrap: pretty; }
 
 a { color: var(--accent-strong); text-underline-offset: 3px; text-decoration-thickness: 1px; }
