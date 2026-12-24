@@ -1,0 +1,273 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "python-app:.",
+        "boxes": [
+          {
+            "part": "service:weights-and-biases",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:.",
+            "to": "service:weights-and-biases",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:weights-and-biases",
+        "boxes": [
+          {
+            "part": "python-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:.",
+            "to": "service:weights-and-biases",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-app:.",
+    "selected": [
+      {
+        "part": "python-app:.",
+        "boxes": [
+          {
+            "part": "service:weights-and-biases",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:train.py",
+            "to": "service:weights-and-biases",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:model.py",
+        "boxes": [
+          {
+            "part": "python-file:train.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:data",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:train.py",
+            "to": "python-file:model.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:data",
+            "to": "python-file:model.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:train.py",
+        "boxes": [
+          {
+            "part": "python-file:model.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:weights-and-biases",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:train.py",
+            "to": "python-file:model.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:train.py",
+            "to": "service:weights-and-biases",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:data",
+        "boxes": [
+          {
+            "part": "python-file:model.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:data",
+            "to": "python-file:model.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:weights-and-biases",
+        "boxes": [
+          {
+            "part": "python-file:train.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:train.py",
+            "to": "service:weights-and-biases",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:data",
+    "selected": [
+      {
+        "part": "python-file:model.py",
+        "boxes": [
+          {
+            "part": "python-folder:data/words",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:data/words",
+            "to": "python-file:model.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:data",
+        "boxes": [
+          {
+            "part": "python-file:model.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:data/words",
+            "to": "python-file:model.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:data/words",
+        "boxes": [
+          {
+            "part": "python-file:model.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:data/words",
+            "to": "python-file:model.py",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:data/words",
+    "selected": [
+      {
+        "part": "python-file:data/words/clean.py",
+        "boxes": [
+          {
+            "part": "python-file:data/words/prepare.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:data/words/prepare.py",
+            "to": "python-file:data/words/clean.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:data/words/prepare.py",
+        "boxes": [
+          {
+            "part": "python-file:data/words/clean.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:model.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:data/words/prepare.py",
+            "to": "python-file:data/words/clean.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:data/words/prepare.py",
+            "to": "python-file:model.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:model.py",
+        "boxes": [
+          {
+            "part": "python-file:data/words/prepare.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:data/words/prepare.py",
+            "to": "python-file:model.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:data/words",
+        "boxes": [
+          {
+            "part": "python-file:model.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:data/words/prepare.py",
+            "to": "python-file:model.py",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

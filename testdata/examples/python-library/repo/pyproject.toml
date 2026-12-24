@@ -1,0 +1,11 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "parcel-post"
+description = "Sends parcels and follows them."
+dependencies = ["click>=8", "httpx"]
+
+[project.scripts]
+parcel = "parcel.cli:main"

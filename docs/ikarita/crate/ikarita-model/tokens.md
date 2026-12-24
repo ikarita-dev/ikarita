@@ -38,8 +38,10 @@ None.
 ## Used by
 
 - [crate `ikarita-reader-js`](../ikarita-reader-js.md) · approximate · 2 relations of parts inside · [`crates/reader-js/src/child.rs:17`](../../../../crates/reader-js/src/child.rs#L17)
-- [crate `ikarita-reader-php`](../ikarita-reader-php.md) · approximate · 2 relations of parts inside · [`crates/reader-php/src/child.rs:4`](../../../../crates/reader-php/src/child.rs#L4)
+- [crate `ikarita-reader-php`](../ikarita-reader-php.md) · approximate · 1 relation of a part inside · [`crates/reader-php/src/comments.rs:1`](../../../../crates/reader-php/src/comments.rs#L1)
+- [crate `ikarita-reader-python`](../ikarita-reader-python.md) · approximate · 1 relation of a part inside · [`crates/reader-python/src/comments.rs:1`](../../../../crates/reader-python/src/comments.rs#L1)
 - [crate `ikarita-reader-ruby`](../ikarita-reader-ruby.md) · approximate · 2 relations of parts inside · [`crates/reader-ruby/src/child.rs:13`](../../../../crates/reader-ruby/src/child.rs#L13)
+- [module `ikarita-model::code_files`](code_files.md) · approximate · `use` line, path in the code · [`crates/model/src/code_files.rs:9`](../../../../crates/model/src/code_files.rs#L9)
 
 ## Neighbours
 
@@ -47,11 +49,15 @@ None.
 flowchart TB
   crate__ikarita_reader_js("crate ikarita-reader-js · library"):::outside
   crate__ikarita_reader_php("crate ikarita-reader-php · library"):::outside
+  crate__ikarita_reader_python("crate ikarita-reader-python · library"):::outside
   crate__ikarita_reader_ruby("crate ikarita-reader-ruby · library"):::outside
+  crate__ikarita_model__code_Ufiles["module code_files"]
   crate__ikarita_model__tokens["module tokens"]:::this
   crate__ikarita_reader_js -.-> crate__ikarita_model__tokens
   crate__ikarita_reader_php -.-> crate__ikarita_model__tokens
+  crate__ikarita_reader_python -.-> crate__ikarita_model__tokens
   crate__ikarita_reader_ruby -.-> crate__ikarita_model__tokens
+  crate__ikarita_model__code_Ufiles -.-> crate__ikarita_model__tokens
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

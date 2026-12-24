@@ -1,0 +1,1036 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "database:qdrant",
+        "boxes": [
+          {
+            "part": "python-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:.",
+            "to": "database:qdrant",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:.",
+        "boxes": [
+          {
+            "part": "database:qdrant",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:anthropic",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:hugging-face",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:s3",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:.",
+            "to": "database:qdrant",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-app:.",
+            "to": "service:anthropic",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-app:.",
+            "to": "service:hugging-face",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-app:.",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-app:.",
+            "to": "service:s3",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:anthropic",
+        "boxes": [
+          {
+            "part": "python-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:.",
+            "to": "service:anthropic",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:hugging-face",
+        "boxes": [
+          {
+            "part": "python-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:.",
+            "to": "service:hugging-face",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:openai",
+        "boxes": [
+          {
+            "part": "python-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:.",
+            "to": "service:openai",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:s3",
+        "boxes": [
+          {
+            "part": "python-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:.",
+            "to": "service:s3",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-app:.",
+    "selected": [
+      {
+        "part": "database:qdrant",
+        "boxes": [
+          {
+            "part": "python-file:server.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:tools",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:server.py",
+            "to": "python-folder:tools",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:tools",
+            "to": "database:qdrant",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:.",
+        "boxes": [
+          {
+            "part": "database:qdrant",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:anthropic",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:hugging-face",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:s3",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:agent",
+            "to": "service:anthropic",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:agent",
+            "to": "service:hugging-face",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:agent",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:agent",
+            "to": "service:s3",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:tools",
+            "to": "database:qdrant",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:server.py",
+        "boxes": [
+          {
+            "part": "database:qdrant",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:agent",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:tools",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:anthropic",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:hugging-face",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:openai",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:s3",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:server.py",
+            "to": "python-folder:agent",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:server.py",
+            "to": "python-folder:tools",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:agent",
+            "to": "service:anthropic",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:agent",
+            "to": "service:hugging-face",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:agent",
+            "to": "service:openai",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:agent",
+            "to": "service:s3",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:tools",
+            "to": "database:qdrant",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:tools",
+            "to": "python-folder:agent",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:agent",
+        "boxes": [
+          {
+            "part": "python-file:server.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:tools",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "service:anthropic",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:hugging-face",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:s3",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:server.py",
+            "to": "python-folder:agent",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:server.py",
+            "to": "python-folder:tools",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:agent",
+            "to": "service:anthropic",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:agent",
+            "to": "service:hugging-face",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:agent",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:agent",
+            "to": "service:s3",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:tools",
+            "to": "python-folder:agent",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:tools",
+        "boxes": [
+          {
+            "part": "database:qdrant",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:server.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:agent",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:anthropic",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:hugging-face",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:openai",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:s3",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:server.py",
+            "to": "python-folder:tools",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:agent",
+            "to": "service:anthropic",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:agent",
+            "to": "service:hugging-face",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:agent",
+            "to": "service:openai",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:agent",
+            "to": "service:s3",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:tools",
+            "to": "database:qdrant",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:tools",
+            "to": "python-folder:agent",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:anthropic",
+        "boxes": [
+          {
+            "part": "python-file:server.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:agent",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:tools",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:server.py",
+            "to": "python-folder:agent",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:server.py",
+            "to": "python-folder:tools",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:agent",
+            "to": "service:anthropic",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:tools",
+            "to": "python-folder:agent",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "service:hugging-face",
+        "boxes": [
+          {
+            "part": "python-file:server.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:agent",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:tools",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:server.py",
+            "to": "python-folder:agent",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:server.py",
+            "to": "python-folder:tools",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:agent",
+            "to": "service:hugging-face",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:tools",
+            "to": "python-folder:agent",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "service:openai",
+        "boxes": [
+          {
+            "part": "python-file:server.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:agent",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:tools",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:server.py",
+            "to": "python-folder:agent",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:server.py",
+            "to": "python-folder:tools",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:agent",
+            "to": "service:openai",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:tools",
+            "to": "python-folder:agent",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "service:s3",
+        "boxes": [
+          {
+            "part": "python-file:server.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:agent",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:tools",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:server.py",
+            "to": "python-folder:agent",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:server.py",
+            "to": "python-folder:tools",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:agent",
+            "to": "service:s3",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:tools",
+            "to": "python-folder:agent",
+            "mark": "used-by-indirect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:agent",
+    "selected": [
+      {
+        "part": "python-file:agent/answer.py",
+        "boxes": [
+          {
+            "part": "python-file:server.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "service:anthropic",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:agent/answer.py",
+            "to": "service:anthropic",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:agent/answer.py",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:server.py",
+            "to": "python-file:agent/answer.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:agent/embed.py",
+        "boxes": [
+          {
+            "part": "python-folder:tools",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "service:hugging-face",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:agent/embed.py",
+            "to": "service:hugging-face",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:tools",
+            "to": "python-file:agent/embed.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:agent/store.py",
+        "boxes": [
+          {
+            "part": "service:s3",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:agent/store.py",
+            "to": "service:s3",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:server.py",
+        "boxes": [
+          {
+            "part": "python-file:agent/answer.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:anthropic",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:openai",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:agent/answer.py",
+            "to": "service:anthropic",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:agent/answer.py",
+            "to": "service:openai",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:server.py",
+            "to": "python-file:agent/answer.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:agent",
+        "boxes": [
+          {
+            "part": "python-file:server.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:tools",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "service:anthropic",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:hugging-face",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:s3",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:agent/answer.py",
+            "to": "service:anthropic",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:agent/answer.py",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:agent/embed.py",
+            "to": "service:hugging-face",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:agent/store.py",
+            "to": "service:s3",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:server.py",
+            "to": "python-file:agent/answer.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:tools",
+            "to": "python-file:agent/embed.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:tools",
+        "boxes": [
+          {
+            "part": "python-file:agent/embed.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:hugging-face",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:agent/embed.py",
+            "to": "service:hugging-face",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:tools",
+            "to": "python-file:agent/embed.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:anthropic",
+        "boxes": [
+          {
+            "part": "python-file:agent/answer.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:server.py",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:agent/answer.py",
+            "to": "service:anthropic",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:server.py",
+            "to": "python-file:agent/answer.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "service:hugging-face",
+        "boxes": [
+          {
+            "part": "python-file:agent/embed.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:tools",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:agent/embed.py",
+            "to": "service:hugging-face",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:tools",
+            "to": "python-file:agent/embed.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "service:openai",
+        "boxes": [
+          {
+            "part": "python-file:agent/answer.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:server.py",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:agent/answer.py",
+            "to": "service:openai",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:server.py",
+            "to": "python-file:agent/answer.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "service:s3",
+        "boxes": [
+          {
+            "part": "python-file:agent/store.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:agent/store.py",
+            "to": "service:s3",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:tools",
+    "selected": [
+      {
+        "part": "database:qdrant",
+        "boxes": [
+          {
+            "part": "python-file:server.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:tools/search.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:server.py",
+            "to": "python-file:tools/search.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:tools/search.py",
+            "to": "database:qdrant",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:server.py",
+        "boxes": [
+          {
+            "part": "database:qdrant",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:tools/search.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:agent",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:server.py",
+            "to": "python-file:tools/search.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:tools/search.py",
+            "to": "database:qdrant",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:tools/search.py",
+            "to": "python-folder:agent",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:tools/search.py",
+        "boxes": [
+          {
+            "part": "database:qdrant",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:server.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:agent",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:server.py",
+            "to": "python-file:tools/search.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:tools/search.py",
+            "to": "database:qdrant",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:tools/search.py",
+            "to": "python-folder:agent",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:agent",
+        "boxes": [
+          {
+            "part": "python-file:server.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:tools/search.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:server.py",
+            "to": "python-file:tools/search.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:tools/search.py",
+            "to": "python-folder:agent",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:tools",
+        "boxes": [
+          {
+            "part": "database:qdrant",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:server.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:agent",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:server.py",
+            "to": "python-file:tools/search.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:tools/search.py",
+            "to": "database:qdrant",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:tools/search.py",
+            "to": "python-folder:agent",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

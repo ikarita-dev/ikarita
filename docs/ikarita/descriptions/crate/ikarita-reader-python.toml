@@ -1,0 +1,267 @@
+# The descriptions of the parts of ikarita-reader-python. Write them with: ikarita describe
+
+["crate:ikarita-reader-python"]
+text = "Reads the Python code of a repository: the Django, FastAPI and Flask apps, the packages and the scripts, their folders and files, the imports between them, and the services and databases that they use."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:23+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:327fca25f39bdb36"
+
+["module:ikarita-reader-python::apps"]
+text = "Finds the Python Apps of a repository from their manifests, manage.py and code with no manifest, and says which App owns a file."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:24+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:a052b42f5c8f12c8"
+
+["module:ikarita-reader-python::apps::signs"]
+text = "Finds the Apps that no manifest shows: the Django projects, the folders of scripts and the programs beside another language; and the pyproject.toml files that are only data of a crate."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:25+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:6f04b14b9df8b5b0"
+
+["module:ikarita-reader-python::comments"]
+text = "Finds the comments and the docstrings of a Python file, so that a new text is no change of the code."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:26+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:f6cd3bf26749662a"
+
+["module:ikarita-reader-python::databases"]
+text = "Finds the one database engine of a Python App: from the settings of Django, a fixed address, a driver, .env.example or a default. It keeps only the word of the engine."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:26+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:a4f4dc2935398f38"
+
+["module:ikarita-reader-python::describe"]
+text = "Takes the description of a Python part from its docstring or its manifest, and drops a text that only repeats a name."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:27+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:ee0165279d477368"
+
+["module:ikarita-reader-python::entries"]
+text = "Holds the texts that say what the map did not look for in Python code."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:28+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:3e5e953cb29041d5"
+
+["module:ikarita-reader-python::facts"]
+text = "Joins the parts, the lines and the services of a run into the facts for the core."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:28+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:768837f1f6045d0b"
+
+["module:ikarita-reader-python::keep"]
+text = "Decides which Python files are on the map, and why each other one is left out: tests, migrations, virtual environments, scripts, generated code."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:29+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:561f669d70c649f8"
+
+["module:ikarita-reader-python::kinds"]
+text = "Declares the kinds of the Python parts: the App, the folder and the file."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:30+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:3cb138a69370972f"
+
+["module:ikarita-reader-python::lines"]
+text = "Draws the lines between Python files: the exact ones from imports, the dashed ones from names in strings, and the ones between Apps from the manifests."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:31+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:1b04044842247447"
+
+["module:ikarita-reader-python::manifest"]
+text = "Holds the facts of the manifest of a Python App: its name, its description, its packages and the folders where a module name starts."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:31+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:30eb4dc66918e6bd"
+
+["module:ikarita-reader-python::manifest::text"]
+text = "Reads requirements.txt, with the files that it names, and setup.cfg."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:32+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:5cb4e7eaf6b16a14"
+
+["module:ikarita-reader-python::manifest::toml"]
+text = "Reads pyproject.toml (the standard form, Poetry, uv, maturin) and Pipfile with the line of each package."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:33+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:7eb9221ab6f795db"
+
+["module:ikarita-reader-python::parse"]
+text = "Holds what the reader takes from one Python file, and starts the parse with tree-sitter."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:33+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:1976952c171e81d8"
+
+["module:ikarita-reader-python::parse::calls"]
+text = "Takes from each call what it makes or names: a web app, a served folder, a dynamic import, a service of AWS, a model of Hugging Face."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:34+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:05ec4ae15a4fb8a6"
+
+["module:ikarita-reader-python::parse::classes"]
+text = "Reads the classes of a file, and the variables and the engine that the fields of a settings class of pydantic name."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:35+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:f9cb8739de1f2c3f"
+
+["module:ikarita-reader-python::parse::databases"]
+text = "Finds the word for a database engine in the settings of Django, in an address and in a type. No other text of an address leaves it."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:35+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:87cb2d317884c7c6"
+
+["module:ikarita-reader-python::parse::doc"]
+text = "Turns a docstring into a description: it cleans the spaces and drops a title, the sections of arguments and a licence."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:36+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:f6634187276b70f1"
+
+["module:ikarita-reader-python::parse::env"]
+text = "Finds the environment variables that a file reads, by name."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:37+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:f32ee12141e547d6"
+
+["module:ikarita-reader-python::parse::errors"]
+text = "Finds the errors of a parsed file and the part that still counts, and knows the two gaps of the grammar."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:37+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:ffc63b03e6620583"
+
+["module:ikarita-reader-python::parse::names"]
+text = "Reads the imports of a file and says what each local name stands for."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:38+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:b8e6c3a63e52ae3d"
+
+["module:ikarita-reader-python::parse::path"]
+text = "Reads a path that the code builds from fixed texts, for example BASE_DIR / \"static\"."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:40+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:cfa4bbbdca9c3d8d"
+
+["module:ikarita-reader-python::parse::refs"]
+text = "Finds the names of models, modules and classes that Django, SQLAlchemy and Celery take as strings."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:41+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:1e3127caec732008"
+
+["module:ikarita-reader-python::parse::script"]
+text = "Reads the packages in the inline metadata of a script."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:42+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:09cc9ba5ce21a8f4"
+
+["module:ikarita-reader-python::parse::settings"]
+text = "Reads the settings of Django that the map needs, for example INSTALLED_APPS and STATICFILES_DIRS."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:43+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:98dc547148c2ddee"
+
+["module:ikarita-reader-python::parse::setup"]
+text = "Reads the fixed texts of the call in a setup.py."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:44+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:0d2e8d37c02c40a8"
+
+["module:ikarita-reader-python::parse::top"]
+text = "Finds the names that a file gives at its top level, and says if an __init__.py only repeats names of other files."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:45+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:db12280bc4516597"
+
+["module:ikarita-reader-python::parse::walk"]
+text = "Visits each node of a parsed file one time and collects its facts."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:46+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:918170a3efac66bc"
+
+["module:ikarita-reader-python::parts"]
+text = "Makes the parts of a Python App: its box, its folders and its files, with their words, labels and descriptions."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:46+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:563f7a92e7f0f14d"
+
+["module:ikarita-reader-python::paths"]
+text = "Knows the files and folders of the repository, and which file is Python code."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:47+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:c3d61e3cc90b7d9a"
+
+["module:ikarita-reader-python::resolve"]
+text = "Finds the files that an import reaches, and follows a name through the __init__.py files to the file that defines it."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:48+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:7e8d8fd75007716a"
+
+["module:ikarita-reader-python::resolve::modules"]
+text = "Finds the file of a module name in the folders where Python looks for it."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:48+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:fd49034fde382730"
+
+["module:ikarita-reader-python::run"]
+text = "Runs the reader: it finds the Apps, parses the kept files, and brings back a left-out file that kept code imports."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:49+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:69a9d855c77a3fd6"
+
+["module:ikarita-reader-python::services"]
+text = "Finds the outside services and the databases that Python code declares and uses, and the variables that it reads."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:50+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:7f0a10d97d500cb0"
+
+["module:ikarita-reader-python::statics"]
+text = "Finds the static folders of Django, Flask and FastAPI."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:50+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:c60943a0b74bd8b5"
+
+["module:ikarita-reader-python::strings"]
+text = "Finds the files of the models, modules and classes that a framework takes as a name in a string."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:51+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:394371be292ed3c6"
+
+["module:ikarita-reader-python::words"]
+text = "Gives each App and part its word, for example FastAPI app, Django models or Flask blueprint, and the App its tags."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T07:57:52+09:00
+commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
+code = "sha256:78fc143e08a37b07"

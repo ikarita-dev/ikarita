@@ -5,7 +5,7 @@
 use ikarita_model::Reader;
 
 /// Each reader of the tool, in reader order: `rust`, `go`, `wrangler`,
-/// `js`, `ruby`, `php`.
+/// `js`, `ruby`, `php`, `python`.
 pub fn readers() -> Vec<Box<dyn Reader>> {
     vec![
         Box::new(ikarita_reader_rust::RustReader),
@@ -14,5 +14,6 @@ pub fn readers() -> Vec<Box<dyn Reader>> {
         Box::new(ikarita_reader_js::JsReader),
         Box::new(ikarita_reader_ruby::RubyReader),
         Box::new(ikarita_reader_php::PhpReader),
+        Box::new(ikarita_reader_python::PythonReader),
     ]
 }

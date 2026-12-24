@@ -26,7 +26,7 @@ x-ikarita-format: "1"
 >   (importmap of Rails), or `assets` of a folder with `importmap.php`
 >   (AssetMapper of Symfony), with no package.
 >
-> In or below the folder of a Rails or PHP app, the tools of a backend
+> In or below the folder of a Rails, PHP or Python app, the tools of a backend
 > (`vite`, `mix`, `encore`) build too, and a `vite.config.js` is no sign
 > of a website: these two rules need the host, so that no other
 > repository changes (31a, D556). In the folder of a PHP app itself, a
@@ -51,7 +51,7 @@ Indirect: 16 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-js::apps`](apps.md) · approximate · path in the code · [`crates/reader-js/src/apps.rs:235`](../../../../crates/reader-js/src/apps.rs#L235)
+- [module `ikarita-reader-js::apps`](apps.md) · approximate · path in the code · [`crates/reader-js/src/apps.rs:139`](../../../../crates/reader-js/src/apps.rs#L139)
 - [module `ikarita-reader-js::facts`](facts.md) · approximate · path in the code · [`crates/reader-js/src/facts.rs:97`](../../../../crates/reader-js/src/facts.rs#L97)
 - [module `ikarita-reader-js::parts`](parts.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/parts.rs:12`](../../../../crates/reader-js/src/parts.rs#L12)
 - [module `ikarita-reader-js::word`](word.md) · approximate · path in the code · [`crates/reader-js/src/word.rs:150`](../../../../crates/reader-js/src/word.rs#L150)

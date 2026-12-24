@@ -1,0 +1,613 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "database:mysql",
+        "boxes": [
+          {
+            "part": "python-app:by-address",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-app:no-engine",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:by-address",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-app:no-engine",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "python-app:by-driver",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-app:by-example",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-app:no-engine",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:by-driver",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-app:by-example",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-app:no-engine",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "database:sqlite",
+        "boxes": [
+          {
+            "part": "python-app:django-choice",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-app:plain",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:django-choice",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-app:plain",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:by-address",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:by-address",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:by-driver",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:by-driver",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:by-example",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:by-example",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:django-choice",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:django-choice",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:no-engine",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:no-engine",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-app:no-engine",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:plain",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:plain",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-app:plain",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:variables",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "python-app:plain",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:plain",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-app:by-address",
+    "selected": [
+      {
+        "part": "database:mysql",
+        "boxes": [
+          {
+            "part": "python-file:by-address/db.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:by-address/db.py",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:by-address",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:by-address/db.py",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:by-address/db.py",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:by-address/db.py",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-app:by-driver",
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "python-file:by-driver/db.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:by-driver/db.py",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:by-driver",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:by-driver/db.py",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:by-driver/db.py",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:by-driver/db.py",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-app:by-example",
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "python-file:by-example/db.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:by-example/db.py",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:by-example",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:by-example/db.py",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:by-example/db.py",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:by-example/db.py",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-app:django-choice",
+    "selected": [
+      {
+        "part": "database:sqlite",
+        "boxes": [
+          {
+            "part": "python-folder:django-choice/site",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:django-choice/site",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:django-choice",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:django-choice/site",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:django-choice/site",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:django-choice/site",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-app:no-engine",
+    "selected": [
+      {
+        "part": "python-app:no-engine",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "python-file:no-engine/db.py",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "python-app:plain",
+    "selected": [
+      {
+        "part": "database:sqlite",
+        "boxes": [
+          {
+            "part": "python-file:plain/log.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:plain/log.py",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:plain",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:plain/log.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:plain/log.py",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:plain/log.py",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:plain/log.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:plain/log.py",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "python-file:plain/log.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:plain/log.py",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-app:variables",
+    "selected": [
+      {
+        "part": "python-app:variables",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "python-file:variables/settings.py",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "python-folder:django-choice/site",
+    "selected": [
+      {
+        "part": "database:sqlite",
+        "boxes": [
+          {
+            "part": "python-file:django-choice/site/models.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:django-choice/site/models.py",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:django-choice/site/models.py",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:django-choice/site/models.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:django-choice/site/settings.py",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "python-folder:django-choice/site",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:django-choice/site/models.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

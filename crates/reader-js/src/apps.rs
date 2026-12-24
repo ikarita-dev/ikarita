@@ -133,8 +133,10 @@ pub(crate) fn find(repo: &Repo<'_>) -> Apps {
     for folder in &candidates {
         let package = &repo.packages[folder];
         // In a PHP app, a package with only build tools still names the
-        // folder of the browser code (31a, D604).
+        // folder of the browser code (31a, D604); in a Python project, one
+        // that builds it (32a).
         let sign = Host::of(repo, folder) == Some(Host::Php)
+            || crate::browser::builds_for_python(repo, folder, package)
             || !package.lists[0].is_empty()
             || package.has_entry
             || package.name.as_deref().is_some_and(|name| {

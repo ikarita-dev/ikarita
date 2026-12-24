@@ -208,7 +208,7 @@ impl Catalog {
                     file,
                     line,
                     format!(
-                        "the ecosystem {ecosystem:?} is not `npm`, `crates`, `go`, `rubygems` or `packagist`"
+                        "the ecosystem {ecosystem:?} is not `npm`, `crates`, `go`, `rubygems`, `packagist` or `pypi`"
                     ),
                 ));
             };

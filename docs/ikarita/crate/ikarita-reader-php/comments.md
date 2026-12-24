@@ -27,7 +27,7 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-php/src/comments.rs:1`](../../../../crates/reader-php/src/comments.rs#L1)
 - [module `ikarita-reader-php::parse`](parse.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/comments.rs:3`](../../../../crates/reader-php/src/comments.rs#L3)
 
-Indirect: 23 more parts, through the parts above.
+Indirect: 22 more parts, through the parts above.
 
 ## Used by
 

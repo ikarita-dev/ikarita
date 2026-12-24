@@ -7,6 +7,7 @@ mod address;
 mod boundary;
 mod catalog;
 mod check;
+mod code_files;
 mod comments;
 mod description;
 mod folder_part;
@@ -19,6 +20,7 @@ mod parse;
 mod parse_bound;
 mod path;
 mod pattern;
+pub mod repo_path;
 mod route;
 mod runner;
 mod stable_name;
@@ -36,6 +38,9 @@ pub use boundary::{
 };
 pub use catalog::{Catalog, CatalogError, HostRow, PackageRow, Target, catalog};
 pub use check::MapProblem;
+pub use code_files::{
+    CODE_LIMIT, CodeFiles, CodeParser, CodeRead, CodeServer, PARSE_STACK, ReadOf,
+};
 pub use comments::{COMMENTS_LIMIT, Comments, CommentsRequest, unix_bytes, unix_text};
 pub use description::{Description, EntryText, Text, writer_words};
 pub use folder_part::{CONTENT_FOLDER, FOLDER_NOT_FIXED, ReadFact, STATIC_FOLDER};

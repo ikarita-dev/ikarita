@@ -4,7 +4,7 @@ title: "ikarita spec 29a — the description file: descriptions outside the code
 description: "How a team keeps the description of each part in a file of docs/ikarita/descriptions/ in place of a comment in the code: the problem, the file and its entries, the hash of the code with no comments, the order of the sources, the quiet line of an old text, the kind of the file in the map folder, a folder that git ignores, and the move of an entry when a part moves. The first of three files. Built on 2026-12-23."
 tags: [ikarita, spec, descriptions, description-file]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T02:09:10+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T08:03:02+09:00" }
 ---
 
 This file is the first of three files on the description file. It says what the file is. The owner accepted the
@@ -221,6 +221,7 @@ file.
 | `.vue`, `.svelte`, `.astro` | the same tree, for the script blocks; and the HTML comment that is the first thing in the file (D382) | as above; each other byte of the markup and the style counts, also a comment |
 | Ruby (`.rb`, `.rake`, `.ru`, `.gemspec`, `Gemfile`, `Rakefile`) | the tree of tree-sitter; `=begin … =end` goes too | `#!`, `frozen_string_literal:`, `encoding:`, `warn_indent:`, `shareable_constant_value:`, `typed:` (Sorbet) |
 | PHP (`.php`; not a Blade file) | the tree of tree-sitter ([31b](/spec/31b-php-inside.md)) | an annotation of Doctrine or Symfony (`@ORM\Column`), the header `Plugin Name:`, `Theme Name:` or `Template Name:` of WordPress (D598) |
+| Python (`.py`, `.pyw`) | the tree of tree-sitter; the docstrings go too, except in a file that uses `__doc__` ([32b](/spec/32b-python-inside.md), D619) | `#!`, the coding line, `# type:`, `# pyright:`, `# mypy:`, `# cython:`, the block `# /// script` |
 | `.jsonc`, `wrangler.json` | the scanner of the JSONC reader, after a parse with no error | none |
 
 **These keep the hash of their bytes** (`file`), so each change counts:

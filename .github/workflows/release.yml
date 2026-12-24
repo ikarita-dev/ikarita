@@ -241,7 +241,7 @@ jobs:
       # The crates of the tool, in the order of their dependencies.
       CRATES: >-
         ikarita-model ikarita-jsonc ikarita-reader-rust ikarita-reader-go
-        ikarita-reader-wrangler ikarita-reader-js ikarita-reader-ruby ikarita-reader-php ikarita-core ikarita-exec
+        ikarita-reader-wrangler ikarita-reader-js ikarita-reader-ruby ikarita-reader-php ikarita-reader-python ikarita-core ikarita-exec
         ikarita-git
         ikarita-view ikarita-share ikarita
     steps:

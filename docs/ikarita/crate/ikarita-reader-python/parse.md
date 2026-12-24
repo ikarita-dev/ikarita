@@ -1,0 +1,81 @@
+---
+type: Part
+title: "module ikarita-reader-python::parse"
+description: "Holds what the reader takes from one Python file, and starts the parse with tree-sitter."
+x-ikarita-format: "1"
+---
+
+[Map](../../README.md) › [crate `ikarita-reader-python`](../ikarita-reader-python.md) › module `ikarita-reader-python::parse`
+
+# module `ikarita-reader-python::parse`
+
+- Kind: module
+- Code: [`crates/reader-python/src/parse.rs`](../../../../crates/reader-python/src/parse.rs)
+
+## What it does
+
+> Holds what the reader takes from one Python file, and starts the parse with tree-sitter.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4d469bb. The code changed after this text.
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`crates/reader-python/src/parse.rs:3`](../../../../crates/reader-python/src/parse.rs#L3)
+
+## Used by
+
+- [module `ikarita-reader-python::apps`](apps.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-python/src/apps.rs:7`](../../../../crates/reader-python/src/apps.rs#L7)
+- [module `ikarita-reader-python::comments`](comments.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/comments.rs:4`](../../../../crates/reader-python/src/comments.rs#L4)
+- [module `ikarita-reader-python::databases`](databases.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/databases.rs:7`](../../../../crates/reader-python/src/databases.rs#L7)
+- [module `ikarita-reader-python::describe`](describe.md) · approximate · `use` line · [`crates/reader-python/src/describe.rs:4`](../../../../crates/reader-python/src/describe.rs#L4)
+- [module `ikarita-reader-python::entries`](entries.md) · approximate · `use` line · [`crates/reader-python/src/entries.rs:5`](../../../../crates/reader-python/src/entries.rs#L5)
+- [module `ikarita-reader-python::manifest`](manifest.md) · approximate · `use` line · [`crates/reader-python/src/manifest.rs:1`](../../../../crates/reader-python/src/manifest.rs#L1)
+- [module `ikarita-reader-python::resolve`](resolve.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-python/src/resolve.rs:5`](../../../../crates/reader-python/src/resolve.rs#L5)
+- [module `ikarita-reader-python::services`](services.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/services.rs:12`](../../../../crates/reader-python/src/services.rs#L12)
+- [module `ikarita-reader-python::statics`](statics.md) · approximate · `use` line · [`crates/reader-python/src/statics.rs:6`](../../../../crates/reader-python/src/statics.rs#L6)
+- [module `ikarita-reader-python::strings`](strings.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/strings.rs:3`](../../../../crates/reader-python/src/strings.rs#L3)
+- [module `ikarita-reader-python::words`](words.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/words.rs:7`](../../../../crates/reader-python/src/words.rs#L7)
+
+Indirect: 5 more parts, through the parts above.
+
+## Neighbours
+
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.
+
+## Inside
+
+This part has 14 parts inside, 0 related parts outside and 30 relations.
+
+The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita-reader-python::parse::calls`](parse/calls.md) · Takes from each call what it makes or names: a web app, a served folder, a dynamic import, a service of AWS, a model of Hugging Face. · uses 5, used by 0
+
+### Row 2
+
+- [module `ikarita-reader-python::parse::top`](parse/top.md) · Finds the names that a file gives at its top level, and says if an __init__.py only repeats names of other files. · uses 4, used by 1
+- [module `ikarita-reader-python::parse::walk`](parse/walk.md) · Visits each node of a parsed file one time and collects its facts. · uses 11, used by 1
+
+### Row 3
+
+- [module `ikarita-reader-python::parse::classes`](parse/classes.md) · Reads the classes of a file, and the variables and the engine that the fields of a settings class of pydantic name. · uses 4, used by 2
+- [module `ikarita-reader-python::parse::databases`](parse/databases.md) · Finds the word for a database engine in the settings of Django, in an address and in a type. · uses 1, used by 3
+- [module `ikarita-reader-python::parse::env`](parse/env.md) · Finds the environment variables that a file reads, by name. · uses 1, used by 2
+- [module `ikarita-reader-python::parse::path`](parse/path.md) · Reads a path that the code builds from fixed texts, for example BASE_DIR / "static". · uses 1, used by 3
+- [module `ikarita-reader-python::parse::refs`](parse/refs.md) · Finds the names of models, modules and classes that Django, SQLAlchemy and Celery take as strings. · uses 1, used by 2
+- [module `ikarita-reader-python::parse::settings`](parse/settings.md) · Reads the settings of Django that the map needs, for example INSTALLED_APPS and STATICFILES_DIRS. · uses 2, used by 1
+
+### Row 4
+
+- [module `ikarita-reader-python::parse::doc`](parse/doc.md) · Turns a docstring into a description: it cleans the spaces and drops a title, the sections of arguments and a licence. · uses 0, used by 2
+- [module `ikarita-reader-python::parse::errors`](parse/errors.md) · Finds the errors of a parsed file and the part that still counts, and knows the two gaps of the grammar. · uses 0, used by 1
+- [module `ikarita-reader-python::parse::names`](parse/names.md) · Reads the imports of a file and says what each local name stands for. · uses 0, used by 8
+- [module `ikarita-reader-python::parse::script`](parse/script.md) · Reads the packages in the inline metadata of a script. · uses 0, used by 1
+- [module `ikarita-reader-python::parse::setup`](parse/setup.md) · Reads the fixed texts of the call in a setup.py. · uses 0, used by 3

@@ -1,0 +1,1307 @@
+{
+  "format": 8,
+  "parts": [
+    {
+      "name": "database:postgresql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "PostgreSQL database",
+      "label": "PostgreSQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "django in pyproject.toml"
+        },
+        {
+          "name": "package",
+          "value": "psycopg >=3.3 in pyproject.toml"
+        },
+        {
+          "name": "schema",
+          "value": "config/settings/base.py"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "pyproject.toml",
+        "line": 7
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "database:redis",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "Redis database",
+      "label": "Redis",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "celery >=5.7 in pyproject.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "pyproject.toml",
+        "line": 9
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-file:assets/cart.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "cart.js",
+      "parent": "js-folder:assets",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "assets/cart.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "assets/cart.js"
+      ]
+    },
+    {
+      "name": "js-folder:assets",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "browser code",
+      "label": "assets",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "assets/cart.js",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "python-app:.",
+      "kind": "python-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Django project",
+      "label": "shop",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "Orders and refunds for small sellers.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "Orders and refunds for small sellers.",
+          "place": {
+            "path": "pyproject.toml",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [
+        "celery",
+        "django",
+        "djangorestframework",
+        "vite"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "pyproject.toml",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "manage.py",
+        "package.json",
+        "pyproject.toml"
+      ]
+    },
+    {
+      "name": "python-file:config/middleware.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django middleware",
+      "label": "middleware.py",
+      "parent": "python-folder:config",
+      "outputs": [],
+      "description": {
+        "summary": "Puts the seller of the address on each request.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Puts the seller of the address on each request.",
+          "place": {
+            "path": "config/middleware.py",
+            "line": 2
+          },
+          "lastLine": 2
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/middleware.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config/middleware.py"
+      ]
+    },
+    {
+      "name": "python-file:config/settings/base.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "base.py",
+      "parent": "python-folder:config/settings",
+      "outputs": [],
+      "description": {
+        "summary": "The settings that each environment shares.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The settings that each environment shares.",
+          "place": {
+            "path": "config/settings/base.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/settings/base.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config/settings/base.py"
+      ]
+    },
+    {
+      "name": "python-file:config/settings/dev.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "dev.py",
+      "parent": "python-folder:config/settings",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/settings/dev.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config/settings/dev.py"
+      ]
+    },
+    {
+      "name": "python-file:config/urls.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django URLs",
+      "label": "urls.py",
+      "parent": "python-folder:config",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/urls.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config/urls.py"
+      ]
+    },
+    {
+      "name": "python-file:customers/models.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django models",
+      "label": "models.py",
+      "parent": "python-folder:customers",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "customers/models.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "customers/models.py"
+      ]
+    },
+    {
+      "name": "python-file:docs/urls.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django URLs",
+      "label": "urls.py",
+      "parent": "python-folder:docs",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "docs/urls.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "docs/urls.py"
+      ]
+    },
+    {
+      "name": "python-file:docs/views.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django views",
+      "label": "views.py",
+      "parent": "python-folder:docs",
+      "outputs": [],
+      "description": {
+        "summary": "Shows the help pages.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Shows the help pages.",
+          "place": {
+            "path": "docs/views.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "docs/views.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "docs/views.py"
+      ]
+    },
+    {
+      "name": "python-file:orders/admin.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django admin",
+      "label": "admin.py",
+      "parent": "python-folder:orders",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "orders/admin.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "orders/admin.py"
+      ]
+    },
+    {
+      "name": "python-file:orders/apps.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "apps.py",
+      "parent": "python-folder:orders",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "orders/apps.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "orders/apps.py"
+      ]
+    },
+    {
+      "name": "python-file:orders/management/commands/close_orders.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "close_orders.py",
+      "parent": "python-folder:orders/management/commands",
+      "outputs": [],
+      "description": {
+        "summary": "Closes the orders that nobody paid.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Closes the orders that nobody paid.",
+          "place": {
+            "path": "orders/management/commands/close_orders.py",
+            "line": 7
+          },
+          "lastLine": 7
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "orders/management/commands/close_orders.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "orders/management/commands/close_orders.py"
+      ]
+    },
+    {
+      "name": "python-file:orders/models.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django models",
+      "label": "models.py",
+      "parent": "python-folder:orders",
+      "outputs": [],
+      "description": {
+        "summary": "The orders of a seller, with their lines.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The orders of a seller, with their lines.",
+          "place": {
+            "path": "orders/models.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "orders/models.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "orders/models.py"
+      ]
+    },
+    {
+      "name": "python-file:orders/serializers.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "API serializers",
+      "label": "serializers.py",
+      "parent": "python-folder:orders",
+      "outputs": [],
+      "description": {
+        "summary": "The JSON form of an order.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The JSON form of an order.",
+          "place": {
+            "path": "orders/serializers.py",
+            "line": 7
+          },
+          "lastLine": 7
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "orders/serializers.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "orders/serializers.py"
+      ]
+    },
+    {
+      "name": "python-file:orders/services/refunds.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "refunds.py",
+      "parent": "python-folder:orders/services",
+      "outputs": [],
+      "description": {
+        "summary": "Gives the money of an order back to the customer.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Gives the money of an order back to the customer.",
+          "place": {
+            "path": "orders/services/refunds.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "orders/services/refunds.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "orders/services/refunds.py"
+      ]
+    },
+    {
+      "name": "python-file:orders/tasks.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Celery tasks",
+      "label": "tasks.py",
+      "parent": "python-folder:orders",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "orders/tasks.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "orders/tasks.py"
+      ]
+    },
+    {
+      "name": "python-file:orders/urls.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django URLs",
+      "label": "urls.py",
+      "parent": "python-folder:orders",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "orders/urls.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "orders/urls.py"
+      ]
+    },
+    {
+      "name": "python-file:orders/views.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django views",
+      "label": "views.py",
+      "parent": "python-folder:orders",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "orders/views.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "orders/views.py"
+      ]
+    },
+    {
+      "name": "python-folder:config",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "config",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config/__init__.py"
+      ]
+    },
+    {
+      "name": "python-folder:config/settings",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django settings",
+      "label": "settings",
+      "parent": "python-folder:config",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/settings/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config/settings/__init__.py"
+      ]
+    },
+    {
+      "name": "python-folder:customers",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django app",
+      "label": "customers",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "customers/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "customers/__init__.py"
+      ]
+    },
+    {
+      "name": "python-folder:docs",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django app",
+      "label": "docs",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "docs/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "docs/__init__.py"
+      ]
+    },
+    {
+      "name": "python-folder:orders",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django app",
+      "label": "orders",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "orders/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "orders/__init__.py"
+      ]
+    },
+    {
+      "name": "python-folder:orders/management",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "management",
+      "parent": "python-folder:orders",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "orders/management/commands/close_orders.py",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "python-folder:orders/management/commands",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django commands",
+      "label": "commands",
+      "parent": "python-folder:orders/management",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "orders/management/commands/close_orders.py",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "python-folder:orders/services",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "services",
+      "parent": "python-folder:orders",
+      "outputs": [],
+      "description": {
+        "summary": "What a seller can do with an order.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "What a seller can do with an order.",
+          "place": {
+            "path": "orders/services/__init__.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "orders/services/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "orders/services/__init__.py"
+      ]
+    },
+    {
+      "name": "service:stripe",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "payment service",
+      "label": "Stripe",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "stripe >=17 in pyproject.toml"
+        },
+        {
+          "name": "variable-by-name",
+          "value": "STRIPE_SECRET_KEY"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "pyproject.toml",
+        "line": 8
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "static-folder:orders/static",
+      "kind": "static-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "static folder",
+      "label": "static",
+      "parent": "python-folder:orders",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .css"
+        },
+        {
+          "name": "folders",
+          "value": "orders"
+        },
+        {
+          "name": "served-at",
+          "value": "/static/"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "orders/static/orders/cart.css",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "orders/static/orders/cart.css"
+      ]
+    },
+    {
+      "name": "static-folder:static",
+      "kind": "static-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "static folder",
+      "label": "static",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .svg"
+        },
+        {
+          "name": "served-at",
+          "value": "/static/"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "static/logo.svg",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "static/logo.svg"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "python-app:.",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "pyproject.toml",
+            "line": 7
+          },
+          "name": "psycopg"
+        }
+      ]
+    },
+    {
+      "from": "python-app:.",
+      "to": "database:redis",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "pyproject.toml",
+            "line": 9
+          },
+          "name": "celery"
+        }
+      ]
+    },
+    {
+      "from": "python-app:.",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "pyproject.toml",
+            "line": 8
+          },
+          "name": "stripe"
+        }
+      ]
+    },
+    {
+      "from": "python-file:config/settings/base.py",
+      "to": "python-file:config/middleware.py",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "config/settings/base.py",
+            "line": 19
+          },
+          "name": "MIDDLEWARE config.middleware.SellerMiddleware"
+        }
+      ]
+    },
+    {
+      "from": "python-file:config/settings/base.py",
+      "to": "python-file:config/urls.py",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "config/settings/base.py",
+            "line": 22
+          },
+          "name": "ROOT_URLCONF config.urls"
+        }
+      ]
+    },
+    {
+      "from": "python-file:config/settings/dev.py",
+      "to": "python-file:config/settings/base.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "config/settings/dev.py",
+            "line": 1
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:config/urls.py",
+      "to": "python-file:docs/urls.py",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "config/urls.py",
+            "line": 7
+          },
+          "name": "include docs.urls"
+        }
+      ]
+    },
+    {
+      "from": "python-file:config/urls.py",
+      "to": "python-file:orders/urls.py",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "config/urls.py",
+            "line": 6
+          },
+          "name": "include orders.urls"
+        }
+      ]
+    },
+    {
+      "from": "python-file:customers/models.py",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "customers/models.py",
+            "line": 2
+          },
+          "name": "django"
+        }
+      ]
+    },
+    {
+      "from": "python-file:docs/urls.py",
+      "to": "python-file:docs/views.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "docs/urls.py",
+            "line": 1
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:orders/admin.py",
+      "to": "python-file:orders/models.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "orders/admin.py",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:orders/management/commands/close_orders.py",
+      "to": "python-file:orders/models.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "orders/management/commands/close_orders.py",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:orders/models.py",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "orders/models.py",
+            "line": 4
+          },
+          "name": "django"
+        }
+      ]
+    },
+    {
+      "from": "python-file:orders/models.py",
+      "to": "python-file:customers/models.py",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "orders/models.py",
+            "line": 10
+          },
+          "name": "ForeignKey customers.Customer"
+        }
+      ]
+    },
+    {
+      "from": "python-file:orders/serializers.py",
+      "to": "python-file:orders/models.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "orders/serializers.py",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:orders/services/refunds.py",
+      "to": "python-file:orders/tasks.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "orders/services/refunds.py",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:orders/services/refunds.py",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "orders/services/refunds.py",
+            "line": 3
+          },
+          "name": "stripe"
+        }
+      ]
+    },
+    {
+      "from": "python-file:orders/tasks.py",
+      "to": "database:redis",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "orders/tasks.py",
+            "line": 1
+          },
+          "name": "celery"
+        }
+      ]
+    },
+    {
+      "from": "python-file:orders/tasks.py",
+      "to": "python-file:orders/models.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "orders/tasks.py",
+            "line": 7
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:orders/urls.py",
+      "to": "python-file:orders/views.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "orders/urls.py",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:orders/views.py",
+      "to": "python-file:orders/models.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "orders/views.py",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:orders/views.py",
+      "to": "python-file:orders/services/refunds.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "orders/views.py",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Python routes, templates and commands",
+      "place": null
+    },
+    {
+      "text": "Python schedules, addresses, content folders and notebooks",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "functions and classes that a signal, a plugin or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "python-app:.",
+      "reason": "tests",
+      "files": 2
+    },
+    {
+      "app": "python-app:.",
+      "reason": "scripts",
+      "files": 2
+    },
+    {
+      "app": "python-app:.",
+      "reason": "configuration",
+      "files": 2
+    }
+  ],
+  "notRead": []
+}

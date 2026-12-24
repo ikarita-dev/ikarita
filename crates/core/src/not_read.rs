@@ -25,13 +25,13 @@ const LANGUAGES: &[(&str, &[&str])] = &[
     ("Haskell", &["hs"]),
     ("Java", &["java"]),
     ("Julia", &["jl"]),
+    ("Jupyter notebook", &["ipynb"]),
     ("Kotlin", &["kt", "kts"]),
     ("Lua", &["lua"]),
     ("OCaml", &["ml", "mli"]),
     ("Objective-C", &["mm"]),
     ("Perl", &["pl", "pm"]),
     ("PowerShell", &["ps1"]),
-    ("Python", &["py"]),
     ("Scala", &["scala"]),
     ("Shell", &["sh", "bash", "zsh"]),
     ("Swift", &["swift"]),
@@ -95,8 +95,8 @@ mod tests {
     #[test]
     fn each_language_with_its_files_and_no_skipped_path() {
         let files: Vec<String> = [
-            "a.py",
-            "b/c.PY",
+            "a.ipynb",
+            "b/c.IPYNB",
             "src/Menu.vue",
             "src/Card.svelte",
             "src/index.astro",
@@ -119,7 +119,7 @@ mod tests {
             found,
             [
                 ("C".to_owned(), 1),
-                ("Python".to_owned(), 2),
+                ("Jupyter notebook".to_owned(), 2),
                 ("Shell".to_owned(), 1)
             ]
         );

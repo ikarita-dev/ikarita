@@ -1,0 +1,3 @@
+[project]
+name = "app"
+dependencies = ["fastapi[standard]>=0.168", "sqlmodel", "psycopg[binary]", "pydantic-settings"]

@@ -1,0 +1,60 @@
+---
+type: Map
+title: "Map of this repository"
+description: "The map of the architecture of this repository, made from its code by ikarita."
+x-ikarita-format: "1"
+x-ikarita-version: "0.0.0"
+---
+
+# Map of this repository
+
+ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows the parts at the top of the repository.
+
+## What the map did not look for
+
+- Python files outside a Python project
+  - [`crates/quick/cases/one/main.py`](../../crates/quick/cases/one/main.py)
+  - [`generate/tables.py`](../../generate/tables.py)
+- Python routes, templates and commands
+- Python schedules, addresses, content folders and notebooks
+- Rust code inside macro calls
+- Rust relations through a re-export, a glob import or a method call
+- SQL tables
+- UTCP entry points
+- a static folder that a configuration of the framework moves
+- calls over the network with no fixed address or path in the code
+- calls through a trait
+- entry points of frameworks with no pattern
+- functions and classes that a signal, a plugin or a name in a string gives
+- outside services and databases that no package of the catalog names
+- pages that show a content folder through more than 6 steps, or with no line of the map
+- services that the code reaches by an address from configuration or a variable
+- static and content folders of Go and Rust code
+- tests, examples, benchmarks and build scripts
+- the difference between a read and a write
+- which Rust code a cfg condition or a feature turns off
+
+## Descriptions
+
+1 of 5 parts has no description.
+
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
+
+- [folder `python`](python-app/@root/python.md) · [`python/quick/text.py`](../../python/quick/text.py)
+
+## The top of the repository
+
+The top of the repository has 2 parts and 0 relations.
+
+```mermaid
+flowchart TB
+  crate__quick("crate quick · library")
+  python_app___Aroot("Python package quick · library")
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
+
+### Row 1
+
+- [crate `quick`](crate/quick.md) · library · Counts words fast. · uses 0, used by 0
+- [Python package `quick`](python-app/@root.md) · library · Counts words fast, from Python. · uses 0, used by 0

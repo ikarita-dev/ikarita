@@ -1,0 +1,863 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "dir:packages",
+        "boxes": [
+          {
+            "part": "python-app:apps/admin",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:apps/admin",
+            "to": "dir:packages",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:apps/admin",
+        "boxes": [
+          {
+            "part": "dir:packages",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:apps/admin",
+            "to": "dir:packages",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "dir:packages",
+    "selected": [
+      {
+        "part": "dir:packages",
+        "boxes": [
+          {
+            "part": "python-app:apps/admin",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:apps/admin",
+            "to": "python-app:packages/tax",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:apps/admin",
+        "boxes": [
+          {
+            "part": "python-app:packages/money",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-app:packages/tax",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:apps/admin",
+            "to": "python-app:packages/tax",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-app:packages/tax",
+            "to": "python-app:packages/money",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-app:packages/money",
+        "boxes": [
+          {
+            "part": "python-app:apps/admin",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-app:packages/tax",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:apps/admin",
+            "to": "python-app:packages/tax",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-app:packages/tax",
+            "to": "python-app:packages/money",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:packages/tax",
+        "boxes": [
+          {
+            "part": "python-app:apps/admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:apps/admin",
+            "to": "python-app:packages/tax",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-app:packages/tax",
+            "to": "python-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-app:apps/admin",
+    "selected": [
+      {
+        "part": "python-app:apps/admin",
+        "boxes": [
+          {
+            "part": "python-app:packages/tax",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:apps/admin/main.py",
+            "to": "python-app:packages/tax",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:packages/tax",
+        "boxes": [
+          {
+            "part": "python-file:apps/admin/main.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:apps/admin/main.py",
+            "to": "python-app:packages/tax",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:apps/admin/main.py",
+        "boxes": [
+          {
+            "part": "python-app:packages/tax",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:apps/admin/main.py",
+            "to": "python-app:packages/tax",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-app:packages/money",
+    "selected": [
+      {
+        "part": "python-app:packages/money",
+        "boxes": [
+          {
+            "part": "python-app:packages/tax",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:packages/tax",
+            "to": "python-folder:packages/money/src",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:packages/tax",
+        "boxes": [
+          {
+            "part": "python-folder:packages/money/src",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:packages/tax",
+            "to": "python-folder:packages/money/src",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:packages/money/src",
+        "boxes": [
+          {
+            "part": "python-app:packages/tax",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:packages/tax",
+            "to": "python-folder:packages/money/src",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-app:packages/tax",
+    "selected": [
+      {
+        "part": "python-app:apps/admin",
+        "boxes": [
+          {
+            "part": "python-app:packages/money",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:packages/tax/src",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:apps/admin",
+            "to": "python-folder:packages/tax/src",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:packages/tax/src",
+            "to": "python-app:packages/money",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-app:packages/money",
+        "boxes": [
+          {
+            "part": "python-app:apps/admin",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:packages/tax/src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:apps/admin",
+            "to": "python-folder:packages/tax/src",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:packages/tax/src",
+            "to": "python-app:packages/money",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:packages/tax",
+        "boxes": [
+          {
+            "part": "python-app:apps/admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:apps/admin",
+            "to": "python-folder:packages/tax/src",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:packages/tax/src",
+            "to": "python-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:packages/tax/src",
+        "boxes": [
+          {
+            "part": "python-app:apps/admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:apps/admin",
+            "to": "python-folder:packages/tax/src",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:packages/tax/src",
+            "to": "python-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:packages/money/src",
+    "selected": [
+      {
+        "part": "python-app:packages/tax",
+        "boxes": [
+          {
+            "part": "python-folder:packages/money/src/acme",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:packages/tax",
+            "to": "python-folder:packages/money/src/acme",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:packages/money/src",
+        "boxes": [
+          {
+            "part": "python-app:packages/tax",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:packages/tax",
+            "to": "python-folder:packages/money/src/acme",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:packages/money/src/acme",
+        "boxes": [
+          {
+            "part": "python-app:packages/tax",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:packages/tax",
+            "to": "python-folder:packages/money/src/acme",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:packages/money/src/acme",
+    "selected": [
+      {
+        "part": "python-app:packages/tax",
+        "boxes": [
+          {
+            "part": "python-folder:packages/money/src/acme/money",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:packages/tax",
+            "to": "python-folder:packages/money/src/acme/money",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:packages/money/src/acme",
+        "boxes": [
+          {
+            "part": "python-app:packages/tax",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:packages/tax",
+            "to": "python-folder:packages/money/src/acme/money",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:packages/money/src/acme/money",
+        "boxes": [
+          {
+            "part": "python-app:packages/tax",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:packages/tax",
+            "to": "python-folder:packages/money/src/acme/money",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:packages/money/src/acme/money",
+    "selected": [
+      {
+        "part": "python-app:packages/tax",
+        "boxes": [
+          {
+            "part": "python-file:packages/money/src/acme/money/amount.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:packages/tax",
+            "to": "python-file:packages/money/src/acme/money/amount.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:packages/money/src/acme/money/amount.py",
+        "boxes": [
+          {
+            "part": "python-app:packages/tax",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:packages/tax",
+            "to": "python-file:packages/money/src/acme/money/amount.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:packages/money/src/acme/money",
+        "boxes": [
+          {
+            "part": "python-app:packages/tax",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:packages/tax",
+            "to": "python-file:packages/money/src/acme/money/amount.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:packages/tax/src",
+    "selected": [
+      {
+        "part": "python-app:apps/admin",
+        "boxes": [
+          {
+            "part": "python-app:packages/money",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:packages/tax/src/acme",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:apps/admin",
+            "to": "python-folder:packages/tax/src/acme",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:packages/tax/src/acme",
+            "to": "python-app:packages/money",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-app:packages/money",
+        "boxes": [
+          {
+            "part": "python-app:apps/admin",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:packages/tax/src/acme",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:apps/admin",
+            "to": "python-folder:packages/tax/src/acme",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:packages/tax/src/acme",
+            "to": "python-app:packages/money",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:packages/tax/src",
+        "boxes": [
+          {
+            "part": "python-app:apps/admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:apps/admin",
+            "to": "python-folder:packages/tax/src/acme",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:packages/tax/src/acme",
+            "to": "python-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:packages/tax/src/acme",
+        "boxes": [
+          {
+            "part": "python-app:apps/admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:apps/admin",
+            "to": "python-folder:packages/tax/src/acme",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:packages/tax/src/acme",
+            "to": "python-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:packages/tax/src/acme",
+    "selected": [
+      {
+        "part": "python-app:apps/admin",
+        "boxes": [
+          {
+            "part": "python-app:packages/money",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:packages/tax/src/acme/tax",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:apps/admin",
+            "to": "python-folder:packages/tax/src/acme/tax",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:packages/tax/src/acme/tax",
+            "to": "python-app:packages/money",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-app:packages/money",
+        "boxes": [
+          {
+            "part": "python-app:apps/admin",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:packages/tax/src/acme/tax",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:apps/admin",
+            "to": "python-folder:packages/tax/src/acme/tax",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:packages/tax/src/acme/tax",
+            "to": "python-app:packages/money",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:packages/tax/src/acme",
+        "boxes": [
+          {
+            "part": "python-app:apps/admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:apps/admin",
+            "to": "python-folder:packages/tax/src/acme/tax",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:packages/tax/src/acme/tax",
+            "to": "python-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:packages/tax/src/acme/tax",
+        "boxes": [
+          {
+            "part": "python-app:apps/admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:apps/admin",
+            "to": "python-folder:packages/tax/src/acme/tax",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:packages/tax/src/acme/tax",
+            "to": "python-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:packages/tax/src/acme/tax",
+    "selected": [
+      {
+        "part": "python-app:apps/admin",
+        "boxes": [
+          {
+            "part": "python-app:packages/money",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:packages/tax/src/acme/tax/rates.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:apps/admin",
+            "to": "python-file:packages/tax/src/acme/tax/rates.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:packages/tax/src/acme/tax/rates.py",
+            "to": "python-app:packages/money",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-app:packages/money",
+        "boxes": [
+          {
+            "part": "python-app:apps/admin",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:packages/tax/src/acme/tax/rates.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:packages/tax/src/acme/tax/setup.py",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:apps/admin",
+            "to": "python-file:packages/tax/src/acme/tax/rates.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:packages/tax/src/acme/tax/rates.py",
+            "to": "python-app:packages/money",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:packages/tax/src/acme/tax/setup.py",
+            "to": "python-file:packages/tax/src/acme/tax/rates.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:packages/tax/src/acme/tax/rates.py",
+        "boxes": [
+          {
+            "part": "python-app:apps/admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-app:packages/money",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:packages/tax/src/acme/tax/setup.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:apps/admin",
+            "to": "python-file:packages/tax/src/acme/tax/rates.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:packages/tax/src/acme/tax/rates.py",
+            "to": "python-app:packages/money",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:packages/tax/src/acme/tax/setup.py",
+            "to": "python-file:packages/tax/src/acme/tax/rates.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:packages/tax/src/acme/tax/setup.py",
+        "boxes": [
+          {
+            "part": "python-app:packages/money",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:packages/tax/src/acme/tax/rates.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:packages/tax/src/acme/tax/rates.py",
+            "to": "python-app:packages/money",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:packages/tax/src/acme/tax/setup.py",
+            "to": "python-file:packages/tax/src/acme/tax/rates.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:packages/tax/src/acme/tax",
+        "boxes": [
+          {
+            "part": "python-app:apps/admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:apps/admin",
+            "to": "python-file:packages/tax/src/acme/tax/rates.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:packages/tax/src/acme/tax/rates.py",
+            "to": "python-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

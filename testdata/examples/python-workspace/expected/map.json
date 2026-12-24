@@ -1,0 +1,547 @@
+{
+  "format": 8,
+  "parts": [
+    {
+      "name": "python-app:apps/admin",
+      "kind": "python-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Streamlit app",
+      "label": "acme-admin",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "streamlit"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/admin/pyproject.toml",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/admin/pyproject.toml"
+      ]
+    },
+    {
+      "name": "python-app:packages/money",
+      "kind": "python-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Python package",
+      "label": "acme-money",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Amounts and currencies.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Adds amounts of one currency.",
+          "place": {
+            "path": "packages/money/src/acme/money/__init__.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": {
+          "text": "Amounts and currencies.",
+          "place": {
+            "path": "packages/money/pyproject.toml",
+            "line": 7
+          },
+          "lastLine": 7
+        }
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "packages/money/pyproject.toml",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "packages/money/pyproject.toml"
+      ]
+    },
+    {
+      "name": "python-app:packages/tax",
+      "kind": "python-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Python package",
+      "label": "acme-tax",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "The tax of each country.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "The tax of each country.",
+          "place": {
+            "path": "packages/tax/setup.py",
+            "line": 7
+          },
+          "lastLine": 7
+        }
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "packages/tax/setup.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "packages/tax/setup.py"
+      ]
+    },
+    {
+      "name": "python-file:apps/admin/main.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "main.py",
+      "parent": "python-app:apps/admin",
+      "outputs": [],
+      "description": {
+        "summary": "The page where the accountant changes a rate.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The page where the accountant changes a rate.",
+          "place": {
+            "path": "apps/admin/main.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/admin/main.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/admin/main.py"
+      ]
+    },
+    {
+      "name": "python-file:packages/money/src/acme/money/amount.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "amount.py",
+      "parent": "python-folder:packages/money/src/acme/money",
+      "outputs": [],
+      "description": {
+        "summary": "A sum of money in one currency.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "A sum of money in one currency.",
+          "place": {
+            "path": "packages/money/src/acme/money/amount.py",
+            "line": 2
+          },
+          "lastLine": 2
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "packages/money/src/acme/money/amount.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "packages/money/src/acme/money/amount.py"
+      ]
+    },
+    {
+      "name": "python-file:packages/tax/src/acme/tax/rates.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "rates.py",
+      "parent": "python-folder:packages/tax/src/acme/tax",
+      "outputs": [],
+      "description": {
+        "summary": "The rates of each country.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The rates of each country.",
+          "place": {
+            "path": "packages/tax/src/acme/tax/rates.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "packages/tax/src/acme/tax/rates.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "packages/tax/src/acme/tax/rates.py"
+      ]
+    },
+    {
+      "name": "python-file:packages/tax/src/acme/tax/setup.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "setup.py",
+      "parent": "python-folder:packages/tax/src/acme/tax",
+      "outputs": [],
+      "description": {
+        "summary": "Loads the rates at the start.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Loads the rates at the start.",
+          "place": {
+            "path": "packages/tax/src/acme/tax/setup.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "packages/tax/src/acme/tax/setup.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "packages/tax/src/acme/tax/setup.py"
+      ]
+    },
+    {
+      "name": "python-folder:packages/money/src",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "python-app:packages/money",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "packages/money/src/acme/money/amount.py",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "python-folder:packages/money/src/acme",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "acme",
+      "parent": "python-folder:packages/money/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "packages/money/src/acme/money/amount.py",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "python-folder:packages/money/src/acme/money",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "money",
+      "parent": "python-folder:packages/money/src/acme",
+      "outputs": [],
+      "description": {
+        "summary": "Adds amounts of one currency.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Adds amounts of one currency.",
+          "place": {
+            "path": "packages/money/src/acme/money/__init__.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "packages/money/src/acme/money/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "packages/money/src/acme/money/__init__.py"
+      ]
+    },
+    {
+      "name": "python-folder:packages/tax/src",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "python-app:packages/tax",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "packages/tax/src/acme/tax/rates.py",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "python-folder:packages/tax/src/acme",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "acme",
+      "parent": "python-folder:packages/tax/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "packages/tax/src/acme/tax/rates.py",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "python-folder:packages/tax/src/acme/tax",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "tax",
+      "parent": "python-folder:packages/tax/src/acme",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "packages/tax/src/acme/tax/rates.py",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "python-app:apps/admin",
+      "to": "python-app:packages/tax",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package-dependency",
+          "place": {
+            "path": "apps/admin/pyproject.toml",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-app:packages/tax",
+      "to": "python-app:packages/money",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package-dependency",
+          "place": {
+            "path": "packages/tax/setup.py",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:apps/admin/main.py",
+      "to": "python-file:packages/tax/src/acme/tax/rates.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "apps/admin/main.py",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:packages/tax/src/acme/tax/rates.py",
+      "to": "python-file:packages/money/src/acme/money/amount.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "packages/tax/src/acme/tax/rates.py",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:packages/tax/src/acme/tax/setup.py",
+      "to": "python-file:packages/tax/src/acme/tax/rates.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "packages/tax/src/acme/tax/setup.py",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Python manifests that cannot be read",
+      "place": {
+        "path": "broken/pyproject.toml",
+        "line": null
+      }
+    },
+    {
+      "text": "Python routes, templates and commands",
+      "place": null
+    },
+    {
+      "text": "Python schedules, addresses, content folders and notebooks",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "functions and classes that a signal, a plugin or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "python-app:packages/tax",
+      "reason": "configuration",
+      "files": 1
+    }
+  ],
+  "notRead": []
+}

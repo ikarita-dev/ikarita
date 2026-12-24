@@ -1,0 +1,2203 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "python-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:.",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "database:redis",
+        "boxes": [
+          {
+            "part": "python-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:.",
+            "to": "database:redis",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:.",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:.",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-app:.",
+            "to": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-app:.",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "python-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:.",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:assets",
+    "selected": [
+      {
+        "part": "js-file:assets/cart.js",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:assets",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "python-app:.",
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "python-folder:config",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:customers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:orders",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:config",
+            "to": "python-folder:orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:customers",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:orders",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:orders",
+            "to": "python-folder:customers",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "database:redis",
+        "boxes": [
+          {
+            "part": "python-folder:config",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:orders",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:config",
+            "to": "python-folder:orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:orders",
+            "to": "database:redis",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:assets",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "python-app:.",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:customers",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:orders",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:orders",
+            "to": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:orders",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:config",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "database:redis",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:customers",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:docs",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:orders",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:config",
+            "to": "python-folder:docs",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:config",
+            "to": "python-folder:orders",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:customers",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:orders",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:orders",
+            "to": "database:redis",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:orders",
+            "to": "python-folder:customers",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:orders",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:customers",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:config",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:orders",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:config",
+            "to": "python-folder:orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:customers",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:orders",
+            "to": "python-folder:customers",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:docs",
+        "boxes": [
+          {
+            "part": "python-folder:config",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:config",
+            "to": "python-folder:docs",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:orders",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:config",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:customers",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:config",
+            "to": "python-folder:orders",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:customers",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:orders",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:orders",
+            "to": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:orders",
+            "to": "python-folder:customers",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:orders",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "python-folder:config",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:orders",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:config",
+            "to": "python-folder:orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:orders",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "static-folder:static",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "python-folder:config",
+    "selected": [
+      {
+        "part": "python-file:config/middleware.py",
+        "boxes": [
+          {
+            "part": "python-folder:config/settings",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:config/settings",
+            "to": "python-file:config/middleware.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:config/urls.py",
+        "boxes": [
+          {
+            "part": "python-folder:config/settings",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:docs",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:orders",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:config/urls.py",
+            "to": "python-folder:docs",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:config/urls.py",
+            "to": "python-folder:orders",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:config/settings",
+            "to": "python-file:config/urls.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:config",
+        "boxes": [
+          {
+            "part": "python-folder:docs",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:orders",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:config/urls.py",
+            "to": "python-folder:docs",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:config/urls.py",
+            "to": "python-folder:orders",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:config/settings",
+        "boxes": [
+          {
+            "part": "python-file:config/middleware.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:config/urls.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:docs",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:orders",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:config/urls.py",
+            "to": "python-folder:docs",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:config/urls.py",
+            "to": "python-folder:orders",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:config/settings",
+            "to": "python-file:config/middleware.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:config/settings",
+            "to": "python-file:config/urls.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:docs",
+        "boxes": [
+          {
+            "part": "python-file:config/urls.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:config/settings",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:config/urls.py",
+            "to": "python-folder:docs",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:config/settings",
+            "to": "python-file:config/urls.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:orders",
+        "boxes": [
+          {
+            "part": "python-file:config/urls.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:config/settings",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:config/urls.py",
+            "to": "python-folder:orders",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:config/settings",
+            "to": "python-file:config/urls.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:config/settings",
+    "selected": [
+      {
+        "part": "python-file:config/middleware.py",
+        "boxes": [
+          {
+            "part": "python-file:config/settings/base.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:config/settings/dev.py",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:config/settings/base.py",
+            "to": "python-file:config/middleware.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:config/settings/dev.py",
+            "to": "python-file:config/settings/base.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:config/settings/base.py",
+        "boxes": [
+          {
+            "part": "python-file:config/middleware.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:config/settings/dev.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:config/urls.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:config/settings/base.py",
+            "to": "python-file:config/middleware.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:config/settings/base.py",
+            "to": "python-file:config/urls.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:config/settings/dev.py",
+            "to": "python-file:config/settings/base.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:config/settings/dev.py",
+        "boxes": [
+          {
+            "part": "python-file:config/middleware.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:config/settings/base.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:config/urls.py",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:config/settings/base.py",
+            "to": "python-file:config/middleware.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:config/settings/base.py",
+            "to": "python-file:config/urls.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:config/settings/dev.py",
+            "to": "python-file:config/settings/base.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:config/urls.py",
+        "boxes": [
+          {
+            "part": "python-file:config/settings/base.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:config/settings/dev.py",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:config/settings/base.py",
+            "to": "python-file:config/urls.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:config/settings/dev.py",
+            "to": "python-file:config/settings/base.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:config/settings",
+        "boxes": [
+          {
+            "part": "python-file:config/middleware.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:config/urls.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:config/settings/base.py",
+            "to": "python-file:config/middleware.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:config/settings/base.py",
+            "to": "python-file:config/urls.py",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:customers",
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "python-file:customers/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:orders",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:customers/models.py",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:orders",
+            "to": "python-file:customers/models.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:customers/models.py",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:orders",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:customers/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:orders",
+            "to": "python-file:customers/models.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:customers",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:orders",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:customers/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:orders",
+            "to": "python-file:customers/models.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:orders",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:customers/models.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:customers/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:orders",
+            "to": "python-file:customers/models.py",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:docs",
+    "selected": [
+      {
+        "part": "python-file:docs/urls.py",
+        "boxes": [
+          {
+            "part": "python-file:docs/views.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:config",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:docs/urls.py",
+            "to": "python-file:docs/views.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:config",
+            "to": "python-file:docs/urls.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:docs/views.py",
+        "boxes": [
+          {
+            "part": "python-file:docs/urls.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:config",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:docs/urls.py",
+            "to": "python-file:docs/views.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:config",
+            "to": "python-file:docs/urls.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:config",
+        "boxes": [
+          {
+            "part": "python-file:docs/urls.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:docs/views.py",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:docs/urls.py",
+            "to": "python-file:docs/views.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:config",
+            "to": "python-file:docs/urls.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:docs",
+        "boxes": [
+          {
+            "part": "python-folder:config",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:config",
+            "to": "python-file:docs/urls.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:orders",
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "python-file:orders/admin.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:orders/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:orders/serializers.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:orders/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:orders/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:orders/views.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:config",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:orders/management",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:orders/services",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:orders/admin.py",
+            "to": "python-file:orders/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:orders/models.py",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:orders/serializers.py",
+            "to": "python-file:orders/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:orders/tasks.py",
+            "to": "python-file:orders/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:orders/urls.py",
+            "to": "python-file:orders/views.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:orders/views.py",
+            "to": "python-file:orders/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:orders/views.py",
+            "to": "python-folder:orders/services",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:config",
+            "to": "python-file:orders/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:orders/management",
+            "to": "python-file:orders/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:orders/services",
+            "to": "python-file:orders/tasks.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "database:redis",
+        "boxes": [
+          {
+            "part": "python-file:orders/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:orders/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:orders/views.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:config",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:orders/services",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:orders/tasks.py",
+            "to": "database:redis",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:orders/urls.py",
+            "to": "python-file:orders/views.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:orders/views.py",
+            "to": "python-folder:orders/services",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:config",
+            "to": "python-file:orders/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:orders/services",
+            "to": "python-file:orders/tasks.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:orders/admin.py",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:orders/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:customers",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:orders/admin.py",
+            "to": "python-file:orders/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:orders/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:orders/models.py",
+            "to": "python-folder:customers",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:orders/apps.py",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "python-file:orders/models.py",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:orders/admin.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:orders/serializers.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:orders/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:orders/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:orders/views.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:config",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:customers",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:orders/management",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:orders/services",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:orders/admin.py",
+            "to": "python-file:orders/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:orders/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:orders/models.py",
+            "to": "python-folder:customers",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:orders/serializers.py",
+            "to": "python-file:orders/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:orders/tasks.py",
+            "to": "python-file:orders/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:orders/urls.py",
+            "to": "python-file:orders/views.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:orders/views.py",
+            "to": "python-file:orders/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:orders/views.py",
+            "to": "python-folder:orders/services",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:config",
+            "to": "python-file:orders/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:orders/management",
+            "to": "python-file:orders/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:orders/services",
+            "to": "python-file:orders/tasks.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:orders/serializers.py",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:orders/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:customers",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:orders/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:orders/models.py",
+            "to": "python-folder:customers",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:orders/serializers.py",
+            "to": "python-file:orders/models.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:orders/tasks.py",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:orders/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:orders/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:orders/views.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:config",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:customers",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:orders/services",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:orders/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:orders/models.py",
+            "to": "python-folder:customers",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:orders/tasks.py",
+            "to": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:orders/tasks.py",
+            "to": "python-file:orders/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:orders/urls.py",
+            "to": "python-file:orders/views.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:orders/views.py",
+            "to": "python-folder:orders/services",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:config",
+            "to": "python-file:orders/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:orders/services",
+            "to": "python-file:orders/tasks.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:orders/urls.py",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "database:redis",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:orders/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:orders/tasks.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:orders/views.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:config",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:customers",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:orders/services",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:orders/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:orders/models.py",
+            "to": "python-folder:customers",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:orders/tasks.py",
+            "to": "database:redis",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:orders/tasks.py",
+            "to": "python-file:orders/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:orders/urls.py",
+            "to": "python-file:orders/views.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:orders/views.py",
+            "to": "python-file:orders/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:orders/views.py",
+            "to": "python-folder:orders/services",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:config",
+            "to": "python-file:orders/urls.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:orders/services",
+            "to": "python-file:orders/tasks.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:orders/services",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:orders/views.py",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "database:redis",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:orders/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:orders/tasks.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:orders/urls.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:config",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:customers",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:orders/services",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:orders/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:orders/models.py",
+            "to": "python-folder:customers",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:orders/tasks.py",
+            "to": "database:redis",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:orders/tasks.py",
+            "to": "python-file:orders/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:orders/urls.py",
+            "to": "python-file:orders/views.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:orders/views.py",
+            "to": "python-file:orders/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:orders/views.py",
+            "to": "python-folder:orders/services",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:config",
+            "to": "python-file:orders/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:orders/services",
+            "to": "python-file:orders/tasks.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:orders/services",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:config",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "database:redis",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:orders/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:orders/tasks.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:orders/urls.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:orders/views.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:customers",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:orders/services",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:orders/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:orders/models.py",
+            "to": "python-folder:customers",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:orders/tasks.py",
+            "to": "database:redis",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:orders/tasks.py",
+            "to": "python-file:orders/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:orders/urls.py",
+            "to": "python-file:orders/views.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:orders/views.py",
+            "to": "python-file:orders/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:orders/views.py",
+            "to": "python-folder:orders/services",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:config",
+            "to": "python-file:orders/urls.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:orders/services",
+            "to": "python-file:orders/tasks.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:orders/services",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:customers",
+        "boxes": [
+          {
+            "part": "python-file:orders/admin.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:orders/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:orders/serializers.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:orders/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:orders/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:orders/views.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:config",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:orders/management",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:orders/services",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:orders/admin.py",
+            "to": "python-file:orders/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:orders/models.py",
+            "to": "python-folder:customers",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:orders/serializers.py",
+            "to": "python-file:orders/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:orders/tasks.py",
+            "to": "python-file:orders/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:orders/urls.py",
+            "to": "python-file:orders/views.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:orders/views.py",
+            "to": "python-file:orders/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:orders/views.py",
+            "to": "python-folder:orders/services",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:config",
+            "to": "python-file:orders/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:orders/management",
+            "to": "python-file:orders/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:orders/services",
+            "to": "python-file:orders/tasks.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:orders",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:config",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:customers",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:orders/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:orders/models.py",
+            "to": "python-folder:customers",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:orders/tasks.py",
+            "to": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:config",
+            "to": "python-file:orders/urls.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:orders/services",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:orders/management",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:orders/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:customers",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:orders/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:orders/models.py",
+            "to": "python-folder:customers",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:orders/management",
+            "to": "python-file:orders/models.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:orders/services",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "database:redis",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:orders/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:orders/tasks.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:orders/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:orders/views.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:config",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:customers",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:orders/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:orders/models.py",
+            "to": "python-folder:customers",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:orders/tasks.py",
+            "to": "database:redis",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:orders/tasks.py",
+            "to": "python-file:orders/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:orders/urls.py",
+            "to": "python-file:orders/views.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:orders/views.py",
+            "to": "python-folder:orders/services",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:config",
+            "to": "python-file:orders/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:orders/services",
+            "to": "python-file:orders/tasks.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:orders/services",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "python-file:orders/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:orders/views.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:config",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:orders/services",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:orders/urls.py",
+            "to": "python-file:orders/views.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:orders/views.py",
+            "to": "python-folder:orders/services",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:config",
+            "to": "python-file:orders/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:orders/services",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "static-folder:orders/static",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "python-folder:orders/management",
+    "selected": [
+      {
+        "part": "python-file:orders/models.py",
+        "boxes": [
+          {
+            "part": "python-folder:orders/management/commands",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:orders/management/commands",
+            "to": "python-file:orders/models.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:orders/management",
+        "boxes": [
+          {
+            "part": "python-file:orders/models.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:orders/management/commands",
+            "to": "python-file:orders/models.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:orders/management/commands",
+        "boxes": [
+          {
+            "part": "python-file:orders/models.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:orders/management/commands",
+            "to": "python-file:orders/models.py",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:orders/management/commands",
+    "selected": [
+      {
+        "part": "python-file:orders/management/commands/close_orders.py",
+        "boxes": [
+          {
+            "part": "python-file:orders/models.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:orders/management/commands/close_orders.py",
+            "to": "python-file:orders/models.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:orders/models.py",
+        "boxes": [
+          {
+            "part": "python-file:orders/management/commands/close_orders.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:orders/management/commands/close_orders.py",
+            "to": "python-file:orders/models.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:orders/management/commands",
+        "boxes": [
+          {
+            "part": "python-file:orders/models.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:orders/management/commands/close_orders.py",
+            "to": "python-file:orders/models.py",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:orders/services",
+    "selected": [
+      {
+        "part": "python-file:orders/services/refunds.py",
+        "boxes": [
+          {
+            "part": "python-file:orders/tasks.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:orders/views.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:orders/services/refunds.py",
+            "to": "python-file:orders/tasks.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:orders/services/refunds.py",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:orders/views.py",
+            "to": "python-file:orders/services/refunds.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:orders/tasks.py",
+        "boxes": [
+          {
+            "part": "python-file:orders/services/refunds.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:orders/views.py",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:orders/services/refunds.py",
+            "to": "python-file:orders/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:orders/views.py",
+            "to": "python-file:orders/services/refunds.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:orders/views.py",
+        "boxes": [
+          {
+            "part": "python-file:orders/services/refunds.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:orders/tasks.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:orders/services/refunds.py",
+            "to": "python-file:orders/tasks.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:orders/services/refunds.py",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:orders/views.py",
+            "to": "python-file:orders/services/refunds.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:orders/services",
+        "boxes": [
+          {
+            "part": "python-file:orders/tasks.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:orders/views.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:orders/services/refunds.py",
+            "to": "python-file:orders/tasks.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:orders/services/refunds.py",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:orders/views.py",
+            "to": "python-file:orders/services/refunds.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "python-file:orders/services/refunds.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:orders/views.py",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:orders/services/refunds.py",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:orders/views.py",
+            "to": "python-file:orders/services/refunds.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      }
+    ]
+  }
+]

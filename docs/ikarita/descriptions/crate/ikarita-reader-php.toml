@@ -21,13 +21,6 @@ at = 2026-12-24T00:29:57+09:00
 commit = "92004a06055310e6f76255b33d4013d5595b4b4e"
 code = "sha256:3c2c9f260687ddb0"
 
-["module:ikarita-reader-php::child::files"]
-text = "Asks the parse child for the facts of the PHP files, many files in each request, and keeps each answer."
-by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T00:29:58+09:00
-commit = "92004a06055310e6f76255b33d4013d5595b4b4e"
-code = "sha256:31366ec8466a49c7"
-
 ["module:ikarita-reader-php::classes"]
 text = "Finds the kept file of a PHP class for the routes, the views, the commands and the jobs of an app."
 by = "claude-code/claude-opus-5-6"
@@ -426,13 +419,6 @@ by = "claude-code/claude-opus-5-6"
 at = 2026-12-24T01:22:33+09:00
 commit = "f30c41becb7eddf96f54658f1e235e3ad79271db"
 code = "sha256:620049421ce927f5"
-
-["module:ikarita-reader-php::stack"]
-text = "The size of the stack for the parse of PHP files."
-by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T00:30:04+09:00
-commit = "92004a06055310e6f76255b33d4013d5595b4b4e"
-code = "sha256:33e248d12ee4695b"
 
 ["module:ikarita-reader-php::used"]
 text = "Finds the packages that one PHP file uses: by the namespace of a class, a function that opens a database, or a PDO address."

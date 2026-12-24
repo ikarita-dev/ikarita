@@ -1,0 +1,62 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:quick",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "python-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "python-app:.",
+    "selected": [
+      {
+        "part": "python-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "python-folder:python",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "python-folder:python",
+    "selected": [
+      {
+        "part": "python-folder:python",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "python-folder:python/quick",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "python-folder:python/quick",
+    "selected": [
+      {
+        "part": "python-file:python/quick/text.py",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "python-folder:python/quick",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

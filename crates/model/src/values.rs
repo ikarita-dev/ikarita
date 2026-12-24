@@ -263,6 +263,7 @@ machine_values! {
         Go = "go",
         Rubygems = "rubygems",
         Packagist = "packagist",
+        Pypi = "pypi",
     }
 }
 
@@ -275,6 +276,7 @@ machine_values! {
         Js = "js",
         Ruby = "ruby",
         Php = "php",
+        Python = "python",
     }
 }
 

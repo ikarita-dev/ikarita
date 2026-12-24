@@ -1,0 +1,12 @@
+[build-system]
+requires = ["maturin>=1"]
+build-backend = "maturin"
+
+[project]
+name = "quick"
+description = "Counts words fast, from Python."
+
+[tool.maturin]
+python-source = "python"
+module-name = "quick._quick"
+manifest-path = "crates/quick/Cargo.toml"

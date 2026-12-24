@@ -1,0 +1,215 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "python-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "python-app:.",
+    "selected": [
+      {
+        "part": "python-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "python-folder:src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "python-folder:src",
+    "selected": [
+      {
+        "part": "python-folder:src",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "python-folder:src/parcel",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "python-folder:src/parcel",
+    "selected": [
+      {
+        "part": "python-file:src/parcel/_models.py",
+        "boxes": [
+          {
+            "part": "python-file:src/parcel/cli.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:src/parcel/client.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:src/parcel/cli.py",
+            "to": "python-file:src/parcel/_models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:src/parcel/cli.py",
+            "to": "python-file:src/parcel/client.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:src/parcel/client.py",
+            "to": "python-file:src/parcel/_models.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:src/parcel/cli.py",
+        "boxes": [
+          {
+            "part": "python-file:src/parcel/_models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:src/parcel/client.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:src/parcel/errors.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:src/parcel/cli.py",
+            "to": "python-file:src/parcel/_models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:src/parcel/cli.py",
+            "to": "python-file:src/parcel/client.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:src/parcel/cli.py",
+            "to": "python-file:src/parcel/errors.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:src/parcel/client.py",
+            "to": "python-file:src/parcel/_models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:src/parcel/client.py",
+            "to": "python-file:src/parcel/errors.py",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:src/parcel/client.py",
+        "boxes": [
+          {
+            "part": "python-file:src/parcel/_models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:src/parcel/cli.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:src/parcel/errors.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:src/parcel/cli.py",
+            "to": "python-file:src/parcel/client.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:src/parcel/client.py",
+            "to": "python-file:src/parcel/_models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:src/parcel/client.py",
+            "to": "python-file:src/parcel/errors.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:src/parcel/errors.py",
+        "boxes": [
+          {
+            "part": "python-file:src/parcel/cli.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:src/parcel/client.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:src/parcel/plugins.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:src/parcel/cli.py",
+            "to": "python-file:src/parcel/client.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:src/parcel/cli.py",
+            "to": "python-file:src/parcel/errors.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:src/parcel/client.py",
+            "to": "python-file:src/parcel/errors.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:src/parcel/plugins.py",
+            "to": "python-file:src/parcel/errors.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:src/parcel/plugins.py",
+        "boxes": [
+          {
+            "part": "python-file:src/parcel/errors.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:src/parcel/plugins.py",
+            "to": "python-file:src/parcel/errors.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:src/parcel",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

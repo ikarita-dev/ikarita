@@ -31,6 +31,7 @@ None.
 ## Used by
 
 - [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line · [`crates/model/src/boundary.rs:23`](../../../../crates/model/src/boundary.rs#L23)
+- [module `ikarita-model::code_files`](code_files.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/model/src/code_files.rs:7`](../../../../crates/model/src/code_files.rs#L7)
 - [module `ikarita-model::runner`](runner.md) · approximate · `use` line · [`crates/model/src/runner.rs:6`](../../../../crates/model/src/runner.rs#L6)
 
 Indirect: 1 more part, through the parts above.
@@ -40,9 +41,11 @@ Indirect: 1 more part, through the parts above.
 ```mermaid
 flowchart TB
   crate__ikarita_model__boundary["module boundary"]
+  crate__ikarita_model__code_Ufiles["module code_files"]
   crate__ikarita_model__parse["module parse"]:::this
   crate__ikarita_model__runner["module runner"]
   crate__ikarita_model__boundary -.-> crate__ikarita_model__parse
+  crate__ikarita_model__code_Ufiles -.-> crate__ikarita_model__parse
   crate__ikarita_model__runner -.-> crate__ikarita_model__parse
   classDef this stroke-width:3px
 ```
