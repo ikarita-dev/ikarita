@@ -758,7 +758,7 @@
   ],
   "notLookedFor": [
     {
-      "text": "Python schedules, addresses, content folders and notebooks",
+      "text": "Python addresses, content folders and notebooks",
       "place": null
     },
     {
@@ -794,6 +794,10 @@
         "path": "parcel/labels.py",
         "line": 18
       }
+    },
+    {
+      "text": "cron jobs of the server: no file of the repository declares them",
+      "place": null
     },
     {
       "text": "entry points of frameworks with no pattern",

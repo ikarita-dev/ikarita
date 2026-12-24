@@ -3,14 +3,17 @@ use std::collections::BTreeSet;
 use ikarita_model::{Facts, Place, ReaderError};
 
 use crate::apps::{PyFiles, Source};
-use crate::entries::{self, LATER, OVER_FILES, STRINGS, UNREADABLE, entry};
+use crate::entries::{self, LATER, OVER_FILES, SERVER_CRON, STRINGS, UNREADABLE, entry};
 use crate::entry_points;
+use crate::jobs::jobs;
 use crate::keep::{Plan, by_folder, by_path};
 use crate::kinds::PYTHON_APP;
 use crate::lines::lines;
+use crate::look::Look;
 use crate::parts::{name, parts};
 use crate::paths::{Repo, is_python};
-use crate::run::Run;
+use crate::resolve::{Modules, Search};
+use crate::run::{Run, packages};
 use crate::services::services;
 
 /// The most kept code files of a repository (32e).
@@ -27,7 +30,15 @@ pub(crate) fn facts(repo: &Repo<'_>, run: &Run, files: &PyFiles) -> Result<Facts
         list.extend(entries::of_file(path, files.reply(path)));
     }
     let mut parts = parts(repo, run, &kept, files)?;
-    list.extend(entry_points::add(repo, run, &kept, files, &mut parts));
+    let modules = Modules::new(repo, &run.apps, packages(&run.apps));
+    let look = Look {
+        search: Search::new(&modules, files),
+        files,
+        run,
+    };
+    list.extend(entry_points::add(repo, &look, &kept, &mut parts));
+    let jobs = jobs(&look, &kept, &parts)?;
+    list.extend(jobs.entries);
     let lines = lines(repo, run, &kept, files, &parts)?;
     list.extend(lines.entries);
     // A file beside the module of a project that builds Rust code is on no
@@ -45,7 +56,7 @@ pub(crate) fn facts(repo: &Repo<'_>, run: &Run, files: &PyFiles) -> Result<Facts
             .map(|path| entry(UNREADABLE, Some(Place::file(path)))),
     );
     if !run.apps.list.is_empty() {
-        list.push(entry(STRINGS, None));
+        list.extend([STRINGS, SERVER_CRON].map(|text| entry(text, None)));
         list.extend(LATER.map(|text| entry(text, None)));
     }
     // The Apps whose box takes the JavaScript of their folder (32a, D423).
@@ -58,7 +69,8 @@ pub(crate) fn facts(repo: &Repo<'_>, run: &Run, files: &PyFiles) -> Result<Facts
         .collect::<Result<Vec<_>, _>>()?;
     let services = services(repo, run, &kept, files, &parts)?;
     list.extend(services.entries);
-    let parts = parts.list;
+    let mut parts = parts.list;
+    parts.extend(jobs.parts);
     let own_files: BTreeSet<&String> = parts.iter().flat_map(|part| &part.own_files).collect();
     let not_owned = repo
         .files
@@ -69,7 +81,7 @@ pub(crate) fn facts(repo: &Repo<'_>, run: &Run, files: &PyFiles) -> Result<Facts
     let mut facts = Facts {
         parts,
         hosts,
-        uses: lines.uses,
+        uses: lines.uses.into_iter().chain(jobs.uses).collect(),
         packages: services.packages,
         variables: services.variables,
         not_owned,

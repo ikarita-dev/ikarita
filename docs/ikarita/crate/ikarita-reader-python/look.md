@@ -35,38 +35,13 @@ Indirect: 3 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita-reader-python::commands`](commands.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/reader-python/src/commands.rs:6`](../../../../crates/reader-python/src/commands.rs#L6)
-- [module `ikarita-reader-python::entry_points`](entry_points.md) · approximate · `use` line · [`crates/reader-python/src/entry_points.rs:7`](../../../../crates/reader-python/src/entry_points.rs#L7)
+- [module `ikarita-reader-python::entry_points`](entry_points.md) · approximate · `use` line · [`crates/reader-python/src/entry_points.rs:6`](../../../../crates/reader-python/src/entry_points.rs#L6)
+- [module `ikarita-reader-python::facts`](facts.md) · approximate · `use` line · [`crates/reader-python/src/facts.rs:12`](../../../../crates/reader-python/src/facts.rs#L12)
+- [module `ikarita-reader-python::jobs`](jobs.md) · approximate · `use` line · [`crates/reader-python/src/jobs.rs:10`](../../../../crates/reader-python/src/jobs.rs#L10)
 - [module `ikarita-reader-python::pages`](pages.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-python/src/pages.rs:6`](../../../../crates/reader-python/src/pages.rs#L6)
 - [module `ikarita-reader-python::routes`](routes.md) · approximate · `use` line, and 6 relations of parts inside · [`crates/reader-python/src/routes.rs:6`](../../../../crates/reader-python/src/routes.rs#L6)
 - [module `ikarita-reader-python::tools`](tools.md) · approximate · `use` line · [`crates/reader-python/src/tools.rs:6`](../../../../crates/reader-python/src/tools.rs#L6)
 
-Indirect: 1 more part, through the parts above.
-
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_model("crate ikarita-model · library"):::outside
-  crate__ikarita_reader_python__apps["module apps"]
-  crate__ikarita_reader_python__commands["module commands"]
-  crate__ikarita_reader_python__entry_Upoints["module entry_points"]
-  crate__ikarita_reader_python__look["module look"]:::this
-  crate__ikarita_reader_python__pages["module pages"]
-  crate__ikarita_reader_python__parse["module parse"]
-  crate__ikarita_reader_python__resolve["module resolve"]
-  crate__ikarita_reader_python__routes["module routes"]
-  crate__ikarita_reader_python__run["module run"]
-  crate__ikarita_reader_python__tools["module tools"]
-  crate__ikarita_reader_python__commands -.-> crate__ikarita_reader_python__look
-  crate__ikarita_reader_python__entry_Upoints -.-> crate__ikarita_reader_python__look
-  crate__ikarita_reader_python__look -.-> crate__ikarita_model
-  crate__ikarita_reader_python__look -.-> crate__ikarita_reader_python__apps
-  crate__ikarita_reader_python__look -.-> crate__ikarita_reader_python__parse
-  crate__ikarita_reader_python__look -.-> crate__ikarita_reader_python__resolve
-  crate__ikarita_reader_python__look -.-> crate__ikarita_reader_python__run
-  crate__ikarita_reader_python__pages -.-> crate__ikarita_reader_python__look
-  crate__ikarita_reader_python__routes -.-> crate__ikarita_reader_python__look
-  crate__ikarita_reader_python__tools -.-> crate__ikarita_reader_python__look
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

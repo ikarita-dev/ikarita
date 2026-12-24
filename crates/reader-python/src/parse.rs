@@ -11,6 +11,7 @@ mod doc;
 mod env;
 mod errors;
 mod expr;
+mod jobs;
 mod names;
 mod path;
 mod refs;
@@ -28,6 +29,7 @@ pub(crate) use doc::{Doc, docstring};
 pub(crate) use env::EnvRead;
 pub(crate) use errors::has_error;
 pub(crate) use expr::{Call, Expr, HOLE};
+pub(crate) use jobs::{Planned, Timer};
 pub(crate) use path::FilePath;
 pub(crate) use refs::{RefKind, StringRef};
 pub(crate) use settings::Setting;
@@ -127,6 +129,8 @@ pub(crate) struct PyFile {
     pub dynamic: Option<u32>,
     /// What it says about routes, commands, tools and templates (32f).
     pub web: Web,
+    /// The schedules that it declares (32g).
+    pub jobs: Vec<Planned>,
     pub partial: bool,
     /// True when the file has more references than `REFERENCES`.
     pub over: bool,

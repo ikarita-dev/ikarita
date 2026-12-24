@@ -33,11 +33,11 @@ Indirect: 2 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita-reader-python::apps`](apps.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-python/src/apps.rs:5`](../../../../crates/reader-python/src/apps.rs#L5)
-- [module `ikarita-reader-python::facts`](facts.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/facts.rs:8`](../../../../crates/reader-python/src/facts.rs#L8)
+- [module `ikarita-reader-python::facts`](facts.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/facts.rs:9`](../../../../crates/reader-python/src/facts.rs#L9)
 - [module `ikarita-reader-python::parts`](parts.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parts.rs:10`](../../../../crates/reader-python/src/parts.rs#L10)
 - [module `ikarita-reader-python::run`](run.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/run.rs:6`](../../../../crates/reader-python/src/run.rs#L6)
 
-Indirect: 13 more parts, through the parts above.
+Indirect: 14 more parts, through the parts above.
 
 ## Neighbours
 

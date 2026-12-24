@@ -1,0 +1,475 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 820,
+      "height": 628,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 492,
+        "heightNow": 492
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 221.6,
+        "height": 28,
+        "text": "python-apscheduler · 5 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-apscheduler",
+          "x": 327.8,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        }
+      ],
+      "contains": "M410 64C410 95 154.8 95 154.8 126L154.8 142L154.8 148",
+      "boxes": [
+        {
+          "part": "apscheduler-job:evening-water",
+          "band": "job",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "apscheduler-job:look_at_the_tank",
+          "band": "job",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "apscheduler-job:morning-water",
+          "band": "job",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "apscheduler-job:switch_on",
+          "band": "job",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 308,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "apscheduler-job:evening-water",
+          "to": "python-app:.",
+          "removed": false,
+          "path": "M172 298C172 321 291 321 291 344L291 456C291 475.5 351.9 475.5 351.9 495",
+          "arrow": {
+            "x": 351.9,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "apscheduler-job:look_at_the_tank",
+          "to": "python-app:.",
+          "removed": false,
+          "path": "M410 298C410 321 291 321 291 344L291 456C291 475.5 390.6 475.5 390.6 495",
+          "arrow": {
+            "x": 390.6,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "apscheduler-job:morning-water",
+          "to": "python-app:.",
+          "removed": false,
+          "path": "M648 298C648 321 529 321 529 344L529 456C529 475.5 468.1 475.5 468.1 495",
+          "arrow": {
+            "x": 468.1,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "apscheduler-job:switch_on",
+          "to": "python-app:.",
+          "removed": false,
+          "path": "M410 448C410 471.5 429.4 471.5 429.4 495",
+          "arrow": {
+            "x": 429.4,
+            "y": 502,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-app:.",
+      "width": 1000,
+      "height": 586,
+      "rowCount": 5,
+      "frame": {
+        "x": 325.7,
+        "y": 242,
+        "width": 348.4,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 339.7,
+        "y": 256,
+        "width": 214.4,
+        "height": 28,
+        "text": "Python program . · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-apscheduler",
+          "x": 364.7,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "python-app:.",
+          "text": ".",
+          "x": 563.1,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M599.1 64C599.1 87 527.2 87 527.2 110L527.2 180C527.2 207 446.9 207 446.9 234L446.9 250L446.9 256",
+      "boxes": [
+        {
+          "part": "apscheduler-job:evening-water",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 30,
+          "y": 118,
+          "width": 211.4,
+          "height": 54
+        },
+        {
+          "part": "apscheduler-job:look_at_the_tank",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 275.4,
+          "y": 118,
+          "width": 234.8,
+          "height": 54
+        },
+        {
+          "part": "apscheduler-job:morning-water",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 544.2,
+          "y": 118,
+          "width": 211.4,
+          "height": 54
+        },
+        {
+          "part": "apscheduler-job:switch_on",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 789.6,
+          "y": 118,
+          "width": 180.2,
+          "height": 54
+        },
+        {
+          "part": "python-file:clock.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 397.9,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-folder:garden",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 397.9,
+          "y": 460,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "apscheduler-job:evening-water",
+          "to": "python-folder:garden",
+          "removed": false,
+          "path": "M135.7 172C135.7 203 569.5 203 569.5 234L569.5 250L569.5 248L569.5 292C569.5 297 370.9 297 370.9 302L370.9 414C370.9 433.5 441.8 433.5 441.8 453",
+          "arrow": {
+            "x": 441.8,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "apscheduler-job:look_at_the_tank",
+          "to": "python-file:clock.py",
+          "removed": false,
+          "path": "M392.8 172C392.8 203 572.7 203 572.7 234L572.7 250L572.7 248L572.7 292C572.7 297.5 499.9 297.5 499.9 303",
+          "arrow": {
+            "x": 499.9,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "apscheduler-job:morning-water",
+          "to": "python-folder:garden",
+          "removed": false,
+          "path": "M649.9 172C649.9 203 598.9 203 598.9 234L598.9 250L598.9 248L598.9 292C598.9 297 618.9 297 618.9 302L618.9 414C618.9 433.5 519.3 433.5 519.3 453",
+          "arrow": {
+            "x": 519.3,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "apscheduler-job:switch_on",
+          "to": "python-folder:garden",
+          "removed": false,
+          "path": "M879.7 172C879.7 203 651.1 203 651.1 234L651.1 250L651.1 248L651.1 292C651.1 297 634.4 297 634.4 302L634.4 414C634.4 433.5 558 433.5 558 453",
+          "arrow": {
+            "x": 558,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:clock.py",
+          "to": "python-folder:garden",
+          "removed": false,
+          "path": "M499.9 406C499.9 429.5 480.5 429.5 480.5 453",
+          "arrow": {
+            "x": 480.5,
+            "y": 460,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-folder:garden",
+      "width": 731,
+      "height": 544,
+      "rowCount": 5,
+      "frame": {
+        "x": 104.5,
+        "y": 350,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 118.5,
+        "y": 364,
+        "width": 192.8,
+        "height": 28,
+        "text": "folder garden · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-apscheduler",
+          "x": 168.9,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "python-app:.",
+          "text": ".",
+          "x": 367.3,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:garden",
+          "text": "garden",
+          "x": 473.3,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M517.7 64C517.7 87 472.6 87 472.6 110L472.6 180C472.6 199 262.3 199 262.3 218L262.3 288C262.3 315 214.9 315 214.9 342L214.9 358L214.9 364",
+      "boxes": [
+        {
+          "part": "apscheduler-job:switch_on",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 30,
+          "y": 118,
+          "width": 180.2,
+          "height": 54
+        },
+        {
+          "part": "apscheduler-job:evening-water",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 244.2,
+          "y": 118,
+          "width": 211.4,
+          "height": 54
+        },
+        {
+          "part": "apscheduler-job:morning-water",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 489.6,
+          "y": 118,
+          "width": 211.4,
+          "height": 54
+        },
+        {
+          "part": "python-file:clock.py",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 279.3,
+          "y": 226,
+          "width": 172.4,
+          "height": 54
+        },
+        {
+          "part": "python-file:garden/light.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 144.5,
+          "y": 418,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:garden/water.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 382.5,
+          "y": 418,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "apscheduler-job:evening-water",
+          "to": "python-file:garden/water.py",
+          "removed": false,
+          "path": "M349.9 172C349.9 195 468.7 195 468.7 218L468.7 288C468.7 315 462.6 315 462.6 342L462.6 358L462.6 356L462.6 400C462.6 405.5 484.5 405.5 484.5 411",
+          "arrow": {
+            "x": 484.5,
+            "y": 418,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "apscheduler-job:morning-water",
+          "to": "python-file:garden/water.py",
+          "removed": false,
+          "path": "M595.3 172C595.3 195 558.8 195 558.8 218L558.8 288C558.8 315 502.5 315 502.5 342L502.5 358L502.5 356L502.5 400C502.5 405.5 536.2 405.5 536.2 411",
+          "arrow": {
+            "x": 536.2,
+            "y": 418,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "apscheduler-job:switch_on",
+          "to": "python-file:garden/light.py",
+          "removed": false,
+          "path": "M120.1 172C120.1 195 161.7 195 161.7 218L161.7 288C161.7 315 326.7 315 326.7 342L326.7 358L326.7 356L326.7 400C326.7 405.5 207.7 405.5 207.7 411",
+          "arrow": {
+            "x": 207.7,
+            "y": 418,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:clock.py",
+          "to": "python-file:garden/light.py",
+          "removed": false,
+          "path": "M332.7 280C332.7 311 329.9 311 329.9 342L329.9 358L329.9 356L329.9 400C329.9 405.5 285.3 405.5 285.3 411",
+          "arrow": {
+            "x": 285.3,
+            "y": 418,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:clock.py",
+          "to": "python-file:garden/water.py",
+          "removed": false,
+          "path": "M398.3 280C398.3 311 450 311 450 342L450 358L450 356L450 400C450 405.5 432.8 405.5 432.8 411",
+          "arrow": {
+            "x": 432.8,
+            "y": 418,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

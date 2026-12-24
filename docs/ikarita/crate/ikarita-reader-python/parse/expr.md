@@ -29,6 +29,7 @@ None.
 ## Used by
 
 - [module `ikarita-reader-python::parse::classes`](classes.md) · approximate · `use` line · [`crates/reader-python/src/parse/classes.rs:7`](../../../../../crates/reader-python/src/parse/classes.rs#L7)
+- [module `ikarita-reader-python::parse::jobs`](jobs.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/jobs.rs:4`](../../../../../crates/reader-python/src/parse/jobs.rs#L4)
 - [module `ikarita-reader-python::parse::sets`](sets.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/sets.rs:3`](../../../../../crates/reader-python/src/parse/sets.rs#L3)
 - [module `ikarita-reader-python::parse::top`](top.md) · approximate · `use` line · [`crates/reader-python/src/parse/top.rs:5`](../../../../../crates/reader-python/src/parse/top.rs#L5)
 - [module `ikarita-reader-python::parse::web`](web.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/web.rs:4`](../../../../../crates/reader-python/src/parse/web.rs#L4)
@@ -41,12 +42,14 @@ Indirect: 2 more parts, through the parts above.
 flowchart TB
   crate__ikarita_reader_python__parse__classes["module classes"]
   crate__ikarita_reader_python__parse__expr["module expr"]:::this
+  crate__ikarita_reader_python__parse__jobs["module jobs"]
   crate__ikarita_reader_python__parse__names["module names"]
   crate__ikarita_reader_python__parse__sets["module sets"]
   crate__ikarita_reader_python__parse__top["module top"]
   crate__ikarita_reader_python__parse__web["module web"]
   crate__ikarita_reader_python__parse__classes -.-> crate__ikarita_reader_python__parse__expr
   crate__ikarita_reader_python__parse__expr -.-> crate__ikarita_reader_python__parse__names
+  crate__ikarita_reader_python__parse__jobs -.-> crate__ikarita_reader_python__parse__expr
   crate__ikarita_reader_python__parse__sets -.-> crate__ikarita_reader_python__parse__expr
   crate__ikarita_reader_python__parse__top -.-> crate__ikarita_reader_python__parse__expr
   crate__ikarita_reader_python__parse__web -.-> crate__ikarita_reader_python__parse__expr

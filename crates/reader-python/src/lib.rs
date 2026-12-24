@@ -8,6 +8,7 @@ mod describe;
 mod entries;
 mod entry_points;
 mod facts;
+mod jobs;
 mod keep;
 mod kinds;
 mod lines;
@@ -29,7 +30,9 @@ mod tools;
 mod words;
 
 pub use entries::not_looked_for_texts;
-pub use kinds::{PYTHON_APP, PYTHON_FILE, PYTHON_FOLDER};
+pub use kinds::{
+    AIRFLOW_DAG, APSCHEDULER_JOB, CELERY_BEAT, PYTHON_APP, PYTHON_FILE, PYTHON_FOLDER,
+};
 
 use ikarita_model::{
     CodeServer, CommandRunner, Facts, PARSE_STACK, ParseServer, PartKind, Reader, ReaderError,

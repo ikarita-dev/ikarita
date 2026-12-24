@@ -188,6 +188,10 @@
   "relations": [],
   "notLookedFor": [
     {
+      "text": "Python addresses, content folders and notebooks",
+      "place": null
+    },
+    {
       "text": "Python files outside a Python project",
       "place": {
         "path": "crates/quick/cases/one/main.py",
@@ -200,10 +204,6 @@
         "path": "generate/tables.py",
         "line": null
       }
-    },
-    {
-      "text": "Python schedules, addresses, content folders and notebooks",
-      "place": null
     },
     {
       "text": "Rust code inside macro calls",
@@ -231,6 +231,10 @@
     },
     {
       "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "cron jobs of the server: no file of the repository declares them",
       "place": null
     },
     {

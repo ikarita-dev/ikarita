@@ -25,7 +25,11 @@ pub(crate) const COMMAND_NOT_FIXED: &str = "commands with a name that is not a f
 pub(crate) const ARGPARSE: &str = "commands of argparse";
 pub(crate) const TOOL_NOT_FIXED: &str = "tools with a name that is not a fixed text";
 pub(crate) const MCP_OTHER: &str = "resources and prompts of an MCP server";
-pub(crate) const LATER: [&str; 1] = ["Python schedules, addresses, content folders and notebooks"];
+pub(crate) const NO_CODE: &str = "jobs whose code is not on the map";
+pub(crate) const IN_CODE_JOBS: &str = "job schedules in code";
+pub(crate) const SERVER_CRON: &str =
+    "cron jobs of the server: no file of the repository declares them";
+pub(crate) const LATER: [&str; 1] = ["Python addresses, content folders and notebooks"];
 
 /// Each fixed text of `notLookedFor` that the reader gives (09c): a test
 /// checks that each one is safe as markdown.
@@ -52,6 +56,9 @@ pub fn not_looked_for_texts() -> Vec<String> {
         ARGPARSE,
         TOOL_NOT_FIXED,
         MCP_OTHER,
+        NO_CODE,
+        IN_CODE_JOBS,
+        SERVER_CRON,
     ]
     .into_iter()
     .chain(LATER)

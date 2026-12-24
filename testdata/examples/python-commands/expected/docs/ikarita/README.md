@@ -12,7 +12,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## What the map did not look for
 
-- Python schedules, addresses, content folders and notebooks
+- Python addresses, content folders and notebooks
 - SQL tables
 - UTCP entry points
 - a static folder that a configuration of the framework moves
@@ -22,6 +22,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`parcel/report/__main__.py:7`](../../parcel/report/__main__.py#L7)
 - commands with a name that is not a fixed text
   - [`parcel/labels.py:18`](../../parcel/labels.py#L18)
+- cron jobs of the server: no file of the repository declares them
 - entry points of frameworks with no pattern
 - functions and classes that a signal, a plugin or a name in a string gives
 - outside services and databases that no package of the catalog names

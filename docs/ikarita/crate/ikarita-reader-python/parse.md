@@ -34,6 +34,7 @@ None.
 - [module `ikarita-reader-python::databases`](databases.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/databases.rs:7`](../../../../crates/reader-python/src/databases.rs#L7)
 - [module `ikarita-reader-python::describe`](describe.md) · approximate · `use` line · [`crates/reader-python/src/describe.rs:4`](../../../../crates/reader-python/src/describe.rs#L4)
 - [module `ikarita-reader-python::entries`](entries.md) · approximate · `use` line · [`crates/reader-python/src/entries.rs:5`](../../../../crates/reader-python/src/entries.rs#L5)
+- [module `ikarita-reader-python::jobs`](jobs.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/jobs.rs:11`](../../../../crates/reader-python/src/jobs.rs#L11)
 - [module `ikarita-reader-python::look`](look.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/look.rs:4`](../../../../crates/reader-python/src/look.rs#L4)
 - [module `ikarita-reader-python::manifest`](manifest.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-python/src/manifest.rs:1`](../../../../crates/reader-python/src/manifest.rs#L1)
 - [module `ikarita-reader-python::pages`](pages.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-python/src/pages.rs:7`](../../../../crates/reader-python/src/pages.rs#L7)
@@ -53,7 +54,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 17 parts inside, 1 related part outside and 42 relations.
+This part has 18 parts inside, 1 related part outside and 44 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -62,12 +63,13 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-reader-python::parse::calls`](parse/calls.md) · Takes from each call what it makes or names: a web app, a served folder, a dynamic import, a service of AWS, a model of Hugging Face. · uses 5, used by 0
+- [module `ikarita-reader-python::parse::jobs`](parse/jobs.md) · Finds the schedules in the code of a file, with the time as the code writes it. · uses 2, used by 0
 - [module `ikarita-reader-python::parse::sets`](parse/sets.md) · Takes the values that a route, a command or a tool can need: an app, a router, a prefix, a list of routes. · uses 3, used by 0
 
 ### Row 2
 
 - [module `ikarita-reader-python::parse::top`](parse/top.md) · Finds the names that a file gives at its top level, and says if an __init__.py only repeats names of other files. · uses 6, used by 1
-- [module `ikarita-reader-python::parse::walk`](parse/walk.md) · Visits each node of a parsed file one time and collects its facts. · uses 12, used by 3
+- [module `ikarita-reader-python::parse::walk`](parse/walk.md) · Visits each node of a parsed file one time and collects its facts. · uses 12, used by 4
 
 ### Row 3
 
@@ -79,7 +81,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita-reader-python::parse::databases`](parse/databases.md) · Finds the word for a database engine in the settings of Django, in an address and in a type. · uses 1, used by 3
 - [module `ikarita-reader-python::parse::env`](parse/env.md) · Finds the environment variables that a file reads, by name. · uses 1, used by 2
-- [module `ikarita-reader-python::parse::expr`](parse/expr.md) · Reads an expression of the code as a small tree: a text, a name, a join, a list or a call. · uses 1, used by 4
+- [module `ikarita-reader-python::parse::expr`](parse/expr.md) · Reads an expression of the code as a small tree: a text, a name, a join, a list or a call. · uses 1, used by 5
 - [module `ikarita-reader-python::parse::path`](parse/path.md) · Reads a path that the code builds from fixed texts, for example BASE_DIR / "static". · uses 1, used by 3
 - [module `ikarita-reader-python::parse::refs`](parse/refs.md) · Finds the names of models, modules and classes that Django, SQLAlchemy and Celery take as strings. · uses 1, used by 2
 

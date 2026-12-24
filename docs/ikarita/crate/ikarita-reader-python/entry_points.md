@@ -25,18 +25,15 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/entry_points.rs:3`](../../../../crates/reader-python/src/entry_points.rs#L3)
-- [module `ikarita-reader-python::apps`](apps.md) · approximate · `use` line · [`crates/reader-python/src/entry_points.rs:5`](../../../../crates/reader-python/src/entry_points.rs#L5)
-- [module `ikarita-reader-python::commands`](commands.md) · approximate · `use` line · [`crates/reader-python/src/entry_points.rs:6`](../../../../crates/reader-python/src/entry_points.rs#L6)
-- [module `ikarita-reader-python::look`](look.md) · approximate · `use` line · [`crates/reader-python/src/entry_points.rs:7`](../../../../crates/reader-python/src/entry_points.rs#L7)
-- [module `ikarita-reader-python::pages`](pages.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/entry_points.rs:8`](../../../../crates/reader-python/src/entry_points.rs#L8)
-- [module `ikarita-reader-python::parts`](parts.md) · approximate · `use` line · [`crates/reader-python/src/entry_points.rs:9`](../../../../crates/reader-python/src/entry_points.rs#L9)
-- [module `ikarita-reader-python::paths`](paths.md) · approximate · `use` line · [`crates/reader-python/src/entry_points.rs:10`](../../../../crates/reader-python/src/entry_points.rs#L10)
-- [module `ikarita-reader-python::resolve`](resolve.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/entry_points.rs:11`](../../../../crates/reader-python/src/entry_points.rs#L11)
-- [module `ikarita-reader-python::routes`](routes.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/reader-python/src/entry_points.rs:13`](../../../../crates/reader-python/src/entry_points.rs#L13)
-- [module `ikarita-reader-python::run`](run.md) · approximate · `use` line · [`crates/reader-python/src/entry_points.rs:14`](../../../../crates/reader-python/src/entry_points.rs#L14)
-- [module `ikarita-reader-python::tools`](tools.md) · approximate · `use` line · [`crates/reader-python/src/entry_points.rs:15`](../../../../crates/reader-python/src/entry_points.rs#L15)
+- [module `ikarita-reader-python::commands`](commands.md) · approximate · `use` line · [`crates/reader-python/src/entry_points.rs:5`](../../../../crates/reader-python/src/entry_points.rs#L5)
+- [module `ikarita-reader-python::look`](look.md) · approximate · `use` line · [`crates/reader-python/src/entry_points.rs:6`](../../../../crates/reader-python/src/entry_points.rs#L6)
+- [module `ikarita-reader-python::pages`](pages.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/entry_points.rs:7`](../../../../crates/reader-python/src/entry_points.rs#L7)
+- [module `ikarita-reader-python::parts`](parts.md) · approximate · `use` line · [`crates/reader-python/src/entry_points.rs:8`](../../../../crates/reader-python/src/entry_points.rs#L8)
+- [module `ikarita-reader-python::paths`](paths.md) · approximate · `use` line · [`crates/reader-python/src/entry_points.rs:9`](../../../../crates/reader-python/src/entry_points.rs#L9)
+- [module `ikarita-reader-python::routes`](routes.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/reader-python/src/entry_points.rs:11`](../../../../crates/reader-python/src/entry_points.rs#L11)
+- [module `ikarita-reader-python::tools`](tools.md) · approximate · `use` line · [`crates/reader-python/src/entry_points.rs:12`](../../../../crates/reader-python/src/entry_points.rs#L12)
 
-Indirect: 8 more parts, through the parts above.
+Indirect: 11 more parts, through the parts above.
 
 ## Used by
 

@@ -12,10 +12,10 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## What the map did not look for
 
+- Python addresses, content folders and notebooks
 - Python files outside a Python project
   - [`crates/quick/cases/one/main.py`](../../crates/quick/cases/one/main.py)
   - [`generate/tables.py`](../../generate/tables.py)
-- Python schedules, addresses, content folders and notebooks
 - Rust code inside macro calls
 - Rust relations through a re-export, a glob import or a method call
 - SQL tables
@@ -23,6 +23,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - a static folder that a configuration of the framework moves
 - calls over the network with no fixed address or path in the code
 - calls through a trait
+- cron jobs of the server: no file of the repository declares them
 - entry points of frameworks with no pattern
 - functions and classes that a signal, a plugin or a name in a string gives
 - outside services and databases that no package of the catalog names

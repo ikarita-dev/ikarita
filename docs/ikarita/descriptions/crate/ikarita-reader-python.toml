@@ -84,6 +84,13 @@ at = 2026-12-24T07:57:28+09:00
 commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
 code = "sha256:768837f1f6045d0b"
 
+["module:ikarita-reader-python::jobs"]
+text = "Makes one job for each schedule that Celery, APScheduler or Airflow declares, with the line to its code."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T10:22:41+09:00
+commit = "6437d7aee1b47c35fac9d9dd814a8c57a28d0317"
+code = "sha256:030073f2cc099ce8"
+
 ["module:ikarita-reader-python::keep"]
 text = "Decides which Python files are on the map, and why each other one is left out: tests, migrations, virtual environments, scripts, generated code."
 by = "claude-code/claude-opus-5-6"
@@ -202,6 +209,13 @@ by = "claude-code/claude-opus-5-6"
 at = 2026-12-24T09:03:32+09:00
 commit = "745d8265285787f8d5e9a00c9cb12520a9b1f272"
 code = "sha256:c04a93d9ac4f7ce9"
+
+["module:ikarita-reader-python::parse::jobs"]
+text = "Finds the schedules in the code of a file, with the time as the code writes it."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T10:22:44+09:00
+commit = "6437d7aee1b47c35fac9d9dd814a8c57a28d0317"
+code = "sha256:952c4db9cfda9f53"
 
 ["module:ikarita-reader-python::parse::names"]
 text = "Reads the imports of a file and says what each local name stands for."

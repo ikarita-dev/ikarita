@@ -1,0 +1,435 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 582,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 192.8,
+        "height": 28,
+        "text": "python-airflow · 3 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-airflow",
+          "x": 224.4,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        }
+      ],
+      "contains": "M291 64C291 95 140.4 95 140.4 126L140.4 142L140.4 148",
+      "boxes": [
+        {
+          "part": "airflow-dag:daily_sales",
+          "band": "job",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "airflow-dag:weekly_report",
+          "band": "job",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 189,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "airflow-dag:daily_sales",
+          "to": "python-app:.",
+          "removed": false,
+          "path": "M172 298C172 321.5 252.2 321.5 252.2 345",
+          "arrow": {
+            "x": 252.2,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "airflow-dag:weekly_report",
+          "to": "python-app:.",
+          "removed": false,
+          "path": "M410 298C410 321.5 329.8 321.5 329.8 345",
+          "arrow": {
+            "x": 329.8,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-app:.",
+      "width": 502,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 72.8,
+        "y": 242,
+        "width": 355.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 86.8,
+        "y": 256,
+        "width": 221.6,
+        "height": 28,
+        "text": "Airflow project . · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-airflow",
+          "x": 131,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "python-app:.",
+          "text": ".",
+          "x": 298.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M334.2 64C334.2 87 242.8 87 242.8 110L242.8 180C242.8 207 197.6 207 197.6 234L197.6 250L197.6 256",
+      "boxes": [
+        {
+          "part": "airflow-dag:daily_sales",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 30,
+          "y": 118,
+          "width": 195.8,
+          "height": 54
+        },
+        {
+          "part": "airflow-dag:weekly_report",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 259.8,
+          "y": 118,
+          "width": 211.4,
+          "height": 54
+        },
+        {
+          "part": "python-folder:dags",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 148.6,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "airflow-dag:daily_sales",
+          "to": "python-folder:dags",
+          "removed": false,
+          "path": "M127.9 172C127.9 203 323.8 203 323.8 234L323.8 250L323.8 248L323.8 292C323.8 297.5 211.8 297.5 211.8 303",
+          "arrow": {
+            "x": 211.8,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "airflow-dag:weekly_report",
+          "to": "python-folder:dags",
+          "removed": false,
+          "path": "M365.5 172C365.5 203 327 203 327 234L327 250L327 248L327 292C327 297.5 289.4 297.5 289.4 303",
+          "arrow": {
+            "x": 289.4,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-folder:dags",
+      "width": 820,
+      "height": 586,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 242,
+        "width": 760,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 256,
+        "width": 178.4,
+        "height": 28,
+        "text": "folder dags · 4 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-airflow",
+          "x": 236.8,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "python-app:.",
+          "text": ".",
+          "x": 404,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:dags",
+          "text": "dags",
+          "x": 510,
+          "y": 30,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M546.6 64C546.6 87 402.2 87 402.2 110L402.2 180C402.2 207 133.2 207 133.2 234L133.2 250L133.2 256",
+      "boxes": [
+        {
+          "part": "airflow-dag:daily_sales",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 189.4,
+          "y": 118,
+          "width": 195.8,
+          "height": 54
+        },
+        {
+          "part": "airflow-dag:weekly_report",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 419.2,
+          "y": 118,
+          "width": 211.4,
+          "height": 54
+        },
+        {
+          "part": "python-file:dags/by_hand.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:dags/daily_sales.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:dags/weekly_report.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 546,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-folder:dags/sales",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 308,
+          "y": 460,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "airflow-dag:daily_sales",
+          "to": "python-file:dags/daily_sales.py",
+          "removed": false,
+          "path": "M287.3 172C287.3 203 374.4 203 374.4 234L374.4 250L374.4 248L374.4 292C374.4 297.5 410 297.5 410 303",
+          "arrow": {
+            "x": 410,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "airflow-dag:weekly_report",
+          "to": "python-file:dags/weekly_report.py",
+          "removed": false,
+          "path": "M524.9 172C524.9 203 612.3 203 612.3 234L612.3 250L612.3 248L612.3 292C612.3 297.5 648 297.5 648 303",
+          "arrow": {
+            "x": 648,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:dags/daily_sales.py",
+          "to": "python-folder:dags/sales",
+          "removed": false,
+          "path": "M410 406L410 453",
+          "arrow": {
+            "x": 410,
+            "y": 460,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-folder:dags/sales",
+      "width": 521,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 100.3,
+        "y": 242,
+        "width": 319.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 114.3,
+        "y": 256,
+        "width": 185.6,
+        "height": 28,
+        "text": "folder sales · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-airflow",
+          "x": 30,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "python-app:.",
+          "text": ".",
+          "x": 197.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:dags",
+          "text": "dags",
+          "x": 303.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:dags/sales",
+          "text": "sales",
+          "x": 409.2,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M449.7 64C449.7 87 386.7 87 386.7 110L386.7 180C386.7 207 207.1 207 207.1 234L207.1 250L207.1 256",
+      "boxes": [
+        {
+          "part": "python-file:dags/daily_sales.py",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 150.5,
+          "y": 118,
+          "width": 219.2,
+          "height": 54
+        },
+        {
+          "part": "python-file:dags/sales/add_up.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 158.1,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-file:dags/daily_sales.py",
+          "to": "python-file:dags/sales/add_up.py",
+          "removed": false,
+          "path": "M260.1 172C260.1 203 316.9 203 316.9 234L316.9 250L316.9 248L316.9 292C316.9 297.5 260.1 297.5 260.1 303",
+          "arrow": {
+            "x": 260.1,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

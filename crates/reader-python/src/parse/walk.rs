@@ -131,7 +131,10 @@ impl Walk<'_> {
         match node.kind() {
             "import_statement" | "import_from_statement" | "comment" => return false,
             "call" => self.call(node, above),
-            "decorated_definition" => self.decorated(node),
+            "decorated_definition" => {
+                self.decorated(node);
+                self.timed(node);
+            }
             "for_statement" => self.each_of(node),
             "if_statement" if above.is_empty() || above == ["module"] => {
                 let test = node.child_by_field_name("condition");
@@ -174,6 +177,7 @@ impl Walk<'_> {
             )
         });
         self.set(node, choice, above);
+        self.beat(left, right);
         // `app.config["SQLALCHEMY_DATABASE_URI"]`, `DATABASES["default"]`
         let name = match left.kind() {
             "identifier" => text(left, self.source).to_owned(),

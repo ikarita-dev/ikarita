@@ -469,15 +469,15 @@
   ],
   "notLookedFor": [
     {
+      "text": "Python addresses, content folders and notebooks",
+      "place": null
+    },
+    {
       "text": "Python manifests that cannot be read",
       "place": {
         "path": "broken/pyproject.toml",
         "line": null
       }
-    },
-    {
-      "text": "Python schedules, addresses, content folders and notebooks",
-      "place": null
     },
     {
       "text": "SQL tables",
@@ -497,6 +497,10 @@
     },
     {
       "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "cron jobs of the server: no file of the repository declares them",
       "place": null
     },
     {

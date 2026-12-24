@@ -70,6 +70,11 @@ impl Walk<'_> {
             self.of_app(node, made);
         }
         self.act(node, &last, above);
+        if above.last() != Some(&"decorator") {
+            let in_loop = above.contains(&"for_statement");
+            let name = if full.is_empty() { &last } else { &full };
+            self.job(node, name, None, in_loop);
+        }
         self.gradio |= GRADIO.contains(&full.as_str());
         self.launch |= last == "launch";
         match last.as_str() {

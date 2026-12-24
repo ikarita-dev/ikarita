@@ -1,0 +1,4 @@
+[project]
+name = "bakery"
+description = "Takes the orders of a bakery."
+dependencies = ["celery[redis]>=5.7"]

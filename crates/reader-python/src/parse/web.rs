@@ -75,7 +75,9 @@ const METHODS: [&str; 7] = [
 ];
 
 /// The decorators that add something.
-const DECORATORS: [&str; 18] = [
+const DECORATORS: [&str; 20] = [
+    "task",
+    "shared_task",
     "get",
     "post",
     "put",
