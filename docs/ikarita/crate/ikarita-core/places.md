@@ -65,7 +65,7 @@ flowchart TB
 
 ## Inside
 
-This part has 15 parts inside, 4 related parts outside and 49 relations.
+This part has 15 parts inside, 4 related parts outside and 50 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -86,13 +86,13 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 3
 
 - [module `ikarita-core::places::path`](places/path.md) · The ports of the lines on the boxes and the path of each line (08b, "The ports", "The path", "To the next box", "To a further box"). · uses 4, used by 1
-- [module `ikarita-core::places::routes`](places/routes.md) · The parts of the route of each line (08b): a line in one row, and for a line between rows its passes, its gates and the spread of the lines side by side in one space. · uses 4, used by 3
+- [module `ikarita-core::places::routes`](places/routes.md) · The parts of the route of each line (08b): a line in one row, and for a line between rows its passes, its gates and the spread of the lines side by side in one space. · uses 5, used by 3
 
 ### Row 4
 
 - [module `ikarita-core::places::aspect`](places/aspect.md) · The width of the rows of a picture of the page (20b, "The fit in the window"; D265). · uses 3, used by 1
 - [module `ikarita-core::places::frame`](places/frame.md) · The frame and the box of the open part (08a, "The frame and the box of the open part"). · uses 3, used by 3
-- [module `ikarita-core::places::holder`](places/holder.md) · The open folder at the top of a picture (33c, D839): `src/` of a crate is there one time, as a frame around its parts. · uses 5, used by 1
+- [module `ikarita-core::places::holder`](places/holder.md) · The open folder at the top of a picture (33c, D839): `src/` of a crate is there one time, as a frame around its parts. · uses 5, used by 2
 - [module `ikarita-core::places::layout`](places/layout.md) · Placing the rows (08a, "Placing the rows", "The extra space next to the frame") and the order in a row (08a, "The order in a row"). · uses 3, used by 7
 
 ### Row 5

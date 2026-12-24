@@ -6,8 +6,9 @@ use std::collections::BTreeMap;
 
 use super::GAP_X;
 use super::frame::Frame;
+use super::holder::{around, holder};
 use super::items::Level;
-use super::layout::{Placement, row_height};
+use super::layout::{Placement, held_rows, row_height};
 use super::rows::{Row, RowKind};
 
 /// A pass is free when its ideal x is more than this outside the boxes of
@@ -138,12 +139,34 @@ fn steps(
         placement.row_of[upper].unwrap_or(0),
         placement.row_of[lower].unwrap_or(0),
     );
+    // The frame of an open folder that the line crosses with no end in it.
+    let held = held_rows(level, rows);
+    let ends_in_folder = held.contains(&row_u) || held.contains(&row_l);
+    let folder = holder(level, rows, placement).filter(|_| !ends_in_folder);
     let mut steps = Vec::new();
     for (number, row) in rows.iter().enumerate().take(row_l).skip(row_u + 1) {
         let row_y = placement.row_y[number];
         let height = row_height(level, row);
         let t = (row_y + height / 2.0 - bottom_u) / (y_l - bottom_u);
         let ideal = centre_u + (centre_l - centre_u) * t;
+        if let Some(folder) = folder.as_ref().filter(|_| held.contains(&number)) {
+            // One pass beside the frame for all its rows, from its top to
+            // its bottom: no line goes under the name of the folder.
+            if held.first() == Some(&number) {
+                let (x, space) = around(folder, ideal);
+                steps.push(Step {
+                    y: folder.y.value(),
+                    height: folder.height.value(),
+                    kind: StepKind::Pass {
+                        row: number,
+                        ideal,
+                        space,
+                    },
+                    x,
+                });
+            }
+            continue;
+        }
         let (x, space) = pass(level, row, placement, ideal);
         let x = match (space, frame) {
             (None, Some(frame)) if row.kind.is_inside() => {
