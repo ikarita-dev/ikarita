@@ -1,0 +1,821 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "celery-beat:bake-bread",
+        "boxes": [
+          {
+            "part": "database:redis",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-app:.",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:bake-bread",
+            "to": "python-app:.",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-app:.",
+            "to": "database:redis",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "celery-beat:close-the-day",
+        "boxes": [
+          {
+            "part": "database:redis",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-app:.",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:close-the-day",
+            "to": "python-app:.",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-app:.",
+            "to": "database:redis",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "celery-beat:count_flour",
+        "boxes": [
+          {
+            "part": "database:redis",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-app:.",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:count_flour",
+            "to": "python-app:.",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-app:.",
+            "to": "database:redis",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "celery-beat:look-for-orders",
+        "boxes": [
+          {
+            "part": "database:redis",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-app:.",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:look-for-orders",
+            "to": "python-app:.",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-app:.",
+            "to": "database:redis",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "celery-beat:send-the-report",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "database:redis",
+        "boxes": [
+          {
+            "part": "celery-beat:bake-bread",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:close-the-day",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:count_flour",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:look-for-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:bake-bread",
+            "to": "python-app:.",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:close-the-day",
+            "to": "python-app:.",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:count_flour",
+            "to": "python-app:.",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:look-for-orders",
+            "to": "python-app:.",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-app:.",
+            "to": "database:redis",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:.",
+        "boxes": [
+          {
+            "part": "celery-beat:bake-bread",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:close-the-day",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:count_flour",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:look-for-orders",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "database:redis",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:bake-bread",
+            "to": "python-app:.",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:close-the-day",
+            "to": "python-app:.",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:count_flour",
+            "to": "python-app:.",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:look-for-orders",
+            "to": "python-app:.",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-app:.",
+            "to": "database:redis",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-app:.",
+    "selected": [
+      {
+        "part": "celery-beat:bake-bread",
+        "boxes": [
+          {
+            "part": "database:redis",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:bakery",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:bake-bread",
+            "to": "python-folder:bakery",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:bakery",
+            "to": "database:redis",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "celery-beat:close-the-day",
+        "boxes": [
+          {
+            "part": "database:redis",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:bakery",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:close-the-day",
+            "to": "python-folder:bakery",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:bakery",
+            "to": "database:redis",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "celery-beat:count_flour",
+        "boxes": [
+          {
+            "part": "database:redis",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:bakery",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:count_flour",
+            "to": "python-folder:bakery",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:bakery",
+            "to": "database:redis",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "celery-beat:look-for-orders",
+        "boxes": [
+          {
+            "part": "database:redis",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:bakery",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:look-for-orders",
+            "to": "python-folder:bakery",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:bakery",
+            "to": "database:redis",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "database:redis",
+        "boxes": [
+          {
+            "part": "celery-beat:bake-bread",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:close-the-day",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:count_flour",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:look-for-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:bakery",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:bake-bread",
+            "to": "python-folder:bakery",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:close-the-day",
+            "to": "python-folder:bakery",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:count_flour",
+            "to": "python-folder:bakery",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:look-for-orders",
+            "to": "python-folder:bakery",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:bakery",
+            "to": "database:redis",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:.",
+        "boxes": [
+          {
+            "part": "celery-beat:bake-bread",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:close-the-day",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:count_flour",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:look-for-orders",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "database:redis",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:bake-bread",
+            "to": "python-folder:bakery",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:close-the-day",
+            "to": "python-folder:bakery",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:count_flour",
+            "to": "python-folder:bakery",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:look-for-orders",
+            "to": "python-folder:bakery",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:bakery",
+            "to": "database:redis",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:bakery",
+        "boxes": [
+          {
+            "part": "celery-beat:bake-bread",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:close-the-day",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:count_flour",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:look-for-orders",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "database:redis",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:bake-bread",
+            "to": "python-folder:bakery",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:close-the-day",
+            "to": "python-folder:bakery",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:count_flour",
+            "to": "python-folder:bakery",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:look-for-orders",
+            "to": "python-folder:bakery",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:bakery",
+            "to": "database:redis",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:bakery",
+    "selected": [
+      {
+        "part": "celery-beat:bake-bread",
+        "boxes": [
+          {
+            "part": "database:redis",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:bakery/tasks.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:bake-bread",
+            "to": "python-file:bakery/tasks.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:bakery/tasks.py",
+            "to": "database:redis",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "celery-beat:close-the-day",
+        "boxes": [
+          {
+            "part": "database:redis",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:bakery/tasks.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:close-the-day",
+            "to": "python-file:bakery/tasks.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:bakery/tasks.py",
+            "to": "database:redis",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "celery-beat:count_flour",
+        "boxes": [
+          {
+            "part": "database:redis",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:bakery/tasks.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:count_flour",
+            "to": "python-file:bakery/tasks.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:bakery/tasks.py",
+            "to": "database:redis",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "celery-beat:look-for-orders",
+        "boxes": [
+          {
+            "part": "database:redis",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:bakery/tasks.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:look-for-orders",
+            "to": "python-file:bakery/tasks.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:bakery/tasks.py",
+            "to": "database:redis",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "database:redis",
+        "boxes": [
+          {
+            "part": "celery-beat:bake-bread",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:close-the-day",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:count_flour",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:look-for-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:bakery/celery.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:bakery/tasks.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:bake-bread",
+            "to": "python-file:bakery/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:close-the-day",
+            "to": "python-file:bakery/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:count_flour",
+            "to": "python-file:bakery/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:look-for-orders",
+            "to": "python-file:bakery/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:bakery/celery.py",
+            "to": "database:redis",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:bakery/celery.py",
+            "to": "python-file:bakery/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:bakery/tasks.py",
+            "to": "database:redis",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:bakery/celery.py",
+        "boxes": [
+          {
+            "part": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:bakery/settings.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:bakery/tasks.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:bakery/celery.py",
+            "to": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:bakery/celery.py",
+            "to": "python-file:bakery/settings.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:bakery/celery.py",
+            "to": "python-file:bakery/tasks.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:bakery/tasks.py",
+            "to": "database:redis",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:bakery/settings.py",
+        "boxes": [
+          {
+            "part": "python-file:bakery/celery.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:bakery/celery.py",
+            "to": "python-file:bakery/settings.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:bakery/tasks.py",
+        "boxes": [
+          {
+            "part": "celery-beat:bake-bread",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:close-the-day",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:count_flour",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:look-for-orders",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:bakery/celery.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:bake-bread",
+            "to": "python-file:bakery/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:close-the-day",
+            "to": "python-file:bakery/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:count_flour",
+            "to": "python-file:bakery/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:look-for-orders",
+            "to": "python-file:bakery/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:bakery/celery.py",
+            "to": "python-file:bakery/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:bakery/tasks.py",
+            "to": "database:redis",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:bakery",
+        "boxes": [
+          {
+            "part": "celery-beat:bake-bread",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:close-the-day",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:count_flour",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:look-for-orders",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "database:redis",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:bake-bread",
+            "to": "python-file:bakery/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:close-the-day",
+            "to": "python-file:bakery/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:count_flour",
+            "to": "python-file:bakery/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:look-for-orders",
+            "to": "python-file:bakery/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:bakery/celery.py",
+            "to": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:bakery/tasks.py",
+            "to": "database:redis",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

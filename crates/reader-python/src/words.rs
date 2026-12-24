@@ -5,7 +5,7 @@ use ikarita_model::Output;
 use crate::apps::{PyFiles, Source};
 use crate::manifest::normal;
 use crate::parse::{Class, Made, PyFile};
-use crate::paths::{file_name, folder_of, in_folder};
+use crate::paths::{file_name, folder_of, in_folder, is_notebook};
 use crate::run::Run;
 
 /// The packages whose name is a tag, with the name of their import (32a).
@@ -58,6 +58,7 @@ pub(crate) fn words(run: &Run, at: usize, kept: &[&str], files: &PyFiles) -> Wor
             imports.insert(import.module.split('.').next().unwrap_or_default());
         }
     }
+    let notebooks = kept.iter().filter(|path| is_notebook(path)).count();
     let makes = |one: Made| made.contains(&one);
     // The code of a framework makes its own app in a helper; the package
     // with that name is no app.
@@ -84,6 +85,8 @@ pub(crate) fn words(run: &Run, at: usize, kept: &[&str], files: &PyFiles) -> Wor
         ("command-line program", Output::Binary)
     } else if package {
         ("Python package", Output::Library)
+    } else if notebooks > kept.len() - notebooks {
+        ("Python notebooks", Output::Binary)
     } else if app.source == Source::Scripts {
         ("Python scripts", Output::Binary)
     } else {

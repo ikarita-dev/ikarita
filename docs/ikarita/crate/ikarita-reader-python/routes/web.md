@@ -33,7 +33,7 @@ None.
 ## Used by
 
 - [module `ikarita-reader-python::commands`](../commands.md) · approximate · 1 relation of a part inside · [`crates/reader-python/src/commands/graph.rs:5`](../../../../../crates/reader-python/src/commands/graph.rs#L5)
-- [module `ikarita-reader-python::entry_points`](../entry_points.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/entry_points.rs:13`](../../../../../crates/reader-python/src/entry_points.rs#L13)
+- [module `ikarita-reader-python::entry_points`](../entry_points.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/entry_points.rs:11`](../../../../../crates/reader-python/src/entry_points.rs#L11)
 - [module `ikarita-reader-python::pages`](../pages.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/pages.rs:11`](../../../../../crates/reader-python/src/pages.rs#L11)
 - [module `ikarita-reader-python::routes::answers`](answers.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/routes/answers.rs:3`](../../../../../crates/reader-python/src/routes/answers.rs#L3)
 

@@ -27,6 +27,8 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-python/src/comments.rs:1`](../../../../crates/reader-python/src/comments.rs#L1)
 - [module `ikarita-reader-python::parse`](parse.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/comments.rs:4`](../../../../crates/reader-python/src/comments.rs#L4)
 
+Indirect: 2 more parts, through the parts above.
+
 ## Used by
 
 None.

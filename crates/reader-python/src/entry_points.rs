@@ -2,16 +2,13 @@ use std::collections::{BTreeSet, HashMap};
 
 use ikarita_model::{EntryPoint, Interface, NotLookedFor, Page, PartFact, Place};
 
-use crate::apps::PyFiles;
 use crate::commands::commands;
 use crate::look::Look;
 use crate::pages::Pages;
 use crate::parts::Parts;
 use crate::paths::Repo;
-use crate::resolve::{Modules, Search};
 use crate::routes::drf::Routers;
 use crate::routes::{Drawn, django, web};
-use crate::run::{Run, packages};
 use crate::tools::{TOOL, tools};
 
 /// Adds each item one time to its part.
@@ -46,23 +43,17 @@ impl Items<'_> {
 /// gives the entries.
 pub(crate) fn add(
     repo: &Repo<'_>,
-    run: &Run,
+    look: &Look<'_>,
     kept: &[Vec<&str>],
-    files: &PyFiles,
     parts: &mut Parts,
 ) -> Vec<NotLookedFor> {
-    let modules = Modules::new(repo, &run.apps, packages(&run.apps));
-    let look = Look {
-        search: Search::new(&modules, files),
-        files,
-        run,
-    };
+    let (run, files) = (look.run, look.files);
     let all: Vec<&str> = kept.iter().flatten().copied().collect();
     let mut drawn = Drawn::default();
-    web::draw(&look, &all, &mut drawn);
-    let routers = Routers::new(&look, &all);
+    web::draw(look, &all, &mut drawn);
+    let routers = Routers::new(look, &all);
     for (at, mine) in kept.iter().enumerate() {
-        django::draw(&look, at, mine, &routers, &mut drawn);
+        django::draw(look, at, mine, &routers, &mut drawn);
     }
 
     let mut list: BTreeSet<NotLookedFor> = drawn.entries.into_iter().collect();
@@ -95,7 +86,7 @@ pub(crate) fn add(
             },
         );
     }
-    let found = tools(&look, &all);
+    let found = tools(look, &all);
     list.extend(found.entries);
     for (label, place) in found.list {
         let part = of_file.get(&place.path).map(|name| name.as_str());
@@ -110,7 +101,7 @@ pub(crate) fn add(
         );
     }
     for (at, mine) in kept.iter().enumerate() {
-        let found = commands(&look, at, mine);
+        let found = commands(look, at, mine);
         list.extend(found.entries);
         for command in found.list {
             let part = of_file.get(&command.place.path);
@@ -124,7 +115,7 @@ pub(crate) fn add(
                 },
             );
         }
-        let pages = Pages::new(&look, repo, at, mine);
+        let pages = Pages::new(look, repo, at, mine);
         for path in mine {
             let Some(file) = files.code(path) else {
                 continue;

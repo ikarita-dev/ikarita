@@ -24,24 +24,28 @@ None.
 
 ## Uses
 
-- [module `ikarita-reader-python::parse::classes`](classes.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/walk.rs:11`](../../../../../crates/reader-python/src/parse/walk.rs#L11)
-- [module `ikarita-reader-python::parse::databases`](databases.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/walk.rs:11`](../../../../../crates/reader-python/src/parse/walk.rs#L11)
-- [module `ikarita-reader-python::parse::env`](env.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/walk.rs:11`](../../../../../crates/reader-python/src/parse/walk.rs#L11)
-- [module `ikarita-reader-python::parse::errors`](errors.md) · approximate · `use` line · [`crates/reader-python/src/parse/walk.rs:5`](../../../../../crates/reader-python/src/parse/walk.rs#L5)
-- [module `ikarita-reader-python::parse::names`](names.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/walk.rs:6`](../../../../../crates/reader-python/src/parse/walk.rs#L6)
-- [module `ikarita-reader-python::parse::path`](path.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/walk.rs:7`](../../../../../crates/reader-python/src/parse/walk.rs#L7)
-- [module `ikarita-reader-python::parse::refs`](refs.md) · approximate · `use` line · [`crates/reader-python/src/parse/walk.rs:8`](../../../../../crates/reader-python/src/parse/walk.rs#L8)
-- [module `ikarita-reader-python::parse::script`](script.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/walk.rs:11`](../../../../../crates/reader-python/src/parse/walk.rs#L11)
-- [module `ikarita-reader-python::parse::settings`](settings.md) · approximate · path in the code · [`crates/reader-python/src/parse/walk.rs:211`](../../../../../crates/reader-python/src/parse/walk.rs#L211)
-- [module `ikarita-reader-python::parse::setup`](setup.md) · approximate · `use` line · [`crates/reader-python/src/parse/walk.rs:9`](../../../../../crates/reader-python/src/parse/walk.rs#L9)
-- [module `ikarita-reader-python::parse::top`](top.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/walk.rs:10`](../../../../../crates/reader-python/src/parse/walk.rs#L10)
-- [module `ikarita-reader-python::parse::web`](web.md) · approximate · path in the code · [`crates/reader-python/src/parse/walk.rs:76`](../../../../../crates/reader-python/src/parse/walk.rs#L76)
+- [module `ikarita-reader-python::parse::address`](address.md) · approximate · `use` line · [`crates/reader-python/src/parse/walk.rs:5`](../../../../../crates/reader-python/src/parse/walk.rs#L5)
+- [module `ikarita-reader-python::parse::classes`](classes.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/walk.rs:14`](../../../../../crates/reader-python/src/parse/walk.rs#L14)
+- [module `ikarita-reader-python::parse::collect`](collect.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/walk.rs:6`](../../../../../crates/reader-python/src/parse/walk.rs#L6)
+- [module `ikarita-reader-python::parse::databases`](databases.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/walk.rs:14`](../../../../../crates/reader-python/src/parse/walk.rs#L14)
+- [module `ikarita-reader-python::parse::env`](env.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/walk.rs:14`](../../../../../crates/reader-python/src/parse/walk.rs#L14)
+- [module `ikarita-reader-python::parse::errors`](errors.md) · approximate · `use` line · [`crates/reader-python/src/parse/walk.rs:7`](../../../../../crates/reader-python/src/parse/walk.rs#L7)
+- [module `ikarita-reader-python::parse::names`](names.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/walk.rs:8`](../../../../../crates/reader-python/src/parse/walk.rs#L8)
+- [module `ikarita-reader-python::parse::path`](path.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/walk.rs:9`](../../../../../crates/reader-python/src/parse/walk.rs#L9)
+- [module `ikarita-reader-python::parse::reads`](reads.md) · approximate · `use` line · [`crates/reader-python/src/parse/walk.rs:10`](../../../../../crates/reader-python/src/parse/walk.rs#L10)
+- [module `ikarita-reader-python::parse::refs`](refs.md) · approximate · `use` line · [`crates/reader-python/src/parse/walk.rs:11`](../../../../../crates/reader-python/src/parse/walk.rs#L11)
+- [module `ikarita-reader-python::parse::script`](script.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/walk.rs:14`](../../../../../crates/reader-python/src/parse/walk.rs#L14)
+- [module `ikarita-reader-python::parse::settings`](settings.md) · approximate · path in the code · [`crates/reader-python/src/parse/walk.rs:259`](../../../../../crates/reader-python/src/parse/walk.rs#L259)
+- [module `ikarita-reader-python::parse::setup`](setup.md) · approximate · `use` line · [`crates/reader-python/src/parse/walk.rs:12`](../../../../../crates/reader-python/src/parse/walk.rs#L12)
+- [module `ikarita-reader-python::parse::top`](top.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/walk.rs:13`](../../../../../crates/reader-python/src/parse/walk.rs#L13)
+- [module `ikarita-reader-python::parse::web`](web.md) · approximate · path in the code · [`crates/reader-python/src/parse/walk.rs:95`](../../../../../crates/reader-python/src/parse/walk.rs#L95)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-python::parse::calls`](calls.md) · approximate · `use` line · [`crates/reader-python/src/parse/calls.rs:4`](../../../../../crates/reader-python/src/parse/calls.rs#L4)
+- [module `ikarita-reader-python::parse::jobs`](jobs.md) · approximate · `use` line · [`crates/reader-python/src/parse/jobs.rs:5`](../../../../../crates/reader-python/src/parse/jobs.rs#L5)
 - [module `ikarita-reader-python::parse::sets`](sets.md) · approximate · `use` line · [`crates/reader-python/src/parse/sets.rs:4`](../../../../../crates/reader-python/src/parse/sets.rs#L4)
 - [module `ikarita-reader-python::parse::web`](web.md) · approximate · `use` line · [`crates/reader-python/src/parse/web.rs:5`](../../../../../crates/reader-python/src/parse/web.rs#L5)
 

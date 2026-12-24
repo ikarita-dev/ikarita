@@ -7,7 +7,8 @@ status: draft
 generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T09:56:24+09:00" }
 ---
 
-This file is the last of eight files on the Python reader (issue 10).
+This file is the last of eight files on the Python reader (issue 10). The
+releases A, B and C are built (2026-12-24), as 32a to 32g say.
 
 # Decisions for the lead
 
@@ -90,6 +91,9 @@ D641 to D649 stay free for the build.
 - The type of a value; a class that a container gives; signals as lines;
   `sys.path` that the code changes; `entry_points` as plugins.
 - SQL tables, migrations and queries (D45).
+- A call of a website through `useSWR` or another function that is no request
+  name of 22a: a small change of the JavaScript reader, for each language of
+  the API.
 - The content of templates; Cython (`.pyx`); `.pyi` files; Python inside
   another file (a Dockerfile, YAML).
 - Conda (`environment.yml`): a later small change for the list of packages.

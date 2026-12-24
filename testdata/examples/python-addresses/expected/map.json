@@ -1,0 +1,720 @@
+{
+  "format": 8,
+  "parts": [
+    {
+      "name": "python-app:cropper",
+      "kind": "python-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Flask app",
+      "label": "cropper",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "flask"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "cropper/requirements.txt",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "cropper/requirements.txt"
+      ]
+    },
+    {
+      "name": "python-app:web",
+      "kind": "python-app",
+      "role": "app",
+      "form": "plain",
+      "word": "FastAPI app",
+      "label": "postcards",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "Prints and sends postcards.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "Prints and sends postcards.",
+          "place": {
+            "path": "web/pyproject.toml",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [
+        "fastapi"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "web/pyproject.toml",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "web/pyproject.toml"
+      ]
+    },
+    {
+      "name": "python-file:cropper/app.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "app.py",
+      "parent": "python-app:cropper",
+      "outputs": [],
+      "description": {
+        "summary": "Crops a picture.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Crops a picture.",
+          "place": {
+            "path": "cropper/app.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "POST /crop",
+          "pattern": "flask-route",
+          "place": {
+            "path": "cropper/app.py",
+            "line": 8
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "cropper/app.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "cropper/app.py"
+      ]
+    },
+    {
+      "name": "python-file:web/postcards/main.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "main.py",
+      "parent": "python-folder:web/postcards",
+      "outputs": [],
+      "description": {
+        "summary": "Starts the app.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Starts the app.\n\nThe manual of the printer is at https://manual.printer-docs.dev.",
+          "place": {
+            "path": "web/postcards/main.py",
+            "line": 1
+          },
+          "lastLine": 4
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "POST /cards",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "web/postcards/main.py",
+            "line": 14
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "web/postcards/main.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "web/postcards/main.py"
+      ]
+    },
+    {
+      "name": "python-file:web/postcards/pictures.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "pictures.py",
+      "parent": "python-folder:web/postcards",
+      "outputs": [],
+      "description": {
+        "summary": "Asks a model of another company to crop a picture.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Asks a model of another company to crop a picture.",
+          "place": {
+            "path": "web/postcards/pictures.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "web/postcards/pictures.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "web/postcards/pictures.py"
+      ]
+    },
+    {
+      "name": "python-file:web/postcards/printer.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "printer.py",
+      "parent": "python-folder:web/postcards",
+      "outputs": [],
+      "description": {
+        "summary": "Sends a card to the printer.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Sends a card to the printer.",
+          "place": {
+            "path": "web/postcards/printer.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "web/postcards/printer.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "web/postcards/printer.py"
+      ]
+    },
+    {
+      "name": "python-file:web/postcards/settings.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "settings.py",
+      "parent": "python-folder:web/postcards",
+      "outputs": [],
+      "description": {
+        "summary": "The settings of the app.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The settings of the app.",
+          "place": {
+            "path": "web/postcards/settings.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "web/postcards/settings.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "web/postcards/settings.py"
+      ]
+    },
+    {
+      "name": "python-folder:web/postcards",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "postcards",
+      "parent": "python-app:web",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "web/postcards/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "web/postcards/__init__.py"
+      ]
+    },
+    {
+      "name": "service:openai",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "AI service",
+      "label": "OpenAI",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "openai >=2.1 in web/pyproject.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "web/pyproject.toml",
+        "line": 4
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:telegram",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "chat service",
+      "label": "Telegram",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "host",
+          "value": "api.telegram.org"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "web/postcards/pictures.py",
+        "line": 9
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "web-address:card-printer.dev",
+      "kind": "web-address",
+      "role": "outside",
+      "form": "plain",
+      "word": "web address",
+      "label": "api.card-printer.dev",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "host",
+          "value": "api.card-printer.dev"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "web/postcards/printer.py",
+        "line": 10
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "web-address:fast-paper.dev",
+      "kind": "web-address",
+      "role": "outside",
+      "form": "plain",
+      "word": "web address",
+      "label": "queue.fast-paper.dev",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "host",
+          "value": "queue.fast-paper.dev"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "web/postcards/printer.py",
+        "line": 16
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "web-address:slow-mail.dev",
+      "kind": "web-address",
+      "role": "outside",
+      "form": "plain",
+      "word": "web address",
+      "label": "slow-mail.dev",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "host",
+          "value": "slow-mail.dev"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "web/postcards/printer.py",
+        "line": 32
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "web-address:small-lab.dev",
+      "kind": "web-address",
+      "role": "outside",
+      "form": "plain",
+      "word": "web address",
+      "label": "models.small-lab.dev",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "host",
+          "value": "models.small-lab.dev"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "web/postcards/pictures.py",
+        "line": 5
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "web-address:stamps-of-the-world.dev",
+      "kind": "web-address",
+      "role": "outside",
+      "form": "plain",
+      "word": "web address",
+      "label": "api.stamps-of-the-world.dev",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "host",
+          "value": "api.stamps-of-the-world.dev"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "web/postcards/printer.py",
+        "line": 30
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "python-app:web",
+      "to": "service:openai",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "web/pyproject.toml",
+            "line": 4
+          },
+          "name": "openai"
+        }
+      ]
+    },
+    {
+      "from": "python-file:web/postcards/main.py",
+      "to": "python-file:web/postcards/pictures.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "web/postcards/main.py",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:web/postcards/main.py",
+      "to": "python-file:web/postcards/printer.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "web/postcards/main.py",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:web/postcards/pictures.py",
+      "to": "python-app:cropper",
+      "exact": false,
+      "found": [
+        {
+          "fact": "address",
+          "place": {
+            "path": "web/postcards/pictures.py",
+            "line": 10
+          },
+          "name": "http://localhost:8200/crop"
+        }
+      ]
+    },
+    {
+      "from": "python-file:web/postcards/pictures.py",
+      "to": "service:openai",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "web/postcards/pictures.py",
+            "line": 3
+          },
+          "name": "openai"
+        }
+      ]
+    },
+    {
+      "from": "python-file:web/postcards/pictures.py",
+      "to": "service:telegram",
+      "exact": false,
+      "found": [
+        {
+          "fact": "address",
+          "place": {
+            "path": "web/postcards/pictures.py",
+            "line": 9
+          },
+          "name": "api.telegram.org"
+        }
+      ]
+    },
+    {
+      "from": "python-file:web/postcards/pictures.py",
+      "to": "web-address:small-lab.dev",
+      "exact": false,
+      "found": [
+        {
+          "fact": "address",
+          "place": {
+            "path": "web/postcards/pictures.py",
+            "line": 5
+          },
+          "name": "models.small-lab.dev"
+        }
+      ]
+    },
+    {
+      "from": "python-file:web/postcards/printer.py",
+      "to": "python-file:web/postcards/settings.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "web/postcards/printer.py",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:web/postcards/printer.py",
+      "to": "web-address:card-printer.dev",
+      "exact": false,
+      "found": [
+        {
+          "fact": "address",
+          "place": {
+            "path": "web/postcards/printer.py",
+            "line": 10
+          },
+          "name": "api.card-printer.dev"
+        }
+      ]
+    },
+    {
+      "from": "python-file:web/postcards/printer.py",
+      "to": "web-address:fast-paper.dev",
+      "exact": false,
+      "found": [
+        {
+          "fact": "address",
+          "place": {
+            "path": "web/postcards/printer.py",
+            "line": 16
+          },
+          "name": "queue.fast-paper.dev"
+        }
+      ]
+    },
+    {
+      "from": "python-file:web/postcards/printer.py",
+      "to": "web-address:slow-mail.dev",
+      "exact": false,
+      "found": [
+        {
+          "fact": "address",
+          "place": {
+            "path": "web/postcards/printer.py",
+            "line": 32
+          },
+          "name": "slow-mail.dev"
+        }
+      ]
+    },
+    {
+      "from": "python-file:web/postcards/printer.py",
+      "to": "web-address:stamps-of-the-world.dev",
+      "exact": false,
+      "found": [
+        {
+          "fact": "address",
+          "place": {
+            "path": "web/postcards/printer.py",
+            "line": 30
+          },
+          "name": "api.stamps-of-the-world.dev"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "addresses whose host is not a fixed text",
+      "place": {
+        "path": "web/postcards/printer.py",
+        "line": 25
+      }
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "cron jobs of the server: no file of the repository declares them",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "functions and classes that a signal, a plugin or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

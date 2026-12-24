@@ -31,7 +31,7 @@ None.
 - [module `ikarita-reader-python::parse::classes`](classes.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/classes.rs:5`](../../../../../crates/reader-python/src/parse/classes.rs#L5)
 - [module `ikarita-reader-python::parse::top`](top.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/top.rs:9`](../../../../../crates/reader-python/src/parse/top.rs#L9)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Neighbours
 

@@ -55,6 +55,7 @@ pub fn not_looked_for_texts() -> Vec<String> {
             crate::served::NO_WEBSITE,
             crate::runs::NO_CODE,
             crate::calls::NO_SERVER,
+            crate::calls::MANY_SERVERS,
             ikarita_model::FOLDER_NOT_FIXED,
         ])
         .map(str::to_owned)

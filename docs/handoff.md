@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-24"
 description: "The state of the work on ikarita: the published version, the release that is prepared, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T12:52:45+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T12:59:58+09:00" }
 ---
 
 # Handoff — the state of 2026-12-24
@@ -103,9 +103,10 @@ The order of the next releases (the owner, 2026-12-23):
 2. **Python (issue #10), in three small releases** (specs `32a` to `32h`).
    Release A is `0.1.0-alpha.23`. Release B, `0.1.0-alpha.24`, is prepared
    (section 2): the routes, the templates, the commands and the MCP tools.
-   Release C is in build on `feat/python-c`: the schedules, the
-   addresses, the content folders, the notebooks and the calls of the
-   JavaScript. Issue #10 stays open until release C.
+   Release C (the schedules, the services by address, the content folders,
+   the notebooks and the calls of a website beside the app) is built on
+   `feat/python-c`, for `0.1.0-alpha.25`. With it, Python is complete as
+   planned, and issue #10 closes.
 3. **Release B of the content folders and the static folders:** Go, Rust
    and the source folder of a Wrangler file (D510).
 

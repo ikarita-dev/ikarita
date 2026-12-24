@@ -50,7 +50,9 @@ fn bare(name: &str) -> String {
 /// True for a text that only repeats a name of the file (32b, D618).
 fn repeats(text: &str, path: &str) -> bool {
     let folder = file_name(folder_of(path));
-    let stem = file_name(path).strip_suffix(".py").unwrap_or_default();
+    let stem = file_name(path)
+        .rsplit_once('.')
+        .map_or("", |(stem, _)| stem);
     let words: Vec<&str> = text
         .split_whitespace()
         .filter(|word| !EMPTY.contains(&word.to_ascii_lowercase().trim_matches('.')))

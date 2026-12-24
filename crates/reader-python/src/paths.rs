@@ -15,6 +15,18 @@ pub(crate) fn is_python(path: &str) -> bool {
         .is_some_and(|(stem, end)| !stem.is_empty() && matches!(end, "py" | "pyw"))
 }
 
+/// True for a notebook of Jupyter (32g).
+pub(crate) fn is_notebook(path: &str) -> bool {
+    file_name(path)
+        .strip_suffix(".ipynb")
+        .is_some_and(|stem| !stem.is_empty())
+}
+
+/// True for a file with code: a module or a notebook.
+pub(crate) fn is_code(path: &str) -> bool {
+    is_python(path) || is_notebook(path)
+}
+
 /// The names of the files and the folders of the repository.
 #[derive(Default)]
 pub(crate) struct Repo<'r> {

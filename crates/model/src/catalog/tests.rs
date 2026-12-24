@@ -73,7 +73,7 @@ fn the_first_catalog_has_its_counts() {
         .iter()
         .filter(|h| h.target.is_none())
         .count();
-    assert_eq!((catalog.hosts().len(), never), (109, 14));
+    assert_eq!((catalog.hosts().len(), never), (115, 14));
 }
 
 #[test]

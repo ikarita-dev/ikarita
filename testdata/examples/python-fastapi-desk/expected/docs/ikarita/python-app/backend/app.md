@@ -27,14 +27,16 @@ No description yet.
 
 ## Used by
 
-None.
+- [Vite website `frontend`](../../js-app/frontend.md) · approximate · 1 relation of a part inside · [`frontend/src/tickets.ts:2`](../../../../frontend/src/tickets.ts#L2)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
   data_store__database_postgresql[("PostgreSQL database PostgreSQL")]:::outside
+  js_app__frontend("Vite website frontend"):::outside
   python_app__backend__app["folder app"]:::this
+  js_app__frontend -.-> python_app__backend__app
   python_app__backend__app --> data_store__database_postgresql
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
@@ -42,11 +44,12 @@ flowchart TB
 
 ## Inside
 
-This part has 6 parts inside, 1 related part outside and 8 relations.
+This part has 6 parts inside, 2 related parts outside and 9 relations.
 
 ```mermaid
 flowchart TB
   data_store__database_postgresql[("PostgreSQL database PostgreSQL")]:::outside
+  js_app__frontend("Vite website frontend"):::outside
   subgraph python_app__backend__app ["folder app"]
     python_app__backend__app__crud_T2epy["Python file crud.py"]
     python_app__backend__app__main_T2epy["Python file main.py"]
@@ -55,6 +58,7 @@ flowchart TB
     python_app__backend__app__core["folder core"]
     python_app__backend__app__static["static folder static"]
   end
+  js_app__frontend -.-> python_app__backend__app__api
   python_app__backend__app__crud_T2epy --> python_app__backend__app__models_T2epy
   python_app__backend__app__main_T2epy --> python_app__backend__app__api
   python_app__backend__app__main_T2epy --> python_app__backend__app__core
@@ -75,7 +79,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [folder `backend/app/api`](app/api.md) · No description yet. · uses 3, used by 1
+- [folder `backend/app/api`](app/api.md) · No description yet. · uses 3, used by 2
 
 ### Row 3
 

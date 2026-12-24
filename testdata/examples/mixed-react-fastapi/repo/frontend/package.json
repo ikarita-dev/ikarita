@@ -1,0 +1,6 @@
+{
+  "name": "market",
+  "description": "The pages of a market.",
+  "dependencies": { "react": "^19.2.0" },
+  "devDependencies": { "vite": "^7.2.0" }
+}

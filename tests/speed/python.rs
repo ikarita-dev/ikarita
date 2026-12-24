@@ -26,12 +26,36 @@ fn python_file(n: usize) -> (String, String) {
     let shown = format!(
         "    def show(self, request):\n        return render(request, \"item{n}.html\")\n\n"
     );
+    // An address and a file that the code reads, in each tenth file.
+    let shown = if n.is_multiple_of(10) {
+        format!(
+            "{shown}    def ask(self):\n        with open(\"data/item{n}.csv\") as file:\n            return get(\"https://api{n}.acme.dev/items\", file.read())\n\n"
+        )
+    } else {
+        shown
+    };
     let text = format!(
         "\"\"\"The item {n} of the area.\"\"\"\n\nfrom django.shortcuts import render\n{import}from {} import Item{next}\nfrom area{} import Item{near}\n\n\nclass Item{n}({base}):\n    def next(self, near: Item{near}) -> Item{next}:\n        return Item{next}(near)\n\n{shown}{methods}",
         place(next),
         near % 20
     );
     (format!("{}.py", place(n).replace('.', "/")), text)
+}
+
+/// A notebook with 20 cells and the outputs of a run.
+fn notebook(n: usize) -> String {
+    let output = "iVBORw0KGgo".repeat(2_000);
+    let cells: Vec<String> = (0..20)
+        .map(|cell| {
+            format!(
+                "  {{\n   \"cell_type\": \"code\",\n   \"outputs\": [{{\"data\": {{\"image/png\": \"{output}\"}}}}],\n   \"source\": [\n    \"import json\\n\",\n    \"x = {cell}\\n\"\n   ]\n  }}"
+            )
+        })
+        .collect();
+    format!(
+        "{{\n \"cells\": [\n  {{\"cell_type\": \"markdown\", \"source\": [\"# Lesson {n}\"]}},\n{}\n ]\n}}\n",
+        cells.join(",\n")
+    )
 }
 
 /// The number of the files of routes, each with four routes but the last.
@@ -90,6 +114,10 @@ fn a_thousand_python_files_have_their_map_in_time() {
         "site/urls.py",
         &format!("from django.urls import include, path\n\nurlpatterns = [\n{includes}]\n"),
     );
+    for n in 0..100 {
+        repo.write(&format!("lessons/lesson{n}.ipynb"), &notebook(n));
+        repo.write(&format!("data/item{}.csv", n * 10), "a,b\n");
+    }
     for at in 0..LISTS {
         repo.write(&format!("routes/list{at}.py"), &routes(at));
     }
@@ -106,5 +134,8 @@ fn a_thousand_python_files_have_their_map_in_time() {
     assert_eq!(count("\"import\""), 3_000);
     assert_eq!(count("\"django-route\""), 1_000);
     assert_eq!(count("\"django-template\""), 1_000);
+    assert_eq!(count("\"python-notebook\""), 100);
+    assert_eq!(count("\"reads-folder\""), 100);
+    assert_eq!(count("\"address\""), 100);
     assert!(ran.stdout.contains("database:mysql"), "the models use it");
 }

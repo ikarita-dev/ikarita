@@ -1,0 +1,542 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "js-app:frontend",
+        "boxes": [
+          {
+            "part": "python-app:backend",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:frontend",
+            "to": "python-app:backend",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:backend",
+        "boxes": [
+          {
+            "part": "js-app:frontend",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:frontend",
+            "to": "python-app:backend",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:frontend",
+    "selected": [
+      {
+        "part": "js-app:frontend",
+        "boxes": [
+          {
+            "part": "python-app:backend",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:frontend/src",
+            "to": "python-app:backend",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:frontend/src",
+        "boxes": [
+          {
+            "part": "python-app:backend",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:frontend/src",
+            "to": "python-app:backend",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:backend",
+        "boxes": [
+          {
+            "part": "js-folder:frontend/src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:frontend/src",
+            "to": "python-app:backend",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:frontend/src",
+    "selected": [
+      {
+        "part": "js-file:frontend/src/cart.ts",
+        "boxes": [
+          {
+            "part": "js-file:frontend/src/main.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-app:backend",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:frontend/src/cart.ts",
+            "to": "python-app:backend",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:frontend/src/main.ts",
+            "to": "js-file:frontend/src/cart.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:frontend/src/main.ts",
+        "boxes": [
+          {
+            "part": "js-file:frontend/src/cart.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:frontend/src/stalls.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-app:backend",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:frontend/src/cart.ts",
+            "to": "python-app:backend",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:frontend/src/main.ts",
+            "to": "js-file:frontend/src/cart.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:frontend/src/main.ts",
+            "to": "js-file:frontend/src/stalls.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:frontend/src/stalls.ts",
+            "to": "python-app:backend",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:frontend/src/stalls.ts",
+        "boxes": [
+          {
+            "part": "js-file:frontend/src/main.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-app:backend",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:frontend/src/main.ts",
+            "to": "js-file:frontend/src/stalls.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:frontend/src/stalls.ts",
+            "to": "python-app:backend",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:frontend/src",
+        "boxes": [
+          {
+            "part": "python-app:backend",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:frontend/src/cart.ts",
+            "to": "python-app:backend",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:frontend/src/stalls.ts",
+            "to": "python-app:backend",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:backend",
+        "boxes": [
+          {
+            "part": "js-file:frontend/src/cart.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:frontend/src/main.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:frontend/src/stalls.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:frontend/src/cart.ts",
+            "to": "python-app:backend",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:frontend/src/main.ts",
+            "to": "js-file:frontend/src/cart.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:frontend/src/main.ts",
+            "to": "js-file:frontend/src/stalls.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:frontend/src/stalls.ts",
+            "to": "python-app:backend",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-app:backend",
+    "selected": [
+      {
+        "part": "js-app:frontend",
+        "boxes": [
+          {
+            "part": "python-folder:backend/market",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:frontend",
+            "to": "python-folder:backend/market",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:backend",
+        "boxes": [
+          {
+            "part": "js-app:frontend",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:frontend",
+            "to": "python-folder:backend/market",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:backend/market",
+        "boxes": [
+          {
+            "part": "js-app:frontend",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:frontend",
+            "to": "python-folder:backend/market",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:backend/market",
+    "selected": [
+      {
+        "part": "js-app:frontend",
+        "boxes": [
+          {
+            "part": "python-folder:backend/market/routers",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:frontend",
+            "to": "python-folder:backend/market/routers",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:backend/market/config.py",
+        "boxes": [
+          {
+            "part": "python-file:backend/market/main.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:backend/market/main.py",
+            "to": "python-file:backend/market/config.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:backend/market/main.py",
+        "boxes": [
+          {
+            "part": "python-file:backend/market/config.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:backend/market/routers",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:backend/market/main.py",
+            "to": "python-file:backend/market/config.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:backend/market/main.py",
+            "to": "python-folder:backend/market/routers",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:backend/market",
+        "boxes": [
+          {
+            "part": "js-app:frontend",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:frontend",
+            "to": "python-folder:backend/market/routers",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:backend/market/routers",
+        "boxes": [
+          {
+            "part": "js-app:frontend",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:backend/market/main.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:frontend",
+            "to": "python-folder:backend/market/routers",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:backend/market/main.py",
+            "to": "python-folder:backend/market/routers",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:backend/market/routers",
+    "selected": [
+      {
+        "part": "js-app:frontend",
+        "boxes": [
+          {
+            "part": "python-file:backend/market/routers/carts.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:backend/market/routers/stalls.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:frontend",
+            "to": "python-file:backend/market/routers/carts.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-app:frontend",
+            "to": "python-file:backend/market/routers/stalls.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:backend/market/main.py",
+        "boxes": [
+          {
+            "part": "python-file:backend/market/routers/carts.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:backend/market/routers/stalls.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:backend/market/main.py",
+            "to": "python-file:backend/market/routers/carts.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:backend/market/main.py",
+            "to": "python-file:backend/market/routers/stalls.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:backend/market/routers/carts.py",
+        "boxes": [
+          {
+            "part": "js-app:frontend",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:backend/market/main.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:frontend",
+            "to": "python-file:backend/market/routers/carts.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:backend/market/main.py",
+            "to": "python-file:backend/market/routers/carts.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:backend/market/routers/stalls.py",
+        "boxes": [
+          {
+            "part": "js-app:frontend",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:backend/market/main.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:frontend",
+            "to": "python-file:backend/market/routers/stalls.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:backend/market/main.py",
+            "to": "python-file:backend/market/routers/stalls.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:backend/market/routers",
+        "boxes": [
+          {
+            "part": "js-app:frontend",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:backend/market/main.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:frontend",
+            "to": "python-file:backend/market/routers/carts.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-app:frontend",
+            "to": "python-file:backend/market/routers/stalls.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:backend/market/main.py",
+            "to": "python-file:backend/market/routers/carts.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:backend/market/main.py",
+            "to": "python-file:backend/market/routers/stalls.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

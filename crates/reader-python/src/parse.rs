@@ -1,19 +1,28 @@
+use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
 
-use ikarita_model::CodeParser;
+use ikarita_model::{CODE_LIMIT, CodeParser};
 use serde::{Deserialize, Serialize};
 use tree_sitter::{Node, Parser, Tree};
 
+use crate::notebook;
+use crate::paths::is_notebook;
+
+mod address;
 mod calls;
 mod classes;
+mod collect;
 mod databases;
 mod doc;
 mod env;
 mod errors;
 mod expr;
+mod jobs;
 mod names;
 mod path;
+mod reads;
 mod refs;
+mod returns;
 mod script;
 mod sets;
 mod settings;
@@ -22,13 +31,16 @@ mod top;
 mod walk;
 mod web;
 
+pub(crate) use address::Addresses;
 pub(crate) use classes::Class;
 pub(crate) use databases::{EngineWord, How, engine_word};
 pub(crate) use doc::{Doc, docstring};
 pub(crate) use env::EnvRead;
 pub(crate) use errors::has_error;
 pub(crate) use expr::{Call, Expr, HOLE};
+pub(crate) use jobs::{Planned, Timer};
 pub(crate) use path::FilePath;
+pub(crate) use reads::{FoundRead, ReadFrom};
 pub(crate) use refs::{RefKind, StringRef};
 pub(crate) use settings::Setting;
 pub(crate) use setup::{Setup, script};
@@ -127,7 +139,20 @@ pub(crate) struct PyFile {
     pub dynamic: Option<u32>,
     /// What it says about routes, commands, tools and templates (32f).
     pub web: Web,
+    pub addresses: Addresses,
+    /// The paths that it reads (32g), and the first read whose path is not
+    /// a fixed text.
+    pub reads: Vec<FoundRead>,
+    pub read_dynamic: Option<u32>,
+    /// The names of the top level that hold a path, for the other files.
+    pub paths: BTreeMap<String, FilePath>,
+    /// The ports that a program of the file listens on.
+    pub ports: Vec<u16>,
+    /// The schedules that it declares (32g).
+    pub jobs: Vec<Planned>,
     pub partial: bool,
+    /// True for a notebook of another language.
+    pub foreign: bool,
     /// True when the file has more references than `REFERENCES`.
     pub over: bool,
 }
@@ -157,7 +182,42 @@ impl CodeParser for PyParser {
         Ok(PyParser { parser })
     }
 
+    fn limit(path: &str) -> u64 {
+        if is_notebook(path) {
+            notebook::LIMIT
+        } else {
+            CODE_LIMIT
+        }
+    }
+
+    fn source<'t>(&mut self, path: &str, text: &'t str) -> Option<Cow<'t, str>> {
+        if !is_notebook(path) {
+            return Some(Cow::Borrowed(text));
+        }
+        let is_good = |cell: &str| self.tree(cell).is_some_and(|tree| !has_error(&tree, cell));
+        notebook::text(text, is_good).map(Cow::Owned)
+    }
+
     fn code(&mut self, source: &str) -> PyFile {
+        if let Some((head, code)) = notebook::split(source) {
+            let file = self.code(&code);
+            // A notebook shows how something works: it serves no route and
+            // starts no job of the app (D638).
+            return PyFile {
+                doc: head.doc,
+                partial: file.partial || head.partial,
+                foreign: head.foreign,
+                quiet: false,
+                web: Web::default(),
+                jobs: Vec::new(),
+                made: BTreeSet::new(),
+                refs: Vec::new(),
+                settings: Vec::new(),
+                ports: Vec::new(),
+                setup: None,
+                ..file
+            };
+        }
         self.tree(source).map_or_else(
             || PyFile {
                 partial: true,

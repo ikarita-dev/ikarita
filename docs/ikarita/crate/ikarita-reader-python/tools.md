@@ -29,11 +29,11 @@ None.
 - [module `ikarita-reader-python::look`](look.md) · approximate · `use` line · [`crates/reader-python/src/tools.rs:6`](../../../../crates/reader-python/src/tools.rs#L6)
 - [module `ikarita-reader-python::parse`](parse.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/tools.rs:7`](../../../../crates/reader-python/src/tools.rs#L7)
 
-Indirect: 6 more parts, through the parts above.
+Indirect: 7 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-python::entry_points`](entry_points.md) · approximate · `use` line · [`crates/reader-python/src/entry_points.rs:15`](../../../../crates/reader-python/src/entry_points.rs#L15)
+- [module `ikarita-reader-python::entry_points`](entry_points.md) · approximate · `use` line · [`crates/reader-python/src/entry_points.rs:12`](../../../../crates/reader-python/src/entry_points.rs#L12)
 
 Indirect: 1 more part, through the parts above.
 

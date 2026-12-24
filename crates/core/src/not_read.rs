@@ -25,7 +25,6 @@ const LANGUAGES: &[(&str, &[&str])] = &[
     ("Haskell", &["hs"]),
     ("Java", &["java"]),
     ("Julia", &["jl"]),
-    ("Jupyter notebook", &["ipynb"]),
     ("Kotlin", &["kt", "kts"]),
     ("Lua", &["lua"]),
     ("OCaml", &["ml", "mli"]),
@@ -115,13 +114,6 @@ mod tests {
             .into_iter()
             .map(|item| (item.language, item.files))
             .collect();
-        assert_eq!(
-            found,
-            [
-                ("C".to_owned(), 1),
-                ("Jupyter notebook".to_owned(), 2),
-                ("Shell".to_owned(), 1)
-            ]
-        );
+        assert_eq!(found, [("C".to_owned(), 1), ("Shell".to_owned(), 1)]);
     }
 }

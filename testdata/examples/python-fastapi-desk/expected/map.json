@@ -590,6 +590,21 @@
       ]
     },
     {
+      "from": "js-file:frontend/src/tickets.ts",
+      "to": "python-file:backend/app/api/routes/tickets.py",
+      "exact": false,
+      "found": [
+        {
+          "fact": "calls",
+          "place": {
+            "path": "frontend/src/tickets.ts",
+            "line": 2
+          },
+          "name": "/api/v1/tickets/1"
+        }
+      ]
+    },
+    {
       "from": "python-app:backend",
       "to": "database:postgresql",
       "exact": true,
@@ -810,10 +825,6 @@
   ],
   "notLookedFor": [
     {
-      "text": "Python schedules, addresses, content folders and notebooks",
-      "place": null
-    },
-    {
       "text": "SQL tables",
       "place": null
     },
@@ -826,18 +837,15 @@
       "place": null
     },
     {
-      "text": "calls of a website to a path that no part of the map serves",
-      "place": {
-        "path": "frontend/src/tickets.ts",
-        "line": 2
-      }
-    },
-    {
       "text": "calls over the network with no fixed address or path in the code",
       "place": null
     },
     {
       "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "cron jobs of the server: no file of the repository declares them",
       "place": null
     },
     {

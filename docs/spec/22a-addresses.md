@@ -4,7 +4,7 @@ title: "ikarita spec — outside services found by an address in the code"
 description: "How 0.1.0-alpha.8 finds the outside services that the code reaches by an address: what an address is, where it counts and where it does not, the host and nothing more, the request rule for an address that no catalog names, the address facts of the Rust, Go and JavaScript readers, the hosts of the Wrangler routes, the address join of the core, the web address part, the relations and facts, the entries of what the map did not look for, and the tests. The first of four files on 0.1.0-alpha.8."
 tags: [ikarita, spec, alpha-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T22:06:03+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T11:14:34+09:00" }
 ---
 
 This file is the first of four files on `0.1.0-alpha.8` (D213, D288,
@@ -182,7 +182,8 @@ VarAddressFact { mainPath: Path, name: string, host: string, place: Place }
 - `AddressFact.from` is the deepest code part that holds the string: a
   Rust module or crate, a Go package, a JavaScript file, a Ruby file.
   The Ruby forms of the rule are in
-  [27e, "Services by address"](/spec/27e-ruby-rails-later.md) (D419).
+  [27e, "Services by address"](/spec/27e-ruby-rails-later.md) (D419), and
+  those of Python in [32g](/spec/32g-python-jobs-addresses.md) (D636).
 - One fact for each `from`, `host` and `request`, with the lowest line.
   The order: by `from`, then `host`, then `request` (false first), then
   the place.

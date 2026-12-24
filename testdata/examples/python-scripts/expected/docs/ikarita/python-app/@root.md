@@ -42,7 +42,7 @@ flowchart TB
 
 ## Inside
 
-This part has 3 parts inside, 1 related part outside and 3 relations.
+This part has 4 parts inside, 1 related part outside and 3 relations.
 
 ```mermaid
 flowchart TB
@@ -51,6 +51,7 @@ flowchart TB
     python_app___Aroot__model_T2epy["Python file model.py"]
     python_app___Aroot__train_T2epy["Python file train.py"]
     python_app___Aroot__data["folder data"]
+    python_app___Aroot__explore_T2eipynb["notebook explore.ipynb"]
   end
   python_app___Aroot__train_T2epy --> python_app___Aroot__model_T2epy
   python_app___Aroot__train_T2epy --> outside_service__service_weights_and_biases
@@ -64,6 +65,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [Python file `train.py`](@root/train~2epy.md) · Trains the model on the words. · uses 2, used by 0
 - [folder `data`](@root/data.md) · No description yet. · uses 1, used by 0
+- [notebook `explore.ipynb`](@root/explore~2eipynb.md) · No description yet. · uses 0, used by 0
 
 ### Row 2
 

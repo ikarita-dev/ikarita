@@ -32,11 +32,11 @@ None.
 - [module `ikarita-reader-python::resolve`](resolve.md) · approximate · `use` line · [`crates/reader-python/src/commands.rs:9`](../../../../crates/reader-python/src/commands.rs#L9)
 - [module `ikarita-reader-python::routes`](routes.md) · approximate · 1 relation of a part inside · [`crates/reader-python/src/commands/graph.rs:5`](../../../../crates/reader-python/src/commands/graph.rs#L5)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-python::entry_points`](entry_points.md) · approximate · `use` line · [`crates/reader-python/src/entry_points.rs:6`](../../../../crates/reader-python/src/entry_points.rs#L6)
+- [module `ikarita-reader-python::entry_points`](entry_points.md) · approximate · `use` line · [`crates/reader-python/src/entry_points.rs:5`](../../../../crates/reader-python/src/entry_points.rs#L5)
 
 Indirect: 1 more part, through the parts above.
 

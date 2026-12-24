@@ -1,0 +1,432 @@
+{
+  "format": 8,
+  "parts": [
+    {
+      "name": "content-folder:data",
+      "kind": "content-folder",
+      "role": "data",
+      "form": "plain",
+      "word": "content folder",
+      "label": "data",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .csv"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "data/birds.csv",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "data/birds.csv"
+      ]
+    },
+    {
+      "name": "python-app:.",
+      "kind": "python-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Python notebooks",
+      "label": ".",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "pandas"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "requirements.txt"
+      ]
+    },
+    {
+      "name": "python-file:lib/clean.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "clean.py",
+      "parent": "python-folder:lib",
+      "outputs": [],
+      "description": {
+        "summary": "Cleans the table of the birds.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Cleans the table of the birds.",
+          "place": {
+            "path": "lib/clean.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "lib/clean.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "lib/clean.py"
+      ]
+    },
+    {
+      "name": "python-folder:lib",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "lib",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "lib/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "lib/__init__.py"
+      ]
+    },
+    {
+      "name": "python-notebook:01_count_birds.ipynb",
+      "kind": "python-notebook",
+      "role": "inside",
+      "form": "plain",
+      "word": "notebook",
+      "label": "01_count_birds.ipynb",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": {
+        "summary": "Count the birds",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Count the birds\n\nThis lesson counts the birds of one lake. It needs no other lesson.",
+          "place": {
+            "path": "01_count_birds.ipynb",
+            "line": 7
+          },
+          "lastLine": 9
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "01_count_birds.ipynb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "01_count_birds.ipynb"
+      ]
+    },
+    {
+      "name": "python-notebook:02_ask_a_model.ipynb",
+      "kind": "python-notebook",
+      "role": "inside",
+      "form": "plain",
+      "word": "notebook",
+      "label": "02_ask_a_model.ipynb",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": {
+        "summary": "Ask a model",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Ask a model",
+          "place": {
+            "path": "02_ask_a_model.ipynb",
+            "line": 9
+          },
+          "lastLine": 9
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "02_ask_a_model.ipynb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "02_ask_a_model.ipynb"
+      ]
+    },
+    {
+      "name": "python-notebook:03_only_text.ipynb",
+      "kind": "python-notebook",
+      "role": "inside",
+      "form": "plain",
+      "word": "notebook",
+      "label": "03_only_text.ipynb",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": {
+        "summary": "A last page with no code and no title.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "A last page with no code and no title.",
+          "place": {
+            "path": "03_only_text.ipynb",
+            "line": 7
+          },
+          "lastLine": 7
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "03_only_text.ipynb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "03_only_text.ipynb"
+      ]
+    },
+    {
+      "name": "service:openai",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "AI service",
+      "label": "OpenAI",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "openai in requirements.txt"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "requirements.txt",
+        "line": 2
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "web-address:bird-names.dev",
+      "kind": "web-address",
+      "role": "outside",
+      "form": "plain",
+      "word": "web address",
+      "label": "api.bird-names.dev",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "host",
+          "value": "api.bird-names.dev"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "02_ask_a_model.ipynb",
+        "line": 53
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "python-app:.",
+      "to": "service:openai",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "requirements.txt",
+            "line": 2
+          },
+          "name": "openai"
+        }
+      ]
+    },
+    {
+      "from": "python-notebook:01_count_birds.ipynb",
+      "to": "content-folder:data",
+      "exact": false,
+      "found": [
+        {
+          "fact": "reads-folder",
+          "place": {
+            "path": "01_count_birds.ipynb",
+            "line": 37
+          },
+          "name": "data"
+        }
+      ]
+    },
+    {
+      "from": "python-notebook:01_count_birds.ipynb",
+      "to": "python-file:lib/clean.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "01_count_birds.ipynb",
+            "line": 19
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-notebook:02_ask_a_model.ipynb",
+      "to": "service:openai",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "02_ask_a_model.ipynb",
+            "line": 17
+          },
+          "name": "openai"
+        }
+      ]
+    },
+    {
+      "from": "python-notebook:02_ask_a_model.ipynb",
+      "to": "web-address:bird-names.dev",
+      "exact": false,
+      "found": [
+        {
+          "fact": "address",
+          "place": {
+            "path": "02_ask_a_model.ipynb",
+            "line": 53
+          },
+          "name": "api.bird-names.dev"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Python files that the map reads only in part",
+      "place": {
+        "path": "02_ask_a_model.ipynb",
+        "line": null
+      }
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "cron jobs of the server: no file of the repository declares them",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "functions and classes that a signal, a plugin or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "notebooks of another language than Python",
+      "place": {
+        "path": "04_in_r.ipynb",
+        "line": null
+      }
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "python-app:.",
+      "reason": "built",
+      "files": 2
+    }
+  ],
+  "notRead": []
+}

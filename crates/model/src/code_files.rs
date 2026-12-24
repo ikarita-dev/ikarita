@@ -1,3 +1,4 @@
+use std::borrow::Cow;
 use std::io::Read as _;
 use std::path::{Path, PathBuf};
 
@@ -37,6 +38,18 @@ pub trait CodeParser: Sized + Send {
     ///
     /// A text when the grammar does not fit the library: a defect.
     fn new() -> Result<Self, String>;
+
+    /// The largest file that the parser reads.
+    #[must_use]
+    fn limit(_path: &str) -> u64 {
+        CODE_LIMIT
+    }
+
+    /// The code in the text of a file, for a format that holds more than
+    /// code (32g); `None` for a text that has none: it is refused.
+    fn source<'t>(&mut self, _path: &str, text: &'t str) -> Option<Cow<'t, str>> {
+        Some(Cow::Borrowed(text))
+    }
 
     /// The facts of a code file within the limits.
     fn code(&mut self, source: &str) -> Self::File;
@@ -120,7 +133,7 @@ impl<P: CodeParser> CodeServer<P> {
         for path in files {
             let mut bytes = Vec::new();
             let read = std::fs::File::open(self.root.join(path))
-                .and_then(|file| file.take(CODE_LIMIT + 1).read_to_end(&mut bytes));
+                .and_then(|file| file.take(P::limit(path) + 1).read_to_end(&mut bytes));
             if let Err(error) = read {
                 let failure = Failure::ReadFailed {
                     path: path.clone(),
@@ -145,16 +158,12 @@ impl<P: CodeParser> CodeServer<P> {
         bytes: &[u8],
         scripts: bool,
     ) -> (Result<ReadOf<P>, Failure>, usize) {
-        if bytes.len() as u64 > CODE_LIMIT {
+        if bytes.len() as u64 > P::limit(path) {
             return (Ok(CodeRead::Refused), 0);
         }
         let Ok(source) = std::str::from_utf8(bytes) else {
             return (Ok(CodeRead::Refused), 0);
         };
-        let count = tokens::count(bytes);
-        if count > tokens::TOKENS {
-            return (Ok(CodeRead::Refused), 0);
-        }
         let parser = match self.parser.take() {
             Some(parser) => parser,
             None => match P::new() {
@@ -163,6 +172,14 @@ impl<P: CodeParser> CodeServer<P> {
             },
         };
         let parser = self.parser.insert(parser);
+        let Some(source) = parser.source(path, source) else {
+            return (Ok(CodeRead::Refused), 0);
+        };
+        let source = source.as_ref();
+        let count = tokens::count(source.as_bytes());
+        if count > tokens::TOKENS {
+            return (Ok(CodeRead::Refused), 0);
+        }
         if scripts {
             return (Ok(CodeRead::Script(Box::new(parser.script(source)))), count);
         }

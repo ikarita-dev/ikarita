@@ -31,12 +31,12 @@ None.
 - [module `ikarita-reader-python::paths`](paths.md) · approximate · 1 relation of a part inside · [`crates/reader-python/src/routes/starts.rs:5`](../../../../crates/reader-python/src/routes/starts.rs#L5)
 - [module `ikarita-reader-python::resolve`](resolve.md) · approximate · 2 relations of parts inside · [`crates/reader-python/src/routes/django.rs:13`](../../../../crates/reader-python/src/routes/django.rs#L13)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-python::commands`](commands.md) · approximate · 1 relation of a part inside · [`crates/reader-python/src/commands/graph.rs:5`](../../../../crates/reader-python/src/commands/graph.rs#L5)
-- [module `ikarita-reader-python::entry_points`](entry_points.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/reader-python/src/entry_points.rs:13`](../../../../crates/reader-python/src/entry_points.rs#L13)
+- [module `ikarita-reader-python::entry_points`](entry_points.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/reader-python/src/entry_points.rs:11`](../../../../crates/reader-python/src/entry_points.rs#L11)
 - [module `ikarita-reader-python::pages`](pages.md) · approximate · 1 relation of a part inside · [`crates/reader-python/src/pages.rs:11`](../../../../crates/reader-python/src/pages.rs#L11)
 
 Indirect: 1 more part, through the parts above.

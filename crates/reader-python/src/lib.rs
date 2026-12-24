@@ -8,15 +8,18 @@ mod describe;
 mod entries;
 mod entry_points;
 mod facts;
+mod jobs;
 mod keep;
 mod kinds;
 mod lines;
 mod look;
 mod manifest;
+mod notebook;
 mod pages;
 mod parse;
 mod parts;
 mod paths;
+mod reads;
 mod resolve;
 mod routes;
 mod run;
@@ -29,7 +32,10 @@ mod tools;
 mod words;
 
 pub use entries::not_looked_for_texts;
-pub use kinds::{PYTHON_APP, PYTHON_FILE, PYTHON_FOLDER};
+pub use kinds::{
+    AIRFLOW_DAG, APSCHEDULER_JOB, CELERY_BEAT, PYTHON_APP, PYTHON_FILE, PYTHON_FOLDER,
+    PYTHON_NOTEBOOK,
+};
 
 use ikarita_model::{
     CodeServer, CommandRunner, Facts, PARSE_STACK, ParseServer, PartKind, Reader, ReaderError,
@@ -65,7 +71,7 @@ impl Reader for PythonReader {
     fn recognises(&self, files: &[String]) -> bool {
         files.iter().any(|path| {
             !paths::is_skipped(path)
-                && (paths::is_python(path) || MANIFESTS.contains(&paths::file_name(path)))
+                && (paths::is_code(path) || MANIFESTS.contains(&paths::file_name(path)))
         })
     }
 
@@ -74,12 +80,14 @@ impl Reader for PythonReader {
     }
 
     fn finds_comments(&self, path: &str) -> bool {
-        paths::is_python(path)
+        paths::is_code(path)
     }
 
     fn comments(&self, path: &str, text: &str) -> Option<ikarita_model::Comments> {
-        self.finds_comments(path)
-            .then(|| comments::comments(text))?
+        if paths::is_notebook(path) {
+            return notebook::comments(text, comments::comments);
+        }
+        paths::is_python(path).then(|| comments::comments(text))?
     }
 
     fn read(&self, tree: &Tree, run: &dyn CommandRunner) -> Result<Facts, ReaderError> {

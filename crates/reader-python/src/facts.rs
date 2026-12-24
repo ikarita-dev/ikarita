@@ -1,16 +1,20 @@
 use std::collections::BTreeSet;
 
-use ikarita_model::{Facts, Place, ReaderError};
+use ikarita_model::{FOLDER_NOT_FIXED, Facts, Place, ReaderError};
 
 use crate::apps::{PyFiles, Source};
-use crate::entries::{self, LATER, OVER_FILES, STRINGS, UNREADABLE, entry};
+use crate::entries::{self, FOREIGN, OVER_FILES, SERVER_CRON, STRINGS, UNREADABLE, entry};
 use crate::entry_points;
+use crate::jobs::jobs;
 use crate::keep::{Plan, by_folder, by_path};
 use crate::kinds::PYTHON_APP;
 use crate::lines::lines;
+use crate::look::Look;
 use crate::parts::{name, parts};
-use crate::paths::{Repo, is_python};
-use crate::run::Run;
+use crate::paths::{Repo, is_code};
+use crate::reads;
+use crate::resolve::{Modules, Search};
+use crate::run::{Run, packages};
 use crate::services::services;
 
 /// The most kept code files of a repository (32e).
@@ -27,7 +31,26 @@ pub(crate) fn facts(repo: &Repo<'_>, run: &Run, files: &PyFiles) -> Result<Facts
         list.extend(entries::of_file(path, files.reply(path)));
     }
     let mut parts = parts(repo, run, &kept, files)?;
-    list.extend(entry_points::add(repo, run, &kept, files, &mut parts));
+    let modules = Modules::new(repo, &run.apps, packages(&run.apps));
+    let look = Look {
+        search: Search::new(&modules, files),
+        files,
+        run,
+    };
+    list.extend(entry_points::add(repo, &look, &kept, &mut parts));
+    let jobs = jobs(&look, &kept, &parts)?;
+    list.extend(jobs.entries);
+    let mut found = Vec::new();
+    for (at, mine) in kept.iter().enumerate() {
+        for path in mine {
+            let (Some(file), Some(from)) = (files.code(path), parts.of_file.get(*path)) else {
+                continue;
+            };
+            let open = file.read_dynamic.map(|line| Place::line(path, line));
+            list.extend(open.map(|place| entry(FOLDER_NOT_FIXED, Some(place))));
+            found.extend(reads::of_file(&look, repo, (at, mine), from, path, file));
+        }
+    }
     let lines = lines(repo, run, &kept, files, &parts)?;
     list.extend(lines.entries);
     // A file beside the module of a project that builds Rust code is on no
@@ -37,6 +60,13 @@ pub(crate) fn facts(repo: &Repo<'_>, run: &Run, files: &PyFiles) -> Result<Facts
         .iter()
         .filter(|(path, code)| code.plan == Plan::Outside && by_path(repo, ".", path).is_none())
         .map(|(path, _)| path);
+    let is_foreign = |path: &&String| files.code(path).is_some_and(|file| file.foreign);
+    let (foreign, beside): (Vec<_>, Vec<_>) = beside.partition(is_foreign);
+    list.extend(
+        foreign
+            .iter()
+            .map(|path| entry(FOREIGN, Some(Place::file(path)))),
+    );
     list.extend(entries::loose(run.loose.iter().chain(beside)));
     list.extend(
         run.apps
@@ -45,8 +75,7 @@ pub(crate) fn facts(repo: &Repo<'_>, run: &Run, files: &PyFiles) -> Result<Facts
             .map(|path| entry(UNREADABLE, Some(Place::file(path)))),
     );
     if !run.apps.list.is_empty() {
-        list.push(entry(STRINGS, None));
-        list.extend(LATER.map(|text| entry(text, None)));
+        list.extend([STRINGS, SERVER_CRON].map(|text| entry(text, None)));
     }
     // The Apps whose box takes the JavaScript of their folder (32a, D423).
     let hosts = run
@@ -56,9 +85,10 @@ pub(crate) fn facts(repo: &Repo<'_>, run: &Run, files: &PyFiles) -> Result<Facts
         .filter(|app| app.source != Source::Scripts)
         .map(|app| name(&PYTHON_APP, &app.folder))
         .collect::<Result<Vec<_>, _>>()?;
-    let services = services(repo, run, &kept, files, &parts)?;
+    let services = services(repo, &look, &kept, &parts)?;
     list.extend(services.entries);
-    let parts = parts.list;
+    let mut parts = parts.list;
+    parts.extend(jobs.parts);
     let own_files: BTreeSet<&String> = parts.iter().flat_map(|part| &part.own_files).collect();
     let not_owned = repo
         .files
@@ -69,9 +99,13 @@ pub(crate) fn facts(repo: &Repo<'_>, run: &Run, files: &PyFiles) -> Result<Facts
     let mut facts = Facts {
         parts,
         hosts,
-        uses: lines.uses,
+        uses: lines.uses.into_iter().chain(jobs.uses).collect(),
         packages: services.packages,
         variables: services.variables,
+        addresses: services.addresses,
+        local_calls: services.locals,
+        reads: found,
+        listens: services.listens,
         not_owned,
         not_looked_for: list,
         ..Facts::default()
@@ -91,5 +125,5 @@ fn is_not_owned(repo: &Repo<'_>, run: &Run, path: &str) -> bool {
         return false;
     };
     let folder = &run.apps.list[at].folder;
-    !is_python(path) && by_folder(repo, folder, path).is_some()
+    !is_code(path) && by_folder(repo, folder, path).is_some()
 }

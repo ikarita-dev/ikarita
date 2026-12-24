@@ -1,0 +1,384 @@
+{
+  "format": 8,
+  "parts": [
+    {
+      "name": "airflow-dag:daily_sales",
+      "kind": "airflow-dag",
+      "role": "job",
+      "form": "plain",
+      "word": "Airflow DAG",
+      "label": "daily_sales",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "local-schedule",
+          "value": "@daily"
+        },
+        {
+          "name": "schedule-file",
+          "value": "dags/daily_sales.py"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "dags/daily_sales.py",
+        "line": 9
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "airflow-dag:weekly_report",
+      "kind": "airflow-dag",
+      "role": "job",
+      "form": "plain",
+      "word": "Airflow DAG",
+      "label": "weekly_report",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "local-schedule",
+          "value": "0 6 * * 1"
+        },
+        {
+          "name": "schedule-file",
+          "value": "dags/weekly_report.py"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "dags/weekly_report.py",
+        "line": 5
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "python-app:.",
+      "kind": "python-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Airflow project",
+      "label": ".",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "apache-airflow",
+        "pandas"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "requirements.txt"
+      ]
+    },
+    {
+      "name": "python-file:dags/by_hand.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "by_hand.py",
+      "parent": "python-folder:dags",
+      "outputs": [],
+      "description": {
+        "summary": "Repairs one day.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Repairs one day. A person starts it.",
+          "place": {
+            "path": "dags/by_hand.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "dags/by_hand.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "dags/by_hand.py"
+      ]
+    },
+    {
+      "name": "python-file:dags/daily_sales.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "daily_sales.py",
+      "parent": "python-folder:dags",
+      "outputs": [],
+      "description": {
+        "summary": "Adds up the sales of the day.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Adds up the sales of the day.",
+          "place": {
+            "path": "dags/daily_sales.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "dags/daily_sales.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "dags/daily_sales.py"
+      ]
+    },
+    {
+      "name": "python-file:dags/sales/add_up.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "add_up.py",
+      "parent": "python-folder:dags/sales",
+      "outputs": [],
+      "description": {
+        "summary": "Adds up one day of sales.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Adds up one day of sales.",
+          "place": {
+            "path": "dags/sales/add_up.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "dags/sales/add_up.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "dags/sales/add_up.py"
+      ]
+    },
+    {
+      "name": "python-file:dags/weekly_report.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "weekly_report.py",
+      "parent": "python-folder:dags",
+      "outputs": [],
+      "description": {
+        "summary": "Writes the report of the week.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Writes the report of the week.",
+          "place": {
+            "path": "dags/weekly_report.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "dags/weekly_report.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "dags/weekly_report.py"
+      ]
+    },
+    {
+      "name": "python-folder:dags",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "dags",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "dags/by_hand.py",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "python-folder:dags/sales",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "sales",
+      "parent": "python-folder:dags",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "dags/sales/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "dags/sales/__init__.py"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "airflow-dag:daily_sales",
+      "to": "python-file:dags/daily_sales.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs",
+          "place": {
+            "path": "dags/daily_sales.py",
+            "line": 9
+          },
+          "name": "daily_sales"
+        }
+      ]
+    },
+    {
+      "from": "airflow-dag:weekly_report",
+      "to": "python-file:dags/weekly_report.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs",
+          "place": {
+            "path": "dags/weekly_report.py",
+            "line": 5
+          },
+          "name": "weekly_report"
+        }
+      ]
+    },
+    {
+      "from": "python-file:dags/daily_sales.py",
+      "to": "python-file:dags/sales/add_up.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "dags/daily_sales.py",
+            "line": 7
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "cron jobs of the server: no file of the repository declares them",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "functions and classes that a signal, a plugin or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

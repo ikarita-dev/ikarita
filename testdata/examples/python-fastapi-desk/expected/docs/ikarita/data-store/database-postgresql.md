@@ -44,6 +44,8 @@ None.
 
 - [FastAPI app `backend`](../python-app/backend.md) · exact · package `psycopg`, package `sqlmodel`, and 2 relations of parts inside · [`backend/pyproject.toml:3`](../../../backend/pyproject.toml#L3)
 
+Indirect: 1 more part, through the parts above.
+
 ## Neighbours
 
 ```mermaid

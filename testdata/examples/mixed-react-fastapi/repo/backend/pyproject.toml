@@ -1,0 +1,4 @@
+[project]
+name = "market-api"
+description = "The API of a market."
+dependencies = ["fastapi>=0.140"]

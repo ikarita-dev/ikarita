@@ -7,7 +7,7 @@ use ikarita_model::{
     StableName,
 };
 
-use super::{NO_SERVER, Servers, calls_uses};
+use super::{MANY_SERVERS, NO_SERVER, Servers, calls_uses};
 use crate::run::ReaderFacts;
 
 const APP: PartKind = PartKind::new("app", Role::App, "app");
@@ -233,6 +233,104 @@ fn the_method_of_a_call_chooses_between_two_owners_of_a_path() {
             "file:app/javascript/player.js -> file:app/controllers/any.rb /items",
             "file:app/javascript/player.js -> file:app/controllers/history.rb /history",
             "file:app/javascript/player.js -> file:app/controllers/plays.rb /history",
+        ]
+    );
+    assert!(entries.is_empty());
+}
+
+/// A website of React and the parts of other Apps, each with one route file.
+fn beside(backends: &[(&str, &[(&str, &str)])]) -> Vec<PartFact> {
+    let mut parts = vec![
+        part(&APP, "app:web", None, "Vite website"),
+        part(&FILE, "file:web/a.ts", Some("app:web"), ""),
+    ];
+    for (app, files) in backends {
+        parts.push(part(&APP, app, None, "FastAPI app"));
+        for (file, label) in *files {
+            parts.push(route(part(&FILE, file, Some(app), ""), label));
+        }
+    }
+    parts
+}
+
+#[test]
+fn an_app_beside_the_website_answers_its_calls() {
+    let api: (&str, &[(&str, &str)]) = (
+        "app:api",
+        &[
+            ("file:api/items.py", "GET /api/v1/items/{id}"),
+            ("file:api/users.py", "POST /api/v1/users/"),
+            ("file:api/users2.py", "GET /api/v1/users/"),
+            ("file:api/all.py", "GET /{rest:path}"),
+            ("file:api/open.py", "GET /…/open"),
+        ],
+    );
+    let calls = || {
+        vec![
+            call("file:web/a.ts", "/api/v1/items/", true, 1),
+            with_method(
+                call("file:web/a.ts", "/api/v1/users", false, 2),
+                Some("POST"),
+            ),
+            with_method(call("file:web/a.ts", "/api/v1/users/", false, 3), None),
+            call("file:web/a.ts", "/shop/open", false, 4),
+        ]
+    };
+    let (uses, entries) = run(beside(&[api]), calls(), &Servers::default());
+    assert_eq!(
+        uses,
+        [
+            "file:web/a.ts -> file:api/items.py /api/v1/items/",
+            "file:web/a.ts -> file:api/users.py /api/v1/users",
+        ]
+    );
+    // No route has the first word of the last path.
+    assert_eq!(entries, [format!("{NO_SERVER} web/a.ts")]);
+    // The other App answers another path: the line stays. Two that answer
+    // one path give no line.
+    let other = ("app:mail", &[("file:mail/a.py", "GET /mail")][..]);
+    let (uses, _) = run(beside(&[api, other]), calls(), &Servers::default());
+    assert_eq!(uses.len(), 2);
+    let same = (
+        "app:old",
+        &[("file:old/a.py", "GET /api/v1/items/<int:id>")][..],
+    );
+    let (uses, entries) = run(beside(&[api, same]), calls(), &Servers::default());
+    assert_eq!(uses, ["file:web/a.ts -> file:api/users.py /api/v1/users"]);
+    assert_eq!(
+        entries,
+        [
+            format!("{MANY_SERVERS} web/a.ts"),
+            format!("{NO_SERVER} web/a.ts"),
+        ]
+    );
+}
+
+#[test]
+fn the_route_of_the_framework_wins_over_an_app_beside_it() {
+    let mut parts = beside(&[(
+        "app:api",
+        &[
+            ("file:api/a.py", "GET /api/a"),
+            ("file:api/b.py", "GET /api/b"),
+        ],
+    )]);
+    "Next.js app".clone_into(&mut parts[0].word);
+    parts.push(route(
+        part(&FILE, "file:web/api/a/route.ts", Some("app:web"), ""),
+        "GET /api/a",
+    ));
+    let calls = vec![
+        call("file:web/a.ts", "/api/a", false, 1),
+        call("file:web/a.ts", "/api/b", false, 2),
+        call("file:web/a.ts", "/api/c", false, 3),
+    ];
+    let (uses, entries) = run(parts, calls, &Servers::default());
+    assert_eq!(
+        uses,
+        [
+            "file:web/a.ts -> file:api/b.py /api/b",
+            "file:web/a.ts -> file:web/api/a/route.ts /api/a",
         ]
     );
     assert!(entries.is_empty());

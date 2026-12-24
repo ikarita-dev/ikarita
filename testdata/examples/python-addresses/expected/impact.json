@@ -1,0 +1,1048 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "python-app:cropper",
+        "boxes": [
+          {
+            "part": "python-app:web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:web",
+            "to": "python-app:cropper",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:web",
+        "boxes": [
+          {
+            "part": "python-app:cropper",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:telegram",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:card-printer.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:fast-paper.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:slow-mail.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:small-lab.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:stamps-of-the-world.dev",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:web",
+            "to": "python-app:cropper",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-app:web",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-app:web",
+            "to": "service:telegram",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-app:web",
+            "to": "web-address:card-printer.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-app:web",
+            "to": "web-address:fast-paper.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-app:web",
+            "to": "web-address:slow-mail.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-app:web",
+            "to": "web-address:small-lab.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-app:web",
+            "to": "web-address:stamps-of-the-world.dev",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:openai",
+        "boxes": [
+          {
+            "part": "python-app:web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:web",
+            "to": "service:openai",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:telegram",
+        "boxes": [
+          {
+            "part": "python-app:web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:web",
+            "to": "service:telegram",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "web-address:card-printer.dev",
+        "boxes": [
+          {
+            "part": "python-app:web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:web",
+            "to": "web-address:card-printer.dev",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "web-address:fast-paper.dev",
+        "boxes": [
+          {
+            "part": "python-app:web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:web",
+            "to": "web-address:fast-paper.dev",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "web-address:slow-mail.dev",
+        "boxes": [
+          {
+            "part": "python-app:web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:web",
+            "to": "web-address:slow-mail.dev",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "web-address:small-lab.dev",
+        "boxes": [
+          {
+            "part": "python-app:web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:web",
+            "to": "web-address:small-lab.dev",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "web-address:stamps-of-the-world.dev",
+        "boxes": [
+          {
+            "part": "python-app:web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:web",
+            "to": "web-address:stamps-of-the-world.dev",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-app:cropper",
+    "selected": [
+      {
+        "part": "python-app:cropper",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "python-file:cropper/app.py",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "python-app:web",
+    "selected": [
+      {
+        "part": "python-app:cropper",
+        "boxes": [
+          {
+            "part": "python-folder:web/postcards",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:web/postcards",
+            "to": "python-app:cropper",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:web",
+        "boxes": [
+          {
+            "part": "python-app:cropper",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:telegram",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:card-printer.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:fast-paper.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:slow-mail.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:small-lab.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:stamps-of-the-world.dev",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:web/postcards",
+            "to": "python-app:cropper",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:web/postcards",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:web/postcards",
+            "to": "service:telegram",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:web/postcards",
+            "to": "web-address:card-printer.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:web/postcards",
+            "to": "web-address:fast-paper.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:web/postcards",
+            "to": "web-address:slow-mail.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:web/postcards",
+            "to": "web-address:small-lab.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:web/postcards",
+            "to": "web-address:stamps-of-the-world.dev",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:web/postcards",
+        "boxes": [
+          {
+            "part": "python-app:cropper",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:telegram",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:card-printer.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:fast-paper.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:slow-mail.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:small-lab.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:stamps-of-the-world.dev",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:web/postcards",
+            "to": "python-app:cropper",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:web/postcards",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:web/postcards",
+            "to": "service:telegram",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:web/postcards",
+            "to": "web-address:card-printer.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:web/postcards",
+            "to": "web-address:fast-paper.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:web/postcards",
+            "to": "web-address:slow-mail.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:web/postcards",
+            "to": "web-address:small-lab.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:web/postcards",
+            "to": "web-address:stamps-of-the-world.dev",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:openai",
+        "boxes": [
+          {
+            "part": "python-folder:web/postcards",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:web/postcards",
+            "to": "service:openai",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:telegram",
+        "boxes": [
+          {
+            "part": "python-folder:web/postcards",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:web/postcards",
+            "to": "service:telegram",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "web-address:card-printer.dev",
+        "boxes": [
+          {
+            "part": "python-folder:web/postcards",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:web/postcards",
+            "to": "web-address:card-printer.dev",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "web-address:fast-paper.dev",
+        "boxes": [
+          {
+            "part": "python-folder:web/postcards",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:web/postcards",
+            "to": "web-address:fast-paper.dev",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "web-address:slow-mail.dev",
+        "boxes": [
+          {
+            "part": "python-folder:web/postcards",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:web/postcards",
+            "to": "web-address:slow-mail.dev",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "web-address:small-lab.dev",
+        "boxes": [
+          {
+            "part": "python-folder:web/postcards",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:web/postcards",
+            "to": "web-address:small-lab.dev",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "web-address:stamps-of-the-world.dev",
+        "boxes": [
+          {
+            "part": "python-folder:web/postcards",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:web/postcards",
+            "to": "web-address:stamps-of-the-world.dev",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:web/postcards",
+    "selected": [
+      {
+        "part": "python-app:cropper",
+        "boxes": [
+          {
+            "part": "python-file:web/postcards/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:web/postcards/pictures.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:web/postcards/main.py",
+            "to": "python-file:web/postcards/pictures.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:web/postcards/pictures.py",
+            "to": "python-app:cropper",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:web/postcards/main.py",
+        "boxes": [
+          {
+            "part": "python-app:cropper",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:web/postcards/pictures.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:web/postcards/printer.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:web/postcards/settings.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:openai",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:telegram",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "web-address:card-printer.dev",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "web-address:fast-paper.dev",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "web-address:slow-mail.dev",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "web-address:small-lab.dev",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "web-address:stamps-of-the-world.dev",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:web/postcards/main.py",
+            "to": "python-file:web/postcards/pictures.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:web/postcards/main.py",
+            "to": "python-file:web/postcards/printer.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:web/postcards/pictures.py",
+            "to": "python-app:cropper",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:web/postcards/pictures.py",
+            "to": "service:openai",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:web/postcards/pictures.py",
+            "to": "service:telegram",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:web/postcards/pictures.py",
+            "to": "web-address:small-lab.dev",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:web/postcards/printer.py",
+            "to": "python-file:web/postcards/settings.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:web/postcards/printer.py",
+            "to": "web-address:card-printer.dev",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:web/postcards/printer.py",
+            "to": "web-address:fast-paper.dev",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:web/postcards/printer.py",
+            "to": "web-address:slow-mail.dev",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:web/postcards/printer.py",
+            "to": "web-address:stamps-of-the-world.dev",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:web/postcards/pictures.py",
+        "boxes": [
+          {
+            "part": "python-app:cropper",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:web/postcards/main.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:telegram",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:small-lab.dev",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:web/postcards/main.py",
+            "to": "python-file:web/postcards/pictures.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:web/postcards/pictures.py",
+            "to": "python-app:cropper",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:web/postcards/pictures.py",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:web/postcards/pictures.py",
+            "to": "service:telegram",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:web/postcards/pictures.py",
+            "to": "web-address:small-lab.dev",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:web/postcards/printer.py",
+        "boxes": [
+          {
+            "part": "python-file:web/postcards/main.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:web/postcards/settings.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:card-printer.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:fast-paper.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:slow-mail.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:stamps-of-the-world.dev",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:web/postcards/main.py",
+            "to": "python-file:web/postcards/printer.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:web/postcards/printer.py",
+            "to": "python-file:web/postcards/settings.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:web/postcards/printer.py",
+            "to": "web-address:card-printer.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:web/postcards/printer.py",
+            "to": "web-address:fast-paper.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:web/postcards/printer.py",
+            "to": "web-address:slow-mail.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:web/postcards/printer.py",
+            "to": "web-address:stamps-of-the-world.dev",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:web/postcards/settings.py",
+        "boxes": [
+          {
+            "part": "python-file:web/postcards/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:web/postcards/printer.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:web/postcards/main.py",
+            "to": "python-file:web/postcards/printer.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:web/postcards/printer.py",
+            "to": "python-file:web/postcards/settings.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:web/postcards",
+        "boxes": [
+          {
+            "part": "python-app:cropper",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:telegram",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:card-printer.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:fast-paper.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:slow-mail.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:small-lab.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:stamps-of-the-world.dev",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:web/postcards/pictures.py",
+            "to": "python-app:cropper",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:web/postcards/pictures.py",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:web/postcards/pictures.py",
+            "to": "service:telegram",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:web/postcards/pictures.py",
+            "to": "web-address:small-lab.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:web/postcards/printer.py",
+            "to": "web-address:card-printer.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:web/postcards/printer.py",
+            "to": "web-address:fast-paper.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:web/postcards/printer.py",
+            "to": "web-address:slow-mail.dev",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:web/postcards/printer.py",
+            "to": "web-address:stamps-of-the-world.dev",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:openai",
+        "boxes": [
+          {
+            "part": "python-file:web/postcards/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:web/postcards/pictures.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:web/postcards/main.py",
+            "to": "python-file:web/postcards/pictures.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:web/postcards/pictures.py",
+            "to": "service:openai",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:telegram",
+        "boxes": [
+          {
+            "part": "python-file:web/postcards/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:web/postcards/pictures.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:web/postcards/main.py",
+            "to": "python-file:web/postcards/pictures.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:web/postcards/pictures.py",
+            "to": "service:telegram",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "web-address:card-printer.dev",
+        "boxes": [
+          {
+            "part": "python-file:web/postcards/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:web/postcards/printer.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:web/postcards/main.py",
+            "to": "python-file:web/postcards/printer.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:web/postcards/printer.py",
+            "to": "web-address:card-printer.dev",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "web-address:fast-paper.dev",
+        "boxes": [
+          {
+            "part": "python-file:web/postcards/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:web/postcards/printer.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:web/postcards/main.py",
+            "to": "python-file:web/postcards/printer.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:web/postcards/printer.py",
+            "to": "web-address:fast-paper.dev",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "web-address:slow-mail.dev",
+        "boxes": [
+          {
+            "part": "python-file:web/postcards/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:web/postcards/printer.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:web/postcards/main.py",
+            "to": "python-file:web/postcards/printer.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:web/postcards/printer.py",
+            "to": "web-address:slow-mail.dev",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "web-address:small-lab.dev",
+        "boxes": [
+          {
+            "part": "python-file:web/postcards/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:web/postcards/pictures.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:web/postcards/main.py",
+            "to": "python-file:web/postcards/pictures.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:web/postcards/pictures.py",
+            "to": "web-address:small-lab.dev",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "web-address:stamps-of-the-world.dev",
+        "boxes": [
+          {
+            "part": "python-file:web/postcards/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:web/postcards/printer.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:web/postcards/main.py",
+            "to": "python-file:web/postcards/printer.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:web/postcards/printer.py",
+            "to": "web-address:stamps-of-the-world.dev",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]
