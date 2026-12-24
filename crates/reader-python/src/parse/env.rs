@@ -49,12 +49,12 @@ pub(super) fn read(node: Node<'_>, source: &str, names: &Names) -> Option<EnvRea
         }
         "call" => {
             let full = names.full(node.child_by_field_name("function")?, source)?;
-            let argument = arguments(node, source).plain.first().copied();
+            let argument = || arguments(node, source).plain.first().copied();
             if matches!(
                 full.as_str(),
                 "os.getenv" | "os.environ.get" | "os.environ.pop"
             ) {
-                return given(argument);
+                return given(argument());
             }
             // These objects have no fixed name, so only a fixed name of a
             // variable counts.
@@ -62,9 +62,13 @@ pub(super) fn read(node: Node<'_>, source: &str, names: &Names) -> Option<EnvRea
                 Some((object, method)) if METHODS.contains(&method) => object,
                 _ => full.as_str(),
             };
-            let reader = matches!(object, "env" | "decouple.config" | "decouple.AutoConfig")
-                || object.ends_with(".env") && !object.starts_with("os.")
-                || (object == "config" && names.full(argument?, source).is_none());
+            let sure = matches!(object, "env" | "decouple.config" | "decouple.AutoConfig")
+                || object.ends_with(".env") && !object.starts_with("os.");
+            if !sure && object != "config" {
+                return None;
+            }
+            let argument = argument();
+            let reader = sure || names.full(argument?, source).is_none();
             let found = given(argument)?;
             (reader && found.name.is_some()).then_some(found)
         }

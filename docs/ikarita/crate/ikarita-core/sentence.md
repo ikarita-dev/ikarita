@@ -28,7 +28,7 @@ None.
 ## Used by
 
 - [module `ikarita-core::describe`](describe.md) · approximate · `use` line · [`crates/core/src/describe.rs:7`](../../../../crates/core/src/describe.rs#L7)
-- [module `ikarita-core::entries`](entries.md) · approximate · `use` line · [`crates/core/src/entries.rs:13`](../../../../crates/core/src/entries.rs#L13)
+- [module `ikarita-core::entries`](entries.md) · approximate · `use` line · [`crates/core/src/entries.rs:14`](../../../../crates/core/src/entries.rs#L14)
 
 Indirect: 22 more parts, through the parts above.
 

@@ -4,7 +4,7 @@ title: "ikarita spec 32e — the Python reader: parser, limits, speed, examples,
 description: "The parser tree-sitter-python with its measures (licence, Rust 1.89, size, speed, new syntax), the rule for a file with an error, the limits, the speed goal, the made-up example repositories of release A (a Django project, a FastAPI app with a frontend, a Flask app, a library, a workspace, scripts with no manifest, Python in a Rust repository, an AI app), the tests, the order of work in slices that each end with a commit, and the risks. The fifth of eight files on the Python reader. Built."
 tags: [ikarita, spec, python, issue-10]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T07:58:24+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T20:28:44+09:00" }
 ---
 
 This file is the fifth of eight files on the Python reader (release A).
@@ -65,7 +65,8 @@ seconds for a file in the parse child, 10 000 references for a file, 20 000
 kept code files. A TOML manifest has the limit of a `Cargo.toml`. The
 reader parses in **the parse child** (03e, D229), with the argument
 `python`: up to 64 files and 250 000 bytes in a request (D490). It walks the
-tree with a cursor and no recursion. A file that is not UTF-8 gives no
+tree one time, with a cursor and no recursion, into a list of its named
+nodes; each rule goes over this list. A file that is not UTF-8 gives no
 fact, also with another coding line (PEP 263): the entry of a file read in
 part.
 
@@ -78,11 +79,19 @@ The goal (D318): 1 000 code files of 5 KB in at most 1 second for the whole
 command `ikarita map`. The parse takes about 0.3 s of it. The work is
 linear: one parse for each file, one lookup for each imported name, and a
 memory for each followed name, so a chain of re-exports is walked once.
+The outputs of a notebook cost little more than the read and the hash of
+their file: the reader goes over a long string without a look at each byte.
 The largest app of the measure has 1 398 kept files.
 
 **Measured** (release build, the computer of the parser measures): the test
 of 1 000 files takes 0.62 s for the whole command. saleor (1 017 files on
 the map) takes 1.8 s, NetBox 1.2 s, open-webui with its frontend 1.6 s.
+
+**After one walk for each file** (user CPU time, the best of 6 runs in turns
+with the build before, load 5 to 6): MoviePilot (3 130 Python files, 42 MB)
+2.61 s before and 1.86 s after, saleor 1.04 and 0.85 s, langchain 1.24 and
+0.92 s, NetBox 1.20 and 1.00 s, open-webui 2.07 and 1.65 s. Most of what
+is left is the parse of tree-sitter.
 
 # The example repositories
 

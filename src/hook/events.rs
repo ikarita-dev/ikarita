@@ -185,7 +185,7 @@ fn map_index(
         }
     };
     // The entries of the description files follow their parts (29a).
-    let kept = keep(run, repository, (&tree, Side::Index), &stamp.version)?;
+    let kept = keep(run, repository, (&tree, Side::Index), stamp)?;
     kept.write_index(repository)?;
     let (files, actions, map) = map_into_folder(run, repository, (kept.made, kept.files))?;
     state.files = actions;

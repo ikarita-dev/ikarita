@@ -1,6 +1,7 @@
 use tree_sitter::Node;
 
 use super::collect::{Piece, pieces};
+use super::nodes::kind;
 use super::{arguments, bare, children, fixed_text, text};
 
 /// The most nodes of a small function.
@@ -10,6 +11,9 @@ const NODES: usize = 200;
 /// `def scoped(rule): return "/<org>{}".format(rule)` gives 0. So the end of
 /// a path stays known when a function puts something before it (32g, D709).
 pub(super) fn end_of(function: Node<'_>, source: &str) -> Option<usize> {
+    if !text(function, source).contains("return") {
+        return None;
+    }
     let names: Vec<&str> = children(function.child_by_field_name("parameters")?)
         .into_iter()
         .map(|node| match node.kind() {
@@ -28,7 +32,7 @@ pub(super) fn end_of(function: Node<'_>, source: &str) -> Option<usize> {
         if seen > NODES {
             return None;
         }
-        match node.kind() {
+        match kind(node) {
             "return_statement" => {
                 let end = end(*children(node).first()?, source)?;
                 if found.is_some_and(|known| known != end) {

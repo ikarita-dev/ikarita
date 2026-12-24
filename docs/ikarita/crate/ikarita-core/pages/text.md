@@ -28,6 +28,7 @@ None.
 
 ## Used by
 
+- [module `ikarita-core::entries`](../entries.md) · approximate · `use` line · [`crates/core/src/entries.rs:13`](../../../../../crates/core/src/entries.rs#L13)
 - [module `ikarita-core::pages::items`](items.md) · approximate · `use` line · [`crates/core/src/pages/items.rs:11`](../../../../../crates/core/src/pages/items.rs#L11)
 - [module `ikarita-core::pages::part_page`](part_page.md) · approximate · `use` line · [`crates/core/src/pages/part_page.rs:12`](../../../../../crates/core/src/pages/part_page.rs#L12)
 - [module `ikarita-core::pages::readme`](readme.md) · approximate · `use` line · [`crates/core/src/pages/readme.rs:9`](../../../../../crates/core/src/pages/readme.rs#L9)

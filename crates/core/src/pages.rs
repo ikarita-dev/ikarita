@@ -11,7 +11,7 @@ mod part_page;
 mod readme;
 mod relations;
 mod request;
-mod text;
+pub(crate) mod text;
 mod used_for;
 mod words;
 

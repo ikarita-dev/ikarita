@@ -48,6 +48,7 @@ pub use code_text::{CommentReader, NoComments};
 pub use content::{FileHash, PartContent};
 pub use entries::{
     DESCRIPTIONS, Entry, MOST_BYTES, code_hashes, entry_files, entry_text, put_entries, revision,
+    says_current,
 };
 pub use error::CoreError;
 pub use levels::{

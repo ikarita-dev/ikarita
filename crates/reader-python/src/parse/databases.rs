@@ -1,3 +1,5 @@
+use std::cell::LazyCell;
+
 use serde::{Deserialize, Serialize};
 use tree_sitter::Node;
 
@@ -98,7 +100,8 @@ pub(super) fn of_call(node: Node<'_>, source: &str, names: &Names) -> Option<Eng
         "identifier" => text(function, source),
         _ => return None,
     };
-    let given = arguments(node, source);
+    // Few calls have a name of the lists: only these need their arguments.
+    let given = LazyCell::new(|| arguments(node, source));
     let word = |engine: &'static str, how| {
         Some(EngineWord {
             engine: engine.to_owned(),

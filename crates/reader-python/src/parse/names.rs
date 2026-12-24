@@ -2,6 +2,7 @@ use std::collections::HashMap;
 
 use tree_sitter::Node;
 
+use super::nodes::kind;
 use super::{Import, Named, text};
 
 /// What each local name of a file stands for: the dotted name of the module
@@ -19,11 +20,11 @@ impl Names {
     pub(super) fn full(&self, node: Node<'_>, source: &str) -> Option<String> {
         let mut node = node;
         let mut tail: Vec<&str> = Vec::new();
-        while node.kind() == "attribute" {
+        while kind(node) == "attribute" {
             tail.push(text(node.child_by_field_name("attribute")?, source));
             node = node.child_by_field_name("object")?;
         }
-        if node.kind() != "identifier" {
+        if kind(node) != "identifier" {
             return None;
         }
         let head = text(node, source);

@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Finds the names of models, modules and classes that Django, SQLAlchemy and Celery take as strings.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4d469bb.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4d469bb. The code changed after this text.
 
 ## Entry points and pages
 
@@ -24,12 +24,14 @@ None.
 
 ## Uses
 
-- [module `ikarita-reader-python::parse::names`](names.md) · approximate · `use` line · [`crates/reader-python/src/parse/refs.rs:4`](../../../../../crates/reader-python/src/parse/refs.rs#L4)
+- [module `ikarita-reader-python::parse::names`](names.md) · approximate · `use` line · [`crates/reader-python/src/parse/refs.rs:6`](../../../../../crates/reader-python/src/parse/refs.rs#L6)
+
+Indirect: 1 more part, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-python::parse::calls`](calls.md) · approximate · path in the code · [`crates/reader-python/src/parse/calls.rs:55`](../../../../../crates/reader-python/src/parse/calls.rs#L55)
-- [module `ikarita-reader-python::parse::walk`](walk.md) · approximate · `use` line · [`crates/reader-python/src/parse/walk.rs:11`](../../../../../crates/reader-python/src/parse/walk.rs#L11)
+- [module `ikarita-reader-python::parse::walk`](walk.md) · approximate · `use` line · [`crates/reader-python/src/parse/walk.rs:12`](../../../../../crates/reader-python/src/parse/walk.rs#L12)
 
 Indirect: 5 more parts, through the parts above.
 

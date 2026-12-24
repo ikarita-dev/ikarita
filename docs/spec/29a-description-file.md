@@ -4,7 +4,7 @@ title: "ikarita spec 29a — the description file: descriptions outside the code
 description: "How a team keeps the description of each part in a file of docs/ikarita/descriptions/ in place of a comment in the code: the problem, the file and its entries, the hash of the code with no comments, the order of the sources, the quiet line of an old text, the kind of the file in the map folder, a folder that git ignores, and the move of an entry when a part moves. The first of three files. Built on 2026-12-23."
 tags: [ikarita, spec, descriptions, description-file]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T11:14:34+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T18:58:22+09:00" }
 ---
 
 This file is the first of three files on the description file. It says what the file is. The owner accepted the
@@ -357,6 +357,54 @@ stable name, and its entry must follow it.
   ikarita describe --prune` (exit as before: it never fails).
 - So the committed pages depend only on the commit (D69): the moves are a
   write of an input file at the commit, as the hook writes the map.
+
+# An update of the tool
+
+(D760) A newer version can find more in a part: a folder that the code
+serves becomes a part, and its files leave the App. Then the hash of the
+App changes, and its code did not. Without a rule, the card would say "The
+code changed after this text" until somebody writes the text again.
+
+**When `ikarita map` or the hook writes over the map of an older version,
+it gives an entry the hash of now when all of this is true:**
+
+1. `HEAD` has a map of an older version, and the same entry (each key).
+2. The page of the part at `HEAD` has the quiet line of this entry with no
+   "The code changed after this text". The older version compared the hash
+   by its own rules, so this page is its proof that the text was current.
+3. This version gives the part the same hash for the tree of `HEAD` and for
+   the tree that the command reads. So its code did not change after `HEAD`,
+   also not by a file that goes. The rules of "The hash of the code" decide:
+   a change of only comments, or of a file that is now in a part inside, is
+   no change of this part.
+
+- **Only `code` changes.** `text`, `by`, `at` and `commit` stay. One line says
+  it (`descriptions-renewed`, 10d).
+- **In all other cases the entry stays**, and the line shows as before: no
+  commit yet, no map at `HEAD`, no page of the part, a text that is not
+  committed, a text that was old already, or a tree of `HEAD` that gives no
+  map. The same version does nothing. A build from source does nothing,
+  because it does not raise the version of a map (11c).
+- **A merge** compares with `HEAD`, the branch that takes the other one. A
+  part that the merge changes keeps its line. After **one cherry-pick or one
+  revert**, the hook compares with the parent of the new commit (11a).
+- **A folder that git ignores:** no page of the commit has these texts, so
+  there is no proof, and the entry stays.
+- **An entry that comes later from a branch of the older version** stays too:
+  the map of `HEAD` is then not older. Write its text again.
+- **`check` never does it.** The new hash is in the description file of the
+  commit, so `check` needs no history and gives the same answer in a clone
+  with one commit.
+
+**The limit: a map that was not current at `HEAD`.** A rebase, a pick of
+several commits, a merge on GitHub or `git commit --no-verify` can change code
+with no new map. When the first map after it comes from a newer version, the
+page at `HEAD` still says that the text is current, and the rule hides that
+change. It hides only the quiet line, only for the parts whose hash the newer
+version changes, and only when nobody repaired the map: `ikarita check` in CI
+already failed on that commit. The tool cannot see it from `HEAD`, because it
+cannot make the map of the older version. To be sure, run `ikarita map` with
+the older version before the update.
 
 # Related
 
