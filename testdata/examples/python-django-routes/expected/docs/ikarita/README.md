@@ -12,7 +12,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## What the map did not look for
 
-- Python content folders and notebooks
+- Python notebooks
 - SQL tables
 - UTCP entry points
 - a static folder that a configuration of the framework moves

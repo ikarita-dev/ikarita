@@ -27,14 +27,14 @@ None.
 - [module `ikarita-reader-python::parse::expr`](expr.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/web.rs:4`](../../../../../crates/reader-python/src/parse/web.rs#L4)
 - [module `ikarita-reader-python::parse::walk`](walk.md) · approximate · `use` line · [`crates/reader-python/src/parse/web.rs:5`](../../../../../crates/reader-python/src/parse/web.rs#L5)
 
-Indirect: 15 more parts, through the parts above.
+Indirect: 16 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-python::parse::classes`](classes.md) · approximate · `use` line · [`crates/reader-python/src/parse/classes.rs:9`](../../../../../crates/reader-python/src/parse/classes.rs#L9)
 - [module `ikarita-reader-python::parse::sets`](sets.md) · approximate · `use` line · [`crates/reader-python/src/parse/sets.rs:5`](../../../../../crates/reader-python/src/parse/sets.rs#L5)
 - [module `ikarita-reader-python::parse::top`](top.md) · approximate · `use` line · [`crates/reader-python/src/parse/top.rs:8`](../../../../../crates/reader-python/src/parse/top.rs#L8)
-- [module `ikarita-reader-python::parse::walk`](walk.md) · approximate · path in the code · [`crates/reader-python/src/parse/walk.rs:85`](../../../../../crates/reader-python/src/parse/walk.rs#L85)
+- [module `ikarita-reader-python::parse::walk`](walk.md) · approximate · path in the code · [`crates/reader-python/src/parse/walk.rs:95`](../../../../../crates/reader-python/src/parse/walk.rs#L95)
 
 Indirect: 2 more parts, through the parts above.
 

@@ -1,0 +1,544 @@
+{
+  "format": 8,
+  "parts": [
+    {
+      "name": "content-folder:data",
+      "kind": "content-folder",
+      "role": "data",
+      "form": "plain",
+      "word": "content folder",
+      "label": "data",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .csv"
+        },
+        {
+          "name": "shown-at",
+          "value": "GET /plants/{name}/story, POST /plants"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "data/latin_names.csv",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "data/latin_names.csv"
+      ]
+    },
+    {
+      "name": "content-folder:herbarium/prompts",
+      "kind": "content-folder",
+      "role": "data",
+      "form": "plain",
+      "word": "content folder",
+      "label": "herbarium/prompts",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .md"
+        },
+        {
+          "name": "shown-at",
+          "value": "GET /plants/{name}/story, POST /plants"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "herbarium/prompts/oak.md",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "herbarium/prompts/oak.md",
+        "herbarium/prompts/rose.md"
+      ]
+    },
+    {
+      "name": "content-folder:models",
+      "kind": "content-folder",
+      "role": "data",
+      "form": "plain",
+      "word": "content folder",
+      "label": "models",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .joblib"
+        },
+        {
+          "name": "shown-at",
+          "value": "GET /plants/{name}/story, POST /plants"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "models/plants.joblib",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "models/plants.joblib"
+      ]
+    },
+    {
+      "name": "python-app:.",
+      "kind": "python-app",
+      "role": "app",
+      "form": "plain",
+      "word": "FastAPI app",
+      "label": "herbarium",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "Names a plant from a photo and tells its story.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "Names a plant from a photo and tells its story.",
+          "place": {
+            "path": "pyproject.toml",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [
+        "fastapi",
+        "pandas"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "pyproject.toml",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "exports/rows.csv",
+        "pyproject.toml"
+      ]
+    },
+    {
+      "name": "python-file:herbarium/config.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "config.py",
+      "parent": "python-folder:herbarium",
+      "outputs": [],
+      "description": {
+        "summary": "Says where the files are.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Says where the files are.",
+          "place": {
+            "path": "herbarium/config.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "herbarium/config.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "herbarium/config.py"
+      ]
+    },
+    {
+      "name": "python-file:herbarium/main.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "main.py",
+      "parent": "python-folder:herbarium",
+      "outputs": [],
+      "description": {
+        "summary": "Answers the questions about the plants.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Answers the questions about the plants.",
+          "place": {
+            "path": "herbarium/main.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /plants/{name}/story",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "herbarium/main.py",
+            "line": 10
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /plants",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "herbarium/main.py",
+            "line": 15
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "herbarium/main.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "herbarium/main.py"
+      ]
+    },
+    {
+      "name": "python-file:herbarium/names.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "names.py",
+      "parent": "python-folder:herbarium",
+      "outputs": [],
+      "description": {
+        "summary": "Names a plant with the trained model.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Names a plant with the trained model.",
+          "place": {
+            "path": "herbarium/names.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "herbarium/names.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "herbarium/names.py"
+      ]
+    },
+    {
+      "name": "python-file:herbarium/stories.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "stories.py",
+      "parent": "python-folder:herbarium",
+      "outputs": [],
+      "description": {
+        "summary": "Writes the story of a plant with a prompt from the folder prompts.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Writes the story of a plant with a prompt from the folder prompts.",
+          "place": {
+            "path": "herbarium/stories.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "herbarium/stories.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "herbarium/stories.py"
+      ]
+    },
+    {
+      "name": "python-folder:herbarium",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "herbarium",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "herbarium/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "herbarium/__init__.py"
+      ]
+    },
+    {
+      "name": "service:openai",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "AI service",
+      "label": "OpenAI",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "openai >=2.1 in pyproject.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "pyproject.toml",
+        "line": 4
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "python-app:.",
+      "to": "service:openai",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "pyproject.toml",
+            "line": 4
+          },
+          "name": "openai"
+        }
+      ]
+    },
+    {
+      "from": "python-file:herbarium/main.py",
+      "to": "python-file:herbarium/names.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "herbarium/main.py",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:herbarium/main.py",
+      "to": "python-file:herbarium/stories.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "herbarium/main.py",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:herbarium/names.py",
+      "to": "content-folder:data",
+      "exact": false,
+      "found": [
+        {
+          "fact": "reads-folder",
+          "place": {
+            "path": "herbarium/names.py",
+            "line": 8
+          },
+          "name": "data"
+        }
+      ]
+    },
+    {
+      "from": "python-file:herbarium/names.py",
+      "to": "content-folder:models",
+      "exact": false,
+      "found": [
+        {
+          "fact": "reads-folder",
+          "place": {
+            "path": "herbarium/names.py",
+            "line": 7
+          },
+          "name": "models"
+        }
+      ]
+    },
+    {
+      "from": "python-file:herbarium/names.py",
+      "to": "python-file:herbarium/config.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "herbarium/names.py",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:herbarium/stories.py",
+      "to": "content-folder:herbarium/prompts",
+      "exact": false,
+      "found": [
+        {
+          "fact": "reads-folder",
+          "place": {
+            "path": "herbarium/stories.py",
+            "line": 10
+          },
+          "name": "herbarium/prompts"
+        }
+      ]
+    },
+    {
+      "from": "python-file:herbarium/stories.py",
+      "to": "service:openai",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "herbarium/stories.py",
+            "line": 4
+          },
+          "name": "openai"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Python notebooks",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "content folders that the code names by a path that is not a fixed text",
+      "place": {
+        "path": "herbarium/stories.py",
+        "line": 15
+      }
+    },
+    {
+      "text": "cron jobs of the server: no file of the repository declares them",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "functions and classes that a signal, a plugin or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

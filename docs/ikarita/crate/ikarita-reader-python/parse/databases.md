@@ -30,7 +30,7 @@ None.
 
 - [module `ikarita-reader-python::parse::calls`](calls.md) · approximate · path in the code · [`crates/reader-python/src/parse/calls.rs:52`](../../../../../crates/reader-python/src/parse/calls.rs#L52)
 - [module `ikarita-reader-python::parse::classes`](classes.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/classes.rs:4`](../../../../../crates/reader-python/src/parse/classes.rs#L4)
-- [module `ikarita-reader-python::parse::walk`](walk.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/walk.rs:13`](../../../../../crates/reader-python/src/parse/walk.rs#L13)
+- [module `ikarita-reader-python::parse::walk`](walk.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/walk.rs:14`](../../../../../crates/reader-python/src/parse/walk.rs#L14)
 
 Indirect: 4 more parts, through the parts above.
 

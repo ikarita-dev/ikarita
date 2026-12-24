@@ -29,7 +29,7 @@ pub(crate) const NO_CODE: &str = "jobs whose code is not on the map";
 pub(crate) const IN_CODE_JOBS: &str = "job schedules in code";
 pub(crate) const SERVER_CRON: &str =
     "cron jobs of the server: no file of the repository declares them";
-pub(crate) const LATER: [&str; 1] = ["Python content folders and notebooks"];
+pub(crate) const LATER: [&str; 1] = ["Python notebooks"];
 
 /// Each fixed text of `notLookedFor` that the reader gives (09c): a test
 /// checks that each one is safe as markdown.
@@ -60,6 +60,7 @@ pub fn not_looked_for_texts() -> Vec<String> {
         IN_CODE_JOBS,
         SERVER_CRON,
         ikarita_model::HOST_NOT_FIXED,
+        ikarita_model::FOLDER_NOT_FIXED,
     ]
     .into_iter()
     .chain(LATER)

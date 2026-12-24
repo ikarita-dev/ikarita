@@ -16,6 +16,7 @@ mod expr;
 mod jobs;
 mod names;
 mod path;
+mod reads;
 mod refs;
 mod script;
 mod sets;
@@ -34,6 +35,7 @@ pub(crate) use errors::has_error;
 pub(crate) use expr::{Call, Expr, HOLE};
 pub(crate) use jobs::{Planned, Timer};
 pub(crate) use path::FilePath;
+pub(crate) use reads::{FoundRead, ReadFrom};
 pub(crate) use refs::{RefKind, StringRef};
 pub(crate) use settings::Setting;
 pub(crate) use setup::{Setup, script};
@@ -133,6 +135,12 @@ pub(crate) struct PyFile {
     /// What it says about routes, commands, tools and templates (32f).
     pub web: Web,
     pub addresses: Addresses,
+    /// The paths that it reads (32g), and the first read whose path is not
+    /// a fixed text.
+    pub reads: Vec<FoundRead>,
+    pub read_dynamic: Option<u32>,
+    /// The names of the top level that hold a path, for the other files.
+    pub paths: BTreeMap<String, FilePath>,
     /// The ports that a program of the file listens on.
     pub ports: Vec<u16>,
     /// The schedules that it declares (32g).

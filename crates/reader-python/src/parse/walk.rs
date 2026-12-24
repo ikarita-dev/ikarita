@@ -6,7 +6,8 @@ use super::address::{addresses, is_client};
 use super::collect::{Collector, is_alone};
 use super::errors::errors;
 use super::names::{Names, imports};
-use super::path::{Paths, path};
+use super::path::{FilePath, Paths, path};
+use super::reads::{has_read, reads};
 use super::refs::of_type;
 use super::setup::{Texts, texts};
 use super::top::{Statements, top};
@@ -65,6 +66,15 @@ fn signs(text: &str) -> usize {
     text.matches("://").count()
 }
 
+/// True for a name whose path another file can use: a path from the file, or
+/// a text with a name such as `DATA_DIR`.
+fn names_a_path((name, path): &(String, FilePath)) -> bool {
+    path.from_file
+        || ["DIR", "PATH", "FOLDER", "FILE", "ROOT"]
+            .iter()
+            .any(|word| name.contains(word))
+}
+
 /// The facts of a tree.
 pub(super) fn facts_of(tree: &Tree, source: &str) -> PyFile {
     let (partial, limit) = errors(tree, source);
@@ -95,10 +105,19 @@ pub(super) fn facts_of(tree: &Tree, source: &str) -> PyFile {
     // A file is walked again only when its code can hold an address: many
     // files have one only in the comment of their licence.
     let client = walk.file.imports.iter().any(|i| is_client(&i.module));
-    if client || signs(source) > walk.quoted {
+    let address = client || signs(source) > walk.quoted;
+    let read = has_read(source);
+    if address || read {
         let collector = Collector::new(tree, source, limit);
-        addresses(&collector, &walk.names, &mut walk.file);
+        if address {
+            addresses(&collector, &walk.names, &mut walk.file);
+        }
+        if read {
+            reads(&collector, &walk.names, &mut walk.file);
+        }
     }
+    let paths = std::mem::take(&mut walk.paths);
+    walk.file.paths = paths.into_iter().filter(names_a_path).collect();
     let statements = std::mem::take(&mut walk.statements);
     let root = tree.root_node();
     top(

@@ -18,6 +18,7 @@ mod pages;
 mod parse;
 mod parts;
 mod paths;
+mod reads;
 mod resolve;
 mod routes;
 mod run;

@@ -29,7 +29,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-python::parse::walk`](walk.md) · approximate · path in the code · [`crates/reader-python/src/parse/walk.rs:240`](../../../../../crates/reader-python/src/parse/walk.rs#L240)
+- [module `ikarita-reader-python::parse::walk`](walk.md) · approximate · path in the code · [`crates/reader-python/src/parse/walk.rs:259`](../../../../../crates/reader-python/src/parse/walk.rs#L259)
 
 Indirect: 6 more parts, through the parts above.
 

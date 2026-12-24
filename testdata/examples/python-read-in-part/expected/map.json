@@ -239,15 +239,15 @@
   ],
   "notLookedFor": [
     {
-      "text": "Python content folders and notebooks",
-      "place": null
-    },
-    {
       "text": "Python files that the map reads only in part",
       "place": {
         "path": "parts/broken.py",
         "line": null
       }
+    },
+    {
+      "text": "Python notebooks",
+      "place": null
     },
     {
       "text": "SQL tables",

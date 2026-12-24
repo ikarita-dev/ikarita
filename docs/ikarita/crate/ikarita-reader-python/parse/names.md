@@ -34,6 +34,7 @@ None.
 - [module `ikarita-reader-python::parse::env`](env.md) · approximate · `use` line · [`crates/reader-python/src/parse/env.rs:4`](../../../../../crates/reader-python/src/parse/env.rs#L4)
 - [module `ikarita-reader-python::parse::expr`](expr.md) · approximate · `use` line · [`crates/reader-python/src/parse/expr.rs:4`](../../../../../crates/reader-python/src/parse/expr.rs#L4)
 - [module `ikarita-reader-python::parse::path`](path.md) · approximate · `use` line · [`crates/reader-python/src/parse/path.rs:6`](../../../../../crates/reader-python/src/parse/path.rs#L6)
+- [module `ikarita-reader-python::parse::reads`](reads.md) · approximate · `use` line · [`crates/reader-python/src/parse/reads.rs:6`](../../../../../crates/reader-python/src/parse/reads.rs#L6)
 - [module `ikarita-reader-python::parse::refs`](refs.md) · approximate · `use` line · [`crates/reader-python/src/parse/refs.rs:4`](../../../../../crates/reader-python/src/parse/refs.rs#L4)
 - [module `ikarita-reader-python::parse::settings`](settings.md) · approximate · `use` line · [`crates/reader-python/src/parse/settings.rs:4`](../../../../../crates/reader-python/src/parse/settings.rs#L4)
 - [module `ikarita-reader-python::parse::top`](top.md) · approximate · `use` line · [`crates/reader-python/src/parse/top.rs:6`](../../../../../crates/reader-python/src/parse/top.rs#L6)

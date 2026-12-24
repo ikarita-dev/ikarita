@@ -245,6 +245,13 @@ at = 2026-12-24T07:57:40+09:00
 commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
 code = "sha256:cfa4bbbdca9c3d8d"
 
+["module:ikarita-reader-python::parse::reads"]
+text = "Finds the paths that the code of a file reads, for example a CSV file, a prompt or a trained model."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T10:35:42+09:00
+commit = "904fc59cf0f76e825b7653ed89144b92d8ac39e7"
+code = "sha256:fcf5106fa679a05f"
+
 ["module:ikarita-reader-python::parse::refs"]
 text = "Finds the names of models, modules and classes that Django, SQLAlchemy and Celery take as strings."
 by = "claude-code/claude-opus-5-6"
@@ -314,6 +321,13 @@ by = "claude-code/claude-opus-5-6"
 at = 2026-12-24T07:57:47+09:00
 commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
 code = "sha256:c3d61e3cc90b7d9a"
+
+["module:ikarita-reader-python::reads"]
+text = "Turns the paths that the code reads into paths of the repository, for the content folders."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T10:35:43+09:00
+commit = "904fc59cf0f76e825b7653ed89144b92d8ac39e7"
+code = "sha256:6b37310528c3d78f"
 
 ["module:ikarita-reader-python::resolve"]
 text = "Finds the files that an import reaches, and follows a name through the __init__.py files to the file that defines it."

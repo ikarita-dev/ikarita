@@ -1,0 +1,4 @@
+[project]
+name = "herbarium"
+description = "Names a plant from a photo and tells its story."
+dependencies = ["fastapi>=0.140", "pandas>=3.0", "joblib>=1.5", "openai>=2.1"]

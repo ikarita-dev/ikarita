@@ -19,8 +19,9 @@ struct Scope<'s> {
 pub(super) struct Collector<'t, 's> {
     pub source: &'s str,
     scopes: Vec<Scope<'s>>,
-    /// `None` for a name with two values in one place: no value is sure.
-    values: HashMap<(usize, String), Option<Node<'t>>>,
+    /// The value of each name, with the place where its code stands; `None`
+    /// for a name with two values in one place: no value is sure.
+    values: HashMap<(usize, String), Option<(usize, Node<'t>)>>,
     /// Each call with its place.
     pub calls: Vec<(Node<'t>, usize)>,
     /// Each string that is no docstring; true when more text follows it.
@@ -131,6 +132,7 @@ impl<'t, 's> Collector<'t, 's> {
             return;
         };
         let name = text(left, self.source);
+        let here = scope;
         let (scope, name) = match left.kind() {
             // `self.base` belongs to the class around the method.
             "attribute" if name.starts_with("self.") => {
@@ -143,7 +145,7 @@ impl<'t, 's> Collector<'t, 's> {
         self.values
             .entry((scope, name))
             .and_modify(|value| *value = None)
-            .or_insert(Some(right));
+            .or_insert(Some((here, right)));
     }
 
     fn class_of(&self, mut scope: usize) -> Option<usize> {
@@ -166,13 +168,12 @@ impl<'t, 's> Collector<'t, 's> {
                 let found = self.scopes.iter().position(|scope| scope.class == object);
                 found.filter(|_| !object.is_empty())?
             };
-            let value = self.values.get(&(class, format!("self.{last}")))?;
-            return value.map(|value| (class, value));
+            return *self.values.get(&(class, format!("self.{last}")))?;
         }
         let mut at = scope;
         loop {
             if let Some(value) = self.values.get(&(at, name.to_owned())) {
-                return value.map(|value| (at, value));
+                return *value;
             }
             if at == 0 {
                 return None;

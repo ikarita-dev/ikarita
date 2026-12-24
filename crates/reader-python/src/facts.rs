@@ -1,6 +1,6 @@
 use std::collections::BTreeSet;
 
-use ikarita_model::{Facts, Place, ReaderError};
+use ikarita_model::{FOLDER_NOT_FIXED, Facts, Place, ReaderError};
 
 use crate::apps::{PyFiles, Source};
 use crate::entries::{self, LATER, OVER_FILES, SERVER_CRON, STRINGS, UNREADABLE, entry};
@@ -12,6 +12,7 @@ use crate::lines::lines;
 use crate::look::Look;
 use crate::parts::{name, parts};
 use crate::paths::{Repo, is_python};
+use crate::reads;
 use crate::resolve::{Modules, Search};
 use crate::run::{Run, packages};
 use crate::services::services;
@@ -39,6 +40,17 @@ pub(crate) fn facts(repo: &Repo<'_>, run: &Run, files: &PyFiles) -> Result<Facts
     list.extend(entry_points::add(repo, &look, &kept, &mut parts));
     let jobs = jobs(&look, &kept, &parts)?;
     list.extend(jobs.entries);
+    let mut found = Vec::new();
+    for (at, mine) in kept.iter().enumerate() {
+        for path in mine {
+            let (Some(file), Some(from)) = (files.code(path), parts.of_file.get(*path)) else {
+                continue;
+            };
+            let open = file.read_dynamic.map(|line| Place::line(path, line));
+            list.extend(open.map(|place| entry(FOLDER_NOT_FIXED, Some(place))));
+            found.extend(reads::of_file(&look, repo, (at, mine), from, path, file));
+        }
+    }
     let lines = lines(repo, run, &kept, files, &parts)?;
     list.extend(lines.entries);
     // A file beside the module of a project that builds Rust code is on no
@@ -86,6 +98,7 @@ pub(crate) fn facts(repo: &Repo<'_>, run: &Run, files: &PyFiles) -> Result<Facts
         variables: services.variables,
         addresses: services.addresses,
         local_calls: services.locals,
+        reads: found,
         listens: services.listens,
         not_owned,
         not_looked_for: list,
