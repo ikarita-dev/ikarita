@@ -14,6 +14,7 @@
 
 use ikarita_model::NAME;
 
+mod comments;
 mod policy;
 pub mod served;
 pub mod service;
@@ -163,15 +164,15 @@ pub fn named(text: &str, version: &str) -> String {
         .replace("{{VERSION}}", version)
 }
 
-/// The joined style.
+/// The joined style, with no comment (D785).
 #[must_use]
 pub fn style(version: &str) -> String {
-    named(STYLE.1, version)
+    named(&comments::style(STYLE.1), version)
 }
 
 /// The joined script of a mode: `"use strict";` and one function that
 /// runs at once, with the files of the mode inside it in the order of the
-/// list (16a, D335).
+/// list (16a, D335), with no comment line (D785).
 #[must_use]
 pub fn script(version: &str, mode: Mode) -> String {
     let joined: String = SCRIPT
@@ -181,7 +182,7 @@ pub fn script(version: &str, mode: Mode) -> String {
         .collect();
     format!(
         "\"use strict\";\n(function () {{\n{}}})();\n",
-        named(&joined, version)
+        named(&comments::script(&joined), version)
     )
 }
 

@@ -765,6 +765,8 @@ version = "0.1.0-alpha.27"
 dependencies = [
  "ikarita-model",
  "sha2",
+ "tree-sitter",
+ "tree-sitter-javascript",
 ]
 
 [[package]]

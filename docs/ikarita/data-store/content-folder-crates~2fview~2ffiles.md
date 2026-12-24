@@ -29,7 +29,7 @@ None.
 
 ## Used by
 
-- [crate `ikarita-view`](../crate/ikarita-view.md) · approximate · reads `crates/view/files`, and reads `crates/view/files`, 1 relation of a part inside · [`crates/view/src/lib.rs:134`](../../../crates/view/src/lib.rs#L134)
+- [crate `ikarita-view`](../crate/ikarita-view.md) · approximate · reads `crates/view/files`, and reads `crates/view/files`, 1 relation of a part inside · [`crates/view/src/lib.rs:135`](../../../crates/view/src/lib.rs#L135)
 
 Indirect: 2 more parts, through the parts above.
 

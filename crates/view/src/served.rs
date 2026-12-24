@@ -31,7 +31,12 @@ pub fn files(version: &str) -> Vec<ServedFile> {
     FILES
         .iter()
         .map(|(path, kind, text)| {
-            let text = super::named(text, version);
+            let text = if *kind == JS {
+                super::comments::script(text)
+            } else {
+                super::comments::style(text)
+            };
+            let text = super::named(&text, version);
             ServedFile {
                 path,
                 kind,
