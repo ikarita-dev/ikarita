@@ -49,6 +49,8 @@ pub(crate) struct Web {
     pub functions: Vec<Function>,
     /// The first line that gives a program sub-commands with `argparse`.
     pub argparse: Option<u32>,
+    /// True when the file runs as a program: `if __name__ == "__main__":`.
+    pub runs: bool,
 }
 
 /// One function or method.

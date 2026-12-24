@@ -1,4 +1,5 @@
 use super::{Manifest, is_development, required};
+use crate::parse::script;
 use crate::paths::{file_name, folder_of, join};
 
 /// The `requirements.txt` at the path, with the files that it names with
@@ -101,7 +102,9 @@ pub(crate) fn setup_cfg(path: &str, text: &str) -> Option<Manifest> {
                 }
             }
             ("options.packages.find", "where") => manifest.root(value),
-            ("options.entry_points", "console_scripts") => manifest.scripts = true,
+            ("options.entry_points", "console_scripts" | "gui_scripts") => {
+                manifest.scripts.extend(script(value));
+            }
             _ => {}
         }
     }

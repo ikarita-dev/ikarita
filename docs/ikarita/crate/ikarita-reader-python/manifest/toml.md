@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Reads pyproject.toml (the standard form, Poetry, uv, maturin) and Pipfile with the line of each package.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4d469bb.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4d469bb. The code changed after this text.
 
 ## Entry points and pages
 

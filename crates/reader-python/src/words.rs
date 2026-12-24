@@ -49,7 +49,7 @@ pub(crate) fn words(run: &Run, at: usize, kept: &[&str], files: &PyFiles) -> Wor
     let app = &run.apps.list[at];
     let manifest = run.apps.manifest(at);
     let package = manifest.is_some_and(|manifest| manifest.package);
-    let scripts = manifest.is_some_and(|manifest| manifest.scripts);
+    let scripts = manifest.is_some_and(|manifest| !manifest.scripts.is_empty());
     let mut made: BTreeSet<Made> = BTreeSet::new();
     let mut imports: BTreeSet<&str> = BTreeSet::new();
     for file in kept.iter().filter_map(|path| files.code(path)) {

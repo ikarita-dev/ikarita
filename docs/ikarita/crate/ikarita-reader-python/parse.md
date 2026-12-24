@@ -29,12 +29,13 @@ None.
 ## Used by
 
 - [module `ikarita-reader-python::apps`](apps.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-python/src/apps.rs:7`](../../../../crates/reader-python/src/apps.rs#L7)
+- [module `ikarita-reader-python::commands`](commands.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`crates/reader-python/src/commands.rs:7`](../../../../crates/reader-python/src/commands.rs#L7)
 - [module `ikarita-reader-python::comments`](comments.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/comments.rs:4`](../../../../crates/reader-python/src/comments.rs#L4)
 - [module `ikarita-reader-python::databases`](databases.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/databases.rs:7`](../../../../crates/reader-python/src/databases.rs#L7)
 - [module `ikarita-reader-python::describe`](describe.md) · approximate · `use` line · [`crates/reader-python/src/describe.rs:4`](../../../../crates/reader-python/src/describe.rs#L4)
 - [module `ikarita-reader-python::entries`](entries.md) · approximate · `use` line · [`crates/reader-python/src/entries.rs:5`](../../../../crates/reader-python/src/entries.rs#L5)
 - [module `ikarita-reader-python::look`](look.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/look.rs:4`](../../../../crates/reader-python/src/look.rs#L4)
-- [module `ikarita-reader-python::manifest`](manifest.md) · approximate · `use` line · [`crates/reader-python/src/manifest.rs:1`](../../../../crates/reader-python/src/manifest.rs#L1)
+- [module `ikarita-reader-python::manifest`](manifest.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-python/src/manifest.rs:1`](../../../../crates/reader-python/src/manifest.rs#L1)
 - [module `ikarita-reader-python::pages`](pages.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-python/src/pages.rs:7`](../../../../crates/reader-python/src/pages.rs#L7)
 - [module `ikarita-reader-python::resolve`](resolve.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-python/src/resolve.rs:5`](../../../../crates/reader-python/src/resolve.rs#L5)
 - [module `ikarita-reader-python::routes`](routes.md) · approximate · `use` line, path in the code, and 6 relations of parts inside · [`crates/reader-python/src/routes.rs:7`](../../../../crates/reader-python/src/routes.rs#L7)
@@ -51,7 +52,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 17 parts inside, 0 related parts outside and 41 relations.
+This part has 17 parts inside, 1 related part outside and 42 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -86,5 +87,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-reader-python::parse::doc`](parse/doc.md) · Turns a docstring into a description: it cleans the spaces and drops a title, the sections of arguments and a licence. · uses 0, used by 2
 - [module `ikarita-reader-python::parse::errors`](parse/errors.md) · Finds the errors of a parsed file and the part that still counts, and knows the two gaps of the grammar. · uses 0, used by 1
 - [module `ikarita-reader-python::parse::names`](parse/names.md) · Reads the imports of a file and says what each local name stands for. · uses 0, used by 9
-- [module `ikarita-reader-python::parse::script`](parse/script.md) · Reads the packages in the inline metadata of a script. · uses 0, used by 1
+- [module `ikarita-reader-python::parse::script`](parse/script.md) · Reads the packages in the inline metadata of a script. · uses 0, used by 2
 - [module `ikarita-reader-python::parse::setup`](parse/setup.md) · Reads the fixed texts of the call in a setup.py. · uses 0, used by 3

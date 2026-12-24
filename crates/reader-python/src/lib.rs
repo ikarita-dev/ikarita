@@ -1,6 +1,7 @@
 #![forbid(unsafe_code)]
 
 mod apps;
+mod commands;
 mod comments;
 mod databases;
 mod describe;

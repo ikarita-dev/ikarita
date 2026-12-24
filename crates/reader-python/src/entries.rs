@@ -21,6 +21,8 @@ pub(crate) const NOT_ON_MAP: &str = "routes whose controller is not on the map";
 pub(crate) const PATH_NOT_FIXED: &str = "routes whose path is not a fixed text";
 pub(crate) const PACKAGE_ROUTES: &str = "routes that a package adds";
 pub(crate) const VIEW_NOT_FIXED: &str = "views with a name that is not a fixed text";
+pub(crate) const COMMAND_NOT_FIXED: &str = "commands with a name that is not a fixed text";
+pub(crate) const ARGPARSE: &str = "commands of argparse";
 pub(crate) const LATER: [&str; 1] = ["Python schedules, addresses, content folders and notebooks"];
 
 /// Each fixed text of `notLookedFor` that the reader gives (09c): a test
@@ -44,6 +46,8 @@ pub fn not_looked_for_texts() -> Vec<String> {
         PATH_NOT_FIXED,
         PACKAGE_ROUTES,
         VIEW_NOT_FIXED,
+        COMMAND_NOT_FIXED,
+        ARGPARSE,
     ]
     .into_iter()
     .chain(LATER)

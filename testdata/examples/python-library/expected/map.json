@@ -106,7 +106,17 @@
       },
       "facts": [],
       "tags": [],
-      "entryPoints": [],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "parcel",
+          "pattern": "python-script",
+          "place": {
+            "path": "src/parcel/cli.py",
+            "line": 9
+          }
+        }
+      ],
       "pages": [],
       "code": {
         "path": "src/parcel/cli.py",

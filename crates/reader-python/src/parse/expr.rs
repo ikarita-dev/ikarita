@@ -125,6 +125,7 @@ impl Eval<'_> {
                 .map_or(Expr::Other, Expr::Name),
             "true" => Expr::Name("True".to_owned()),
             "false" => Expr::Name("False".to_owned()),
+            "none" => Expr::Name("None".to_owned()),
             "lambda" => Expr::Lambda,
             "list" | "tuple" | "set" => Expr::List(self.all(children(node), depth)),
             "list_splat" => children(node).first().map_or(Expr::Other, |inner| {

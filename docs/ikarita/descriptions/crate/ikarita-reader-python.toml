@@ -21,6 +21,27 @@ at = 2026-12-24T07:57:25+09:00
 commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
 code = "sha256:6f04b14b9df8b5b0"
 
+["module:ikarita-reader-python::commands"]
+text = "Finds the commands that a person can type: the scripts of the manifest, the commands of Django and the groups of a library."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T09:35:46+09:00
+commit = "b062ca1d216e19b467e252435656222e38a235e5"
+code = "sha256:ce9df26f19071d6c"
+
+["module:ikarita-reader-python::commands::graph"]
+text = "Collects the commands of Click, Typer and Flask, and the group that holds each one."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T09:35:47+09:00
+commit = "b062ca1d216e19b467e252435656222e38a235e5"
+code = "sha256:a6b13a1f48c74e14"
+
+["module:ikarita-reader-python::commands::groups"]
+text = "Gives each command of a group its full text, from the program to its own name."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T09:35:48+09:00
+commit = "b062ca1d216e19b467e252435656222e38a235e5"
+code = "sha256:1fea726cb9663976"
+
 ["module:ikarita-reader-python::comments"]
 text = "Finds the comments and the docstrings of a Python file, so that a new text is no change of the code."
 by = "claude-code/claude-opus-5-6"

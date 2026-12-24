@@ -18,7 +18,7 @@ x-ikarita-format: "1"
 
 ## Entry points and pages
 
-None.
+- CLI `manage.py close_orders` · [`orders/management/commands/close_orders.py:6`](../../../../../../../orders/management/commands/close_orders.py#L6)
 
 ## Uses
 

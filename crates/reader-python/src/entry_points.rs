@@ -3,6 +3,7 @@ use std::collections::{BTreeSet, HashMap};
 use ikarita_model::{EntryPoint, Interface, NotLookedFor, Page, PartFact, Place};
 
 use crate::apps::PyFiles;
+use crate::commands::commands;
 use crate::look::Look;
 use crate::pages::Pages;
 use crate::parts::Parts;
@@ -94,6 +95,20 @@ pub(crate) fn add(
         );
     }
     for (at, mine) in kept.iter().enumerate() {
+        let found = commands(&look, at, mine);
+        list.extend(found.entries);
+        for command in found.list {
+            let part = of_file.get(&command.place.path);
+            items.entry_point(
+                part.map(|name| name.as_str()),
+                EntryPoint {
+                    interface: Interface::Cli,
+                    label: command.label,
+                    pattern: command.pattern.to_owned(),
+                    place: command.place,
+                },
+            );
+        }
         let pages = Pages::new(&look, repo, at, mine);
         for path in mine {
             let Some(file) = files.code(path) else {

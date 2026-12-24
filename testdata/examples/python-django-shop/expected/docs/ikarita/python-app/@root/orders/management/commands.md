@@ -18,7 +18,7 @@ No description yet.
 
 ## Entry points and pages
 
-None.
+- CLI `manage.py close_orders` · [Python file `orders/management/commands/close_orders.py`](commands/close_orders~2epy.md) · [`orders/management/commands/close_orders.py:6`](../../../../../../orders/management/commands/close_orders.py#L6)
 
 ## Uses
 

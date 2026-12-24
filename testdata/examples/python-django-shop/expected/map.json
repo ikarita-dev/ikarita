@@ -426,7 +426,17 @@
       },
       "facts": [],
       "tags": [],
-      "entryPoints": [],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "manage.py close_orders",
+          "pattern": "django-command",
+          "place": {
+            "path": "orders/management/commands/close_orders.py",
+            "line": 6
+          }
+        }
+      ],
       "pages": [],
       "code": {
         "path": "orders/management/commands/close_orders.py",

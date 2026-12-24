@@ -18,7 +18,7 @@ x-ikarita-format: "1"
 
 ## Entry points and pages
 
-None.
+- CLI `parcel` · [Python file `src/parcel/cli.py`](parcel/cli~2epy.md) · [`src/parcel/cli.py:9`](../../../../../src/parcel/cli.py#L9)
 
 ## Uses
 

@@ -13,8 +13,8 @@ pub(crate) struct Setup {
     pub requires: Vec<(String, u32)>,
     /// `package_dir={"": "src"}`.
     pub root: Option<String>,
-    /// True when it has `console_scripts`.
-    pub scripts: bool,
+    /// The commands of `console_scripts` and `gui_scripts`.
+    pub scripts: Vec<(String, String)>,
 }
 
 /// The fixed texts of a list, each with its line.
@@ -61,6 +61,40 @@ pub(super) fn setup(call: Node<'_>, source: &str, lists: &HashMap<String, Texts>
         root,
         scripts: given
             .of(&["entry_points"])
-            .is_some_and(|node| text(node, source).contains("console_scripts")),
+            .map(|node| scripts(node, source))
+            .unwrap_or_default(),
     }
+}
+
+/// The name and the target of `shop = shop.cli:main`.
+pub(crate) fn script(line: &str) -> Option<(String, String)> {
+    let (name, target) = line.split_once('=')?;
+    let (name, target) = (name.trim(), target.trim());
+    (!name.is_empty()).then(|| (name.to_owned(), target.to_owned()))
+}
+
+/// The commands of `entry_points`: a dictionary of lists, or the text of an
+/// INI file.
+fn scripts(node: Node<'_>, source: &str) -> Vec<(String, String)> {
+    let of = |name: &str| matches!(name, "console_scripts" | "gui_scripts");
+    if let Some(ini) = fixed_text(node, source) {
+        let mut inside = false;
+        let lines = ini.lines().map(str::trim).filter(|line| {
+            if let Some(name) = line.strip_prefix('[') {
+                inside = of(name.trim_end_matches(']').trim());
+                return false;
+            }
+            inside
+        });
+        return lines.filter_map(script).collect();
+    }
+    children(node)
+        .into_iter()
+        .filter_map(|pair| {
+            let key = fixed_text(pair.child_by_field_name("key")?, source)?;
+            of(&key).then(|| pair.child_by_field_name("value"))?
+        })
+        .flat_map(|list| texts(list, source))
+        .filter_map(|(line, _)| script(&line))
+        .collect()
 }

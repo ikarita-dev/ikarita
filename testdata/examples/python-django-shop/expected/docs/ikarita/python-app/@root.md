@@ -25,6 +25,7 @@ Not on the map: 2 tests, 2 scripts, 2 configuration files.
 - REST `ANY /admin/*` · [Django URLs `config/urls.py`](@root/config/urls~2epy.md) · [`config/urls.py:5`](../../../config/urls.py#L5)
 - REST `ANY /orders/` · [Django views `orders/views.py`](@root/orders/views~2epy.md) · [`orders/views.py:7`](../../../orders/views.py#L7)
 - REST `ANY /orders/<int:pk>/refund/` · [Django views `orders/views.py`](@root/orders/views~2epy.md) · [`orders/views.py:11`](../../../orders/views.py#L11)
+- CLI `manage.py close_orders` · [Python file `orders/management/commands/close_orders.py`](@root/orders/management/commands/close_orders~2epy.md) · [`orders/management/commands/close_orders.py:6`](../../../orders/management/commands/close_orders.py#L6)
 - Page `orders/list.html` · [Django views `orders/views.py`](@root/orders/views~2epy.md) · [`orders/templates/orders/list.html`](../../../orders/templates/orders/list.html)
 
 ## Uses

@@ -133,6 +133,11 @@ impl Walk<'_> {
             "call" => self.call(node, above),
             "decorated_definition" => self.decorated(node),
             "for_statement" => self.each_of(node),
+            "if_statement" if above.is_empty() || above == ["module"] => {
+                let test = node.child_by_field_name("condition");
+                self.file.web.runs |=
+                    test.is_some_and(|test| text(test, self.source).starts_with("__name__"));
+            }
             "typed_parameter" => self.parameter(node),
             "class_definition" => {
                 self.made_class(node);

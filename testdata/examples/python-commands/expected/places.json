@@ -1,0 +1,607 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 387,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 326.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 192.8,
+        "height": 28,
+        "text": "python-commands · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-commands",
+          "x": 122.9,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        }
+      ],
+      "contains": "M193.4 64C193.4 95 140.4 95 140.4 126L140.4 142L140.4 148",
+      "boxes": [
+        {
+          "part": "python-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 91.4,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "python-app:.",
+      "width": 820,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 214.4,
+        "height": 28,
+        "text": "Flask app parcel · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-commands",
+          "x": 278.1,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "python-app:.",
+          "text": "parcel",
+          "x": 453.1,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M497.5 64C497.5 95 151.2 95 151.2 126L151.2 142L151.2 148",
+      "boxes": [
+        {
+          "part": "python-file:weigh.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-folder:depot",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-folder:parcel",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "python-folder:depot",
+      "width": 422,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 51.2,
+        "y": 134,
+        "width": 319.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 65.2,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "folder depot · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-commands",
+          "x": 30,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "python-app:.",
+          "text": "parcel",
+          "x": 205,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:depot",
+          "text": "depot",
+          "x": 311,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M351.5 64C351.5 95 158 95 158 126L158 142L158 148",
+      "boxes": [
+        {
+          "part": "python-folder:depot/management",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 109,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "python-folder:depot/management",
+      "width": 567,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 105.7,
+        "y": 134,
+        "width": 355.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 119.7,
+        "y": 148,
+        "width": 221.6,
+        "height": 28,
+        "text": "folder management · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-commands",
+          "x": 30,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "python-app:.",
+          "text": "parcel",
+          "x": 205,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:depot",
+          "text": "depot",
+          "x": 311,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:depot/management",
+          "text": "management",
+          "x": 417,
+          "y": 30,
+          "width": 120,
+          "height": 34
+        }
+      ],
+      "contains": "M477 64C477 95 230.5 95 230.5 126L230.5 142L230.5 148",
+      "boxes": [
+        {
+          "part": "python-folder:depot/management/commands",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 181.5,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "python-folder:depot/management/commands",
+      "width": 688,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 173.1,
+        "y": 134,
+        "width": 341.2,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 187.1,
+        "y": 148,
+        "width": 207.2,
+        "height": 28,
+        "text": "Django commands · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-commands",
+          "x": 30,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "python-app:.",
+          "text": "parcel",
+          "x": 205,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:depot",
+          "text": "depot",
+          "x": 311,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:depot/management",
+          "text": "management",
+          "x": 417,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "python-folder:depot/management/commands",
+          "text": "commands",
+          "x": 553,
+          "y": 30,
+          "width": 104.4,
+          "height": 34
+        }
+      ],
+      "contains": "M605.2 64C605.2 95 290.7 95 290.7 126L290.7 142L290.7 148",
+      "boxes": [
+        {
+          "part": "python-file:depot/management/commands/close_day.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 241.7,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:depot/management/commands/_shared.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 241.7,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-file:depot/management/commands/close_day.py",
+          "to": "python-file:depot/management/commands/_shared.py",
+          "removed": false,
+          "path": "M343.7 298L343.7 345",
+          "arrow": {
+            "x": 343.7,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-folder:parcel",
+      "width": 1058,
+      "height": 628,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 998,
+        "height": 492,
+        "heightNow": 492
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 192.8,
+        "height": 28,
+        "text": "folder parcel · 8 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-commands",
+          "x": 344.1,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "python-app:.",
+          "text": "parcel",
+          "x": 519.1,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:parcel",
+          "text": "parcel",
+          "x": 625.1,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M669.5 64C669.5 95 140.4 95 140.4 126L140.4 142L140.4 148",
+      "boxes": [
+        {
+          "part": "python-file:parcel/__main__.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:parcel/admin.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:parcel/web.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-folder:parcel/report",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 784,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:parcel/cli.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 427,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:parcel/labels.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 189,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:parcel/users.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 427,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:parcel/config.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 665,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-file:parcel/__main__.py",
+          "to": "python-file:parcel/cli.py",
+          "removed": false,
+          "path": "M172 298C172 321.5 529 321.5 529 345",
+          "arrow": {
+            "x": 529,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:parcel/admin.py",
+          "to": "python-file:parcel/users.py",
+          "removed": false,
+          "path": "M410 298L410 344L410 456C410 475.5 529 475.5 529 495",
+          "arrow": {
+            "x": 529,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:parcel/cli.py",
+          "to": "python-file:parcel/labels.py",
+          "removed": false,
+          "path": "M529 448C529 471.5 252.2 471.5 252.2 495",
+          "arrow": {
+            "x": 252.2,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:parcel/labels.py",
+          "to": "python-file:parcel/config.py",
+          "removed": false,
+          "path": "M329.8 502C329.8 476 767 469 767 495",
+          "arrow": {
+            "x": 767,
+            "y": 502,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-folder:parcel/report",
+      "width": 536,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 104.5,
+        "y": 134,
+        "width": 326.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 118.5,
+        "y": 148,
+        "width": 192.8,
+        "height": 28,
+        "text": "folder report · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-commands",
+          "x": 30,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "python-app:.",
+          "text": "parcel",
+          "x": 205,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:parcel",
+          "text": "parcel",
+          "x": 311,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:parcel/report",
+          "text": "report",
+          "x": 417,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M461.4 64C461.4 95 214.9 95 214.9 126L214.9 142L214.9 148",
+      "boxes": [
+        {
+          "part": "python-file:parcel/report/__main__.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 165.9,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    }
+  ],
+  "compared": null
+}

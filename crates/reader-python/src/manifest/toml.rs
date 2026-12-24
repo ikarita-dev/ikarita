@@ -131,10 +131,16 @@ pub(crate) fn pyproject(path: &str, text: &str) -> Pyproject {
             manifest.description =
                 text("description").map(|(text, line)| (text, path.to_owned(), line));
         }
-        manifest.scripts |= part
-            .get("scripts")
-            .and_then(Item::as_table_like)
-            .is_some_and(|table| !table.is_empty());
+        for key in ["scripts", "gui-scripts"] {
+            let table = part.get(key).and_then(Item::as_table_like);
+            for (name, item) in table.map(TableLike::iter).into_iter().flatten() {
+                // Poetry also writes `{ reference = "shop:main" }`.
+                let inner = || item.as_table_like()?.get("reference")?.as_str();
+                let target = item.as_str().or_else(inner).unwrap_or_default();
+                let script = (name.to_owned(), target.to_owned());
+                manifest.scripts.push(script);
+            }
+        }
     }
     if let Some(project) = project {
         manifest.requires = file.required(project.get("dependencies"));

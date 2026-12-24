@@ -29,6 +29,7 @@ None.
 
 ## Used by
 
+- [module `ikarita-reader-python::commands`](commands.md) · approximate · `use` line · [`crates/reader-python/src/commands.rs:5`](../../../../crates/reader-python/src/commands.rs#L5)
 - [module `ikarita-reader-python::facts`](facts.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/facts.rs:6`](../../../../crates/reader-python/src/facts.rs#L6)
 - [module `ikarita-reader-python::lines`](lines.md) · approximate · `use` line · [`crates/reader-python/src/lines.rs:6`](../../../../crates/reader-python/src/lines.rs#L6)
 - [module `ikarita-reader-python::pages`](pages.md) · approximate · `use` line · [`crates/reader-python/src/pages.rs:5`](../../../../crates/reader-python/src/pages.rs#L5)
@@ -39,23 +40,4 @@ Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_model("crate ikarita-model · library"):::outside
-  crate__ikarita_reader_python__entries["module entries"]:::this
-  crate__ikarita_reader_python__facts["module facts"]
-  crate__ikarita_reader_python__lines["module lines"]
-  crate__ikarita_reader_python__pages["module pages"]
-  crate__ikarita_reader_python__parse["module parse"]
-  crate__ikarita_reader_python__routes["module routes"]
-  crate__ikarita_reader_python__services["module services"]
-  crate__ikarita_reader_python__entries -.-> crate__ikarita_model
-  crate__ikarita_reader_python__entries -.-> crate__ikarita_reader_python__parse
-  crate__ikarita_reader_python__facts -.-> crate__ikarita_reader_python__entries
-  crate__ikarita_reader_python__lines -.-> crate__ikarita_reader_python__entries
-  crate__ikarita_reader_python__pages -.-> crate__ikarita_reader_python__entries
-  crate__ikarita_reader_python__routes -.-> crate__ikarita_reader_python__entries
-  crate__ikarita_reader_python__services -.-> crate__ikarita_reader_python__entries
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

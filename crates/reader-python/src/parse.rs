@@ -31,7 +31,7 @@ pub(crate) use expr::{Call, Expr, HOLE};
 pub(crate) use path::FilePath;
 pub(crate) use refs::{RefKind, StringRef};
 pub(crate) use settings::Setting;
-pub(crate) use setup::Setup;
+pub(crate) use setup::{Setup, script};
 pub(crate) use web::{Act, Function, Set, Web};
 
 /// The most references of one file that count (32e).
