@@ -37,8 +37,7 @@
 }
 .mark-word { border-color: var(--mk); background: var(--mk); color: var(--bg); }
 .box.indirect .mark-word { background: var(--box); color: var(--mk); }
-.box.marked .l1 { flex-wrap: wrap; align-content: flex-start; }
-.path-box.marked .l1 { flex-wrap: nowrap; gap: 5px; }
+.path-box.marked .l1 { gap: 5px; }
 .path-box .mark-word { padding: 0 3px; }
 .stale-word { align-self: flex-start; margin-top: 1px; font-weight: 600; border-color: var(--earth); background: var(--box); color: var(--earth); }
 .box.stale .summary { -webkit-line-clamp: 1; line-clamp: 1; }
