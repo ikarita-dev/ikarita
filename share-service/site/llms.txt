@@ -32,7 +32,7 @@
 - For PHP: the apps of Laravel, Symfony and CakePHP, Composer packages and
   plain PHP, with their classes, services and static folder, and the
   routes, views, commands and declared schedules of the frameworks. Not
-  yet: the routes that a package adds.
+  yet: the routes that a package adds. Not planned: the hooks of WordPress.
 - Not covered yet: content and static folders of Go and Rust, and the
   source folder of a Wrangler file.
 

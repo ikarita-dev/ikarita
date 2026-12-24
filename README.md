@@ -21,56 +21,64 @@ always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.21`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.22`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.20`: the map shows what a user of a PHP app can
-reach. This is the second of three small releases for PHP.
+New since `0.1.0-alpha.21`: the map shows what a PHP app does with no user,
+and what it reaches outside. This is the last of three releases for PHP:
+Laravel, Symfony, CakePHP and plain PHP are complete as planned.
 
-- **Routes.** The card of a controller of Laravel, Symfony or CakePHP lists
-  its routes, for example `GET /orders/{order}`, each at the line of the
-  method that answers. A route with its code in the route file is on the
-  card of the app.
-- **Views.** The card also lists the views that the file shows, for example
-  `orders/show.blade.php` or a page of Inertia.
-- **Commands.** The card of an Artisan, Symfony or CakePHP command shows its
-  name, for example `orders:close`.
-- **No wrong address.** A part of a path that the code gives only when it
-  runs shows as `…`, for example `GET /…/map`.
+- **Schedules.** Each schedule that a Laravel or a Symfony app declares, for
+  example `Schedule::command('orders:close')->daily()` or `#[AsCronTask]`,
+  is a job box. A line goes to the code that it runs, and the card shows
+  the time as the code writes it.
+- **Services by address.** A request to a fixed address, for example with
+  `Http::get`, Guzzle or curl, gives a line to the service of its host.
+- **Content folders.** A folder of files that the PHP code reads is one box,
+  and its card lists the routes that show the content (`shown at`).
+- **From the browser to the controller.** A `fetch('/api/orders')` in the
+  JavaScript of a PHP app gives a dashed line to the controller of that
+  route.
 
-We compared the map with the API routes that three public projects publish
-(BookStack, wallabag and Passbolt): the map finds all 154.
+For each language:
 
-**What the map does not find yet in PHP:**
+- A Rails route with a part of its path that is not a fixed text now shows,
+  with `…` for that part, as in PHP.
+- A folder with a template that a part shows is no content folder.
+- The button that makes a card large covers no text of the card.
 
-- the schedules, the services that the code reaches by an address, and the
-  content folders: they come with `0.1.0-alpha.22`;
+**What the map does not find in PHP:**
+
 - the routes that a package adds, for example `Auth::routes()`, Filament or
   API Platform, and the routes of another framework, for example Slim;
+- a schedule whose time or command the code makes when it runs. CakePHP
+  declares no schedule in its code;
 - the content of a Blade, Twig or CakePHP template;
-- the class that a service container, a facade or a hook gives. So a
-  WordPress site gets boxes for its files, but no line for its hooks.
+- the class that a service container, a facade or a hook gives. A WordPress
+  site gets boxes for its files, but no line for its hooks. This is not
+  planned.
 
 "Known limits" has the complete list.
 
-**When you update from `0.1.0-alpha.20`,** the committed map changes one
+**When you update from `0.1.0-alpha.21`,** the committed map changes one
 time:
 
 - CI installs the version that the CI job file names. So CI stays on
-  `0.1.0-alpha.20` until you commit the new map.
-- With `0.1.0-alpha.21`, `ikarita check` fails until you run
+  `0.1.0-alpha.21` until you commit the new map.
+- With `0.1.0-alpha.22`, `ikarita check` fails until you run
   `ikarita map`, or commit, one time. Commit `docs/ikarita/`, `AGENTS.md`
   and the CI job file together.
-- **With no PHP code,** only the version changes.
-- **With PHP code,** no page comes or goes. The routes, the views and the
-  commands come into the pages of their files, of the folders around them
-  and of the app. The first page has new lines in "What the map did not
-  look for".
-- Your descriptions stay as they are.
-- Then each person of the team needs `0.1.0-alpha.21`: an older ikarita
+- **With PHP code,** the map gets a page for each schedule, each new service
+  and each content folder. The pages of the parts around them change, and
+  so does "What the map did not look for" on the first page.
+- **With a Rails app,** a route with a part that is not fixed comes into the
+  page of its controller.
+- **With other code,** most repositories change only their version. When a
+  content folder holds a template that a part shows, its page goes.
+- Then each person of the team needs `0.1.0-alpha.22`: an older ikarita
   never writes over the map of a newer one, and its `ikarita check` says
   which version to install.
 - A link that an older ikarita shared still opens, with the view of its
@@ -124,14 +132,14 @@ With Rust and [cargo-binstall](https://github.com/cargo-bins/cargo-binstall),
 cargo downloads the same binary, with no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.21
+cargo binstall ikarita@0.1.0-alpha.22
 ```
 
 Or build it from source. `cargo install` needs Rust 1.89 or later and a C
 compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.21
+cargo install ikarita --locked --version 0.1.0-alpha.22
 ```
 
 Each version is a pre-release for now, so both cargo commands name it.
@@ -562,7 +570,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.21+source`). The first release
+with `+source` (for example `0.1.0-alpha.22+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that

@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-24"
 description: "The state of the work on ikarita: the published version, the release that is prepared, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T09:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T10:06:20+09:00" }
 ---
 
 # Handoff — the state of 2026-12-24
@@ -17,13 +17,14 @@ and the newest entries of the [log](/log.md).
 - **Published:** `0.1.0-alpha.21` (2026-12-24), tag `v0.1.0-alpha.21` on
   `b2738dca`. Fourteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
+- **Prepared, not published:** `0.1.0-alpha.22` (section 2).
 - **Ruby is complete:** releases A, B and C (specs `27a` to `27e`) are in
   `0.1.0-alpha.13`, `0.1.0-alpha.14` and `0.1.0-alpha.15`. Issue #8 is
   closed.
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `feat/php-c`, `feat/python-a` and
+- **Branches with work on them:** `release/0.1.0-alpha.22`, `feat/python-a` and
   `feat/python-b` (section 3), and the branches of the audit (below). `feat/description-file`, `chore/ci-macos-and-prompt` and
   `release/0.1.0-alpha.19` are merged into `development`; delete them only
   with the owner's yes.
@@ -40,6 +41,13 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.22`** (prepared on `release/0.1.0-alpha.22`, not
+  published): release C of the PHP reader
+  ([31f](/spec/31f-php-jobs-addresses.md), D580 to D584 and D656 to D659):
+  the schedules of Laravel and Symfony, the services by address, the
+  content folders and the calls of the JavaScript. A Rails route with a part
+  that is not fixed shows with `…`. No new crate. Issue #9 closes when it is
+  published.
 - **`0.1.0-alpha.21`** (run 51471196311): release B of the PHP reader
   ([31e](/spec/31e-php-routes-views.md)): the routes of Laravel, Symfony
   and CakePHP, the views and the commands. BookStack, wallabag and Passbolt
@@ -70,8 +78,7 @@ The order of the next releases (the owner, 2026-12-23):
 1. **PHP (issue #9), in three small releases** (specs `31a` to `31g`):
    release A is `0.1.0-alpha.20` (section 2). Release B, `0.1.0-alpha.21`,
    is published too: the routes, the views and the commands.
-   Release C, `0.1.0-alpha.22`, is built on `feat/php-c` (31f) and waits for
-   its release: the schedules, the addresses, the content folders and the
+   Release C, `0.1.0-alpha.22` (31f), is prepared (section 2): the schedules, the addresses, the content folders and the
    calls of the JavaScript. Issue #9 closes with this release.
 2. **Python (issue #10).** Its release A is in build on `feat/python-a`.
 3. **Release B of the content folders and the static folders:** Go, Rust
@@ -96,7 +103,7 @@ The order of the next releases (the owner, 2026-12-23):
   repositories), #20 (polish the grid of dots; it waits for the end of the
   holidays).
 - **Sizes:** the page `example-fleet` is 283 421 of 285 000 bytes. The page
-  script and style in mode `local` are 177 259 of 180 000 bytes.
+  script and style in mode `local` are 177 647 of 180 000 bytes.
 - **Known points of the map from the Ruby tests:** dense model folders,
   a long list of entry points on the card of a Rails app, no phone layout
   of the map.
