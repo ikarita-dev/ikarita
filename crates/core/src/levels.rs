@@ -8,7 +8,7 @@ mod lines;
 mod one_map;
 mod texts;
 
-use std::collections::HashSet;
+use std::collections::{BTreeSet, HashSet};
 
 use ikarita_model::{Map, Relation, StableName};
 
@@ -72,6 +72,16 @@ pub struct LevelPicture {
     /// The folders at the top with no part of the picture in their box, in
     /// the order of the list "Parts" (33a, D759).
     pub quiet: Vec<TopFolder>,
+    /// The folder at the top that holds the parts of the picture: it is
+    /// there one time, open around them (33c, D839).
+    pub holder: Option<Holder>,
+}
+
+/// An open folder at the top, and the parts in it.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Holder {
+    pub folder: TopFolder,
+    pub parts: BTreeSet<StableName>,
 }
 
 /// One box of the path row: the name of a folder or a part, `None` for the
@@ -181,6 +191,7 @@ impl Level {
             outside: Vec::new(),
             request: self.request.clone(),
             quiet: Vec::new(),
+            holder: None,
         }
     }
 

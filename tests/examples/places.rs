@@ -8,8 +8,8 @@ use std::path::Path;
 
 use ikarita::places_json::places_json;
 use ikarita_core::places_checks::{problems, rows_of_now};
-use ikarita_core::{CoreMap, LevelPlaces, page_levels, places};
-use ikarita_model::Map;
+use ikarita_core::{Band, CoreMap, LevelPlaces, page_levels, places};
+use ikarita_model::{Map, Role};
 
 use super::extra::compare;
 use super::harness::{Run, Update};
@@ -46,6 +46,7 @@ pub fn all_places(
             let open = placed.open.as_ref().map_or("level 1", |name| name.as_str());
             problems(placed)
                 .into_iter()
+                .chain(beside_its_folder(placed, made))
                 .map(move |problem| format!("{open}: {problem}"))
         })
         .collect();
@@ -57,6 +58,29 @@ pub fn all_places(
             broken.join("\n")
         ))
     }
+}
+
+/// A part of code beside the box of its own folder (33a, rule 1; D839): the
+/// folder is there one time and holds it. An App has the name of its row.
+fn beside_its_folder(placed: &LevelPlaces, made: &CoreMap) -> Vec<String> {
+    let quiet = placed.quiet.iter().flat_map(|quiet| &quiet.boxes);
+    let quiet: Vec<String> = quiet.map(|place| format!("{}/", place.path)).collect();
+    let parts = placed.boxes.iter().filter(|item| item.band == Band::Code);
+    let parts = parts.filter_map(|item| {
+        let mut parts = made.map.parts.iter();
+        parts.find(|part| part.name == item.part && part.role == Role::Inside)
+    });
+    let mut problems = Vec::new();
+    for part in parts {
+        for folder in quiet.iter().filter(|f| part.code.path.starts_with(*f)) {
+            // The parts of two folders: each label starts with its folder.
+            let first = folder.split('/').next().unwrap_or_default();
+            if !part.label.starts_with(first) {
+                problems.push(format!("{} is beside its folder {folder}", part.name));
+            }
+        }
+    }
+    problems
 }
 
 /// Compares (or writes) `places.json`. `compared` is the map of

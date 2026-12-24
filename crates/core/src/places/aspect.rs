@@ -102,6 +102,7 @@ mod tests {
                 .collect(),
             request: None,
             quiet: Vec::new(),
+            holder: None,
         }
     }
 

@@ -92,15 +92,15 @@
     },
     {
       "open": "crate:items-worker",
-      "width": 745,
-      "height": 436,
+      "width": 618,
+      "height": 460,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 242,
-        "width": 685,
-        "height": 192,
-        "heightNow": 192
+        "width": 540,
+        "height": 216,
+        "heightNow": 216
       },
       "head": {
         "x": 44,
@@ -113,7 +113,7 @@
         {
           "name": null,
           "text": "rust-pattern-worker-router",
-          "x": 92.8,
+          "x": 110.8,
           "y": 30,
           "width": 226.8,
           "height": 34
@@ -121,21 +121,34 @@
         {
           "name": "crate:items-worker",
           "text": "items-worker",
-          "x": 353.6,
+          "x": 371.6,
           "y": 30,
           "width": 135.6,
           "height": 34
         }
       ],
-      "contains": "M421.4 64C421.4 87 394 87 394 110L394 180C394 207 158.4 207 158.4 234L158.4 250L158.4 256",
+      "contains": "M439.4 64C439.4 87 412 87 412 110L412 180C412 207 158.4 207 158.4 234L158.4 250L158.4 256",
       "boxes": [
+        {
+          "part": "dir:src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 50,
+          "y": 296,
+          "width": 500,
+          "height": 150,
+          "look": "frame",
+          "name": "src/"
+        },
         {
           "part": "js-app:web",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 205,
+          "x": 223,
           "y": 118,
           "width": 172,
           "height": 54
@@ -146,8 +159,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 70,
-          "y": 310,
+          "x": 88,
+          "y": 334,
           "width": 204,
           "height": 96
         },
@@ -157,8 +170,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 308,
-          "y": 310,
+          "x": 326,
+          "y": 334,
           "width": 204,
           "height": 96
         }
@@ -168,25 +181,14 @@
           "from": "js-app:web",
           "to": "module:items-worker::items",
           "removed": false,
-          "path": "M291 172C291 203 375.5 203 375.5 234L375.5 250L375.5 248L375.5 292C375.5 297.5 410 297.5 410 303",
+          "path": "M309 172C309 203 381 203 381 234L381 250L381 248L381 292C381 309.5 428 309.5 428 327",
           "arrow": {
-            "x": 410,
-            "y": 310,
+            "x": 428,
+            "y": 334,
             "direction": "down"
           }
         }
-      ],
-      "quiet": {
-        "width": 139,
-        "boxes": [
-          [
-            "src",
-            552,
-            290,
-            "2 parts inside"
-          ]
-        ]
-      }
+      ]
     },
     {
       "open": "js-app:web",

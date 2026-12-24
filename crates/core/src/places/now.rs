@@ -40,7 +40,7 @@ pub(super) fn places_of_now(
         })
         .collect();
     let mut placement = layout::place_in(&now, &rows, false, width);
-    let frame = frame::frame(&now, &mut placement);
+    let frame = frame::frame(&now, &rows, &mut placement);
     let (shapes, contains) = routes::routes(&now, &rows, &placement, frame.as_ref());
     let mut placed = output::output(
         &now,
@@ -89,6 +89,7 @@ fn now_level(level: &Level) -> (Level, Vec<Option<usize>>) {
             .collect(),
         head: level.head.clone(),
         least: level.least,
+        holder: level.holder.clone(),
     };
     (now, number)
 }
@@ -136,7 +137,7 @@ fn same_for_now(all: &LevelPlaces, now: &LevelPlaces) -> bool {
         .boxes
         .iter()
         .filter(|item| !item.change_only)
-        .map(|item| (&item.part, item.x, item.y));
+        .map(|item| (&item.part, item.x, item.y, item.height));
     let lines_now = |placed: &LevelPlaces| -> Vec<(String, String)> {
         placed
             .lines
@@ -151,7 +152,8 @@ fn same_for_now(all: &LevelPlaces, now: &LevelPlaces) -> bool {
     let frame = now
         .frame
         .map(|frame| (frame.x, frame.y, frame.width, frame.height));
-    boxes.eq(now.boxes.iter().map(|item| (&item.part, item.x, item.y)))
+    let of_now = now.boxes.iter();
+    boxes.eq(of_now.map(|item| (&item.part, item.x, item.y, item.height)))
         && lines_now(all) == lines_now(now)
         && frame_of_now == frame
         && all.head == now.head

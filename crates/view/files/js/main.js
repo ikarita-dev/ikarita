@@ -19,6 +19,7 @@ function startGround() {
 function startMap(data) {
   // First: the list gives some parts the path of their code (12d).
   const models = { plain: treeModel(data, false), change: treeModel(data, true) };
+  nameFrames(data, models.plain);
   // The folders are parts of the page with the role `folder` (20a); the
   // tree keeps the parts of the map data (12d).
   const held = new Map(data.folders.flatMap((folder) => folder.items.map((item) => [item, folder.name])));

@@ -2,7 +2,8 @@
 //! the open part").
 
 use super::items::Level;
-use super::layout::Placement;
+use super::layout::{Placement, holder_more};
+use super::rows::Row;
 use super::{FRAME_BOTTOM, FRAME_INSET, FRAME_PAD, GAP_X, open_row_need};
 
 /// The frame of the open part, in full values.
@@ -40,8 +41,9 @@ impl Frame {
 /// The frame of the level, with the final places; it moves the box of the
 /// open part or the head to the top left of the frame. `None` for a
 /// picture with neither (level 1 of 08a).
-pub(super) fn frame(level: &Level, placement: &mut Placement) -> Option<Frame> {
+pub(super) fn frame(level: &Level, rows: &[Row], placement: &mut Placement) -> Option<Frame> {
     let open = level.open?;
+    let more = holder_more(level, rows);
     let open_bottom = placement.y[open] + level.items[open].height;
     let bounds = |now_only: bool| -> Option<(f64, f64, f64)> {
         let mut bounds: Option<(f64, f64, f64)> = None;
@@ -63,7 +65,11 @@ pub(super) fn frame(level: &Level, placement: &mut Placement) -> Option<Frame> {
         bounds
     };
     let (x0, x1, bottom) = match bounds(false) {
-        Some((left, right, bottom)) => (left - FRAME_PAD, right + FRAME_PAD, bottom + FRAME_BOTTOM),
+        Some((left, right, bottom)) => (
+            left - FRAME_PAD - more,
+            right + FRAME_PAD,
+            bottom + FRAME_BOTTOM,
+        ),
         None => (0.0, 0.0, open_bottom + FRAME_PAD),
     };
     let bottom_now = match bounds(true) {
@@ -71,7 +77,7 @@ pub(super) fn frame(level: &Level, placement: &mut Placement) -> Option<Frame> {
         None => open_bottom + FRAME_PAD,
     };
     let width = (x1 - x0).max(open_row_need(level.items[open].width));
-    let x = (placement.width - width) / 2.0;
+    let x = (placement.width - width - more) / 2.0;
     placement.x[open] = x + FRAME_INSET;
     let y = placement.y[open] - FRAME_INSET;
     Some(Frame {

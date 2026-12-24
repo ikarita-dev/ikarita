@@ -7,7 +7,7 @@
 use super::Rect;
 use super::route::{enters, segments};
 use crate::levels::Band;
-use crate::places::{Direction, LevelPlaces, LinePlace};
+use crate::places::{Direction, LevelPlaces, LinePlace, text_width};
 
 /// The most width of one character of the words: 10px in the monospace
 /// font of the page is at most 6.2 px wide in the fonts of the list.
@@ -101,6 +101,24 @@ fn head(line: &LinePlace) -> Rect {
 pub fn problems(placed: &LevelPlaces) -> Vec<String> {
     let mut all: Vec<(String, Rect)> = Vec::new();
     for item in &placed.boxes {
+        // The name of the open folder at the top, after its sign (D839). The
+        // lines to a box spread over its top: from 6, one can meet the name.
+        if let Some(name) = &item.name {
+            let lines = |part| placed.lines.iter().filter(move |line| &line.to == part);
+            if placed.boxes.iter().any(|to| lines(&to.part).count() > 5) {
+                continue;
+            }
+            let frame = Rect::of(item);
+            let width = 25.0 + 9.0 * text_width(name, 0.0, 1.0, 100);
+            let zone = Rect {
+                x: frame.x + 11.0,
+                y: frame.y + 10.0,
+                width,
+                height: 20.0,
+            };
+            all.push((item.part.to_string(), zone));
+            continue;
+        }
         let look = match item.band {
             Band::Code => Look::Code,
             Band::Store | Band::Job => Look::Store,

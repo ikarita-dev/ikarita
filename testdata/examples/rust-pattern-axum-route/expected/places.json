@@ -47,18 +47,18 @@
     },
     {
       "open": "crate:api",
-      "width": 527,
-      "height": 328,
+      "width": 406,
+      "height": 352,
       "rowCount": 3,
       "frame": {
-        "x": 35.7,
+        "x": 42.7,
         "y": 134,
-        "width": 461,
-        "height": 192,
-        "heightNow": 192
+        "width": 302,
+        "height": 216,
+        "heightNow": 216
       },
       "head": {
-        "x": 49.7,
+        "x": 56.7,
         "y": 148,
         "width": 164,
         "height": 28,
@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "rust-pattern-axum-route",
-          "x": 30,
+          "x": 48,
           "y": 30,
           "width": 203.4,
           "height": 34
@@ -76,38 +76,40 @@
         {
           "name": "crate:api",
           "text": "api",
-          "x": 267.4,
+          "x": 285.4,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M303.4 64C303.4 95 131.7 95 131.7 126L131.7 142L131.7 148",
+      "contains": "M321.4 64C321.4 95 138.7 95 138.7 126L138.7 142L138.7 148",
       "boxes": [
+        {
+          "part": "dir:crates/api/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 62.7,
+          "y": 188,
+          "width": 262,
+          "height": 150,
+          "look": "frame",
+          "name": "src/"
+        },
         {
           "part": "module:api::routes",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 82.7,
-          "y": 202,
+          "x": 100.7,
+          "y": 226,
           "width": 204,
           "height": 96
         }
       ],
-      "lines": [],
-      "quiet": {
-        "width": 139,
-        "boxes": [
-          [
-            "crates/api/src",
-            333.7,
-            182,
-            "4 parts inside"
-          ]
-        ]
-      }
+      "lines": []
     },
     {
       "open": "module:api::routes",

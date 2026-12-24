@@ -169,15 +169,15 @@
     },
     {
       "open": "crate:api",
-      "width": 745,
-      "height": 480,
+      "width": 618,
+      "height": 504,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 685,
-        "height": 192,
-        "heightNow": 192
+        "width": 540,
+        "height": 216,
+        "heightNow": 216
       },
       "head": {
         "x": 44,
@@ -190,7 +190,7 @@
         {
           "name": null,
           "text": "services-catalog",
-          "x": 107.3,
+          "x": 125.3,
           "y": 30,
           "width": 148.8,
           "height": 34
@@ -198,7 +198,7 @@
         {
           "name": "dir:crates",
           "text": "crates/",
-          "x": 290.1,
+          "x": 308.1,
           "y": 30,
           "width": 78.6,
           "height": 34
@@ -206,22 +206,35 @@
         {
           "name": "crate:api",
           "text": "api",
-          "x": 402.7,
+          "x": 420.7,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M438.7 64C438.7 95 126 95 126 126L126 142L126 148",
+      "contains": "M456.7 64C456.7 95 126 95 126 126L126 142L126 148",
       "boxes": [
+        {
+          "part": "dir:crates/api/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 50,
+          "y": 188,
+          "width": 500,
+          "height": 150,
+          "look": "frame",
+          "name": "src/"
+        },
         {
           "part": "module:api::db",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 70,
-          "y": 202,
+          "x": 88,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -231,8 +244,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 308,
-          "y": 202,
+          "x": 326,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -242,8 +255,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 87.8,
-          "y": 396,
+          "x": 105.8,
+          "y": 420,
           "width": 200.4,
           "height": 54
         },
@@ -253,8 +266,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 322.2,
-          "y": 396,
+          "x": 340.2,
+          "y": 420,
           "width": 172,
           "height": 54
         }
@@ -264,10 +277,10 @@
           "from": "module:api::billing",
           "to": "service:stripe",
           "removed": false,
-          "path": "M410 298L410 318L410 334C410 361.5 408.2 361.5 408.2 389",
+          "path": "M428 322L428 342L428 358C428 385.5 426.2 385.5 426.2 413",
           "arrow": {
-            "x": 408.2,
-            "y": 396,
+            "x": 426.2,
+            "y": 420,
             "direction": "down"
           }
         },
@@ -275,25 +288,14 @@
           "from": "module:api::db",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M172 298L172 318L172 334C172 361.5 188 361.5 188 389",
+          "path": "M190 322L190 342L190 358C190 385.5 206 385.5 206 413",
           "arrow": {
-            "x": 188,
-            "y": 396,
+            "x": 206,
+            "y": 420,
             "direction": "down"
           }
         }
-      ],
-      "quiet": {
-        "width": 139,
-        "boxes": [
-          [
-            "crates/api/src",
-            552,
-            182,
-            "2 parts inside"
-          ]
-        ]
-      }
+      ]
     },
     {
       "open": "dir:crates",

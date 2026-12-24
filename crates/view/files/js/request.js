@@ -76,10 +76,22 @@ function folderPart(name, label, parent, path, more) {
   }];
 }
 
-// The quiet folders, each with its row of the list.
+// An open folder around the parts is a row of the list too: when the row
+// carries a part (`src/` of a crate), the frame is the box of this part.
+function nameFrames({ folders, levels }, { nodes, paths }) {
+  const boxes = new Set(folders.map((folder) => folder.name));
+  const named = (name) => (name.startsWith('dir:') && !boxes.has(name) ? nodes.get(paths.get(name.slice(4)))?.key ?? name : name);
+  for (const { places } of levels.flatMap((level) => [level, level.changed || level])) {
+    for (const place of [places.boxes, places.now?.boxes].flat()) if (place) place.part = named(place.part);
+  }
+}
+
+// The folders of the pictures that are no part, each with its row of the
+// list: the quiet ones, and the open one around the parts (D839).
 function quietParts(levels, model) {
   const { nodes } = model;
-  return levels.flatMap((level) => quietPlaces(level.places, model).filter(({ part }) => !nodes.get(part).part)
+  return levels.flatMap((level) => [...quietPlaces(level.places, model), ...level.places.boxes.filter((place) => place.look === 'frame')]
+    .filter(({ part }) => nodes.has(part) && !nodes.get(part).part)
     .map(({ part }) => folderPart(part, nodes.get(part).label, level.open, `${part.slice(4)}/`, { quiet: nodes.get(part) })));
 }
 

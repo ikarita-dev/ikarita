@@ -3,7 +3,7 @@
 
 use ikarita_model::{Map, Part, Role, StableName};
 
-use crate::levels::{FOLDER_PREFIX, LevelPicture, home_open};
+use crate::levels::{Band, FOLDER_PREFIX, Holder, LevelPicture, home_open};
 use crate::tree::{PartTree, TopFolder, TreeFacts};
 
 impl LevelPicture {
@@ -58,7 +58,7 @@ impl LevelPicture {
         }
         self.quiet = top
             .folders
-            .into_iter()
+            .iter()
             .filter(|folder| {
                 let is_folder = |name: &str| {
                     let path = name.strip_prefix(FOLDER_PREFIX);
@@ -67,7 +67,13 @@ impl LevelPicture {
                 !self.boxes.iter().any(|item| is_folder(item.part.as_str()))
                     && !drawn.iter().any(|(part, path)| has_box(folder, part, path))
             })
+            .cloned()
             .collect();
+        if self.request.is_none() {
+            self.holder = self.holder_of(&drawn, &top.folders);
+            let holder = self.holder.as_ref().map(|holder| &holder.folder);
+            self.quiet.retain(|folder| Some(folder) != holder);
+        }
         if self.request.is_some()
             && !top.files.is_empty()
             && let Some(head) = &mut self.head
@@ -80,6 +86,45 @@ impl LevelPicture {
         }
         self
     }
+
+    /// The quiet folder that holds the parts of the picture: `src/` of a
+    /// crate, whose modules have no `src/` in their names. It is open around
+    /// them, not a box beside them (33c, D839). Two such folders stay quiet.
+    fn holder_of(&self, drawn: &[(&Part, &str)], top: &[TopFolder]) -> Option<Holder> {
+        let mut code = self.boxes.iter().filter(|item| item.band == Band::Code);
+        let is_in = |folder: &TopFolder, name: &StableName| {
+            let found = drawn.iter().find(|(part, _)| &part.name == name);
+            found.is_some_and(|(_, path)| is_below(folder, path))
+        };
+        let mut holders = self.quiet.iter().filter(|folder| {
+            let mut code = code.clone();
+            code.any(|item| is_in(folder, &item.part))
+        });
+        let folder = holders.next().filter(|_| holders.next().is_none())?;
+        // The map of now has no path of a removed part: only the name of a
+        // folder says that it is somewhere else.
+        let is_beside = |name: &StableName| {
+            let others = top.iter().filter(|other| *other != folder);
+            others.flat_map(rows_of).any(|row| {
+                let rest = name.key().strip_prefix(row);
+                rest.is_some_and(|rest| rest.is_empty() || rest.starts_with('/'))
+            })
+        };
+        let parts = code
+            .by_ref()
+            .filter(|item| is_in(folder, &item.part) || (item.removed && !is_beside(&item.part)))
+            .map(|item| item.part.clone())
+            .collect();
+        Some(Holder {
+            folder: folder.clone(),
+            parts,
+        })
+    }
+}
+
+fn is_below(folder: &TopFolder, path: &str) -> bool {
+    let rest = path.strip_prefix(folder.path.as_str());
+    rest.is_some_and(|rest| rest.starts_with('/'))
 }
 
 /// True when the box of a part is the box of the top folder: the part is a

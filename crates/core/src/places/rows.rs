@@ -60,14 +60,19 @@ pub(super) fn rows_with(level: &Level, limit: Option<usize>) -> Vec<Row> {
             })
             .collect()
     };
-    let code: Vec<usize> = (0..level.items.len())
+    // The parts beside the open folder at the top have their own rows: the
+    // folder is one frame (33c, D839).
+    let (code, beside): (Vec<usize>, Vec<usize>) = (0..level.items.len())
         .filter(|&at| level.is_code_of_now(at))
-        .collect();
+        .partition(|&at| level.holder.is_none() || level.items[at].held);
     let top = code
         .iter()
         .map(|&at| level.items[at].rank)
         .max()
         .unwrap_or(0);
+    // The ones that use the parts of the folder are above it.
+    let is_above = |at: &usize| level.items[*at].rank > top;
+    let (above, beside): (Vec<usize>, Vec<usize>) = beside.into_iter().partition(is_above);
     let mut ranks: Vec<Vec<usize>> = vec![Vec::new(); top + 1];
     for at in code {
         ranks[level.items[at].rank].push(at);
@@ -80,7 +85,12 @@ pub(super) fn rows_with(level: &Level, limit: Option<usize>) -> Vec<Row> {
         stores.iter().partition(|&&at| level.items[at].outside);
     let sizes: Vec<usize> = ranks.iter().map(Vec::len).collect();
     let limit = limit.unwrap_or_else(|| {
-        let groups = [jobs.len(), data.len(), outside.len()];
+        let groups = [
+            jobs.len(),
+            data.len(),
+            outside.len(),
+            above.len() + beside.len(),
+        ];
         row_limit(&sizes, &groups, [uses.len(), used_by.len()])
     });
 
@@ -98,11 +108,13 @@ pub(super) fn rows_with(level: &Level, limit: Option<usize>) -> Vec<Row> {
     }));
     // 2b. The jobs, above the code that they run (21d).
     rows.extend(cut(RowKind::Store, &jobs, limit));
+    rows.extend(cut(RowKind::Code, &above, limit));
     rows.extend(cut(RowKind::Code, &ranks[top], limit));
     // The middle groups, made from rank 0 up, listed from the highest.
     for group in middle(&sizes[..top], limit).into_iter().rev() {
         rows.extend(cut(RowKind::Code, &ranks[group].concat(), limit));
     }
+    rows.extend(cut(RowKind::Code, &beside, limit));
     rows.extend(cut(RowKind::Store, &data, limit));
     rows.extend(cut(RowKind::Store, &outside, limit));
     rows.extend(cut(RowKind::UsedByLevel, &used_by, limit));
@@ -136,9 +148,10 @@ const OUTSIDE_PITCH_Y: usize = 108;
 /// more than 40 boxes the number that shows the picture largest in a
 /// window of 3 to 2, the smallest such number (D244). `ranks` has the
 /// number of code parts of each rank; `groups` the number of boxes of the
-/// jobs, the data and the outside services; `outside` of the bands
+/// jobs, the data, the outside services and the parts beside the open
+/// folder; `outside` of the bands
 /// `uses-level` and `used-by-level`.
-fn row_limit(ranks: &[usize], groups: &[usize; 3], outside: [usize; 2]) -> usize {
+fn row_limit(ranks: &[usize], groups: &[usize; 4], outside: [usize; 2]) -> usize {
     let total: usize = ranks.iter().chain(groups).chain(&outside).sum();
     if total <= LARGE_LEVEL {
         return ROW_LIMIT;
@@ -198,6 +211,13 @@ pub(super) fn add_change_only(level: &Level, rows: &mut Vec<Row>, least: usize) 
         .copied()
         .filter(|&at| !level.items[at].band.is_outside())
         .collect();
+    // The ones of the open folder stay in it.
+    let (held, removed): (Vec<usize>, Vec<usize>) =
+        removed.iter().partition(|&&at| level.items[at].held);
+    let is_held = |row: &Row| row.boxes.iter().any(|&at| level.items[at].held);
+    if let Some(last) = rows.iter().rposition(is_held) {
+        rows.splice(last + 1..last + 1, cut(RowKind::Removed, &held, limit));
+    }
     let at = rows
         .iter()
         .position(|row| row.kind == RowKind::UsedByLevel)
@@ -244,20 +264,20 @@ mod limit_tests {
 
     #[test]
     fn a_level_of_40_boxes_or_fewer_has_rows_of_6() {
-        assert_eq!(row_limit(&[1], &[0, 0, 0], [0, 0]), 6);
-        assert_eq!(row_limit(&[40], &[0, 0, 0], [0, 0]), 6);
-        assert_eq!(row_limit(&[10, 10, 10], &[0, 2, 0], [4, 4]), 6);
+        assert_eq!(row_limit(&[1], &[0, 0, 0, 0], [0, 0]), 6);
+        assert_eq!(row_limit(&[40], &[0, 0, 0, 0], [0, 0]), 6);
+        assert_eq!(row_limit(&[10, 10, 10], &[0, 2, 0, 0], [4, 4]), 6);
     }
 
     #[test]
     fn a_larger_level_has_the_row_width_that_fits_a_window_of_3_to_2() {
-        assert_eq!(row_limit(&[41], &[0, 0, 0], [0, 0]), 6);
-        assert_eq!(row_limit(&[79], &[0, 0, 0], [0, 0]), 9);
-        assert_eq!(row_limit(&[150], &[0, 0, 0], [0, 0]), 12);
+        assert_eq!(row_limit(&[41], &[0, 0, 0, 0], [0, 0]), 6);
+        assert_eq!(row_limit(&[79], &[0, 0, 0, 0], [0, 0]), 9);
+        assert_eq!(row_limit(&[150], &[0, 0, 0, 0], [0, 0]), 12);
         // Many thin ranks: no group has more than 40 boxes, and rows of 6
         // would make one tall column.
         let ranks = [12, 11, 9, 8, 7, 6, 6, 5, 4, 3, 3, 5];
-        let limit = row_limit(&ranks, &[0, 0, 0], [5, 2]);
+        let limit = row_limit(&ranks, &[0, 0, 0, 0], [5, 2]);
         assert!((8..=12).contains(&limit), "{limit}");
     }
 }

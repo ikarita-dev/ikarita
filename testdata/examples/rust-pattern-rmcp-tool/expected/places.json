@@ -47,18 +47,18 @@
     },
     {
       "open": "crate:shop-mcp",
-      "width": 550,
-      "height": 328,
+      "width": 430,
+      "height": 352,
       "rowCount": 3,
       "frame": {
-        "x": 30,
+        "x": 39,
         "y": 134,
-        "width": 490,
-        "height": 192,
-        "heightNow": 192
+        "width": 334,
+        "height": 216,
+        "heightNow": 216
       },
       "head": {
-        "x": 44,
+        "x": 53,
         "y": 148,
         "width": 200,
         "height": 28,
@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "rust-pattern-rmcp-tool",
-          "x": 30,
+          "x": 48,
           "y": 30,
           "width": 195.6,
           "height": 34
@@ -76,38 +76,40 @@
         {
           "name": "crate:shop-mcp",
           "text": "shop-mcp",
-          "x": 259.6,
+          "x": 277.6,
           "y": 30,
           "width": 104.4,
           "height": 34
         }
       ],
-      "contains": "M311.8 64C311.8 95 144 95 144 126L144 142L144 148",
+      "contains": "M329.8 64C329.8 95 153 95 153 126L153 142L153 148",
       "boxes": [
+        {
+          "part": "dir:src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 75,
+          "y": 188,
+          "width": 262,
+          "height": 150,
+          "look": "frame",
+          "name": "src/"
+        },
         {
           "part": "module:shop-mcp::tools",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 95,
-          "y": 202,
+          "x": 113,
+          "y": 226,
           "width": 204,
           "height": 96
         }
       ],
-      "lines": [],
-      "quiet": {
-        "width": 132,
-        "boxes": [
-          [
-            "src",
-            364,
-            182,
-            "1 part inside"
-          ]
-        ]
-      }
+      "lines": []
     }
   ],
   "compared": null

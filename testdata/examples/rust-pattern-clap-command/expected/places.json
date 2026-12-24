@@ -58,18 +58,18 @@
     },
     {
       "open": "crate:jobs-admin",
-      "width": 577,
-      "height": 328,
+      "width": 469,
+      "height": 352,
       "rowCount": 3,
       "frame": {
-        "x": 42.3,
+        "x": 51.3,
         "y": 134,
-        "width": 504.4,
-        "height": 192,
-        "heightNow": 192
+        "width": 348.4,
+        "height": 216,
+        "heightNow": 216
       },
       "head": {
-        "x": 56.3,
+        "x": 65.3,
         "y": 148,
         "width": 214.4,
         "height": 28,
@@ -79,7 +79,7 @@
         {
           "name": null,
           "text": "rust-pattern-clap-command",
-          "x": 30,
+          "x": 48,
           "y": 30,
           "width": 219,
           "height": 34
@@ -87,38 +87,40 @@
         {
           "name": "crate:jobs-admin",
           "text": "jobs-admin",
-          "x": 283,
+          "x": 301,
           "y": 30,
           "width": 120,
           "height": 34
         }
       ],
-      "contains": "M343 64C343 95 163.5 95 163.5 126L163.5 142L163.5 148",
+      "contains": "M361 64C361 95 172.5 95 172.5 126L172.5 142L172.5 148",
       "boxes": [
+        {
+          "part": "dir:jobs-admin/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 94.5,
+          "y": 188,
+          "width": 262,
+          "height": 150,
+          "look": "frame",
+          "name": "src/"
+        },
         {
           "part": "module:jobs-admin::commands",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 114.5,
-          "y": 202,
+          "x": 132.5,
+          "y": 226,
           "width": 204,
           "height": 96
         }
       ],
-      "lines": [],
-      "quiet": {
-        "width": 132,
-        "boxes": [
-          [
-            "jobs-admin/src",
-            390.7,
-            182,
-            "1 part inside"
-          ]
-        ]
-      }
+      "lines": []
     }
   ],
   "compared": null

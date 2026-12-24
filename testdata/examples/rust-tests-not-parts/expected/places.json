@@ -47,15 +47,15 @@
     },
     {
       "open": "crate:shop-checks",
-      "width": 1000,
-      "height": 478,
+      "width": 780,
+      "height": 502,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 940,
-        "height": 342,
-        "heightNow": 342
+        "width": 720,
+        "height": 366,
+        "heightNow": 366
       },
       "head": {
         "x": 44,
@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "rust-tests-not-parts",
-          "x": 239.1,
+          "x": 138.1,
           "y": 30,
           "width": 180,
           "height": 34
@@ -76,22 +76,35 @@
         {
           "name": "crate:shop-checks",
           "text": "shop-checks",
-          "x": 453.1,
+          "x": 352.1,
           "y": 30,
           "width": 127.8,
           "height": 34
         }
       ],
-      "contains": "M517 64C517 95 154.8 95 154.8 126L154.8 142L154.8 148",
+      "contains": "M416 64C416 95 154.8 95 154.8 126L154.8 142L154.8 148",
       "boxes": [
+        {
+          "part": "dir:src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 50,
+          "y": 188,
+          "width": 500,
+          "height": 300,
+          "look": "frame",
+          "name": "src/"
+        },
         {
           "part": "module:shop-checks::live",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 70,
-          "y": 202,
+          "x": 88,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -101,8 +114,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 308,
-          "y": 202,
+          "x": 326,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -111,9 +124,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 546,
-          "y": 202,
+          "row": 3,
+          "x": 88,
+          "y": 376,
           "width": 204,
           "height": 96
         },
@@ -123,8 +136,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 308,
-          "y": 352,
+          "x": 326,
+          "y": 376,
           "width": 204,
           "height": 96
         }
@@ -135,24 +148,18 @@
         "boxes": [
           [
             "benches",
-            790,
+            570,
             182
           ],
           [
             "examples",
-            790,
+            570,
             232
           ],
           [
-            "src",
-            790,
-            282,
-            "4 parts inside"
-          ],
-          [
             "tests",
-            790,
-            332
+            570,
+            282
           ]
         ]
       }

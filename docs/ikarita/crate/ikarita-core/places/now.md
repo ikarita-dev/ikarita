@@ -39,7 +39,7 @@ None.
 - [module `ikarita-core::places::routes`](routes.md) · approximate · `use` line, path in the code · [`crates/core/src/places/now.rs:17`](../../../../../crates/core/src/places/now.rs#L17)
 - [module `ikarita-core::places::rows`](rows.md) · approximate · `use` line · [`crates/core/src/places/now.rs:16`](../../../../../crates/core/src/places/now.rs#L16)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Used by
 

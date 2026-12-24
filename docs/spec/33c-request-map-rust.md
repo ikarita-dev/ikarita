@@ -4,7 +4,7 @@ title: "ikarita spec 33c — the path of a request in a Rust app: what the reade
 description: "The picture of 33a for a web app in Rust with no fixed folder names: src/ open one time with three columns (the way in and the helpers, the folders that answer, the folders that are asked for data), the templates, the static folder and the store; the rule of the helpers, the words on the lines and on the cards, what \"can\" means, and what the map says when it did not look."
 tags: [ikarita, spec, page, layout, rust]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T01:50:03+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T03:48:37+09:00" }
 ---
 
 This file says what a person sees. [33d](/spec/33d-request-map-rust-work.md)
@@ -75,6 +75,20 @@ rules of 33a win: no box leaves its folder, and no name is made.
 A box names at most three tables: the ones that this folder asks more than
 each other folder does. When two folders ask a table the same number of
 times, both can name it. The card has them all.
+
+## An app with no route
+
+The picture keeps the places of 08a. A folder at the top that holds the
+parts of the picture is a frame around them, with its name (D839):
+
+- This is `src/` of a crate, `crates/` of a workspace with one crate, and
+  the same folder of an app in another language.
+- The parts beside the folder keep their own rows: the ones that use its
+  parts are above it, the others are below it.
+- A removed part of the folder stays in the frame, in the view Change.
+- Two such folders in one picture stay quiet boxes, as today.
+- In the list, the row `src/` of a crate is the crate. So the frame is the
+  box of the crate, and a click on it opens the card of the crate.
 
 # The helpers
 

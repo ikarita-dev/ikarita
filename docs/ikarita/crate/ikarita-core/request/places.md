@@ -32,7 +32,7 @@ Indirect: 6 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-core::places`](../places.md) · approximate · path in the code · [`crates/core/src/places.rs:247`](../../../../../crates/core/src/places.rs#L247)
+- [module `ikarita-core::places`](../places.md) · approximate · path in the code · [`crates/core/src/places.rs:254`](../../../../../crates/core/src/places.rs#L254)
 
 Indirect: 5 more parts, through the parts above.
 
