@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T11:18:02+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T12:52:45+09:00" }
 ---
 
 ## Question
@@ -618,6 +618,35 @@ steps with no pause (16b, "The version of the site").
     app moved into the box of that app, and its descriptions stayed.
   - In `python-fastapi-desk`, `open` on the old map gives exit 0, and
     `check` of `0.1.0-alpha.22` on the new map gives exit 2.
+
+The release `0.1.0-alpha.24` (release B of the Python reader, `32f`, D630 to
+D634 and D668 to D678: the routes, the templates, the commands and the tools
+of an MCP server; and a badge that is never cut, D677) is prepared, and
+nothing is published. The branch starts from the merge of `feat/python-b`
+into `development` (11c26868), and it has the repair of the width of a `Copy`
+button from `release/0.1.0-alpha.23` (77add30b). It adds no crate: the list of
+`.github/release/publish-new-crates.sh` is empty (its dry run says "nothing
+to publish"), and the job `crates` publishes the fifteen crates with Trusted
+Publishing. **It needs the trusted publisher of `ikarita-reader-python`**,
+which the release `0.1.0-alpha.23` adds after its publish by hand.
+`cargo xtask view --check 0.1.0-alpha.24` passes; the views of
+`0.1.0-alpha.2` to `0.1.0-alpha.23` do not change. The map data keeps format
+8 and the snapshot version 10:
+
+- **An older share.** The live map that `0.1.0-alpha.23` made for its site
+  differs from the one of `0.1.0-alpha.20` only in `made`, so the test of
+  the older shares gives both the same file (`snapshot-10.json`). A real
+  share that a release build of `0.1.0-alpha.23` (66b9c60a) sent to a local
+  service with this commit also opened with its view.
+- **A repository on `0.1.0-alpha.23`.** A release build of `0.1.0-alpha.23`
+  (66b9c60a) made the map of each example of `testdata/examples/` that it
+  can read (165), then a release build of this commit ran on each.
+  - The 150 examples with no Python change only their version.
+  - The 15 examples with Python change only the text of their pages: no page
+    comes or goes.
+  - In `python-django-routes`, `open` on the old map gives exit 0, `check` of
+    `0.1.0-alpha.23` on the new map gives exit 2, and a text that
+    `0.1.0-alpha.23` wrote stays, with no mark that the code changed.
 
 **What is built.** `.github/workflows/release.yml`, as
 [16b](/spec/16b-tests-release.md) says ("The release" and "The workflow

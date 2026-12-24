@@ -585,7 +585,7 @@ dependencies = [
 
 [[package]]
 name = "ikarita"
-version = "0.1.0-alpha.23"
+version = "0.1.0-alpha.24"
 dependencies = [
  "getrandom 0.4.4",
  "ikarita-core",
@@ -615,7 +615,7 @@ dependencies = [
 
 [[package]]
 name = "ikarita-core"
-version = "0.1.0-alpha.23"
+version = "0.1.0-alpha.24"
 dependencies = [
  "ikarita-model",
  "sha2",
@@ -623,7 +623,7 @@ dependencies = [
 
 [[package]]
 name = "ikarita-exec"
-version = "0.1.0-alpha.23"
+version = "0.1.0-alpha.24"
 dependencies = [
  "ikarita-model",
  "rustix",
@@ -631,7 +631,7 @@ dependencies = [
 
 [[package]]
 name = "ikarita-git"
-version = "0.1.0-alpha.23"
+version = "0.1.0-alpha.24"
 dependencies = [
  "getrandom 0.4.4",
  "ikarita-exec",
@@ -639,14 +639,14 @@ dependencies = [
 
 [[package]]
 name = "ikarita-jsonc"
-version = "0.1.0-alpha.23"
+version = "0.1.0-alpha.24"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "ikarita-model"
-version = "0.1.0-alpha.23"
+version = "0.1.0-alpha.24"
 dependencies = [
  "serde",
  "serde_json",
@@ -654,7 +654,7 @@ dependencies = [
 
 [[package]]
 name = "ikarita-reader-go"
-version = "0.1.0-alpha.23"
+version = "0.1.0-alpha.24"
 dependencies = [
  "ikarita-model",
  "serde",
@@ -665,7 +665,7 @@ dependencies = [
 
 [[package]]
 name = "ikarita-reader-js"
-version = "0.1.0-alpha.23"
+version = "0.1.0-alpha.24"
 dependencies = [
  "ikarita-jsonc",
  "ikarita-model",
@@ -679,7 +679,7 @@ dependencies = [
 
 [[package]]
 name = "ikarita-reader-php"
-version = "0.1.0-alpha.23"
+version = "0.1.0-alpha.24"
 dependencies = [
  "ikarita-jsonc",
  "ikarita-model",
@@ -691,7 +691,7 @@ dependencies = [
 
 [[package]]
 name = "ikarita-reader-python"
-version = "0.1.0-alpha.23"
+version = "0.1.0-alpha.24"
 dependencies = [
  "ikarita-model",
  "serde",
@@ -703,7 +703,7 @@ dependencies = [
 
 [[package]]
 name = "ikarita-reader-ruby"
-version = "0.1.0-alpha.23"
+version = "0.1.0-alpha.24"
 dependencies = [
  "ikarita-jsonc",
  "ikarita-model",
@@ -715,7 +715,7 @@ dependencies = [
 
 [[package]]
 name = "ikarita-reader-rust"
-version = "0.1.0-alpha.23"
+version = "0.1.0-alpha.24"
 dependencies = [
  "ikarita-model",
  "proc-macro2",
@@ -727,7 +727,7 @@ dependencies = [
 
 [[package]]
 name = "ikarita-reader-wrangler"
-version = "0.1.0-alpha.23"
+version = "0.1.0-alpha.24"
 dependencies = [
  "ikarita-jsonc",
  "ikarita-model",
@@ -736,7 +736,7 @@ dependencies = [
 
 [[package]]
 name = "ikarita-share"
-version = "0.1.0-alpha.23"
+version = "0.1.0-alpha.24"
 dependencies = [
  "aes-gcm",
  "base64",
@@ -748,7 +748,7 @@ dependencies = [
 
 [[package]]
 name = "ikarita-share-service"
-version = "0.1.0-alpha.23"
+version = "0.1.0-alpha.24"
 dependencies = [
  "base64",
  "getrandom 0.4.4",
@@ -761,7 +761,7 @@ dependencies = [
 
 [[package]]
 name = "ikarita-view"
-version = "0.1.0-alpha.23"
+version = "0.1.0-alpha.24"
 dependencies = [
  "ikarita-model",
  "sha2",
@@ -1775,7 +1775,7 @@ checksum = "3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc"
 
 [[package]]
 name = "xtask"
-version = "0.1.0-alpha.23"
+version = "0.1.0-alpha.24"
 dependencies = [
  "ikarita-model",
  "ikarita-view",

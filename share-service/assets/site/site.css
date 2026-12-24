@@ -209,6 +209,16 @@ button { font: inherit; color: inherit; }
   font-size: 14px;
   cursor: pointer;
 }
+/* The three texts of the button, with no height: the longest one gives the
+   width with each font, so the button never changes its size. */
+.copy::after {
+  content: "Copy\A Copied\A Select it";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  white-space: pre;
+}
 .copy:hover { background: var(--panel-3); color: var(--strong); }
 .copy[data-done] { color: var(--accent-strong); }
 
@@ -228,6 +238,10 @@ button { font: inherit; color: inherit; }
   white-space: nowrap;
 }
 .nw { white-space: nowrap; }
+
+@media (max-width: 560px) {
+  .copy { padding: 0 6px; font-size: 13px; }
+}
 
 /* On a phone a picture of the map keeps a size that can be read and
    moves sideways inside its own frame; the page itself never does. */
@@ -615,7 +629,6 @@ button { font: inherit; color: inherit; }
 
 .agent-ask { border-color: var(--strong); background: var(--bg); }
 .agent-ask code { color: var(--strong); font-weight: 500; }
-/* The width holds "Copied" and "Select it", so the line never moves. */
 .agent-ask .copy {
   min-width: 100px;
   border-left-color: var(--strong);

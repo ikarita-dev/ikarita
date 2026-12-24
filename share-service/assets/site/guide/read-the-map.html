@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.23 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.24 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>Read the map: the guide of ikarita</title>
@@ -10,8 +10,8 @@
 <link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.23">
-<script src="/site/site.js?v=0.1.0-alpha.23"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.24">
+<script src="/site/site.js?v=0.1.0-alpha.24"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -187,9 +187,11 @@
 <li>The known files of Django have their own words, for example <code>Django models</code> and <code>Django views</code>, and so have a <code>FastAPI router</code>, a <code>Flask blueprint</code> and the files with <code>database models</code>. The tests, the migrations and a virtual environment have no box.</li>
 <li>Each import gives a line, also one inside a function or only for types. An <code>__init__.py</code> that only repeats names has no box: the line goes to the file that defines the name.</li>
 <li>A model or a module that Django names in a string, for example <code>ForeignKey("customers.Customer")</code> or <code>include("orders.urls")</code>, gives a dashed line.</li>
+<li>Each route is an entry point of the file that answers, for example <code>GET /api/v1/items/{id}</code>, at the line of its function. ikarita follows the prefix of each router of FastAPI, each blueprint of Flask, and each <code>include</code> and router of Django. <code>ANY</code> says that the code names no method, <code>ANY /accounts/*</code> that a package answers there, and <code>…</code> that the code gives a part only when it runs.</li>
+<li>The templates that a view shows and the pages of Streamlit are on the card of the file, and so are the commands, as a person types them (<code>manage.py close_orders</code>, <code>parcel send</code>), and the tools of an MCP server (<code>tool find</code>).</li>
 <li>When a file has no text in the description file, its description is its docstring, or the docstring of its one class. A docstring that only repeats the name counts as no description.</li>
 <li>A package of the catalog gives the box of its service, for example <code>anthropic</code>, <code>stripe</code> or <code>qdrant-client</code>. The database engine comes from the settings. When only a default names it, the card says so. ikarita never opens <code>.env</code>.</li>
-<li>Not found yet: the routes, the commands and the schedules of Python. So the map does not show which address of the website reaches a function. <a href="#not-there">All the limits of Python</a></li>
+<li>Not found yet: the schedules, the content folders and the notebooks of Python, and the services that the code reaches by an address. <a href="#not-there">All the limits of Python</a></li>
 </ul>
 </section>
 <section aria-labelledby="folders">
@@ -226,7 +228,7 @@
 <p>For TypeScript and JavaScript, it does not find yet the routes of Express, Hono, Fastify, Remix and React Router, the server routes of Nuxt, the code that uses a database of Cloudflare, and the template of a Vue, Svelte or Astro component.</p>
 <p>For Ruby, it does not find yet the routes that a gem adds with a method, the content of a template, the tables and the queries of Active Record, a schedule in code, and a constant that Ruby finds through an ancestor or by a name in a string.</p>
 <p>For PHP, it does not find yet the routes that a package adds, the routes of a framework other than Laravel, Symfony and CakePHP, a schedule whose time or command the code makes when it runs, the content of a template, and a class that a service container, a facade, a hook of WordPress or a name in a string gives.</p>
-<p>For Python, it does not find yet the routes, the templates, the commands, the schedules, the services by address, the content folders, the notebooks, and a function that a signal or a plugin gives.</p>
+<p>For Python, it does not find yet the schedules, the services by address, the content folders, the notebooks, the routes that a package or a function adds, the commands of <code>argparse</code>, the resources and prompts of an MCP server, and a function that a signal or a plugin gives.</p>
 <p>The line at the bottom of the first picture names the languages that ikarita cannot read, for example <code>not read: Shell 10 files</code>.</p>
 <p>When a limit applies to one place in the code, for example a file with a syntax error, the card of that part shows it under <strong>Not looked for here</strong>. The first page of the map, <code>docs/ikarita/README.md</code>, lists each limit of your map.</p>
 </section>
