@@ -127,8 +127,7 @@ fn each_place_to_install_says_that_windows_is_not_supported() {
 
 /// The README and the page `Start` show the ways to install in their
 /// order (D530): the install script, cargo binstall, then cargo install
-/// with its needs. The home page and the guide show the one prompt for an
-/// agent (D538).
+/// with its needs.
 #[test]
 fn the_ways_to_install_come_in_their_order() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
@@ -153,11 +152,5 @@ fn the_ways_to_install_come_in_their_order() {
             "{place}"
         );
         assert!(!text.to_lowercase().contains("homebrew"), "{place}");
-    }
-    for page in [
-        "share-service/site/home.html",
-        "share-service/site/guide/use-it-with-your-agent.html",
-    ] {
-        assert_eq!(source(page).matches("{{PROMPT}}").count(), 1, "{page}");
     }
 }

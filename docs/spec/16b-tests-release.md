@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T08:03:02+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T10:36:55+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -459,7 +459,7 @@ succeeded:
    (the style, the script, the fonts, the pictures) has the bytes of the
    commit at `GET <service>/site/<path>`, and each page of the site
    answers `200` (its body is not compared: the service puts in the
-   report line), and so do `/install.sh` and `/llms.txt` (30a). The step tries again for some
+   report line), and so do `/install.sh`, `/llms.txt` (30a), `/setup.md` and `/sitemap.xml` (30b). The step tries again for some
    time, because a new deploy needs some seconds to reach each place.
    `GET /v/<v>/view.html` answers `200` for each
    older version in `assets/v/`, so the old links still open. On a

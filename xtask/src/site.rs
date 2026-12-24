@@ -10,17 +10,19 @@
 //!   page `stopped`) and `{{REPORT}}` (the privacy page).
 //! - `{{PLATFORMS}}` is the part `platforms.html`: where the program runs
 //!   (D202), the same on the home page and on the page `Start`.
-//! - `{{PROMPT}}` is the part `prompt.html`: the prompt for an agent
-//!   (D538), the same on the home page and in the guide.
+//! - `{{PROMPT}}` is the part `prompt.html`: the line to paste into an
+//!   agent (D691), the same on the home page and in the guide.
 //! - Each page of the guide also gets its menu (`{{GUIDE_MENU}}`) and the
 //!   link to the next page (`{{GUIDE_NEXT}}`), from `GUIDE`.
 //! - `site.css` is the style files of `css/` in the order of `STYLES`;
 //!   `site.js` is the licence comment and `site.js`.
-//! - The fonts with their licence texts, the pictures, the icon and
-//!   `robots.txt` are copied as they are.
-//! - `install.sh` and `llms.txt` (30a) get `{{NAME}}`, `{{NAME_UPPER}}`
-//!   and `{{VERSION}}`: the install script installs the version of the
-//!   site by default (D531).
+//! - The fonts with their licence texts, the pictures and the icon are
+//!   copied as they are.
+//! - `install.sh`, `llms.txt` (30a), `setup.md` (30b) and `robots.txt` get
+//!   `{{NAME}}`, `{{NAME_UPPER}}` and `{{VERSION}}`: the install script
+//!   installs the version of the site by default (D531).
+//! - `sitemap.xml` has the address of each page that a search engine may
+//!   read: the home page, the privacy page and the guide (D696).
 //! - `example.html` is the view of this version with the snapshot of
 //!   example-shop in its data block (`example/shop.json`), for the live
 //!   map of the home page.
@@ -59,12 +61,13 @@ pub const GUIDE: [(&str, &str); 7] = [
 ];
 
 /// The style files of `css/`, joined in this order into `site.css`.
-const STYLES: [&str; 8] = [
+const STYLES: [&str; 9] = [
     "tokens",
     "base",
     "chrome",
     "home",
     "share",
+    "agent",
     "page",
     "guide",
     "platforms",
@@ -74,10 +77,10 @@ const STYLES: [&str; 8] = [
 const COPIED_FOLDERS: [&str; 2] = ["fonts", "img"];
 
 /// The files that are copied as they are.
-const COPIED_FILES: [&str; 2] = ["icon.svg", "robots.txt"];
+const COPIED_FILES: [&str; 1] = ["icon.svg"];
 
-/// The texts with the tokens of the name and the version (30a).
-const TEXTS: [&str; 2] = ["install.sh", "llms.txt"];
+/// The texts with the tokens of the name and the version (30a, 30b).
+const TEXTS: [&str; 4] = ["install.sh", "llms.txt", "robots.txt", "setup.md"];
 
 /// The snapshot of the live map of the home page.
 const EXAMPLE: &str = "example/shop.json";
@@ -223,6 +226,20 @@ fn example(root: &Path, version: &str) -> Result<String, Error> {
         .replacen(&script, &format!("{}\n{script}", data_block(&snapshot)), 1))
 }
 
+/// The sitemap: the pages of the site for a search engine (D696). The
+/// error pages, the live map and the shared maps are not in it.
+fn sitemap() -> String {
+    let guide = GUIDE.iter().map(|(name, _)| guide_address(name));
+    let urls: String = ["/".to_owned(), "/privacy".to_owned()]
+        .into_iter()
+        .chain(guide)
+        .map(|path| format!("<url><loc>https://{NAME}.dev{path}</loc></url>\n"))
+        .collect();
+    format!(
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n{urls}</urlset>\n"
+    )
+}
+
 /// The files of a folder of the sources, by name.
 fn folder(root: &Path, name: &str) -> Result<Vec<(String, Vec<u8>)>, Error> {
     let path = root.join(SITE).join(name);
@@ -287,6 +304,7 @@ pub fn site_files(root: &Path, version: &str) -> Result<Vec<(String, Vec<u8>)>, 
         let text = source_text(root, name)?.replace("{{NAME_UPPER}}", &NAME.to_ascii_uppercase());
         files.push((format!("site/{name}"), named(&text, version).into_bytes()));
     }
+    files.push(("site/sitemap.xml".to_owned(), sitemap().into_bytes()));
     files.push((
         "site/example.html".to_owned(),
         example(root, version)?.into_bytes(),

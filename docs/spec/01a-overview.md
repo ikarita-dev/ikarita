@@ -248,7 +248,8 @@ one of them.
 | [29a](/spec/29a-description-file.md) | Description file | descriptions outside the code: the file of each App in `docs/ikarita/descriptions/`, the entry, the hash of the code, the sources, old text, the map folder, moves and removals |
 | [29b](/spec/29b-description-file-command.md) | Description file | no choice, `ikarita describe`, the check, the hook and the agents, two branches |
 | [29c](/spec/29c-description-file-page.md) | Description file | Edit and Commit in the card of a served page, the local server, the size, the tests, the order of work |
-| [30a](/spec/30a-smooth-start.md) | Smooth start | The order of the ways to install, the install script, cargo binstall, `llms.txt`, the skill section "Show the map to the person", the prompt for an agent, the tests |
+| [30a](/spec/30a-smooth-start.md) | Smooth start | The order of the ways to install, the install script, cargo binstall, `llms.txt`, the skill section "Show the map to the person", the tests |
+| [30b](/spec/30b-agent-install.md) | Install by an agent | `setup.md`, the line to paste, its places on the site and in the README, how a robot finds the pages for agents, the tests |
 | [31a](/spec/31a-php-reader.md) | PHP reader | the releases A, B and C, the files, the Apps, the words, the JavaScript of the app, the parser and its measures, the limits |
 | [31b](/spec/31b-php-inside.md) | PHP reader | the folders and files, what is left out, the static folder, the descriptions, the hash of the code |
 | [31c](/spec/31c-php-relations.md) | PHP reader | the class names, `require`, the packages, the services, the database engine, the variables |

@@ -26,17 +26,19 @@ x-ikarita-format: "1"
 >   page `stopped`) and `{{REPORT}}` (the privacy page).
 > - `{{PLATFORMS}}` is the part `platforms.html`: where the program runs
 >   (D202), the same on the home page and on the page `Start`.
-> - `{{PROMPT}}` is the part `prompt.html`: the prompt for an agent
->   (D538), the same on the home page and in the guide.
+> - `{{PROMPT}}` is the part `prompt.html`: the line to paste into an
+>   agent (D691), the same on the home page and in the guide.
 > - Each page of the guide also gets its menu (`{{GUIDE_MENU}}`) and the
 >   link to the next page (`{{GUIDE_NEXT}}`), from `GUIDE`.
 > - `site.css` is the style files of `css/` in the order of `STYLES`;
 >   `site.js` is the licence comment and `site.js`.
-> - The fonts with their licence texts, the pictures, the icon and
->   `robots.txt` are copied as they are.
-> - `install.sh` and `llms.txt` (30a) get `{{NAME}}`, `{{NAME_UPPER}}`
->   and `{{VERSION}}`: the install script installs the version of the
->   site by default (D531).
+> - The fonts with their licence texts, the pictures and the icon are
+>   copied as they are.
+> - `install.sh`, `llms.txt` (30a), `setup.md` (30b) and `robots.txt` get
+>   `{{NAME}}`, `{{NAME_UPPER}}` and `{{VERSION}}`: the install script
+>   installs the version of the site by default (D531).
+> - `sitemap.xml` has the address of each page that a search engine may
+>   read: the home page, the privacy page and the guide (D696).
 > - `example.html` is the view of this version with the snapshot of
 >   example-shop in its data block (`example/shop.json`), for the live
 >   map of the home page.
@@ -47,9 +49,9 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`xtask/src/site.rs:31`](../../../../xtask/src/site.rs#L31)
-- [crate `ikarita-view`](../ikarita-view.md) · approximate · `use` line, and 1 relation of a part inside · [`xtask/src/site.rs:32`](../../../../xtask/src/site.rs#L32)
-- [module `xtask::error`](error.md) · approximate · `use` line, path in the code · [`xtask/src/site.rs:34`](../../../../xtask/src/site.rs#L34)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`xtask/src/site.rs:33`](../../../../xtask/src/site.rs#L33)
+- [crate `ikarita-view`](../ikarita-view.md) · approximate · `use` line, and 1 relation of a part inside · [`xtask/src/site.rs:34`](../../../../xtask/src/site.rs#L34)
+- [module `xtask::error`](error.md) · approximate · `use` line, path in the code · [`xtask/src/site.rs:36`](../../../../xtask/src/site.rs#L36)
 
 ## Used by
 

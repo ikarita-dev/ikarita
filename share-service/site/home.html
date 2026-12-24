@@ -16,9 +16,14 @@
 <p class="subtitle">The map of your code</p>
 <p class="lede">{{NAME}} is a CLI tool. It reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python code and draws a map of its parts. Git hooks and CI keep it current.</p>
 <p class="lede-note"><span class="nw">For macOS and Linux.</span> <span class="nw">Windows is not supported yet.</span></p>
+<div class="hero-agent">
+<h2>Let your agent do it</h2>
+{{PROMPT}}
+<p>Paste this line into Claude Code, Codex or another coding agent. Nothing is installed or changed until you say yes.</p>
+</div>
 <div class="actions">
-<a class="btn" href="#install">Install</a>
-<a class="btn btn-quiet" href="https://github.com/{{NAME}}-dev/{{NAME}}">GitHub</a>
+<a class="btn btn-quiet" href="#install">What it will do</a>
+<a class="btn btn-quiet" href="#by-hand">Do it yourself</a>
 </div>
 </div>
 <div class="term" role="figure" aria-label="The main commands">
@@ -94,32 +99,45 @@
 <section class="install" id="install" aria-labelledby="install-title">
 <div class="in">
 <h2 class="section-title" id="install-title">Install</h2>
+<div class="agent-way" id="prompt">
+<h3 class="way-title">Let your agent do it</h3>
+<p class="agent-lede">Open Claude Code, Codex or another coding agent in your repository, and paste this line:</p>
+{{PROMPT}}
+<h4 id="agent-steps">What your agent will do</h4>
+<ol class="agent-steps" aria-labelledby="agent-steps">
+<li><strong>It looks first.</strong> It checks your system, git, your <code>PATH</code> and what is there already.</li>
+<li><strong>It shows a list and stops.</strong> The list says what it installs and what it changes. <a href="/guide/#agent-list">See an example</a></li>
+<li><strong>It installs after your yes.</strong> <span class="nw">{{NAME}} {{VERSION}}</span> and its skill for agents, with the official script.</li>
+<li><strong>It opens the map.</strong> It says what the map shows, and what it installed and changed.</li>
+</ol>
+<p class="agent-promise">Nothing is installed or changed until you say yes.</p>
+<p class="agent-never">No <code>sudo</code>, no password, no change in your code. {{NAME}} sends nothing unless you ask for a link.</p>
+<p class="agent-read">You can read all of it before you paste: <a href="/setup.md">setup.md</a>, the instructions, and <a href="/install.sh">install.sh</a>, the script.</p>
+</div>
+<div class="by-hand" id="by-hand">
+<h3 class="way-title">Or do it yourself</h3>
 {{PLATFORMS}}
 <p class="needs">It needs git 2.31 or later. Rust code also needs <code>cargo</code>, and Go code needs <code>go</code>. TypeScript, JavaScript, Ruby, PHP and Python need nothing more.</p>
 <div class="options">
 <div class="option">
-<h3>macOS and Linux</h3>
+<h4>macOS and Linux</h4>
 <div class="command"><code><span class="nw">curl -fsSL</span> <span class="nw">https://{{NAME}}.dev/install.sh</span> <span class="nw">| sh</span></code><button type="button" class="copy" data-copy="curl -fsSL https://{{NAME}}.dev/install.sh | sh" hidden>Copy</button></div>
 <p class="option-note">It checks the download, and installs <span class="nw">{{NAME}} {{VERSION}}</span> and the skill for your agents. No Rust needed.</p>
 </div>
 <div class="option">
-<h3>With Rust</h3>
+<h4>With Rust</h4>
 <div class="command"><code><span class="nw">cargo binstall</span> <span class="nw">{{NAME}}@{{VERSION}}</span></code><button type="button" class="copy" data-copy="cargo binstall {{NAME}}@{{VERSION}}" hidden>Copy</button></div>
 <p class="option-note">The same binary, with no build. <a href="/guide/#install">Build from source</a></p>
 </div>
 </div>
-<div class="agent-prompt" id="prompt">
-<h3>Or ask your agent</h3>
-<p>Paste this into Claude Code, Codex or another coding agent. It installs {{NAME}} and gives you a link to the map. It changes no file of your code.</p>
-{{PROMPT}}
-</div>
 <div class="then">
-<h3>Then, in your repository</h3>
+<h4>Then, in your repository</h4>
 <ol class="then-steps">
 <li><code>{{NAME}} map</code><span>writes the map and the git hooks; commit it</span></li>
 <li><code>{{NAME}} open</code><span>opens the map in the browser</span></li>
 </ol>
 <a class="guide-link" href="/guide/">Read the guide <span class="arrow" aria-hidden="true">&rarr;</span></a>
+</div>
 </div>
 </div>
 </section>
