@@ -213,7 +213,7 @@ fn the_script_knows_the_versions_of_the_documents() {
 #[test]
 fn each_colour_is_a_token_of_the_grounds() {
     // 12g: no colour value outside the tokens of the two grounds.
-    let grounds = read("css/grounds.css");
+    let grounds = super::comments::style(&read("css/grounds.css"));
     let mut rest = style("0.1.0").replacen(&grounds, "", 1);
     rest.push_str(&all_scripts("0.1.0"));
     rest.push_str(&served_files());

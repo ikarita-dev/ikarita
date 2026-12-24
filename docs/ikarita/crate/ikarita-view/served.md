@@ -26,6 +26,7 @@ None.
 ## Uses
 
 - [content folder `crates/view/files`](../../data-store/content-folder-crates~2fview~2ffiles.md) · approximate · reads `crates/view/files` · [`crates/view/src/served.rs:13`](../../../../crates/view/src/served.rs#L13)
+- [module `ikarita-view::comments`](comments.md) · approximate · path in the code · [`crates/view/src/served.rs:35`](../../../../crates/view/src/served.rs#L35)
 
 ## Used by
 
@@ -37,9 +38,11 @@ None.
 flowchart TB
   data_store__content_folder_crates_T2fview_T2ffiles[("content folder crates/view/files")]:::outside
   crate__ikarita("crate ikarita · library, binary"):::outside
+  crate__ikarita_view__comments["module comments"]
   crate__ikarita_view__served["module served"]:::this
   crate__ikarita -.-> crate__ikarita_view__served
   crate__ikarita_view__served -.-> data_store__content_folder_crates_T2fview_T2ffiles
+  crate__ikarita_view__served -.-> crate__ikarita_view__comments
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

@@ -690,9 +690,11 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D782 | 2026-12-24 | **One general entry says what the map did not look for:** the path of a request in an app of another framework than CakePHP and Laravel. One entry for each App would repeat the same words. Proposed by the lead; the owner has not confirmed it. |
 | D783 | 2026-12-24 | **The first page of the committed map names the path of a request** (09c): the way in, the answer, the data, the pages and the database, each with a link. An agent and a person on GitHub read it without the page. Proposed by the lead; the owner has not confirmed it. |
 | D784 | 2026-12-24 | **The page has a minimum width of 1024 px, not 1040.** 1024 px is a common width of a screen, and the page cut its last buttons there. A layout for a narrow window stays after v0 (D107). Proposed by the lead; the owner has not confirmed it. |
+| D785 | 2026-12-25 | **Each delivery of the page leaves out the complete comment lines of its script and its style; the source keeps them** (initiative I2; it amends D336 and D748, whose limit of 192 000 bytes counts the page as it is delivered). It gives 32 069 bytes to work that a person sees. It is no minification: the names, the lines and the indents stay, so a person can read the page. The released views never change ([16a](/spec/16a-repository.md)). Proposed by the lead; the owner has not confirmed it. |
 
 # Notes
 
+- D785 is the first decision of the initiatives of the lead ([initiatives](/initiatives.md)), on 2026-12-25.
 - D759 is a decision of the owner. D770–D784 come from the build of release B of 33a (the path of a request for CakePHP and Laravel) on 2026-12-24. The lead proposed them; the owner has not confirmed them.
 - D713–D719 come from the build of release B of the content folders and the static folders (28a, 28b). The lead proposed them; the owner has not confirmed them.
 - D541–D546 come from the build of release A of the content folders and the static folders (28a, 28b). The owner confirmed them on 2026-12-23.

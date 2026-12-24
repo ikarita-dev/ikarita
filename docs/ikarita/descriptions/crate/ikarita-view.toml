@@ -1,0 +1,8 @@
+# The descriptions of the parts of ikarita-view. Write them with: ikarita describe
+
+["module:ikarita-view::comments"]
+text = "Leaves out the comment lines of the script and the style in each delivery of the page, so a person downloads less and the source keeps its explanations."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T00:55:09+09:00
+commit = "ab168404d1143de661eec866a5cbff47339d4ffc"
+code = "sha256:eed9bbff044c51e6"
