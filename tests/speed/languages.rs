@@ -53,7 +53,7 @@ const LANGUAGES: [Language; 9] = [
     ),
     language("components", 0.079, components::write, components::check),
     language("Ruby", 0.160, ruby::write, ruby::check),
-    language("PHP", 0.190, php::write, php::check),
+    language("PHP", 0.230, php::write, php::check),
     language("Python", 0.176, python::write, python::check),
 ];
 
