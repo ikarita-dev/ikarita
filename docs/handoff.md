@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-24"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T22:31:41+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T22:34:35+09:00" }
 ---
 
 # Handoff — the state of 2026-12-24
@@ -29,7 +29,7 @@ and the newest entries of the [log](/log.md).
   branches of the audit (below).
   The branches of `0.1.0-alpha.19` to `0.1.0-alpha.26`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the
-  new map (`docs/request-map-spec`, `feat/tree-list`, `feat/request-map`) are
+  new map (`docs/request-map-spec` and `feat/request-map`) are
   merged into `development`; delete them only with the owner's yes.
 - **The audit of December** runs on its own branches. Its reports are on
   `audit/2026-12-reports`. Its repairs are on `fix/fleet-size-check`

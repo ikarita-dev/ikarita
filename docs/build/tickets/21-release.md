@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T22:31:41+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T22:34:35+09:00" }
 ---
 
 ## Question
@@ -760,8 +760,8 @@ and the snapshot version 12 (D770):
   read (176), then a release build of this branch ran on each.
   - In each one, `open` on the old map gives exit 0, `check` on it gives exit 1,
     and `check` of `0.1.0-alpha.26` on the new map gives exit 2. No page goes.
-  - In 164 examples only the version and the general entry of D782 change.
-  - The 12 others have PHP. New pages come in 10 of them (CakePHP and Laravel):
+  - In 165 examples only the version and the general entry of D782 change.
+  - The 11 others have PHP. New pages come in 9 of them (CakePHP and Laravel):
     the routes, the settings and the folders of templates.
   - A text that `0.1.0-alpha.26` wrote stays, with no mark that the code
     changed (D760): tested by `map` and by the hook, with a text for each part
