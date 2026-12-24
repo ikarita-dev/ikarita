@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T09:35:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T10:06:20+09:00" }
 ---
 
 ## Question
@@ -543,6 +543,34 @@ format 8 and the snapshot version 10:
     `php-website-plain` only its first page.
   - Two texts that `0.1.0-alpha.20` wrote in `php-laravel-routes` stay, and
     `describe --stale` names none.
+
+The release `0.1.0-alpha.22` (release C of the PHP reader, `31f`, D580 to
+D584 and D656 to D659: the schedules, the services by address, the content
+folders and the calls of the JavaScript) is prepared, and nothing is
+published. The branch starts from the merge of `feat/php-c` into
+`development` (fbbb6296). It adds no crate: the list of
+`.github/release/publish-new-crates.sh` is empty (its dry run says "nothing
+to publish"), and the job `crates` publishes the fourteen crates with
+Trusted Publishing. `cargo xtask view --check 0.1.0-alpha.22` passes; the
+views of `0.1.0-alpha.2` to `0.1.0-alpha.21` do not change. The map data
+keeps format 8 and the snapshot version 10:
+
+- **An older share.** The live map that `0.1.0-alpha.21` made for its site
+  differs from the one of `0.1.0-alpha.20` only in `made`, so the test of
+  the older shares gives both the same file (`snapshot-10.json`). A real
+  share that the published `0.1.0-alpha.21` sent to a local service with
+  this commit also opened with its view.
+- **A repository on `0.1.0-alpha.21`.** The published binary of
+  `0.1.0-alpha.21` made the map of each example of `testdata/examples/`
+  that has a map (150), then a release build of this commit ran on each.
+  - The examples with no PHP change only their version, except
+    `ruby-rails-routes`, which gets the routes with `…` (D656).
+  - New pages come only in five examples with PHP: 6 jobs in
+    `php-laravel-schedule`, 3 in `php-symfony-schedule`, 5 services in
+    `php-addresses`, 1 in `php-symfony-routes`, and 2 content folders in
+    `content-laravel`. No page goes in any example.
+  - In `php-laravel-schedule`, `open` on the old map gives exit 0, and
+    `check` of `0.1.0-alpha.21` on the new map gives exit 2.
 
 **What is built.** `.github/workflows/release.yml`, as
 [16b](/spec/16b-tests-release.md) says ("The release" and "The workflow

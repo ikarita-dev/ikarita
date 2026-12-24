@@ -66,7 +66,7 @@ time:
   and the CI job file together.
 - **With PHP code,** the map gets a page for each schedule, each new service
   and each content folder. The pages of the parts around them change, and
-  "What the map did not look for" on the first page gets shorter.
+  so does "What the map did not look for" on the first page.
 - **With a Rails app,** a route with a part that is not fixed comes into the
   page of its controller.
 - **With other code,** most repositories change only their version. When a
