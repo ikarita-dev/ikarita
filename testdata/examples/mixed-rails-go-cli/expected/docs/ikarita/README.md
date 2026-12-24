@@ -23,7 +23,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - database packages that do not name their engine
   - [`app/models/application_record.rb:1`](../../app/models/application_record.rb#L1)
 - entry points of frameworks with no pattern
-- net/http routes on a mux that the map does not know by its type or its constructor
 - outside services and databases that no package of the catalog names
 - pages that show a content folder through more than 6 steps, or with no line of the map
 - services that the code reaches by an address from configuration or a variable

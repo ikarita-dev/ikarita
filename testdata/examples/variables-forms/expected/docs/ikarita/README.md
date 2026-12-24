@@ -26,7 +26,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`go/report/report.go:15`](../../go/report/report.go#L15)
   - [`rust/src/not.rs:7`](../../rust/src/not.rs#L7)
   - [`web/src/not.ts:3`](../../web/src/not.ts#L3)
-- net/http routes on a mux that the map does not know by its type or its constructor
 - outside services and databases that no package of the catalog names
 - pages that show a content folder through more than 6 steps, or with no line of the map
 - services that the code reaches by an address from configuration or a variable

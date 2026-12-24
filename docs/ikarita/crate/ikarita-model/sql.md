@@ -28,15 +28,18 @@ None.
 
 ## Used by
 
+- [crate `ikarita-reader-go`](../ikarita-reader-go.md) · approximate · 2 relations of parts inside · [`crates/reader-go/src/request/outline/expr.rs:38`](../../../../crates/reader-go/src/request/outline/expr.rs#L38)
 - [crate `ikarita-reader-rust`](../ikarita-reader-rust.md) · approximate · 5 relations of parts inside · [`crates/reader-rust/src/request.rs:28`](../../../../crates/reader-rust/src/request.rs#L28)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  crate__ikarita_reader_go("crate ikarita-reader-go · library"):::outside
   crate__ikarita_reader_rust("crate ikarita-reader-rust · library"):::outside
   crate__ikarita_model__repo_Upath["module repo_path"]
   crate__ikarita_model__sql["module sql"]:::this
+  crate__ikarita_reader_go -.-> crate__ikarita_model__sql
   crate__ikarita_reader_rust -.-> crate__ikarita_model__sql
   crate__ikarita_model__sql -.-> crate__ikarita_model__repo_Upath
   classDef this stroke-width:3px

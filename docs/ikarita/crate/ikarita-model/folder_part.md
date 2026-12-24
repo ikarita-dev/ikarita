@@ -35,7 +35,7 @@ Indirect: 2 more parts, through the parts above.
 - [module `ikarita-model::folder_call`](folder_call.md) · approximate · `use` line · [`crates/model/src/folder_call.rs:9`](../../../../crates/model/src/folder_call.rs#L9)
 - [module `ikarita-model::page_files`](page_files.md) · approximate · `use` line · [`crates/model/src/page_files.rs:5`](../../../../crates/model/src/page_files.rs#L5)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

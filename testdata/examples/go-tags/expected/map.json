@@ -554,19 +554,15 @@
       "place": null
     },
     {
-      "text": "chi routes in a router that Mount or Route gets from a variable or a function",
-      "place": null
-    },
-    {
       "text": "cobra command trees across Go packages",
       "place": null
     },
     {
-      "text": "entry points of frameworks with no pattern",
+      "text": "collections that Go code uses in MongoDB",
       "place": null
     },
     {
-      "text": "net/http routes on a mux that the map does not know by its type or its constructor",
+      "text": "entry points of frameworks with no pattern",
       "place": null
     },
     {
@@ -578,11 +574,27 @@
       "place": null
     },
     {
+      "text": "routes of Fiber",
+      "place": null
+    },
+    {
+      "text": "routes of httprouter",
+      "place": null
+    },
+    {
       "text": "services that the code reaches by an address from configuration or a variable",
       "place": null
     },
     {
       "text": "static folders of Go code in a library other than net/http, Gin, Echo and Fiber",
+      "place": null
+    },
+    {
+      "text": "tables that Go code uses through Bun",
+      "place": null
+    },
+    {
+      "text": "tables that Go code uses through ent",
       "place": null
     },
     {

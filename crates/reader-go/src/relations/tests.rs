@@ -24,6 +24,7 @@ fn package(name: &str, import_path: &str, files: &[(&str, &[(&str, u32)])]) -> R
                 addresses: Vec::new(),
                 host_dynamic: None,
                 folders: crate::folders::GoFolders::default(),
+                outline: crate::request::Outline::default(),
             };
             ((*path).to_owned(), file)
         })

@@ -40,6 +40,7 @@ fn package(folder: &str, imports: &[&str], broken: &[&str], second: &[&str]) -> 
         addresses: Vec::new(),
         host_dynamic: None,
         folders: crate::folders::GoFolders::default(),
+        outline: crate::request::Outline::default(),
     };
     let texts = |items: &[&str]| items.iter().map(|item| (*item).to_owned()).collect();
     ReadPackage {
@@ -89,7 +90,7 @@ fn each_case_gives_its_entry() {
     .map(|path| (*path).to_owned())
     .collect();
     let packages = [
-        package(".", &["github.com/go-chi/chi/v5"], &[], &[]),
+        package(".", &["github.com/gofiber/fiber/v2"], &[], &[]),
         package("b", &["github.com/spf13/cobra"], &["b/b.go"], &["b/b2.go"]),
     ];
     let found = entries(&files, &[module(".")], &packages);
@@ -113,16 +114,9 @@ fn each_case_gives_its_entry() {
                 "Go imports that a replace directive sends to a different module",
                 None
             ),
-            owned(
-                "chi routes in a router that Mount or Route gets from a variable or a function",
-                None
-            ),
             owned("cobra command trees across Go packages", None),
             owned("files with a syntax error", Some("b/b.go")),
-            owned(
-                "net/http routes on a mux that the map does not know by its type or its constructor",
-                None
-            ),
+            owned("routes of Fiber", None),
             owned(
                 "static folders of Go code in a library other than net/http, Gin, Echo and Fiber",
                 None

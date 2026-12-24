@@ -62,6 +62,24 @@
         },
         {
           "interface": "rest",
+          "label": "ANY /staff/report",
+          "pattern": "net-http-route",
+          "place": {
+            "path": "admin/admin.go",
+            "line": 25
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /unknown",
+          "pattern": "net-http-route",
+          "place": {
+            "path": "admin/admin.go",
+            "line": 27
+          }
+        },
+        {
+          "interface": "rest",
           "label": "DELETE /orders/{id}",
           "pattern": "net-http-route",
           "place": {
@@ -209,19 +227,8 @@
       "text": "net/http route patterns that the map cannot read",
       "place": {
         "path": "admin/admin.go",
-        "line": 25
-      }
-    },
-    {
-      "text": "net/http route patterns that the map cannot read",
-      "place": {
-        "path": "admin/admin.go",
         "line": 26
       }
-    },
-    {
-      "text": "net/http routes on a mux that the map does not know by its type or its constructor",
-      "place": null
     },
     {
       "text": "outside services and databases that no package of the catalog names",

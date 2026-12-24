@@ -31,16 +31,19 @@ Indirect: 6 more parts, through the parts above.
 
 ## Used by
 
+- [crate `ikarita-reader-go`](../ikarita-reader-go.md) · approximate · 1 relation of a part inside · [`crates/reader-go/src/request/templates.rs:7`](../../../../crates/reader-go/src/request/templates.rs#L7)
 - [crate `ikarita-reader-rust`](../ikarita-reader-rust.md) · approximate · 2 relations of parts inside · [`crates/reader-rust/src/request/follow/values/run.rs:63`](../../../../crates/reader-rust/src/request/follow/values/run.rs#L63)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  crate__ikarita_reader_go("crate ikarita-reader-go · library"):::outside
   crate__ikarita_reader_rust("crate ikarita-reader-rust · library"):::outside
   crate__ikarita_model__folder_Upart["module folder_part"]
   crate__ikarita_model__page_Ufiles["module page_files"]:::this
   crate__ikarita_model__repo_Upath["module repo_path"]
+  crate__ikarita_reader_go -.-> crate__ikarita_model__page_Ufiles
   crate__ikarita_reader_rust -.-> crate__ikarita_model__page_Ufiles
   crate__ikarita_model__page_Ufiles -.-> crate__ikarita_model__folder_Upart
   crate__ikarita_model__page_Ufiles -.-> crate__ikarita_model__repo_Upath

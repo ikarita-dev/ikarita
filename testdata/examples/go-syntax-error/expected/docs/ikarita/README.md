@@ -25,7 +25,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`inclause/clause.go`](../../inclause/clause.go)
   - [`inimports/in.go`](../../inimports/in.go)
   - [`notutf8/bytes.go`](../../notutf8/bytes.go)
-- net/http routes on a mux that the map does not know by its type or its constructor
 - outside services and databases that no package of the catalog names
 - pages that show a content folder through more than 6 steps, or with no line of the map
 - services that the code reaches by an address from configuration or a variable

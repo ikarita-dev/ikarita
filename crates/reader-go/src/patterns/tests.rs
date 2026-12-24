@@ -3,8 +3,7 @@ use ikarita_model::Budget;
 use super::{GoSource, GoUnit, PATTERNS, Searches, apply, lines, search_all, unit_of};
 use crate::parse::GoParser;
 
-/// A mux from a function of the other file, a chi router and a cobra
-/// command: each pattern finds something only with both files.
+/// A cobra command that the pattern finds only with both files.
 const ROUTES: &str = "package app\n\nimport (\n\t\"net/http\"\n\n\t\"github.com/go-chi/chi/v5\"\n)\n\nvar mux = newMux()\n\nfunc init() {\n\tmux.HandleFunc(\"GET /orders\", nil)\n\tr := newRouter()\n\tr.Get(\"/items\", nil)\n\troot.AddCommand(serve)\n}\n";
 
 const MAKERS: &str = "package app\n\nimport (\n\t\"net/http\"\n\n\t\"github.com/go-chi/chi/v5\"\n\t\"github.com/spf13/cobra\"\n)\n\nfunc newMux() *http.ServeMux { return http.NewServeMux() }\n\nfunc newRouter() chi.Router { return chi.NewRouter() }\n\nvar root = &cobra.Command{Use: \"app\"}\n\nvar serve = &cobra.Command{Use: \"serve\", Run: run}\n";
@@ -30,14 +29,7 @@ fn each_file_is_parsed_one_time_for_each_sweep_whatever_the_patterns() {
     assert_eq!(unit.parses(), 2 * FILES.len());
     let found: Vec<Vec<String>> = found.iter().map(|(found, _)| lines(found)).collect();
     assert_eq!(found, alone());
-    assert_eq!(
-        found,
-        [
-            vec!["GET /orders routes.go:12".to_owned()],
-            vec!["GET /items routes.go:14".to_owned()],
-            vec!["app serve makers.go:16".to_owned()],
-        ]
-    );
+    assert_eq!(found, [vec!["app serve makers.go:16".to_owned()],]);
 }
 
 #[test]
@@ -91,12 +83,5 @@ fn the_first_sweep_runs_while_the_reader_reads_the_files() {
         .map(|entry| format!("{} {}", entry.pattern, entry.label))
         .collect();
     labels.sort();
-    assert_eq!(
-        labels,
-        [
-            "chi-route GET /items",
-            "cobra-command app serve",
-            "net-http-route GET /orders"
-        ]
-    );
+    assert_eq!(labels, ["cobra-command app serve"]);
 }

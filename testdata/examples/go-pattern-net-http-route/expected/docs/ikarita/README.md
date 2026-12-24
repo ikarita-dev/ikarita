@@ -23,9 +23,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - folders that the code serves or holds and that are not in the repository
   - [`api/api.go:13`](../../api/api.go#L13)
 - net/http route patterns that the map cannot read
-  - [`admin/admin.go:25`](../../admin/admin.go#L25)
   - [`admin/admin.go:26`](../../admin/admin.go#L26)
-- net/http routes on a mux that the map does not know by its type or its constructor
 - outside services and databases that no package of the catalog names
 - pages that show a content folder through more than 6 steps, or with no line of the map
 - services that the code reaches by an address from configuration or a variable

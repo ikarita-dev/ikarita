@@ -14,18 +14,15 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 - Go code that build constraints exclude for linux/amd64
 - Go imports that a replace directive sends to a different module
+- Go middleware that a router runs for a group of routes
 - SQL tables
 - UTCP entry points
 - a static folder that a configuration of the framework moves
 - calls over the network with no fixed address or path in the code
 - calls through a trait
 - chi route patterns that the map cannot read
-  - [`admin/admin.go:34`](../../admin/admin.go#L34)
   - [`admin/admin.go:35`](../../admin/admin.go#L35)
-  - [`admin/admin.go:36`](../../admin/admin.go#L36)
-- chi routes in a router that Mount or Route gets from a variable or a function
 - entry points of frameworks with no pattern
-- net/http routes on a mux that the map does not know by its type or its constructor
 - outside services and databases that no package of the catalog names
 - pages that show a content folder through more than 6 steps, or with no line of the map
 - services that the code reaches by an address from configuration or a variable

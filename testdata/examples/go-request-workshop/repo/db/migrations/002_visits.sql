@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS visits (at TEXT, path TEXT);

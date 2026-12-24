@@ -1,0 +1,402 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 416,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 355.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 221.6,
+        "height": 28,
+        "text": "go-request-workshop · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-workshop",
+          "x": 121.7,
+          "y": 30,
+          "width": 172.2,
+          "height": 34
+        }
+      ],
+      "contains": "M207.8 64C207.8 95 154.8 95 154.8 126L154.8 142L154.8 148",
+      "boxes": [
+        {
+          "part": "go-module:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 105.8,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "go-module:.",
+      "width": 1488,
+      "height": 952,
+      "rowCount": 7,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 1428,
+        "height": 816,
+        "heightNow": 816
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 308,
+        "height": 28,
+        "text": "Go module example.com/workshop · 14 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-workshop",
+          "x": 463.9,
+          "y": 30,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-module:.",
+          "text": "example.com/workshop",
+          "x": 670.1,
+          "y": 30,
+          "width": 198,
+          "height": 34
+        }
+      ],
+      "contains": "M769.1 64C769.1 95 198 95 198 126L198 142L198 148",
+      "boxes": [
+        {
+          "part": "dir:web",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 526,
+          "y": 488,
+          "width": 262,
+          "height": 150,
+          "look": "frame",
+          "name": "web/"
+        },
+        {
+          "part": "go-package:cmd/kiosk",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 88,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "go-package:cmd/board",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 326,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "go-package:cmd/status",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 564,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "go-package:cmd/desk",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 802,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "go-package:internal/notify/mocknotify",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 1040,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "go-package:internal/stock",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 564,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "static-folder:web/static",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 564,
+          "y": 526,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "go-package:internal/models",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 88,
+          "y": 676,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "go-package:internal/clock",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 326,
+          "y": 676,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "go-package:internal/notify",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 564,
+          "y": 676,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "go-package:internal/pages",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 802,
+          "y": 676,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "go-package:internal/paths",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 1040,
+          "y": 676,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "go-package:internal/store",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 6,
+          "x": 445,
+          "y": 826,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "go-package:internal/views",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 6,
+          "x": 683,
+          "y": 826,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "go-package:cmd/board",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M428 298L428 344L428 456L428 480L428 646C428 657.5 376.3 657.5 376.3 669",
+          "arrow": {
+            "x": 376.3,
+            "y": 676,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "go-package:cmd/desk",
+          "to": "go-package:internal/pages",
+          "removed": false,
+          "path": "M942.8 298C942.8 321 904 321 904 344L904 456L904 480L904 646L904 669",
+          "arrow": {
+            "x": 904,
+            "y": 676,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "go-package:cmd/desk",
+          "to": "go-package:internal/paths",
+          "removed": false,
+          "path": "M968.6 298L968.2 344L968.2 456C968.2 468 1077.8 468 1077.8 480L1077.8 646C1077.8 657.5 1142 657.5 1142 669",
+          "arrow": {
+            "x": 1142,
+            "y": 676,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "go-package:cmd/desk",
+          "to": "go-package:internal/stock",
+          "removed": false,
+          "path": "M839.4 298C839.4 321.5 666 321.5 666 345",
+          "arrow": {
+            "x": 666,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "go-package:cmd/desk",
+          "to": "go-package:internal/store",
+          "removed": false,
+          "path": "M891.1 298C891.1 321 835 321 835 344L835 456C835 468 808.2 468 808.2 480L808.2 646C808.2 657 547 657 547 668L547 780L547 819",
+          "arrow": {
+            "x": 547,
+            "y": 826,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "go-package:cmd/desk",
+          "to": "go-package:internal/views",
+          "removed": false,
+          "path": "M916.9 298C916.9 321 881 321 881 344L881 456C881 468 841.8 468 841.8 480L841.8 646C841.8 657 785 657 785 668L785 780L785 819",
+          "arrow": {
+            "x": 785,
+            "y": 826,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "go-package:cmd/desk",
+          "to": "static-folder:web/static",
+          "removed": false,
+          "path": "M865.2 298C865.2 321 797.5 321 797.5 344L797.5 456C797.5 487.5 666 487.5 666 519",
+          "arrow": {
+            "x": 666,
+            "y": 526,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "go-package:cmd/kiosk",
+          "to": "go-package:internal/models",
+          "removed": false,
+          "path": "M190 298L190 344L190 456L190 480L190 646L190 669",
+          "arrow": {
+            "x": 190,
+            "y": 676,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "go-package:cmd/status",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M627.2 298C627.2 321 545.4 321 545.4 344L545.4 456C545.4 468 492.2 468 492.2 480L492.2 646C492.2 657.5 428 657.5 428 669",
+          "arrow": {
+            "x": 428,
+            "y": 676,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "go-package:cmd/status",
+          "to": "go-package:internal/notify",
+          "removed": false,
+          "path": "M704.8 298C704.8 321 548.6 321 548.6 344L548.6 456C548.6 468 801.8 468 801.8 480L801.8 646C801.8 657.5 627.2 657.5 627.2 669",
+          "arrow": {
+            "x": 627.2,
+            "y": 676,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "go-package:internal/stock",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M627.2 448C627.2 464 509 464 509 480L509 646C509 657.5 479.7 657.5 479.7 669",
+          "arrow": {
+            "x": 479.7,
+            "y": 676,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "go-package:internal/stock",
+          "to": "go-package:internal/notify",
+          "removed": false,
+          "path": "M704.8 448C704.8 464 805 464 805 480L805 646C805 657.5 704.8 657.5 704.8 669",
+          "arrow": {
+            "x": 704.8,
+            "y": 676,
+            "direction": "down"
+          }
+        }
+      ],
+      "quiet": {
+        "width": 150,
+        "boxes": [
+          [
+            "db/migrations",
+            1284,
+            182
+          ]
+        ]
+      }
+    }
+  ],
+  "compared": null
+}
