@@ -25,6 +25,7 @@ mod statics;
 mod strings;
 #[cfg(test)]
 mod token_tests;
+mod tools;
 mod words;
 
 pub use entries::not_looked_for_texts;

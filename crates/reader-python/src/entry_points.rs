@@ -12,6 +12,7 @@ use crate::resolve::{Modules, Search};
 use crate::routes::drf::Routers;
 use crate::routes::{Drawn, django, web};
 use crate::run::{Run, packages};
+use crate::tools::{TOOL, tools};
 
 /// Adds each item one time to its part.
 struct Items<'p> {
@@ -91,6 +92,20 @@ pub(crate) fn add(
                 label: format!("{} {}", route.method, route.path),
                 pattern: route.pattern.to_owned(),
                 place: route.place,
+            },
+        );
+    }
+    let found = tools(&look, &all);
+    list.extend(found.entries);
+    for (label, place) in found.list {
+        let part = of_file.get(&place.path).map(|name| name.as_str());
+        items.entry_point(
+            part,
+            EntryPoint {
+                interface: Interface::Mcp,
+                label,
+                pattern: TOOL.to_owned(),
+                place,
             },
         );
     }

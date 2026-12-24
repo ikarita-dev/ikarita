@@ -1,0 +1,119 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "python-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "python-app:.",
+    "selected": [
+      {
+        "part": "python-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "python-folder:tide",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "python-folder:tide",
+    "selected": [
+      {
+        "part": "python-file:tide/harbours.py",
+        "boxes": [
+          {
+            "part": "python-file:tide/server.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:tide/server.py",
+            "to": "python-file:tide/harbours.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:tide/moon.py",
+        "boxes": [
+          {
+            "part": "python-file:tide/server.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:tide/server.py",
+            "to": "python-file:tide/moon.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:tide/next.py",
+        "boxes": [
+          {
+            "part": "python-file:tide/server.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:tide/server.py",
+            "to": "python-file:tide/next.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:tide/server.py",
+        "boxes": [
+          {
+            "part": "python-file:tide/harbours.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:tide/moon.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:tide/next.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:tide/server.py",
+            "to": "python-file:tide/harbours.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:tide/server.py",
+            "to": "python-file:tide/moon.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:tide/server.py",
+            "to": "python-file:tide/next.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:tide",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

@@ -18,7 +18,7 @@ x-ikarita-format: "1"
 
 ## Entry points and pages
 
-None.
+- MCP `tool ask` · [`server.py:12`](../../../../server.py#L12)
 
 ## Uses
 

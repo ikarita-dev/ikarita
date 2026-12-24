@@ -23,6 +23,8 @@ pub(crate) const PACKAGE_ROUTES: &str = "routes that a package adds";
 pub(crate) const VIEW_NOT_FIXED: &str = "views with a name that is not a fixed text";
 pub(crate) const COMMAND_NOT_FIXED: &str = "commands with a name that is not a fixed text";
 pub(crate) const ARGPARSE: &str = "commands of argparse";
+pub(crate) const TOOL_NOT_FIXED: &str = "tools with a name that is not a fixed text";
+pub(crate) const MCP_OTHER: &str = "resources and prompts of an MCP server";
 pub(crate) const LATER: [&str; 1] = ["Python schedules, addresses, content folders and notebooks"];
 
 /// Each fixed text of `notLookedFor` that the reader gives (09c): a test
@@ -48,6 +50,8 @@ pub fn not_looked_for_texts() -> Vec<String> {
         VIEW_NOT_FIXED,
         COMMAND_NOT_FIXED,
         ARGPARSE,
+        TOOL_NOT_FIXED,
+        MCP_OTHER,
     ]
     .into_iter()
     .chain(LATER)

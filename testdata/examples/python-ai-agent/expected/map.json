@@ -197,7 +197,17 @@
       },
       "facts": [],
       "tags": [],
-      "entryPoints": [],
+      "entryPoints": [
+        {
+          "interface": "mcp",
+          "label": "tool ask",
+          "pattern": "python-mcp-tool",
+          "place": {
+            "path": "server.py",
+            "line": 12
+          }
+        }
+      ],
       "pages": [],
       "code": {
         "path": "server.py",

@@ -22,7 +22,7 @@ Not on the map: 1 script.
 
 ## Entry points and pages
 
-None.
+- MCP `tool ask` · [Python file `server.py`](@root/server~2epy.md) · [`server.py:12`](../../../server.py#L12)
 
 ## Uses
 

@@ -35,6 +35,7 @@ None.
 - [module `ikarita-reader-python::pages`](pages.md) · approximate · `use` line · [`crates/reader-python/src/pages.rs:5`](../../../../crates/reader-python/src/pages.rs#L5)
 - [module `ikarita-reader-python::routes`](routes.md) · approximate · `use` line, and 3 relations of parts inside · [`crates/reader-python/src/routes.rs:5`](../../../../crates/reader-python/src/routes.rs#L5)
 - [module `ikarita-reader-python::services`](services.md) · approximate · `use` line · [`crates/reader-python/src/services.rs:9`](../../../../crates/reader-python/src/services.rs#L9)
+- [module `ikarita-reader-python::tools`](tools.md) · approximate · `use` line · [`crates/reader-python/src/tools.rs:5`](../../../../crates/reader-python/src/tools.rs#L5)
 
 Indirect: 1 more part, through the parts above.
 

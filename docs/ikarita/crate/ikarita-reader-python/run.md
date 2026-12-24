@@ -46,7 +46,7 @@ Indirect: 1 more part, through the parts above.
 - [module `ikarita-reader-python::strings`](strings.md) · approximate · `use` line · [`crates/reader-python/src/strings.rs:7`](../../../../crates/reader-python/src/strings.rs#L7)
 - [module `ikarita-reader-python::words`](words.md) · approximate · `use` line · [`crates/reader-python/src/words.rs:9`](../../../../crates/reader-python/src/words.rs#L9)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Neighbours
 

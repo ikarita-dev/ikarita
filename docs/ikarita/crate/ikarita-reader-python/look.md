@@ -38,6 +38,7 @@ Indirect: 3 more parts, through the parts above.
 - [module `ikarita-reader-python::entry_points`](entry_points.md) · approximate · `use` line · [`crates/reader-python/src/entry_points.rs:7`](../../../../crates/reader-python/src/entry_points.rs#L7)
 - [module `ikarita-reader-python::pages`](pages.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-python/src/pages.rs:6`](../../../../crates/reader-python/src/pages.rs#L6)
 - [module `ikarita-reader-python::routes`](routes.md) · approximate · `use` line, and 6 relations of parts inside · [`crates/reader-python/src/routes.rs:6`](../../../../crates/reader-python/src/routes.rs#L6)
+- [module `ikarita-reader-python::tools`](tools.md) · approximate · `use` line · [`crates/reader-python/src/tools.rs:6`](../../../../crates/reader-python/src/tools.rs#L6)
 
 Indirect: 1 more part, through the parts above.
 
@@ -55,6 +56,7 @@ flowchart TB
   crate__ikarita_reader_python__resolve["module resolve"]
   crate__ikarita_reader_python__routes["module routes"]
   crate__ikarita_reader_python__run["module run"]
+  crate__ikarita_reader_python__tools["module tools"]
   crate__ikarita_reader_python__commands -.-> crate__ikarita_reader_python__look
   crate__ikarita_reader_python__entry_Upoints -.-> crate__ikarita_reader_python__look
   crate__ikarita_reader_python__look -.-> crate__ikarita_model
@@ -64,6 +66,7 @@ flowchart TB
   crate__ikarita_reader_python__look -.-> crate__ikarita_reader_python__run
   crate__ikarita_reader_python__pages -.-> crate__ikarita_reader_python__look
   crate__ikarita_reader_python__routes -.-> crate__ikarita_reader_python__look
+  crate__ikarita_reader_python__tools -.-> crate__ikarita_reader_python__look
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```
