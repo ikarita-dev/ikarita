@@ -75,6 +75,24 @@ code ([29a](/spec/29a-description-file.md) to
 [29c](/spec/29c-description-file-page.md)). There is no Windows and no
 Homebrew yet.
 
+## 2b. The release `0.1.0-alpha.21`
+
+It is prepared on the branch `release/0.1.0-alpha.21`; nothing is
+published. Its tag comes after `0.1.0-alpha.20` is published. It carries
+release B of the PHP reader (issue #9, [31e](/spec/31e-php-routes-views.md),
+D576 to D579 and D650 to D655):
+
+- The routes of Laravel, Symfony and CakePHP, on the file of the controller
+  that answers.
+- The views that a file shows, and the names of the commands.
+- The proof: BookStack, wallabag and Passbolt publish their API routes, and
+  the map finds all 154.
+
+There is no new crate, but the job `crates` needs the trusted publisher of
+`ikarita-reader-php` from the release before it. The map data keeps format
+8 and the snapshot version 10. The record is in
+[ticket 21](/build/tickets/21-release.md).
+
 ## 3. Next: each piece that makes the app
 
 The owner's rule (2026-12-20): **the map shows each piece that makes the
@@ -85,8 +103,10 @@ The order of the next releases (the owner, 2026-12-23):
 
 1. **PHP (issue #9), in three small releases** (specs `31a` to `31g`):
    release A is `0.1.0-alpha.20` (section 2). Release B, `0.1.0-alpha.21`,
-   is built on `feat/php-b`: the routes, the views and the commands.
-   Release C is `0.1.0-alpha.22`. Issue #9 stays open until release C.
+   is prepared (section 2b): the routes, the views and the commands.
+   Release C, `0.1.0-alpha.22`, is in build on `feat/php-c`: the schedules,
+   the addresses and the content folders. Issue #9 stays open until
+   release C.
 2. **Python (issue #10).** Its release A is in build on `feat/python-a`.
 3. **Release B of the content folders and the static folders:** Go, Rust
    and the source folder of a Wrangler file (D510).

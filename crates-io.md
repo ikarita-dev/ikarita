@@ -14,70 +14,64 @@ always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.20`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.21`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.19`: ikarita reads PHP. This is the first of three
-small releases for PHP.
+New since `0.1.0-alpha.20`: the map shows what a user of a PHP app can
+reach. This is the second of three small releases for PHP.
 
-- **PHP apps.** Each Laravel, Symfony or CakePHP app, each Composer package
-  and each plain PHP website is one box. ikarita runs no PHP code and needs
-  no PHP and no Composer.
-- **The words of your framework.** Open the app to see its folders and
-  files, for example `Eloquent models`, `Symfony controllers` or `CakePHP
-  tables`.
-- **What uses what.** A class name gives an exact line to the file of the
-  class. So you see what can break when you change a model. The names that
-  CakePHP finds by its convention give a dashed line.
-- **What each part does.** The `/** … */` block of a class is its
-  description. `ikarita describe` writes a missing one, with no change to
-  the code.
-- **Services and the database.** The Composer packages give the outside
-  services, for example Stripe. The configuration gives the database
-  engine. When only a default names the engine, the card says so. ikarita
-  never opens `.env`.
-- **One box with the JavaScript.** The JavaScript that a PHP app builds, and
-  its static folder, are inside the box of the app. This is also new for a
-  Rails app that builds with Vite.
+- **Routes.** The card of a controller of Laravel, Symfony or CakePHP lists
+  its routes, for example `GET /orders/{order}`, each at the line of the
+  method that answers. A route with its code in the route file is on the
+  card of the app.
+- **Views.** The card also lists the views that the file shows, for example
+  `orders/show.blade.php` or a page of Inertia.
+- **Commands.** The card of an Artisan, Symfony or CakePHP command shows its
+  name, for example `orders:close`.
+- **No wrong address.** A part of a path that the code gives only when it
+  runs shows as `…`, for example `GET /…/map`.
+
+We compared the map with the API routes that three public projects publish
+(BookStack, wallabag and Passbolt): the map finds all 154.
 
 **What the map does not find yet in PHP:**
 
-- the routes, the views and the commands: the next release;
 - the schedules, the services that the code reaches by an address, and the
-  content folders: the release after it;
+  content folders: the next release;
+- the routes that a package adds, for example `Auth::routes()`, Filament or
+  API Platform, and the routes of another framework, for example Slim;
+- the content of a Blade, Twig or CakePHP template;
 - the class that a service container, a facade or a hook gives. So a
   WordPress site gets boxes for its files, but no line for its hooks.
 
 "Known limits" has the complete list.
 
-**When you update from `0.1.0-alpha.19`,** the committed map changes one
+**When you update from `0.1.0-alpha.20`,** the committed map changes one
 time:
 
 - CI installs the version that the CI job file names. So CI stays on
-  `0.1.0-alpha.19` until you commit the new map.
-- With `0.1.0-alpha.20`, `ikarita check` fails until you run
+  `0.1.0-alpha.20` until you commit the new map.
+- With `0.1.0-alpha.21`, `ikarita check` fails until you run
   `ikarita map`, or commit, one time. Commit `docs/ikarita/`, `AGENTS.md`
   and the CI job file together.
-- **With no PHP code and no Rails app that builds with Vite,** most
-  repositories change only their version. The page of a database whose
-  engine a file sets now says `engine set in <file>`.
-- **With PHP code,** the map gets a page for each app, folder and file of
-  PHP. Before, the first page only said `PHP: 23 files` under "Languages
-  that the map cannot read". The JavaScript of the app had a box of its own;
-  its pages move into the box of the app.
-- **In a Rails app that builds with Vite,** the pages of the JavaScript also
-  move into the box of the app.
-- The descriptions of the moved files stay. A description of the old
-  JavaScript box itself has no part any more: ikarita names it, and
-  `ikarita describe --prune` removes it.
-- Then each person of the team needs `0.1.0-alpha.20`: an older ikarita
+- **With no PHP code,** only the version changes.
+- **With PHP code,** no page comes or goes. The routes, the views and the
+  commands come into the pages of their files, of the folders around them
+  and of the app. The first page has new lines in "What the map did not
+  look for".
+- Your descriptions stay as they are.
+- Then each person of the team needs `0.1.0-alpha.21`: an older ikarita
   never writes over the map of a newer one, and its `ikarita check` says
   which version to install.
 - A link that an older ikarita shared still opens, with the view of its
-  own version. The map data has format 8 now (`ikarita map --json`).
+  own version. The map data keeps format 8 (`ikarita map --json`).
+
+An update from `0.1.0-alpha.19` or older changes more, because
+`0.1.0-alpha.20` was the first version that reads PHP: see the
+[README of 0.1.0-alpha.20](https://github.com/ikarita-dev/ikarita/blob/v0.1.0-alpha.20/README.md#status).
 
 ikarita reads Rust, Go, TypeScript, JavaScript, Ruby and PHP, Wrangler
 files and `vercel.json`, on any host: the catalog has 66 services and
@@ -123,14 +117,14 @@ With Rust and [cargo-binstall](https://github.com/cargo-bins/cargo-binstall),
 cargo downloads the same binary, with no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.20
+cargo binstall ikarita@0.1.0-alpha.21
 ```
 
 Or build it from source. `cargo install` needs Rust 1.89 or later and a C
 compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.20
+cargo install ikarita --locked --version 0.1.0-alpha.21
 ```
 
 Each version is a pre-release for now, so both cargo commands name it.
@@ -556,7 +550,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.20+source`). The first release
+with `+source` (for example `0.1.0-alpha.21+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that
