@@ -16,9 +16,9 @@ x-ikarita-format: "1"
 
 The description file:
 
-> Writes, in the data of the page, the routes that reach each file. The page reads it for the list Pages to check. Each file has the sure routes first, then the approximate ones, as runs of numbers.
+> Writes, in the data of the page, the routes that reach each file. The page reads it for the list Addresses to check. Each file has the exact routes first, then the approximate ones, as runs of numbers.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 57fb140.
+Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 4a21546.
 
 The doc comment:
 

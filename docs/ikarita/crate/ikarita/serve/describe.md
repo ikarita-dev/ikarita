@@ -35,12 +35,14 @@ None.
 - [module `ikarita::snapshot`](../snapshot.md) · approximate · `use` line · [`src/serve/describe.rs:20`](../../../../../src/serve/describe.rs#L20)
 - [module `ikarita::snapshot_map`](../snapshot_map.md) · approximate · `use` line, path in the code · [`src/serve/describe.rs:21`](../../../../../src/serve/describe.rs#L21)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita::commands`](../commands.md) · approximate · 1 relation of a part inside · [`src/commands/open/served.rs:15`](../../../../../src/commands/open/served.rs#L15)
 - [module `ikarita::serve::routes`](routes.md) · approximate · `use` line · [`src/serve/routes.rs:8`](../../../../../src/serve/routes.rs#L8)
+
+Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 

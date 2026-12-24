@@ -7,6 +7,7 @@ pub mod describe;
 pub mod http;
 #[cfg(test)]
 mod limits_tests;
+pub mod read;
 pub mod routes;
 #[cfg(test)]
 mod tests;

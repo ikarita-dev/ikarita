@@ -20,7 +20,8 @@ function folderMark(view, marks) {
 // `world` gives the parts and the actions (isBox: a folder box, 20b).
 function makeTree(aside, world) {
   const tree = element('div', 'tree', null, { role: 'tree', 'aria-label': 'Parts of the repository' });
-  aside.replaceChildren(element('div', 'aside-label', 'Parts'), tree);
+  const say = element('p', 'tree-say', null, { role: 'status' });
+  aside.replaceChildren(element('div', 'aside-label', 'Parts'), tree, say);
   // Only the change view has removed rows (12d).
   const { models } = world;
   const expanded = new Set([...models.plain.opened, ...models.change.opened]);
@@ -150,7 +151,8 @@ function makeTree(aside, world) {
     render();
   }
   // A click on a row (12d): its part, else its rows; a file with no part
-  // only gets the focus, which shows its reason (D755).
+  // gets the focus, which shows its reason, and
+  // the local server gives its text (D755, 34a).
   const act = (key, event) => {
     const node = nodeOf(key);
     const name = target(node, event);
@@ -162,7 +164,12 @@ function makeTree(aside, world) {
       world.show(name);
     }
     else if (node.children.length > 0) toggle(key);
-    else focusRow(rowOf(key));
+    else {
+      focusRow(rowOf(key));
+      if (node.folder || node.sign === '-') return;
+      if (world.read) world.read(key.slice(1));
+      else say.textContent = 'To read a file, run "{{NAME}} open" on your own computer.';
+    }
   };
   const canOpen = (key) => target(nodeOf(key)) !== null && world.canOpen(target(nodeOf(key)));
   const focusRow = (item) => {

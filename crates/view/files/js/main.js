@@ -157,8 +157,10 @@ function startMap(data) {
   const editor = globalThis.{{NAME}}Editor;
   world.edit = editor && data.served
     ? editor({ element, describe }, data, () => go({ ...state }, { replace: true })) : (part, texts) => texts;
+  // And the text of a file (`read.js`, 34a).
+  world.read = data.served ? globalThis.{{NAME}}Reader?.({ element, paths: models.plain.paths }) : null;
   const tree = makeTree(byId('aside'), {
-    models, removed, open: openLevel, markOf: treeMark,
+    models, read: world.read, removed, open: openLevel, markOf: treeMark,
     isBox: (key) => quiet.has(key) || (levels.has(key) && key.startsWith('dir:')),
     show: (name) => (name === null ? levelOne() : showPart(name)),
     canOpen: (name) => name !== '' && insideOf(levelOf(name), inChange()) > 0,
@@ -221,6 +223,7 @@ function startMap(data) {
     const before = level || view ? motionBefore(svg) : null;
     Object.assign(state, next);
     if (level) clicked = how.clicked || null;
+    world.read?.(null);
     if (level || view) drawMap(level && !how.first);
     showTabs(state.view);
     impact = state.view === 'impact' && state.sel !== null ? impactMarks(levelOf(state.open), state.sel) : null;

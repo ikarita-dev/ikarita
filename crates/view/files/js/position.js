@@ -115,10 +115,11 @@ function inFrame() {
 }
 
 // In a frame home has no `#`: an empty fragment scrolls the page around
-// the frame (D169).
+// the frame (D169). The entry of a text that closes becomes the one of the
+// new position (34a).
 function writeAddress(text, push) {
   const href = window.location.href;
-  const write = (address) => window.history[push ? 'pushState' : 'replaceState'](null, '', address);
+  const write = (address) => window.history[push && !window.history.state?.read ? 'pushState' : 'replaceState'](null, '', address);
   if (addressOf(text) === '' && inFrame()) {
     if (href.includes('#')) write(href.split('#')[0]);
     return;

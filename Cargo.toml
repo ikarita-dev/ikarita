@@ -102,6 +102,9 @@ rustix = { version = "1.1.6", default-features = false, features = ["std", "fs"]
 toml_edit = { version = "0.25.21", default-features = false, features = ["parse", "display"] }
 # The header of a SKILL.md that is there: the mark of the tool (15).
 yaml-rust2 = "0.10.4"
+# The Markdown of a file that a person reads in the page of the local server
+# (34a): only the parser, with no HTML writer and no command line.
+pulldown-cmark = { version = "0.13.6", default-features = false }
 # The HTTP client of `share` and `unshare` (14c, 16d): rustls with its
 # `ring` provider and the root certificates of the system, no OpenSSL; no
 # gzip, no cookie, no header that 14c does not name.

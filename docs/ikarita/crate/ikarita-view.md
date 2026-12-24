@@ -90,7 +90,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-view::policy`](ikarita-view/policy.md) · The content policy of the local page (12g, "The content policy"): a `<meta http-equiv="Content-Security-Policy">` that allows no outside source, and only the inline script and style blocks of the page, each by the SHA-256 hash of its exact text. · uses 0, used by 0
-- [module `ikarita-view::served`](ikarita-view/served.md) · The edit of a description (29c; D526): its script and its style, which only the local server sends, next to the page. · uses 2, used by 1
+- [module `ikarita-view::served`](ikarita-view/served.md) · The parts of the page that need the local server: the edit of a description (29c; D526) and the text of a file (34a). · uses 2, used by 1
 - [module `ikarita-view::service`](ikarita-view/service.md) · The view of the share service (16a, "The view"; 14b, "The views"): four files at `/v/<version>/`, with no inline script and no inline style, so that the content policy of the service needs no hash (14e). · uses 0, used by 1
 
 ### Row 2
