@@ -88,7 +88,7 @@ pub fn map(
     let (mut setup, mut hooks) = repair(&repository, run.env, run.output, !dry_run, Report::Short);
     // The entries of the description files follow their parts (29a).
     let tree = (&repository.tree(), Side::Working);
-    let kept = keep(run, &repository, tree, &stamp.version)?;
+    let kept = keep(run, &repository, tree, &stamp)?;
     let first = std::fs::symlink_metadata(root.join(readme_path())).is_err();
     let folder = map_folder();
     let disk = on_disk(root).map_err(|error| write_failed(&folder, &error))?;

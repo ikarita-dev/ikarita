@@ -1,18 +1,23 @@
 //! The entries at `map` and at the hook (29a, "Moves and removals"): the map of a tree with each entry at its part, the notes of what moved, and the description files written into the working folder and the index of the commit.
 
 use std::cell::OnceCell;
+use std::path::Path;
 
 use ikarita_core::{CoreMap, MapFile, map_files};
 use ikarita_git::Side;
 use ikarita_model::Tree;
 
+use super::renew::{self, Renewed};
 use super::{EntryFiles, Gone, Head, Homes, Moved, settle, write_changes};
 use crate::commands::{Run, code_map_of_tree};
 use crate::errors::ErrorMessage;
 use crate::history::History;
-use crate::messages::{description_moved, description_orphan, description_removed, of_git};
+use crate::messages::{
+    description_moved, description_orphan, description_removed, descriptions_renewed, of_git,
+};
 use crate::output::Output;
 use crate::repository::Repository;
+use crate::version::stamp::Stamp;
 
 /// The map of a tree with each entry at its part, and what changes in the
 /// description files for it.
@@ -20,6 +25,7 @@ pub struct Kept {
     pub made: CoreMap,
     pub files: Vec<MapFile>,
     moved: Vec<Moved>,
+    renewed: Vec<Renewed>,
     changes: Changes,
     /// The changes of the files that git ignores.
     local: Changes,
@@ -30,8 +36,9 @@ type Changes = Vec<(String, Option<String>)>;
 
 /// The map of a tree (the working folder, or the export of the index),
 /// after the entries followed their parts from `HEAD` to the `side`, with
-/// one note for each entry that moved or went and one warning for each
-/// entry of no part.
+/// one note for each entry that moved or went, one note for the entries
+/// with a new hash of the same code, and one warning for each entry of no
+/// part.
 ///
 /// # Errors
 ///
@@ -40,7 +47,7 @@ pub fn keep(
     run: &mut Run,
     repository: &Repository,
     (tree, side): (&Tree, Side),
-    stamp: &str,
+    stamp: &Stamp,
 ) -> Result<Kept, ErrorMessage> {
     let (old, notes) = EntryFiles::load(&tree.root, &tree.files)?;
     for note in notes {
@@ -63,15 +70,82 @@ pub fn keep(
             Moved::Removed { from } => description_removed(from),
         });
     }
+    let renewed = renew(
+        run,
+        repository,
+        (&mut all, &made, &tree.root),
+        &moved,
+        stamp,
+        "HEAD",
+    );
     warn_orphans(&all, &made, run.output);
     all.put_into(&mut made, &tree.root)?;
     Ok(Kept {
-        files: map_files(&made.map, stamp),
+        files: map_files(&made.map, &stamp.version),
         changes: all.changes(&old),
         made,
         moved,
+        renewed,
         local,
     })
+}
+
+/// The map of the tree of a commit that exists already (a cherry-pick or a
+/// revert, D120), with the entries of the older map of its parent `base`.
+/// No entry moves.
+///
+/// # Errors
+///
+/// `descriptions-bad`, and the error of a reader or of the core.
+pub fn keep_commit(
+    run: &mut Run,
+    repository: &Repository,
+    tree: &Tree,
+    stamp: &Stamp,
+    base: &str,
+) -> Result<Kept, ErrorMessage> {
+    let (old, _) = EntryFiles::load(&tree.root, &tree.files)?;
+    let mut made = code_map_of_tree(tree, run.var("PATH").cloned())?;
+    let mut all = old.clone();
+    let renewed = renew(
+        run,
+        repository,
+        (&mut all, &made, &tree.root),
+        &[],
+        stamp,
+        base,
+    );
+    all.put_into(&mut made, &tree.root)?;
+    Ok(Kept {
+        files: map_files(&made.map, &stamp.version),
+        changes: all.changes(&old),
+        made,
+        moved: Vec::new(),
+        renewed,
+        local: Vec::new(),
+    })
+}
+
+/// Gives the entries whose code did not change their new hash, only when
+/// this run raises an older map (29a, "An update of the tool"), with one
+/// note.
+fn renew(
+    run: &mut Run,
+    repository: &Repository,
+    (all, made, root): (&mut EntryFiles, &CoreMap, &Path),
+    moved: &[Moved],
+    stamp: &Stamp,
+    base: &str,
+) -> Vec<Renewed> {
+    if stamp.raised.is_none() {
+        return Vec::new();
+    }
+    let renewed = renew::find(run, repository, (all, made, root), moved, base);
+    renew::put(all, &renewed);
+    if !renewed.is_empty() {
+        run.output.note(descriptions_renewed(renewed.len()));
+    }
+    renewed
 }
 
 /// The moves in the files that git ignores (29a, D593): an entry follows
@@ -152,7 +226,7 @@ impl Kept {
         if self.changes.is_empty() {
             return Ok(());
         }
-        let (git, root) = (repository.git(), &repository.root);
+        let root = &repository.root;
         let paths = repository.tree().files;
         // A file of the working folder that is bad now stays as it is.
         if let Ok((old, _)) = EntryFiles::load(root, &paths) {
@@ -171,12 +245,28 @@ impl Kept {
                     }
                 }
             }
+            renew::put(&mut all, &self.renewed);
             write_changes(root, &all.changes(&old))?;
         }
+        self.put_in_index(repository, None)
+    }
+
+    /// Puts the description files that changed into an index: the one of
+    /// the environment, or a temporary index of the tool.
+    ///
+    /// # Errors
+    ///
+    /// `git-failed`.
+    pub fn put_in_index(
+        &self,
+        repository: &Repository,
+        index: Option<&Path>,
+    ) -> Result<(), ErrorMessage> {
+        let (git, root) = (repository.git(), &repository.root);
         for (path, text) in &self.changes {
             match text {
-                Some(text) => git.set_index_blob(root, None, path, "100644", text.as_bytes()),
-                None => git.add_paths(root, None, &[], std::slice::from_ref(path)),
+                Some(text) => git.set_index_blob(root, index, path, "100644", text.as_bytes()),
+                None => git.add_paths(root, index, &[], std::slice::from_ref(path)),
             }
             .map_err(|error| of_git(&error))?;
         }
