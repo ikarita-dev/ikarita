@@ -27,8 +27,9 @@ None.
 - [module `ikarita-reader-go::address`](address.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/parse.rs:7`](../../../../crates/reader-go/src/parse.rs#L7)
 - [module `ikarita-reader-go::doc`](doc.md) · approximate · `use` line · [`crates/reader-go/src/parse.rs:8`](../../../../crates/reader-go/src/parse.rs#L8)
 - [module `ikarita-reader-go::env`](env.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/parse.rs:9`](../../../../crates/reader-go/src/parse.rs#L9)
-- [module `ikarita-reader-go::literal`](literal.md) · approximate · `use` line · [`crates/reader-go/src/parse.rs:10`](../../../../crates/reader-go/src/parse.rs#L10)
-- [module `ikarita-reader-go::patterns`](patterns.md) · approximate · path in the code · [`crates/reader-go/src/parse.rs:88`](../../../../crates/reader-go/src/parse.rs#L88)
+- [module `ikarita-reader-go::folders`](folders.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/parse.rs:10`](../../../../crates/reader-go/src/parse.rs#L10)
+- [module `ikarita-reader-go::literal`](literal.md) · approximate · `use` line · [`crates/reader-go/src/parse.rs:11`](../../../../crates/reader-go/src/parse.rs#L11)
+- [module `ikarita-reader-go::patterns`](patterns.md) · approximate · path in the code · [`crates/reader-go/src/parse.rs:93`](../../../../crates/reader-go/src/parse.rs#L93)
 
 Indirect: 10 more parts, through the parts above.
 
@@ -37,32 +38,12 @@ Indirect: 10 more parts, through the parts above.
 - [module `ikarita-reader-go::address`](address.md) · approximate · `use` line · [`crates/reader-go/src/address.rs:15`](../../../../crates/reader-go/src/address.rs#L15)
 - [module `ikarita-reader-go::child`](child.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/child.rs:19`](../../../../crates/reader-go/src/child.rs#L19)
 - [module `ikarita-reader-go::env`](env.md) · approximate · `use` line · [`crates/reader-go/src/env.rs:8`](../../../../crates/reader-go/src/env.rs#L8)
+- [module `ikarita-reader-go::folders`](folders.md) · approximate · `use` line · [`crates/reader-go/src/folders.rs:11`](../../../../crates/reader-go/src/folders.rs#L11)
 - [module `ikarita-reader-go::package`](package.md) · approximate · `use` line · [`crates/reader-go/src/package.rs:12`](../../../../crates/reader-go/src/package.rs#L12)
-- [module `ikarita-reader-go::patterns`](patterns.md) · approximate · `use` line, and 7 relations of parts inside · [`crates/reader-go/src/patterns.rs:20`](../../../../crates/reader-go/src/patterns.rs#L20)
+- [module `ikarita-reader-go::patterns`](patterns.md) · approximate · `use` line, and 7 relations of parts inside · [`crates/reader-go/src/patterns.rs:23`](../../../../crates/reader-go/src/patterns.rs#L23)
 
 Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_reader_go__address["module address"]
-  crate__ikarita_reader_go__child["module child"]
-  crate__ikarita_reader_go__doc["module doc"]
-  crate__ikarita_reader_go__env["module env"]
-  crate__ikarita_reader_go__literal["module literal"]
-  crate__ikarita_reader_go__package["module package"]
-  crate__ikarita_reader_go__parse["module parse"]:::this
-  crate__ikarita_reader_go__patterns["module patterns"]
-  crate__ikarita_reader_go__address -.-> crate__ikarita_reader_go__parse
-  crate__ikarita_reader_go__child -.-> crate__ikarita_reader_go__parse
-  crate__ikarita_reader_go__env -.-> crate__ikarita_reader_go__parse
-  crate__ikarita_reader_go__package -.-> crate__ikarita_reader_go__parse
-  crate__ikarita_reader_go__parse -.-> crate__ikarita_reader_go__address
-  crate__ikarita_reader_go__parse -.-> crate__ikarita_reader_go__doc
-  crate__ikarita_reader_go__parse -.-> crate__ikarita_reader_go__env
-  crate__ikarita_reader_go__parse -.-> crate__ikarita_reader_go__literal
-  crate__ikarita_reader_go__parse -.-> crate__ikarita_reader_go__patterns
-  crate__ikarita_reader_go__patterns -.-> crate__ikarita_reader_go__parse
-  classDef this stroke-width:3px
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

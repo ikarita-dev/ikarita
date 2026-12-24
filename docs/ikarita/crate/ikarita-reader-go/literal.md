@@ -30,10 +30,10 @@ None.
 
 - [module `ikarita-reader-go::address`](address.md) · approximate · `use` line · [`crates/reader-go/src/address.rs:14`](../../../../crates/reader-go/src/address.rs#L14)
 - [module `ikarita-reader-go::env`](env.md) · approximate · `use` line · [`crates/reader-go/src/env.rs:7`](../../../../crates/reader-go/src/env.rs#L7)
-- [module `ikarita-reader-go::parse`](parse.md) · approximate · `use` line · [`crates/reader-go/src/parse.rs:10`](../../../../crates/reader-go/src/parse.rs#L10)
+- [module `ikarita-reader-go::parse`](parse.md) · approximate · `use` line · [`crates/reader-go/src/parse.rs:11`](../../../../crates/reader-go/src/parse.rs#L11)
 - [module `ikarita-reader-go::patterns`](patterns.md) · approximate · 1 relation of a part inside · [`crates/reader-go/src/patterns/node.rs:8`](../../../../crates/reader-go/src/patterns/node.rs#L8)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Neighbours
 

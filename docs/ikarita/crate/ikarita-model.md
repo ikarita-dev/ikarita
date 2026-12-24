@@ -35,7 +35,7 @@ None.
 - [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 83 relations of parts inside · [`Cargo.toml:79`](../../../Cargo.toml#L79)
 - [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, `use` line, and 52 relations of parts inside · [`crates/core/Cargo.toml:11`](../../../crates/core/Cargo.toml#L11)
 - [crate `ikarita-exec`](ikarita-exec.md) · exact · Cargo dependency, and 4 relations of parts inside · [`crates/exec/Cargo.toml:11`](../../../crates/exec/Cargo.toml#L11)
-- [crate `ikarita-reader-go`](ikarita-reader-go.md) · exact · Cargo dependency, `use` line, path in the code, and 15 relations of parts inside · [`crates/reader-go/Cargo.toml:11`](../../../crates/reader-go/Cargo.toml#L11)
+- [crate `ikarita-reader-go`](ikarita-reader-go.md) · exact · Cargo dependency, `use` line, path in the code, and 20 relations of parts inside · [`crates/reader-go/Cargo.toml:11`](../../../crates/reader-go/Cargo.toml#L11)
 - [crate `ikarita-reader-js`](ikarita-reader-js.md) · exact · Cargo dependency, `use` line, path in the code, and 24 relations of parts inside · [`crates/reader-js/Cargo.toml:12`](../../../crates/reader-js/Cargo.toml#L12)
 - [crate `ikarita-reader-php`](ikarita-reader-php.md) · exact · Cargo dependency, `use` line, path in the code, and 35 relations of parts inside · [`crates/reader-php/Cargo.toml:12`](../../../crates/reader-php/Cargo.toml#L12)
 - [crate `ikarita-reader-python`](ikarita-reader-python.md) · exact · Cargo dependency, `use` line, path in the code, and 38 relations of parts inside · [`crates/reader-python/Cargo.toml:11`](../../../crates/reader-python/Cargo.toml#L11)
@@ -54,7 +54,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 25 parts inside, 8 related parts outside and 70 relations.
+This part has 25 parts inside, 8 related parts outside and 71 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -99,7 +99,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-model::parse`](ikarita-model/parse.md) · The parse child (03e, "The parse child"; D156, D163): a reader sends the work of its parse as requests, and gets the replies. · uses 0, used by 3
 - [module `ikarita-model::parse_bound`](ikarita-model/parse_bound.md) · Splits the files of a reader into requests to its parse child: at most 64 files and 250 000 bytes in each, so that a map of many small files is fast. · uses 0, used by 1
 - [module `ikarita-model::path`](ikarita-model/path.md) · The form of a path in the model (02a, 02d, 03a): relative to the root of the repository, with `/` between the names, and never `.` or `..` as a name. · uses 0, used by 2
-- [module `ikarita-model::repo_path`](ikarita-model/repo_path.md) · The paths of a repository for a reader: the folder and the name of a path, a path from a folder, and the folders that each reader skips. · uses 0, used by 6
+- [module `ikarita-model::repo_path`](ikarita-model/repo_path.md) · The paths of a repository for a reader: the folder and the name of a path, a path from a folder, and the folders that each reader skips. · uses 0, used by 7
 
 ### Row 7
 

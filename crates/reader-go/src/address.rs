@@ -62,7 +62,7 @@ fn text<'t>(node: Node<'_>, source: &'t str) -> &'t str {
 
 /// The fixed start of a format string up to its first verb, and whether
 /// it has none.
-fn format_start(value: &str) -> (String, bool) {
+pub(crate) fn format_start(value: &str) -> (String, bool) {
     let mut start = String::new();
     let mut rest = value;
     while let Some(at) = rest.find('%') {

@@ -13,6 +13,7 @@ mod comments;
 mod doc;
 mod entries;
 mod env;
+mod folders;
 mod golist;
 mod kinds;
 mod literal;
@@ -107,11 +108,13 @@ impl Reader for GoReader {
         let (package_facts, variables, env_entries) =
             packages::facts(&packages, &owners, &modules, &go_mods);
         let (addresses, address_entries) = packages::address_facts(&packages);
+        let folders = folders::folder_calls(&tree.files, &packages, &owners, &modules);
         let (uses, ambiguous) = relations::relations(&packages);
         let mut not_looked_for = entries::entries(&tree.files, &modules, &packages);
         not_looked_for.extend(ambiguous);
         not_looked_for.extend(env_entries);
         not_looked_for.extend(address_entries);
+        not_looked_for.extend(folders.entries);
         for package in &mut packages {
             not_looked_for.append(&mut package.pattern_entries);
         }
@@ -125,7 +128,8 @@ impl Reader for GoReader {
             uses,
             not_owned,
             not_looked_for,
-            served: Vec::new(),
+            served: folders.served,
+            reads: folders.reads,
             packages: package_facts,
             variables,
             runs: Vec::new(),

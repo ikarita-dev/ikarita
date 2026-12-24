@@ -10,7 +10,10 @@ mod node;
 mod receiver;
 mod source;
 
-pub(crate) use node::{is_library, local_names};
+pub(crate) use node::{
+    call_name, default_name, field_children, is_library, items, line, local_names, nodes,
+    string_literal, text, unparen,
+};
 pub(crate) use source::{GoSource, KEEP};
 
 use std::cell::Cell;

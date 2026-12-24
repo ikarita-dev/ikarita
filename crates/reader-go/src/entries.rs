@@ -17,9 +17,10 @@ use crate::tags::{CHI, COBRA, is_in_family};
 const CONSTRAINTS: &str = "Go code that build constraints exclude for linux/amd64";
 
 /// The entries with no place when a Go module exists.
-const ALWAYS: [&str; 3] = [
+const ALWAYS: [&str; 4] = [
     CONSTRAINTS,
     "Go imports that a replace directive sends to a different module",
+    "static folders of Go code in a library other than net/http, Gin, Echo and Fiber",
     "net/http routes on a mux that the map does not know by its type or its constructor",
 ];
 
@@ -147,6 +148,11 @@ pub fn not_looked_for_texts() -> Vec<String> {
         crate::relations::AMBIGUOUS,
         crate::packages::ENV_DYNAMIC,
         ikarita_model::HOST_NOT_FIXED,
+        ikarita_model::FOLDER_NOT_FIXED,
+        ikarita_model::SERVED_NOT_FIXED,
+        ikarita_model::SERVED_NOT_HERE,
+        ikarita_model::SERVED_WITH_CODE,
+        ikarita_model::TWO_FOLDERS,
         crate::patterns::cobra::NOT_FOUND,
         crate::patterns::cobra::NO_NAME,
         crate::patterns::net_http::UNREADABLE,
