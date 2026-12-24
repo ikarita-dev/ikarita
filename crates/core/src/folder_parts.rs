@@ -7,7 +7,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 use ikarita_model::{
     CONTENT_FOLDER, FOLDER_NOT_FIXED, Fact, FactKind, FactName, Folder, NotLookedFor, Page, Part,
-    PartFact, Place, STATIC_FOLDER, StableName,
+    PartFact, Place, STATIC_FOLDER, StableName, is_template,
 };
 
 use crate::merge::Use;
@@ -213,22 +213,47 @@ pub(crate) fn empty(
         .collect()
 }
 
+/// The templates of an engine that no read of the code reaches: a content
+/// folder above them does not count them (28a, D717).
+pub(crate) fn unread_templates<'a>(all: &[ReaderFacts], files: &'a [String]) -> HashSet<&'a str> {
+    let read: HashSet<&str> = all
+        .iter()
+        .flat_map(|facts| &facts.facts.reads)
+        .map(|fact| fact.path.as_str())
+        .collect();
+    if read.is_empty() {
+        return HashSet::new();
+    }
+    files
+        .iter()
+        .map(String::as_str)
+        .filter(|file| is_template(file) && !upward(file).any(|up| read.contains(up)))
+        .collect()
+}
+
 /// Gives a folder part its facts and its first file (28a, "The facts of a
-/// folder"), from the files that it owns.
-pub(crate) fn describe(part: &mut Part, fact: &PartFact) {
+/// folder"), from the files that it owns, without the `templates` that no
+/// code reads as content.
+pub(crate) fn describe(part: &mut Part, fact: &PartFact, templates: &HashSet<&str>) {
     if !is_content(fact) && !is_static(fact) {
         return;
     }
     let path = folder(fact);
+    let files: Vec<&str> = part
+        .files
+        .iter()
+        .map(String::as_str)
+        .filter(|file| !is_content(fact) || !templates.contains(file))
+        .collect();
     part.facts.push(Fact {
         name: FactName::Files,
-        value: files_value(&part.files),
+        value: files_value(&files),
     });
     let below = |file: &str| -> Option<String> {
         let rest = file.strip_prefix(path)?.strip_prefix('/')?;
         rest.split_once('/').map(|(name, _)| name.to_owned())
     };
-    let names: BTreeSet<String> = part.files.iter().filter_map(|file| below(file)).collect();
+    let names: BTreeSet<String> = files.iter().filter_map(|file| below(file)).collect();
     if !names.is_empty() {
         let more = names.len() > NAMES;
         let mut list: Vec<String> = names.into_iter().take(NAMES).collect();
@@ -238,11 +263,10 @@ pub(crate) fn describe(part: &mut Part, fact: &PartFact) {
             value: list.join(", "),
         });
     }
-    let first = part
-        .files
+    let first = files
         .iter()
         .find(|file| below(file).is_none())
-        .or(part.files.first());
+        .or(files.first());
     if let Some(first) = first {
         part.code = Place::file(first);
     }
@@ -250,7 +274,7 @@ pub(crate) fn describe(part: &mut Part, fact: &PartFact) {
 
 /// `92 .mdx, 15 .md, 3 other`: the most frequent extension first, at most
 /// three; `0` for a folder that holds only code parts (D544).
-fn files_value(files: &[String]) -> String {
+fn files_value(files: &[&str]) -> String {
     let mut counts: BTreeMap<&str, usize> = BTreeMap::new();
     for file in files {
         let name = file.rsplit('/').next().unwrap_or(file);

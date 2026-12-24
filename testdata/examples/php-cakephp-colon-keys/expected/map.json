@@ -1,0 +1,618 @@
+{
+  "format": 8,
+  "parts": [
+    {
+      "name": "php-app:.",
+      "kind": "php-app",
+      "role": "app",
+      "form": "plain",
+      "word": "CakePHP app",
+      "label": "market",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The stalls and the baskets of a street market.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "The stalls and the baskets of a street market.",
+          "place": {
+            "path": "composer.json",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [
+        "cakephp/cakephp"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "composer.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "composer.json",
+        "config/routes.php",
+        "config/routes/partners.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Application.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Application.php",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Application.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Application.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Controller/Admins/StallsController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "StallsController.php",
+      "parent": "php-folder:src/Controller/Admins",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "AppController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /admins/stalls",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/Admins/StallsController.php",
+            "line": 10
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /admins/stalls/close-all/*",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/Admins/StallsController.php",
+            "line": 18
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /admins/stalls/open/*",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/Admins/StallsController.php",
+            "line": 14
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/Controller/Admins/StallsController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Controller/Admins/StallsController.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Controller/Admins/TradersController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "TradersController.php",
+      "parent": "php-folder:src/Controller/Admins",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "AppController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /admins/traders",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/Admins/TradersController.php",
+            "line": 10
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /admins/traders/view/*",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/Admins/TradersController.php",
+            "line": 14
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/Controller/Admins/TradersController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Controller/Admins/TradersController.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Controller/AppController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "AppController.php",
+      "parent": "php-folder:src/Controller",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Controller/AppController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Controller/AppController.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Controller/HealthController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "HealthController.php",
+      "parent": "php-folder:src/Controller",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "AppController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /health",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/HealthController.php",
+            "line": 8
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/Controller/HealthController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Controller/HealthController.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Controller/Market/BasketsController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "BasketsController.php",
+      "parent": "php-folder:src/Controller/Market",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "AppController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /baskets/add/*",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/Market/BasketsController.php",
+            "line": 14
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /baskets/index/*",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/Market/BasketsController.php",
+            "line": 10
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /baskets/remove-item/*",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/Market/BasketsController.php",
+            "line": 18
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/Controller/Market/BasketsController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Controller/Market/BasketsController.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Controller/Market/FruitsController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "FruitsController.php",
+      "parent": "php-folder:src/Controller/Market",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "AppController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /fruits/index/*",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/Market/FruitsController.php",
+            "line": 10
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /fruits/ripe/*",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/Market/FruitsController.php",
+            "line": 14
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/Controller/Market/FruitsController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Controller/Market/FruitsController.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Controller/OldExportsController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "OldExportsController.php",
+      "parent": "php-folder:src/Controller",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "AppController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Controller/OldExportsController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Controller/OldExportsController.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Controller/PagesController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "PagesController.php",
+      "parent": "php-folder:src/Controller",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "AppController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/PagesController.php",
+            "line": 8
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /pages/*",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/PagesController.php",
+            "line": 8
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/Controller/PagesController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Controller/PagesController.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Controller/PricesController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "PricesController.php",
+      "parent": "php-folder:src/Controller",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "AppController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /partners/prices",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/PricesController.php",
+            "line": 8
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/Controller/PricesController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Controller/PricesController.php"
+      ]
+    },
+    {
+      "name": "php-folder:src",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Application.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src/Controller",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "CakePHP controllers",
+      "label": "Controller",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Controller/Admins/StallsController.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src/Controller/Admins",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Admins",
+      "parent": "php-folder:src/Controller",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Controller/Admins/StallsController.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src/Controller/Market",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Market",
+      "parent": "php-folder:src/Controller",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Controller/Market/BasketsController.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [],
+  "notLookedFor": [
+    {
+      "text": "PHP code in configuration files",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "actions whose name no address reaches: DashedRoute of CakePHP changes it",
+      "place": {
+        "path": "src/Controller/Admins/TradersController.php",
+        "line": 18
+      }
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "classes and functions that a service container, a facade, a hook or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "controllers that no route of the map reaches",
+      "place": {
+        "path": "src/Controller/OldExportsController.php",
+        "line": 6
+      }
+    },
+    {
+      "text": "cron jobs of the server: no file of the repository declares them",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the content of Blade, Twig and PHP templates",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "php-app:.",
+      "reason": "configuration",
+      "files": 3
+    }
+  ],
+  "notRead": []
+}

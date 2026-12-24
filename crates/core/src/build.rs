@@ -106,11 +106,15 @@ pub fn build_map(
         .iter()
         .map(|part| (part.name.clone(), part.parent.clone()))
         .collect();
+    let templates = folder_parts::unread_templates(&all, &tree.files);
     let relations = merge(uses, &parents);
     let contents = contents(&parts, &owned, files)?;
     let mut map = Map {
         format: FORMAT,
-        parts: parts.iter().map(|part| map_part(part, &owned)).collect(),
+        parts: parts
+            .iter()
+            .map(|part| map_part(part, &owned, &templates))
+            .collect(),
         relations,
         not_looked_for: not_looked_for(&all, joined),
         left_out: left_out(&parts),
@@ -127,7 +131,11 @@ pub fn build_map(
 /// The `Part` of a `PartFact`: its fields, without `ownFiles`, `folder`
 /// and `sharedNames`, with its description and its files. A folder part
 /// gets its facts from its files (28a).
-pub(crate) fn map_part(part: &PartFact, owned: &BTreeMap<StableName, Vec<String>>) -> Part {
+pub(crate) fn map_part(
+    part: &PartFact,
+    owned: &BTreeMap<StableName, Vec<String>>,
+    templates: &HashSet<&str>,
+) -> Part {
     let mut made = Part {
         name: part.name.clone(),
         kind: part.kind.clone(),
@@ -146,7 +154,7 @@ pub(crate) fn map_part(part: &PartFact, owned: &BTreeMap<StableName, Vec<String>
         span: part.span.clone(),
         files: owned.get(&part.name).cloned().unwrap_or_default(),
     };
-    folder_parts::describe(&mut made, part);
+    folder_parts::describe(&mut made, part, templates);
     made
 }
 

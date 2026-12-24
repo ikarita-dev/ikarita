@@ -48,10 +48,10 @@ pub(super) const NOT_SERVED: [&str; 8] = [
     "test", "tests", "fixtures", "example", "examples", "bench", "benches", "testdata",
 ];
 
-/// The files that are no content: the queries of a database and the
-/// templates that an engine fills.
-const NO_CONTENT_FILES: [&str; 13] = [
-    "sql", "tmpl", "gotmpl", "gohtml", "tpl", "j2", "jinja", "jinja2", "hbs", "tera", "askama",
+/// The templates that an engine fills: they are no content, as the queries
+/// of a database (`.sql`).
+const TEMPLATE_FILES: [&str; 12] = [
+    "tmpl", "gotmpl", "gohtml", "tpl", "j2", "jinja", "jinja2", "hbs", "tera", "askama",
     "mustache", "liquid",
 ];
 
@@ -70,6 +70,13 @@ fn extension(path: &str) -> String {
     let name = file_name(path);
     let end = name.rsplit_once('.').map_or("", |(_, end)| end);
     end.to_ascii_lowercase()
+}
+
+/// True for a file that a template engine fills, by its extension (28a,
+/// D717).
+#[must_use]
+pub fn is_template(path: &str) -> bool {
+    TEMPLATE_FILES.contains(&extension(path).as_str())
 }
 
 /// The names of the folder and of each folder above it.
@@ -128,7 +135,7 @@ impl<'a> Listed<'a> {
         if is_skipped(&inside) || has_name(folder, &NO_CONTENT) {
             return false;
         }
-        let no_content = |path: &str| NO_CONTENT_FILES.contains(&extension(path).as_str());
+        let no_content = |path: &str| extension(path) == "sql" || is_template(path);
         if is_file {
             !no_content(path)
         } else {

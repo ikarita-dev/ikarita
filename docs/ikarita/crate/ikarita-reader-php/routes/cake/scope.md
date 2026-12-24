@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Holds what the scopes, prefixes and plugins around a route of CakePHP give it, and how its route class writes a name.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 61079ff.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 61079ff. The code changed after this text.
 
 ## Entry points and pages
 
@@ -29,6 +29,7 @@ None.
 
 ## Used by
 
+- [module `ikarita-reader-php::routes::cake::connect`](connect.md) · approximate · `use` line · [`crates/reader-php/src/routes/cake/connect.rs:5`](../../../../../../crates/reader-php/src/routes/cake/connect.rs#L5)
 - [module `ikarita-reader-php::routes::cake::resources`](resources.md) · approximate · `use` line · [`crates/reader-php/src/routes/cake/resources.rs:5`](../../../../../../crates/reader-php/src/routes/cake/resources.rs#L5)
 
 ## Neighbours
@@ -37,8 +38,10 @@ None.
 flowchart TB
   crate__ikarita_reader_php__cake["module cake"]:::outside
   crate__ikarita_reader_php__parse["module parse"]:::outside
+  crate__ikarita_reader_php__routes__cake__connect["module connect"]
   crate__ikarita_reader_php__routes__cake__resources["module resources"]
   crate__ikarita_reader_php__routes__cake__scope["module scope"]:::this
+  crate__ikarita_reader_php__routes__cake__connect -.-> crate__ikarita_reader_php__routes__cake__scope
   crate__ikarita_reader_php__routes__cake__resources -.-> crate__ikarita_reader_php__routes__cake__scope
   crate__ikarita_reader_php__routes__cake__scope -.-> crate__ikarita_reader_php__cake
   crate__ikarita_reader_php__routes__cake__scope -.-> crate__ikarita_reader_php__parse

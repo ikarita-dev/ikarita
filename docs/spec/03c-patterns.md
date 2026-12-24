@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the patterns"
 description: "Specifies what a pattern is, what it receives and gives back, when a reader runs it, the identifiers of the patterns of v0, and how a contributor adds a pattern."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T09:56:24+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T16:51:50+09:00" }
 ---
 
 This file specifies the boundary of a pattern: what a pattern receives,
@@ -113,8 +113,8 @@ is one App; they share the example `ruby-rails-routes`:
 
 From PHP release B ([31e](/spec/31e-php-routes-views.md), D576 to D579)
 the reader `php` has patterns for its three frameworks. Their unit is one
-App; they share the examples `php-laravel-routes`, `php-symfony-routes`
-and `php-cakephp-routes`:
+App; they share the examples `php-laravel-routes`, `php-symfony-routes`,
+`php-cakephp-routes` and `php-cakephp-colon-keys`:
 
 | Identifier | Reader | Gives | App |
 | --- | --- | --- | --- |

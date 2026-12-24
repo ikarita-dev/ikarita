@@ -205,7 +205,7 @@ fn a_folder_part_owns_its_files_also_markdown_and_has_its_facts() {
 
 #[test]
 fn the_groups_of_the_files() {
-    let value = |files: &[&str]| super::files_value(&strings(files));
+    let value = |files: &[&str]| super::files_value(files);
     assert_eq!(
         value(&["a/b.svg", "LICENSE", "c.d.svg"]),
         "2 .svg, 1 LICENSE"
@@ -216,6 +216,38 @@ fn the_groups_of_the_files() {
     );
     assert_eq!(value(&["x."]), "1 x.");
     assert_eq!(value(&[]), "0");
+}
+
+#[test]
+fn templates_that_no_read_reaches_do_not_count() {
+    let files = [
+        "app/lib/a.ts",
+        "app/package.json",
+        "app/public/help.html",
+        "app/public/js/menu.js",
+        "app/public/logo.svg",
+        "text/base.hbs",
+        "text/mail/one.hbs",
+        "text/words/a.json",
+    ];
+    for (path, count, folders) in [
+        ("text/words/a.json", "1 .json", "words"),
+        ("text/mail", "1 .hbs, 1 .json", "mail, words"),
+        ("text", "2 .hbs, 1 .json", "mail, words"),
+    ] {
+        let made = made(
+            &files,
+            vec![(ReaderId::Js, website(vec![read(path, false)]))],
+        );
+        let part = find(&made, "content-folder:text");
+        assert_eq!(
+            facts(part),
+            [("files", count), ("folders", folders)],
+            "{path}"
+        );
+        // The part still owns each file: a change of one is on the map.
+        assert_eq!(part.files.len(), 3, "{path}");
+    }
 }
 
 #[test]

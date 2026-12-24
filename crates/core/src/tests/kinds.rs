@@ -1,6 +1,8 @@
 //! Kinds for the tests of the core, with the roles, the forms and the
 //! words of the readers of the tool. The core itself knows no kind.
 
+use std::collections::{BTreeMap, HashSet};
+
 use ikarita_model::{Part, PartFact, PartKind, Place, Role, StableName};
 
 pub(crate) const CRATE: PartKind = PartKind::new("crate", Role::App, "crate");
@@ -39,5 +41,5 @@ pub(crate) fn map_part(
 ) -> Part {
     let mut fact = PartFact::new(StableName::from_text(name), kind, label, code);
     fact.parent = parent.map(StableName::from_text);
-    crate::build::map_part(&fact, &std::collections::BTreeMap::new())
+    crate::build::map_part(&fact, &BTreeMap::new(), &HashSet::new())
 }
