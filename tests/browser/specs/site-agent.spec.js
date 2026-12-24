@@ -4,7 +4,7 @@
 // runbook as text, and the ways for a robot to find the pages for agents.
 
 const { test, expect } = require('@playwright/test');
-const { service, PAGES } = require('../support/site');
+const { service, PAGES, GUIDE } = require('../support/site');
 
 // The service runs on localhost: the page needs its network.
 test.use({ offline: false });
@@ -74,6 +74,42 @@ test('no page breaks the address in the line, and Copy moves nothing', async ({ 
           expect(await boxes(), `${path} at ${width}`).toEqual(before);
         }
       }
+    }
+  }
+});
+
+// The width of a Copy button comes from its longest text, not from a number:
+// the fonts of another computer can be wider. So each button gets wider
+// letters here, and must keep its place and its size with each of its texts.
+test('no Copy button of the site changes its size with its text, also with wider letters', async ({ page }) => {
+  for (const width of [360, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of ['/', ...GUIDE]) {
+      await page.goto(at(path));
+      const { count, moved } = await page.evaluate(() => {
+        const moved = [];
+        const buttons = [...document.querySelectorAll('.copy')].filter((button) => button.checkVisibility());
+        for (const button of buttons) {
+          for (const [spacing, scale] of [['0px', 1], ['4px', 1], ['0px', 1.5]]) {
+            button.style.letterSpacing = spacing;
+            button.style.fontSize = '';
+            button.style.fontSize = `${Number.parseFloat(getComputedStyle(button).fontSize) * scale}px`;
+            const sizes = ['Copy', 'Copied', 'Select it'].map((text) => {
+              button.textContent = text;
+              return [button.parentElement, ...button.parentElement.children].map((e) => {
+                const r = e.getBoundingClientRect();
+                return [r.x, r.width, r.height].map((n) => n.toFixed(2)).join(' ');
+              }).join(', ');
+            });
+            button.textContent = 'Copy';
+            if (new Set(sizes).size > 1) moved.push(`${button.dataset.copy.slice(0, 30)} (${spacing}, ${scale}): ${sizes.join(' | ')}`);
+          }
+          button.removeAttribute('style');
+        }
+        return { count: buttons.length, moved };
+      });
+      if (!['/guide/read-the-map', '/guide/commands'].includes(path)) expect(count, path).toBeGreaterThan(0);
+      expect(moved, `${path} at ${width}`).toEqual([]);
     }
   }
 });

@@ -4,7 +4,6 @@
 
 .agent-ask { border-color: var(--strong); background: var(--bg); }
 .agent-ask code { color: var(--strong); font-weight: 500; }
-/* The width holds "Copied" and "Select it", so the line never moves. */
 .agent-ask .copy {
   min-width: 100px;
   border-left-color: var(--strong);
