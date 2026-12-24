@@ -252,6 +252,13 @@ at = 2026-12-24T07:41:57+09:00
 commit = "5cf977140fc683184f58d3266e8aea2eb9d126bd"
 code = "sha256:b59d3834ff43f3ca"
 
+["module:ikarita-reader-php::parse::setting_names"]
+text = "Finds the names of the settings that a PHP file reads, with Config, Configure or config(), and never their values."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T20:09:00+09:00
+commit = "f5d29a10829f1ad4db6a2924994b30c41cd22b0d"
+code = "sha256:d818c2007996039d"
+
 ["module:ikarita-reader-php::parse::settings"]
 text = "Reads the settings of a PHP configuration file that returns an array."
 by = "claude-code/claude-opus-5-6"
@@ -314,6 +321,41 @@ by = "claude-code/claude-opus-5-6"
 at = 2026-12-24T08:59:16+09:00
 commit = "86ad92986afe7bb9d5bd848a5dd694ac68284c87"
 code = "sha256:8ca8af021ff448cd"
+
+["module:ikarita-reader-php::request::folders"]
+text = "Makes the parts of the way in, of the settings and of the folders of templates of a CakePHP app and of a Laravel app."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T20:09:06+09:00
+commit = "f5d29a10829f1ad4db6a2924994b30c41cd22b0d"
+code = "sha256:dfc322f695bce227"
+
+["module:ikarita-reader-php::request::lines"]
+text = "Makes the lines on the path of a request: a route runs code, code shows a page or sends an e-mail, a template includes another one or loads a script, and code uses a setting."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T20:09:11+09:00
+commit = "f5d29a10829f1ad4db6a2924994b30c41cd22b0d"
+code = "sha256:86244f921a8a6cbd"
+
+["module:ikarita-reader-php::request::settings"]
+text = "Finds the file that gives each setting and each constant of a CakePHP app or a Laravel app. It never keeps a value."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T20:09:08+09:00
+commit = "f5d29a10829f1ad4db6a2924994b30c41cd22b0d"
+code = "sha256:784da4821e850af0"
+
+["module:ikarita-reader-php::request::stations"]
+text = "Gives the parts of a CakePHP app and of a Laravel app their stations of a request, each one from a route, a base class or a folder that the framework reads."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T20:09:02+09:00
+commit = "f5d29a10829f1ad4db6a2924994b30c41cd22b0d"
+code = "sha256:043c4d723695908f"
+
+["module:ikarita-reader-php::request::templates"]
+text = "Reads which templates and which files for the browser one template of CakePHP or Blade names."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T20:09:04+09:00
+commit = "f5d29a10829f1ad4db6a2924994b30c41cd22b0d"
+code = "sha256:1dce0fc27c5bd223"
 
 ["module:ikarita-reader-php::require"]
 text = "Finds the file that a require line of PHP reaches."

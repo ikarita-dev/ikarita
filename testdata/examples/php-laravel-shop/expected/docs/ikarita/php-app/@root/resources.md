@@ -60,4 +60,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [browser code `resources/js`](resources/js.md) · No description yet. · uses 0, used by 0
-- [templates `resources/views`](resources/views.md) · No description yet. · uses 0, used by 1
+- [templates `resources/views`](resources/views.md) · Templates: files `1 .php`. · uses 0, used by 1

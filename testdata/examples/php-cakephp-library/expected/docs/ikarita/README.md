@@ -10,6 +10,16 @@ x-ikarita-version: "0.0.0"
 
 ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows the parts at the top of the repository.
 
+## The path of a request
+
+In [CakePHP app `.`](php-app/@root.md):
+
+- The way in: [routes `config/routes.php`](php-app/@root/config/routes~2ephp.md) · URLs: 1
+- The code that answers: [CakePHP controllers `src/Controller`](php-app/@root/src/+c+ontroller.md)
+- The data: [folder `src/Model`](php-app/@root/src/+m+odel.md)
+- The pages: [templates `templates`](php-app/@root/templates.md)
+- The files for the browser: [static folder `webroot`](php-app/@root/webroot.md)
+
 ## What the map did not look for
 
 - PHP code in configuration files
@@ -34,7 +44,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-17 of 23 parts have no description.
+15 of 21 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
@@ -53,8 +63,6 @@ The description of a part is its entry in `docs/ikarita/descriptions/`, else its
 - [folder `src/Model`](php-app/@root/src/+m+odel.md) · [`src/Model/Entity/Book.php`](../../src/Model/Entity/Book.php)
 - [CakePHP entities `src/Model/Entity`](php-app/@root/src/+m+odel/+e+ntity.md) · [`src/Model/Entity/Book.php`](../../src/Model/Entity/Book.php)
 - [CakePHP tables `src/Model/Table`](php-app/@root/src/+m+odel/+t+able.md) · [`src/Model/Table/AuthorsTable.php`](../../src/Model/Table/AuthorsTable.php)
-- [templates `plugins/Fines/templates`](php-app/@root/plugins/+f+ines/templates.md) · [`plugins/Fines/templates/Fines/index.php`](../../plugins/Fines/templates/Fines/index.php)
-- [templates `templates`](php-app/@root/templates.md) · [`templates/Books/index.php`](../../templates/Books/index.php)
 
 ## The top of the repository
 

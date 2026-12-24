@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-php::request::folders"
-description: "No description yet."
+description: "Makes the parts of the way in, of the settings and of the folders of templates of a CakePHP app and of a Laravel app."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,9 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description yet.
+> Makes the parts of the way in, of the settings and of the folders of templates of a CakePHP app and of a Laravel app.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit f5d29a1.
 
 ## Entry points and pages
 

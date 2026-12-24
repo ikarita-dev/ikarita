@@ -221,8 +221,7 @@ pub(crate) fn describe(part: &mut Part, fact: &PartFact) {
         return;
     }
     let path = folder(fact);
-    // A folder of templates with no file directly in it says it by its
-    // folders.
+    // `add_holders` gives the ones with no file directly in them theirs.
     if !(of_request && part.files.is_empty()) {
         part.facts.push(Fact {
             name: FactName::Files,
@@ -282,8 +281,10 @@ fn files_value(files: &[String]) -> String {
     words.join(", ")
 }
 
+mod holders;
 mod served;
 
+pub(crate) use holders::add_holders;
 pub(crate) use served::add_served;
 
 #[cfg(test)]

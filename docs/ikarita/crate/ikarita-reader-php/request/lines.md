@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-php::request::lines"
-description: "No description yet."
+description: "Makes the lines on the path of a request: a route runs code, code shows a page or sends an e-mail, a template includes another one or loads a script, and code uses a setting."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,9 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description yet.
+> Makes the lines on the path of a request: a route runs code, code shows a page or sends an e-mail, a template includes another one or loads a script, and code uses a setting.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit f5d29a1.
 
 ## Entry points and pages
 

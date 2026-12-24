@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-php::parse::setting_names"
-description: "No description yet."
+description: "Finds the names of the settings that a PHP file reads, with Config, Configure or config(), and never their values."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,9 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description yet.
+> Finds the names of the settings that a PHP file reads, with Config, Configure or config(), and never their values.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit f5d29a1.
 
 ## Entry points and pages
 

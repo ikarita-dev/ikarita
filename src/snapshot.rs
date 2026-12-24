@@ -6,7 +6,7 @@ use serde::Serialize;
 
 use ikarita_core::{
     Change, CoreMap, Folder, Folders, Level, LevelPlaces, PartTree, folders, home_open,
-    page_change, page_levels, part_folder, places,
+    page_change, page_levels, part_folder,
 };
 use ikarita_model::{Map, Part, Role, StableName};
 
@@ -102,11 +102,8 @@ impl Views {
     /// folder that its list does not name.
     #[must_use]
     pub fn places(&self, now: &CoreMap, repository: &str, tree: &PartTree) -> Vec<LevelPlaces> {
-        let picture = |level: &Level| {
-            let picture = level.page_picture(&now.map, repository);
-            places(&picture.with_top(&now.map, &now.tree, tree))
-        };
-        self.levels.iter().map(picture).collect()
+        let placed = |level: &Level| level.page_places(&now.map, &now.tree, repository, tree);
+        self.levels.iter().map(placed).collect()
     }
 
     /// True when the name is a part of the map of now, a folder of now

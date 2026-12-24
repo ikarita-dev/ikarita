@@ -78,4 +78,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [CakePHP plugins `plugins`](@root/plugins.md) · No description yet. · uses 2, used by 1
 - [folder `src`](@root/src.md) · No description yet. · uses 3, used by 2
-- [templates `templates`](@root/templates.md) · No description yet. · uses 0, used by 1
+- [templates `templates`](@root/templates.md) · Templates: files `1 .php`. · uses 0, used by 1

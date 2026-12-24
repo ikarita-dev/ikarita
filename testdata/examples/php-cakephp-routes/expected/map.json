@@ -11,7 +11,16 @@
       "parent": "php-app:.",
       "outputs": [],
       "description": null,
-      "facts": [],
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .php"
+        },
+        {
+          "name": "folders",
+          "value": "routes.php"
+        }
+      ],
       "tags": [],
       "entryPoints": [],
       "pages": [],
@@ -1053,7 +1062,16 @@
       "parent": "php-folder:plugins/Seeds",
       "outputs": [],
       "description": null,
-      "facts": [],
+      "facts": [
+        {
+          "name": "files",
+          "value": "0"
+        },
+        {
+          "name": "folders",
+          "value": "Packets"
+        }
+      ],
       "tags": [],
       "entryPoints": [],
       "pages": [],
@@ -1074,7 +1092,12 @@
       "parent": "template-folder:plugins/Seeds/templates",
       "outputs": [],
       "description": null,
-      "facts": [],
+      "facts": [
+        {
+          "name": "files",
+          "value": "0"
+        }
+      ],
       "tags": [],
       "entryPoints": [],
       "pages": [],
@@ -1098,7 +1121,16 @@
       "parent": "php-app:.",
       "outputs": [],
       "description": null,
-      "facts": [],
+      "facts": [
+        {
+          "name": "files",
+          "value": "10 .php"
+        },
+        {
+          "name": "folders",
+          "value": "Admin, GardenBeds, Pages, element, email, …"
+        }
+      ],
       "tags": [],
       "entryPoints": [],
       "pages": [],
@@ -1119,7 +1151,16 @@
       "parent": "template-folder:templates",
       "outputs": [],
       "description": null,
-      "facts": [],
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .php"
+        },
+        {
+          "name": "folders",
+          "value": "Dashboard"
+        }
+      ],
       "tags": [],
       "entryPoints": [],
       "pages": [],
@@ -1255,7 +1296,16 @@
       "parent": "template-folder:templates",
       "outputs": [],
       "description": null,
-      "facts": [],
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .php"
+        },
+        {
+          "name": "folders",
+          "value": "html, text"
+        }
+      ],
       "tags": [],
       "entryPoints": [],
       "pages": [],

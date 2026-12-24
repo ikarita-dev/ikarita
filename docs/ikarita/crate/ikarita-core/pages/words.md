@@ -38,7 +38,7 @@ None.
 - [module `ikarita-core::pages::relations`](relations.md) · approximate · `use` line · [`crates/core/src/pages/relations.rs:12`](../../../../../crates/core/src/pages/relations.rs#L12)
 - [module `ikarita-core::pages::used_for`](used_for.md) · approximate · `use` line · [`crates/core/src/pages/used_for.rs:12`](../../../../../crates/core/src/pages/used_for.rs#L12)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

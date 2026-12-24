@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "templates plugins/Fines/templates"
-description: "No description yet."
+description: "Templates: files `1 .php`."
 x-ikarita-format: "1"
 ---
 
@@ -10,11 +10,12 @@ x-ikarita-format: "1"
 # templates `plugins/Fines/templates`
 
 - Kind: templates
-- Code: [`plugins/Fines/templates/Fines/index.php`](../../../../../../plugins/Fines/templates/Fines/index.php)
+- Code: [`plugins/Fines/templates/`](../../../../../../plugins/Fines/templates/)
 
 ## What it does
 
-No description yet.
+- Files: `1 .php`
+- Folders: `Fines`
 
 ## Entry points and pages
 

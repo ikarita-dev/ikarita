@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-php::request::templates"
-description: "No description yet."
+description: "Reads which templates and which files for the browser one template of CakePHP or Blade names."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,9 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description yet.
+> Reads which templates and which files for the browser one template of CakePHP or Blade names.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit f5d29a1.
 
 ## Entry points and pages
 

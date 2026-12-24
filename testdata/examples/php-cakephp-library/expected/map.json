@@ -722,7 +722,16 @@
       "parent": "php-folder:plugins/Fines",
       "outputs": [],
       "description": null,
-      "facts": [],
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .php"
+        },
+        {
+          "name": "folders",
+          "value": "Fines"
+        }
+      ],
       "tags": [],
       "entryPoints": [],
       "pages": [],
@@ -774,7 +783,16 @@
       "parent": "php-app:.",
       "outputs": [],
       "description": null,
-      "facts": [],
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .php"
+        },
+        {
+          "name": "folders",
+          "value": "Books"
+        }
+      ],
       "tags": [],
       "entryPoints": [],
       "pages": [],

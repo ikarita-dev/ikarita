@@ -10,6 +10,16 @@ x-ikarita-version: "0.0.0"
 
 ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows the parts at the top of the repository.
 
+## The path of a request
+
+In [Laravel app `shop`](php-app/@root.md):
+
+- The way in: [routes `routes`](php-app/@root/routes.md) · URLs: 2
+- The code that answers: [Laravel controllers `app/Http/Controllers`](php-app/@root/app/+h+ttp/+c+ontrollers.md)
+- The data: [Eloquent models `app/Models`](php-app/@root/app/+m+odels.md)
+- The pages: [templates `resources/views`](php-app/@root/resources/views.md)
+- The files for the browser: [static folder `public`](php-app/@root/public.md)
+
 ## What the map did not look for
 
 - PHP code in configuration files
@@ -32,7 +42,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-22 of 32 parts have no description.
+21 of 31 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
@@ -57,7 +67,6 @@ The description of a part is its entry in `docs/ikarita/descriptions/`, else its
 - [service providers `app/Providers`](php-app/@root/app/+p+roviders.md) · [`app/Providers/AppServiceProvider.php`](../../app/Providers/AppServiceProvider.php)
 - [folder `app/Services`](php-app/@root/app/+s+ervices.md) · [`app/Services/Billing/Receipt.php`](../../app/Services/Billing/Receipt.php)
 - [folder `app/Services/Billing`](php-app/@root/app/+s+ervices/+b+illing.md) · [`app/Services/Billing/Receipt.php`](../../app/Services/Billing/Receipt.php)
-- [templates `resources/views`](php-app/@root/resources/views.md) · [`resources/views/orders/show.blade.php`](../../resources/views/orders/show.blade.php)
 
 ## The top of the repository
 

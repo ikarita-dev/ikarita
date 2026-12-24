@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-php::request::stations"
-description: "No description yet."
+description: "Gives the parts of a CakePHP app and of a Laravel app their stations of a request, each one from a route, a base class or a folder that the framework reads."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,9 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description yet.
+> Gives the parts of a CakePHP app and of a Laravel app their stations of a request, each one from a route, a base class or a folder that the framework reads.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit f5d29a1.
 
 ## Entry points and pages
 

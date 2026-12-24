@@ -350,7 +350,16 @@
       "parent": "php-app:.",
       "outputs": [],
       "description": null,
-      "facts": [],
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .php"
+        },
+        {
+          "name": "folders",
+          "value": "recipes"
+        }
+      ],
       "tags": [],
       "entryPoints": [],
       "pages": [],

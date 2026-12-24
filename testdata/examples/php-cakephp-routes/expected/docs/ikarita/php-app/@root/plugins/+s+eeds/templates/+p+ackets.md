@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "templates plugins/Seeds/templates/Packets"
-description: "No description yet."
+description: "Templates: files `0`."
 x-ikarita-format: "1"
 ---
 
@@ -10,11 +10,11 @@ x-ikarita-format: "1"
 # templates `plugins/Seeds/templates/Packets`
 
 - Kind: templates
-- Code: [`plugins/Seeds/templates/Packets/index.php`](../../../../../../../plugins/Seeds/templates/Packets/index.php)
+- Code: [`plugins/Seeds/templates/Packets/`](../../../../../../../plugins/Seeds/templates/Packets/)
 
 ## What it does
 
-No description yet.
+- Files: `0`
 
 ## Entry points and pages
 

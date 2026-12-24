@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "templates templates"
-description: "No description yet."
+description: "Templates: files `1 .php`."
 x-ikarita-format: "1"
 ---
 
@@ -10,11 +10,12 @@ x-ikarita-format: "1"
 # templates `templates`
 
 - Kind: templates
-- Code: [`templates/Books/index.php`](../../../../templates/Books/index.php)
+- Code: [`templates/`](../../../../templates/)
 
 ## What it does
 
-No description yet.
+- Files: `1 .php`
+- Folders: `Books`
 
 ## Entry points and pages
 

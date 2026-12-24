@@ -125,6 +125,7 @@ pub fn build_map(
         left_out: left_out(&parts),
         not_read: not_read(&tree.files),
     };
+    folder_parts::add_holders(&mut map);
     add_urls(&mut map);
     add_shown_at(&mut map);
     map.sort();

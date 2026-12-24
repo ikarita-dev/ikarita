@@ -10,6 +10,14 @@ x-ikarita-version: "0.0.0"
 
 ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows the parts at the top of the repository.
 
+## The path of a request
+
+In [CakePHP app `garden`](php-app/@root.md):
+
+- The way in: [routes `config/routes.php`](php-app/@root/config/routes~2ephp.md) · URLs: 11, 3 of them under /api
+- The code that answers: [CakePHP controllers `src/Controller`](php-app/@root/src/+c+ontroller.md)
+- The pages: [templates `templates`](php-app/@root/templates.md)
+
 ## What the map did not look for
 
 - PHP code in configuration files
@@ -38,11 +46,10 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-33 of 36 parts have no description.
+27 of 30 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
-- [settings `config`](php-app/@root/config.md) · [`config/routes.php`](../../config/routes.php)
 - [JavaScript file `assets/beds.js`](php-app/@root/assets/beds~2ejs.md) · [`assets/beds.js`](../../assets/beds.js)
 - [browser code `assets`](php-app/@root/assets.md) · [`assets/beds.js`](../../assets/beds.js)
 - [PHP file `plugins/Seeds/src/Command/SortCommand.php`](php-app/@root/plugins/+s+eeds/src/+c+ommand/+s+ort+c+ommand~2ephp.md) · [`plugins/Seeds/src/Command/SortCommand.php`](../../plugins/Seeds/src/Command/SortCommand.php)
@@ -70,11 +77,6 @@ The description of a part is its entry in `docs/ikarita/descriptions/`, else its
 - [folder `src/Controller/Admin/Logs`](php-app/@root/src/+c+ontroller/+a+dmin/+l+ogs.md) · [`src/Controller/Admin/Logs/EntriesController.php`](../../src/Controller/Admin/Logs/EntriesController.php)
 - [folder `src/Controller/Api`](php-app/@root/src/+c+ontroller/+a+pi.md) · [`src/Controller/Api/HarvestsController.php`](../../src/Controller/Api/HarvestsController.php)
 - [CakePHP mailers `src/Mailer`](php-app/@root/src/+m+ailer.md) · [`src/Mailer/BedMailer.php`](../../src/Mailer/BedMailer.php)
-- [templates `plugins/Seeds/templates`](php-app/@root/plugins/+s+eeds/templates.md) · [`plugins/Seeds/templates/Packets/index.php`](../../plugins/Seeds/templates/Packets/index.php)
-- [templates `plugins/Seeds/templates/Packets`](php-app/@root/plugins/+s+eeds/templates/+p+ackets.md) · [`plugins/Seeds/templates/Packets/index.php`](../../plugins/Seeds/templates/Packets/index.php)
-- [templates `templates`](php-app/@root/templates.md) · [`templates/Admin/Dashboard/index.php`](../../templates/Admin/Dashboard/index.php)
-- [templates `templates/Admin`](php-app/@root/templates/+a+dmin.md) · [`templates/Admin/Dashboard/index.php`](../../templates/Admin/Dashboard/index.php)
-- [templates `templates/email`](php-app/@root/templates/email.md) · [`templates/email/html/bed_free.php`](../../templates/email/html/bed_free.php)
 
 ## The top of the repository
 

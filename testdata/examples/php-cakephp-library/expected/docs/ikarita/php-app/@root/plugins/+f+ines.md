@@ -70,4 +70,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [templates `plugins/Fines/templates`](+f+ines/templates.md) · No description yet. · uses 0, used by 1
+- [templates `plugins/Fines/templates`](+f+ines/templates.md) · Templates: files `1 .php`. · uses 0, used by 1

@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "templates plugins/Seeds/templates"
-description: "No description yet."
+description: "Templates: files `0`."
 x-ikarita-format: "1"
 ---
 
@@ -10,11 +10,12 @@ x-ikarita-format: "1"
 # templates `plugins/Seeds/templates`
 
 - Kind: templates
-- Code: [`plugins/Seeds/templates/Packets/index.php`](../../../../../../plugins/Seeds/templates/Packets/index.php)
+- Code: [`plugins/Seeds/templates/`](../../../../../../plugins/Seeds/templates/)
 
 ## What it does
 
-No description yet.
+- Files: `0`
+- Folders: `Packets`
 
 ## Entry points and pages
 
@@ -56,4 +57,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [templates `plugins/Seeds/templates/Packets`](templates/+p+ackets.md) · No description yet. · uses 0, used by 1
+- [templates `plugins/Seeds/templates/Packets`](templates/+p+ackets.md) · Templates: files `0`. · uses 0, used by 1

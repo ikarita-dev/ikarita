@@ -90,6 +90,6 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 5
 
 - [module `ikarita-reader-php::parse::path`](parse/path.md) · Reads the path of a require line when its text is fixed, also with __DIR__, dirname and a constant of the file. · uses 0, used by 2
-- [module `ikarita-reader-php::parse::setting_names`](parse/setting_names.md) · No description yet. · uses 0, used by 2
+- [module `ikarita-reader-php::parse::setting_names`](parse/setting_names.md) · Finds the names of the settings that a PHP file reads, with Config, Configure or config(), and never their values. · uses 0, used by 2
 - [module `ikarita-reader-php::parse::settings`](parse/settings.md) · Reads the settings of a PHP configuration file that returns an array. · uses 0, used by 1
 - [module `ikarita-reader-php::parse::value`](parse/value.md) · The value of a PHP expression as data: a text with a mark for each part that is not fixed, a class, a list, a closure, or a chain of calls. · uses 1, used by 4

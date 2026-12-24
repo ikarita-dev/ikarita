@@ -60,11 +60,11 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-reader-php::request::lines`](request/lines.md) · No description yet. · uses 12, used by 0
+- [module `ikarita-reader-php::request::lines`](request/lines.md) · Makes the lines on the path of a request: a route runs code, code shows a page or sends an e-mail, a template includes another one or loads a script, and code uses a setting. · uses 12, used by 0
 
 ### Row 2
 
-- [module `ikarita-reader-php::request::folders`](request/folders.md) · No description yet. · uses 7, used by 1
-- [module `ikarita-reader-php::request::settings`](request/settings.md) · No description yet. · uses 3, used by 1
-- [module `ikarita-reader-php::request::stations`](request/stations.md) · No description yet. · uses 8, used by 1
-- [module `ikarita-reader-php::request::templates`](request/templates.md) · No description yet. · uses 2, used by 1
+- [module `ikarita-reader-php::request::folders`](request/folders.md) · Makes the parts of the way in, of the settings and of the folders of templates of a CakePHP app and of a Laravel app. · uses 7, used by 1
+- [module `ikarita-reader-php::request::settings`](request/settings.md) · Finds the file that gives each setting and each constant of a CakePHP app or a Laravel app. · uses 3, used by 1
+- [module `ikarita-reader-php::request::stations`](request/stations.md) · Gives the parts of a CakePHP app and of a Laravel app their stations of a request, each one from a route, a base class or a folder that the framework reads. · uses 8, used by 1
+- [module `ikarita-reader-php::request::templates`](request/templates.md) · Reads which templates and which files for the browser one template of CakePHP or Blade names. · uses 2, used by 1

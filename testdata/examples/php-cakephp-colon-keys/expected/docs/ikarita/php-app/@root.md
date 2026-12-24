@@ -66,7 +66,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [settings `config`](@root/config.md) · No description yet. · uses 1, used by 0
+- [settings `config`](@root/config.md) · Settings: files `2 .php`. · uses 1, used by 0
 
 ### Row 2
 

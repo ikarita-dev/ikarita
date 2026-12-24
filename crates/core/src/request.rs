@@ -3,6 +3,7 @@
 //! lines, and the places of all of them. An App with no way in keeps the
 //! picture of 08a.
 
+mod deeper;
 mod drawing;
 mod head;
 mod items;
@@ -23,6 +24,7 @@ use std::collections::BTreeSet;
 
 use ikarita_model::{StableName, Station};
 
+pub(crate) use deeper::app_of;
 pub(crate) use join::{nest, shown};
 pub(crate) use level::with_request;
 pub(crate) use numbers::add_urls;

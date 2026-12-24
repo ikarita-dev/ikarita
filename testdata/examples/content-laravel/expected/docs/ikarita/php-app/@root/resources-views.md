@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "templates resources/views"
-description: "No description yet."
+description: "Templates: files `2 .php`."
 x-ikarita-format: "1"
 ---
 
@@ -10,11 +10,12 @@ x-ikarita-format: "1"
 # templates `resources/views`
 
 - Kind: templates
-- Code: [`resources/views/recipes/index.blade.php`](../../../../resources/views/recipes/index.blade.php)
+- Code: [`resources/views/`](../../../../resources/views/)
 
 ## What it does
 
-No description yet.
+- Files: `2 .php`
+- Folders: `recipes`
 
 ## Entry points and pages
 

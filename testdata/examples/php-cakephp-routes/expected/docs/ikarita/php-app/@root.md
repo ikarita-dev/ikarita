@@ -84,11 +84,11 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [settings `config`](@root/config.md) · No description yet. · uses 1, used by 0
+- [settings `config`](@root/config.md) · Settings: files `1 .php`. · uses 1, used by 0
 - [browser code `assets`](@root/assets.md) · No description yet. · uses 1, used by 0
 - [CakePHP plugins `plugins`](@root/plugins.md) · No description yet. · uses 0, used by 0
 
 ### Row 2
 
 - [folder `src`](@root/src.md) · No description yet. · uses 1, used by 2
-- [templates `templates`](@root/templates.md) · No description yet. · uses 0, used by 1
+- [templates `templates`](@root/templates.md) · Templates: files `10 .php`. · uses 0, used by 1

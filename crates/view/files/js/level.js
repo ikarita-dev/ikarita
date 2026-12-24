@@ -183,7 +183,7 @@ function drawLevel(svg, view, entering) {
       ...look,
       items: part.folder.items.map((name) => parts.get(name).label).join(', '),
       counts: all && view.counts.get(part.name),
-    }) : boxGroup(place, place.look ? { ...part, label: place.name, line: place.text } : { ...part, chosen: places.request }, look);
+    }) : boxGroup(place, place.look ? { ...part, label: place.name, line: place.text } : { ...part, label: place.name || part.label, chosen: places.request }, look);
     boxes.appendChild(group);
   }
   for (const place of quietPlaces(places, view.model)) boxes.appendChild(quietGroup(place, parts.get(place.part), view.model.nodes.get(place.part)));

@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "templates templates"
-description: "No description yet."
+description: "Templates: files `10 .php`."
 x-ikarita-format: "1"
 ---
 
@@ -10,11 +10,12 @@ x-ikarita-format: "1"
 # templates `templates`
 
 - Kind: templates
-- Code: [`templates/Admin/Dashboard/index.php`](../../../../templates/Admin/Dashboard/index.php)
+- Code: [`templates/`](../../../../templates/)
 
 ## What it does
 
-No description yet.
+- Files: `10 .php`
+- Folders: `Admin, GardenBeds, Pages, element, email, …`
 
 ## Entry points and pages
 
@@ -50,9 +51,9 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [templates `templates/Admin`](templates/+a+dmin.md) · No description yet. · uses 0, used by 1
+- [templates `templates/Admin`](templates/+a+dmin.md) · Templates: files `1 .php`. · uses 0, used by 1
 - [templates `templates/GardenBeds`](templates/+g+arden+b+eds.md) · Templates: files `4 .php`. · uses 0, used by 1
 - [templates `templates/Pages`](templates/+p+ages.md) · Templates: files `1 .php`. · uses 0, used by 0
 - [templates `templates/element`](templates/element.md) · Templates: files `1 .php`. · uses 0, used by 0
-- [templates `templates/email`](templates/email.md) · No description yet. · uses 0, used by 1
+- [templates `templates/email`](templates/email.md) · Templates: files `2 .php`. · uses 0, used by 1
 - [templates `templates/layout`](templates/layout.md) · Templates: files `1 .php`. · uses 0, used by 0

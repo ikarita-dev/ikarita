@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-php::request::settings"
-description: "No description yet."
+description: "Finds the file that gives each setting and each constant of a CakePHP app or a Laravel app."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,9 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description yet.
+> Finds the file that gives each setting and each constant of a CakePHP app or a Laravel app. It never keeps a value.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit f5d29a1.
 
 ## Entry points and pages
 

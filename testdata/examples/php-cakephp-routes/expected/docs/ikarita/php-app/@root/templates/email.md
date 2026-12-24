@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "templates templates/email"
-description: "No description yet."
+description: "Templates: files `2 .php`."
 x-ikarita-format: "1"
 ---
 
@@ -10,11 +10,12 @@ x-ikarita-format: "1"
 # templates `templates/email`
 
 - Kind: templates
-- Code: [`templates/email/html/bed_free.php`](../../../../../templates/email/html/bed_free.php)
+- Code: [`templates/email/`](../../../../../templates/email/)
 
 ## What it does
 
-No description yet.
+- Files: `2 .php`
+- Folders: `html, text`
 
 ## Entry points and pages
 

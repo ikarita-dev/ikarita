@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "settings config"
-description: "No description yet."
+description: "Settings: files `2 .php`."
 x-ikarita-format: "1"
 ---
 
@@ -10,11 +10,12 @@ x-ikarita-format: "1"
 # settings `config`
 
 - Kind: settings
-- Code: [`config/routes.php`](../../../../config/routes.php)
+- Code: [`config/`](../../../../config/)
 
 ## What it does
 
-No description yet.
+- Files: `2 .php`
+- Folders: `routes.php`
 
 ## Entry points and pages
 

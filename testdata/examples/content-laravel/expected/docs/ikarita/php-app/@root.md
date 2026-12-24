@@ -75,4 +75,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 2
 
 - [folder `app`](@root/app.md) · No description yet. · uses 3, used by 1
-- [templates `resources/views`](@root/resources-views.md) · No description yet. · uses 0, used by 1
+- [templates `resources/views`](@root/resources-views.md) · Templates: files `2 .php`. · uses 0, used by 1

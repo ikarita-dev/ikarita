@@ -38,9 +38,8 @@ Indirect: 23 more parts, through the parts above.
 
 ## Used by
 
-- [crate `ikarita`](../ikarita.md) · approximate · 1 relation of a part inside · [`src/snapshot.rs:9`](../../../../src/snapshot.rs#L9)
 - [module `ikarita-core::pages`](pages.md) · approximate · 1 relation of a part inside · [`crates/core/src/pages/levels.rs:15`](../../../../crates/core/src/pages/levels.rs#L15)
-- [module `ikarita-core::request`](request.md) · approximate · 3 relations of parts inside · [`crates/core/src/request/layout/quiet.rs:5`](../../../../crates/core/src/request/layout/quiet.rs#L5)
+- [module `ikarita-core::request`](request.md) · approximate · 4 relations of parts inside · [`crates/core/src/request/deeper.rs:10`](../../../../crates/core/src/request/deeper.rs#L10)
 
 Indirect: 20 more parts, through the parts above.
 
@@ -48,14 +47,12 @@ Indirect: 20 more parts, through the parts above.
 
 ```mermaid
 flowchart TB
-  crate__ikarita("crate ikarita · library, binary"):::outside
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_core__levels["module levels"]
   crate__ikarita_core__pages["module pages"]
   crate__ikarita_core__places["module places"]:::this
   crate__ikarita_core__request["module request"]
   crate__ikarita_core__tree["module tree"]
-  crate__ikarita -.-> crate__ikarita_core__places
   crate__ikarita_core__pages -.-> crate__ikarita_core__places
   crate__ikarita_core__places -.-> crate__ikarita_model
   crate__ikarita_core__places -.-> crate__ikarita_core__levels
