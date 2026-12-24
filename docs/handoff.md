@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-24"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T00:47:05+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T00:52:41+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -106,7 +106,8 @@ an older version opens with the view of its version (D84). The records are
 in [ticket 21](/build/tickets/21-release.md). The owner gave the lead the
 open decisions and the publication of each finished release until release C
 of the Python reader was published, and then for `0.1.0-alpha.27`. This ended
-with `0.1.0-alpha.27`: ask the owner before the next publication. There is no Windows and no
+with `0.1.0-alpha.27`. On 2026-12-25 the owner asked the lead to keep improving
+and to document each initiative: see the [initiatives](/initiatives.md). There is no Windows and no
 Homebrew yet.
 
 ## 3. Next: each piece that makes the app
@@ -119,8 +120,9 @@ The plan of the owner of 2026-12-23 (PHP, then Python) is built. Next:
 
 1. **Release C of the new map** ([33b](/spec/33b-request-map-work.md), "The
    releases"): the pages to check after a change, for CakePHP and Laravel. The
-   style and the script have 665 of 192 000 bytes free, so release C needs a
-   decision of the owner on the limit (D748), or smaller code first.
+   style and the script have 665 of 192 000 bytes free; the page leaves out the
+   comments of its source to get room (I2 of the
+   [initiatives](/initiatives.md)).
 2. **Release D** (Rails, Django, Symfony, FastAPI and Flask), then **release E**
    (Next.js, Astro, SvelteKit, Nuxt, Go and Rust).
 3. **A command `ikarita uninstall`** (section 4). It needs a spec first.
