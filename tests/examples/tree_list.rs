@@ -85,7 +85,9 @@ fn check_folder(
             Row::Part(at) => placed.extend(usize::try_from(*at).ok()),
             Row::File(text) => {
                 let (word, name) = parsed(list, text);
-                if word == Some("") && !path.contains('.') && !name.starts_with('.') {
+                // A reason that is the name of the file is not in the list (D758).
+                let repeats = ["settings.yml", "style.css"].contains(&name);
+                if word == Some("") && !path.contains('.') && !name.starts_with('.') && !repeats {
                     return Err(format!("{path}{name} has no reason"));
                 }
                 found.push(name.to_owned());

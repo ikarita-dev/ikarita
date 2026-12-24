@@ -185,11 +185,11 @@ test('the keys work on the folder rows: one Tab stop, Left and Right, Enter', as
   await page.keyboard.press('ArrowRight');
   await expect(row(page, 'dir:.github/workflows')).toHaveAttribute('aria-expanded', 'true');
   await page.keyboard.press('ArrowRight');
-  expect(await focused(page)).toBe('/.github/workflows/ci.yml');
+  expect(await focused(page)).toBe('/.github/workflows/checks.yml');
   // The focus shows the reason of a file; Enter changes nothing.
-  await expect(row(page, '/.github/workflows/ci.yml').locator('.why')).toBeVisible();
+  await expect(row(page, '/.github/workflows/checks.yml').locator('.why')).toBeVisible();
   await page.keyboard.press('Enter');
-  expect(await focused(page)).toBe('/.github/workflows/ci.yml');
+  expect(await focused(page)).toBe('/.github/workflows/checks.yml');
   await page.keyboard.press('ArrowLeft');
   expect(await focused(page)).toBe('dir:.github/workflows');
   await page.keyboard.press('ArrowLeft');

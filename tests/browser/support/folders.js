@@ -55,7 +55,7 @@ const GARDEN = {
 };
 
 const LIBRARY = {
-  '.github/workflows/ci.yml': 'on: push\n',
+  '.github/workflows/checks.yml': 'on: push\n',
   '.gitignore': '/tmp/*\n!/tmp/.gitkeep\n',
   '.htaccess': 'RewriteEngine on\n',
   'ARCHITECTURE.md': '# The library\n',
