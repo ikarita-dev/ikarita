@@ -31,9 +31,9 @@ to wait for a yes. This page is the reference of the commands.
 
 - The parts of the code and the lines between them, and the outside
   services, databases and jobs that the code proves.
-- For TypeScript, JavaScript, Ruby and PHP: each content folder that the code
+- For TypeScript, JavaScript, Ruby, PHP, Python, Go and Rust: each content folder that the code
   reads, with the pages that show it (`shown at`), and the static folder
-  of a website. One box for each folder.
+  of a website or a program. One box for each folder.
 - For PHP: the apps of Laravel, Symfony and CakePHP, Composer packages and
   plain PHP, with their classes, services and static folder, and the
   routes, views, commands and declared schedules of the frameworks. Not
@@ -45,8 +45,8 @@ to wait for a yes. This page is the reference of the commands.
   content folders and the notebooks (never an output).
 - For a website and an API in one repository: a dashed line from a call by
   path to the file that answers.
-- Not covered yet: content and static folders of Go and Rust, and the
-  source folder of a Wrangler file.
+- Not covered yet: a static folder that Go or Rust code serves through a
+  library that the first page of the map does not name.
 
 ## The commands for an agent
 

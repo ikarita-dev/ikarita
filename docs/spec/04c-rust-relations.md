@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: relations"
 description: "How the Rust reader of ikarita v0 makes the relations: Cargo dependencies, use lines and paths in Rust code with the resolution of a path by its text, binding names, and the budget of paths of one file."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T00:48:17+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T16:53:32+09:00" }
 ---
 
 This file is the third of four files on the Rust reader. It specifies the
@@ -279,6 +279,14 @@ The names of these methods come from `worker::Env` of the `worker` crate:
 `d1` (D1 database), `bucket` (R2 bucket), `kv` (KV namespace), `queue`
 (queue) and `durable_object` (Durable Object). `worker::RouteContext` has
 the same names, except `queue`.
+
+# Folders
+
+The reader gives the paths that the code reads (`reads`) and the folders
+that it serves (`served`), also of `include_dir!` and rust-embed. The
+calls, the start of each path and what is no content are in
+[the content folders and the static folders](/spec/28a-content-and-static-folders.md)
+(D713 to D719). Each folder takes one step of the budget of paths.
 
 # Decisions covered
 

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: the join by a shared name"
 description: "Specifies how the core joins a binding name that a reader gives in the code to the data stores that carry that name: the candidates, the top parts that run the code, the Wrangler folders, the scope, the relations, and the examples."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T01:24:07+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T16:53:32+09:00" }
 ---
 
 This file specifies the third step of the core of
@@ -135,7 +135,7 @@ of A that writes `DB` gives two relations: to `d1:db-a` and to `d1:db-b`.
 
 # The join of a served folder
 
-The facts `served` of the Wrangler reader are joined by folders, not by a
+The facts `served` of the Wrangler, the Go and the Rust reader are joined by folders, not by a
 shared name. The rules are in "The join" of
 [The website that a Worker serves](/spec/19d-served-website.md) (D225,
 D234).

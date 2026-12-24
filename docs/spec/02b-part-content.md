@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the content of a part"
 description: "Specifies the entry points and pages, the descriptions and the first sentence, the relation \"uses\", what the map did not look for, and the files of a part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T08:03:02+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T16:53:32+09:00" }
 ---
 
 This file is the second of five files on the model of ikarita v0. It
@@ -182,7 +182,7 @@ v0 has one relation: A uses B (D45). It comes only from these facts:
 | `package-dependency` | a dependency of a manifest on a package of the repository, for a later reader (D217) | app → app | yes |
 | `import` | an import that names a part of the repository, for a later reader (D217) | code part → code part | yes |
 | `binding` | a binding name written as text in the code | code part → data store | yes |
-| `served-folder` | a folder that a Wrangler file serves ([19d](/spec/19d-served-website.md)) | code part → app or folder | yes |
+| `served-folder` | a folder that a Wrangler file, or Go or Rust code, serves ([19d](/spec/19d-served-website.md), [28a](/spec/28a-content-and-static-folders.md)) | code part → app or folder | yes |
 | `served-folder-above` | the same, when another website can also build the folder (D225) | code part → app | no |
 | `package` | a package of the catalog that a manifest declares or the code imports, from `0.1.0-alpha.7` ([21a](/spec/21a-services-databases.md)) | code part → service or database | yes |
 | `consumes` | a queue consumer of a Wrangler file, from `0.1.0-alpha.7` ([21c](/spec/21c-jobs.md)) | job → queue | yes |
@@ -265,7 +265,6 @@ The general entries of v0 are always present. No reader gives them:
 | `tests, examples, benchmarks and build scripts` | D35 |
 | `a static folder that a configuration of the framework moves` | D509 |
 | `pages that show a content folder through more than 6 steps, or with no line of the map` | D509 |
-| `static and content folders of Go and Rust code` | D509, until the second release of [28a](/spec/28a-content-and-static-folders.md) |
 
 Each reader adds its own entries (see the reader files). The core adds
 the entry `binding names with no data store in a Wrangler file`, with the

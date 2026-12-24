@@ -4,7 +4,7 @@ title: "ikarita spec 28a — content folders and static folders: the rule, the p
 description: "How the map shows the pieces of an app that are not code: a folder of content that the code reads (lessons, articles, data files) as a data part on level 1, and the static folder that a website serves (fonts, pictures, text files) as a part inside its App. One box for each folder, with facts in place of a description, a line from the parts that read it, and the fact `shown at`: the pages and routes that show the content. The stacks of the first release and of the second release. The owner accepted the design on 2026-12-23; release A (JavaScript and Ruby) is built."
 tags: [ikarita, spec, content, static, map-every-piece]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T12:46:01+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T16:53:32+09:00" }
 ---
 
 This file is the first of two files on the pieces of an app that are not
@@ -251,12 +251,89 @@ the folder. From a part P it goes to each part that uses P (the relation
 
 ## The second release
 
-| Stack | Sign in the code | Static folder |
-| --- | --- | --- |
-| Go | `http.FileServer(http.Dir("<dir>"))`, `//go:embed <dir>` with `http.FS` | `<dir>` |
-| Rust | `ServeDir::new("<dir>")` (tower-http), `include_dir!("<dir>")`, `#[folder = "<dir>"]` of rust-embed | `<dir>` |
-| Cloudflare Worker | `assets.directory` of a Wrangler file, when the folder is in the tree and holds no code part (19d) | the folder |
+Go and Rust have no folder name of a framework: the code names the folder
+that it serves. The reader gives the path and the place where the code
+serves it (`ServedFact` with `servedAt`, 03a), and the core makes the part
+(D715), because one reader does not know the websites of the others.
+
+| Stack | Sign in the code |
+| --- | --- |
+| Go, `net/http` | `http.Dir`, also a `Dir` of another package in a file server; `http.FileServerFS`, `http.FS`, `http.ServeFile`, `http.ServeFileFS`; `os.DirFS` in a file server |
+| Go, Gin | `Static`, `StaticFile`, `StaticFS`, `File`; `static.LocalFile` and `static.EmbedFolder` of `gin-contrib/static` |
+| Go, Echo | `Static`, `StaticFS`, `File`, `middleware.Static` |
+| Go, Fiber | `Static`, `static.New` |
+| Go, `//go:embed` | the folder of a variable that a file server gets, also through `fs.Sub`, a name, a function and another package |
+| Rust | `ServeDir::new`, `ServeFile::new` (tower-http); `Files::new`, `NamedFile::open` (Actix); `FileServer::from`, `StaticFiles::from`, `NamedFile::open` (Rocket), with `relative!`; `warp::fs::dir`, `warp::fs::file` |
+| Rust, in the program | `include_dir!`, `#[folder = "…"]` of rust-embed |
+| Cloudflare Worker | `assets.directory`, `pages_build_output_dir` or `site.bucket` of a Wrangler file with `main` (19d) |
 | PHP | — | built with release A of the PHP reader (above); its content folders with release C ([31f](/spec/31f-php-jobs-addresses.md), D583) |
+
+### Where a path starts
+
+| Path | Start (D713) |
+| --- | --- |
+| `include_str!`, `include_bytes!` | the folder of the source file |
+| `//go:embed` | the folder of the Go file |
+| `include_dir!`, `#[folder]` of rust-embed, `relative!`, each path with `env!("CARGO_MANIFEST_DIR")` | the folder of the crate |
+| `assets.directory` | the folder of the Wrangler file |
+| A path of a running program in Go: `os.ReadFile`, `http.Dir` | the folder of the module, the folder of the package, the root of the repository |
+| A path of a running program in Rust: `std::fs`, `ServeDir` | the folder of the workspace, the folder of the crate, the root of the repository |
+
+A path of a running program starts in the folder where a person or a
+server starts the program, and the code does not say it. The reader tries
+each folder of the row:
+
+- **One place fits:** it is the folder.
+- **Two different places fit:** no part and no line, but the entry
+  `folders that the code names by a path that fits two places of the
+  repository`, with its place (D714). The map does not guess.
+- **No place fits:** a read gives nothing. A served folder can be the
+  output of a build: the start that has the most folders of the path wins
+  (`web/dist` when `web/` is there), and the core looks for the website
+  that builds it (19d, step 2).
+
+### Which App contains the folder
+
+The core makes the part `static-folder:<path>` for each served folder
+that is in the repository (D715):
+
+- **In the App that serves it.** A library crate is an App too. With two
+  Apps, the one with the deepest folder at or above the static folder,
+  else the first by name. The other App has the line "serves".
+- A part inside the App that holds the call (a Go package, a module, a
+  file) has the line "serves", as the Worker of 19d. The App itself has
+  none: the box is in it.
+- **No second box for a website.** A folder that is an App, a folder in a
+  static folder, a folder of a website beside the server, and `dist`,
+  `build` or `out` of a website keep the rule of 19d: the line goes to
+  the website or to its static folder.
+- It takes the place of a folder part with no code of its own
+  (`js-folder:public`), as in the first release.
+- A folder with other code of the map in it is no static folder: the entry
+  `folders that the code serves and that hold code of the map` names the
+  call.
+- **A served folder that is not in the repository** goes to the website
+  that builds it. With no such website, the entry `folders that the code
+  serves or holds and that are not in the repository` names the call
+  (D716).
+
+### `served at`
+
+| Code | Value (D719) |
+| --- | --- |
+| `http.Handle("/static/", http.StripPrefix("/static/", files))`, `r.PathPrefix("/").Handler(files)` | `/static`, `/` |
+| `http.Handle("/static/", files)` with no `StripPrefix` | the path of the folder in the file server: `/` for `http.Dir`, `/dist` for an embedded `dist` |
+| `r.Static("/assets", "public")` of Gin, Echo and Fiber | `/assets` |
+| `nest_service("/s", …)`, `route_service`, `mount`, `fallback_service`, `Files::new("/s", …)` | `/s`; `/` for a fallback; with the path of a `nest` or a `scope` around it in one expression |
+| A Wrangler file | `/` |
+| A path that is not a fixed text, a group of a router (`r.Group("/v1")`), `ServeFile` | no fact |
+
+A server that serves one folder at two paths has both: `/, /static`.
+
+**Not covered:** chi and gorilla/mux work through `net/http`; the static
+folders of other Go libraries, and of Poem, Salvo, Tide and other Rust
+libraries, are not read. The two entries with the names of the libraries
+say it (D719).
 
 # How a reader finds a content folder
 
@@ -327,11 +404,39 @@ the folder of an App.
 
 | Reader | Calls |
 | --- | --- |
-| Go | `os.ReadFile`, `os.ReadDir`, `os.Open`, `filepath.Glob`, `fs.ReadDir`/`fs.ReadFile` of an `embed.FS`; `//go:embed <dir>` |
-| Rust | `include_str!`, `include_bytes!`, `include_dir!`; `std::fs::read_to_string`, `read`, `read_dir`, `File::open` with a string |
+| Go | `os.ReadFile`, `os.ReadDir`, `os.Open`, `os.DirFS`; `ReadFile` and `ReadDir` of `io/ioutil`; `filepath.Glob`, `filepath.Walk`, `filepath.WalkDir`; `//go:embed` |
+| Rust | `include_str!`, `include_bytes!`, `include_dir!`, `#[folder]` of rust-embed; `read_to_string`, `read`, `read_dir` and `File::open` of `std::fs`, `tokio::fs`, `async_std::fs` and `fs_err` |
 
-The Rust reader does not look inside macro calls today. The second
-release reads the first string of these three macros only.
+- A path goes through `+`, `filepath.Join`, `path.Join` and `fmt.Sprintf`
+  in Go, and through `Path::new`, `join`, `format!` and `concat!` in Rust,
+  and through at most 4 names of the same file (D542).
+- The Rust reader does not look inside macro calls. It reads only the
+  path of the three macros above.
+- **What an embedded folder is for** (D717): a file server gets it: a
+  static folder. A template engine gets it (`template.ParseFS`): nothing.
+  The code does not say it: a folder with an `index.html`, or with a
+  `.css`, `.js`, `.mjs`, `.wasm`, `.woff`, `.woff2`, `.ttf` or `.ico`
+  file, is a static folder; each other one is a content folder.
+
+**What is no content** (D717), in Go and Rust:
+
+| Not content | Examples |
+| --- | --- |
+| Test code, `build.rs` and doc comments | `_test.go`, `#[cfg(test)]`, `#![doc = include_str!("../README.md")]` |
+| Folders of tests, examples, scripts, migrations and seeds | `tests`, `testdata`, `examples`, `scripts`, `migrations`, `seeds` |
+| Templates that an engine fills | `templates`, `views`; `.tmpl`, `.gohtml`, `.hbs`, `.tera`, `.jinja` |
+| Queries of a database | `sql`, `queries`; `.sql` |
+| What a build or the app writes | `dist`, `build`, `OUT_DIR`; `uploads`, `cache`, `tmp`, `logs` |
+
+Translations are content: a person reads them in the app.
+
+**`shown at`** follows the Go and Rust lines `go-import`, `use-line` and
+`path` to a part with routes (net/http, chi, Axum, `worker::Router`). It
+stops at 6 steps as before. The map has no routes of Gin, Echo, Fiber,
+Actix, Rocket and Warp, so there it gives no fact. A route in the root file
+of a crate (`main.rs`) belongs to the App, and the map draws no line from
+an App to a module inside it: a folder that only such a module reads has
+no `shown at`.
 
 # The files
 
@@ -371,7 +476,15 @@ New entries (02b):
 | `content folders that the code names by a path that is not a fixed text` | the first call of each file | always |
 | `a static folder that a configuration of the framework moves` | none | always |
 | `pages that show a content folder through more than 6 steps, or with no line of the map` | none | always |
-| `static and content folders of Go and Rust code` | none | the second release |
+| `folders that the code names by a path that fits two places of the repository` | the first call of each file | always (Go, Rust; D714) |
+| `static folders that the code names by a path that is not a fixed text` | the first call of each file | always (Go, Rust; D718) |
+| `folders that the code serves or holds and that are not in the repository` | the first call of each file | always (Go, Rust; D716) |
+| `folders that the code serves and that hold code of the map` | the first call of each file | always (Go, Rust; D715) |
+| `static folders of Go code in a library other than net/http, Gin, Echo and Fiber` | none | a Go module exists (D719) |
+| `static folders of Rust code in a library other than tower-http, Actix, Rocket, Warp, rust-embed and include_dir` | none | a crate exists (D719) |
+
+The general entry `static and content folders of Go and Rust code` of the
+first release is gone: the second release reads both.
 
 A repository with no static folder and no content folder gets only the
 general entries, so the map still says what it did not look for, for

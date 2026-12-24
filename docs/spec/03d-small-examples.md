@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the smaller example repositories"
 description: "Lists the smaller example repositories of ikarita v0: one for each case of a reader, of a pattern and of the places, each with what it proves."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T01:24:07+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T16:53:32+09:00" }
 ---
 
 This file lists the smaller example repositories of v0, each with what it
@@ -146,6 +146,7 @@ From `0.1.0-alpha.5`, with the files in
 | `mixed-tools-only` | A Rust repository with a `package.json` for a linter: no new box. |
 | `mixed-worker-website` | The line from a Worker in Rust to its website, through a build folder. |
 | `mixed-worker-website-cases` | Each other case of [the served website](/spec/19d-served-website.md). |
+| `content-go`, `content-rust`, `content-worker` | The content folders and the static folders of Go, of Rust and of a Worker ([28b](/spec/28b-content-and-static-work.md)). |
 | `mixed-same-folder` | A crate and a package in one folder. |
 
 # The places

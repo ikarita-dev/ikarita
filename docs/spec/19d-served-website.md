@@ -4,7 +4,7 @@ title: "ikarita spec — the website that a Worker serves"
 description: "How the map gets the line from a Cloudflare Worker to the website that it serves, from assets.directory of the Wrangler file and with no build, and what the TypeScript and JavaScript reader needs from the model, the core and the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T17:31:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T16:53:32+09:00" }
 ---
 
 This file is the fourth of five files on the TypeScript and JavaScript
@@ -108,6 +108,26 @@ The core finds the two parts by their folders:
 When the App above Y is no website, the inner website gets no line: the
 result is the entry of step 4.
 
+## A Go or Rust program that serves a folder
+
+From the second release of the static folders (28a), the Go and the Rust
+reader give the same fact for a folder that the code serves or embeds:
+`from` is the file with the call. The join is the one above, with these
+additions:
+
+- **To** can also be a static folder at or above Y.
+- The core first makes the static folder of Y when Y is in the tree (28a,
+  "Which App contains the folder"; D715). This is also the rule for a
+  Worker.
+- When step 2 finds nothing, the entry is not the one of the Worker: it is
+  `folders that the code serves or holds and that are not in the
+  repository`, or `folders that the code serves and that hold code of the
+  map` (28a, D716).
+
+A Go binary that embeds `web/dist`, with a website in `web/`: the line
+"serves" goes from the Go package to `js-app:web`. There is no box for
+`dist` and no second line.
+
 # Examples
 
 Each relation is exact, except where the table says it.
@@ -120,7 +140,7 @@ Each relation is exact, except where the table says it.
 | `main: crates/api/build/index.js`, `directory: dist`, a Vite website in the root folder and another one in `admin/` | `crate:api` | `js-app:.`, **approximate** (dashed): the build of `admin/` can also write `dist` |
 | `worker/wrangler.toml` with `main = "build/index.js"`, `directory = "../web"`, a plain website | the crate in `worker` | `js-app:web` |
 | `main: src/index.ts`, `directory: ./public/`, one package | `js-file:src/index.ts` | `static-folder:public`, inside the App: the static folder (28a, D501) |
-| `main = "build/index.js"`, `directory = "public"` with only CSS, one crate | no line, no entry | |
+| `main = "build/index.js"`, `directory = "public"` with only CSS, one crate | no line: `static-folder:public` is inside the crate (28a, D715) | |
 | no `main`, `directory: ./dist` | no line | |
 
 # What the reader needs
