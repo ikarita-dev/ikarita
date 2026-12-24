@@ -5,7 +5,7 @@ description: "No description yet."
 x-ikarita-format: "1"
 ---
 
-[Map](../../../README.md) › [Worker `own`](../../own.md) › [folder `own/public`](../public.md) › JavaScript file `own/public/app.js`
+[Map](../../../README.md) › [Worker `own`](../../own.md) › [static folder `own/public`](../public.md) › JavaScript file `own/public/app.js`
 
 # JavaScript file `own/public/app.js`
 

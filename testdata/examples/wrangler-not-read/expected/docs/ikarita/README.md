@@ -76,7 +76,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`wrangler.toml:4`](../../wrangler.toml#L4)
   - [`wrangler.toml:38`](../../wrangler.toml#L38)
 - services that the code reaches by an address from configuration or a variable
-- static and content folders of Go and Rust code
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 - variables and secrets of a Worker

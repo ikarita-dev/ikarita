@@ -1,0 +1,312 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 820,
+      "height": 628,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 492,
+        "heightNow": 492
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 178.4,
+        "height": 28,
+        "text": "content-rust · 5 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-rust",
+          "x": 351.2,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        }
+      ],
+      "contains": "M410 64C410 95 133.2 95 133.2 126L133.2 142L133.2 148",
+      "boxes": [
+        {
+          "part": "crate:api",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:guide",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "content-folder:content",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 70,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "content-folder:crates/api/data",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 308,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "content-folder:crates/guide/tips",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 546,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "crate:api",
+          "to": "content-folder:content",
+          "removed": false,
+          "path": "M358.3 298C358.3 321 291 321 291 344L291 456C291 475.5 172 475.5 172 495",
+          "arrow": {
+            "x": 172,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:api",
+          "to": "content-folder:crates/api/data",
+          "removed": false,
+          "path": "M410 298C410 321 291 321 291 344L291 456C291 475.5 410 475.5 410 495",
+          "arrow": {
+            "x": 410,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:api",
+          "to": "crate:guide",
+          "removed": false,
+          "path": "M461.7 298C461.7 321.5 410 321.5 410 345",
+          "arrow": {
+            "x": 410,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:guide",
+          "to": "content-folder:crates/guide/tips",
+          "removed": false,
+          "path": "M410 448C410 471.5 648 471.5 648 495",
+          "arrow": {
+            "x": 648,
+            "y": 502,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "crate:api",
+      "width": 820,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 164,
+        "height": 28,
+        "text": "crate api · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-rust",
+          "x": 298.2,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "crate:api",
+          "text": "api",
+          "x": 449.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M485.8 64C485.8 95 126 95 126 126L126 142L126 148",
+      "boxes": [
+        {
+          "part": "module:api::plants",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "static-folder:assets",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "static-folder:crates/api/site",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "content-folder:content",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 193.5,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "content-folder:crates/api/data",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 399.5,
+          "y": 396,
+          "width": 227,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "module:api::plants",
+          "to": "content-folder:content",
+          "removed": false,
+          "path": "M133.2 298L133.2 318L133.2 334C133.2 361.5 279.5 361.5 279.5 389",
+          "arrow": {
+            "x": 279.5,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:api::plants",
+          "to": "content-folder:crates/api/data",
+          "removed": false,
+          "path": "M210.8 298L210.8 318L210.8 334C210.8 361.5 513 361.5 513 389",
+          "arrow": {
+            "x": 513,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "crate:guide",
+      "width": 373,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 312.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 178.4,
+        "height": 28,
+        "text": "crate guide · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-rust",
+          "x": 69.9,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "crate:guide",
+          "text": "guide",
+          "x": 221.5,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M262 64C262 95 133.2 95 133.2 126L133.2 142L133.2 148",
+      "boxes": [
+        {
+          "part": "static-folder:crates/guide/files",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 84.2,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    }
+  ],
+  "compared": null
+}

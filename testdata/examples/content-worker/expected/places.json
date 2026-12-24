@@ -1,0 +1,210 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 380,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 319.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "content-worker · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-worker",
+          "x": 123.2,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        }
+      ],
+      "contains": "M189.8 64C189.8 95 136.8 95 136.8 126L136.8 142L136.8 148",
+      "boxes": [
+        {
+          "part": "js-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 87.8,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-app:.",
+      "width": 394,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 334,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 200,
+        "height": 28,
+        "text": "Worker library · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-worker",
+          "x": 65.1,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "library",
+          "x": 232.3,
+          "y": 30,
+          "width": 96.6,
+          "height": 34
+        }
+      ],
+      "contains": "M280.6 64C280.6 95 144 95 144 126L144 142L144 148",
+      "boxes": [
+        {
+          "part": "js-folder:src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 95,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "static-folder:public",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 95,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-folder:src",
+          "to": "static-folder:public",
+          "removed": false,
+          "path": "M197 298L197 345",
+          "arrow": {
+            "x": 197,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:src",
+      "width": 412,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 53.3,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 67.3,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-worker",
+          "x": 30,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "library",
+          "x": 197.2,
+          "y": 30,
+          "width": 78.6,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src",
+          "text": "src",
+          "x": 309.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M345.8 64C345.8 95 152.9 95 152.9 126L152.9 142L152.9 148",
+      "boxes": [
+        {
+          "part": "js-file:src/index.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 103.9,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "static-folder:public",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 119.9,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:src/index.ts",
+          "to": "static-folder:public",
+          "removed": false,
+          "path": "M205.9 298L205.9 318L205.9 334L205.9 389",
+          "arrow": {
+            "x": 205.9,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

@@ -1,0 +1,303 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 582,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 164,
+        "height": 28,
+        "text": "content-go · 3 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-go",
+          "x": 240,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        }
+      ],
+      "contains": "M291 64C291 95 126 95 126 126L126 142L126 148",
+      "boxes": [
+        {
+          "part": "go-module:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 189,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "content-folder:content",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "content-folder:internal/pages/locales",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "go-module:.",
+          "to": "content-folder:content",
+          "removed": false,
+          "path": "M252.2 298C252.2 321.5 172 321.5 172 345",
+          "arrow": {
+            "x": 172,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "go-module:.",
+          "to": "content-folder:internal/pages/locales",
+          "removed": false,
+          "path": "M329.8 298C329.8 321.5 410 321.5 410 345",
+          "arrow": {
+            "x": 410,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "go-module:.",
+      "width": 1058,
+      "height": 780,
+      "rowCount": 6,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 998,
+        "height": 492,
+        "heightNow": 492
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 279.2,
+        "height": 28,
+        "text": "Go module bakery.dev/shop · 6 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-go",
+          "x": 381.5,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "go-module:.",
+          "text": "bakery.dev/shop",
+          "x": 517.5,
+          "y": 30,
+          "width": 159,
+          "height": 34
+        }
+      ],
+      "contains": "M597 64C597 95 183.6 95 183.6 126L183.6 142L183.6 148",
+      "boxes": [
+        {
+          "part": "go-package:cmd/shop",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 427,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "go-package:web",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 427,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "go-package:internal/recipes",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 70,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "static-folder:static",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 308,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "static-folder:web/site",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 546,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "go-package:internal/pages",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 784,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "content-folder:content",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 285.2,
+          "y": 696,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "content-folder:internal/pages/locales",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 491.2,
+          "y": 696,
+          "width": 281.6,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "go-package:cmd/shop",
+          "to": "go-package:internal/pages",
+          "removed": false,
+          "path": "M587.1 298C587.1 321 707.5 321 707.5 344L707.5 456C707.5 475.5 886 475.5 886 495",
+          "arrow": {
+            "x": 886,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "go-package:cmd/shop",
+          "to": "go-package:internal/recipes",
+          "removed": false,
+          "path": "M470.9 298C470.9 321 350.5 321 350.5 344L350.5 456C350.5 475.5 172 475.5 172 495",
+          "arrow": {
+            "x": 172,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "go-package:cmd/shop",
+          "to": "go-package:web",
+          "removed": false,
+          "path": "M548.4 298C548.4 321.5 529 321.5 529 345",
+          "arrow": {
+            "x": 529,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "go-package:cmd/shop",
+          "to": "static-folder:static",
+          "removed": false,
+          "path": "M509.6 298C509.6 321 410 321 410 344L410 456L410 495",
+          "arrow": {
+            "x": 410,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "go-package:internal/pages",
+          "to": "content-folder:internal/pages/locales",
+          "removed": false,
+          "path": "M886 598L886 618L886 634C886 661.5 632 661.5 632 689",
+          "arrow": {
+            "x": 632,
+            "y": 696,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "go-package:internal/recipes",
+          "to": "content-folder:content",
+          "removed": false,
+          "path": "M172 598L172 618L172 634C172 661.5 371.2 661.5 371.2 689",
+          "arrow": {
+            "x": 371.2,
+            "y": 696,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "go-package:web",
+          "to": "static-folder:web/site",
+          "removed": false,
+          "path": "M529 448C529 471.5 648 471.5 648 495",
+          "arrow": {
+            "x": 648,
+            "y": 502,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

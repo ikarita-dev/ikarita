@@ -234,6 +234,59 @@
       ]
     },
     {
+      "open": "crate:css-worker",
+      "width": 441,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 46.2,
+        "y": 134,
+        "width": 348.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 60.2,
+        "y": 148,
+        "width": 214.4,
+        "height": 28,
+        "text": "crate css-worker · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-worker-website-cases",
+          "x": 30,
+          "y": 30,
+          "width": 226.8,
+          "height": 34
+        },
+        {
+          "name": "crate:css-worker",
+          "text": "css-worker",
+          "x": 290.8,
+          "y": 30,
+          "width": 120,
+          "height": 34
+        }
+      ],
+      "contains": "M350.8 64C350.8 95 167.4 95 167.4 126L167.4 142L167.4 148",
+      "boxes": [
+        {
+          "part": "static-folder:css/public",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 118.4,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
       "open": "dir:mono/apps",
       "width": 441,
       "height": 478,
@@ -611,7 +664,7 @@
           "height": 96
         },
         {
-          "part": "js-folder:own/public",
+          "part": "static-folder:own/public",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -625,7 +678,7 @@
       "lines": [
         {
           "from": "js-folder:own/src",
-          "to": "js-folder:own/public",
+          "to": "static-folder:own/public",
           "removed": false,
           "path": "M196.4 298L196.4 345",
           "arrow": {
@@ -1079,67 +1132,6 @@
       "lines": []
     },
     {
-      "open": "js-folder:own/public",
-      "width": 516,
-      "height": 328,
-      "rowCount": 3,
-      "frame": {
-        "x": 94.4,
-        "y": 134,
-        "width": 326.8,
-        "height": 192,
-        "heightNow": 192
-      },
-      "head": {
-        "x": 108.4,
-        "y": 148,
-        "width": 192.8,
-        "height": 28,
-        "text": "folder public · 1 inside"
-      },
-      "path": [
-        {
-          "name": null,
-          "text": "mixed-worker-website-cases",
-          "x": 30,
-          "y": 30,
-          "width": 226.8,
-          "height": 34
-        },
-        {
-          "name": "js-app:own",
-          "text": "own",
-          "x": 290.8,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "js-folder:own/public",
-          "text": "public",
-          "x": 396.8,
-          "y": 30,
-          "width": 88.8,
-          "height": 34
-        }
-      ],
-      "contains": "M441.2 64C441.2 95 204.8 95 204.8 126L204.8 142L204.8 148",
-      "boxes": [
-        {
-          "part": "js-file:own/public/app.js",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 155.8,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        }
-      ],
-      "lines": []
-    },
-    {
       "open": "js-folder:own/src",
       "width": 499,
       "height": 480,
@@ -1198,7 +1190,7 @@
           "height": 96
         },
         {
-          "part": "js-folder:own/public",
+          "part": "static-folder:own/public",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
@@ -1212,7 +1204,7 @@
       "lines": [
         {
           "from": "js-file:own/src/index.ts",
-          "to": "js-folder:own/public",
+          "to": "static-folder:own/public",
           "removed": false,
           "path": "M249.4 298L249.4 318L249.4 334L249.4 389",
           "arrow": {
@@ -1338,6 +1330,67 @@
           "changeOnly": false,
           "row": 2,
           "x": 154.6,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "static-folder:own/public",
+      "width": 516,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 69.2,
+        "y": 134,
+        "width": 377.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 83.2,
+        "y": 148,
+        "width": 243.2,
+        "height": 28,
+        "text": "static folder public · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-worker-website-cases",
+          "x": 30,
+          "y": 30,
+          "width": 226.8,
+          "height": 34
+        },
+        {
+          "name": "js-app:own",
+          "text": "own",
+          "x": 290.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "static-folder:own/public",
+          "text": "public",
+          "x": 396.8,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M441.2 64C441.2 95 204.8 95 204.8 126L204.8 142L204.8 148",
+      "boxes": [
+        {
+          "part": "js-file:own/public/app.js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 155.8,
           "y": 202,
           "width": 204,
           "height": 96

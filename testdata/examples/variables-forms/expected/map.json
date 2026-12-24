@@ -980,7 +980,11 @@
       "place": null
     },
     {
-      "text": "static and content folders of Go and Rust code",
+      "text": "static folders of Go code in a library other than net/http, Gin, Echo and Fiber",
+      "place": null
+    },
+    {
+      "text": "static folders of Rust code in a library other than tower-http, Actix, Rocket, Warp, rust-embed and include_dir",
       "place": null
     },
     {

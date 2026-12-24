@@ -28,7 +28,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`booking/routers/drafts.py:4`](../../booking/routers/drafts.py#L4)
   - [`booking/routers/reports.py:6`](../../booking/routers/reports.py#L6)
 - services that the code reaches by an address from configuration or a variable
-- static and content folders of Go and Rust code
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 

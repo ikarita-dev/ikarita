@@ -22,7 +22,7 @@ None.
 
 ## Uses
 
-- [folder `own/public`](../public.md) · exact · serves `./public/` · [`own/wrangler.jsonc:3`](../../../../../own/wrangler.jsonc#L3)
+- [static folder `own/public`](../public.md) · exact · serves `./public/` · [`own/wrangler.jsonc:3`](../../../../../own/wrangler.jsonc#L3)
 
 ## Used by
 
@@ -33,7 +33,7 @@ None.
 ```mermaid
 flowchart TB
   js_app__own__src__index_T2ets["TypeScript file index.ts"]:::this
-  js_app__own__public["folder public"]:::outside
+  js_app__own__public["static folder public"]:::outside
   js_app__own__src__index_T2ets --> js_app__own__public
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
