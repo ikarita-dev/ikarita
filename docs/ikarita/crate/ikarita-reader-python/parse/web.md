@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Takes the decorators and the calls that add a route, a command or a tool, and the calls that show a template.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 745d826.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 745d826. The code changed after this text.
 
 ## Entry points and pages
 

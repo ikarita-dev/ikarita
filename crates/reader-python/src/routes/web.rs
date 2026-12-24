@@ -1,10 +1,10 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
-use ikarita_model::Place;
+use ikarita_model::{NotLookedFor, Place};
 
 use super::Drawn;
 use super::answers::answers;
-use crate::entries::{NOT_ON_MAP, entry};
+use crate::entries::{NOT_ON_MAP, PATH_NOT_FIXED, entry};
 use crate::look::{Look, Object};
 use crate::parse::{Act, Call, Expr, HOLE};
 
@@ -76,6 +76,7 @@ struct Link {
     parent: Object,
     /// The prefix that the call gives.
     prefix: Option<String>,
+    place: Place,
 }
 
 /// The apps, the routers and the blueprints of a run, and how they hang
@@ -84,6 +85,8 @@ struct Graph<'l, 'r> {
     look: &'l Look<'r>,
     links: BTreeMap<Object, Vec<Link>>,
     memory: HashMap<Object, Vec<String>>,
+    /// The entries of the prefixes that are not fixed texts.
+    entries: Vec<NotLookedFor>,
 }
 
 impl Graph<'_, '_> {
@@ -114,6 +117,10 @@ impl Graph<'_, '_> {
         let links = self.links.remove(object).unwrap_or_default();
         let mut found: Vec<String> = Vec::new();
         for link in &links {
+            if link.prefix.as_ref().is_some_and(|text| text.contains(HOLE)) {
+                let place = link.place.clone();
+                self.entries.push(entry(PATH_NOT_FIXED, Some(place)));
+            }
             for start in self.prefixes(&link.parent) {
                 let path = match kind {
                     // The prefix of the call wins over the own one.
@@ -127,6 +134,10 @@ impl Graph<'_, '_> {
                     found.push(path);
                 }
             }
+        }
+        if own.contains(HOLE) || (links.is_empty() && !kind.is_app()) {
+            let place = Place::line(&object.path, object.line);
+            self.entries.push(entry(PATH_NOT_FIXED, Some(place)));
         }
         if links.is_empty() {
             found.push(if kind.is_app() {
@@ -173,6 +184,7 @@ pub(crate) fn draw(look: &Look<'_>, kept: &[&str], drawn: &mut Drawn) {
         look,
         links: BTreeMap::new(),
         memory: HashMap::new(),
+        entries: Vec::new(),
     };
     let is = |path: &str, call: &Call| kind(look, path, call).is_some();
     let acts = || {
@@ -221,6 +233,7 @@ pub(crate) fn draw(look: &Look<'_>, kept: &[&str], drawn: &mut Drawn) {
                 graph.links.entry(child.clone()).or_default().push(Link {
                     parent: parent.clone(),
                     prefix: prefix.map(|prefix| look.text(path, prefix, call.line)),
+                    place: Place::line(path, call.line),
                 });
             }
         }
@@ -247,6 +260,8 @@ pub(crate) fn draw(look: &Look<'_>, kept: &[&str], drawn: &mut Drawn) {
             let from = Place::line(path, call.line);
             let rule = call.at(0, &["path", "rule"]);
             let rule = rule.map_or_else(String::new, |rule| look.text(path, rule, call.line));
+            drawn.check(&rule, from.clone());
+            drawn.entries.append(&mut graph.entries);
             let answers = answers(look, path, act, kind);
             if answers.is_empty() {
                 drawn.entries.push(entry(NOT_ON_MAP, Some(from)));
@@ -260,7 +275,7 @@ pub(crate) fn draw(look: &Look<'_>, kept: &[&str], drawn: &mut Drawn) {
                 }
                 for (method, place) in &answers {
                     let methods = std::slice::from_ref(method);
-                    drawn.route(app, kind.pattern(), methods, &whole, (place, &from));
+                    drawn.route(app, kind.pattern(), methods, &whole, place);
                 }
             }
         }

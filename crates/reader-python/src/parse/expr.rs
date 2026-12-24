@@ -31,6 +31,7 @@ pub(crate) enum Expr {
     Either(Vec<Expr>),
     /// Each value of a list: the name of a `for`.
     Each(Box<Expr>),
+    Lambda,
     Other,
 }
 
@@ -122,6 +123,9 @@ impl Eval<'_> {
                 .names
                 .full(node, self.source)
                 .map_or(Expr::Other, Expr::Name),
+            "true" => Expr::Name("True".to_owned()),
+            "false" => Expr::Name("False".to_owned()),
+            "lambda" => Expr::Lambda,
             "list" | "tuple" | "set" => Expr::List(self.all(children(node), depth)),
             "list_splat" => children(node).first().map_or(Expr::Other, |inner| {
                 Expr::Star(Box::new(self.at(*inner, depth)))

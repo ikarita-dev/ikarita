@@ -18,7 +18,7 @@ No description yet.
 
 ## Entry points and pages
 
-None.
+- REST `ANY /admin/*` · [Django URLs `config/urls.py`](config/urls~2epy.md) · [`config/urls.py:5`](../../../../config/urls.py#L5)
 
 ## Uses
 

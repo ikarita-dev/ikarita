@@ -254,7 +254,17 @@
       "description": null,
       "facts": [],
       "tags": [],
-      "entryPoints": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /admin/*",
+          "pattern": "django-route",
+          "place": {
+            "path": "config/urls.py",
+            "line": 5
+          }
+        }
+      ],
       "pages": [],
       "code": {
         "path": "config/urls.py",
@@ -590,7 +600,26 @@
       "description": null,
       "facts": [],
       "tags": [],
-      "entryPoints": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /orders/",
+          "pattern": "django-route",
+          "place": {
+            "path": "orders/views.py",
+            "line": 7
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /orders/<int:pk>/refund/",
+          "pattern": "django-route",
+          "place": {
+            "path": "orders/views.py",
+            "line": 11
+          }
+        }
+      ],
       "pages": [],
       "code": {
         "path": "orders/views.py",

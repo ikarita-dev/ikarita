@@ -1,0 +1,892 @@
+{
+  "format": 8,
+  "parts": [
+    {
+      "name": "python-app:.",
+      "kind": "python-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Django project",
+      "label": "ferry",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "Sells tickets for three ferries.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "Sells tickets for three ferries.",
+          "place": {
+            "path": "pyproject.toml",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [
+        "django",
+        "djangorestframework"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "pyproject.toml",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "manage.py",
+        "pyproject.toml"
+      ]
+    },
+    {
+      "name": "python-file:boats/api.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "api.py",
+      "parent": "python-folder:boats",
+      "outputs": [],
+      "description": {
+        "summary": "The API of the boats and the trips.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The API of the boats and the trips.",
+          "place": {
+            "path": "boats/api.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "DELETE /api/boats/{slug}/",
+          "pattern": "drf-route",
+          "place": {
+            "path": "boats/api.py",
+            "line": 9
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /api/boats/",
+          "pattern": "drf-route",
+          "place": {
+            "path": "boats/api.py",
+            "line": 9
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /api/boats/free/",
+          "pattern": "drf-route",
+          "place": {
+            "path": "boats/api.py",
+            "line": 18
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /api/boats/{slug}/",
+          "pattern": "drf-route",
+          "place": {
+            "path": "boats/api.py",
+            "line": 9
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /api/harbours/",
+          "pattern": "drf-route",
+          "place": {
+            "path": "boats/api.py",
+            "line": 29
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /api/harbours/{pk}/",
+          "pattern": "drf-route",
+          "place": {
+            "path": "boats/api.py",
+            "line": 29
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /api/trips/",
+          "pattern": "drf-route",
+          "place": {
+            "path": "boats/api.py",
+            "line": 22
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "PATCH /api/boats/{slug}/",
+          "pattern": "drf-route",
+          "place": {
+            "path": "boats/api.py",
+            "line": 9
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /api/boats/",
+          "pattern": "drf-route",
+          "place": {
+            "path": "boats/api.py",
+            "line": 9
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /api/boats/{slug}/to-dock/",
+          "pattern": "drf-route",
+          "place": {
+            "path": "boats/api.py",
+            "line": 14
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /api/trips/",
+          "pattern": "drf-route",
+          "place": {
+            "path": "boats/api.py",
+            "line": 25
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "PUT /api/boats/{slug}/",
+          "pattern": "drf-route",
+          "place": {
+            "path": "boats/api.py",
+            "line": 9
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "boats/api.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "boats/api.py"
+      ]
+    },
+    {
+      "name": "python-file:boats/models.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django models",
+      "label": "models.py",
+      "parent": "python-folder:boats",
+      "outputs": [],
+      "description": {
+        "summary": "The boats and their trips.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The boats and their trips.",
+          "place": {
+            "path": "boats/models.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "boats/models.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "boats/models.py"
+      ]
+    },
+    {
+      "name": "python-file:boats/urls.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django URLs",
+      "label": "urls.py",
+      "parent": "python-folder:boats",
+      "outputs": [],
+      "description": {
+        "summary": "The addresses of the boats.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The addresses of the boats. The timetable is a function of another package.",
+          "place": {
+            "path": "boats/urls.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "boats/urls.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "boats/urls.py"
+      ]
+    },
+    {
+      "name": "python-file:boats/views.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django views",
+      "label": "views.py",
+      "parent": "python-folder:boats",
+      "outputs": [],
+      "description": {
+        "summary": "Shows one boat.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Shows one boat.",
+          "place": {
+            "path": "boats/views.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /boats/<slug:name>/",
+          "pattern": "django-route",
+          "place": {
+            "path": "boats/views.py",
+            "line": 6
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "PATCH /boats/<slug:name>/",
+          "pattern": "django-route",
+          "place": {
+            "path": "boats/views.py",
+            "line": 6
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "boats/views.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "boats/views.py"
+      ]
+    },
+    {
+      "name": "python-file:ferry/settings.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django settings",
+      "label": "settings.py",
+      "parent": "python-folder:ferry",
+      "outputs": [],
+      "description": {
+        "summary": "The settings of the site.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The settings of the site.",
+          "place": {
+            "path": "ferry/settings.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "ferry/settings.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "ferry/settings.py"
+      ]
+    },
+    {
+      "name": "python-file:ferry/urls.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django URLs",
+      "label": "urls.py",
+      "parent": "python-folder:ferry",
+      "outputs": [],
+      "description": {
+        "summary": "Gives each part of the site its address.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Gives each part of the site its address.",
+          "place": {
+            "path": "ferry/urls.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /accounts/*",
+          "pattern": "django-route",
+          "place": {
+            "path": "ferry/urls.py",
+            "line": 15
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /admin/*",
+          "pattern": "django-route",
+          "place": {
+            "path": "ferry/urls.py",
+            "line": 14
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /about/",
+          "pattern": "django-route",
+          "place": {
+            "path": "ferry/urls.py",
+            "line": 18
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "ferry/urls.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "ferry/urls.py"
+      ]
+    },
+    {
+      "name": "python-file:tickets/models.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django models",
+      "label": "models.py",
+      "parent": "python-folder:tickets",
+      "outputs": [],
+      "description": {
+        "summary": "The tickets.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The tickets.",
+          "place": {
+            "path": "tickets/models.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tickets/models.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tickets/models.py"
+      ]
+    },
+    {
+      "name": "python-file:tickets/urls.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django URLs",
+      "label": "urls.py",
+      "parent": "python-folder:tickets",
+      "outputs": [],
+      "description": {
+        "summary": "The addresses of the tickets.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The addresses of the tickets.",
+          "place": {
+            "path": "tickets/urls.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tickets/urls.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tickets/urls.py"
+      ]
+    },
+    {
+      "name": "python-file:tickets/views.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django views",
+      "label": "views.py",
+      "parent": "python-folder:tickets",
+      "outputs": [],
+      "description": {
+        "summary": "Shows, sells and cancels the tickets.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Shows, sells and cancels the tickets.",
+          "place": {
+            "path": "tickets/views.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /",
+          "pattern": "django-route",
+          "place": {
+            "path": "tickets/views.py",
+            "line": 12
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /tickets/<code>/",
+          "pattern": "django-route",
+          "place": {
+            "path": "tickets/views.py",
+            "line": 20
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /…",
+          "pattern": "django-route",
+          "place": {
+            "path": "tickets/views.py",
+            "line": 16
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /<language>/tickets/",
+          "pattern": "django-route",
+          "place": {
+            "path": "tickets/views.py",
+            "line": 31
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /<language>/tickets/<int:pk>/",
+          "pattern": "django-route",
+          "place": {
+            "path": "tickets/views.py",
+            "line": 35
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /<language>/tickets/buy/",
+          "pattern": "django-route",
+          "place": {
+            "path": "tickets/views.py",
+            "line": 42
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /<language>/tickets/<int:pk>/",
+          "pattern": "django-route",
+          "place": {
+            "path": "tickets/views.py",
+            "line": 35
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /<language>/tickets/<int:pk>/cancel/",
+          "pattern": "django-route",
+          "place": {
+            "path": "tickets/views.py",
+            "line": 26
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /<language>/tickets/buy/",
+          "pattern": "django-route",
+          "place": {
+            "path": "tickets/views.py",
+            "line": 45
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "tickets/views.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tickets/views.py"
+      ]
+    },
+    {
+      "name": "python-folder:boats",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django app",
+      "label": "boats",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "boats/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "boats/__init__.py"
+      ]
+    },
+    {
+      "name": "python-folder:ferry",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "ferry",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "ferry/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "ferry/__init__.py"
+      ]
+    },
+    {
+      "name": "python-folder:tickets",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django app",
+      "label": "tickets",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tickets/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tickets/__init__.py"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "python-file:boats/api.py",
+      "to": "python-file:boats/models.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "boats/api.py",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:boats/urls.py",
+      "to": "python-file:boats/views.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "boats/urls.py",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:ferry/settings.py",
+      "to": "python-file:ferry/urls.py",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "ferry/settings.py",
+            "line": 7
+          },
+          "name": "ROOT_URLCONF ferry.urls"
+        }
+      ]
+    },
+    {
+      "from": "python-file:ferry/urls.py",
+      "to": "python-file:boats/api.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "ferry/urls.py",
+            "line": 9
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:ferry/urls.py",
+      "to": "python-file:boats/urls.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "ferry/urls.py",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:ferry/urls.py",
+      "to": "python-file:tickets/urls.py",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "ferry/urls.py",
+            "line": 25
+          },
+          "name": "include tickets.urls"
+        }
+      ]
+    },
+    {
+      "from": "python-file:ferry/urls.py",
+      "to": "python-file:tickets/views.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "ferry/urls.py",
+            "line": 10
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:tickets/urls.py",
+      "to": "python-file:tickets/views.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "tickets/urls.py",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:tickets/views.py",
+      "to": "python-file:tickets/models.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "tickets/views.py",
+            "line": 9
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Python schedules, addresses, content folders and notebooks",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "database packages that do not name their engine",
+      "place": {
+        "path": "boats/models.py",
+        "line": 2
+      }
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "functions and classes that a signal, a plugin or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "routes whose controller is not on the map",
+      "place": {
+        "path": "boats/urls.py",
+        "line": 9
+      }
+    },
+    {
+      "text": "routes whose path is not a fixed text",
+      "place": {
+        "path": "ferry/urls.py",
+        "line": 20
+      }
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "python-app:.",
+      "reason": "configuration",
+      "files": 1
+    }
+  ],
+  "notRead": []
+}

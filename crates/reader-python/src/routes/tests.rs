@@ -77,7 +77,7 @@ fn an_app_that_a_function_makes_and_a_class_of_the_app() {
             "GET /api/r/x app/__init__.py:10",
             "GET /…/y app/api.py:6",
             "GET / main.py:5",
-            "? routes whose path is not a fixed text app/api.py:6",
+            "? routes whose path is not a fixed text app/api.py:5",
         ]
     );
 }

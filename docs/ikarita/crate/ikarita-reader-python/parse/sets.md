@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Takes the values that a route, a command or a tool can need: an app, a router, a prefix, a list of routes.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 745d826.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 745d826. The code changed after this text.
 
 ## Entry points and pages
 

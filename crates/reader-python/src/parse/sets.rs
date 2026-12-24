@@ -23,9 +23,16 @@ fn matters(value: &Expr, top: bool) -> bool {
                 || last.contains("app")
                 || last.contains("router")
                 || is_routes(value)
+                || has_view(value)
         }
         other => is_routes(other),
     }
+}
+
+/// True for a view in its wrappers: `login_required(Orders.as_view())`.
+fn has_view(value: &Expr) -> bool {
+    matches!(value, Expr::Call(call)
+        if call.last() == "as_view" || call.args.iter().any(has_view))
 }
 
 /// True for a list that holds a route of Django.

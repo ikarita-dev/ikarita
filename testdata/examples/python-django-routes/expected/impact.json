@@ -1,0 +1,573 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "python-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "python-app:.",
+    "selected": [
+      {
+        "part": "python-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "python-folder:boats",
+        "boxes": [
+          {
+            "part": "python-folder:ferry",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:ferry",
+            "to": "python-folder:boats",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:ferry",
+        "boxes": [
+          {
+            "part": "python-folder:boats",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:tickets",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:ferry",
+            "to": "python-folder:boats",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:ferry",
+            "to": "python-folder:tickets",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:tickets",
+        "boxes": [
+          {
+            "part": "python-folder:ferry",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:ferry",
+            "to": "python-folder:tickets",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:boats",
+    "selected": [
+      {
+        "part": "python-file:boats/api.py",
+        "boxes": [
+          {
+            "part": "python-file:boats/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:ferry",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:boats/api.py",
+            "to": "python-file:boats/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:ferry",
+            "to": "python-file:boats/api.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:boats/models.py",
+        "boxes": [
+          {
+            "part": "python-file:boats/api.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:ferry",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:boats/api.py",
+            "to": "python-file:boats/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:ferry",
+            "to": "python-file:boats/api.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:boats/urls.py",
+        "boxes": [
+          {
+            "part": "python-file:boats/views.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:ferry",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:boats/urls.py",
+            "to": "python-file:boats/views.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:ferry",
+            "to": "python-file:boats/urls.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:boats/views.py",
+        "boxes": [
+          {
+            "part": "python-file:boats/urls.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:ferry",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:boats/urls.py",
+            "to": "python-file:boats/views.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:ferry",
+            "to": "python-file:boats/urls.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:boats",
+        "boxes": [
+          {
+            "part": "python-folder:ferry",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:ferry",
+            "to": "python-file:boats/api.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:ferry",
+            "to": "python-file:boats/urls.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:ferry",
+        "boxes": [
+          {
+            "part": "python-file:boats/api.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:boats/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:boats/urls.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:boats/views.py",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:boats/api.py",
+            "to": "python-file:boats/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:boats/urls.py",
+            "to": "python-file:boats/views.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:ferry",
+            "to": "python-file:boats/api.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:ferry",
+            "to": "python-file:boats/urls.py",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:ferry",
+    "selected": [
+      {
+        "part": "python-file:ferry/settings.py",
+        "boxes": [
+          {
+            "part": "python-file:ferry/urls.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:boats",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:tickets",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:ferry/settings.py",
+            "to": "python-file:ferry/urls.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:ferry/urls.py",
+            "to": "python-folder:boats",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:ferry/urls.py",
+            "to": "python-folder:tickets",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:ferry/urls.py",
+        "boxes": [
+          {
+            "part": "python-file:ferry/settings.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:boats",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:tickets",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:ferry/settings.py",
+            "to": "python-file:ferry/urls.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:ferry/urls.py",
+            "to": "python-folder:boats",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:ferry/urls.py",
+            "to": "python-folder:tickets",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:boats",
+        "boxes": [
+          {
+            "part": "python-file:ferry/settings.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:ferry/urls.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:ferry/settings.py",
+            "to": "python-file:ferry/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:ferry/urls.py",
+            "to": "python-folder:boats",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:ferry",
+        "boxes": [
+          {
+            "part": "python-folder:boats",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:tickets",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:ferry/urls.py",
+            "to": "python-folder:boats",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:ferry/urls.py",
+            "to": "python-folder:tickets",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:tickets",
+        "boxes": [
+          {
+            "part": "python-file:ferry/settings.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:ferry/urls.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:ferry/settings.py",
+            "to": "python-file:ferry/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:ferry/urls.py",
+            "to": "python-folder:tickets",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:tickets",
+    "selected": [
+      {
+        "part": "python-file:tickets/models.py",
+        "boxes": [
+          {
+            "part": "python-file:tickets/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:tickets/views.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:ferry",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:tickets/urls.py",
+            "to": "python-file:tickets/views.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:tickets/views.py",
+            "to": "python-file:tickets/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:ferry",
+            "to": "python-file:tickets/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:ferry",
+            "to": "python-file:tickets/views.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:tickets/urls.py",
+        "boxes": [
+          {
+            "part": "python-file:tickets/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:tickets/views.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:ferry",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:tickets/urls.py",
+            "to": "python-file:tickets/views.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:tickets/views.py",
+            "to": "python-file:tickets/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:ferry",
+            "to": "python-file:tickets/urls.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:tickets/views.py",
+        "boxes": [
+          {
+            "part": "python-file:tickets/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:tickets/urls.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:ferry",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:tickets/urls.py",
+            "to": "python-file:tickets/views.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:tickets/views.py",
+            "to": "python-file:tickets/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:ferry",
+            "to": "python-file:tickets/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:ferry",
+            "to": "python-file:tickets/views.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:ferry",
+        "boxes": [
+          {
+            "part": "python-file:tickets/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:tickets/urls.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:tickets/views.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:tickets/urls.py",
+            "to": "python-file:tickets/views.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:tickets/views.py",
+            "to": "python-file:tickets/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:ferry",
+            "to": "python-file:tickets/urls.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:ferry",
+            "to": "python-file:tickets/views.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:tickets",
+        "boxes": [
+          {
+            "part": "python-folder:ferry",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:ferry",
+            "to": "python-file:tickets/urls.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:ferry",
+            "to": "python-file:tickets/views.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

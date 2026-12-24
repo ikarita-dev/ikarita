@@ -25,8 +25,8 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - routes that a package adds
   - [`booking/main.py:20`](../../booking/main.py#L20)
 - routes whose path is not a fixed text
-  - [`booking/routers/drafts.py:7`](../../booking/routers/drafts.py#L7)
-  - [`booking/routers/reports.py:9`](../../booking/routers/reports.py#L9)
+  - [`booking/routers/drafts.py:4`](../../booking/routers/drafts.py#L4)
+  - [`booking/routers/reports.py:6`](../../booking/routers/reports.py#L6)
 - services that the code reaches by an address from configuration or a variable
 - static and content folders of Go and Rust code
 - tests, examples, benchmarks and build scripts

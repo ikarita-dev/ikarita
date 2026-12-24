@@ -230,10 +230,40 @@ impl<'r> Search<'r> {
                     }
             });
             if own && !imported {
-                return Some(Spot::item(from, rest));
+                // A star import can give the name.
+                let star = (!file.stars.is_empty() && !file.binds.contains_key(*first))
+                    .then(|| self.name(app, from, first, 0))
+                    .flatten();
+                return Some(match star {
+                    Some(Spot { path, name: None }) => {
+                        return self.below(app, Module::File(path), &names[1..]);
+                    }
+                    Some(Spot {
+                        path,
+                        name: Some(name),
+                    }) => {
+                        let full = [&[name.as_str()], &names[1..]].concat().join(".");
+                        Spot::item(&path, &full)
+                    }
+                    None => Spot::item(from, rest),
+                });
             }
         }
-        let found = (0..=names.len()).rev().find_map(|count| {
+        let found = self.dotted(app, from, level, &names);
+        found.or_else(|| own.then(|| Spot::item(from, rest)))
+    }
+
+    /// The item that a name in a string names: `"shop.urls"`. No name of the
+    /// file itself counts.
+    pub(crate) fn absolute(&self, app: usize, from: &str, full: &str) -> Option<Spot> {
+        let names: Vec<&str> = full.split('.').collect();
+        let valid = names.iter().all(|name| !name.is_empty());
+        valid.then(|| self.dotted(app, from, 0, &names)).flatten()
+    }
+
+    /// The longest module of the names, and what the rest names in it.
+    fn dotted(&self, app: usize, from: &str, level: u32, names: &[&str]) -> Option<Spot> {
+        (0..=names.len()).rev().find_map(|count| {
             let import = Import {
                 module: names[..count].join("."),
                 level,
@@ -245,8 +275,7 @@ impl<'r> Search<'r> {
             }
             let (module, _) = self.modules.module(app, from, &import)?;
             self.below(app, module, &names[count..])
-        });
-        found.or_else(|| own.then(|| Spot::item(from, rest)))
+        })
     }
 
     /// The item that the names name from a module.

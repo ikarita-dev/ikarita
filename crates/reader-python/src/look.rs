@@ -53,6 +53,11 @@ impl<'r> Look<'r> {
         self.search.find(self.app(path), path, full)
     }
 
+    /// The file and the name of an item that a string of `path` names.
+    pub(crate) fn absolute(&self, path: &str, full: &str) -> Option<Spot> {
+        self.search.absolute(self.app(path), path, full)
+    }
+
     /// The values of a name: of the file itself, else of the file that
     /// gives the name.
     pub(crate) fn sets(&self, path: &str, full: &str) -> Option<(String, String, Vec<&'r Set>)> {

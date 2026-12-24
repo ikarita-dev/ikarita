@@ -935,14 +935,14 @@
       "text": "routes whose path is not a fixed text",
       "place": {
         "path": "booking/routers/drafts.py",
-        "line": 7
+        "line": 4
       }
     },
     {
       "text": "routes whose path is not a fixed text",
       "place": {
         "path": "booking/routers/reports.py",
-        "line": 9
+        "line": 6
       }
     },
     {

@@ -7,6 +7,11 @@ use crate::look::Look;
 use crate::parse::{Class, Expr, HOLE};
 
 mod answers;
+pub(crate) mod django;
+pub(crate) mod drf;
+mod rules;
+mod starts;
+mod views;
 pub(crate) mod web;
 
 /// One route (32f, D631).
@@ -35,19 +40,24 @@ impl Drawn {
         self.budgets.entry((app, pattern)).or_default()
     }
 
-    /// Adds a route for each method. A path with a part that is not fixed
-    /// also gives its entry at the line that adds the route.
+    /// The entry of a text with a part that is not fixed, one time for each
+    /// line that has it: a prefix gives one entry, not one for each of its
+    /// routes (D670).
+    pub(crate) fn check(&mut self, text: &str, place: Place) {
+        if text.contains(HOLE) {
+            self.entries.push(entry(PATH_NOT_FIXED, Some(place)));
+        }
+    }
+
+    /// Adds a route for each method.
     pub(crate) fn route(
         &mut self,
         app: usize,
         pattern: &'static str,
         methods: &[String],
         path: &str,
-        (place, from): (&Place, &Place),
+        place: &Place,
     ) {
-        if path.contains(HOLE) {
-            self.entries.push(entry(PATH_NOT_FIXED, Some(from.clone())));
-        }
         for method in methods {
             let cost = method.len() + path.len() + 1;
             if !self.budget(app, pattern).item(cost) {
@@ -100,5 +110,7 @@ pub(crate) fn own_methods(class: &Class) -> Vec<(String, u32)> {
         .collect()
 }
 
+#[cfg(test)]
+mod django_tests;
 #[cfg(test)]
 mod tests;

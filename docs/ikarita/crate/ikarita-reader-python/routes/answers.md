@@ -33,9 +33,10 @@ Indirect: 1 more part, through the parts above.
 
 ## Used by
 
+- [module `ikarita-reader-python::routes::views`](views.md) · approximate · `use` line · [`crates/reader-python/src/routes/views.rs:3`](../../../../../crates/reader-python/src/routes/views.rs#L3)
 - [module `ikarita-reader-python::routes::web`](web.md) · approximate · `use` line · [`crates/reader-python/src/routes/web.rs:6`](../../../../../crates/reader-python/src/routes/web.rs#L6)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 
@@ -45,11 +46,13 @@ flowchart TB
   crate__ikarita_reader_python__look["module look"]:::outside
   crate__ikarita_reader_python__parse["module parse"]:::outside
   crate__ikarita_reader_python__routes__answers["module answers"]:::this
+  crate__ikarita_reader_python__routes__views["module views"]
   crate__ikarita_reader_python__routes__web["module web"]
   crate__ikarita_reader_python__routes__answers -.-> crate__ikarita_model
   crate__ikarita_reader_python__routes__answers -.-> crate__ikarita_reader_python__look
   crate__ikarita_reader_python__routes__answers -.-> crate__ikarita_reader_python__parse
   crate__ikarita_reader_python__routes__answers -.-> crate__ikarita_reader_python__routes__web
+  crate__ikarita_reader_python__routes__views -.-> crate__ikarita_reader_python__routes__answers
   crate__ikarita_reader_python__routes__web -.-> crate__ikarita_reader_python__routes__answers
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

@@ -18,7 +18,8 @@ No description yet.
 
 ## Entry points and pages
 
-None.
+- REST `ANY /orders/` · [Django views `orders/views.py`](orders/views~2epy.md) · [`orders/views.py:7`](../../../../orders/views.py#L7)
+- REST `ANY /orders/<int:pk>/refund/` · [Django views `orders/views.py`](orders/views~2epy.md) · [`orders/views.py:11`](../../../../orders/views.py#L11)
 
 ## Uses
 

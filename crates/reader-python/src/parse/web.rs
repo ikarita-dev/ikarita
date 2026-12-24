@@ -237,7 +237,8 @@ impl Walk<'_> {
         let resource = last.starts_with("add_") && last.ends_with("_resource");
         if CALLS.contains(&last) || resource {
             let call = self.eval(|eval| eval.call(node, 20));
-            let text = matches!(call.args.first(), Some(Expr::Text(_) | Expr::Join(_)));
+            let first = call.at(0, &["prefix"]);
+            let text = matches!(first, Some(Expr::Text(_) | Expr::Join(_)));
             if last != "register" || text {
                 self.file.web.acts.push(Act { call, def: None });
             }

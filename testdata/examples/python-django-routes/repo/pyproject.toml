@@ -1,0 +1,4 @@
+[project]
+name = "ferry"
+description = "Sells tickets for three ferries."
+dependencies = ["django>=6.1", "djangorestframework>=3.18", "django-allauth>=65"]

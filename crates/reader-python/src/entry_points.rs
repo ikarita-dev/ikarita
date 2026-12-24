@@ -7,7 +7,8 @@ use crate::look::Look;
 use crate::parts::Parts;
 use crate::paths::Repo;
 use crate::resolve::{Modules, Search};
-use crate::routes::{Drawn, web};
+use crate::routes::drf::Routers;
+use crate::routes::{Drawn, django, web};
 use crate::run::{Run, packages};
 
 /// Adds each item one time to its part.
@@ -48,6 +49,10 @@ pub(crate) fn add(
     let all: Vec<&str> = kept.iter().flatten().copied().collect();
     let mut drawn = Drawn::default();
     web::draw(&look, &all, &mut drawn);
+    let routers = Routers::new(&look, &all);
+    for (at, mine) in kept.iter().enumerate() {
+        django::draw(&look, at, mine, &routers, &mut drawn);
+    }
 
     let mut list: BTreeSet<NotLookedFor> = drawn.entries.into_iter().collect();
     for ((app, pattern), budget) in &drawn.budgets {

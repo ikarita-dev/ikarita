@@ -22,7 +22,9 @@ Not on the map: 2 tests, 2 scripts, 2 configuration files.
 
 ## Entry points and pages
 
-None.
+- REST `ANY /admin/*` · [Django URLs `config/urls.py`](@root/config/urls~2epy.md) · [`config/urls.py:5`](../../../config/urls.py#L5)
+- REST `ANY /orders/` · [Django views `orders/views.py`](@root/orders/views~2epy.md) · [`orders/views.py:7`](../../../orders/views.py#L7)
+- REST `ANY /orders/<int:pk>/refund/` · [Django views `orders/views.py`](@root/orders/views~2epy.md) · [`orders/views.py:11`](../../../orders/views.py#L11)
 
 ## Uses
 

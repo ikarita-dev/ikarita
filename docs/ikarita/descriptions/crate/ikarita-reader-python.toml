@@ -280,6 +280,41 @@ at = 2026-12-24T09:07:12+09:00
 commit = "67dad6f05956f2671738ade96c3b654bae2d32d7"
 code = "sha256:8c424dc197154c23"
 
+["module:ikarita-reader-python::routes::django"]
+text = "Walks the lists of routes of Django and gives each address to its view."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T09:18:31+09:00
+commit = "d2137dfe828dbedbc1bbc65e32c98c04a3db1bec"
+code = "sha256:d27df62be6f36a0c"
+
+["module:ikarita-reader-python::routes::drf"]
+text = "Draws the routes that the routers of Django REST framework make from the view sets."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T09:18:32+09:00
+commit = "d2137dfe828dbedbc1bbc65e32c98c04a3db1bec"
+code = "sha256:19143adc227eb75a"
+
+["module:ikarita-reader-python::routes::rules"]
+text = "Turns the regular expression of an address into a path that a person can read."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T09:18:32+09:00
+commit = "d2137dfe828dbedbc1bbc65e32c98c04a3db1bec"
+code = "sha256:07c8489be14fbfef"
+
+["module:ikarita-reader-python::routes::starts"]
+text = "Finds the files where the routes of a Django app start."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T09:18:34+09:00
+commit = "d2137dfe828dbedbc1bbc65e32c98c04a3db1bec"
+code = "sha256:b129b33425410977"
+
+["module:ikarita-reader-python::routes::views"]
+text = "Finds the code and the methods of a view of Django, also behind decorators and base classes."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T09:18:35+09:00
+commit = "d2137dfe828dbedbc1bbc65e32c98c04a3db1bec"
+code = "sha256:020b1008a2966ebf"
+
 ["module:ikarita-reader-python::routes::web"]
 text = "Draws the routes of FastAPI and Flask, with the prefix of each router and blueprint."
 by = "claude-code/claude-opus-5-6"

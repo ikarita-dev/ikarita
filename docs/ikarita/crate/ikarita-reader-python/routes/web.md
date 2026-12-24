@@ -32,8 +32,10 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-python::entry_points`](../entry_points.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/entry_points.rs:10`](../../../../../crates/reader-python/src/entry_points.rs#L10)
+- [module `ikarita-reader-python::entry_points`](../entry_points.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/entry_points.rs:11`](../../../../../crates/reader-python/src/entry_points.rs#L11)
 - [module `ikarita-reader-python::routes::answers`](answers.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/routes/answers.rs:3`](../../../../../crates/reader-python/src/routes/answers.rs#L3)
+
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 
