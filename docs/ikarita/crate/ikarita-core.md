@@ -80,7 +80,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 5
 
 - [module `ikarita-core::build`](ikarita-core/build.md) · The map data of one tree from the facts of the readers (07a): the check, the join of the hosted Apps (D423), the join (07e), the join of the jobs (21c), the address join (22a), the path join (22c), the catalog join (21a), the folders that the code reads (28a), the merge, the descriptions, the files and their hashes, what the map did not look for, and the final sort. · uses 23, used by 3
-- [module `ikarita-core::tree`](ikarita-core/tree.md) · Makes the list "Parts": the folders and files of the repository as GitHub lists them, with the row of each part and the reason of each folder with no box. · uses 4, used by 4
+- [module `ikarita-core::tree`](ikarita-core/tree.md) · Makes the list "Parts": the folders and files of the repository as GitHub lists them, with the row of each part and the reason of each folder with no part. · uses 4, used by 4
 
 ### Row 6
 

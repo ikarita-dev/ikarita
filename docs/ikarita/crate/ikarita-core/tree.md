@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-core::tree"
-description: "Makes the list \"Parts\": the folders and files of the repository as GitHub lists them, with the row of each part and the reason of each folder with no box."
+description: "Makes the list \"Parts\": the folders and files of the repository as GitHub lists them, with the row of each part and the reason of each folder with no part."
 x-ikarita-format: "1"
 ---
 
@@ -16,9 +16,9 @@ x-ikarita-format: "1"
 
 The description file:
 
-> Makes the list "Parts": the folders and files of the repository as GitHub lists them, with the row of each part and the reason of each folder with no box.
+> Makes the list "Parts": the folders and files of the repository as GitHub lists them, with the row of each part and the reason of each folder with no part. The quiet boxes of a picture come from the same rows.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 94e2196. The code changed after this text.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit a90815d.
 
 The doc comment:
 
@@ -84,8 +84,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-core::tree::reasons`](tree/reasons.md) · Says for each file why it has no box: the reason of a reader, the part that has it, its folder or its name. · uses 4, used by 0
-- [module `ikarita-core::tree::rows`](tree/rows.md) · Makes the rows of the list "Parts" with their parts, reasons and signs, and counts the files of the deepest folders of a very large repository. · uses 6, used by 0
+- [module `ikarita-core::tree::reasons`](tree/reasons.md) · Says for each file why it has no part on the map: the reason of a reader, the part that has it, its folder or its name. · uses 4, used by 0
+- [module `ikarita-core::tree::rows`](tree/rows.md) · Makes the rows of the list "Parts" with their parts, reasons and signs, counts the files of the deepest folders of a very large repository, and lists the files that are in no commit. · uses 6, used by 0
 - [module `ikarita-core::tree::tops`](tree/tops.md) · The folders at the top of an App or of the repository, as the rows of the list "Parts" have them (33a, D759): the picture shows a box for each one, with the name and the reason of its row. · uses 0, used by 0
 
 ### Row 2
@@ -95,5 +95,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 3
 
 - [module `ikarita-core::tree::homes`](tree/homes.md) · Finds the row of each part in the list "Parts": its folder, its file or a row under one of them. · uses 1, used by 1
-- [module `ikarita-core::tree::sums`](tree/sums.md) · Counts the reasons of the files of a folder and gives the reason of the folder. · uses 2, used by 2
+- [module `ikarita-core::tree::sums`](tree/sums.md) · Counts the reasons of the files of a folder and gives the reason of the folder, for example CI for .github/ with a workflow. · uses 2, used by 2
 - [module `ikarita-core::tree::words`](tree/words.md) · Holds the words of the reasons, and says what a file is by its name. · uses 1, used by 3

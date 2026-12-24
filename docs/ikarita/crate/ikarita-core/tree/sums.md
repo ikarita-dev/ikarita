@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-core::tree::sums"
-description: "Counts the reasons of the files of a folder and gives the reason of the folder."
+description: "Counts the reasons of the files of a folder and gives the reason of the folder, for example CI for .github/ with a workflow."
 x-ikarita-format: "1"
 ---
 
@@ -16,9 +16,9 @@ x-ikarita-format: "1"
 
 The description file:
 
-> Counts the reasons of the files of a folder and gives the reason of the folder.
+> Counts the reasons of the files of a folder and gives the reason of the folder, for example CI for .github/ with a workflow.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 94e2196. The code changed after this text.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit a90815d.
 
 The doc comment:
 

@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-php::entry_points"
-description: "Puts the routes of a PHP app on the files that answer them, at the line of the method."
+description: "Puts the routes of a PHP app on the files that answer them, at the line of the method, with the page that each route shows."
 x-ikarita-format: "1"
 ---
 
@@ -14,9 +14,9 @@ x-ikarita-format: "1"
 
 ## What it does
 
-> Puts the routes of a PHP app on the files that answer them, at the line of the method.
+> Puts the routes of a PHP app on the files that answer them, at the line of the method, with the page that each route shows.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 41f3510. The code changed after this text.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit a90815d.
 
 ## Entry points and pages
 

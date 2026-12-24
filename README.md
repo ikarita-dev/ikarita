@@ -564,7 +564,9 @@ PHP programs with a `composer.json`, the Composer packages and the plain
 PHP websites. It shows their folders and `.php` files, a line for each
 class name that Composer can load, the names that CakePHP finds by its
 convention, `require` of a fixed path, the services of the packages, and
-the static folder. The JavaScript that the app builds is inside its box.
+the static folder. The first picture of a Laravel or a CakePHP app follows
+a request: the routes, the code that answers, the data, the templates and
+the files for the browser, each in its folder. The JavaScript that the app builds is inside its box.
 The card of a controller of Laravel, Symfony or CakePHP lists its routes
 and its views, and the card of a command its name. A part of a route that
 the code gives only when it runs shows as `…`. The declared schedules of

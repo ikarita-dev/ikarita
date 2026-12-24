@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the tree and the path"
 description: "Specifies the tree of parts in the aside and the path in the bar: the rows of the file list of GitHub, the row of a part, the reason of a folder with no box, the order, the indent, the chevron, the looks, the click, the double click, the keys, the mark between the tree and the map, the button Parts, and each item of the path."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T18:31:50+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T20:54:26+09:00" }
 ---
 
 This file specifies the two controls that show the reader where they are
@@ -121,6 +121,9 @@ the name: a folder always, a file under the pointer or with the focus
 8. `code in no part` for a language that a reader reads, else
    `not read by ikarita`. A hidden file with none of these has no reason.
 
+**`.github/` with a workflow says `CI`** (D772): most people look there for the
+checks. With no workflow it has the reason of its files.
+
 **A reason never repeats the name of its row** (D758): `templates/` does not
 say `templates`. The test takes the name in lowercase, in the singular and
 with no extension; a chain of folders in one row has all its names. Then the
@@ -199,6 +202,7 @@ OUTSIDE THE FOLDER
 | a click on the row of a part | shows the part: the page shows the level that the part is on, with the part selected; when the part is the open part, it selects it |
 | a click on the row of the repository | goes to level 1, with no part selected and no automatic open (D109) |
 | a click on a folder row that is a folder box of the map | shows the box, as the row of a part (D255) |
+| a click on the row of a folder with a quiet box | expands it and selects the quiet box, with its card; when it is selected and expanded, closes it (D759, D778) |
 | a click on another row with rows below it | expands or closes it; it changes no position (D167) |
 | a click on a file with no part, or on a folder that does not open | gives it the focus, which shows its reason; it changes no position (D755) |
 | a double click on the row of a part with parts inside | opens the part, and goes through a folder that is alone (D243, [The map of a level](/spec/12b-page-map.md)) |
@@ -313,6 +317,8 @@ There is no "Back" button: the Escape key goes up one level (D94; see
 | D753 | The row of a part |
 | D754 | The reasons |
 | D758 | The reasons (no reason repeats the name) |
+| D759, D778 | A click, a double click and the keys |
+| D772 | The reasons (`CI`) |
 | D755 | The reasons; A click, a double click and the keys |
 | D756 | Expanded rows |
 | D429 | The row of a part (the root folder); The path |

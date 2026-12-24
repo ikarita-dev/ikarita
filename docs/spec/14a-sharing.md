@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the snapshot and the link"
 description: "Specifies the two ways to share a map, the snapshot document that the local page and a shared link both hold, what a snapshot must never hold, and the form of a shared link and of the address of a share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T17:52:43+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T20:54:26+09:00" }
 ---
 
 This file is the first of six files on sharing. It specifies the two ways
@@ -82,6 +82,8 @@ snapshot; a new run makes a new one.
 **From the description files** the snapshot is version 9: its `now` is map data of format 7 ([29a](/spec/29a-description-file.md), D548). A description has the key `descriptionFile` (`text`, `by`, `at`, `commit`, `codeChanged`) only for a part with an entry. The key `descriptionFiles` at the top level is null, but in a page of the local server it holds, for each description file, its path, its revision and whether git ignores it. The keys of the template of `0.1.0-alpha.10` are gone (D590).
 
 **From the list "Parts" as a tree** the snapshot is version 11: it has the key `tree` after `folders`, and a part whose row is the file of its code has no `code.path` (D751). The map data stays format 8, so the committed map and `map.json` do not change.
+
+**From the path of a request** the snapshot is version 12: its `now` is map data of format 9, and the places have the optional keys of the frames, the rows, the words and the quiet boxes ([08a](/spec/08a-places-rows.md), "The output"; D770).
 
 **From the PHP reader** the snapshot is version 10: its `now` is map data of format 8 ([31d](/spec/31d-php-examples.md), D575).
 
@@ -311,6 +313,9 @@ holds another `/`, so the form has one meaning.
 - A file of the committed map has no sign: the tool writes it at each
   commit.
 - The signs need a compared point, except `?`.
+- In the mode `local`, `notCommitted` after `rows` lists the paths of the files
+  with the sign `?`, and with a final `/` the folders with only such files. The
+  button `Share` takes them out (D780).
 
 ## What a snapshot must never hold
 
@@ -338,7 +343,9 @@ The snapshot holds the values above and nothing else. It must never hold:
    the new files that are not ignored, with the sign `?`. `share` and
    `open --out` leave them out, and the button `Share` takes them out
    before the lock. So the name of an unrelated file that is not committed
-   never leaves the computer. `codeLinks.notCommitted` holds only the paths
+   never leaves the computer. The rule also counts for the files of a
+   changed folder part, the rows of a frame and the quiet boxes (D780).
+   `codeLinks.notCommitted` holds only the paths
    of the places of the map ([The card](/spec/12e-page-card.md), step 5).
 
 A test checks these rules on the snapshot of each example repository

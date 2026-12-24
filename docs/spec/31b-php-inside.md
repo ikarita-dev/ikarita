@@ -4,7 +4,7 @@ title: "ikarita spec 31b — the PHP reader: the parts inside an App and their d
 description: "How the PHP reader makes the folder and file parts of a PHP App, the words of the known folders of Laravel, Symfony and CakePHP, what it keeps (the folders that Composer loads) and what it leaves out (tests, migrations, views, configuration, generated code, vendor), the static folder, where a description comes from (the PHPDoc block above the class, but not a block that only repeats the name), and how the hash of the code of a PHP part leaves out the comments. The second of seven files on the PHP reader; the owner accepted the plan on 2026-12-23."
 tags: [ikarita, spec, php, issue-9]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T00:56:25+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T20:54:26+09:00" }
 ---
 
 This file is the second of seven files on the PHP reader (release A).
@@ -87,7 +87,7 @@ the App folder, except where the table says "directly" (in the App folder).
 | tests | `test`, `tests`, `spec`, `fixtures`, `datafixtures`, `testdata` |
 | examples | `example`, `examples`, `sample`, `samples` |
 | scripts | `database/migrations`, `database/seeders`, `database/seeds`, `database/factories`; `migrations`, `src/Migrations`, `config/Migrations`, `config/Seeds`; `bin` and `scripts`, directly, except the files of `bin` of the `composer.json` |
-| configuration | `config`, `routes`, `bootstrap`, `lang`, `translations`, directly; `.php-cs-fixer*.php`, `rector.php`, `ecs.php`, `deploy.php`; `public/index.php` and `webroot/index.php` of steps 1 to 3 |
+| configuration (in a CakePHP app and a Laravel app the folder of the settings and the routes are parts, 33a) | `config`, `routes`, `bootstrap`, `lang`, `translations`, directly; `.php-cs-fixer*.php`, `rector.php`, `ecs.php`, `deploy.php`; `public/index.php` and `webroot/index.php` of steps 1 to 3 |
 | generated | `stubs`; `_ide_helper*.php`, `.phpstorm.meta.php`; one of the first 5 lines holds `@generated`, `DO NOT EDIT` or `Do not edit` |
 | built | `var`, `tmp`, `logs`, `storage`, `bootstrap/cache`, directly |
 
@@ -103,8 +103,10 @@ the App folder, except where the table says "directly" (in the App folder).
   `app/Config/`.
 - **Views** (`resources/views`, `templates`, `src/Template`, `views`, and
   the `templates` of each CakePHP plugin) hold templates, not code files.
-  They give no count and no box: they are files of the deepest part that
-  contains them, as the `.erb` files of Rails (27b). A plain PHP website
+  They give no count. In a CakePHP app and a Laravel app each folder of
+  templates is a part (33a, D744), and a view is a file of its folder. In the
+  other apps they are files of the deepest part that contains them, as the
+  `.erb` files of Rails (27b). A plain PHP website
   has no view folder: its pages reach a template with `require`, so the
   template is a code file (D600). They become items of
   the controllers in release B (31e).

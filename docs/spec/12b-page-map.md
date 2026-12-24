@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the map of a level"
 description: "Specifies how the page draws one level from its places: the SVG structure, the box of a part line by line, the shape of each role, the box of the open part and the frame, the outside box, the line and its arrow head, the pointer and the click, and the fit, the size and the move of the picture."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T17:31:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T20:54:26+09:00" }
 ---
 
 This file specifies how the interactive page draws one level. The page
@@ -40,6 +40,30 @@ A view shows each box and line of `places`, except those that only the
 change view shows: a box with `changeOnly` true, and a line with
 `removed` true, show only in the change view (see
 [The views](/spec/12c-page-views.md)).
+
+# The picture of a request and the quiet boxes
+
+The picture of an App with a request (33a) and the quiet boxes (D759) use the
+same `<svg>`, with two more groups: `frames` below `lines`, and `words` between
+`lines` and `boxes`.
+
+- **An open folder** is a frame with the folder icon, the name with `/` and the
+  button `N inside ›`. A click on it selects the folder.
+- **A large box** is the box of a part (below) with the name of the folder and
+  the line of facts in place of the description. The card has the
+  description.
+- **A small box** has one line: the icon, the name, and a few words at its
+  right (`4 files`).
+- **A row** is the icon, the name and its note. `+N more` opens the folder.
+- **A quiet box** has no fill and two lines: the icon and the name, then the
+  reason of its row in `--quiet`. In the change view it has the mark of its
+  row; the counts of the summary line are only of parts.
+- **A word** is 12 px in `--soft`, beside its line. The line of the request
+  comes from the left side with the word `request`.
+- **A quiet line** has no display until one of its ends is selected or, in
+  the change view and the impact view, the line has a mark.
+- The small texts of this picture are larger than in the other pictures: 10.5
+  to 12 points, because its picture is larger and shows smaller.
 
 # The box of a part
 

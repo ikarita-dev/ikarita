@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the places: boxes and rows"
 description: "Specifies how the core calculates the place of each box in the picture of one level: the input, the sizes, the rows, the order in a row, the frame and the box of the open part, and the output."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:55:10+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T20:54:26+09:00" }
 ---
 
 This file specifies how the core calculates the place of each box in the
@@ -337,6 +337,15 @@ the order of `lines`: a removed line keeps its route of step 3, which
 these two views never draw. `now` has no `now`. A snapshot holds `now` in
 a short form ([The snapshot](/spec/14a-sharing.md), D271).
 
+# The picture of a request and the quiet boxes
+
+The level of an App with a request has the places of
+[33a](/spec/33a-request-map.md) and [33b](/spec/33b-request-map-work.md): frames in frames and columns from left to
+right. Each other level keeps the places of this file. The first picture of
+a repository and of an App then has one block more: the quiet boxes of the
+top folders with no box of their own (D759). The block stands at the right of
+the boxes, inside the frame, and no box and no line moves because of it.
+
 # Each level and each view
 
 - The core calculates the places of level 1 and of each part that has parts
@@ -370,6 +379,23 @@ LevelPlaces {
 BoxPlace  { part, band, removed, changeOnly, row, x, y, width, height }
 LinePlace { from, to, removed, path, arrow: { x, y, direction } }
 ```
+
+These keys are there only with a value (33b, D770):
+
+```text
+LevelPlaces { rows: [{ part, text, note?, more?, x, y, width }],
+              request: { path, arrow, word: { text, x, y } },
+              quiet: { width, boxes: [[path, x, y, inside?]] } }
+BoxPlace    { look: "frame" | "large" | "small", name, text }
+LinePlace   { word: { text, x, y }, quiet: true }
+```
+
+- `rows` are the files and folders of a frame with no box of their own, and
+  `+N more` (`more`).
+- `name` and `text` are the name in the frame and the line of facts.
+- `quiet` of a line: it shows only when a person selects one of its ends
+  (D775, D779). `quiet` of a level: the quiet boxes; `inside` is there when
+  the row of the folder has no reason (D773).
 
 - `row` counts from 0 at the top, over all rows. The box of the open part
   is in `openPart`, not in `boxes`, and it has a row of its own.

@@ -1,11 +1,11 @@
 # The descriptions of the parts of ikarita-core. Write them with: ikarita describe
 
 ["module:ikarita-core::tree"]
-text = "Makes the list \"Parts\": the folders and files of the repository as GitHub lists them, with the row of each part and the reason of each folder with no box."
+text = "Makes the list \"Parts\": the folders and files of the repository as GitHub lists them, with the row of each part and the reason of each folder with no part. The quiet boxes of a picture come from the same rows."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T18:03:47+09:00
-commit = "94e2196f7ed61fe0296e3c41c4d1488c68878312"
-code = "sha256:4cc606a84cb61054"
+at = 2026-12-24T20:54:49+09:00
+commit = "a90815d8efde1776d0b41c26c6e36afaaacf6bee"
+code = "sha256:51547a0a0efb1154"
 
 ["module:ikarita-core::tree::entries"]
 text = "Holds what git gives for the list \"Parts\": each path with its change, in folders with the order of GitHub."
@@ -22,25 +22,25 @@ commit = "94e2196f7ed61fe0296e3c41c4d1488c68878312"
 code = "sha256:5c4a7729ab74335c"
 
 ["module:ikarita-core::tree::reasons"]
-text = "Says for each file why it has no box: the reason of a reader, the part that has it, its folder or its name."
+text = "Says for each file why it has no part on the map: the reason of a reader, the part that has it, its folder or its name."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T18:03:50+09:00
-commit = "94e2196f7ed61fe0296e3c41c4d1488c68878312"
-code = "sha256:64e73d40dfb09e41"
+at = 2026-12-24T20:54:50+09:00
+commit = "a90815d8efde1776d0b41c26c6e36afaaacf6bee"
+code = "sha256:6fe5781ed15fe1d8"
 
 ["module:ikarita-core::tree::rows"]
-text = "Makes the rows of the list \"Parts\" with their parts, reasons and signs, and counts the files of the deepest folders of a very large repository."
+text = "Makes the rows of the list \"Parts\" with their parts, reasons and signs, counts the files of the deepest folders of a very large repository, and lists the files that are in no commit."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T18:03:51+09:00
-commit = "94e2196f7ed61fe0296e3c41c4d1488c68878312"
-code = "sha256:8e8c6fafe40de659"
+at = 2026-12-24T20:54:50+09:00
+commit = "a90815d8efde1776d0b41c26c6e36afaaacf6bee"
+code = "sha256:b47f1c5ce9505a9c"
 
 ["module:ikarita-core::tree::sums"]
-text = "Counts the reasons of the files of a folder and gives the reason of the folder."
+text = "Counts the reasons of the files of a folder and gives the reason of the folder, for example CI for .github/ with a workflow."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T18:03:52+09:00
-commit = "94e2196f7ed61fe0296e3c41c4d1488c68878312"
-code = "sha256:7d8fcfa0b4927a48"
+at = 2026-12-24T20:54:51+09:00
+commit = "a90815d8efde1776d0b41c26c6e36afaaacf6bee"
+code = "sha256:0656a843660f47c1"
 
 ["module:ikarita-core::tree::words"]
 text = "Holds the words of the reasons, and says what a file is by its name."

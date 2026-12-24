@@ -14,9 +14,9 @@ x-ikarita-format: "1"
 
 ## What it does
 
-> Finds the packages that one PHP file uses: by the namespace of a class, a function that opens a database, or a PDO address.
+> Finds the packages that one PHP file uses: by the namespace of a class, a function that opens a database, or a PDO address. An error or a type of a database library is no use of the database.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit f30c41b. The code changed after this text.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit a90815d.
 
 ## Entry points and pages
 

@@ -61,7 +61,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [module `ikarita-reader-php::entry_points`](ikarita-reader-php/entry_points.md) · Puts the routes of a PHP app on the files that answer them, at the line of the method. · uses 15, used by 1
+- [module `ikarita-reader-php::entry_points`](ikarita-reader-php/entry_points.md) · Puts the routes of a PHP app on the files that answer them, at the line of the method, with the page that each route shows. · uses 15, used by 1
 
 ### Row 3
 
@@ -113,6 +113,6 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 11
 
 - [module `ikarita-reader-php::entries`](ikarita-reader-php/entries.md) · The texts of what the PHP reader did not look for, or could not read, with their places. · uses 2, used by 7
-- [module `ikarita-reader-php::kinds`](ikarita-reader-php/kinds.md) · Names the kinds of part of the PHP reader: an App, a folder and a file. · uses 1, used by 8
+- [module `ikarita-reader-php::kinds`](ikarita-reader-php/kinds.md) · Names the kinds of part of the PHP reader: an App, a folder and a file, with the word of each framework. · uses 1, used by 8
 - [module `ikarita-reader-php::paths`](ikarita-reader-php/paths.md) · The path helpers of the PHP reader: the folder and the name of a file, a path from a folder, and which files are PHP code. · uses 1, used by 19
 - [module `ikarita-reader-php::word`](ikarita-reader-php/word.md) · Gives each PHP App its word, for example Laravel app, its output and its tags. · uses 2, used by 1

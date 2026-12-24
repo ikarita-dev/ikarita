@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-core::tree::rows"
-description: "Makes the rows of the list \"Parts\" with their parts, reasons and signs, and counts the files of the deepest folders of a very large repository."
+description: "Makes the rows of the list \"Parts\" with their parts, reasons and signs, counts the files of the deepest folders of a very large repository, and lists the files that are in no commit."
 x-ikarita-format: "1"
 ---
 
@@ -16,9 +16,9 @@ x-ikarita-format: "1"
 
 The description file:
 
-> Makes the rows of the list "Parts" with their parts, reasons and signs, and counts the files of the deepest folders of a very large repository.
+> Makes the rows of the list "Parts" with their parts, reasons and signs, counts the files of the deepest folders of a very large repository, and lists the files that are in no commit.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 94e2196. The code changed after this text.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit a90815d.
 
 The doc comment:
 

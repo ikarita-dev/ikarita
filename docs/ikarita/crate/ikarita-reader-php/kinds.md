@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-php::kinds"
-description: "Names the kinds of part of the PHP reader: an App, a folder and a file."
+description: "Names the kinds of part of the PHP reader: an App, a folder and a file, with the word of each framework."
 x-ikarita-format: "1"
 ---
 
@@ -14,9 +14,9 @@ x-ikarita-format: "1"
 
 ## What it does
 
-> Names the kinds of part of the PHP reader: an App, a folder and a file.
+> Names the kinds of part of the PHP reader: an App, a folder and a file, with the word of each framework.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 92004a0. The code changed after this text.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit a90815d.
 
 ## Entry points and pages
 

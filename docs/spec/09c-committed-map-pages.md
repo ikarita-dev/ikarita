@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: links, text from the code and the
 description: "Specifies the links, the text from the code in a page, and, line by line, the README page of docs/ikarita/ (level 1) and the page of each part: the path, the facts, what it does, the entry points and pages, Uses, Used by, Neighbours and Inside."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:46:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T20:54:26+09:00" }
 ---
 
 This file is the third of five files on the committed map. It specifies
@@ -91,12 +91,17 @@ blocks, in order:
    cannot read` and one line `- <language>: <n> files` (`1 file`) for
    each item, in its order (D209, D230).
 5. `## Descriptions` and its lines (D52, below).
-6. `## The top of the repository`, then the line `The top of the repository has <parts> and <relations>.`, with
+6. For each App with a request, `## The path of a request`, the line `In
+   <link of the App>:` and one line for each station, in the order of the
+   path (33b, D783): `- The way in: <link> · URLs: <n>`, `- The code that
+   answers: <link>`, `- The data: <link>`, `- The pages: <link>`, `- The files
+   for the browser: <link>`.
+7. `## The top of the repository`, then the line `The top of the repository has <parts> and <relations>.`, with
    `parts` and `relations` of `LevelFacts` of level 1 (`9 parts`,
    `1 part`; `12 relations`, `1 relation`).
-7. The picture of level 1, or the fixed sentence of a level above the
+8. The picture of level 1, or the fixed sentence of a level above the
    limit (see [The pictures](/spec/09b-committed-map-pictures.md)).
-8. The list of the parts by row.
+9. The list of the parts by row.
 
 ## What the map did not look for
 
