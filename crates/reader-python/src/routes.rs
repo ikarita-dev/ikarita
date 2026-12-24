@@ -1,0 +1,104 @@
+use std::collections::BTreeMap;
+
+use ikarita_model::{Budget, NotLookedFor, Place};
+
+use crate::entries::{PACKAGE_ROUTES, PATH_NOT_FIXED, entry};
+use crate::look::Look;
+use crate::parse::{Class, Expr, HOLE};
+
+mod answers;
+pub(crate) mod web;
+
+/// One route (32f, D631).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) struct Route {
+    /// `GET`, `WS`, or `ANY` for each method.
+    pub method: String,
+    /// The path as the framework writes it, with `…` for each part that is
+    /// not a fixed text (D650).
+    pub path: String,
+    pub pattern: &'static str,
+    /// The line of the code that answers it.
+    pub place: Place,
+}
+
+/// The routes of a run, with one budget for each App.
+#[derive(Default)]
+pub(crate) struct Drawn {
+    pub routes: Vec<Route>,
+    pub entries: Vec<NotLookedFor>,
+    pub budgets: BTreeMap<(usize, &'static str), Budget>,
+}
+
+impl Drawn {
+    pub(crate) fn budget(&mut self, app: usize, pattern: &'static str) -> &mut Budget {
+        self.budgets.entry((app, pattern)).or_default()
+    }
+
+    /// Adds a route for each method. A path with a part that is not fixed
+    /// also gives its entry at the line that adds the route.
+    pub(crate) fn route(
+        &mut self,
+        app: usize,
+        pattern: &'static str,
+        methods: &[String],
+        path: &str,
+        (place, from): (&Place, &Place),
+    ) {
+        if path.contains(HOLE) {
+            self.entries.push(entry(PATH_NOT_FIXED, Some(from.clone())));
+        }
+        for method in methods {
+            let cost = method.len() + path.len() + 1;
+            if !self.budget(app, pattern).item(cost) {
+                return;
+            }
+            self.routes.push(Route {
+                method: method.clone(),
+                path: path.to_owned(),
+                pattern,
+                place: place.clone(),
+            });
+        }
+    }
+
+    pub(crate) fn package(&mut self, place: Place) {
+        self.entries.push(entry(PACKAGE_ROUTES, Some(place)));
+    }
+}
+
+/// The methods of a list in the code: `…` when the text does not say them.
+pub(crate) fn methods(look: &Look<'_>, path: &str, value: &Expr, line: u32) -> Vec<String> {
+    if let Expr::Name(name) = value
+        && let Some((to, set)) = look.value(path, name, line)
+        && let Expr::List(_) = &set.value
+    {
+        return methods(look, &to, &set.value, set.line);
+    }
+    let mut found: Vec<String> = Vec::new();
+    for item in value.items() {
+        let method = look.text(path, item, line).to_ascii_uppercase();
+        if !found.contains(&method) {
+            found.push(method);
+        }
+    }
+    found
+}
+
+/// The methods that a class declares itself, each with its line.
+pub(crate) fn own_methods(class: &Class) -> Vec<(String, u32)> {
+    class
+        .methods
+        .iter()
+        .filter(|method| {
+            matches!(
+                method.name.as_str(),
+                "get" | "post" | "put" | "patch" | "delete"
+            )
+        })
+        .map(|method| (method.name.to_ascii_uppercase(), method.line))
+        .collect()
+}
+
+#[cfg(test)]
+mod tests;

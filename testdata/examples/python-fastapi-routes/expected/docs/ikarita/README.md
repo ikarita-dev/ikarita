@@ -1,0 +1,61 @@
+---
+type: Map
+title: "Map of this repository"
+description: "The map of the architecture of this repository, made from its code by ikarita."
+x-ikarita-format: "1"
+x-ikarita-version: "0.0.0"
+---
+
+# Map of this repository
+
+ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows the parts at the top of the repository.
+
+## What the map did not look for
+
+- Python schedules, addresses, content folders and notebooks
+- SQL tables
+- UTCP entry points
+- a static folder that a configuration of the framework moves
+- calls over the network with no fixed address or path in the code
+- calls through a trait
+- entry points of frameworks with no pattern
+- functions and classes that a signal, a plugin or a name in a string gives
+- outside services and databases that no package of the catalog names
+- pages that show a content folder through more than 6 steps, or with no line of the map
+- routes that a package adds
+  - [`booking/main.py:20`](../../booking/main.py#L20)
+- routes whose path is not a fixed text
+  - [`booking/routers/drafts.py:7`](../../booking/routers/drafts.py#L7)
+  - [`booking/routers/reports.py:9`](../../booking/routers/reports.py#L9)
+- services that the code reaches by an address from configuration or a variable
+- static and content folders of Go and Rust code
+- tests, examples, benchmarks and build scripts
+- the difference between a read and a write
+
+## Descriptions
+
+4 of 16 parts have no description.
+
+The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
+
+- [JavaScript program `static`](js-app/static.md) · [`static/app.js`](../../static/app.js)
+- [JavaScript file `static/app.js`](js-app/static/app~2ejs.md) · [`static/app.js`](../../static/app.js)
+- [folder `booking`](python-app/@root/booking.md) · [`booking/__init__.py`](../../booking/__init__.py)
+- [folder `booking/routers`](python-app/@root/booking/routers.md) · [`booking/routers/__init__.py`](../../booking/routers/__init__.py)
+
+## The top of the repository
+
+The top of the repository has 2 parts and 0 relations.
+
+```mermaid
+flowchart TB
+  js_app__static("JavaScript program static")
+  python_app___Aroot("FastAPI app booking · website")
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
+
+### Row 1
+
+- [JavaScript program `static`](js-app/static.md) · No description yet. · uses 0, used by 0
+- [FastAPI app `booking`](python-app/@root.md) · website · Books rooms and desks. · uses 0, used by 0

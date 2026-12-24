@@ -15,7 +15,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - Python files outside a Python project
   - [`crates/quick/cases/one/main.py`](../../crates/quick/cases/one/main.py)
   - [`generate/tables.py`](../../generate/tables.py)
-- Python routes, templates and commands
 - Python schedules, addresses, content folders and notebooks
 - Rust code inside macro calls
 - Rust relations through a re-export, a glob import or a method call

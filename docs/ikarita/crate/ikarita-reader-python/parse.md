@@ -33,14 +33,16 @@ None.
 - [module `ikarita-reader-python::databases`](databases.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/databases.rs:7`](../../../../crates/reader-python/src/databases.rs#L7)
 - [module `ikarita-reader-python::describe`](describe.md) · approximate · `use` line · [`crates/reader-python/src/describe.rs:4`](../../../../crates/reader-python/src/describe.rs#L4)
 - [module `ikarita-reader-python::entries`](entries.md) · approximate · `use` line · [`crates/reader-python/src/entries.rs:5`](../../../../crates/reader-python/src/entries.rs#L5)
+- [module `ikarita-reader-python::look`](look.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/look.rs:4`](../../../../crates/reader-python/src/look.rs#L4)
 - [module `ikarita-reader-python::manifest`](manifest.md) · approximate · `use` line · [`crates/reader-python/src/manifest.rs:1`](../../../../crates/reader-python/src/manifest.rs#L1)
 - [module `ikarita-reader-python::resolve`](resolve.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-python/src/resolve.rs:5`](../../../../crates/reader-python/src/resolve.rs#L5)
+- [module `ikarita-reader-python::routes`](routes.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`crates/reader-python/src/routes.rs:7`](../../../../crates/reader-python/src/routes.rs#L7)
 - [module `ikarita-reader-python::services`](services.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/services.rs:12`](../../../../crates/reader-python/src/services.rs#L12)
 - [module `ikarita-reader-python::statics`](statics.md) · approximate · `use` line · [`crates/reader-python/src/statics.rs:6`](../../../../crates/reader-python/src/statics.rs#L6)
 - [module `ikarita-reader-python::strings`](strings.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/strings.rs:3`](../../../../crates/reader-python/src/strings.rs#L3)
 - [module `ikarita-reader-python::words`](words.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/words.rs:7`](../../../../crates/reader-python/src/words.rs#L7)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Neighbours
 
@@ -57,7 +59,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-reader-python::parse::calls`](parse/calls.md) · Takes from each call what it makes or names: a web app, a served folder, a dynamic import, a service of AWS, a model of Hugging Face. · uses 5, used by 0
-- [module `ikarita-reader-python::parse::sets`](parse/sets.md) · No description yet. · uses 3, used by 0
+- [module `ikarita-reader-python::parse::sets`](parse/sets.md) · Takes the values that a route, a command or a tool can need: an app, a router, a prefix, a list of routes. · uses 3, used by 0
 
 ### Row 2
 
@@ -68,13 +70,13 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita-reader-python::parse::classes`](parse/classes.md) · Reads the classes of a file, and the variables and the engine that the fields of a settings class of pydantic name. · uses 6, used by 2
 - [module `ikarita-reader-python::parse::settings`](parse/settings.md) · Reads the settings of Django that the map needs, for example INSTALLED_APPS and STATICFILES_DIRS. · uses 2, used by 1
-- [module `ikarita-reader-python::parse::web`](parse/web.md) · No description yet. · uses 2, used by 4
+- [module `ikarita-reader-python::parse::web`](parse/web.md) · Takes the decorators and the calls that add a route, a command or a tool, and the calls that show a template. · uses 2, used by 4
 
 ### Row 4
 
 - [module `ikarita-reader-python::parse::databases`](parse/databases.md) · Finds the word for a database engine in the settings of Django, in an address and in a type. · uses 1, used by 3
 - [module `ikarita-reader-python::parse::env`](parse/env.md) · Finds the environment variables that a file reads, by name. · uses 1, used by 2
-- [module `ikarita-reader-python::parse::expr`](parse/expr.md) · No description yet. · uses 1, used by 4
+- [module `ikarita-reader-python::parse::expr`](parse/expr.md) · Reads an expression of the code as a small tree: a text, a name, a join, a list or a call. · uses 1, used by 4
 - [module `ikarita-reader-python::parse::path`](parse/path.md) · Reads a path that the code builds from fixed texts, for example BASE_DIR / "static". · uses 1, used by 3
 - [module `ikarita-reader-python::parse::refs`](parse/refs.md) · Finds the names of models, modules and classes that Django, SQLAlchemy and Celery take as strings. · uses 1, used by 2
 

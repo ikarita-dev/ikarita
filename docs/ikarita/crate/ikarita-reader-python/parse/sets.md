@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-python::parse::sets"
-description: "No description yet."
+description: "Takes the values that a route, a command or a tool can need: an app, a router, a prefix, a list of routes."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,9 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description yet.
+> Takes the values that a route, a command or a tool can need: an app, a router, a prefix, a list of routes.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 745d826.
 
 ## Entry points and pages
 

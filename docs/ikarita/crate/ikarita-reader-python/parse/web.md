@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-python::parse::web"
-description: "No description yet."
+description: "Takes the decorators and the calls that add a route, a command or a tool, and the calls that show a template."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,9 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description yet.
+> Takes the decorators and the calls that add a route, a command or a tool, and the calls that show a template.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 745d826.
 
 ## Entry points and pages
 

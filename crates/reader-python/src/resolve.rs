@@ -209,18 +209,31 @@ impl<'r> Search<'r> {
         let rest = full.trim_start_matches('.');
         let level = u32::try_from(full.len() - rest.len()).ok()?;
         let names: Vec<&str> = rest.split('.').filter(|name| !name.is_empty()).collect();
+        let mut own = false;
         if level == 0 {
             let first = names.first()?;
             let file = self.files.code(from)?;
-            let local = matches!(file.binds.get(*first), Some(Bind::Own) | None)
-                && !file.imports.iter().any(|import| {
-                    import.level == 0 && import.module.split('.').next() == Some(first)
-                });
-            if local || file.binds.get(*first) == Some(&Bind::Own) {
+            own = !matches!(file.binds.get(*first), Some(Bind::Import(..)));
+            // `app.api.main` is the module of an import, also when the file
+            // has a value `app`.
+            let imported = file.imports.iter().any(|import| {
+                let below = |rest: &str| rest.is_empty() || rest.starts_with('.');
+                import.level == 0
+                    && match full.strip_prefix(import.module.as_str()) {
+                        Some("") => file.binds.get(*first) != Some(&Bind::Own),
+                        Some(rest) => below(rest),
+                        // `import a.b.c` also gives the name `a`.
+                        None => {
+                            import.module.split('.').next() == Some(first)
+                                && file.binds.get(*first) != Some(&Bind::Own)
+                        }
+                    }
+            });
+            if own && !imported {
                 return Some(Spot::item(from, rest));
             }
         }
-        (0..=names.len()).rev().find_map(|count| {
+        let found = (0..=names.len()).rev().find_map(|count| {
             let import = Import {
                 module: names[..count].join("."),
                 level,
@@ -232,7 +245,8 @@ impl<'r> Search<'r> {
             }
             let (module, _) = self.modules.module(app, from, &import)?;
             self.below(app, module, &names[count..])
-        })
+        });
+        found.or_else(|| own.then(|| Spot::item(from, rest)))
     }
 
     /// The item that the names name from a module.

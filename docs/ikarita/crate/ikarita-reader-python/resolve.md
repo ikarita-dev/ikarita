@@ -33,36 +33,18 @@ Indirect: 2 more parts, through the parts above.
 
 ## Used by
 
+- [module `ikarita-reader-python::entry_points`](entry_points.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/entry_points.rs:9`](../../../../crates/reader-python/src/entry_points.rs#L9)
 - [module `ikarita-reader-python::lines`](lines.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/lines.rs:10`](../../../../crates/reader-python/src/lines.rs#L10)
+- [module `ikarita-reader-python::look`](look.md) · approximate · `use` line · [`crates/reader-python/src/look.rs:5`](../../../../crates/reader-python/src/look.rs#L5)
 - [module `ikarita-reader-python::run`](run.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/run.rs:9`](../../../../crates/reader-python/src/run.rs#L9)
 - [module `ikarita-reader-python::services`](services.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/services.rs:15`](../../../../crates/reader-python/src/services.rs#L15)
 - [module `ikarita-reader-python::strings`](strings.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/strings.rs:6`](../../../../crates/reader-python/src/strings.rs#L6)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_reader_python__apps["module apps"]
-  crate__ikarita_reader_python__lines["module lines"]
-  crate__ikarita_reader_python__manifest["module manifest"]
-  crate__ikarita_reader_python__parse["module parse"]
-  crate__ikarita_reader_python__paths["module paths"]
-  crate__ikarita_reader_python__resolve["module resolve"]:::this
-  crate__ikarita_reader_python__run["module run"]
-  crate__ikarita_reader_python__services["module services"]
-  crate__ikarita_reader_python__strings["module strings"]
-  crate__ikarita_reader_python__lines -.-> crate__ikarita_reader_python__resolve
-  crate__ikarita_reader_python__resolve -.-> crate__ikarita_reader_python__apps
-  crate__ikarita_reader_python__resolve -.-> crate__ikarita_reader_python__manifest
-  crate__ikarita_reader_python__resolve -.-> crate__ikarita_reader_python__parse
-  crate__ikarita_reader_python__resolve -.-> crate__ikarita_reader_python__paths
-  crate__ikarita_reader_python__run -.-> crate__ikarita_reader_python__resolve
-  crate__ikarita_reader_python__services -.-> crate__ikarita_reader_python__resolve
-  crate__ikarita_reader_python__strings -.-> crate__ikarita_reader_python__resolve
-  classDef this stroke-width:3px
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.
 
 ## Inside
 

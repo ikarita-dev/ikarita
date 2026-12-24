@@ -48,16 +48,10 @@ pub(crate) struct Call {
 }
 
 impl Expr {
+    #[cfg(test)]
     pub(crate) fn text(&self) -> Option<&str> {
         match self {
             Expr::Text(text) => Some(text),
-            _ => None,
-        }
-    }
-
-    pub(crate) fn name(&self) -> Option<&str> {
-        match self {
-            Expr::Name(name) => Some(name),
             _ => None,
         }
     }

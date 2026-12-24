@@ -1,0 +1,283 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "python-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "python-app:.",
+    "selected": [
+      {
+        "part": "python-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "python-folder:library",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "python-folder:library",
+    "selected": [
+      {
+        "part": "python-file:library/__init__.py",
+        "boxes": [
+          {
+            "part": "python-file:library/books.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/guard.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:library/pages.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/search.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:library/api",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/__init__.py",
+            "to": "python-file:library/books.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/__init__.py",
+            "to": "python-file:library/pages.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/__init__.py",
+            "to": "python-file:library/search.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/__init__.py",
+            "to": "python-folder:library/api",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/books.py",
+            "to": "python-file:library/guard.py",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:library/books.py",
+        "boxes": [
+          {
+            "part": "python-file:library/__init__.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:library/guard.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/__init__.py",
+            "to": "python-file:library/books.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:library/books.py",
+            "to": "python-file:library/guard.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:library/guard.py",
+        "boxes": [
+          {
+            "part": "python-file:library/__init__.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:library/books.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/__init__.py",
+            "to": "python-file:library/books.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/books.py",
+            "to": "python-file:library/guard.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:library/pages.py",
+        "boxes": [
+          {
+            "part": "python-file:library/__init__.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/__init__.py",
+            "to": "python-file:library/pages.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:library/search.py",
+        "boxes": [
+          {
+            "part": "python-file:library/__init__.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/__init__.py",
+            "to": "python-file:library/search.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:library",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "python-folder:library/api",
+        "boxes": [
+          {
+            "part": "python-file:library/__init__.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/__init__.py",
+            "to": "python-folder:library/api",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:library/api",
+    "selected": [
+      {
+        "part": "python-file:library/__init__.py",
+        "boxes": [
+          {
+            "part": "python-file:library/api/__init__.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/api/readers.py",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/__init__.py",
+            "to": "python-file:library/api/__init__.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/api/__init__.py",
+            "to": "python-file:library/api/readers.py",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:library/api/__init__.py",
+        "boxes": [
+          {
+            "part": "python-file:library/__init__.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:library/api/readers.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/__init__.py",
+            "to": "python-file:library/api/__init__.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:library/api/__init__.py",
+            "to": "python-file:library/api/readers.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:library/api/readers.py",
+        "boxes": [
+          {
+            "part": "python-file:library/__init__.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:library/api/__init__.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/__init__.py",
+            "to": "python-file:library/api/__init__.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/api/__init__.py",
+            "to": "python-file:library/api/readers.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:library/api",
+        "boxes": [
+          {
+            "part": "python-file:library/__init__.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/__init__.py",
+            "to": "python-file:library/api/__init__.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

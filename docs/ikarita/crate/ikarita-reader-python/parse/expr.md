@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-python::parse::expr"
-description: "No description yet."
+description: "Reads an expression of the code as a small tree: a text, a name, a join, a list or a call."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,9 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description yet.
+> Reads an expression of the code as a small tree: a text, a name, a join, a list or a call.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 745d826. The code changed after this text.
 
 ## Entry points and pages
 

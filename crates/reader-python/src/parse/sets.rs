@@ -85,14 +85,19 @@ impl Walk<'_> {
         let routes = text(right, self.source).contains("path(")
             || text(right, self.source).contains("url(")
             || text(right, self.source).contains("include(");
+        // `ALL_METHODS = ["GET", "POST"]`.
+        let verbs = matches!(kind, "list" | "tuple")
+            && ["\"GET\"", "'GET'", "\"POST\"", "'POST'"]
+                .iter()
+                .any(|verb| text(right, self.source).contains(verb));
         if matches!(kind, "list" | "tuple" | "binary_operator") && !routes && !top {
             return;
         }
-        if matches!(kind, "list" | "tuple") && !routes && !name.contains("urlpatterns") {
+        if matches!(kind, "list" | "tuple") && !routes && !verbs && !name.contains("urlpatterns") {
             return;
         }
         let value = self.eval(|eval| eval.expr(right));
-        if matters(&value, top) || name.ends_with("urlpatterns") {
+        if matters(&value, top) || verbs || name.ends_with("urlpatterns") {
             self.file.web.sets.push(Set {
                 name: name.to_owned(),
                 value,
@@ -112,8 +117,9 @@ impl Walk<'_> {
             && matches!(right.kind(), "list" | "tuple")
         {
             let value = self.eval(|eval| eval.expr(right));
-            let names = value.items().iter().all(|item| item.name().is_some());
-            if names {
+            let items = value.items();
+            let named = |item: &Expr| matches!(item, Expr::Name(_) | Expr::Call(_));
+            if items.iter().all(named) {
                 self.file.web.sets.push(Set {
                     name: text(left, self.source).to_owned(),
                     value: Expr::Each(Box::new(value)),

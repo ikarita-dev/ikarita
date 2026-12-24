@@ -18,7 +18,7 @@ No description yet.
 
 ## Entry points and pages
 
-None.
+- REST `GET /api/v1/agents/` · [`backend/app/api/routes/agents.py:9`](../../../../../../../backend/app/api/routes/agents.py#L9)
 
 ## Uses
 

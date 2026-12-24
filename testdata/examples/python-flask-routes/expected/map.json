@@ -1,0 +1,641 @@
+{
+  "format": 8,
+  "parts": [
+    {
+      "name": "python-app:.",
+      "kind": "python-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Flask app",
+      "label": "library",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "Lends books to the readers of a town.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Makes the app and registers its blueprints.",
+          "place": {
+            "path": "library/__init__.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": {
+          "text": "Lends books to the readers of a town.",
+          "place": {
+            "path": "pyproject.toml",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [
+        "flask"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "pyproject.toml",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "pyproject.toml"
+      ]
+    },
+    {
+      "name": "python-file:library/__init__.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "__init__.py",
+      "parent": "python-folder:library",
+      "outputs": [],
+      "description": {
+        "summary": "Makes the app and registers its blueprints.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Makes the app and registers its blueprints.",
+          "place": {
+            "path": "library/__init__.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /health",
+          "pattern": "flask-route",
+          "place": {
+            "path": "library/__init__.py",
+            "line": 19
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "library/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "library/__init__.py"
+      ]
+    },
+    {
+      "name": "python-file:library/api/__init__.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Flask blueprint",
+      "label": "__init__.py",
+      "parent": "python-folder:library/api",
+      "outputs": [],
+      "description": {
+        "summary": "The API for the terminals of the library.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The API for the terminals of the library.",
+          "place": {
+            "path": "library/api/__init__.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "library/api/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "library/api/__init__.py"
+      ]
+    },
+    {
+      "name": "python-file:library/api/readers.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Flask blueprint",
+      "label": "readers.py",
+      "parent": "python-folder:library/api",
+      "outputs": [],
+      "description": {
+        "summary": "Answers the questions about one reader.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Answers the questions about one reader.",
+          "place": {
+            "path": "library/api/readers.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "DELETE /api/readers/…",
+          "pattern": "flask-route",
+          "place": {
+            "path": "library/api/readers.py",
+            "line": 23
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /api/readers/<int:reader_id>",
+          "pattern": "flask-route",
+          "place": {
+            "path": "library/api/readers.py",
+            "line": 18
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "library/api/readers.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "library/api/readers.py"
+      ]
+    },
+    {
+      "name": "python-file:library/books.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Flask blueprint",
+      "label": "books.py",
+      "parent": "python-folder:library",
+      "outputs": [],
+      "description": {
+        "summary": "Lists, changes and lends the books.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Lists, changes and lends the books.",
+          "place": {
+            "path": "library/books.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "DELETE /books/<int:book_id>",
+          "pattern": "flask-route",
+          "place": {
+            "path": "library/books.py",
+            "line": 15
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /books/<int:book_id>",
+          "pattern": "flask-route",
+          "place": {
+            "path": "library/books.py",
+            "line": 12
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /books/new",
+          "pattern": "flask-route",
+          "place": {
+            "path": "library/books.py",
+            "line": 29
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /books/<int:book_id>/lend",
+          "pattern": "flask-route",
+          "place": {
+            "path": "library/books.py",
+            "line": 19
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "library/books.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "library/books.py"
+      ]
+    },
+    {
+      "name": "python-file:library/guard.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "guard.py",
+      "parent": "python-folder:library",
+      "outputs": [],
+      "description": {
+        "summary": "Sends a person with no session to the login page.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Sends a person with no session to the login page.",
+          "place": {
+            "path": "library/guard.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "library/guard.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "library/guard.py"
+      ]
+    },
+    {
+      "name": "python-file:library/pages.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Flask blueprint",
+      "label": "pages.py",
+      "parent": "python-folder:library",
+      "outputs": [],
+      "description": {
+        "summary": "Shows the first pages of the site.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Shows the first pages of the site.",
+          "place": {
+            "path": "library/pages.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /",
+          "pattern": "flask-route",
+          "place": {
+            "path": "library/pages.py",
+            "line": 9
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /contact",
+          "pattern": "flask-route",
+          "place": {
+            "path": "library/pages.py",
+            "line": 14
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /index",
+          "pattern": "flask-route",
+          "place": {
+            "path": "library/pages.py",
+            "line": 9
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /contact",
+          "pattern": "flask-route",
+          "place": {
+            "path": "library/pages.py",
+            "line": 14
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "library/pages.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "library/pages.py"
+      ]
+    },
+    {
+      "name": "python-file:library/search.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "search.py",
+      "parent": "python-folder:library",
+      "outputs": [],
+      "description": {
+        "summary": "Finds books by their words.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Finds books by their words.",
+          "place": {
+            "path": "library/search.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /search",
+          "pattern": "flask-route",
+          "place": {
+            "path": "library/search.py",
+            "line": 6
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "library/search.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "library/search.py"
+      ]
+    },
+    {
+      "name": "python-folder:library",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "library",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": {
+        "summary": "Makes the app and registers its blueprints.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Makes the app and registers its blueprints.",
+          "place": {
+            "path": "library/__init__.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "library/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "python-folder:library/api",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "api",
+      "parent": "python-folder:library",
+      "outputs": [],
+      "description": {
+        "summary": "The API for the terminals of the library.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The API for the terminals of the library.",
+          "place": {
+            "path": "library/api/__init__.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "library/api/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "python-file:library/__init__.py",
+      "to": "python-file:library/api/__init__.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "library/__init__.py",
+            "line": 9
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:library/__init__.py",
+      "to": "python-file:library/books.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "library/__init__.py",
+            "line": 10
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:library/__init__.py",
+      "to": "python-file:library/pages.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "library/__init__.py",
+            "line": 11
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:library/__init__.py",
+      "to": "python-file:library/search.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "library/__init__.py",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:library/api/__init__.py",
+      "to": "python-file:library/api/readers.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "library/api/__init__.py",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:library/books.py",
+      "to": "python-file:library/guard.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "library/books.py",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Python schedules, addresses, content folders and notebooks",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "functions and classes that a signal, a plugin or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "routes that a package adds",
+      "place": {
+        "path": "library/api/readers.py",
+        "line": 14
+      }
+    },
+    {
+      "text": "routes whose path is not a fixed text",
+      "place": {
+        "path": "library/api/readers.py",
+        "line": 22
+      }
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

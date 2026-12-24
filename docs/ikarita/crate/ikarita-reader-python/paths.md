@@ -31,7 +31,8 @@ None.
 - [module `ikarita-reader-python::apps`](apps.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-python/src/apps.rs:8`](../../../../crates/reader-python/src/apps.rs#L8)
 - [module `ikarita-reader-python::databases`](databases.md) · approximate · `use` line · [`crates/reader-python/src/databases.rs:8`](../../../../crates/reader-python/src/databases.rs#L8)
 - [module `ikarita-reader-python::describe`](describe.md) · approximate · `use` line · [`crates/reader-python/src/describe.rs:5`](../../../../crates/reader-python/src/describe.rs#L5)
-- [module `ikarita-reader-python::facts`](facts.md) · approximate · `use` line · [`crates/reader-python/src/facts.rs:11`](../../../../crates/reader-python/src/facts.rs#L11)
+- [module `ikarita-reader-python::entry_points`](entry_points.md) · approximate · `use` line · [`crates/reader-python/src/entry_points.rs:8`](../../../../crates/reader-python/src/entry_points.rs#L8)
+- [module `ikarita-reader-python::facts`](facts.md) · approximate · `use` line · [`crates/reader-python/src/facts.rs:12`](../../../../crates/reader-python/src/facts.rs#L12)
 - [module `ikarita-reader-python::keep`](keep.md) · approximate · `use` line · [`crates/reader-python/src/keep.rs:6`](../../../../crates/reader-python/src/keep.rs#L6)
 - [module `ikarita-reader-python::lines`](lines.md) · approximate · `use` line · [`crates/reader-python/src/lines.rs:9`](../../../../crates/reader-python/src/lines.rs#L9)
 - [module `ikarita-reader-python::manifest`](manifest.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/reader-python/src/manifest.rs:2`](../../../../crates/reader-python/src/manifest.rs#L2)
@@ -42,6 +43,8 @@ None.
 - [module `ikarita-reader-python::statics`](statics.md) · approximate · `use` line · [`crates/reader-python/src/statics.rs:8`](../../../../crates/reader-python/src/statics.rs#L8)
 - [module `ikarita-reader-python::strings`](strings.md) · approximate · `use` line · [`crates/reader-python/src/strings.rs:5`](../../../../crates/reader-python/src/strings.rs#L5)
 - [module `ikarita-reader-python::words`](words.md) · approximate · `use` line · [`crates/reader-python/src/words.rs:8`](../../../../crates/reader-python/src/words.rs#L8)
+
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

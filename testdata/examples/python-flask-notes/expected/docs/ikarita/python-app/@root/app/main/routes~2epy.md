@@ -18,7 +18,7 @@ No description yet.
 
 ## Entry points and pages
 
-None.
+- REST `GET /` · [`app/main/routes.py:9`](../../../../../../app/main/routes.py#L9)
 
 ## Uses
 

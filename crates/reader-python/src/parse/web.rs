@@ -233,7 +233,9 @@ impl Walk<'_> {
             }
             return;
         }
-        if CALLS.contains(&last) {
+        // Flask-RESTful, and the `add_org_resource` of an app.
+        let resource = last.starts_with("add_") && last.ends_with("_resource");
+        if CALLS.contains(&last) || resource {
             let call = self.eval(|eval| eval.call(node, 20));
             let text = matches!(call.args.first(), Some(Expr::Text(_) | Expr::Join(_)));
             if last != "register" || text {

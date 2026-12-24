@@ -49,6 +49,13 @@ at = 2026-12-24T07:57:28+09:00
 commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
 code = "sha256:3e5e953cb29041d5"
 
+["module:ikarita-reader-python::entry_points"]
+text = "Adds the routes, the pages, the commands and the tools of Python to the parts that answer them."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T09:03:40+09:00
+commit = "745d8265285787f8d5e9a00c9cb12520a9b1f272"
+code = "sha256:a1eeb8c45e9477e0"
+
 ["module:ikarita-reader-python::facts"]
 text = "Joins the parts, the lines and the services of a run into the facts for the core."
 by = "claude-code/claude-opus-5-6"
@@ -76,6 +83,13 @@ by = "claude-code/claude-opus-5-6"
 at = 2026-12-24T07:57:31+09:00
 commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
 code = "sha256:1b04044842247447"
+
+["module:ikarita-reader-python::look"]
+text = "Follows a name of the code to its value, its object, its function or its class, also in another file."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T09:03:36+09:00
+commit = "745d8265285787f8d5e9a00c9cb12520a9b1f272"
+code = "sha256:362befc39702c73b"
 
 ["module:ikarita-reader-python::manifest"]
 text = "Holds the facts of the manifest of a Python App: its name, its description, its packages and the folders where a module name starts."
@@ -147,6 +161,13 @@ at = 2026-12-24T07:57:37+09:00
 commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
 code = "sha256:ffc63b03e6620583"
 
+["module:ikarita-reader-python::parse::expr"]
+text = "Reads an expression of the code as a small tree: a text, a name, a join, a list or a call."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T09:03:32+09:00
+commit = "745d8265285787f8d5e9a00c9cb12520a9b1f272"
+code = "sha256:c04a93d9ac4f7ce9"
+
 ["module:ikarita-reader-python::parse::names"]
 text = "Reads the imports of a file and says what each local name stands for."
 by = "claude-code/claude-opus-5-6"
@@ -174,6 +195,13 @@ by = "claude-code/claude-opus-5-6"
 at = 2026-12-24T07:57:42+09:00
 commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
 code = "sha256:09cc9ba5ce21a8f4"
+
+["module:ikarita-reader-python::parse::sets"]
+text = "Takes the values that a route, a command or a tool can need: an app, a router, a prefix, a list of routes."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T09:03:33+09:00
+commit = "745d8265285787f8d5e9a00c9cb12520a9b1f272"
+code = "sha256:1d786bc8b6ede8b4"
 
 ["module:ikarita-reader-python::parse::settings"]
 text = "Reads the settings of Django that the map needs, for example INSTALLED_APPS and STATICFILES_DIRS."
@@ -203,6 +231,13 @@ at = 2026-12-24T07:57:46+09:00
 commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
 code = "sha256:918170a3efac66bc"
 
+["module:ikarita-reader-python::parse::web"]
+text = "Takes the decorators and the calls that add a route, a command or a tool, and the calls that show a template."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T09:03:35+09:00
+commit = "745d8265285787f8d5e9a00c9cb12520a9b1f272"
+code = "sha256:07de31c0517dc9c1"
+
 ["module:ikarita-reader-python::parts"]
 text = "Makes the parts of a Python App: its box, its folders and its files, with their words, labels and descriptions."
 by = "claude-code/claude-opus-5-6"
@@ -230,6 +265,27 @@ by = "claude-code/claude-opus-5-6"
 at = 2026-12-24T07:57:48+09:00
 commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
 code = "sha256:fd49034fde382730"
+
+["module:ikarita-reader-python::routes"]
+text = "Collects the routes of the Python frameworks and the entries of what the code does not say."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T09:03:38+09:00
+commit = "745d8265285787f8d5e9a00c9cb12520a9b1f272"
+code = "sha256:705f76d30f6d4b63"
+
+["module:ikarita-reader-python::routes::answers"]
+text = "Finds the methods of one route and the function or the class that answers it."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T09:07:12+09:00
+commit = "67dad6f05956f2671738ade96c3b654bae2d32d7"
+code = "sha256:8c424dc197154c23"
+
+["module:ikarita-reader-python::routes::web"]
+text = "Draws the routes of FastAPI and Flask, with the prefix of each router and blueprint."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T09:03:39+09:00
+commit = "745d8265285787f8d5e9a00c9cb12520a9b1f272"
+code = "sha256:92f4d74ba2a2ee9e"
 
 ["module:ikarita-reader-python::run"]
 text = "Runs the reader: it finds the Apps, parses the kept files, and brings back a left-out file that kept code imports."

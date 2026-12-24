@@ -50,13 +50,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-3 of 578 parts have no description.
+0 of 583 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
-
-- [module `ikarita-reader-python::parse::expr`](crate/ikarita-reader-python/parse/expr.md) · [`crates/reader-python/src/parse/expr.rs`](../../crates/reader-python/src/parse/expr.rs)
-- [module `ikarita-reader-python::parse::sets`](crate/ikarita-reader-python/parse/sets.md) · [`crates/reader-python/src/parse/sets.rs`](../../crates/reader-python/src/parse/sets.rs)
-- [module `ikarita-reader-python::parse::web`](crate/ikarita-reader-python/parse/web.md) · [`crates/reader-python/src/parse/web.rs`](../../crates/reader-python/src/parse/web.rs)
 
 ## The top of the repository
 

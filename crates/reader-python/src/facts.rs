@@ -4,6 +4,7 @@ use ikarita_model::{Facts, Place, ReaderError};
 
 use crate::apps::{PyFiles, Source};
 use crate::entries::{self, LATER, OVER_FILES, STRINGS, UNREADABLE, entry};
+use crate::entry_points;
 use crate::keep::{Plan, by_folder, by_path};
 use crate::kinds::PYTHON_APP;
 use crate::lines::lines;
@@ -25,7 +26,8 @@ pub(crate) fn facts(repo: &Repo<'_>, run: &Run, files: &PyFiles) -> Result<Facts
         kept[run.plan[path].app].push(path);
         list.extend(entries::of_file(path, files.reply(path)));
     }
-    let parts = parts(repo, run, &kept, files)?;
+    let mut parts = parts(repo, run, &kept, files)?;
+    list.extend(entry_points::add(repo, run, &kept, files, &mut parts));
     let lines = lines(repo, run, &kept, files, &parts)?;
     list.extend(lines.entries);
     // A file beside the module of a project that builds Rust code is on no

@@ -12,7 +12,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## What the map did not look for
 
-- Python routes, templates and commands
 - Python schedules, addresses, content folders and notebooks
 - SQL tables
 - UTCP entry points

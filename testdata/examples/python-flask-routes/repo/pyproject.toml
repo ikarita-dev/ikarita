@@ -1,0 +1,4 @@
+[project]
+name = "library"
+description = "Lends books to the readers of a town."
+dependencies = ["flask>=3.2", "flask-restful>=0.3"]

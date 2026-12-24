@@ -17,10 +17,10 @@ pub(crate) const ENV_DYNAMIC: &str = "environment variables with a name that is 
 pub(crate) const DEFAULT_ENGINE: &str = "the database engine that the environment chooses: the map shows the default of the configuration";
 pub(crate) const REFUSED: &str = "files too large or too deeply nested to read";
 pub(crate) const OVER_FILES: &str = "code files over the limit of the map";
-pub(crate) const LATER: [&str; 2] = [
-    "Python routes, templates and commands",
-    "Python schedules, addresses, content folders and notebooks",
-];
+pub(crate) const NOT_ON_MAP: &str = "routes whose controller is not on the map";
+pub(crate) const PATH_NOT_FIXED: &str = "routes whose path is not a fixed text";
+pub(crate) const PACKAGE_ROUTES: &str = "routes that a package adds";
+pub(crate) const LATER: [&str; 1] = ["Python schedules, addresses, content folders and notebooks"];
 
 /// Each fixed text of `notLookedFor` that the reader gives (09c): a test
 /// checks that each one is safe as markdown.
@@ -39,6 +39,9 @@ pub fn not_looked_for_texts() -> Vec<String> {
         DEFAULT_ENGINE,
         REFUSED,
         OVER_FILES,
+        NOT_ON_MAP,
+        PATH_NOT_FIXED,
+        PACKAGE_ROUTES,
     ]
     .into_iter()
     .chain(LATER)
