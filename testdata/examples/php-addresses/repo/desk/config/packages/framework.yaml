@@ -1,0 +1,6 @@
+framework:
+    http_client:
+        scoped_clients:
+            github.client:
+                base_uri: 'https://api.github.com'
+                headers: { Accept: 'application/json' }

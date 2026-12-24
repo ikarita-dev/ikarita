@@ -28,8 +28,8 @@ None.
 ## Uses
 
 - [crate `ikarita-jsonc`](../ikarita-jsonc.md) · approximate · 1 relation of a part inside · [`crates/reader-ruby/src/routes.rs:14`](../../../../crates/reader-ruby/src/routes.rs#L14)
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/routes.rs:15`](../../../../crates/reader-ruby/src/routes.rs#L15)
-- [module `ikarita-reader-ruby::entries`](entries.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-ruby/src/routes.rs:17`](../../../../crates/reader-ruby/src/routes.rs#L17)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`crates/reader-ruby/src/routes.rs:15`](../../../../crates/reader-ruby/src/routes.rs#L15)
+- [module `ikarita-reader-ruby::entries`](entries.md) · approximate · `use` line · [`crates/reader-ruby/src/routes.rs:17`](../../../../crates/reader-ruby/src/routes.rs#L17)
 - [module `ikarita-reader-ruby::parse`](parse.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/reader-ruby/src/routes.rs:18`](../../../../crates/reader-ruby/src/routes.rs#L18)
 
 Indirect: 16 more parts, through the parts above.
@@ -66,11 +66,11 @@ flowchart TB
 
 ## Inside
 
-This part has 3 parts inside, 2 related parts outside and 6 relations.
+This part has 3 parts inside, 2 related parts outside and 7 relations.
 
 ```mermaid
 flowchart TB
-  crate__ikarita_reader_ruby__entries["module entries"]:::outside
+  crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_reader_ruby__parse["module parse"]:::outside
   subgraph crate__ikarita_reader_ruby__routes ["module routes"]
     crate__ikarita_reader_ruby__routes__resources["module resources"]
@@ -79,8 +79,9 @@ flowchart TB
   end
   crate__ikarita_reader_ruby__routes__resources -.-> crate__ikarita_reader_ruby__parse
   crate__ikarita_reader_ruby__routes__resources -.-> crate__ikarita_reader_ruby__routes__scope
+  crate__ikarita_reader_ruby__routes__scope -.-> crate__ikarita_model
   crate__ikarita_reader_ruby__routes__scope -.-> crate__ikarita_reader_ruby__parse
-  crate__ikarita_reader_ruby__routes__verbs -.-> crate__ikarita_reader_ruby__entries
+  crate__ikarita_reader_ruby__routes__verbs -.-> crate__ikarita_model
   crate__ikarita_reader_ruby__routes__verbs -.-> crate__ikarita_reader_ruby__parse
   crate__ikarita_reader_ruby__routes__verbs -.-> crate__ikarita_reader_ruby__routes__scope
   classDef outside stroke-dasharray:4 3
@@ -95,4 +96,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [module `ikarita-reader-ruby::routes::scope`](routes/scope.md) · The scope of a block of routes (27e, "The routes"): the path before each route, the folder of the controllers (`module`), the controller of a `controller :x do` or of a resource, the resource around, and the rule of `shallow`. · uses 1, used by 2
+- [module `ikarita-reader-ruby::routes::scope`](routes/scope.md) · The scope of a block of routes (27e, "The routes"): the path before each route, the folder of the controllers (`module`), the controller of a `controller :x do` or of a resource, the resource around, and the rule of `shallow`. · uses 2, used by 2

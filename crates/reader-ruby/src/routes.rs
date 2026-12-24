@@ -12,9 +12,9 @@ mod verbs;
 use std::collections::BTreeMap;
 
 use ikarita_jsonc::inflect::Inflections;
-use ikarita_model::{Budget, NotLookedFor, Place};
+use ikarita_model::{Budget, HOLE, NotLookedFor, Place};
 
-use crate::entries::{GEM_ROUTES, entry};
+use crate::entries::{GEM_ROUTES, PATH_NOT_FIXED, entry};
 use crate::parse::{Arg, DslFile};
 
 pub(crate) use scope::Scope;
@@ -169,6 +169,14 @@ pub(crate) fn word(arg: &Arg) -> Option<String> {
     }
 }
 
+/// The text of a path: `…` for each part that is not a fixed text (D656).
+pub(crate) fn path_text(arg: &Arg) -> String {
+    match arg {
+        Arg::Sym(text) | Arg::Str(text) | Arg::Open(text) => text.clone(),
+        _ => HOLE.to_string(),
+    }
+}
+
 /// The value of an option `key:` of a call.
 pub(crate) fn option<'b>(args: &'b [Arg], key: &str) -> Option<&'b Arg> {
     args.iter().find_map(|arg| match arg {
@@ -292,7 +300,18 @@ impl Draw<'_> {
         self.open.pop();
     }
 
+    /// The entry of a path with a part that is not fixed, one for each line.
+    fn not_fixed(&mut self, path: &str, place: &Place) {
+        if path.contains(HOLE) {
+            let found = entry(PATH_NOT_FIXED, Some(place.clone()));
+            if self.out.entries.last() != Some(&found) {
+                self.out.entries.push(found);
+            }
+        }
+    }
+
     fn push(&mut self, route: Route) {
+        self.not_fixed(&route.path, &route.place);
         if self.budget.item(route.path.len() + route.method.len() + 1) {
             self.out.routes.push(route);
         }

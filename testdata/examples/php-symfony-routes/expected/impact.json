@@ -4,8 +4,270 @@
     "selected": [
       {
         "part": "php-app:.",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:.",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "php-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:.",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:assets",
+    "selected": [
+      {
+        "part": "js-file:assets/app.js",
+        "boxes": [
+          {
+            "part": "js-folder:assets/loans",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:src",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:assets/app.js",
+            "to": "js-folder:assets/loans",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:assets/app.js",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:assets/loans",
+            "to": "php-folder:src",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:assets",
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:assets/app.js",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:assets/loans",
+            "to": "php-folder:src",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:assets/loans",
+        "boxes": [
+          {
+            "part": "js-file:assets/app.js",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:src",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:assets/app.js",
+            "to": "js-folder:assets/loans",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:assets/loans",
+            "to": "php-folder:src",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [
+          {
+            "part": "js-file:assets/app.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:assets/loans",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:assets/app.js",
+            "to": "js-folder:assets/loans",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:assets/loans",
+            "to": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "js-file:assets/app.js",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:assets/app.js",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:assets/loans",
+    "selected": [
+      {
+        "part": "js-file:assets/app.js",
+        "boxes": [
+          {
+            "part": "js-file:assets/loans/index.js",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:src",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:assets/app.js",
+            "to": "js-file:assets/loans/index.js",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:assets/loans/index.js",
+            "to": "php-folder:src",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:assets/loans/index.js",
+        "boxes": [
+          {
+            "part": "js-file:assets/app.js",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:src",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:assets/app.js",
+            "to": "js-file:assets/loans/index.js",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:assets/loans/index.js",
+            "to": "php-folder:src",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:assets/loans",
+        "boxes": [
+          {
+            "part": "js-file:assets/app.js",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:src",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:assets/app.js",
+            "to": "js-file:assets/loans/index.js",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:assets/loans/index.js",
+            "to": "php-folder:src",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [
+          {
+            "part": "js-file:assets/app.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:assets/loans/index.js",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:assets/app.js",
+            "to": "js-file:assets/loans/index.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:assets/loans/index.js",
+            "to": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   },
@@ -13,14 +275,77 @@
     "open": "php-app:.",
     "selected": [
       {
+        "part": "js-folder:assets",
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:assets",
+            "to": "php-folder:src",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:assets",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
         "part": "php-app:.",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:assets",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:src",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-folder:assets",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:assets",
+            "to": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "js-folder:assets",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:assets",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   },
@@ -28,14 +353,41 @@
     "open": "php-folder:src",
     "selected": [
       {
+        "part": "js-folder:assets",
+        "boxes": [
+          {
+            "part": "php-folder:src/Controller",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:assets",
+            "to": "php-folder:src/Controller",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
         "part": "php-file:src/Kernel.php",
         "boxes": [],
         "lines": []
       },
       {
         "part": "php-folder:src",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-folder:assets",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:assets",
+            "to": "php-folder:src/Controller",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:src/Command",
@@ -55,8 +407,19 @@
       },
       {
         "part": "php-folder:src/Controller",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-folder:assets",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:assets",
+            "to": "php-folder:src/Controller",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:src/Desk",
@@ -153,9 +516,36 @@
     "open": "php-folder:src/Controller",
     "selected": [
       {
+        "part": "js-folder:assets",
+        "boxes": [
+          {
+            "part": "php-file:src/Controller/BookController.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:assets",
+            "to": "php-file:src/Controller/BookController.php",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
         "part": "php-file:src/Controller/BookController.php",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-folder:assets",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:assets",
+            "to": "php-file:src/Controller/BookController.php",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "php-file:src/Controller/HomeController.php",
@@ -169,8 +559,19 @@
       },
       {
         "part": "php-folder:src/Controller",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-folder:assets",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:assets",
+            "to": "php-file:src/Controller/BookController.php",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   },

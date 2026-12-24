@@ -13,7 +13,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 ## What the map did not look for
 
 - PHP code in configuration files
-- PHP schedules, addresses and content folders
 - SQL tables
 - UTCP entry points
 - a static folder that a configuration of the framework moves
@@ -22,6 +21,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - classes and functions that a service container, a facade, a hook or a name in a string gives
 - commands with a name that is not a fixed text
   - [`src/Command/SecretCommand.php:8`](../../src/Command/SecretCommand.php#L8)
+- cron jobs of the server: no file of the repository declares them
 - entry points of frameworks with no pattern
 - outside services and databases that no package of the catalog names
 - pages that show a content folder through more than 6 steps, or with no line of the map
@@ -39,10 +39,12 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-25 of 28 parts have no description.
+27 of 30 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
+- [JavaScript file `assets/beds.js`](php-app/@root/assets/beds~2ejs.md) · [`assets/beds.js`](../../assets/beds.js)
+- [browser code `assets`](php-app/@root/assets.md) · [`assets/beds.js`](../../assets/beds.js)
 - [PHP file `plugins/Seeds/src/Command/SortCommand.php`](php-app/@root/plugins/+s+eeds/src/+c+ommand/+s+ort+c+ommand~2ephp.md) · [`plugins/Seeds/src/Command/SortCommand.php`](../../plugins/Seeds/src/Command/SortCommand.php)
 - [PHP file `plugins/Seeds/src/Controller/PacketsController.php`](php-app/@root/plugins/+s+eeds/src/+c+ontroller/+p+ackets+c+ontroller~2ephp.md) · [`plugins/Seeds/src/Controller/PacketsController.php`](../../plugins/Seeds/src/Controller/PacketsController.php)
 - [PHP file `plugins/Seeds/src/SeedsPlugin.php`](php-app/@root/plugins/+s+eeds/src/+s+eeds+p+lugin~2ephp.md) · [`plugins/Seeds/src/SeedsPlugin.php`](../../plugins/Seeds/src/SeedsPlugin.php)

@@ -1,0 +1,675 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "php-app:.",
+        "boxes": [
+          {
+            "part": "symfony-schedule:Cleaner::clean",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "symfony-schedule:CountBikes",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "symfony-schedule:bikes:repair",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "symfony-schedule:Cleaner::clean",
+            "to": "php-app:.",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "symfony-schedule:CountBikes",
+            "to": "php-app:.",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "symfony-schedule:bikes:repair",
+            "to": "php-app:.",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "symfony-schedule:Cleaner::clean",
+        "boxes": [
+          {
+            "part": "php-app:.",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "symfony-schedule:Cleaner::clean",
+            "to": "php-app:.",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "symfony-schedule:CountBikes",
+        "boxes": [
+          {
+            "part": "php-app:.",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "symfony-schedule:CountBikes",
+            "to": "php-app:.",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "symfony-schedule:bikes:repair",
+        "boxes": [
+          {
+            "part": "php-app:.",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "symfony-schedule:bikes:repair",
+            "to": "php-app:.",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-app:.",
+    "selected": [
+      {
+        "part": "php-app:.",
+        "boxes": [
+          {
+            "part": "symfony-schedule:Cleaner::clean",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "symfony-schedule:CountBikes",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "symfony-schedule:bikes:repair",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "symfony-schedule:Cleaner::clean",
+            "to": "php-folder:src",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "symfony-schedule:CountBikes",
+            "to": "php-folder:src",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "symfony-schedule:bikes:repair",
+            "to": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [
+          {
+            "part": "symfony-schedule:Cleaner::clean",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "symfony-schedule:CountBikes",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "symfony-schedule:bikes:repair",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "symfony-schedule:Cleaner::clean",
+            "to": "php-folder:src",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "symfony-schedule:CountBikes",
+            "to": "php-folder:src",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "symfony-schedule:bikes:repair",
+            "to": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "symfony-schedule:Cleaner::clean",
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "symfony-schedule:Cleaner::clean",
+            "to": "php-folder:src",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "symfony-schedule:CountBikes",
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "symfony-schedule:CountBikes",
+            "to": "php-folder:src",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "symfony-schedule:bikes:repair",
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "symfony-schedule:bikes:repair",
+            "to": "php-folder:src",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src",
+    "selected": [
+      {
+        "part": "php-file:src/MainSchedule.php",
+        "boxes": [
+          {
+            "part": "php-folder:src/Message",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/MainSchedule.php",
+            "to": "php-folder:src/Message",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [
+          {
+            "part": "symfony-schedule:Cleaner::clean",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "symfony-schedule:CountBikes",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "symfony-schedule:bikes:repair",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "symfony-schedule:Cleaner::clean",
+            "to": "php-folder:src/Task",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "symfony-schedule:CountBikes",
+            "to": "php-folder:src/Message",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "symfony-schedule:bikes:repair",
+            "to": "php-folder:src/Command",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src/Command",
+        "boxes": [
+          {
+            "part": "symfony-schedule:bikes:repair",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "symfony-schedule:bikes:repair",
+            "to": "php-folder:src/Command",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src/Message",
+        "boxes": [
+          {
+            "part": "php-file:src/MainSchedule.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:src/MessageHandler",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "symfony-schedule:CountBikes",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/MainSchedule.php",
+            "to": "php-folder:src/Message",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/MessageHandler",
+            "to": "php-folder:src/Message",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "symfony-schedule:CountBikes",
+            "to": "php-folder:src/Message",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src/MessageHandler",
+        "boxes": [
+          {
+            "part": "php-folder:src/Message",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:src/MessageHandler",
+            "to": "php-folder:src/Message",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src/Task",
+        "boxes": [
+          {
+            "part": "symfony-schedule:Cleaner::clean",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "symfony-schedule:Cleaner::clean",
+            "to": "php-folder:src/Task",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "symfony-schedule:Cleaner::clean",
+        "boxes": [
+          {
+            "part": "php-folder:src/Task",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "symfony-schedule:Cleaner::clean",
+            "to": "php-folder:src/Task",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "symfony-schedule:CountBikes",
+        "boxes": [
+          {
+            "part": "php-folder:src/Message",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "symfony-schedule:CountBikes",
+            "to": "php-folder:src/Message",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "symfony-schedule:bikes:repair",
+        "boxes": [
+          {
+            "part": "php-folder:src/Command",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "symfony-schedule:bikes:repair",
+            "to": "php-folder:src/Command",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src/Command",
+    "selected": [
+      {
+        "part": "php-file:src/Command/RepairCommand.php",
+        "boxes": [
+          {
+            "part": "symfony-schedule:bikes:repair",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "symfony-schedule:bikes:repair",
+            "to": "php-file:src/Command/RepairCommand.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src/Command",
+        "boxes": [
+          {
+            "part": "symfony-schedule:bikes:repair",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "symfony-schedule:bikes:repair",
+            "to": "php-file:src/Command/RepairCommand.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "symfony-schedule:bikes:repair",
+        "boxes": [
+          {
+            "part": "php-file:src/Command/RepairCommand.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "symfony-schedule:bikes:repair",
+            "to": "php-file:src/Command/RepairCommand.php",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src/Message",
+    "selected": [
+      {
+        "part": "php-file:src/MainSchedule.php",
+        "boxes": [
+          {
+            "part": "php-file:src/Message/CountBikes.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/MainSchedule.php",
+            "to": "php-file:src/Message/CountBikes.php",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Message/CountBikes.php",
+        "boxes": [
+          {
+            "part": "php-file:src/MainSchedule.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:src/MessageHandler",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "symfony-schedule:CountBikes",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/MainSchedule.php",
+            "to": "php-file:src/Message/CountBikes.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/MessageHandler",
+            "to": "php-file:src/Message/CountBikes.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "symfony-schedule:CountBikes",
+            "to": "php-file:src/Message/CountBikes.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src/Message",
+        "boxes": [
+          {
+            "part": "php-file:src/MainSchedule.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:src/MessageHandler",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "symfony-schedule:CountBikes",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/MainSchedule.php",
+            "to": "php-file:src/Message/CountBikes.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/MessageHandler",
+            "to": "php-file:src/Message/CountBikes.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "symfony-schedule:CountBikes",
+            "to": "php-file:src/Message/CountBikes.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src/MessageHandler",
+        "boxes": [
+          {
+            "part": "php-file:src/Message/CountBikes.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:src/MessageHandler",
+            "to": "php-file:src/Message/CountBikes.php",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "symfony-schedule:CountBikes",
+        "boxes": [
+          {
+            "part": "php-file:src/Message/CountBikes.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "symfony-schedule:CountBikes",
+            "to": "php-file:src/Message/CountBikes.php",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src/MessageHandler",
+    "selected": [
+      {
+        "part": "php-file:src/MessageHandler/CountBikesHandler.php",
+        "boxes": [
+          {
+            "part": "php-folder:src/Message",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/MessageHandler/CountBikesHandler.php",
+            "to": "php-folder:src/Message",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src/Message",
+        "boxes": [
+          {
+            "part": "php-file:src/MessageHandler/CountBikesHandler.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/MessageHandler/CountBikesHandler.php",
+            "to": "php-folder:src/Message",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src/MessageHandler",
+        "boxes": [
+          {
+            "part": "php-folder:src/Message",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/MessageHandler/CountBikesHandler.php",
+            "to": "php-folder:src/Message",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src/Task",
+    "selected": [
+      {
+        "part": "php-file:src/Task/Cleaner.php",
+        "boxes": [
+          {
+            "part": "symfony-schedule:Cleaner::clean",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "symfony-schedule:Cleaner::clean",
+            "to": "php-file:src/Task/Cleaner.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src/Task",
+        "boxes": [
+          {
+            "part": "symfony-schedule:Cleaner::clean",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "symfony-schedule:Cleaner::clean",
+            "to": "php-file:src/Task/Cleaner.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "symfony-schedule:Cleaner::clean",
+        "boxes": [
+          {
+            "part": "php-file:src/Task/Cleaner.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "symfony-schedule:Cleaner::clean",
+            "to": "php-file:src/Task/Cleaner.php",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

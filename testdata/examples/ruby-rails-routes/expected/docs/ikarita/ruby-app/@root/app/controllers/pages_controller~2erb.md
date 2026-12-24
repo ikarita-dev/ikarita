@@ -21,6 +21,7 @@ x-ikarita-format: "1"
 
 - REST `GET /` · [`app/controllers/pages_controller.rb:3`](../../../../../../app/controllers/pages_controller.rb#L3)
 - REST `GET /about` · [`app/controllers/pages_controller.rb:5`](../../../../../../app/controllers/pages_controller.rb#L5)
+- REST `GET /…` · [`app/controllers/pages_controller.rb:2`](../../../../../../app/controllers/pages_controller.rb#L2)
 - Page `pages/about.html.erb` · [`app/views/pages/about.html.erb`](../../../../../../app/views/pages/about.html.erb)
 - Page `pages/home.html.erb` · [`app/views/pages/home.html.erb`](../../../../../../app/views/pages/home.html.erb)
 

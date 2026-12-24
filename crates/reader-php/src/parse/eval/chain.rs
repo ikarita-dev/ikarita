@@ -3,6 +3,7 @@ use tree_sitter::Node;
 use super::super::value::{Arg, Base, Chain, Link, Value};
 use super::super::{line_of, text};
 use super::Eval;
+use crate::jobs::laravel::is_time;
 
 impl Eval<'_, '_> {
     pub(in crate::parse) fn args(&mut self, call: Node<'_>, room: usize) -> Vec<Arg> {
@@ -30,6 +31,17 @@ impl Eval<'_, '_> {
         found
     }
 
+    /// The text of a call that sets the time of a schedule: `dailyAt('03:10')`.
+    fn written(&self, call: Node<'_>, name: Node<'_>) -> Option<String> {
+        let word = text(name, self.source);
+        if !is_time(word) {
+            return None;
+        }
+        let args = arguments(call).map_or("()", |list| text(list, self.source));
+        let args: Vec<&str> = args.split_whitespace().collect();
+        Some(format!("{word}{}", args.join(" ")))
+    }
+
     /// The calls of a chain, from its last call to its start.
     pub(super) fn chain(&mut self, node: Node<'_>, room: usize) -> Value {
         let inner = room - 6;
@@ -44,6 +56,7 @@ impl Eval<'_, '_> {
                         name: text(name, self.source).to_owned(),
                         args: self.args(at, inner),
                         line: line_of(name),
+                        written: self.written(at, name),
                     });
                     match at.child_by_field_name("object") {
                         Some(object) => at = object,
@@ -56,6 +69,7 @@ impl Eval<'_, '_> {
                         name: text(name, self.source).to_owned(),
                         args: self.args(at, inner),
                         line: line_of(at),
+                        written: self.written(at, name),
                     });
                     let scope = at.child_by_field_name("scope");
                     break scope.map_or(Base::Other, |scope| {
@@ -68,6 +82,7 @@ impl Eval<'_, '_> {
                         name: text(name, self.source).trim_start_matches('\\').to_owned(),
                         args: self.args(at, inner),
                         line: line_of(at),
+                        written: self.written(at, name),
                     });
                     break Base::Free;
                 }
@@ -76,6 +91,7 @@ impl Eval<'_, '_> {
                         name: "new".to_owned(),
                         args: self.args(at, inner),
                         line: line_of(at),
+                        written: None,
                     });
                     let class = at
                         .named_child(0)

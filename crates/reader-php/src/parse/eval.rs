@@ -98,6 +98,7 @@ impl<'a, 't> Eval<'a, 't> {
                     .or_else(|| node.named_child(0));
                 inner.map_or(Value::Other, |inner| self.value(inner, room - 1))
             }
+            "integer" | "float" => Value::Text(text(node, self.source).to_owned()),
             "array_creation_expression" => self.list(node, room),
             "anonymous_function" => node
                 .child_by_field_name("body")
@@ -137,6 +138,7 @@ impl<'a, 't> Eval<'a, 't> {
                             value: path,
                         }],
                         line: line_of(node),
+                        written: None,
                     }],
                 })
             }

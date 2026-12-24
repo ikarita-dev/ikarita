@@ -26,13 +26,13 @@
 
 - The parts of the code and the lines between them, and the outside
   services, databases and jobs that the code proves.
-- For TypeScript, JavaScript and Ruby: each content folder that the code
+- For TypeScript, JavaScript, Ruby and PHP: each content folder that the code
   reads, with the pages that show it (`shown at`), and the static folder
   of a website. One box for each folder.
 - For PHP: the apps of Laravel, Symfony and CakePHP, Composer packages and
   plain PHP, with their classes, services and static folder, and the
-  routes, views and commands of the three frameworks. Not yet: the
-  schedules and content folders of PHP.
+  routes, views, commands and declared schedules of the frameworks. Not
+  yet: the routes that a package adds.
 - For Python: Django projects, FastAPI and Flask apps, packages and scripts,
   with their imports, services, database engine and static folders. Not yet:
   the routes, commands, schedules, content folders and notebooks.

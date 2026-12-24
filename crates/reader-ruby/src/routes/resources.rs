@@ -4,7 +4,7 @@
 //! block of nested routes.
 
 use super::scope::{Resource, Scope, join};
-use super::{Draw, Route, option, word, words};
+use super::{Draw, Route, option, path_text, word, words};
 use crate::parse::Arg;
 
 /// The actions of `resources`: the action, the method, true for an
@@ -61,9 +61,7 @@ impl Draw<'_> {
                         }
                     },
                 ));
-            let segment = option(args, "path")
-                .and_then(word)
-                .unwrap_or_else(|| name.clone());
+            let segment = option(args, "path").map_or_else(|| name.clone(), path_text);
             let nested_param = format!("{}_{param}", self.rules.singular(&name));
             let own_nested = if plural {
                 format!("{}/:{nested_param}", join("", &segment))
