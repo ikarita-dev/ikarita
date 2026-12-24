@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T20:53:21+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T01:24:01+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -690,9 +690,20 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D782 | 2026-12-24 | **One general entry says what the map did not look for:** the path of a request in an app of another framework than CakePHP and Laravel. One entry for each App would repeat the same words. Proposed by the lead; the owner has not confirmed it. |
 | D783 | 2026-12-24 | **The first page of the committed map names the path of a request** (09c): the way in, the answer, the data, the pages and the database, each with a link. An agent and a person on GitHub read it without the page. Proposed by the lead; the owner has not confirmed it. |
 | D784 | 2026-12-24 | **The page has a minimum width of 1024 px, not 1040.** 1024 px is a common width of a screen, and the page cut its last buttons there. A layout for a narrow window stays after v0 (D107). Proposed by the lead; the owner has not confirmed it. |
+| D830 | 2026-12-25 | **An app with no fixed folder names shows its path of a request in three columns inside `src/`:** the file that joins the routers with the helpers under it, the folders that answer a URL, the folders that are asked for data (33c). A Rust app has a folder for each feature, not for the controllers and the models, so the map takes the column of a folder from what a request reaches in it, never from its name. Proposed by the lead; the owner has not confirmed it. |
+| D831 | 2026-12-25 | **The facts of a Rust request have the form of the pages to check** (starts and steps, I1), with one new fact: the use of a table by a function, `read` or `write` (33d). The card, the pages to check and the way of one address (I4) then need no second design. Proposed by the lead; the owner has not confirmed it. |
+| D832 | 2026-12-25 | **A part is a helper when no request reaches a URL, a table, a page or an outside service in it.** A helper is a small box with the number of its users and no line at rest. The rule has no list of names and no threshold. The lines to the helpers hid the path. Proposed by the lead; the owner has not confirmed it. |
+| D833 | 2026-12-25 | **When several items of a frame have the same relation to the same target, the frame has the one line.** The card and a selection show the exact pairs. Proposed by the lead; the owner has not confirmed it. |
+| D834 | 2026-12-25 | **A folder that is asked for data always says for whom:** at most two names (`for orders/ and billing/`), else the number (`for 5 folders`), never `+1`, and never cut. When a person points at a box or selects it, only its real pairs light up. Without these words the shared line `asks` would say that each folder asks each other folder. Proposed by the lead; the owner has not confirmed it. |
+| D835 | 2026-12-25 | **The map of a request says what the code can reach.** The words are `can read`, `can write` and `can show`, because a branch of a shared function can be one that this request never takes. A step is sure when the written types or paths say which function it is. A call through a trait with more than one implementation gives each one as approximate (`perhaps`). A name alone is never a step. Proposed by the lead; the owner has not confirmed it. |
+| D836 | 2026-12-25 | **The label of an axum route has the prefixes of the routers of other functions** (it amends 04d). A path can be a constant. A part that only the running program knows is `…`. A fallback is `ANY /*`. Before, `GET /users` was on the map for `GET /admin/users`, and that was wrong. Proposed by the lead; the owner has not confirmed it. |
+| D837 | 2026-12-25 | **A table is a name that a `CREATE TABLE` of the repository has.** With no `CREATE TABLE` in the repository, the names of complete SQL statements count as approximate. A word of a message is then never a table. Proposed by the lead; the owner has not confirmed it. |
+| D838 | 2026-12-25 | **The first release reads axum, SQL text (sqlx, rusqlite and the like) and askama.** Then actix-web, Diesel and SeaORM; then minijinja, Tera and maud. For an app that uses another library the map names the library in `What the map did not look for`. Proposed by the lead; the owner has not confirmed it. |
+| D839 | 2026-12-25 | **The folder `src/` of a Rust crate in the root folder is there one time and holds its modules** (it applies D759 and rule 1 of 33a), also for a crate with no route. Today `src/` is a quiet box and its modules stand outside it. Proposed by the lead; the owner has not confirmed it. |
 
 # Notes
 
+- D830–D839 are the rules of the path of a request for a Rust app (33c, 33d, initiative I6), on 2026-12-25, after a picture of two real apps. The lead proposed them; the owner has not confirmed them. The numbers D785 to D829 belong to the other initiatives.
 - D759 is a decision of the owner. D770–D784 come from the build of release B of 33a (the path of a request for CakePHP and Laravel) on 2026-12-24. The lead proposed them; the owner has not confirmed them.
 - D713–D719 come from the build of release B of the content folders and the static folders (28a, 28b). The lead proposed them; the owner has not confirmed them.
 - D541–D546 come from the build of release A of the content folders and the static folders (28a, 28b). The owner confirmed them on 2026-12-23.
