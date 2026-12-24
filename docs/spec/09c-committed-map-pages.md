@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: links, text from the code and the
 description: "Specifies the links, the text from the code in a page, and, line by line, the README page of docs/ikarita/ (level 1) and the page of each part: the path, the facts, what it does, the entry points and pages, Uses, Used by, Neighbours and Inside."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T20:54:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T01:29:36+09:00" }
 ---
 
 This file is the third of five files on the committed map. It specifies
@@ -157,7 +157,8 @@ page, and a git diff shows each part that gets a description.
 Each part has a page (D110). Its items are in this order (D113): the
 header; the path; the heading and the facts (kind, output, code, tags);
 "What it does"; "Entry points and pages"; "Uses", then "Used by", each
-with the number of indirect parts; "Neighbours" (the picture of the
+with the number of indirect parts; "Addresses to check" (only in an App
+whose requests the map follows); "Neighbours" (the picture of the
 neighbours); "Inside" (the picture when it is below the limit, then the
 list of the parts by row). The kind
 word, the name and the title are those of
@@ -309,6 +310,23 @@ After the items, when the number of indirect parts (`indirectUses`, or
 `indirectUsedBy`) is not 0, an empty line and
 `Indirect: <n> more parts, through the parts above.` (`1 more part`)
 (D49). With no item, the section has the line `None.`
+
+## Addresses to check
+
+`## Addresses to check` (D791) says which addresses a person or an agent
+must check after a change ([33a](/spec/33a-request-map.md)). Only a folder of
+templates and a file of code have it, and only when a route reaches them:
+
+```text
+- `loans.php`: `/books/{id}`, `/members/{id}`, approximate: `/books`
+```
+
+- A folder of templates has one line for each file that is in no part
+  inside. A file of code has one line, with no name.
+- An address is there one time, with no method. With more than 16 addresses
+  the line is `More than 16 routes`. The section has no total.
+- A file whose routes are only its own entry points has no section, and the
+  file of the routes has none.
 
 ## Neighbours
 

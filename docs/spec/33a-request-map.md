@@ -4,7 +4,7 @@ title: "ikarita spec 33a — the map follows the folder tree and the path of a r
 description: "The new picture of an App: the same folders as on the disk, opened where a request passes (the way in, the code that answers, the data, the pages, the files for the browser), short words on the lines, the list Parts as the complete tree with a reason for each folder with no box, the card of the routes, the settings, and what a change of one file means for the pages."
 tags: [ikarita, spec, page, layout, tree]
 status: stable
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T22:26:12+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T01:29:36+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-24T17:16:40+09:00" }
 ---
 
@@ -250,12 +250,39 @@ A changed template or a changed setting is a change of its own folder, not
 of the App. The card of a changed file says:
 
 - **What changed:** the file, and how many files include it;
-- **Pages to check:** each route that shows the file, with its address: from
-  the file to the templates that include it, to the code that shows them,
-  to the routes. At most 16 routes in the small card, then `+N more`.
+- **Addresses to check** (D792): each route that uses the file, with its
+  address and the page that it shows (`—` is no page), by the code that
+  answers it. The way goes from the file to the templates that include it,
+  to the methods that show them or use it, to the routes. The first 16 rows
+  show, the exact ones first, then `+N more`.
 
-The boxes say the numbers: `16 of 153 routes`, `11 controllers`. The path is
-approximate when one of its lines is (dashed), and the card says it.
+One line says what the routes use: `Each of these routes uses loans.php.`,
+for a folder with more changed files `one of the 3 changed files`. A route
+with the word `approximate` can use the file, but the code does not say it
+for sure. When more than half of the routes of the app are only approximate,
+the line is `Many routes can use it; the code does not say which.`, and only
+the exact ones show and count (D790). A file that no route reaches has the
+line `The map found no route that uses it.`
+
+**Before a change** the view Impact has the same section for the selected
+file or folder: "What breaks if I change this?"
+
+**The numbers on the boxes** (D790): `~ changed` and `16 of 153 routes`. In
+the two views the changed or the selected box has the number of its routes,
+and each marked box of the code that answers and of the pages has the number
+of these routes that go through it. An open folder and each other box have
+none. Beside a wide button of a large box the number is short
+(`208 routes`). A number that does not fit does not show; the card has it.
+
+**What the map does not follow** (D788): a relation from one table or model
+to another one; a facade, an event or a queue of Laravel; a method that only
+the template calls (then the route is approximate); a call by a name that is
+no fixed text. A page that such a way shows is not in the list.
+
+An app of another framework whose routes the map knows has one sentence in
+the view Impact: `The map does not know the addresses for this framework
+yet.` A library, a command line tool and a part that has routes itself have
+none.
 
 # One level deeper
 

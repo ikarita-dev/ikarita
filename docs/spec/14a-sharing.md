@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the snapshot and the link"
 description: "Specifies the two ways to share a map, the snapshot document that the local page and a shared link both hold, what a snapshot must never hold, and the form of a shared link and of the address of a share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T21:30:02+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T01:29:36+09:00" }
 ---
 
 This file is the first of six files on sharing. It specifies the two ways
@@ -85,6 +85,8 @@ snapshot; a new run makes a new one.
 
 **From the path of a request** the snapshot is version 12: its `now` is map data of format 9, and the places have the optional keys of the frames, the rows, the words and the quiet boxes ([08a](/spec/08a-places-rows.md), "The output"; D770).
 
+**From the addresses to check** the snapshot is version 13: the key `reach` after `now` has one row for each file that a route reaches, `[path, [exact, approximate]]`, sorted by path (D786). Each of the two lists has the first and the last number of each run of routes: `[0, 3, 7, 7]` is 0, 1, 2, 3 and 7. The number of a route is its place in the list of the entry points `rest` of `now.parts`, in their order. The key is not there when the map follows no request.
+
 **From the PHP reader** the snapshot is version 10: its `now` is map data of format 8 ([31d](/spec/31d-php-examples.md), D575).
 
 **A snapshot that leaves the computer has no name of a person** (D596). In the modes `shared` and `file`, `by` is `a person` for each text that a person wrote, also in the parts of the change; `<tool>/<model>` and `unknown` stay. The mode `local` has the name.
@@ -111,6 +113,7 @@ Snapshot {
   homeOpen:    string | null    // the open part of home
   tree:        { words: [string], rows: [Row] }  // the list "Parts"
   now:         SnapshotMap      // the map data of the working folder
+  reach:       [[string, [[integer], [integer]]]]  // optional
   compared:    Compared         // the compared point, or why there is none
   change:      Change | null    // the change data
   levels:      [SnapshotLevel]  // the places and the data of each level
