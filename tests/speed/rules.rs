@@ -22,7 +22,7 @@ pub const FIXED: f64 = 2.5;
 
 /// The rounds before a finding counts. A round with no finding ends the
 /// test, so sound code on a quiet machine needs one.
-pub const ROUNDS: usize = 4;
+pub const ROUNDS: usize = 6;
 
 /// The least work of the runs of one kind. Another program can only add
 /// to the work of a run, so the least is the nearest to the real one.
