@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T13:12:09+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T17:04:37+09:00" }
 generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T13:18:35+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
@@ -641,6 +641,14 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D710 | 2026-12-24 | **A DAG of Airflow with `schedule=None`, `"@once"` or a list of assets is no job:** a person, one start or the data starts it, not the time (32g). Decided by the worker; accepted by the lead on 2026-12-24; the owner gave the lead the decision. |
 | D711 | 2026-12-24 | **A command on a page works for each person that its heading names, so `With Rust` shows `cargo install` first.** The home page showed `cargo binstall`, and a person with Rust got `error: no such command: binstall`: cargo-binstall is an extra tool. Now the home page shows only `cargo install ikarita --locked --version <version>`, with its needs and its time, and links to the guide. The guide, the README and `llms.txt` show `cargo install`, then `cargo binstall` with the words "an extra tool of cargo" before it (30a). Decided by the lead on 2026-12-24 after a real error of the owner; it changes D530. |
 | D712 | 2026-12-24 | **The test of the first picture with the CPU 4 times slower measures the page against a fixed reference page, not against the clock** (it completes D339). The reference is the released view of `0.1.0-alpha.22` with a kept snapshot of `example-fleet`; the two load in turn, 9 times each, in the same browser. The limit stays 300 ms, on the normal machine: the one where the reference page takes 260 ms, a slow runner of GitHub. The same test proves that a page with 40 % more work is over the limit. The reference never moves with a release, so small losses add up. Reason: in CI the same page took 150 ms to 406 ms, and a release failed on a slow runner. Measured on a Mac under load, 19 runs with the CPU 1, 4, 6 and 8 times slower: the page 247 to 259 ms, the slower page 342 to 372 ms. Rejected: a higher limit, a second try, and the page of the last release as the reference, which forgets the losses of before (12g, 16b). Decided by the lead on 2026-12-24. |
+| D740 | 2026-12-24 | **The map follows the folder tree of the repository, as an editor and a file manager show it:** the same names, the same folders inside each other. The map can open a folder; it never moves a part out of its folder, never renames a folder and never makes one (33a). Decided by the owner on 2026-12-24, after a prototype had drawn two folders of `src` beside `src`. |
+| D741 | 2026-12-24 | **The first picture of an App follows a request:** the way in, the code that answers, the data, the pages, the browser files, the store. It opens the folders of this path (33a). It changes D210. The owner accepted the picture on 2026-12-24. |
+| D742 | 2026-12-24 | **The goal wins over an earlier decision.** When a rule hides something that a person needs to understand their app, the rule changes, and the new row names the old one. Decided by the owner on 2026-12-24. |
+| D743 | 2026-12-24 | **The list "Parts" is the complete tree of folders and files, without the hidden ones.** A folder with no box is in grey with its reason; the databases, services and jobs are under `Outside the folder` (33a). It changes D167. The owner accepted the picture on 2026-12-24. |
+| D744 | 2026-12-24 | **The folder of the settings and the folder of the templates are parts** (33a). It changes D203 and 31b for the settings, and D578 for the templates. The map never shows the value of a setting. The owner accepted the picture on 2026-12-24. |
+| D745 | 2026-12-24 | **The way in is a part with one list of all routes and a field for a URL** (33a). Proposed by the lead with the prototype; the owner accepted the picture on 2026-12-24. |
+| D746 | 2026-12-24 | **A changed file names the pages to check:** the walk goes from the file to the templates that include it, to the code that shows them, to the routes (33a, 33b). Proposed by the lead with the prototype; the owner accepted the picture on 2026-12-24. |
+| D747 | 2026-12-24 | **Each framework gets a test that a person finds the parts:** questions with one right answer, found in the first picture or after one click (33b). Proposed by the lead; the owner has not confirmed it. |
 
 # Notes
 

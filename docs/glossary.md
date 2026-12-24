@@ -3,7 +3,7 @@ type: Glossary
 title: ikarita glossary
 description: The words ikarita uses for the things on its map. Each term is added when the owner confirms it.
 tags: [ikarita, glossary]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:53:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T17:04:46+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -315,6 +315,16 @@ Where the interactive page starts: level 1 of the map, in the structure
 view, with no part selected. When level 1 has only one code part, that part
 is open. A click on the name "ikarita" goes there.
 _Avoid_: Start page, landing page, dashboard
+
+**Station**:
+A part that a request passes in an App: the way in, the code that answers,
+the data, the page, the browser files, the store (33a).
+_Avoid_: Layer, tier, step
+
+**Way in**:
+The file or the folder that gives the routes of an App, for example
+`config/routes.php` (33a).
+_Avoid_: Router, gateway, entry
 
 ## Related
 
