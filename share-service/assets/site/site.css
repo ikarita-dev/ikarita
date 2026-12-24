@@ -552,7 +552,7 @@ button { font: inherit; color: inherit; }
 }
 .browser-shot img { width: 100%; border: 0; border-radius: 0; }
 
-/* Install: the install script and cargo binstall side by side, on the
+/* Install: the install script and cargo install side by side, on the
    columns of the hero, then the first two commands and the link to the
    guide. The way with an agent, above them, is in agent.css. */
 .needs { margin-top: var(--s-2); color: var(--soft); }
@@ -565,7 +565,11 @@ button { font: inherit; color: inherit; }
 }
 .option h4 { margin-bottom: 12px; font-size: 17px; font-weight: 650; }
 .install .command { min-height: 56px; }
-.install .command code { white-space: nowrap; }
+/* Side by side, the longer command has two lines: both boxes have its
+   height. */
+@media (min-width: 861px) {
+  .options .command { min-height: 70px; }
+}
 .link-row {
   display: flex;
   align-items: center;
@@ -605,9 +609,6 @@ button { font: inherit; color: inherit; }
 @media (max-width: 1100px) {
   .install .command code { padding-inline: 12px; font-size: 14px; }
   .install .copy { min-width: 64px; }
-}
-@media (max-width: 1023px) {
-  .install .command code { white-space: normal; }
 }
 @media (max-width: 860px) {
   .share-flow, .options, .then { grid-template-columns: minmax(0, 1fr); }
@@ -837,6 +838,10 @@ button { font: inherit; color: inherit; }
   .g-lede { font-size: 17.5px; }
   .g-text .command:not(.ask) code { font-size: 14px; }
   .g-out { padding: 14px; font-size: 12.5px; }
+}
+/* The first part of the command cargo install keeps one line at 360 px. */
+@media (max-width: 389px) {
+  .command:not(.ask) code { padding-inline: 10px; }
 }
 /* Where the program runs (D202): a quiet row at Install and, a little
    smaller, in the guide. Each platform is its icon, its name and its

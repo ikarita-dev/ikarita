@@ -14,40 +14,43 @@ always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.24`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.25`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.23`: the map shows what a user, a terminal or an AI
-assistant can reach in a Python app. This is the second of three small
-releases for Python.
+New since `0.1.0-alpha.24`: the map shows what a Python app does with no
+user, what it reaches outside, and which code answers a website beside it.
+This is the last of three releases for Python: Django, FastAPI, Flask,
+packages, scripts and notebooks are complete as planned.
 
-- **Routes.** The card of a file lists the routes that it answers in Django,
-  Django REST framework, FastAPI and Flask, for example
-  `GET /api/v1/items/{id}`, each at the line of its function. ikarita follows
-  the prefix of each router, blueprint and `include`.
-- **Templates and pages.** The card also lists the templates that a view
-  shows, and the pages of a Streamlit app.
-- **Commands.** The card shows each command as a person types it, for example
-  `manage.py close_orders` or `parcel send`: the commands of the manifest,
-  Django, Click, Typer and Flask.
-- **Tools of an MCP server.** The card lists each tool with the name that the
-  assistant sees, for example `tool jira_find`.
-- **No wrong address.** A part of a path that the code gives only when it
-  runs shows as `…`. `ANY` says that the code names no method.
-- **For each language:** a badge on a box shows whole or not at all. The card
-  has each of them.
+- **Schedules.** Each schedule of Celery beat, APScheduler and Airflow with a
+  fixed time is a job box. A line goes to the code that it runs, and the card
+  shows the time as the code writes it.
+- **Services by address.** A request to a fixed address, for example
+  `httpx.get("https://api.acme.dev")`, gives a line to the service of its
+  host.
+- **Content and models.** A folder of files that the Python code reads (data,
+  prompts, a trained model) is one box, and its card lists the routes that
+  show it (`shown at`).
+- **Notebooks.** Each Jupyter notebook is a box with its title and its
+  imports. ikarita never reads an output, because it can hold private data.
+- **From a website to the app beside it, for each language.** When a website
+  and its API are two apps of one repository, a call such as
+  `fetch("/api/v1/items")` gives a dashed line to the file that answers. When
+  two apps can answer, there is no line, and the map says it.
+- **The install with Rust** shows `cargo install` first, which each person
+  with Rust has. `cargo binstall` needs an extra tool.
 
-We compared the map with the code of three public projects: it finds all 855
-routes of open-webui, all 179 routes of healthchecks and all 98 tools of
-mcp-atlassian.
+We compared the map with public projects: in khoj, the 44 lines from
+the website to the API are all right, and 11 calls with `useSWR` have no line
+yet. All 44 notebooks of fastbook have their title.
 
-**What the map does not find yet in Python:**
+**What the map does not find in Python:**
 
-- the schedules, the services that the code reaches by an address, the
-  content folders and the notebooks: the next release;
+- a schedule whose time comes from a name or the environment, or that a
+  database holds;
 - the routes that a package or a function adds, for example Flask-RESTful or
   `include("allauth.urls")`: the map shows the address or names the place;
 - the commands of `argparse`, and the resources and prompts of an MCP server;
@@ -55,21 +58,23 @@ mcp-atlassian.
 
 "Known limits" has the complete list.
 
-**When you update from `0.1.0-alpha.23`,** the committed map changes one
+**When you update from `0.1.0-alpha.24`,** the committed map changes one
 time:
 
 - CI installs the version that the CI job file names. So CI stays on
-  `0.1.0-alpha.23` until you commit the new map.
-- With `0.1.0-alpha.24`, `ikarita check` fails until you run
+  `0.1.0-alpha.24` until you commit the new map.
+- With `0.1.0-alpha.25`, `ikarita check` fails until you run
   `ikarita map`, or commit, one time. Commit `docs/ikarita/`, `AGENTS.md`
   and the CI job file together.
-- **With no Python code,** only the version changes.
-- **With Python code,** no page comes or goes. The routes, the templates, the
-  commands and the tools come into the pages of their files, of the folders
-  around them and of the app. "What the map did not look for" on the first
-  page changes too.
+- **With Python code,** the map gets a page for each schedule, each new
+  service, each content folder and each notebook. The pages of the parts
+  around them change, and so does "What the map did not look for" on the
+  first page.
+- **With a website and its API in one repository,** also with no Python, the
+  new dashed lines come into the pages of both.
+- **With other code,** only the version changes.
 - Your descriptions stay as they are.
-- Then each person of the team needs `0.1.0-alpha.24`: an older ikarita
+- Then each person of the team needs `0.1.0-alpha.25`: an older ikarita
   never writes over the map of a newer one, and its `ikarita check` says
   which version to install.
 - A link that an older ikarita shared still opens, with the view of its
@@ -141,14 +146,14 @@ With Rust, `cargo install` builds ikarita in one to two minutes. It needs
 Rust 1.89 or later and a C compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.24
+cargo install ikarita --locked --version 0.1.0-alpha.25
 ```
 
 With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall#installation),
 an extra tool of cargo, there is no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.24
+cargo binstall ikarita@0.1.0-alpha.25
 ```
 
 Each version is a pre-release for now, so both cargo commands name it.
@@ -520,6 +525,7 @@ code files, and the imports between them. It does not find yet:
   server routes of Nuxt (the pages and routes of Next.js, Astro and
   SvelteKit, and the pages of Nuxt, are on the map);
 - the code that uses a database of a Wrangler file of Cloudflare;
+- a call by path through `useSWR`;
 - the template of a Vue, Svelte or Astro component: a component that a
   template uses with no import line (global registration, the
   auto-imports of Nuxt) has no line to it. The first page of the map says
@@ -621,7 +627,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.24+source`). The first release
+with `+source` (for example `0.1.0-alpha.25+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that

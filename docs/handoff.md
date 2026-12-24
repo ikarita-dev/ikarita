@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-24"
 description: "The state of the work on ikarita: the published version, the release that is prepared, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T12:59:58+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T13:34:52+09:00" }
 ---
 
 # Handoff — the state of 2026-12-24
@@ -17,16 +17,18 @@ and the newest entries of the [log](/log.md).
 - **Published:** `0.1.0-alpha.21` (2026-12-24), tag `v0.1.0-alpha.21` on
   `b2738dca`. Fourteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
-- **In publication:** `0.1.0-alpha.22`. **Prepared, not published:**
-  `0.1.0-alpha.23` (section 2).
-- **Ruby is complete:** releases A, B and C (specs `27a` to `27e`) are in
-  `0.1.0-alpha.13`, `0.1.0-alpha.14` and `0.1.0-alpha.15`. Issue #8 is
-  closed.
+- **Also published:** `0.1.0-alpha.22` (2026-12-24, run 51487132155), tag
+  `v0.1.0-alpha.22` on `674512d4`. **Prepared, not published:**
+  `0.1.0-alpha.23`, `0.1.0-alpha.24` and `0.1.0-alpha.25` (section 2).
+- **Ruby, PHP and Python are complete as planned.** Ruby (issue #8, closed):
+  `0.1.0-alpha.13` to `0.1.0-alpha.15`. PHP (issue #9, closed):
+  `0.1.0-alpha.20` to `0.1.0-alpha.22`. Python (issue #10): `0.1.0-alpha.23`
+  to `0.1.0-alpha.25`; it closes when `0.1.0-alpha.25` is published.
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `release/0.1.0-alpha.23`, `feat/python-b` and
-  `feat/python-c` (section 3), and the branches of the audit (below). `feat/description-file`, `chore/ci-macos-and-prompt` and
+- **Branches with work on them:** `release/0.1.0-alpha.25` (section 2), and
+  the branches of the audit (below). `feat/description-file`, `chore/ci-macos-and-prompt` and
   `release/0.1.0-alpha.19` are merged into `development`; delete them only
   with the owner's yes.
 - **The audit of December** runs on its own branches. Its reports are on
@@ -42,6 +44,14 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.25`** (prepared on `release/0.1.0-alpha.25`, not
+  published): release C of the Python reader
+  ([32g](/spec/32g-python-jobs-addresses.md)), the last one: the schedules of
+  Celery beat, APScheduler and Airflow, the services by address, the content
+  folders and model files, the notebooks, and the dashed line from a website
+  to the app beside it that answers, in each language (D708). With Rust, the
+  site shows `cargo install` first (D711). No new crate. Issue #10 closes
+  when it is published.
 - **`0.1.0-alpha.24`** (prepared on `release/0.1.0-alpha.24`, not
   published): release B of the Python reader
   ([32f](/spec/32f-python-routes-commands.md)): the routes of Django and its
@@ -60,13 +70,12 @@ and the newest entries of the [log](/log.md).
   needs a first publish by hand, with a token for `ikarita-model` and
   `ikarita-reader-python`, then its trusted publisher (`16b`, "A new
   crate").
-- **`0.1.0-alpha.22`** (prepared on `release/0.1.0-alpha.22`, not
-  published): release C of the PHP reader
+- **`0.1.0-alpha.22`** (run 51487132155): release C of the PHP reader
   ([31f](/spec/31f-php-jobs-addresses.md), D580 to D584 and D656 to D659):
   the schedules of Laravel and Symfony, the services by address, the
   content folders and the calls of the JavaScript. A Rails route with a part
-  that is not fixed shows with `…`. No new crate. Issue #9 closes when it is
-  published.
+  that is not fixed shows with `…`. No new crate. Issue #9 is
+  closed.
 - **`0.1.0-alpha.21`** (run 51471196311): release B of the PHP reader
   ([31e](/spec/31e-php-routes-views.md)): the routes of Laravel, Symfony
   and CakePHP, the views and the commands. BookStack, wallabag and Passbolt
@@ -92,30 +101,15 @@ The owner's rule (2026-12-20): **the map shows each piece that makes the
 running app, not only its code.** It leaves out what does not run in the
 app and what a person does not need to understand it.
 
-The order of the next releases (the owner, 2026-12-23):
+The plan of the owner of 2026-12-23 (PHP, then Python) is built. Next:
 
-1. **PHP (issue #9), in three small releases** (specs `31a` to `31g`):
-   release A is `0.1.0-alpha.20` (section 2). Release B, `0.1.0-alpha.21`,
-   is published too: the routes, the views and the commands.
-   Release C, `0.1.0-alpha.22` (31f), is prepared (section 2): the
-   schedules, the addresses, the content folders and the
-   calls of the JavaScript. Issue #9 closes with this release.
-2. **Python (issue #10), in three small releases** (specs `32a` to `32h`).
-   Release A is `0.1.0-alpha.23`. Release B, `0.1.0-alpha.24`, is prepared
-   (section 2): the routes, the templates, the commands and the MCP tools.
-   Release C (the schedules, the services by address, the content folders,
-   the notebooks and the calls of a website beside the app) is built on
-   `feat/python-c`, for `0.1.0-alpha.25`. With it, Python is complete as
-   planned, and issue #10 closes.
-3. **Release B of the content folders and the static folders:** Go, Rust
+1. **Release B of the content folders and the static folders:** Go, Rust
    and the source folder of a Wrangler file (D510).
+2. **A command `ikarita uninstall`** (section 4). It needs a spec first.
 
 ## 4. Other open items
 
-- **Languages:** Python (section 3): its releases. Each gets tests on real
-  projects.
-- **A command `ikarita uninstall`**, in a later release (the owner,
-  2026-12-23): the steps by hand are too many. It needs a spec first. It
+- **A command `ikarita uninstall`** (the owner, 2026-12-23): the steps by hand are too many. It needs a spec first. It
   removes from the computer the binary (of the install script or of
   cargo), the skill in `~/.claude/skills/ikarita` and
   `~/.agents/skills/ikarita`, the cache, and the record of the shares.
@@ -130,6 +124,16 @@ The order of the next releases (the owner, 2026-12-23):
   holidays).
 - **Sizes:** the page `example-fleet` is 283 421 of 285 000 bytes. The page
   script and style in mode `local` are 177 764 of 180 000 bytes.
+- **Edit in the map when an agent opened it.** An agent runs `ikarita open`
+  with no terminal, or with `--json`, so there is no local server, and the
+  card has no `Edit` (23b, 29c). The person must run `ikarita open` in a
+  terminal.
+- **`useSWR` is no request name of JavaScript** (22a). In khoj, 11 calls of
+  the website have no line for this reason (32g).
+- **The head of a frame cuts a long name.**
+- **Homebrew and Windows:** there is no formula and no version for Windows
+  yet.
+- **The branches of the audit** (section 1) wait for a review.
 - **Known points of the map from the Ruby tests:** dense model folders,
   a long list of entry points on the card of a Rails app, no phone layout
   of the map.

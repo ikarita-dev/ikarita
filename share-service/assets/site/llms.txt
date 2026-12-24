@@ -3,7 +3,7 @@
 > ikarita is a CLI tool. It reads the Rust, Go, TypeScript, JavaScript,
 > Ruby, PHP and Python code of one git repository and draws a map of its parts. The map
 > answers four questions: What is the architecture now? What does each part
-> do? What changed? What does each part impact? Version 0.1.0-alpha.24, for
+> do? What changed? What does each part impact? Version 0.1.0-alpha.25, for
 > macOS and Linux. Windows is not supported yet.
 
 To install ikarita and open the map for a person, follow
@@ -14,7 +14,7 @@ to wait for a yes. This page is the reference of the commands.
 
     curl -fsSL https://ikarita.dev/install.sh | sh
 
-- The script installs ikarita 0.1.0-alpha.24 in ~/.local/bin after it checks
+- The script installs ikarita 0.1.0-alpha.25 in ~/.local/bin after it checks
   the SHA-256 of the download. Then it runs `ikarita skill`, which installs
   the skill for coding agents. It needs no Rust.
 - IKARITA_VERSION=<version> installs another version.
@@ -22,9 +22,10 @@ to wait for a yes. This page is the reference of the commands.
   IKARITA_NO_SKILL=1 does not install the skill.
 - When the folder is not in PATH, the script prints the line to add. Until
   a new shell reads it, run ~/.local/bin/ikarita.
-- With Rust: `cargo binstall ikarita@0.1.0-alpha.24` (no build), or
-  `cargo install ikarita --locked --version 0.1.0-alpha.24` (it needs Rust
-  1.89 or later and a C compiler).
+- With Rust: `cargo install ikarita --locked --version 0.1.0-alpha.25` builds
+  ikarita in one to two minutes. It needs Rust 1.89 or later and a C
+  compiler. With cargo-binstall, an extra tool of cargo, there is no build:
+  `cargo binstall ikarita@0.1.0-alpha.25`.
 
 ## What the map shows
 
@@ -39,8 +40,11 @@ to wait for a yes. This page is the reference of the commands.
   yet: the routes that a package adds. Not planned: the hooks of WordPress.
 - For Python: Django projects, FastAPI and Flask apps, packages and scripts,
   with their imports, services, database engine and static folders, their
-  routes, templates and commands, and the tools of an MCP server. Not yet:
-  the schedules, content folders and notebooks.
+  routes, templates and commands, the tools of an MCP server, the schedules
+  of Celery beat, APScheduler and Airflow, the services by address, the
+  content folders and the notebooks (never an output).
+- For a website and an API in one repository: a dashed line from a call by
+  path to the file that answers.
 - Not covered yet: content and static folders of Go and Rust, and the
   source folder of a Wrangler file.
 
