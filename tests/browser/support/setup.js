@@ -13,6 +13,7 @@ const { startService, stop, olderVersions } = require('./service');
 const { hostileSnapshot } = require('./hostile');
 const { folderPages } = require('./folders');
 const { laterPage } = require('./later');
+const { referencePage } = require('./reference');
 const { jsPages } = require('./js');
 const { addressPages } = require('./addresses');
 const { formatOne, snapshotThree, snapshotFour, snapshotFive, snapshotSix, snapshotSeven, snapshotSevenBinary, snapshotSevenFormatFive, snapshotEight, snapshotNine, snapshotTen, olderForm } = require('./older');
@@ -79,6 +80,9 @@ module.exports = async function setup() {
   const fleet = ScratchRepo.withComparedPoint(scratch, 'fleet', 'example-fleet');
   pages.fleet = out(scratch, 'fleet.html');
   fleet.run(['open', '--out', pages.fleet, '--since', 'HEAD~1']);
+  // The fixed page that the speed test compares it with (D712).
+  pages.reference = out(scratch, 'reference.html');
+  fs.writeFileSync(pages.reference, referencePage());
   // The snapshot of example-fleet, locked by the lock of the tool (14d,
   // "Tests", 3).
   const fleetLocked = lockWithTool(pages.fleet, scratch);

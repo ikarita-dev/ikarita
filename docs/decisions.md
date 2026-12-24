@@ -4,6 +4,7 @@ title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
 generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T13:12:09+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T13:18:35+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -639,6 +640,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D709 | 2026-12-24 | **A path behind a function of the app keeps its fixed end:** `route(org_scoped_rule("/login"))` reads `/…/login` when each value that the small function returns ends with its parameter. In redash, 19 places gave 11 items `/…`; now each of its 24 such routes has its own end (32f). Decided by the worker; accepted by the lead on 2026-12-24; the owner gave the lead the decision. |
 | D710 | 2026-12-24 | **A DAG of Airflow with `schedule=None`, `"@once"` or a list of assets is no job:** a person, one start or the data starts it, not the time (32g). Decided by the worker; accepted by the lead on 2026-12-24; the owner gave the lead the decision. |
 | D711 | 2026-12-24 | **A command on a page works for each person that its heading names, so `With Rust` shows `cargo install` first.** The home page showed `cargo binstall`, and a person with Rust got `error: no such command: binstall`: cargo-binstall is an extra tool. Now the home page shows only `cargo install ikarita --locked --version <version>`, with its needs and its time, and links to the guide. The guide, the README and `llms.txt` show `cargo install`, then `cargo binstall` with the words "an extra tool of cargo" before it (30a). Decided by the lead on 2026-12-24 after a real error of the owner; it changes D530. |
+| D712 | 2026-12-24 | **The test of the first picture with the CPU 4 times slower measures the page against a fixed reference page, not against the clock** (it completes D339). The reference is the released view of `0.1.0-alpha.22` with a kept snapshot of `example-fleet`; the two load in turn, 9 times each, in the same browser. The limit stays 300 ms, on the normal machine: the one where the reference page takes 260 ms, a slow runner of GitHub. The same test proves that a page with 40 % more work is over the limit. The reference never moves with a release, so small losses add up. Reason: in CI the same page took 150 ms to 406 ms, and a release failed on a slow runner. Measured on a Mac under load, 19 runs with the CPU 1, 4, 6 and 8 times slower: the page 247 to 259 ms, the slower page 342 to 372 ms. Rejected: a higher limit, a second try, and the page of the last release as the reference, which forgets the losses of before (12g, 16b). Decided by the lead on 2026-12-24. |
 
 # Notes
 

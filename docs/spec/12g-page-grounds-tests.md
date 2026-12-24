@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-21T01:06:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T13:18:35+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -216,7 +216,19 @@ page of `open --out` has neither: it sends nothing.
   page; the median of 5 runs. Each run is a new page load in a new page:
   a second `goto` to the same address only moves to its `#`. The test
   with the slower CPU uses `Emulation.setCPUThrottlingRate` with the rate
-  4. The page draws in its main script, at the
+  4, and it measures against a reference page, not against the clock
+  (D712): one runner of GitHub is two times faster than another one, and
+  the same page took 150 ms to 406 ms there. The reference page is the
+  released view of `0.1.0-alpha.22`, which never changes (D84), with a kept
+  snapshot of `example-fleet`. It loads in turn with the page, 9 times
+  each. The normal machine is the one where the reference page takes
+  260 ms: a slow runner of GitHub, where the page takes about 250 ms. The
+  median of the ratios of the two times, times 260 ms, is the time of the
+  page on the normal machine, and it must be less than 300 ms. The same
+  test loads the page a third time with 40 % more work, and this page must
+  be over the limit. The reference page is not made newer with a release:
+  the small losses of many releases then add up, and the test finds them.
+  The page draws in its main script, at the
   end of the body, so before the event `DOMContentLoaded`: a measure that
   starts at that event would always be 0. A change of the view, of the
   level or of the selected part must draw again in less than 100 ms: from
@@ -428,6 +440,7 @@ the test waits 110 ms after each change.
 | D337 | The size and the speed (style rules with the same body) |
 | D338 | The size and the speed (the page limit counts the data and the HTML); The automatic check of the page (the size) |
 | D339 | The size and the speed (each run is a new page load; the CPU 4 times slower) |
+| D712 | The size and the speed (the reference page) |
 | D499 | The colour tokens (`--dot`, `--frame-fill`) |
 
 # Related
