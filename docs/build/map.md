@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T22:31:41+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T00:47:05+09:00" }
 ---
 
 ## Destination
@@ -145,8 +145,7 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
   format 8 and snapshot 10: it is released, with no new crate.
   `0.1.0-alpha.27` is the releases A and B of the new map (`33a`, `33b`,
   D740 to D759 and D770 to D784) and the faster Python reader (`32e`), with
-  map data format 9 and snapshot 12: it is built, and its release is
-  prepared, with no new crate.
+  map data format 9 and snapshot 12: it is released, with no new crate.
 
 ## Decisions so far
 
