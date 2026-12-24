@@ -2,6 +2,7 @@
 
 ## 2026-12-25
 
+- The speed tests find slower code and not a slower machine (D800, D801, 16b), on the branch `fix/speed-tests`, for `0.1.0-alpha.28`; nothing is published. They measure the work of the processor for two sizes of each language in turns, and compare each language with the others and all of them with a fixed work. Rust, Go and the pages of a large level are now part of them. The limits of 15, 60 and 5 seconds are gone; what is left is a guard against a hang.
 - The owner asked the lead to keep improving ikarita and to document each initiative. The new page [initiatives](/initiatives.md) has the list, with the reason of each one and how to take it back. Planned for `0.1.0-alpha.28`: the pages to check after a change (33a), a page with no comments of its source, and speed tests that compare two sizes on one machine.
 - The release `0.1.0-alpha.27` is published (run 51612677493, the tag on 2f03ecf3): the list "Parts" as the file list of GitHub, a box for each top folder, the path of a request for CakePHP and Laravel, and shared maps with no name of a file in no commit. The page of the release has the text of the README, also with the fault of `0.1.0-alpha.18` to `0.1.0-alpha.26`. The CI of `main` needed the two Mac jobs again: one had no machine, and on the other the speed test of a level with many relations took 66 s; the same test takes 5.3 s with `0.1.0-alpha.26` and with `0.1.0-alpha.27` on one computer.
 

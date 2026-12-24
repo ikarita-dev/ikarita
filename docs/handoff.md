@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-24"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T00:52:41+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T03:29:48+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -36,10 +36,8 @@ and the newest entries of the [log](/log.md).
   `perf/reuse-map-lines`. Nothing of the audit is on `development` yet.
   Keep these branches.
 - **CI:** the speed tests have their own test binary and run alone
-  (D495); their limit in the debug build is 15 s (D496). The slowest
-  runner (macOS Intel) takes about 4 to 7 s, and on 2026-12-24 a slow machine
-  passed a limit two times with no slower code. A test that compares two sizes
-  on one machine, as D712 does for the page, is an open idea. The browser setup has a
+  (D495); they compare work on one machine and have no limit in seconds but
+  a guard against a hang (D800, D801). The browser setup has a
   flaky start of `wrangler dev` (see the log of 2026-12-21); its repair
   is on `fix/browser-service-ports`.
 
