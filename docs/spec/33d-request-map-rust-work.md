@@ -4,7 +4,7 @@ title: "ikarita spec 33d — the path of a request in a Rust app: the facts and 
 description: "The facts of the Rust reader for the picture of 33c: the routes of axum with their joined prefixes, the steps from a handler to each function, template, script and table, the rules to follow a call by its written types, the tables of the migrations, the example, the speed, the order of work and the decisions."
 tags: [ikarita, spec, reader, rust, work]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T02:27:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T07:56:39+09:00" }
 ---
 
 [33c](/spec/33c-request-map-rust.md) says what a person sees. This file has
@@ -187,7 +187,8 @@ The measure of 2026-12-25, for the reader alone, without `cargo metadata`:
    for` that the core gives (D782). It starts with the fault of the folder
    `src/` (D839), which is for each Rust crate in the root folder.
 4. The other libraries of the table in 33c, one small release for each group.
-   Go comes after the first Rust release.
+   Go comes after the first Rust release; its facts are in
+   [33e](/spec/33e-request-map-go.md).
 
 # The tests of step 3
 

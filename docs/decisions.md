@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T03:16:05+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T07:56:39+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -716,9 +716,17 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D837 | 2026-12-25 | **A table is a name that a `CREATE TABLE` of the repository has.** With no `CREATE TABLE` in the repository, the names of complete SQL statements count as approximate. A word of a message is then never a table. Proposed by the lead; the owner has not confirmed it. |
 | D838 | 2026-12-25 | **The first release reads axum, SQL text (sqlx, rusqlite and the like) and askama.** Then actix-web, Diesel and SeaORM; then minijinja, Tera and maud. For an app that uses another library the map names the library in `What the map did not look for`. Proposed by the lead; the owner has not confirmed it. |
 | D839 | 2026-12-25 | **The folder `src/` of a Rust crate in the root folder is there one time and holds its modules** (it applies D759 and rule 1 of 33a), also for a crate with no route. Today `src/` is a quiet box and its modules stand outside it. Proposed by the lead; the owner has not confirmed it. |
+| D860 | 2026-12-25 | **A Go app has the picture and the facts of a Rust app** (33c, 33d, 33e): the stops, the starts, the steps and the uses of a table. The rules of the helpers (D832), of the word `can` (D835) and of `CREATE TABLE` (D837) are the same. A second design would teach a person two pictures for one question. Proposed by the lead; the owner has not confirmed it. |
+| D861 | 2026-12-25 | **The Go reader follows a request with no type checker** (33e): only by the types that the code of the repository writes. A type checker needs the code of each library, so the map would need the network or a build. A test with a type checker on six public apps gave the same handler for 98.6 % of the routes. Proposed by the lead; the owner has not confirmed it. |
+| D862 | 2026-12-25 | **A Go route has its joined path, for `net/http`, chi, Gin, Echo and gorilla/mux** (33e; it amends 05c). A router is followed through functions, fields and packages; a part that only the running program knows is `…`. Before, `GET /stock` was on the map for `GET /admin/stock`, and Gin, Echo and gorilla/mux had no route. For Fiber, httprouter and the others the map names the library. Proposed by the lead; the owner has not confirmed it. |
+| D863 | 2026-12-25 | **A function that is written around the handler in the route is on the path of the request; a middleware of a full group is not** (33e). The first one belongs to this address (`requireUser(h.list)`). The second one would put the same table on each address; one entry says that the map does not follow it. Proposed by the lead; the owner has not confirmed it. |
+| D864 | 2026-12-25 | **`AutoMigrate`, a method `TableName` or an embedded `gorm.Model` proves a table of GORM** (33e; it extends D837). Without a proof the use is approximate. Many Go apps have no `CREATE TABLE`, because GORM makes the tables. Proposed by the lead; the owner has not confirmed it. |
+| D865 | 2026-12-25 | **A page belongs to the function that names it** (33e). A shared function that shows the page of its caller is a helper. Else each address that uses it would show each page of the app. Proposed by the lead; the owner has not confirmed it. |
+| D866 | 2026-12-25 | **A line with no end in an open folder goes around the frame of the folder** (08b, the passes; it extends D839). Before, it could go through the frame and under its name, as if the folder were a part of the relation. Proposed by the lead; the owner has not confirmed it. |
 
 # Notes
 
+- D860–D866 are the rules of the path of a request for a Go app (33e, initiative I6), on 2026-12-25, after a study of six public Go apps. The lead gave the first libraries and the proof of a GORM table; the details are proposals. The owner has not confirmed them.
 - D786–D794 come from the build of release C of 33a (the addresses to check, initiative I1) on 2026-12-25. The lead proposed them; the owner has not confirmed them.
 - D810–D815 come from the build of I7 (34a, read a file in the map) on 2026-12-25. The owner asked for the feature; the details are proposals of the lead.
 - D785 is the first decision of the initiatives of the lead ([initiatives](/initiatives.md)), on 2026-12-25.

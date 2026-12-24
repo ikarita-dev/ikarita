@@ -548,8 +548,8 @@ show yet:
   rust-embed and include_dir;
 - in Rust, a folder that the code names inside another macro, for example
   `lazy_static!`;
-- in Go and Rust, `shown at` for the routes of Gin, Echo, Fiber, Actix,
-  Rocket and Warp: the map does not have these routes yet;
+- in Go and Rust, `shown at` for the routes of Fiber, Actix, Rocket and
+  Warp: the map does not have these routes yet;
 - a folder of Go or Rust code whose path fits two places of the
   repository. The first page of the map names the call;
 - a content folder whose path is not a fixed text in the code. The first

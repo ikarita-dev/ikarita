@@ -1,0 +1,177 @@
+---
+type: Spec
+title: "ikarita spec 33e — the path of a request in a Go app"
+description: "The facts of the Go reader for the picture of 33c: the routes of net/http, chi, Gin, Echo and gorilla/mux with their joined prefixes, the steps from a handler to each function, template and table, the rules to follow a call with no type checker, the tables of the migrations and of GORM, the example, the measures, the limits and the decisions."
+tags: [ikarita, spec, reader, go, work]
+status: draft
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T08:00:56+09:00" }
+---
+
+A Go app has a folder for each feature, as a Rust app. So its picture is the
+picture of [33c](/spec/33c-request-map-rust.md), and its facts are the facts
+of [33d](/spec/33d-request-map-rust-work.md): the stops, the starts, the
+steps and the table uses (D860). This file has only the rules of Go.
+
+- The name of a function in a stop is `name`, `Type.Method`, or `closure at
+  line N` for a function that is written in a route.
+- A step says what the code **can** reach (D835).
+
+# What the first release reads
+
+| Subject | Read | Named in `What the map did not look for` |
+| --- | --- | --- |
+| Routes | `net/http`, chi, Gin, Echo, gorilla/mux | Fiber, httprouter, Beego, Huma, Connect, gRPC-Gateway |
+| Tables | the SQL texts of any library (`database/sql`, sqlx, pgx, the code of sqlc), GORM | ent, Bun, XORM, Squirrel, goqu, goyesql, bbolt, MongoDB |
+| Pages | `html/template`, templ | gomponents |
+
+The entry of a library is there only when a Go package imports it. A Go
+repository with none of these libraries keeps its map as it is.
+
+# How the reader works
+
+The reader has no type checker (D861). A type checker needs the code of each
+library, and then `ikarita map` would need the network or a full build. The
+reader uses only the types that the code of the repository writes.
+
+1. The parse child gives an **outline** of each file: its functions, its
+   types, its calls and its fixed texts, with no syntax tree. It reads each
+   file one time for this and for the older facts.
+2. The reader joins the outlines of all packages. It finds the function of a
+   call from the types of the parameters, the fields, the results, the
+   composite literals and the embedded types.
+3. **An interface:** a call goes to the types of the repository that have
+   each method of the interface, with the same parameters and results. With
+   one such type, the step is sure. With more than one, each step is
+   approximate. A type whose package or name says `mock`, `fake` or `stub`
+   does not count.
+4. **A function in a variable:** each function that the code gives to the
+   variable can run. This is also the rule for a function that a function
+   gives back (`return h.changePassword`).
+5. A method that only its name finds is never a step.
+
+# The routes
+
+One route is one entry point, with its joined path (D862). It replaces the
+two patterns of [05c](/spec/05c-go-patterns.md) that joined no router.
+
+| Library | What the reader follows |
+| --- | --- |
+| `net/http` | `Handle` and `HandleFunc` of the package and of a `ServeMux`; the method in the pattern as it is written; a mux in a mux; `StripPrefix` |
+| chi | `Get` to `Trace`, `Method`, `Handle`, `Route`, `Group`, `Mount`, `With`; a function that gives a router |
+| Gin | `GET` to `Any`, `Handle`, `Match`, `Group`, a chain of `Use` |
+| Echo | `GET` to `Any`, `Add`, `Match`, `Group` |
+| gorilla/mux | `HandleFunc`, `Handle`, `Path`, `PathPrefix`, `Subrouter`, `Methods`, `Handler` |
+
+- A router is followed through a parameter, a field, a result and another
+  package. A router that two places mount gives its routes two times.
+- A path can be a constant, a sum of texts or `fmt.Sprintf`. A part that only
+  the running program knows is `…`: `GET /…/bookings`. A path with no fixed
+  part at all gives no route, and the entry `... route patterns that the map
+  cannot read` has its place.
+- When a route has a fixed path and also a path with `…`, only the fixed path
+  is on the map. The two come from one mount with a base path that is
+  usually empty.
+- A list of routes (`for _, r := range routes`) gives one route for each row.
+- `Mount` of a value that is no known router gives `ANY /path/*`.
+
+## The code around a handler
+
+- A function that is written around the handler in the route
+  (`requireUser(h.list)`), and each middleware that Gin or Echo gets in the
+  route, is on the path of the request (D863). The step goes from the handler
+  to this function.
+- A middleware of a full group (`r.Use(auth)`, `r.With(auth)`) is not on the
+  path of each route. It would put the same table on each address. The entry
+  `Go middleware that a router runs for a group of routes` says so.
+
+# The tables
+
+1. **SQL texts** have the rules of 33d: a name counts only when a `CREATE
+   TABLE` of the repository has it (D837). The part of a migration file after
+   `-- +goose Down`, `-- +migrate Down` or `-- migrate:down` does not count.
+   This is now also so for Rust.
+2. **GORM** (D864): the table of a model is proven by `AutoMigrate`, by a
+   method `TableName` or by an embedded `gorm.Model`, or when a `CREATE
+   TABLE` has its name. Else the use is approximate. The name follows the rule
+   of GORM: `BookNote` gives `book_notes`.
+3. `Find`, `First`, `Count` and the like read. `Create`, `Save`, `Updates`,
+   `Delete` and the like write. The model is the argument, or the value of
+   `Model` or `Table` in the chain. `Preload` and `Joins` also read the table
+   of their field.
+4. A name that is not fixed gives the entry `SQL with a table name that is
+   not a fixed text`.
+
+# The pages
+
+- A page belongs to the function that names it (D865). A shared function that
+  only shows a page with the name of its caller is a helper.
+- The name of a template is a `define` or the name of a file, as
+  `html/template` finds it. A template passes each template that it uses, and
+  each script and style of a served folder, as in 33d.
+- A function in `x_templ.go` is the page `x.templ`, when this file is beside
+  it.
+
+# The example
+
+`testdata/examples/go-request-workshop` is a small workshop that lends tools,
+with invented names. It has four programs: chi with sqlc and templates, Gin
+with GORM, `net/http` with interfaces, and gorilla/mux with Echo. Its
+`expected/request.txt` is written by hand from the code before the reader ran
+(33d, "The example").
+
+# The measures
+
+The reader was compared with a type checker (`go/types` with a call graph) on
+six public apps, on 2026-12-25:
+
+| Fact | The same |
+| --- | --- |
+| the routes that both have | 638 |
+| the handler of these routes | 629 (98.6 %) |
+| the uses of a table, without the one app with goyesql | 1909 of 1925 (99.2 %) |
+| uses that only this reader gives | 37; 33 of them are the code around a handler, which the comparison did not follow |
+
+**The speed:** the reader needs fewer instructions than before, because the
+older patterns read the tree of a file again. The rule is at most 15 % more
+(33d).
+
+| Repository | Instructions |
+| --- | --- |
+| miniflux | − 9.7 % |
+| wakapi | − 12.7 % |
+| writefreely | − 8.4 % |
+| listmonk | − 8.5 % |
+| gotify | − 11.6 % |
+| golang.org/x/text, with one route | − 28 % |
+| kong, with no route | − 11.8 % |
+
+
+# The limits
+
+- A library in the third column of the first table is only named.
+- A query that a program loads by its name from a file (goyesql) gives no
+  table.
+- A handler that a library makes (a file server, a captcha) is a route with no
+  handler in the map.
+- A route that only a value of the running program chooses is not found.
+- The facts are ready; the picture, the card and the committed map show them
+  with step 3 of 33d, for Rust and Go together.
+
+# The decisions
+
+| Decision | What it says |
+| --- | --- |
+| D860 | The same facts and the same picture as Rust |
+| D861 | No type checker |
+| D862 | One route with its joined path, for five libraries |
+| D863 | The code around a handler |
+| D864 | The proof of a table of GORM |
+| D865 | A page belongs to the function that names it |
+| D866 | A line with no end in a folder goes around its frame ([08b](/spec/08b-places-lines.md)) |
+
+# Related
+
+- [33c: what the reader sees](/spec/33c-request-map-rust.md)
+- [33d: the facts and the work](/spec/33d-request-map-rust-work.md)
+- [The Go reader](/spec/05a-go-reader.md)
+- [The Go patterns](/spec/05c-go-patterns.md)

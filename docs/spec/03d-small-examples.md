@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the smaller example repositories"
 description: "Lists the smaller example repositories of ikarita v0: one for each case of a reader, of a pattern and of the places, each with what it proves."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T16:53:32+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T08:00:56+09:00" }
 ---
 
 This file lists the smaller example repositories of v0, each with what it
@@ -83,9 +83,10 @@ pattern of v0 has one (D106).
 
 | Example | What it proves |
 | --- | --- |
-| `go-pattern-net-http-route` | The pattern `net-http-route`: `http.HandleFunc` and `http.Handle`; a mux as a parameter, from `http.NewServeMux`, from `&http.ServeMux{}` and from a function of the package; `http.DefaultServeMux`; a method as written (`get /x` gives `get`), a host, no method (`ANY`); a pattern that is not a string literal and one with no `/` (the entry); a mux that the receiver rule does not know. |
-| `go-pattern-chi-route` | The pattern `chi-route`: `Get` to `Trace`; `Method` and `MethodFunc` with a method in lowercase; `Handle` with and with no method; `Route` and `Mount` prefixes, nested; `Group`; `With`; a `/` under a prefix; a pattern that is not a string literal or that does not start with `/` (the entry); `Mount` of a router from a function (no prefix). |
+| `go-pattern-net-http-route` | The pattern `net-http-route`: `http.HandleFunc` and `http.Handle`; a mux as a parameter, from `http.NewServeMux`, from `&http.ServeMux{}` and from a function of the package; `http.DefaultServeMux`; a method as written (`get /x` gives `get`), a host, no method (`ANY`); a path of a constant; one with no `/` (the entry); a mux from a map. |
+| `go-pattern-chi-route` | The pattern `chi-route`: `Get` to `Trace`; `Method` and `MethodFunc` with a method in lowercase; `Handle` with and with no method; `Route` and `Mount` prefixes, nested; `Group`; `With`; a `/` under a prefix; a pattern that is not a string literal or that does not start with `/` (the entry); `Mount` of a router from a function (its prefix). |
 | `go-pattern-cobra-command` | The pattern `cobra-command`: a package-level `var`, a constructor, a local name; `AddCommand` with several children; a child that cannot be resolved (the entry); a command with no `Use` (the entry); a parent with no `Run` (not an entry point) and one with `Run`; a command added to two parents; a loop; a command of a different Go package (a root of its own). |
+| `go-request-workshop` | The path of a request ([33e](/spec/33e-request-map-go.md)): four programs with chi, Gin, `net/http`, gorilla/mux and Echo; SQL texts, the code of sqlc, GORM, `html/template` and templ; `expected/request.txt` by hand. |
 
 # The Wrangler reader
 
