@@ -1,5 +1,5 @@
 //! The places that only the picture of a request has (33a): the rows of the
-//! frames, the words, the line of the request and the quiet text.
+//! frames, the words and the line of the request.
 
 use ikarita_model::StableName;
 
@@ -37,15 +37,6 @@ pub struct WordPlace {
     pub text: String,
     pub x: Decimal,
     pub y: Decimal,
-}
-
-/// The quiet text at the right of the head of a frame.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct AsidePlace {
-    pub text: String,
-    pub x: Decimal,
-    pub y: Decimal,
-    pub width: Decimal,
 }
 
 /// The width of the head of a frame with this text (20b).

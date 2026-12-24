@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 474,
+      "width": 618,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 413.2,
+        "width": 557.2,
         "height": 342,
         "heightNow": 342
       },
@@ -77,17 +77,27 @@
             "direction": "up"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "src",
+            443.2,
+            182
+          ]
+        ]
+      }
     },
     {
       "open": "crate:items-worker",
-      "width": 582,
+      "width": 726,
       "height": 436,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 242,
-        "width": 522,
+        "width": 666,
         "height": 192,
         "heightNow": 192
       },
@@ -164,7 +174,22 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "src",
+            552,
+            290
+          ],
+          [
+            "web",
+            552,
+            342
+          ]
+        ]
+      }
     },
     {
       "open": "js-app:web",

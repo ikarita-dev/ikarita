@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 820,
+      "width": 964,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 760,
+        "width": 904,
         "height": 192,
         "heightNow": 192
       },
@@ -65,17 +65,27 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "src",
+            790,
+            182
+          ]
+        ]
+      }
     },
     {
       "open": "js-app:.",
-      "width": 387,
+      "width": 531,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 326.8,
+        "width": 470.8,
         "height": 192,
         "heightNow": 192
       },
@@ -118,7 +128,22 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "cli",
+            356.8,
+            182
+          ],
+          [
+            "laravel",
+            356.8,
+            234
+          ]
+        ]
+      }
     },
     {
       "open": "js-app:cli",

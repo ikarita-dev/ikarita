@@ -29,7 +29,7 @@ function lineGroup(place, line, parts, relations) {
     if (how) title += `, ${how}`;
   }
   return svgElement('g', {
-    class: exact ? 'line' : 'line approximate',
+    class: `line${exact ? '' : ' approximate'}${place.quiet ? ' quiet-line' : ''}`,
     'data-from': place.from,
     'data-to': place.to,
   }, [
@@ -44,7 +44,7 @@ function lineGroup(place, line, parts, relations) {
 // the change view shows (12b).
 function insideOf(inner, all) {
   if (!inner) return 0;
-  if (!all) return inner.data.facts.parts;
+  if (!all || inner.places.request) return inner.data.facts.parts;
   return inner.places.boxes.filter((place) => !place.band.endsWith('level')).length;
 }
 
@@ -68,6 +68,8 @@ function frameOf(places, all) {
 // Outside the change view, the places of now with their changes (D271).
 function placesOf({ places }, all) {
   const now = !all && places.now;
+  // The picture of a request has all its places of now (33b).
+  if (now && now.boxes) return { ...places, ...now };
   return now ? {
     ...places, ...now,
     boxes: places.boxes.filter((b) => !b.changeOnly).map((b) => ({ ...b, y: now.y[b.part] ?? b.y })),
@@ -162,6 +164,7 @@ function drawLevel(svg, view, entering) {
   const shown = places.boxes.filter((place) => all || !place.changeOnly);
   shown.sort((a, b) => a.y - b.y || a.x - b.x);
   const boxes = svgElement('g', { class: 'boxes' });
+  const frames = svgElement('g', { class: 'frames' });
   const readers = userReaders(parts, relations);
   for (const place of shown) {
     const part = parts.get(place.part);
@@ -172,20 +175,30 @@ function drawLevel(svg, view, entering) {
       open: () => view.open(place.part),
       readers: readers.get(place.part),
     };
+    if (place.look && place.look !== 'large') {
+      (place.look === 'frame' ? frames : boxes).appendChild(itemGroup(place, part, look));
+      continue;
+    }
     const group = part.folder ? folderGroup(place, part, {
       ...look,
       items: part.folder.items.map((name) => parts.get(name).label).join(', '),
       counts: all && view.counts.get(part.name),
-    }) : boxGroup(place, part, look);
+    }) : boxGroup(place, place.look ? { ...part, label: place.name, line: place.text } : { ...part, chosen: places.request }, look);
     boxes.appendChild(group);
   }
+  for (const place of quietPlaces(places, view.model)) boxes.appendChild(quietGroup(place, parts.get(place.part), view.model.nodes.get(place.part)));
+  const words = svgElement('g', { class: 'words' }, [
+    places.request && requestNode(places.request),
+    places.lines.filter((line) => line.word && !line.quiet && (all || !line.removed)).map((line) => wordNode(line.word)),
+    (places.rows || []).map((row) => rowNode(row, view.open)),
+  ]);
   const path = pathGroup(places, all, data.open, view.go, view.texts);
   if (entering) {
     lines.classList.add('entering');
     boxes.classList.add('entering');
   }
   svg.setAttribute('class', `map view-${view.view}`);
-  svg.replaceChildren(path, lines, boxes);
+  svg.replaceChildren(path, frames, lines, words, boxes);
 }
 
 function boxesOf(svg, name) {

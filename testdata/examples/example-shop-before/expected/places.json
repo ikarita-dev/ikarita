@@ -103,13 +103,13 @@
     },
     {
       "open": "crate:shop-admin",
-      "width": 499,
+      "width": 645,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 75.2,
         "y": 134,
-        "width": 348.4,
+        "width": 539.4,
         "height": 192,
         "heightNow": 192
       },
@@ -160,17 +160,32 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 167,
+        "boxes": [
+          [
+            "crates/shop-admin/src",
+            423.6,
+            182
+          ],
+          [
+            "crates/shop-admin/templates/pages",
+            423.6,
+            234
+          ]
+        ]
+      }
     },
     {
       "open": "crate:shop-api",
-      "width": 820,
+      "width": 964,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 760,
+        "width": 904,
         "height": 342,
         "heightNow": 342
       },
@@ -398,17 +413,27 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "crates/shop-api/src",
+            790,
+            182
+          ]
+        ]
+      }
     },
     {
       "open": "crate:shop-core",
-      "width": 820,
+      "width": 964,
       "height": 628,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 760,
+        "width": 904,
         "height": 492,
         "heightNow": 492
       },
@@ -526,17 +551,27 @@
             "direction": "up"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "crates/shop-core/src",
+            790,
+            182
+          ]
+        ]
+      }
     },
     {
       "open": "crate:shop-store",
-      "width": 820,
+      "width": 964,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 760,
+        "width": 904,
         "height": 342,
         "heightNow": 342
       },
@@ -709,7 +744,17 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "crates/shop-store/src",
+            790,
+            182
+          ]
+        ]
+      }
     },
     {
       "open": "dir:crates",

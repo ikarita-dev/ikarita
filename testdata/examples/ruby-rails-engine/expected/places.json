@@ -70,13 +70,13 @@
     },
     {
       "open": "ruby-app:app-host",
-      "width": 423,
+      "width": 567,
       "height": 480,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 362.8,
+        "width": 506.8,
         "height": 192,
         "heightNow": 192
       },
@@ -142,7 +142,17 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "app-host/config",
+            392.8,
+            182
+          ]
+        ]
+      }
     },
     {
       "open": "ruby-app:gems/accounts",

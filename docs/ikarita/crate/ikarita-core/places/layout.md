@@ -38,6 +38,8 @@ Indirect: 1 more part, through the parts above.
 - [module `ikarita-core::places::path`](path.md) · approximate · `use` line · [`crates/core/src/places/path.rs:8`](../../../../../crates/core/src/places/path.rs#L8)
 - [module `ikarita-core::places::routes`](routes.md) · approximate · `use` line · [`crates/core/src/places/routes.rs:10`](../../../../../crates/core/src/places/routes.rs#L10)
 
+Indirect: 1 more part, through the parts above.
+
 ## Neighbours
 
 This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

@@ -99,7 +99,7 @@ impl<'a> Now<'a> {
             name_root_apps(&mut before.map, &repository);
             before
         });
-        let views = Views::of(&now, before.as_ref(), &repository);
+        let views = Views::of(&now, before.as_ref());
         // The position, step 4: before the page and before any request.
         position.check(|name| views.knows(&now.map, name))?;
         let uncommitted = !status.is_empty();
@@ -165,16 +165,16 @@ impl<'a> Now<'a> {
         let (all, _) = EntryFiles::load_all(root, &repository.paths).ok()?;
         let mut now = self.map.clone();
         all.put_into(&mut now, root).ok()?;
-        let views = Views::of(&now, self.before.as_ref(), &self.repository);
+        let views = Views::of(&now, self.before.as_ref());
         let tree = self.tree(header, &now, &views);
-        Some(snapshot_json(header, &now.map, &views, &tree))
+        Some(snapshot_json(header, &now, &views, &tree))
     }
 
     /// The bytes of the snapshot with this header (14a, "The encoding").
     #[must_use]
     pub fn json(&self, header: &Header) -> String {
         let tree = self.tree(header, &self.map, &self.views);
-        snapshot_json(header, &self.map.map, &self.views, &tree)
+        snapshot_json(header, &self.map, &self.views, &tree)
     }
 
     /// The rows of the list "Parts" for the mode of the page.

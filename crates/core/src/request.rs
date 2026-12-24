@@ -40,8 +40,6 @@ pub struct Request {
     pub lines: Vec<LineLook>,
     /// The lines of the compared map between the boxes of this picture.
     pub before: BTreeSet<(StableName, StableName)>,
-    /// How many folders are drawn, and the names of the others.
-    pub head: Option<(String, String)>,
 }
 
 /// The size of an item (33a, "The three sizes of an item"); a frame is an

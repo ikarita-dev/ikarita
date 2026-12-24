@@ -47,13 +47,13 @@
     },
     {
       "open": "js-app:site",
-      "width": 582,
+      "width": 726,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 522,
+        "width": 666,
         "height": 192,
         "heightNow": 192
       },
@@ -107,7 +107,17 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "site/about",
+            552,
+            182
+          ]
+        ]
+      }
     },
     {
       "open": "js-folder:site/js",

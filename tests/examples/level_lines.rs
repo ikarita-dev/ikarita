@@ -8,7 +8,7 @@
 use std::path::{Path, PathBuf};
 
 use ikarita::snapshot::Views;
-use ikarita_core::CoreMap;
+use ikarita_core::{CoreMap, PartTree};
 use ikarita_model::Reader;
 
 use super::harness::map_of;
@@ -29,10 +29,11 @@ fn the_lines_of_the_data_and_of_the_places_of_each_level_have_one_order() {
         let now = map(name);
         let before = map(&format!("{name}-before"));
         for compared in [None, Some(&before)] {
-            let views = Views::of(&now, compared, name);
-            assert_eq!(views.levels.len(), views.places.len(), "{name}");
+            let views = Views::of(&now, compared);
+            let places = views.places(&now, name, &PartTree::default());
+            assert_eq!(views.levels.len(), places.len(), "{name}");
             let mut removed = 0;
-            for (level, placed) in views.levels.iter().zip(&views.places) {
+            for (level, placed) in views.levels.iter().zip(&places) {
                 let open = &level.open;
                 assert_eq!(placed.open, level.open, "{name}");
                 assert_eq!(level.lines.len(), placed.lines.len(), "{name} {open:?}");

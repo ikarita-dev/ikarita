@@ -47,15 +47,15 @@
     },
     {
       "open": "go-module:.",
-      "width": 481,
-      "height": 328,
+      "width": 661,
+      "height": 382,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 420.4,
-        "height": 192,
-        "heightNow": 192
+        "width": 600.4,
+        "height": 218,
+        "heightNow": 218
       },
       "head": {
         "x": 44,
@@ -96,7 +96,27 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 156,
+        "boxes": [
+          [
+            "Formula",
+            450.4,
+            182
+          ],
+          [
+            "scripts",
+            450.4,
+            234
+          ],
+          [
+            "tools",
+            450.4,
+            286
+          ]
+        ]
+      }
     }
   ],
   "compared": null

@@ -18,7 +18,7 @@ The description file:
 
 > Makes the list "Parts": the folders and files of the repository as GitHub lists them, with the row of each part and the reason of each folder with no box.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 94e2196.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 94e2196. The code changed after this text.
 
 The doc comment:
 
@@ -34,7 +34,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 5 relations of parts inside · [`crates/core/src/tree.rs:19`](../../../../crates/core/src/tree.rs#L19)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 5 relations of parts inside · [`crates/core/src/tree.rs:20`](../../../../crates/core/src/tree.rs#L20)
 - [module `ikarita-core::build`](build.md) · approximate · 1 relation of a part inside · [`crates/core/src/tree/rows.rs:14`](../../../../crates/core/src/tree/rows.rs#L14)
 - [module `ikarita-core::not_read`](not_read.md) · approximate · 1 relation of a part inside · [`crates/core/src/tree/reasons.rs:12`](../../../../crates/core/src/tree/reasons.rs#L12)
 - [module `ikarita-core::run`](run.md) · approximate · 1 relation of a part inside · [`crates/core/src/tree/reasons.rs:13`](../../../../crates/core/src/tree/reasons.rs#L13)
@@ -44,9 +44,11 @@ Indirect: 23 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita-core::build`](build.md) · approximate · `use` line, path in the code · [`crates/core/src/build.rs:30`](../../../../crates/core/src/build.rs#L30)
-- [module `ikarita-core::request`](request.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/head.rs:9`](../../../../crates/core/src/request/head.rs#L9)
+- [module `ikarita-core::levels`](levels.md) · approximate · `use` line · [`crates/core/src/levels.rs:16`](../../../../crates/core/src/levels.rs#L16)
+- [module `ikarita-core::places`](places.md) · approximate · 1 relation of a part inside · [`crates/core/src/places/quiet.rs:8`](../../../../crates/core/src/places/quiet.rs#L8)
+- [module `ikarita-core::request`](request.md) · approximate · 2 relations of parts inside · [`crates/core/src/request/head.rs:7`](../../../../crates/core/src/request/head.rs#L7)
 
-Indirect: 21 more parts, through the parts above.
+Indirect: 19 more parts, through the parts above.
 
 ## Neighbours
 
@@ -54,11 +56,15 @@ Indirect: 21 more parts, through the parts above.
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_core__build["module build"]
+  crate__ikarita_core__levels["module levels"]
   crate__ikarita_core__not_Uread["module not_read"]
+  crate__ikarita_core__places["module places"]
   crate__ikarita_core__request["module request"]
   crate__ikarita_core__run["module run"]
   crate__ikarita_core__tree["module tree"]:::this
   crate__ikarita_core__build -.-> crate__ikarita_core__tree
+  crate__ikarita_core__levels -.-> crate__ikarita_core__tree
+  crate__ikarita_core__places -.-> crate__ikarita_core__tree
   crate__ikarita_core__request -.-> crate__ikarita_core__tree
   crate__ikarita_core__tree -.-> crate__ikarita_model
   crate__ikarita_core__tree -.-> crate__ikarita_core__build
@@ -70,39 +76,9 @@ flowchart TB
 
 ## Inside
 
-This part has 6 parts inside, 4 related parts outside and 15 relations.
+This part has 7 parts inside, 4 related parts outside and 15 relations.
 
-```mermaid
-flowchart TB
-  crate__ikarita_model("crate ikarita-model · library"):::outside
-  crate__ikarita_core__build["module build"]:::outside
-  crate__ikarita_core__not_Uread["module not_read"]:::outside
-  crate__ikarita_core__run["module run"]:::outside
-  subgraph crate__ikarita_core__tree ["module tree"]
-    crate__ikarita_core__tree__entries["module entries"]
-    crate__ikarita_core__tree__homes["module homes"]
-    crate__ikarita_core__tree__reasons["module reasons"]
-    crate__ikarita_core__tree__rows["module rows"]
-    crate__ikarita_core__tree__sums["module sums"]
-    crate__ikarita_core__tree__words["module words"]
-  end
-  crate__ikarita_core__tree__entries -.-> crate__ikarita_core__tree__sums
-  crate__ikarita_core__tree__homes -.-> crate__ikarita_model
-  crate__ikarita_core__tree__reasons -.-> crate__ikarita_model
-  crate__ikarita_core__tree__reasons -.-> crate__ikarita_core__not_Uread
-  crate__ikarita_core__tree__reasons -.-> crate__ikarita_core__run
-  crate__ikarita_core__tree__reasons -.-> crate__ikarita_core__tree__words
-  crate__ikarita_core__tree__rows -.-> crate__ikarita_model
-  crate__ikarita_core__tree__rows -.-> crate__ikarita_core__build
-  crate__ikarita_core__tree__rows -.-> crate__ikarita_core__tree__entries
-  crate__ikarita_core__tree__rows -.-> crate__ikarita_core__tree__homes
-  crate__ikarita_core__tree__rows -.-> crate__ikarita_core__tree__sums
-  crate__ikarita_core__tree__rows -.-> crate__ikarita_core__tree__words
-  crate__ikarita_core__tree__sums -.-> crate__ikarita_model
-  crate__ikarita_core__tree__sums -.-> crate__ikarita_core__tree__words
-  crate__ikarita_core__tree__words -.-> crate__ikarita_model
-  classDef outside stroke-dasharray:4 3
-```
+The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 
@@ -110,6 +86,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita-core::tree::reasons`](tree/reasons.md) · Says for each file why it has no box: the reason of a reader, the part that has it, its folder or its name. · uses 4, used by 0
 - [module `ikarita-core::tree::rows`](tree/rows.md) · Makes the rows of the list "Parts" with their parts, reasons and signs, and counts the files of the deepest folders of a very large repository. · uses 6, used by 0
+- [module `ikarita-core::tree::tops`](tree/tops.md) · The folders at the top of an App or of the repository, as the rows of the list "Parts" have them (33a, D759): the picture shows a box for each one, with the name and the reason of its row. · uses 0, used by 0
 
 ### Row 2
 

@@ -29,17 +29,18 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 3 relations of parts inside · [`crates/core/src/places.rs:24`](../../../../crates/core/src/places.rs#L24)
-- [module `ikarita-core::levels`](levels.md) · approximate · `use` line, and 5 relations of parts inside · [`crates/core/src/places.rs:26`](../../../../crates/core/src/places.rs#L26)
-- [module `ikarita-core::request`](request.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/core/src/places.rs:27`](../../../../crates/core/src/places.rs#L27)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 3 relations of parts inside · [`crates/core/src/places.rs:25`](../../../../crates/core/src/places.rs#L25)
+- [module `ikarita-core::levels`](levels.md) · approximate · `use` line, and 6 relations of parts inside · [`crates/core/src/places.rs:27`](../../../../crates/core/src/places.rs#L27)
+- [module `ikarita-core::request`](request.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/core/src/places.rs:28`](../../../../crates/core/src/places.rs#L28)
+- [module `ikarita-core::tree`](tree.md) · approximate · 1 relation of a part inside · [`crates/core/src/places/quiet.rs:8`](../../../../crates/core/src/places/quiet.rs#L8)
 
-Indirect: 24 more parts, through the parts above.
+Indirect: 23 more parts, through the parts above.
 
 ## Used by
 
 - [crate `ikarita`](../ikarita.md) · approximate · 1 relation of a part inside · [`src/snapshot.rs:9`](../../../../src/snapshot.rs#L9)
 - [module `ikarita-core::pages`](pages.md) · approximate · 1 relation of a part inside · [`crates/core/src/pages/levels.rs:15`](../../../../crates/core/src/pages/levels.rs#L15)
-- [module `ikarita-core::request`](request.md) · approximate · 2 relations of parts inside · [`crates/core/src/request/outside.rs:11`](../../../../crates/core/src/request/outside.rs#L11)
+- [module `ikarita-core::request`](request.md) · approximate · 3 relations of parts inside · [`crates/core/src/request/layout.rs:9`](../../../../crates/core/src/request/layout.rs#L9)
 
 Indirect: 20 more parts, through the parts above.
 
@@ -53,11 +54,13 @@ flowchart TB
   crate__ikarita_core__pages["module pages"]
   crate__ikarita_core__places["module places"]:::this
   crate__ikarita_core__request["module request"]
+  crate__ikarita_core__tree["module tree"]
   crate__ikarita -.-> crate__ikarita_core__places
   crate__ikarita_core__pages -.-> crate__ikarita_core__places
   crate__ikarita_core__places -.-> crate__ikarita_model
   crate__ikarita_core__places -.-> crate__ikarita_core__levels
   crate__ikarita_core__places -.-> crate__ikarita_core__request
+  crate__ikarita_core__places -.-> crate__ikarita_core__tree
   crate__ikarita_core__request -.-> crate__ikarita_core__places
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
@@ -65,7 +68,7 @@ flowchart TB
 
 ## Inside
 
-This part has 12 parts inside, 3 related parts outside and 38 relations.
+This part has 13 parts inside, 4 related parts outside and 42 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -73,10 +76,10 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-core::places::aspect`](places/aspect.md) · The width of the rows of a picture of the page (20b, "The fit in the window"; D265). · uses 3, used by 0
 - [module `ikarita-core::places::checks`](places/checks.md) · The rules that the tests check on the places of a level (08b, "Tests", checks 2 to 5, and the rule of the words of a mark of 12b). · uses 3, used by 0
 - [module `ikarita-core::places::now`](places/now.md) · The places of now (08a, "The places of now"; D271): the places that the structure view and the impact view draw. · uses 6, used by 0
-- [module `ikarita-core::places::of_request`](places/of_request.md) · The places that only the picture of a request has (33a): the rows of the frames, the words, the line of the request and the quiet text. · uses 2, used by 0
+- [module `ikarita-core::places::of_request`](places/of_request.md) · The places that only the picture of a request has (33a): the rows of the frames, the words and the line of the request. · uses 2, used by 0
+- [module `ikarita-core::places::quiet`](places/quiet.md) · The quiet boxes of the top folders that have no part in the picture (33a, D759): one block at the right in the frame, where no line passes, in the order of the list "Parts", from the top of each column. · uses 4, used by 0
 
 ### Row 2
 
@@ -89,11 +92,12 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 4
 
+- [module `ikarita-core::places::aspect`](places/aspect.md) · The width of the rows of a picture of the page (20b, "The fit in the window"; D265). · uses 3, used by 1
 - [module `ikarita-core::places::frame`](places/frame.md) · The frame and the box of the open part (08a, "The frame and the box of the open part"). · uses 2, used by 3
 - [module `ikarita-core::places::layout`](places/layout.md) · Placing the rows (08a, "Placing the rows", "The extra space next to the frame") and the order in a row (08a, "The order in a row"). · uses 3, used by 6
 
 ### Row 5
 
 - [module `ikarita-core::places::items`](places/items.md) · The input of the places (08a, "The input"): the boxes sorted by part, the lines sorted by `from`, then `to`, the boxes of now, and the rank of each code part. · uses 2, used by 8
-- [module `ikarita-core::places::number`](places/number.md) · The text form of the numbers of the places (08b, "The text form"): the rounding to one decimal, the rounding up of the size of the picture, and the text of a rounded value. · uses 0, used by 1
+- [module `ikarita-core::places::number`](places/number.md) · The text form of the numbers of the places (08b, "The text form"): the rounding to one decimal, the rounding up of the size of the picture, and the text of a rounded value. · uses 0, used by 2
 - [module `ikarita-core::places::rows`](places/rows.md) · The rows of a level (08a, "The order of the rows") and the boxes of the change view only in them (08a, "The boxes of the change view only"). · uses 2, used by 6

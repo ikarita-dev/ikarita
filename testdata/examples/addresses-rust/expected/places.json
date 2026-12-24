@@ -202,13 +202,13 @@
     },
     {
       "open": "crate:reach",
-      "width": 1058,
+      "width": 1202,
       "height": 738,
       "rowCount": 6,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 998,
+        "width": 1142,
         "height": 342,
         "heightNow": 342
       },
@@ -472,7 +472,17 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "src",
+            1028,
+            182
+          ]
+        ]
+      }
     }
   ],
   "compared": null

@@ -2,13 +2,12 @@
 //! draws them.
 
 use super::drawing::Drawing;
-use super::layout::TEXT;
-use super::shapes::{Rect, text_width};
+use super::shapes::Rect;
 use super::{Item, Request};
 use crate::levels::{Band, LevelPicture};
 use crate::places::{
-    Arrow, AsidePlace, BoxPlace, Decimal, Direction, FramePlace, HeadPlace, LevelPlaces, LinePlace,
-    RequestPlace, RowPlace, WordPlace, head_width, path_places,
+    Arrow, BoxPlace, Decimal, Direction, FramePlace, HeadPlace, LevelPlaces, LinePlace,
+    QuietPlaces, RequestPlace, RowPlace, WordPlace, head_width, path_places,
 };
 
 /// The length of an arrow head: the path ends at its start.
@@ -127,7 +126,7 @@ impl Drawing<'_> {
                 height_now: decimal(frame.height),
             }),
             open_part: None,
-            aside: self.aside(&head),
+            quiet: self.quiet(),
             head: Some(head),
             path,
             contains,
@@ -157,23 +156,14 @@ impl Drawing<'_> {
         }
     }
 
-    /// The names of the folders with no box, at the right of the head.
-    fn aside(&self, head: &HeadPlace) -> Option<AsidePlace> {
-        let (_, list) = self.request.head.as_ref()?;
-        if list.is_empty() {
-            return None;
-        }
-        let frame = self.layout.frame;
-        // A whole number of points: the head is far below the limit.
-        #[allow(clippy::cast_possible_truncation)]
-        let start = (head.x.value() + head.width.value()).ceil() as i32 + 24;
-        let end = frame.right() - 24;
-        let width = text_width(list, TEXT).min(end - start);
-        (width > 60).then(|| AsidePlace {
-            text: list.clone(),
-            x: decimal(end - width),
-            y: decimal(frame.y + 10),
-            width: decimal(width),
+    fn quiet(&self) -> Option<QuietPlaces> {
+        let (_, first) = self.layout.quiet.first()?;
+        let boxes = self.layout.quiet.iter();
+        Some(QuietPlaces {
+            width: decimal(first.width),
+            boxes: boxes
+                .map(|(folder, rect)| (folder.path.clone(), decimal(rect.x), decimal(rect.y)))
+                .collect(),
         })
     }
 }

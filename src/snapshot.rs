@@ -75,8 +75,6 @@ pub struct Views {
     pub change: Option<Change>,
     /// Sorted by `open`: null first, then byte order (14a).
     pub levels: Vec<Level>,
-    /// The places of each level, in the order of `levels`.
-    pub places: Vec<LevelPlaces>,
     pub home_open: Option<StableName>,
     /// The folders of the map of now (20a).
     pub folders: Folders,
@@ -84,26 +82,31 @@ pub struct Views {
 
 impl Views {
     /// The views of the map of now, with the map of the compared point
-    /// when there is one and it could be made. `repository` is the name of
-    /// the repository, the first box of the path row (20b).
+    /// when there is one and it could be made.
     #[must_use]
-    pub fn of(now: &CoreMap, before: Option<&CoreMap>, repository: &str) -> Views {
+    pub fn of(now: &CoreMap, before: Option<&CoreMap>) -> Views {
         let mut all = page_levels(&now.map, before.map(|before| &before.map));
         all.sort_by(|a, b| a.open.cmp(&b.open));
-        let placed = all
-            .iter()
-            .map(|level| {
-                let picture = level.page_picture(&now.map, repository);
-                places(&picture.with_folders(&now.tree))
-            })
-            .collect();
         Views {
             change: before.map(|before| page_change(now, before)),
             levels: all,
-            places: placed,
             home_open: home_open(&now.map),
             folders: folders(&now.map),
         }
+    }
+
+    /// The places of each level, in the order of `levels`. `repository` is
+    /// the name of the repository, the first box of the path row (20b).
+    /// `tree` are the rows of the list of the same page: the quiet boxes are
+    /// its top folders (33a), so a page that leaves the computer names no
+    /// folder that its list does not name.
+    #[must_use]
+    pub fn places(&self, now: &CoreMap, repository: &str, tree: &PartTree) -> Vec<LevelPlaces> {
+        let picture = |level: &Level| {
+            let picture = level.page_picture(&now.map, repository);
+            places(&picture.with_top(&now.map, &now.tree, tree))
+        };
+        self.levels.iter().map(picture).collect()
     }
 
     /// True when the name is a part of the map of now, a folder of now
@@ -238,7 +241,9 @@ struct SnapshotLevel<'a> {
 /// end between the tokens, the keys in the order of 14a, and one LF at the
 /// end.
 #[must_use]
-pub fn snapshot_json(header: &Header, now: &Map, views: &Views, tree: &PartTree) -> String {
+pub fn snapshot_json(header: &Header, now: &CoreMap, views: &Views, tree: &PartTree) -> String {
+    let places = views.places(now, header.repository, tree);
+    let now = &now.map;
     // A share and a page in a file leave the computer (D596).
     let people = if header.mode == Mode::Local {
         People::Shown
@@ -270,7 +275,7 @@ pub fn snapshot_json(header: &Header, now: &Map, views: &Views, tree: &PartTree)
         levels: views
             .levels
             .iter()
-            .zip(&views.places)
+            .zip(&places)
             .map(|(level, placed)| SnapshotLevel {
                 open: level.open.as_ref(),
                 places: SnapshotPlaces::of(placed),

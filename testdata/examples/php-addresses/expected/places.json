@@ -244,13 +244,13 @@
     },
     {
       "open": "php-app:desk",
-      "width": 409,
+      "width": 600,
       "height": 480,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 348.4,
+        "width": 539.4,
         "height": 192,
         "heightNow": 192
       },
@@ -316,7 +316,22 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 167,
+        "boxes": [
+          [
+            "desk/bin",
+            378.4,
+            182
+          ],
+          [
+            "desk/config/packages",
+            378.4,
+            234
+          ]
+        ]
+      }
     },
     {
       "open": "php-app:travel",

@@ -31,13 +31,13 @@ None.
 - [module `ikarita-core::request::shapes`](shapes.md) · approximate · `use` line · [`crates/core/src/request/drawing.rs:11`](../../../../../crates/core/src/request/drawing.rs#L11)
 - [module `ikarita-core::request::words`](words.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:12`](../../../../../crates/core/src/request/drawing.rs#L12)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-core::request::places`](places.md) · approximate · `use` line, path in the code · [`crates/core/src/request/places.rs:4`](../../../../../crates/core/src/request/places.rs#L4)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Neighbours
 

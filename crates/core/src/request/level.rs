@@ -6,7 +6,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use ikarita_model::{Map, Role, StableName};
 
-use super::items::{Builder, cut};
+use super::items::{Builder, cut_top};
 use super::layout::Layout;
 use super::lines::Boxes;
 use super::outside;
@@ -44,7 +44,7 @@ pub(crate) fn with_request(now: &MapLevels, before: Option<&MapLevels>, level: L
     let mut more = 0;
     for most in MOST {
         items.clone_from(&all);
-        more = cut(&mut items, &mut Vec::new(), most);
+        more = cut_top(&mut items, most);
         let layout = Layout::new(&app, &items, more, 0, 0);
         let outside = if index.map.parts.iter().any(|part| part.role == Role::Data) {
             outside::ROOM
@@ -156,7 +156,6 @@ fn make(
             more,
             lines: looks,
             before: old,
-            head: None,
         }),
         ..level
     }

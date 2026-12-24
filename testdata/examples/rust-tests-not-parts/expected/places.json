@@ -47,13 +47,13 @@
     },
     {
       "open": "crate:shop-checks",
-      "width": 820,
+      "width": 1000,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 760,
+        "width": 940,
         "height": 342,
         "heightNow": 342
       },
@@ -129,7 +129,32 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 156,
+        "boxes": [
+          [
+            "benches",
+            790,
+            182
+          ],
+          [
+            "examples",
+            790,
+            234
+          ],
+          [
+            "src",
+            790,
+            286
+          ],
+          [
+            "tests",
+            790,
+            338
+          ]
+        ]
+      }
     }
   ],
   "compared": null

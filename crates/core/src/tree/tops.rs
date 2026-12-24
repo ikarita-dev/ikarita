@@ -1,0 +1,176 @@
+//! The folders at the top of an App or of the repository, as the rows of the
+//! list "Parts" have them (33a, D759): the picture shows a box for each one,
+//! with the name and the reason of its row.
+
+use super::{PartTree, Row};
+
+/// One folder at the top, with its row of the list.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct TopFolder {
+    /// The path of the row from the root: a chain of single folders is one
+    /// row.
+    pub path: String,
+    /// The name of the row, with a final `/`.
+    pub name: String,
+    /// Why no part is in it; `None` for a folder with a part.
+    pub word: Option<String>,
+}
+
+/// What is directly in one folder of the list.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Top {
+    pub folders: Vec<TopFolder>,
+    /// The number of its files.
+    pub files: usize,
+}
+
+/// The text of a row: the position of its reason, its sign and its name.
+struct Text<'a> {
+    word: Option<usize>,
+    removed: bool,
+    name: &'a str,
+}
+
+fn read(text: &str) -> Text<'_> {
+    let name = text.strip_suffix('/').unwrap_or(text);
+    let (before, name) = name.rsplit_once('/').unwrap_or(("", name));
+    Text {
+        word: before
+            .trim_end_matches(|sign: char| !sign.is_ascii_digit())
+            .parse()
+            .ok(),
+        removed: before.ends_with('-'),
+        name,
+    }
+}
+
+/// The text and the items of the row of a folder that is not removed.
+fn folder(row: &Row) -> Option<(Text<'_>, &[Row])> {
+    let Row::Folder(rows) = row else {
+        return None;
+    };
+    let (Some(Row::File(text)), items) = (rows.first(), rows.get(1..)?) else {
+        return None;
+    };
+    let text = read(text);
+    (!text.removed).then_some((text, items))
+}
+
+fn is_file(row: &Row) -> bool {
+    matches!(row, Row::File(text) if !read(text).removed)
+}
+
+/// The only item of a folder, when it is a folder with no other part in the
+/// row.
+fn only(items: &[Row]) -> Option<(Text<'_>, &[Row])> {
+    let parts = items.iter().take_while(|row| matches!(row, Row::Part(_)));
+    if parts.count() > 1 || items.iter().any(is_file) {
+        return None;
+    }
+    let mut folders = items.iter().filter_map(folder);
+    let first = folders.next()?;
+    folders.next().is_none().then_some(first)
+}
+
+impl PartTree {
+    /// The folders and the number of files directly in the folder `path`;
+    /// `.` is the root folder.
+    #[must_use]
+    pub fn top(&self, path: &str) -> Top {
+        let mut rows: &[Row] = &self.rows;
+        let mut above = String::new();
+        for step in path.split('/').filter(|step| *step != ".") {
+            let found = rows.iter().filter_map(folder);
+            let Some((_, items)) = found.into_iter().find(|(text, _)| text.name == step) else {
+                return Top::default();
+            };
+            rows = items;
+            above = format!("{above}{step}/");
+        }
+        Top {
+            folders: rows
+                .iter()
+                .filter_map(folder)
+                .map(|(text, items)| self.folder(&above, &text, items))
+                .collect(),
+            files: rows.iter().filter(|row| is_file(row)).count(),
+        }
+    }
+
+    fn folder(&self, above: &str, text: &Text<'_>, mut items: &[Row]) -> TopFolder {
+        let word = |text: &Text<'_>| text.word.and_then(|at| self.words.get(at)).cloned();
+        let mut name = format!("{}/", text.name);
+        let mut last = word(text);
+        while let Some((inner, below)) = only(items) {
+            let next = word(&inner);
+            // A folder with files that are not listed is its own row.
+            if next
+                .as_ref()
+                .is_some_and(|word| word.ends_with(" not listed"))
+            {
+                break;
+            }
+            name = format!("{name}{}/", inner.name);
+            (last, items) = (next, below);
+        }
+        TopFolder {
+            path: format!("{above}{}", name.trim_end_matches('/')),
+            name,
+            word: last.filter(|word| !word.is_empty()),
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{PartTree, Row};
+
+    fn file(text: &str) -> Row {
+        Row::File(text.to_owned())
+    }
+
+    fn folder(text: &str, items: &[Row]) -> Row {
+        Row::Folder([&[file(text)], items].concat())
+    }
+
+    #[test]
+    fn a_top_folder_has_the_name_and_the_reason_of_its_row() {
+        let tree = PartTree {
+            words: vec!["test code".to_owned(), "empty".to_owned()],
+            rows: vec![
+                Row::Part(0),
+                folder(
+                    "0/.github/",
+                    &[folder("0+/workflows/", &[file("0+/ci.yml")])],
+                ),
+                folder("1/bin/", &[]),
+                folder("0-/old/", &[file("0-/a.txt")]),
+                folder(
+                    "src/",
+                    &[Row::Part(1), folder("api/", &[file("a.rs"), file("b.rs")])],
+                ),
+                file("README.md"),
+                file("-/gone.md"),
+            ],
+            in_files: Vec::new(),
+        };
+        let top = tree.top(".");
+        let all: Vec<_> = top
+            .folders
+            .iter()
+            .map(|f| (f.path.as_str(), f.word.as_deref()))
+            .collect();
+        assert_eq!(
+            all,
+            [
+                (".github/workflows", Some("test code")),
+                ("bin", Some("empty")),
+                ("src/api", None)
+            ]
+        );
+        assert_eq!(top.files, 1);
+        assert_eq!(tree.top("src").folders[0].path, "src/api");
+        assert_eq!(tree.top("src/api").files, 2);
+        assert_eq!(tree.top("no/such"), super::Top::default());
+    }
+}

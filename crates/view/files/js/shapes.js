@@ -79,5 +79,5 @@ function arrowHead(arrow) {
   const { x, y, direction } = arrow;
   if (direction === 'down') return `M${x} ${y}l-4.2 -7.5h8.4Z`;
   if (direction === 'up') return `M${x} ${y}l-4.2 7.5h8.4Z`;
-  return `M${x} ${y}l-7.5 -4.2v8.4Z`;
+  return `M${x} ${y}l${direction === 'left' ? '' : '-'}7.5 -4.2v8.4Z`;
 }

@@ -63,14 +63,15 @@ pub use pages::{MapFile, PAGE_FORMAT, map_files, map_folder, page_paths, part_su
 #[cfg(any(test, feature = "reference"))]
 pub use places::checks as places_checks;
 pub use places::{
-    Arrow, AsidePlace, BoxPlace, Decimal, Direction, FramePlace, HeadPlace, LevelPlaces, LinePlace,
-    OpenPlace, PathPlace, RequestPlace, RowPlace, WordPlace, places,
+    Arrow, BoxPlace, Decimal, Direction, FramePlace, HeadPlace, LevelPlaces, LinePlace, OpenPlace,
+    PathPlace, QuietPlaces, RequestPlace, RowPlace, WordPlace, places,
 };
 pub use request::{Item, LineLook, Look, Request, Row as FrameRow};
 pub use run::{ReaderFacts, run_readers};
 pub use source::{DiskFiles, FileBytes};
 pub use tree::{
-    Entry as TreeEntry, EntryKind, PartTree, Reason, Row, Sign, TreeFacts, TreeInput, tree_rows,
+    Entry as TreeEntry, EntryKind, PartTree, Reason, Row, Sign, Top, TopFolder, TreeFacts,
+    TreeInput, tree_rows,
 };
 
 /// Makes the map data of a tree, as the command `map` does (07a): runs the

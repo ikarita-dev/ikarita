@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 820,
+      "width": 964,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 760,
+        "width": 904,
         "height": 342,
         "heightNow": 342
       },
@@ -76,17 +76,27 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "crates",
+            790,
+            182
+          ]
+        ]
+      }
     },
     {
       "open": "crate:limit-boxes",
-      "width": 1058,
+      "width": 1202,
       "height": 628,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 998,
+        "width": 1142,
         "height": 492,
         "heightNow": 492
       },
@@ -328,17 +338,27 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "crates/limit-boxes/src",
+            1028,
+            182
+          ]
+        ]
+      }
     },
     {
       "open": "crate:limit-drawn",
-      "width": 1058,
+      "width": 1202,
       "height": 778,
       "rowCount": 6,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 998,
+        "width": 1142,
         "height": 642,
         "heightNow": 642
       },
@@ -701,17 +721,27 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "crates/limit-drawn/src",
+            1028,
+            182
+          ]
+        ]
+      }
     },
     {
       "open": "crate:limit-lines",
-      "width": 1058,
+      "width": 1202,
       "height": 778,
       "rowCount": 6,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 998,
+        "width": 1142,
         "height": 642,
         "heightNow": 642
       },
@@ -1085,17 +1115,27 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "crates/limit-lines/src",
+            1028,
+            182
+          ]
+        ]
+      }
     },
     {
       "open": "crate:limit-rank",
-      "width": 820,
+      "width": 964,
       "height": 628,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 760,
+        "width": 904,
         "height": 492,
         "heightNow": 492
       },
@@ -1271,7 +1311,17 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "crates/limit-rank/src",
+            790,
+            182
+          ]
+        ]
+      }
     }
   ],
   "compared": null

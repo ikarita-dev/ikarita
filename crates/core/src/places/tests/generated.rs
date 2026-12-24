@@ -110,6 +110,7 @@ fn picture(random: &mut Random) -> LevelPicture {
         head: Some(head),
         outside,
         request: None,
+        quiet: Vec::new(),
     }
 }
 

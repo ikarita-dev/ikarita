@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-core::request::head"
-description: "The head of the frame of an App with a request (33a, \"The head of the frame\"): how many folders are drawn, and the names of the others, so that a person knows that no folder is forgotten."
+description: "The top folders of a picture (33a, D759): each folder at the top of the App, or of the repository, has a box; one with no part gets a quiet box."
 x-ikarita-format: "1"
 ---
 
@@ -14,9 +14,8 @@ x-ikarita-format: "1"
 
 ## What it does
 
-> The head of the frame of an App with a request (33a, "The head of the
-> frame"): how many folders are drawn, and the names of the others, so
-> that a person knows that no folder is forgotten.
+> The top folders of a picture (33a, D759): each folder at the top of the
+> App, or of the repository, has a box; one with no part gets a quiet box.
 
 ## Entry points and pages
 
@@ -24,8 +23,9 @@ None.
 
 ## Uses
 
-- [module `ikarita-core::levels`](../levels.md) · approximate · `use` line · [`crates/core/src/request/head.rs:8`](../../../../../crates/core/src/request/head.rs#L8)
-- [module `ikarita-core::tree`](../tree.md) · approximate · `use` line · [`crates/core/src/request/head.rs:9`](../../../../../crates/core/src/request/head.rs#L9)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/request/head.rs:4`](../../../../../crates/core/src/request/head.rs#L4)
+- [module `ikarita-core::levels`](../levels.md) · approximate · `use` line · [`crates/core/src/request/head.rs:6`](../../../../../crates/core/src/request/head.rs#L6)
+- [module `ikarita-core::tree`](../tree.md) · approximate · `use` line · [`crates/core/src/request/head.rs:7`](../../../../../crates/core/src/request/head.rs#L7)
 
 ## Used by
 
@@ -35,9 +35,11 @@ None.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_core__levels["module levels"]:::outside
   crate__ikarita_core__request__head["module head"]:::this
   crate__ikarita_core__tree["module tree"]:::outside
+  crate__ikarita_core__request__head -.-> crate__ikarita_model
   crate__ikarita_core__request__head -.-> crate__ikarita_core__levels
   crate__ikarita_core__request__head -.-> crate__ikarita_core__tree
   classDef this stroke-width:3px

@@ -13,6 +13,7 @@ use std::collections::HashSet;
 use ikarita_model::{Map, Relation, StableName};
 
 use crate::request::{Request, with_request};
+use crate::tree::TopFolder;
 
 pub use folders::{FOLDER_PREFIX, Folder, Folders, folder_name, folders, is_folder, part_folder};
 pub(crate) use index::Index;
@@ -68,6 +69,9 @@ pub struct LevelPicture {
     pub outside: Vec<(StableName, String, String)>,
     /// The frames and the words of an App with a request (33a).
     pub request: Option<Request>,
+    /// The folders at the top with no part of the picture in their box, in
+    /// the order of the list "Parts" (33a, D759).
+    pub quiet: Vec<TopFolder>,
 }
 
 /// One box of the path row: the name of a folder or a part, `None` for the
@@ -173,6 +177,7 @@ impl Level {
             head: None,
             outside: Vec::new(),
             request: self.request.clone(),
+            quiet: Vec::new(),
         }
     }
 

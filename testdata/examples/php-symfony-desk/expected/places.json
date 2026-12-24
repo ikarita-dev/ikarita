@@ -268,15 +268,15 @@
     },
     {
       "open": "php-app:api",
-      "width": 582,
-      "height": 480,
+      "width": 781,
+      "height": 610,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 522,
-        "height": 192,
-        "heightNow": 192
+        "width": 721,
+        "height": 322,
+        "heightNow": 322
       },
       "head": {
         "x": 44,
@@ -334,7 +334,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 190.8,
-          "y": 396,
+          "y": 526,
           "width": 200.4,
           "height": 54
         }
@@ -344,14 +344,44 @@
           "from": "php-folder:api/src",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M410 298L410 318L410 334C410 361.5 291 361.5 291 389",
+          "path": "M410 298L410 448L410 464C410 491.5 291 491.5 291 519",
           "arrow": {
             "x": 291,
-            "y": 396,
+            "y": 526,
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 175,
+        "boxes": [
+          [
+            "api/bin",
+            552,
+            182
+          ],
+          [
+            "api/config",
+            552,
+            234
+          ],
+          [
+            "api/migrations",
+            552,
+            286
+          ],
+          [
+            "api/public",
+            552,
+            338
+          ],
+          [
+            "api/templates/ticket",
+            552,
+            390
+          ]
+        ]
+      }
     },
     {
       "open": "php-folder:api/src",

@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 387,
+      "width": 602,
       "height": 628,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 326.8,
+        "width": 541.8,
         "height": 492,
         "heightNow": 492
       },
@@ -88,7 +88,32 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 191,
+        "boxes": [
+          [
+            "examples/shop-demo",
+            356.8,
+            182
+          ],
+          [
+            "target/debug/build",
+            356.8,
+            234
+          ],
+          [
+            "tools/shop-orphan",
+            356.8,
+            286
+          ],
+          [
+            "vendor",
+            356.8,
+            338
+          ]
+        ]
+      }
     },
     {
       "open": "dir:crates",

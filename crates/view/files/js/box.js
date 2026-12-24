@@ -35,7 +35,9 @@ function levelText(part, ending, width, readers) {
     ]),
     wraps ? element('div', 'label wraps', labelLines(part.label, width - 22)) : element('div', 'label', part.label),
   ];
-  if (part.description) {
+  if (part.line) {
+    lines.push(element('div', 'summary', withCode(part.line)));
+  } else if (part.description) {
     lines.push(element('div', 'summary', withCode(part.description.summary)));
   } else if (!isCode(part)) {
     lines.push(element('div', 'summary', boxFacts(part, width, wraps ? 1 : 2, readers)));
@@ -58,6 +60,8 @@ function levelText(part, ending, width, readers) {
 // 17 px padding on each side.
 function boxFacts(part, width, lines, readers) {
   const room = width - (part.role === 'outside' ? 34 : 22);
+  const chosen = part.chosen && part.facts.find((fact) => fact.name === 'schema');
+  if (chosen) return ['chosen in ', element('code', null, chosen.value)];
   const words = packageWords(part, room, lines, readers);
   if (words) return words;
   const facts = storeFacts(part);

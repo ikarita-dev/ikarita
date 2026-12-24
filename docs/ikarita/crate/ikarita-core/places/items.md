@@ -38,6 +38,8 @@ None.
 - [module `ikarita-core::places::routes`](routes.md) · approximate · `use` line · [`crates/core/src/places/routes.rs:9`](../../../../../crates/core/src/places/routes.rs#L9)
 - [module `ikarita-core::places::rows`](rows.md) · approximate · `use` line · [`crates/core/src/places/rows.rs:7`](../../../../../crates/core/src/places/rows.rs#L7)
 
+Indirect: 1 more part, through the parts above.
+
 ## Neighbours
 
 This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

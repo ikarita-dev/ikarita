@@ -32,7 +32,8 @@ function startMap(data) {
     name: folder.name, role: 'folder', word: 'folder', label: folder.label, parent: folder.holder, folder,
     facts: [], outputs: [], tags: [], entryPoints: [], pages: [], code: { path: folder.path, line: null },
   }]);
-  const parts = new Map([...data.now.parts.map(lift), ...folders]);
+  const quiet = new Map(quietParts(data.levels, models.plain));
+  const parts = new Map([...data.now.parts.map(lift), ...folders, ...quiet]);
   const change = readChange(data);
   const removed = new Map((change ? change.removedParts : []).map(lift));
   const counts = new Map(data.change ? data.change.folders.map((item) => [item.folder, item]) : []);
@@ -70,6 +71,7 @@ function startMap(data) {
       return open === null;
     },
     onLevel: (open, name, view) => Boolean(levelOf(open)) && (name === open
+      || quietPlaces(levelOf(open).places, models.plain).some((place) => place.part === name)
       || levelOf(open).places.boxes.some((place) => place.part === name && (view === 'change' || !place.changeOnly))),
   };
 
@@ -112,7 +114,9 @@ function startMap(data) {
   }
   // The level of a part, with the part selected (12d).
   function showPart(name) {
-    if (name === state.open) select(name);
+    const shown = [...levelOf(state.open).places.boxes, ...quietPlaces(levelOf(state.open).places, models.plain)];
+    // An item of a picture with frames, or a quiet box, is selected there.
+    if (name === state.open || shown.some((place) => place.part === name && !place.changeOnly && (place.look || !place.band))) select(name);
     else if (removed.has(name)) go({ ...state, open: removedPlace(name).open, sel: removedPlace(name).box });
     else go({ ...state, open: parts.get(name).parent, sel: name });
   }
@@ -120,6 +124,7 @@ function startMap(data) {
 
   const world = {
     get view() { return state.view; },
+    nodes: models.plain.nodes,
     parts, removed, levels, change, links, relations: data.now.relations, compared: data.compared,
     ages: new Map(data.ages.map((age) => [age.part, age])),
     limits: limitsOf(data.now.notLookedFor, parts),
@@ -153,7 +158,7 @@ function startMap(data) {
     ? editor({ element, describe }, data, () => go({ ...state }, { replace: true })) : (part, texts) => texts;
   const tree = makeTree(byId('aside'), {
     models, removed, open: openLevel, markOf: treeMark,
-    isBox: (key) => levels.has(key) && key.startsWith('dir:'),
+    isBox: (key) => quiet.has(key) || (levels.has(key) && key.startsWith('dir:')),
     show: (name) => (name === null ? levelOne() : showPart(name)),
     canOpen: (name) => name !== '' && insideOf(levelOf(name), state.view === 'change') > 0,
     light: (name, on) => {
@@ -167,7 +172,7 @@ function startMap(data) {
     const level = levelOf(state.open);
     const focused = document.activeElement && document.activeElement.closest ? document.activeElement.closest('.box') : null;
     const texts = level.places.path.map((item) => pathLabel(item, drawn, data.repository));
-    drawLevel(svg, { level, parts: drawn, levels, relations: data.now.relations, view: state.view, counts, texts, open: openLevel, go: pathActions.go }, entering);
+    drawLevel(svg, { level, model: models.plain, parts: drawn, levels, relations: data.now.relations, view: state.view, counts, texts, open: openLevel, go: pathActions.go }, entering);
     document.title = `{{NAME}} — ${texts.join(' › ')}`;
     // A part that the view does not show is not selected (12f).
     if (state.sel !== null && boxesOf(svg, state.sel).length === 0) state.sel = null;

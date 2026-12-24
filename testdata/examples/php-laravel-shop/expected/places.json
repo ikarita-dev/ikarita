@@ -301,28 +301,28 @@
     },
     {
       "open": "php-app:.",
-      "width": 1296,
+      "width": 1476,
       "height": 1026,
       "rowCount": 2,
       "frame": {
         "x": 96,
         "y": 96,
-        "width": 1176,
+        "width": 1356,
         "height": 636,
         "heightNow": 636
       },
       "head": {
         "x": 120,
         "y": 106,
-        "width": 300.8,
+        "width": 286.4,
         "height": 28,
-        "text": "Laravel app shop · 5 of 8 folders drawn"
+        "text": "Laravel app shop · 5 files at the top"
       },
       "path": [
         {
           "name": null,
           "text": "php-laravel-shop",
-          "x": 556,
+          "x": 646,
           "y": 24,
           "width": 148.8,
           "height": 34
@@ -330,13 +330,13 @@
         {
           "name": "php-app:.",
           "text": "shop",
-          "x": 738.8,
+          "x": 828.8,
           "y": 24,
           "width": 73.2,
           "height": 34
         }
       ],
-      "contains": "M775.4 58V96",
+      "contains": "M865.4 58V96",
       "boxes": [
         {
           "part": "route-file:routes",
@@ -351,19 +351,6 @@
           "look": "large",
           "name": "routes/",
           "text": "2 URLs"
-        },
-        {
-          "part": "config-folder:config",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 0,
-          "x": 120,
-          "y": 369,
-          "width": 228,
-          "height": 30,
-          "look": "small",
-          "name": "config/"
         },
         {
           "part": "php-folder:app",
@@ -548,7 +535,21 @@
           "width": 276,
           "height": 96,
           "look": "large",
-          "name": "public/"
+          "name": "public/",
+          "text": "1 .ico"
+        },
+        {
+          "part": "config-folder:config",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1272,
+          "y": 196,
+          "width": 156,
+          "height": 42,
+          "look": "small",
+          "name": "config/"
         },
         {
           "part": "database:mysql",
@@ -757,11 +758,25 @@
           "y": 279
         }
       },
-      "aside": {
-        "text": "not drawn: bootstrap, database, tests, and the files at the top",
-        "x": 832,
-        "y": 106,
-        "width": 416
+      "quiet": {
+        "width": 156,
+        "boxes": [
+          [
+            "bootstrap",
+            1272,
+            144
+          ],
+          [
+            "database",
+            1272,
+            248
+          ],
+          [
+            "tests/Feature",
+            1272,
+            300
+          ]
+        ]
       }
     },
     {

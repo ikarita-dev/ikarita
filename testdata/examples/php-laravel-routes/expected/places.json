@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 416,
+      "width": 596,
       "height": 628,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 355.6,
+        "width": 535.6,
         "height": 492,
         "heightNow": 492
       },
@@ -88,7 +88,32 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 156,
+        "boxes": [
+          [
+            "app",
+            385.6,
+            182
+          ],
+          [
+            "bootstrap",
+            385.6,
+            234
+          ],
+          [
+            "resources",
+            385.6,
+            286
+          ],
+          [
+            "routes",
+            385.6,
+            338
+          ]
+        ]
+      }
     },
     {
       "open": "js-folder:resources",
@@ -596,28 +621,28 @@
     },
     {
       "open": "php-app:.",
-      "width": 1368,
+      "width": 1572,
       "height": 924,
       "rowCount": 2,
       "frame": {
         "x": 96,
         "y": 96,
-        "width": 1248,
+        "width": 1452,
         "height": 636,
         "heightNow": 636
       },
       "head": {
         "x": 120,
         "y": 106,
-        "width": 308,
+        "width": 300.8,
         "height": 28,
-        "text": "Laravel app bakery · 3 of 5 folders drawn"
+        "text": "Laravel app bakery · 4 files at the top"
       },
       "path": [
         {
           "name": null,
           "text": "php-laravel-routes",
-          "x": 576.4,
+          "x": 678.4,
           "y": 24,
           "width": 164.4,
           "height": 34
@@ -625,13 +650,13 @@
         {
           "name": "php-app:.",
           "text": "bakery",
-          "x": 774.8,
+          "x": 876.8,
           "y": 24,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M819.2 58V96",
+      "contains": "M921.2 58V96",
       "boxes": [
         {
           "part": "route-file:routes",
@@ -1145,22 +1170,31 @@
           "y": 279
         }
       },
-      "aside": {
-        "text": "not drawn: bootstrap, packages, and the files at the top",
-        "x": 950,
-        "y": 106,
-        "width": 370
+      "quiet": {
+        "width": 180,
+        "boxes": [
+          [
+            "bootstrap",
+            1344,
+            144
+          ],
+          [
+            "packages/loyalty",
+            1344,
+            196
+          ]
+        ]
       }
     },
     {
       "open": "php-app:packages/loyalty",
-      "width": 502,
+      "width": 682,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 442,
+        "width": 622,
         "height": 192,
         "heightNow": 192
       },
@@ -1203,7 +1237,17 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 156,
+        "boxes": [
+          [
+            "packages/loyalty/routes",
+            472,
+            182
+          ]
+        ]
+      }
     },
     {
       "open": "php-folder:app",

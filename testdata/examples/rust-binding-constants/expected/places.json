@@ -136,13 +136,13 @@
     },
     {
       "open": "crate:files-worker",
-      "width": 820,
+      "width": 964,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 760,
+        "width": 904,
         "height": 342,
         "heightNow": 342
       },
@@ -285,7 +285,17 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "src",
+            790,
+            182
+          ]
+        ]
+      }
     }
   ],
   "compared": null

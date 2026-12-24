@@ -18,6 +18,7 @@ mod number;
 mod of_request;
 mod output;
 mod path;
+mod quiet;
 mod routes;
 mod rows;
 
@@ -28,8 +29,10 @@ use crate::request::Look;
 
 pub(crate) use items::{outside_size, path_width};
 pub use number::Decimal;
-pub use of_request::{AsidePlace, RequestPlace, RowPlace, WordPlace};
+pub use of_request::{RequestPlace, RowPlace, WordPlace};
 pub(crate) use of_request::{head_width, path_places};
+pub use quiet::QuietPlaces;
+pub(crate) use quiet::{Block, QUIET_HEIGHT, quiet_width};
 
 /// The size of a box of the band `code` or `store`, and of the box of the
 /// open part (08a).
@@ -148,8 +151,8 @@ pub struct LevelPlaces {
     pub rows: Vec<RowPlace>,
     /// The line of the request, into the way in (33a).
     pub request: Option<RequestPlace>,
-    /// The folders that a picture of a request does not draw.
-    pub aside: Option<AsidePlace>,
+    /// The top folders with no part in the picture (33a, D759).
+    pub quiet: Option<QuietPlaces>,
     /// The places that the structure view and the impact view draw, when
     /// they are not these (08a, "The places of now"; D271): the same
     /// picture without the boxes of the change view only and without the
@@ -271,7 +274,13 @@ pub fn places(picture: &LevelPicture) -> LevelPlaces {
     if let Some(request) = &picture.request {
         return crate::request::places(picture, request);
     }
-    let level = items::Level::new(picture);
+    quiet::with_block(picture, |least| parts_places(picture, least))
+}
+
+/// The places of the parts, with a frame of at least the height `least`.
+fn parts_places(picture: &LevelPicture, least: f64) -> LevelPlaces {
+    let mut level = items::Level::new(picture);
+    level.least = least;
     // 1. The rows and the order of the boxes of now.
     let (mut rows, limit) = aspect::page_rows(&level);
     let mut placement = layout::place(&level, &rows, false);

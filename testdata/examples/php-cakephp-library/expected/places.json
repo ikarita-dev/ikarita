@@ -154,28 +154,28 @@
     },
     {
       "open": "php-app:.",
-      "width": 1248,
+      "width": 1428,
       "height": 756,
       "rowCount": 2,
       "frame": {
         "x": 96,
         "y": 96,
-        "width": 1128,
+        "width": 1308,
         "height": 468,
         "heightNow": 468
       },
       "head": {
         "x": 120,
         "y": 106,
-        "width": 279.2,
+        "width": 257.6,
         "height": 28,
-        "text": "CakePHP app . · 5 of 6 folders drawn"
+        "text": "CakePHP app . · 1 file at the top"
       },
       "path": [
         {
           "name": null,
           "text": "php-cakephp-library",
-          "x": 520.9,
+          "x": 610.9,
           "y": 24,
           "width": 172.2,
           "height": 34
@@ -183,13 +183,13 @@
         {
           "name": "php-app:.",
           "text": ".",
-          "x": 727.1,
+          "x": 817.1,
           "y": 24,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M763.1 58V96",
+      "contains": "M853.1 58V96",
       "boxes": [
         {
           "part": "config-folder:config",
@@ -217,19 +217,6 @@
           "look": "large",
           "name": "routes.php",
           "text": "1 URL"
-        },
-        {
-          "part": "php-folder:plugins",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 0,
-          "x": 120,
-          "y": 369,
-          "width": 276,
-          "height": 30,
-          "look": "small",
-          "name": "plugins/"
         },
         {
           "part": "php-folder:src",
@@ -323,7 +310,21 @@
           "width": 264,
           "height": 96,
           "look": "large",
-          "name": "webroot/"
+          "name": "webroot/",
+          "text": "1 .css"
+        },
+        {
+          "part": "php-folder:plugins",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1224,
+          "y": 196,
+          "width": 156,
+          "height": 42,
+          "look": "small",
+          "name": "plugins/Fines/"
         },
         {
           "part": "database:mysql",
@@ -342,11 +343,11 @@
           "from": "php-folder:plugins",
           "to": "database:mysql",
           "removed": false,
-          "path": "M396 396L460 396Q468 396 468 404L468 640Q468 648 476 648L545 648",
+          "path": "M1224 216L1196 216Q1188 216 1188 224L1188 640Q1188 648 1180 648L763 648",
           "arrow": {
-            "x": 552,
+            "x": 756,
             "y": 648,
-            "direction": "right"
+            "direction": "left"
           },
           "quiet": true
         },
@@ -354,11 +355,11 @@
           "from": "php-folder:plugins",
           "to": "php-folder:src/Model",
           "removed": false,
-          "path": "M396 384L510 384Q516 384 516 390L516 389",
+          "path": "M1380 228L1386 228Q1392 228 1392 234L1392 412Q1392 420 1384 420L811 420",
           "arrow": {
-            "x": 516,
-            "y": 396,
-            "direction": "down"
+            "x": 804,
+            "y": 420,
+            "direction": "left"
           },
           "quiet": true
         },
@@ -426,11 +427,11 @@
           "from": "php-folder:src/Model",
           "to": "php-folder:plugins",
           "removed": false,
-          "path": "M528 396L528 380Q528 372 520 372L403 372",
+          "path": "M804 408L1204 408Q1212 408 1212 400L1212 234Q1212 228 1218 228L1217 228",
           "arrow": {
-            "x": 396,
-            "y": 372,
-            "direction": "left"
+            "x": 1224,
+            "y": 228,
+            "direction": "right"
           },
           "quiet": true
         },
@@ -474,11 +475,15 @@
           "y": 231
         }
       },
-      "aside": {
-        "text": "not drawn: bin, and the files at the top",
-        "x": 936,
-        "y": 106,
-        "width": 264
+      "quiet": {
+        "width": 156,
+        "boxes": [
+          [
+            "bin",
+            1224,
+            144
+          ]
+        ]
       }
     },
     {

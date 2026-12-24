@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 423,
+      "width": 567,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 362.8,
+        "width": 506.8,
         "height": 342,
         "heightNow": 342
       },
@@ -66,19 +66,29 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "crates",
+            392.8,
+            182
+          ]
+        ]
+      }
     }
   ],
   "compared": [
     {
       "open": null,
-      "width": 423,
+      "width": 567,
       "height": 628,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 362.8,
+        "width": 506.8,
         "height": 492,
         "heightNow": 342
       },
@@ -158,7 +168,17 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "crates",
+            392.8,
+            182
+          ]
+        ]
+      }
     }
   ]
 }

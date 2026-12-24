@@ -114,13 +114,13 @@
     },
     {
       "open": "crate:forms",
-      "width": 820,
+      "width": 964,
       "height": 480,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 760,
+        "width": 904,
         "height": 192,
         "heightNow": 192
       },
@@ -208,7 +208,17 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "rust/src",
+            790,
+            182
+          ]
+        ]
+      }
     },
     {
       "open": "go-module:go",

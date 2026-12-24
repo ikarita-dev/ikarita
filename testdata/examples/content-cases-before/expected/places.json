@@ -279,13 +279,13 @@
     },
     {
       "open": "js-app:apps/guide",
-      "width": 416,
+      "width": 560,
       "height": 480,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 355.6,
+        "width": 499.6,
         "height": 192,
         "heightNow": 192
       },
@@ -351,17 +351,27 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "apps/guide/docs",
+            385.6,
+            182
+          ]
+        ]
+      }
     },
     {
       "open": "js-app:apps/lessons",
-      "width": 430,
+      "width": 621,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 370,
+        "width": 561,
         "height": 342,
         "heightNow": 342
       },
@@ -449,7 +459,17 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 167,
+        "boxes": [
+          [
+            "apps/lessons/content/lessons",
+            400,
+            182
+          ]
+        ]
+      }
     },
     {
       "open": "js-app:apps/menu",
@@ -517,13 +537,13 @@
     },
     {
       "open": "js-app:apps/pages",
-      "width": 416,
+      "width": 560,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 355.6,
+        "width": 499.6,
         "height": 342,
         "heightNow": 342
       },
@@ -611,17 +631,27 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "apps/pages/posts",
+            385.6,
+            182
+          ]
+        ]
+      }
     },
     {
       "open": "js-app:apps/paths",
-      "width": 416,
+      "width": 599,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 355.6,
+        "width": 538.6,
         "height": 342,
         "heightNow": 342
       },
@@ -709,7 +739,27 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 159,
+        "boxes": [
+          [
+            "apps/paths/data",
+            385.6,
+            182
+          ],
+          [
+            "apps/paths/public",
+            385.6,
+            234
+          ],
+          [
+            "apps/paths/tests/fixtures",
+            385.6,
+            286
+          ]
+        ]
+      }
     },
     {
       "open": "js-app:apps/shop",
@@ -833,13 +883,13 @@
     },
     {
       "open": "js-app:apps/tool",
-      "width": 474,
+      "width": 618,
       "height": 480,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 413.2,
+        "width": 557.2,
         "height": 192,
         "heightNow": 192
       },
@@ -905,17 +955,27 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "apps/tool/words",
+            443.2,
+            182
+          ]
+        ]
+      }
     },
     {
       "open": "js-app:apps/walk",
-      "width": 409,
+      "width": 553,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 348.4,
+        "width": 492.4,
         "height": 342,
         "heightNow": 342
       },
@@ -1003,7 +1063,17 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "apps/walk/notes",
+            378.4,
+            182
+          ]
+        ]
+      }
     },
     {
       "open": "js-app:apps/web",

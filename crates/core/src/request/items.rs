@@ -191,7 +191,23 @@ fn template_files(part: &Part, inside: &[&Part]) -> Option<String> {
 /// Keeps at most `most` items in each frame, the stations first (33a): the
 /// others are the number of the last row.
 pub(super) fn cut(items: &mut Vec<Item>, rows: &mut Vec<Row>, most: usize) -> usize {
-    let big = items.iter().filter(|item| item.is_big()).count();
+    cut_but(items, rows, most, Item::is_big)
+}
+
+/// The same for the items of the App: each folder at the top stays (D759).
+pub(super) fn cut_top(items: &mut Vec<Item>, most: usize) -> usize {
+    cut_but(items, &mut Vec::new(), most, |item| {
+        item.is_big() || item.name.ends_with('/')
+    })
+}
+
+fn cut_but(
+    items: &mut Vec<Item>,
+    rows: &mut Vec<Row>,
+    most: usize,
+    stays: impl Fn(&Item) -> bool,
+) -> usize {
+    let big = items.iter().filter(|item| stays(item)).count();
     let room = most.saturating_sub(big);
     let small = items.len() - big;
     let mut more = 0;
@@ -203,8 +219,8 @@ pub(super) fn cut(items: &mut Vec<Item>, rows: &mut Vec<Row>, most: usize) -> us
     };
     let mut kept = 0;
     items.retain(|item| {
-        kept += usize::from(!item.is_big());
-        let stays = item.is_big() || kept <= room;
+        kept += usize::from(!stays(item));
+        let stays = stays(item) || kept <= room;
         more += usize::from(!stays);
         stays
     });

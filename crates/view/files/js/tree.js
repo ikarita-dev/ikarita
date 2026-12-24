@@ -4,8 +4,7 @@
 // shape of its box (12d).
 function rowIcon(node) {
   if (node.alone) return partIcon(node.part);
-  const paths = node.folder ? ['M0.5 0.5H5L6.5 2.5H13.5V10.5H0.5Z', 'M0.5 4H13.5'] : ['M2.5 0.5H8L11.5 4V10.5H2.5Z'];
-  return svgElement('svg', { class: 'icon folder-icon', width: 14, height: 11, 'aria-hidden': 'true' }, paths.map((d) => svgElement('path', { d })));
+  return pathIcon(node.folder);
 }
 
 // The marks of a file and a folder with no box in the change view.
@@ -163,7 +162,11 @@ function makeTree(aside, world) {
     const name = target(node, event);
     focusKey = key;
     if (key === '') world.show(null);
-    else if (name !== null) world.show(name);
+    else if (name !== null) {
+      // The row of a quiet box opens too (D759).
+      if (!node.part && node.children.length > 0) expanded.add(key);
+      world.show(name);
+    }
     else if (node.children.length > 0) toggle(key);
     else focusRow(rowOf(key));
   };

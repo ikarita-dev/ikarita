@@ -13,6 +13,7 @@ use ikarita_model::Map;
 
 use super::extra::compare;
 use super::harness::{Run, Update};
+use super::tree_list::list_of;
 
 /// The name of the expected file of the places.
 pub const PLACES: &str = "places.json";
@@ -30,11 +31,13 @@ pub fn all_places(
     repository: &str,
 ) -> Result<Vec<LevelPlaces>, String> {
     let now = &made.map;
+    // Each file of the tree has a reason in the facts of the list.
+    let list = list_of(made, made.tree.reasons.keys().cloned());
     let all: Vec<LevelPlaces> = page_levels(now, compared)
         .iter()
         .map(|level| {
             let picture = level.page_picture(now, repository);
-            places(&picture.with_folders(&made.tree))
+            places(&picture.with_top(now, &made.tree, &list))
         })
         .collect();
     let broken: Vec<String> = all

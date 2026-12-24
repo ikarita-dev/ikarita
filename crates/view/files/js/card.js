@@ -84,6 +84,7 @@ function aboutSection(part, removed, world) {
 // In the order of the small card; the large card puts "Uses" and "Used
 // by" in its second column.
 function cardSections(part, removed, world) {
+  if (part.quiet) return element('div', 'card-columns', element('div', 'column-a', quietSections(part, world)));
   const left = [part.folder ? insideSection(part, world) : aboutSection(part, removed, world)];
   // "Used for" comes first: what the app uses the service for (D322).
   if (!removed && (part.role === 'outside' || part.role === 'data')) left.unshift(usedForSection(part, world));

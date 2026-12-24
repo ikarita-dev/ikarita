@@ -124,7 +124,7 @@ pub(super) fn output(
         lines,
         rows: Vec::new(),
         request: None,
-        aside: None,
+        quiet: None,
         now: None,
     }
 }

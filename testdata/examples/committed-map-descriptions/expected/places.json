@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 582,
+      "width": 726,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 522,
+        "width": 666,
         "height": 192,
         "heightNow": 192
       },
@@ -54,17 +54,27 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "src",
+            552,
+            182
+          ]
+        ]
+      }
     },
     {
       "open": "crate:notes",
-      "width": 820,
+      "width": 964,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 760,
+        "width": 904,
         "height": 342,
         "heightNow": 342
       },
@@ -140,7 +150,22 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "src",
+            790,
+            182
+          ],
+          [
+            "tools/fmt",
+            790,
+            234
+          ]
+        ]
+      }
     },
     {
       "open": "go-module:tools/fmt",

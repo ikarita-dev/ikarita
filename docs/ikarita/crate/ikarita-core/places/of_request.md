@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-core::places::of_request"
-description: "The places that only the picture of a request has (33a): the rows of the frames, the words, the line of the request and the quiet text."
+description: "The places that only the picture of a request has (33a): the rows of the frames, the words and the line of the request."
 x-ikarita-format: "1"
 ---
 
@@ -15,7 +15,7 @@ x-ikarita-format: "1"
 ## What it does
 
 > The places that only the picture of a request has (33a): the rows of the
-> frames, the words, the line of the request and the quiet text.
+> frames, the words and the line of the request.
 
 ## Entry points and pages
 

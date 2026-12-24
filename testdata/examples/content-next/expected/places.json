@@ -70,13 +70,13 @@
     },
     {
       "open": "js-app:.",
-      "width": 582,
+      "width": 726,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 522,
+        "width": 666,
         "height": 342,
         "heightNow": 342
       },
@@ -175,7 +175,17 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "content",
+            552,
+            182
+          ]
+        ]
+      }
     },
     {
       "open": "js-folder:app",

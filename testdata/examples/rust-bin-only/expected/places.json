@@ -58,13 +58,13 @@
     },
     {
       "open": "crate:shop-tasks",
-      "width": 409,
+      "width": 553,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 348.4,
+        "width": 492.4,
         "height": 192,
         "heightNow": 192
       },
@@ -107,17 +107,27 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "shop-tasks/src/bin",
+            378.4,
+            182
+          ]
+        ]
+      }
     },
     {
       "open": "crate:shop-worker",
-      "width": 416,
+      "width": 560,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 355.6,
+        "width": 499.6,
         "height": 192,
         "heightNow": 192
       },
@@ -160,7 +170,17 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "shop-worker/src",
+            385.6,
+            182
+          ]
+        ]
+      }
     }
   ],
   "compared": null

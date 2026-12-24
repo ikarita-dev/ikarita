@@ -124,7 +124,23 @@ pub(super) fn line_of(part: &Part, inside: &[&Part]) -> Option<String> {
     if part.stations.contains(&Station::Data) {
         return data(part, inside);
     }
+    if part.stations.contains(&Station::Browser) {
+        return value(FactName::Files).map(files);
+    }
     None
+}
+
+/// `526 .svg, 79 .css, 102 other`: the two largest kinds of files.
+fn files(all: &str) -> String {
+    let groups: Vec<&str> = all.split(", ").collect();
+    let [one, two, rest @ ..] = groups.as_slice() else {
+        return all.to_owned();
+    };
+    let number = |group: &&str| group.split(' ').next()?.parse::<usize>().ok();
+    match rest.iter().filter_map(number).sum::<usize>() {
+        0 => all.to_owned(),
+        other => format!("{one}, {two}, {other} other"),
+    }
 }
 
 /// `25 files for /admins, 16 files for /`.

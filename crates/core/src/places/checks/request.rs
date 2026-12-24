@@ -2,7 +2,7 @@
 //! tests"): each part is in the frame of its folder and in no other, no
 //! line crosses a box or a row, and no word is on a line, a box or a word.
 
-use super::super::{BoxPlace, LevelPlaces, LinePlace, WordPlace};
+use super::super::{BoxPlace, LevelPlaces, LinePlace, QUIET_HEIGHT, WordPlace};
 use super::{Rect, near};
 use crate::request::Look;
 
@@ -51,6 +51,23 @@ fn inside(rect: Rect, frame: Rect) -> bool {
         && rect.bottom() <= frame.bottom()
 }
 
+/// The quiet boxes of the top folders (33a, D759).
+pub(super) fn quiet(placed: &LevelPlaces) -> Vec<(String, Rect)> {
+    let Some(quiet) = &placed.quiet else {
+        return Vec::new();
+    };
+    let boxes = quiet.boxes.iter().map(|(path, x, y)| {
+        let rect = Rect {
+            x: x.value(),
+            y: y.value(),
+            width: quiet.width.value(),
+            height: f64::from(QUIET_HEIGHT),
+        };
+        (format!("(folder {path})"), rect)
+    });
+    boxes.collect()
+}
+
 /// Each break of the rules, as a text.
 pub(super) fn problems(placed: &LevelPlaces) -> Vec<String> {
     let mut problems = folders(placed);
@@ -69,6 +86,7 @@ pub(super) fn problems(placed: &LevelPlaces) -> Vec<String> {
         };
         (format!("(row {})", row.text), rect)
     }));
+    solid.extend(quiet(placed));
     for (at, (name, rect)) in solid.iter().enumerate() {
         for (other, other_rect) in &solid[at + 1..] {
             if rect.overlaps(*other_rect) {

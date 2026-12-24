@@ -6,6 +6,8 @@ use ikarita_model::{StableName, Station};
 
 use super::shapes::{GRID, Rect, on_grid, text_width};
 use super::{Item, Look};
+use crate::places::{Block, QUIET_HEIGHT, quiet_width};
+use crate::tree::TopFolder;
 
 mod sizes;
 
@@ -65,6 +67,8 @@ pub(super) struct Layout<'a> {
     /// A frame before the boxes in it.
     pub boxes: Vec<Placed<'a>>,
     pub rows: Vec<PlacedRow<'a>>,
+    /// The top folders with no part, and the size of their boxes.
+    pub quiet: Vec<(&'a TopFolder, Rect)>,
 }
 
 impl<'a> Layout<'a> {
@@ -80,29 +84,19 @@ impl<'a> Layout<'a> {
             };
             columns[column].push(item);
         }
-        let small: Vec<&Item> = items.iter().filter(|item| !item.is_big()).collect();
         let top = y + HEAD;
         let mut left = x + PAD;
         let mut bottom = top;
         for (at, mut column) in columns.into_iter().enumerate() {
-            let small = if at == 0 { &small[..] } else { &[] };
-            if column.is_empty() && small.is_empty() {
+            if column.is_empty() {
                 continue;
             }
             column.sort_by_key(|item| item.stations.first().copied());
-            let width = column
-                .iter()
-                .chain(small)
-                .map(|item| need(item))
-                .max()
-                .unwrap_or(0);
+            let width = column.iter().map(|item| need(item)).max().unwrap_or(0);
             let mut next = top;
             let first = (layout.boxes.len(), layout.rows.len());
             for item in column {
                 next = layout.item(item, left, next, width) + GAP;
-            }
-            if !small.is_empty() {
-                next = layout.small(small, 1, left, next - GRID, width) + GAP;
             }
             if at == 0 && more > 0 {
                 next = layout.more(app, more, left, next - GAP, width) + GAP;
@@ -126,6 +120,62 @@ impl<'a> Layout<'a> {
             height: bottom + APP_BOTTOM - y,
         };
         layout
+    }
+
+    /// Places the quiet boxes at the right in the frame, where no line
+    /// passes (33a, D759): the top folders with no part, and the parts at the
+    /// top that are no station, together in the order of the list. `size`
+    /// gives the size of the picture for a size of the frame.
+    pub(super) fn quiet(
+        &mut self,
+        items: &'a [Item],
+        folders: &'a [TopFolder],
+        size: impl Fn(i32, i32) -> (f64, f64),
+    ) {
+        let mut all: Vec<(bool, bool, &str, Result<&'a Item, &'a TopFolder>)> = items
+            .iter()
+            .filter(|item| !item.is_big())
+            .map(|item| {
+                let is_file = !item.name.ends_with('/');
+                (item.removed, is_file, item.name.as_str(), Ok(item))
+            })
+            .chain(
+                folders
+                    .iter()
+                    .map(|f| (false, false, f.name.as_str(), Err(f))),
+            )
+            .collect();
+        if all.is_empty() {
+            return;
+        }
+        all.sort_by_key(|(removed, is_file, name, _)| (*removed, *is_file, *name));
+        let widths = all.iter().map(|(.., name, one)| {
+            let text = match one {
+                Ok(item) => item.text.as_deref(),
+                Err(folder) => folder.word.as_deref(),
+            };
+            quiet_width(name, text)
+        });
+        let width = on_grid(widths.max().unwrap_or(0));
+        let frame = self.frame;
+        let block = Block::best(all.len(), width, f64::from(frame.height), |more, least| {
+            size(frame.width + more, frame.height.max(least))
+        });
+        for (number, (.., one)) in all.into_iter().enumerate() {
+            let (x, y) = block.at(number);
+            let rect = Rect {
+                x: frame.right() + x,
+                y: frame.y + y,
+                width,
+                height: QUIET_HEIGHT,
+            };
+            match one {
+                Ok(item) => self.boxes.push(Placed { item, rect }),
+                Err(folder) => self.quiet.push((folder, rect)),
+            }
+        }
+        self.frame.width = on_grid(frame.width + block.width);
+        self.frame.height = on_grid(frame.height.max(block.height));
     }
 
     /// Moves the first column down, so that the line from the way in to the

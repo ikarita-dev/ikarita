@@ -44,10 +44,18 @@ impl<'a> Drawing<'a> {
         all: bool,
     ) -> Self {
         let empty = picture.open.as_ref();
-        let layout = match empty {
+        let mut layout = match empty {
             Some(app) => Layout::new(app, items, request.more, LEFT, TOP),
             None => Layout::default(),
         };
+        let has_outside = picture.boxes.iter().any(|item| item.band != Band::Code);
+        let below = if has_outside { outside::ROOM } else { 0 };
+        layout.quiet(items, &picture.quiet, |width, height| {
+            (
+                f64::from(width + outside::SIDES),
+                f64::from(height + outside::ABOVE + below),
+            )
+        });
         let mut drawing = Drawing {
             picture,
             request,
@@ -127,6 +135,7 @@ impl<'a> Drawing<'a> {
             .map(|placed| placed.rect)
             .chain(self.outside.iter().map(|(_, rect)| *rect))
             .chain(self.layout.rows.iter().map(|row| row.rect))
+            .chain(self.layout.quiet.iter().map(|(_, rect)| *rect))
             .chain(self.frames().iter().map(|frame| Rect {
                 x: frame.x + GRID + 1,
                 y: frame.y + 1,

@@ -9,6 +9,7 @@ mod homes;
 mod reasons;
 mod rows;
 mod sums;
+mod tops;
 mod words;
 
 #[cfg(test)]
@@ -21,6 +22,7 @@ use ikarita_model::{LeftOutReason, StableName};
 pub use entries::{Entry, EntryKind, Sign};
 pub(crate) use reasons::facts;
 pub use rows::{TreeInput, tree_rows};
+pub use tops::{Top, TopFolder};
 
 /// What the list needs of one tree, beside its map data.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]

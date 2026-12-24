@@ -47,15 +47,15 @@
     },
     {
       "open": "python-app:.",
-      "width": 502,
-      "height": 328,
+      "width": 682,
+      "height": 382,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 442,
-        "height": 192,
-        "heightNow": 192
+        "width": 622,
+        "height": 218,
+        "heightNow": 218
       },
       "head": {
         "x": 44,
@@ -96,7 +96,27 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 156,
+        "boxes": [
+          [
+            "docs",
+            472,
+            182
+          ],
+          [
+            "examples",
+            472,
+            234
+          ],
+          [
+            "tests",
+            472,
+            286
+          ]
+        ]
+      }
     },
     {
       "open": "python-folder:src",

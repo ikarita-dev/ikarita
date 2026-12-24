@@ -47,13 +47,13 @@
     },
     {
       "open": "ruby-app:.",
-      "width": 502,
+      "width": 648,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 442,
+        "width": 588,
         "height": 342,
         "heightNow": 342
       },
@@ -119,7 +119,22 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 122,
+        "boxes": [
+          [
+            "bin",
+            472,
+            182
+          ],
+          [
+            "spec",
+            472,
+            234
+          ]
+        ]
+      }
     },
     {
       "open": "ruby-folder:exe",

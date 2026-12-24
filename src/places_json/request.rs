@@ -4,7 +4,7 @@
 
 use serde::Serialize;
 
-use ikarita_core::{AsidePlace, BoxPlace, LevelPlaces, RequestPlace, RowPlace, WordPlace};
+use ikarita_core::{BoxPlace, LevelPlaces, QuietPlaces, RequestPlace, RowPlace, WordPlace};
 use ikarita_model::StableName;
 
 use super::{ArrowData, Number};
@@ -14,7 +14,7 @@ pub(super) fn is_false(value: &bool) -> bool {
     !value
 }
 
-/// The keys of a level: `rows`, `request` and `aside`.
+/// The keys of a level: `rows`, `request` and `quiet`.
 #[derive(Serialize)]
 pub(super) struct RequestData<'a> {
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -22,7 +22,7 @@ pub(super) struct RequestData<'a> {
     #[serde(skip_serializing_if = "Option::is_none")]
     request: Option<ArrowLine<'a>>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    aside: Option<AsideData<'a>>,
+    quiet: Option<QuietData<'a>>,
 }
 
 impl<'a> RequestData<'a> {
@@ -30,7 +30,7 @@ impl<'a> RequestData<'a> {
         RequestData {
             rows: placed.rows.iter().map(RowData::of).collect(),
             request: placed.request.as_ref().map(ArrowLine::of),
-            aside: placed.aside.as_ref().map(AsideData::of),
+            quiet: placed.quiet.as_ref().map(QuietData::of),
         }
     }
 }
@@ -120,22 +120,23 @@ impl<'a> WordData<'a> {
     }
 }
 
-/// `{ text, x, y, width }`.
+/// `{ width, boxes: [[path, x, y]] }`: the page takes the name and the
+/// reason from the row of the list with this path.
 #[derive(Serialize)]
-struct AsideData<'a> {
-    text: &'a str,
-    x: Number,
-    y: Number,
+struct QuietData<'a> {
     width: Number,
+    boxes: Vec<(&'a str, Number, Number)>,
 }
 
-impl<'a> AsideData<'a> {
-    fn of(aside: &'a AsidePlace) -> Self {
-        AsideData {
-            text: &aside.text,
-            x: Number(aside.x),
-            y: Number(aside.y),
-            width: Number(aside.width),
+impl<'a> QuietData<'a> {
+    fn of(quiet: &'a QuietPlaces) -> Self {
+        QuietData {
+            width: Number(quiet.width),
+            boxes: quiet
+                .boxes
+                .iter()
+                .map(|(path, x, y)| (path.as_str(), Number(*x), Number(*y)))
+                .collect(),
         }
     }
 }

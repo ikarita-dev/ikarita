@@ -239,13 +239,13 @@
     },
     {
       "open": "ruby-app:.",
-      "width": 373,
+      "width": 517,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 312.4,
+        "width": 456.4,
         "height": 192,
         "heightNow": 192
       },
@@ -288,7 +288,17 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "config",
+            342.4,
+            182
+          ]
+        ]
+      }
     },
     {
       "open": "ruby-folder:app",

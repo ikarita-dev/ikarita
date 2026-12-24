@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 582,
+      "width": 734,
       "height": 628,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 522,
+        "width": 674,
         "height": 492,
         "heightNow": 492
       },
@@ -143,7 +143,27 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 128,
+        "boxes": [
+          [
+            "app/models",
+            552,
+            182
+          ],
+          [
+            "config",
+            552,
+            234
+          ],
+          [
+            "lib",
+            552,
+            286
+          ]
+        ]
+      }
     },
     {
       "open": "go-module:cli",
@@ -200,13 +220,13 @@
     },
     {
       "open": "ruby-app:.",
-      "width": 373,
+      "width": 517,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 312.4,
+        "width": 456.4,
         "height": 342,
         "heightNow": 342
       },
@@ -272,7 +292,22 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "cli",
+            342.4,
+            182
+          ],
+          [
+            "config",
+            342.4,
+            234
+          ]
+        ]
+      }
     },
     {
       "open": "ruby-folder:app",

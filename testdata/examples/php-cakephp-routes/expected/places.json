@@ -215,28 +215,28 @@
     },
     {
       "open": "php-app:.",
-      "width": 1296,
+      "width": 1476,
       "height": 492,
       "rowCount": 1,
       "frame": {
         "x": 96,
         "y": 96,
-        "width": 1176,
+        "width": 1356,
         "height": 372,
         "heightNow": 372
       },
       "head": {
         "x": 120,
         "y": 106,
-        "width": 308,
+        "width": 300.8,
         "height": 28,
-        "text": "CakePHP app garden · 5 of 7 folders drawn"
+        "text": "CakePHP app garden · 2 files at the top"
       },
       "path": [
         {
           "name": null,
           "text": "php-cakephp-routes",
-          "x": 540.4,
+          "x": 630.4,
           "y": 24,
           "width": 164.4,
           "height": 34
@@ -244,13 +244,13 @@
         {
           "name": "php-app:.",
           "text": "garden",
-          "x": 738.8,
+          "x": 828.8,
           "y": 24,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M783.2 58V96",
+      "contains": "M873.2 58V96",
       "boxes": [
         {
           "part": "config-folder:config",
@@ -278,32 +278,6 @@
           "look": "large",
           "name": "routes.php",
           "text": "11 URLs, 3 of them under `/api`"
-        },
-        {
-          "part": "js-folder:assets",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 0,
-          "x": 120,
-          "y": 345,
-          "width": 276,
-          "height": 30,
-          "look": "small",
-          "name": "assets/"
-        },
-        {
-          "part": "php-folder:plugins",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 0,
-          "x": 120,
-          "y": 381,
-          "width": 276,
-          "height": 30,
-          "look": "small",
-          "name": "plugins/"
         },
         {
           "part": "php-folder:src",
@@ -467,6 +441,32 @@
           "look": "small",
           "name": "layout/",
           "text": "1 file"
+        },
+        {
+          "part": "js-folder:assets",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1272,
+          "y": 144,
+          "width": 156,
+          "height": 42,
+          "look": "small",
+          "name": "assets/"
+        },
+        {
+          "part": "php-folder:plugins",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1272,
+          "y": 248,
+          "width": 156,
+          "height": 42,
+          "look": "small",
+          "name": "plugins/Seeds/"
         }
       ],
       "lines": [
@@ -474,11 +474,11 @@
           "from": "js-folder:assets",
           "to": "php-folder:src/Controller",
           "removed": false,
-          "path": "M396 348L484 348Q492 348 492 340L492 282Q492 276 498 276L497 276",
+          "path": "M1272 180L846 180Q840 180 840 186L840 185",
           "arrow": {
-            "x": 504,
-            "y": 276,
-            "direction": "right"
+            "x": 840,
+            "y": 192,
+            "direction": "down"
           },
           "quiet": true
         },
@@ -592,11 +592,20 @@
           "y": 231
         }
       },
-      "aside": {
-        "text": "not drawn: bin, webroot, and the files at the top",
-        "x": 924,
-        "y": 106,
-        "width": 324
+      "quiet": {
+        "width": 156,
+        "boxes": [
+          [
+            "bin",
+            1272,
+            196
+          ],
+          [
+            "webroot",
+            1272,
+            300
+          ]
+        ]
       }
     },
     {

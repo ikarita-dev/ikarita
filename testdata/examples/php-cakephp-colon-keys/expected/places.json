@@ -131,28 +131,28 @@
     },
     {
       "open": "php-app:.",
-      "width": 828,
+      "width": 972,
       "height": 444,
       "rowCount": 1,
       "frame": {
         "x": 96,
         "y": 96,
-        "width": 708,
+        "width": 852,
         "height": 324,
         "heightNow": 324
       },
       "head": {
         "x": 120,
         "y": 106,
-        "width": 308,
+        "width": 293.6,
         "height": 28,
-        "text": "CakePHP app market · 2 of 3 folders drawn"
+        "text": "CakePHP app market · 1 file at the top"
       },
       "path": [
         {
           "name": null,
           "text": "php-cakephp-colon-keys",
-          "x": 290.8,
+          "x": 362.8,
           "y": 24,
           "width": 195.6,
           "height": 34
@@ -160,13 +160,13 @@
         {
           "name": "php-app:.",
           "text": "market",
-          "x": 520.4,
+          "x": 592.4,
           "y": 24,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M564.8 58V96",
+      "contains": "M636.8 58V96",
       "boxes": [
         {
           "part": "config-folder:config",
@@ -267,11 +267,15 @@
           "y": 231
         }
       },
-      "aside": {
-        "text": "not drawn: webroot, and the files at the top",
-        "x": 489,
-        "y": 106,
-        "width": 291
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "webroot",
+            804,
+            144
+          ]
+        ]
       }
     },
     {

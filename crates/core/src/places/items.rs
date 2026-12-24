@@ -56,6 +56,9 @@ pub(super) struct Level {
     pub path: Vec<(usize, Option<StableName>, String)>,
     /// The text of the head, when the picture has one.
     pub head: Option<String>,
+    /// The least height of the frame: the block of the quiet boxes needs it
+    /// (33a, D759).
+    pub least: f64,
 }
 
 impl Level {
@@ -176,6 +179,7 @@ impl Level {
             open,
             path,
             head: picture.head.clone(),
+            least: 0.0,
         };
         level.set_ranks();
         level

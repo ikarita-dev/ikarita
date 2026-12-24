@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 820,
+      "width": 964,
       "height": 628,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 760,
+        "width": 904,
         "height": 492,
         "heightNow": 492
       },
@@ -132,19 +132,39 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "assets",
+            790,
+            182
+          ],
+          [
+            "notes",
+            790,
+            234
+          ],
+          [
+            "samples",
+            790,
+            286
+          ]
+        ]
+      }
     },
     {
       "open": "crate:api",
-      "width": 820,
-      "height": 480,
+      "width": 964,
+      "height": 506,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 760,
-        "height": 192,
-        "heightNow": 192
+        "width": 904,
+        "height": 218,
+        "heightNow": 218
       },
       "head": {
         "x": 44,
@@ -213,7 +233,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 193.5,
-          "y": 396,
+          "y": 422,
           "width": 172,
           "height": 54
         },
@@ -224,7 +244,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 399.5,
-          "y": 396,
+          "y": 422,
           "width": 227,
           "height": 54
         }
@@ -234,10 +254,10 @@
           "from": "module:api::plants",
           "to": "content-folder:content",
           "removed": false,
-          "path": "M133.2 298L133.2 318L133.2 334C133.2 361.5 279.5 361.5 279.5 389",
+          "path": "M133.2 298L133.2 344L133.2 360C133.2 387.5 279.5 387.5 279.5 415",
           "arrow": {
             "x": 279.5,
-            "y": 396,
+            "y": 422,
             "direction": "down"
           }
         },
@@ -245,24 +265,44 @@
           "from": "module:api::plants",
           "to": "content-folder:crates/api/data",
           "removed": false,
-          "path": "M210.8 298L210.8 318L210.8 334C210.8 361.5 513 361.5 513 389",
+          "path": "M210.8 298L210.8 344L210.8 360C210.8 387.5 513 387.5 513 415",
           "arrow": {
             "x": 513,
-            "y": 396,
+            "y": 422,
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "crates/api/data",
+            790,
+            182
+          ],
+          [
+            "crates/api/notes",
+            790,
+            234
+          ],
+          [
+            "crates/api/src",
+            790,
+            286
+          ]
+        ]
+      }
     },
     {
       "open": "crate:guide",
-      "width": 373,
+      "width": 553,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 312.4,
+        "width": 492.4,
         "height": 192,
         "heightNow": 192
       },
@@ -305,7 +345,22 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 156,
+        "boxes": [
+          [
+            "crates/guide/src",
+            342.4,
+            182
+          ],
+          [
+            "crates/guide/tips",
+            342.4,
+            234
+          ]
+        ]
+      }
     }
   ],
   "compared": null

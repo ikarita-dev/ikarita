@@ -19,6 +19,24 @@ struct Folder {
     files: BTreeSet<String>,
 }
 
+/// The rows of the list of these files.
+pub fn list_of(made: &CoreMap, paths: impl Iterator<Item = String>) -> PartTree {
+    let entries: Vec<TreeEntry> = paths
+        .map(|path| TreeEntry {
+            path,
+            kind: EntryKind::File,
+            sign: None,
+        })
+        .collect();
+    tree_rows(&TreeInput {
+        now: made,
+        before: None,
+        removed: &[],
+        entries: &entries,
+        leaves: false,
+    })
+}
+
 /// The rows of the list, against the files of `repo/`.
 ///
 /// # Errors
@@ -37,21 +55,7 @@ pub fn check_list(example: &Path, made: &CoreMap) -> Result<(), String> {
             });
         folder.files.insert(name.to_owned());
     }
-    let entries: Vec<TreeEntry> = files
-        .into_keys()
-        .map(|path| TreeEntry {
-            path,
-            kind: EntryKind::File,
-            sign: None,
-        })
-        .collect();
-    let list = tree_rows(&TreeInput {
-        now: made,
-        before: None,
-        removed: &[],
-        entries: &entries,
-        leaves: false,
-    });
+    let list = list_of(made, files.into_keys());
     let mut placed = Vec::new();
     check_folder(&list, &list.rows, &disk, "", &mut placed)?;
     // Each code part has one row; only a part that is no code can be

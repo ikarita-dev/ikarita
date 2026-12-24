@@ -107,7 +107,7 @@
         "y": 106,
         "width": 308,
         "height": 28,
-        "text": "Laravel app recipes · 3 of 4 folders drawn"
+        "text": "Laravel app recipes · 2 files at the top"
       },
       "path": [
         {
@@ -338,12 +338,6 @@
           "x": 12,
           "y": 279
         }
-      },
-      "aside": {
-        "text": "not drawn: content, and the files at the top",
-        "x": 885,
-        "y": 106,
-        "width": 291
       }
     },
     {
