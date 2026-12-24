@@ -112,7 +112,7 @@ pub(crate) fn importmap_of<'a>(
 ) -> Option<(&'a str, &'a Importmap)> {
     repo.importmaps
         .iter()
-        .filter(|(rails, _)| at_or_below(folder, &in_folder(rails, "app/javascript")))
+        .filter(|(rails, map)| at_or_below(folder, &in_folder(rails, map.source.code())))
         .max_by_key(|(rails, _)| rails.len())
         .map(|(rails, map)| (rails.as_str(), map))
 }

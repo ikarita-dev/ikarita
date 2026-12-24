@@ -1,7 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-/// A part of a text that the code gives only when it runs.
-pub(crate) const HOLE: char = '…';
+pub(crate) use ikarita_model::HOLE;
 
 /// Where a path of a route file starts.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -63,6 +62,8 @@ pub(crate) struct Link {
     pub name: String,
     pub args: Vec<Arg>,
     pub line: u32,
+    /// The call as the code writes it, when it sets the time of a schedule.
+    pub written: Option<String>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]

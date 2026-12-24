@@ -1,0 +1,843 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 820,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 236,
+        "height": 28,
+        "text": "php-symfony-schedule · 4 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-symfony-schedule",
+          "x": 320,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        }
+      ],
+      "contains": "M410 64C410 95 162 95 162 126L162 142L162 148",
+      "boxes": [
+        {
+          "part": "symfony-schedule:Cleaner::clean",
+          "band": "job",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "symfony-schedule:CountBikes",
+          "band": "job",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "symfony-schedule:bikes:repair",
+          "band": "job",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "symfony-schedule:Cleaner::clean",
+          "to": "php-app:.",
+          "removed": false,
+          "path": "M172 298C172 321.5 358.3 321.5 358.3 345",
+          "arrow": {
+            "x": 358.3,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "symfony-schedule:CountBikes",
+          "to": "php-app:.",
+          "removed": false,
+          "path": "M410 298L410 345",
+          "arrow": {
+            "x": 410,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "symfony-schedule:bikes:repair",
+          "to": "php-app:.",
+          "removed": false,
+          "path": "M648 298C648 321.5 461.7 321.5 461.7 345",
+          "arrow": {
+            "x": 461.7,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-app:.",
+      "width": 739,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 191.6,
+        "y": 242,
+        "width": 355.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 205.6,
+        "y": 256,
+        "width": 221.6,
+        "height": 28,
+        "text": "Symfony app bikes · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-symfony-schedule",
+          "x": 221.9,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "bikes",
+          "x": 435.9,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M476.4 64C476.4 87 488.2 87 488.2 110L488.2 180C488.2 207 316.4 207 316.4 234L316.4 250L316.4 256",
+      "boxes": [
+        {
+          "part": "symfony-schedule:Cleaner::clean",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 30,
+          "y": 118,
+          "width": 219.2,
+          "height": 54
+        },
+        {
+          "part": "symfony-schedule:CountBikes",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 283.2,
+          "y": 118,
+          "width": 188,
+          "height": 54
+        },
+        {
+          "part": "symfony-schedule:bikes:repair",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 505.2,
+          "y": 118,
+          "width": 203.6,
+          "height": 54
+        },
+        {
+          "part": "php-folder:src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 267.4,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "symfony-schedule:Cleaner::clean",
+          "to": "php-folder:src",
+          "removed": false,
+          "path": "M139.6 172C139.6 203 441 203 441 234L441 250L441 248L441 292C441 297.5 317.7 297.5 317.7 303",
+          "arrow": {
+            "x": 317.7,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "symfony-schedule:CountBikes",
+          "to": "php-folder:src",
+          "removed": false,
+          "path": "M377.2 172C377.2 203 444.2 203 444.2 234L444.2 250L444.2 248L444.2 292C444.2 297.5 369.4 297.5 369.4 303",
+          "arrow": {
+            "x": 369.4,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "symfony-schedule:bikes:repair",
+          "to": "php-folder:src",
+          "removed": false,
+          "path": "M607 172C607 203 447.4 203 447.4 234L447.4 250L447.4 248L447.4 292C447.4 297.5 421.1 297.5 421.1 303",
+          "arrow": {
+            "x": 421.1,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-folder:src",
+      "width": 1058,
+      "height": 586,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 242,
+        "width": 998,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 256,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 5 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-symfony-schedule",
+          "x": 333,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "bikes",
+          "x": 547,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src",
+          "text": "src",
+          "x": 653,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M689 64C689 87 410.2 87 410.2 110L410.2 180C410.2 207 129.6 207 129.6 234L129.6 250L129.6 256",
+      "boxes": [
+        {
+          "part": "symfony-schedule:bikes:repair",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 189.6,
+          "y": 118,
+          "width": 203.6,
+          "height": 54
+        },
+        {
+          "part": "symfony-schedule:CountBikes",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 427.2,
+          "y": 118,
+          "width": 188,
+          "height": 54
+        },
+        {
+          "part": "symfony-schedule:Cleaner::clean",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 649.2,
+          "y": 118,
+          "width": 219.2,
+          "height": 54
+        },
+        {
+          "part": "php-folder:src/Command",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-file:src/MainSchedule.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:src/MessageHandler",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 546,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:src/Task",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 784,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:src/Message",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 427,
+          "y": 460,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-file:src/MainSchedule.php",
+          "to": "php-folder:src/Message",
+          "removed": false,
+          "path": "M410 406C410 429.5 477.3 429.5 477.3 453",
+          "arrow": {
+            "x": 477.3,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:src/MessageHandler",
+          "to": "php-folder:src/Message",
+          "removed": false,
+          "path": "M648 406C648 429.5 580.7 429.5 580.7 453",
+          "arrow": {
+            "x": 580.7,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "symfony-schedule:Cleaner::clean",
+          "to": "php-folder:src/Task",
+          "removed": false,
+          "path": "M758.8 172C758.8 203 849.1 203 849.1 234L849.1 250L849.1 248L849.1 292C849.1 297.5 886 297.5 886 303",
+          "arrow": {
+            "x": 886,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "symfony-schedule:CountBikes",
+          "to": "php-folder:src/Message",
+          "removed": false,
+          "path": "M521.2 172C521.2 203 523.9 203 523.9 234L523.9 250L523.9 248L523.9 292C523.9 297 529 297 529 302L529 414L529 453",
+          "arrow": {
+            "x": 529,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "symfony-schedule:bikes:repair",
+          "to": "php-folder:src/Command",
+          "removed": false,
+          "path": "M291.4 172C291.4 203 232.2 203 232.2 234L232.2 250L232.2 248L232.2 292C232.2 297.5 172 297.5 172 303",
+          "arrow": {
+            "x": 172,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-folder:src/Command",
+      "width": 583,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 88.3,
+        "y": 242,
+        "width": 406,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 102.3,
+        "y": 256,
+        "width": 272,
+        "height": 28,
+        "text": "Symfony commands Command · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-symfony-schedule",
+          "x": 30,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "bikes",
+          "x": 244,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src",
+          "text": "src",
+          "x": 350,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src/Command",
+          "text": "Command",
+          "x": 456,
+          "y": 30,
+          "width": 96.6,
+          "height": 34
+        }
+      ],
+      "contains": "M504.3 64C504.3 87 410.1 87 410.1 110L410.1 180C410.1 207 238.3 207 238.3 234L238.3 250L238.3 256",
+      "boxes": [
+        {
+          "part": "symfony-schedule:bikes:repair",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 189.5,
+          "y": 118,
+          "width": 203.6,
+          "height": 54
+        },
+        {
+          "part": "php-file:src/Command/RepairCommand.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 189.3,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "symfony-schedule:bikes:repair",
+          "to": "php-file:src/Command/RepairCommand.php",
+          "removed": false,
+          "path": "M291.3 172C291.3 203 391.3 203 391.3 234L391.3 250L391.3 248L391.3 292C391.3 297.5 291.3 297.5 291.3 303",
+          "arrow": {
+            "x": 291.3,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-folder:src/Message",
+      "width": 770,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 174.8,
+        "y": 242,
+        "width": 420.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 188.8,
+        "y": 256,
+        "width": 286.4,
+        "height": 28,
+        "text": "Messenger messages Message · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-symfony-schedule",
+          "x": 123.7,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "bikes",
+          "x": 337.7,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src",
+          "text": "src",
+          "x": 443.7,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src/Message",
+          "text": "Message",
+          "x": 549.7,
+          "y": 30,
+          "width": 96.6,
+          "height": 34
+        }
+      ],
+      "contains": "M598 64C598 87 535 87 535 110L535 180C535 207 332 207 332 234L332 250L332 256",
+      "boxes": [
+        {
+          "part": "php-file:src/MainSchedule.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 30,
+          "y": 118,
+          "width": 234.8,
+          "height": 54
+        },
+        {
+          "part": "php-folder:src/MessageHandler",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 298.8,
+          "y": 118,
+          "width": 219.2,
+          "height": 54
+        },
+        {
+          "part": "symfony-schedule:CountBikes",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 552,
+          "y": 118,
+          "width": 188,
+          "height": 54
+        },
+        {
+          "part": "php-file:src/Message/CountBikes.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 283,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-file:src/MainSchedule.php",
+          "to": "php-file:src/Message/CountBikes.php",
+          "removed": false,
+          "path": "M147.4 172C147.4 203 489 203 489 234L489 250L489 248L489 292C489 297.5 333.3 297.5 333.3 303",
+          "arrow": {
+            "x": 333.3,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:src/MessageHandler",
+          "to": "php-file:src/Message/CountBikes.php",
+          "removed": false,
+          "path": "M408.4 172C408.4 203 492.2 203 492.2 234L492.2 250L492.2 248L492.2 292C492.2 297.5 385 297.5 385 303",
+          "arrow": {
+            "x": 385,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "symfony-schedule:CountBikes",
+          "to": "php-file:src/Message/CountBikes.php",
+          "removed": false,
+          "path": "M646 172C646 203 495.4 203 495.4 234L495.4 250L495.4 248L495.4 292C495.4 297.5 436.7 297.5 436.7 303",
+          "arrow": {
+            "x": 436.7,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-folder:src/MessageHandler",
+      "width": 638,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 97.6,
+        "y": 134,
+        "width": 442,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 111.6,
+        "y": 148,
+        "width": 308,
+        "height": 28,
+        "text": "message handlers MessageHandler · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-symfony-schedule",
+          "x": 30,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "bikes",
+          "x": 244,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src",
+          "text": "src",
+          "x": 350,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src/MessageHandler",
+          "text": "MessageHandler",
+          "x": 456,
+          "y": 30,
+          "width": 151.2,
+          "height": 34
+        }
+      ],
+      "contains": "M531.6 64C531.6 95 265.6 95 265.6 126L265.6 142L265.6 148",
+      "boxes": [
+        {
+          "part": "php-file:src/MessageHandler/CountBikesHandler.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 216.6,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:src/Message",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 222.2,
+          "y": 396,
+          "width": 192.8,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-file:src/MessageHandler/CountBikesHandler.php",
+          "to": "php-folder:src/Message",
+          "removed": false,
+          "path": "M318.6 298L318.6 318L318.6 334L318.6 389",
+          "arrow": {
+            "x": 318.6,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-folder:src/Task",
+      "width": 560,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 123.4,
+        "y": 242,
+        "width": 312.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 137.4,
+        "y": 256,
+        "width": 178.4,
+        "height": 28,
+        "text": "folder Task · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-symfony-schedule",
+          "x": 30,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "bikes",
+          "x": 244,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src",
+          "text": "src",
+          "x": 350,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src/Task",
+          "text": "Task",
+          "x": 456,
+          "y": 30,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M492.6 64C492.6 87 406.2 87 406.2 110L406.2 180C406.2 207 226.6 207 226.6 234L226.6 250L226.6 256",
+      "boxes": [
+        {
+          "part": "symfony-schedule:Cleaner::clean",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 170,
+          "y": 118,
+          "width": 219.2,
+          "height": 54
+        },
+        {
+          "part": "php-file:src/Task/Cleaner.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 177.6,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "symfony-schedule:Cleaner::clean",
+          "to": "php-file:src/Task/Cleaner.php",
+          "removed": false,
+          "path": "M279.6 172C279.6 203 332.8 203 332.8 234L332.8 250L332.8 248L332.8 292C332.8 297.5 279.6 297.5 279.6 303",
+          "arrow": {
+            "x": 279.6,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

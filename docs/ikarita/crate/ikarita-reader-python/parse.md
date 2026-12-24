@@ -24,7 +24,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`crates/reader-python/src/parse.rs:3`](../../../../crates/reader-python/src/parse.rs#L3)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-python/src/parse.rs:3`](../../../../crates/reader-python/src/parse.rs#L3)
 
 ## Used by
 
@@ -53,7 +53,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 17 parts inside, 1 related part outside and 42 relations.
+This part has 17 parts inside, 2 related parts outside and 43 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -79,7 +79,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita-reader-python::parse::databases`](parse/databases.md) · Finds the word for a database engine in the settings of Django, in an address and in a type. · uses 1, used by 3
 - [module `ikarita-reader-python::parse::env`](parse/env.md) · Finds the environment variables that a file reads, by name. · uses 1, used by 2
-- [module `ikarita-reader-python::parse::expr`](parse/expr.md) · Reads an expression of the code as a small tree: a text, a name, a join, a list or a call. · uses 1, used by 4
+- [module `ikarita-reader-python::parse::expr`](parse/expr.md) · Reads an expression of the code as a small tree: a text, a name, a join, a list or a call. · uses 2, used by 4
 - [module `ikarita-reader-python::parse::path`](parse/path.md) · Reads a path that the code builds from fixed texts, for example BASE_DIR / "static". · uses 1, used by 3
 - [module `ikarita-reader-python::parse::refs`](parse/refs.md) · Finds the names of models, modules and classes that Django, SQLAlchemy and Celery take as strings. · uses 1, used by 2
 

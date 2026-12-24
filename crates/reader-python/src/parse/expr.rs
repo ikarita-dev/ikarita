@@ -4,9 +4,7 @@ use tree_sitter::Node;
 use super::names::Names;
 use super::{bare, children, line_of, text};
 
-/// The sign of a part of a text that is not fixed, as in the PHP reader
-/// (31e, D650).
-pub(crate) const HOLE: char = '…';
+pub(crate) use ikarita_model::HOLE;
 
 /// The most expressions inside one another that count.
 const DEPTH: usize = 24;

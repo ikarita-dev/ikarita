@@ -90,7 +90,7 @@ flowchart TB
 
 ## Inside
 
-This part has 2 parts inside, 1 related part outside and 1 relation.
+This part has 2 parts inside, 1 related part outside and 2 relations.
 
 ```mermaid
 flowchart TB
@@ -99,6 +99,7 @@ flowchart TB
     php_app___Aroot__resources["folder resources"]
     php_app___Aroot__app["folder app"]
   end
+  php_app___Aroot__resources -.-> php_app___Aroot__app
   php_app___Aroot__app --> data_store__database_postgresql
   classDef outside stroke-dasharray:4 3
 ```
@@ -107,5 +108,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [folder `resources`](@root/resources.md) · No description yet. · uses 0, used by 0
-- [folder `app`](@root/app.md) · No description yet. · uses 1, used by 0
+- [folder `resources`](@root/resources.md) · No description yet. · uses 1, used by 0
+
+### Row 2
+
+- [folder `app`](@root/app.md) · No description yet. · uses 1, used by 1

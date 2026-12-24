@@ -21,70 +21,72 @@ always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.20`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.22`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.19`: ikarita reads PHP. This is the first of three
-small releases for PHP.
+New since `0.1.0-alpha.21`: the map shows what a PHP app does with no user,
+and what it reaches outside. This is the last of three releases for PHP:
+Laravel, Symfony, CakePHP and plain PHP are complete as planned.
 
-- **PHP apps.** Each Laravel, Symfony or CakePHP app, each Composer package
-  and each plain PHP website is one box. ikarita runs no PHP code and needs
-  no PHP and no Composer.
-- **The words of your framework.** Open the app to see its folders and
-  files, for example `Eloquent models`, `Symfony controllers` or `CakePHP
-  tables`.
-- **What uses what.** A class name gives an exact line to the file of the
-  class. So you see what can break when you change a model. The names that
-  CakePHP finds by its convention give a dashed line.
-- **What each part does.** The `/** … */` block of a class is its
-  description. `ikarita describe` writes a missing one, with no change to
-  the code.
-- **Services and the database.** The Composer packages give the outside
-  services, for example Stripe. The configuration gives the database
-  engine. When only a default names the engine, the card says so. ikarita
-  never opens `.env`.
-- **One box with the JavaScript.** The JavaScript that a PHP app builds, and
-  its static folder, are inside the box of the app. This is also new for a
-  Rails app that builds with Vite.
+- **Schedules.** Each schedule that a Laravel or a Symfony app declares, for
+  example `Schedule::command('orders:close')->daily()` or `#[AsCronTask]`,
+  is a job box. A line goes to the code that it runs, and the card shows
+  the time as the code writes it.
+- **Services by address.** A request to a fixed address, for example with
+  `Http::get`, Guzzle or curl, gives a line to the service of its host.
+- **Content folders.** A folder of files that the PHP code reads is one box,
+  and its card lists the routes that show the content (`shown at`).
+- **From the browser to the controller.** A `fetch('/api/orders')` in the
+  JavaScript of a PHP app gives a dashed line to the controller of that
+  route.
 
-**What the map does not find yet in PHP:**
+For each language:
 
-- the routes, the views and the commands: the next release;
-- the schedules, the services that the code reaches by an address, and the
-  content folders: the release after it;
-- the class that a service container, a facade or a hook gives. So a
-  WordPress site gets boxes for its files, but no line for its hooks.
+- A Rails route with a part of its path that is not a fixed text now shows,
+  with `…` for that part, as in PHP.
+- A folder with a template that a part shows is no content folder.
+- The button that makes a card large covers no text of the card.
+
+**What the map does not find in PHP:**
+
+- the routes that a package adds, for example `Auth::routes()`, Filament or
+  API Platform, and the routes of another framework, for example Slim;
+- a schedule whose time or command the code makes when it runs. CakePHP
+  declares no schedule in its code;
+- the content of a Blade, Twig or CakePHP template;
+- the class that a service container, a facade or a hook gives. A WordPress
+  site gets boxes for its files, but no line for its hooks. This is not
+  planned.
 
 "Known limits" has the complete list.
 
-**When you update from `0.1.0-alpha.19`,** the committed map changes one
+**When you update from `0.1.0-alpha.21`,** the committed map changes one
 time:
 
 - CI installs the version that the CI job file names. So CI stays on
-  `0.1.0-alpha.19` until you commit the new map.
-- With `0.1.0-alpha.20`, `ikarita check` fails until you run
+  `0.1.0-alpha.21` until you commit the new map.
+- With `0.1.0-alpha.22`, `ikarita check` fails until you run
   `ikarita map`, or commit, one time. Commit `docs/ikarita/`, `AGENTS.md`
   and the CI job file together.
-- **With no PHP code and no Rails app that builds with Vite,** most
-  repositories change only their version. The page of a database whose
-  engine a file sets now says `engine set in <file>`.
-- **With PHP code,** the map gets a page for each app, folder and file of
-  PHP. Before, the first page only said `PHP: 23 files` under "Languages
-  that the map cannot read". The JavaScript of the app had a box of its own;
-  its pages move into the box of the app.
-- **In a Rails app that builds with Vite,** the pages of the JavaScript also
-  move into the box of the app.
-- The descriptions of the moved files stay. A description of the old
-  JavaScript box itself has no part any more: ikarita names it, and
-  `ikarita describe --prune` removes it.
-- Then each person of the team needs `0.1.0-alpha.20`: an older ikarita
+- **With PHP code,** the map gets a page for each schedule, each new service
+  and each content folder. The pages of the parts around them change, and
+  so does "What the map did not look for" on the first page.
+- **With a Rails app,** a route with a part that is not fixed comes into the
+  page of its controller.
+- **With other code,** most repositories change only their version. When a
+  content folder holds a template that a part shows, its page goes.
+- Then each person of the team needs `0.1.0-alpha.22`: an older ikarita
   never writes over the map of a newer one, and its `ikarita check` says
   which version to install.
 - A link that an older ikarita shared still opens, with the view of its
-  own version. The map data has format 8 now (`ikarita map --json`).
+  own version. The map data keeps format 8 (`ikarita map --json`).
+
+An update from `0.1.0-alpha.19` or older changes more, because
+`0.1.0-alpha.20` was the first version that reads PHP: see the
+[README of 0.1.0-alpha.20](https://github.com/ikarita-dev/ikarita/blob/v0.1.0-alpha.20/README.md#status).
 
 ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python, Wrangler
 files and `vercel.json`, on any host: the catalog has 82 services and
@@ -97,10 +99,10 @@ read yet:
 - The routes of Express, Hono, Fastify, Remix and React Router, and the
   server routes of Nuxt.
 - A job of another scheduler than Wrangler, `vercel.json`, Solid Queue,
-  sidekiq-cron, sidekiq-scheduler and whenever, for example a cron of a
-  server or a timer in code.
+  sidekiq-cron, sidekiq-scheduler, whenever, Laravel and Symfony, for
+  example a cron of a server or a timer in code.
 - The code of another language, for example Java or C#. The map
-  names it with its number of files, for example `not read: Python 40
+  names it with its number of files, for example `not read: Java 40
   files`.
 
 What ikarita does not find yet is in "Known limits".
@@ -130,21 +132,22 @@ With Rust and [cargo-binstall](https://github.com/cargo-bins/cargo-binstall),
 cargo downloads the same binary, with no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.20
+cargo binstall ikarita@0.1.0-alpha.22
 ```
 
 Or build it from source. `cargo install` needs Rust 1.89 or later and a C
 compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.20
+cargo install ikarita --locked --version 0.1.0-alpha.22
 ```
 
 Each version is a pre-release for now, so both cargo commands name it.
 
 ikarita needs git 2.31 or later. To read Rust code it also needs `cargo`,
-and to read Go code it needs `go`. TypeScript, JavaScript, Ruby and
-PHP and Python need nothing more, not even Node.js, Ruby, PHP, Composer or Python.
+and to read Go code it needs `go`. TypeScript, JavaScript, Ruby, PHP
+and Python need nothing more, not even Node.js, Ruby, PHP, Composer or
+Python.
 
 To let a coding agent install ikarita and open the map for you, give it
 the [prompt for your agent](https://ikarita.dev/guide/use-it-with-your-agent#prompt).
@@ -362,23 +365,26 @@ folders and files, their `require` and constant names, the routes and
 views of Rails, the associations of the models and the jobs of their
 schedule files), PHP (the Laravel, Symfony and CakePHP apps, the Composer
 packages and the plain PHP websites, their folders and files, their class
-names and `require`, and the routes, views and commands of the three
-frameworks), Python (the Django, FastAPI and Flask apps, the
-packages and the scripts, their folders and files, their imports, and the
-routes, templates and commands of the frameworks) and Wrangler
+names and `require`, and the routes, views, commands and schedules of the
+frameworks), Python (the Django, FastAPI and Flask apps, the packages and
+the scripts, their folders and files, their imports, and the routes,
+templates and commands of the frameworks) and Wrangler
 (the data stores of the Workers, the websites that they serve, and
 their crons and queue consumers). The TypeScript and JavaScript reader
 also reads the crons of `vercel.json`. The Rust, Go, and TypeScript and
 JavaScript readers also give the packages and the addresses that the
 code uses; the Ruby reader gives the gems, the variables and the
-addresses, and the PHP reader the Composer packages, the variables and
-the default database engine, and the Python reader the same for PyPI. The TypeScript and JavaScript reader also reads the import map
-of a Rails app. The core finds in them the packages and the hosts of the
+addresses, and the PHP reader the Composer packages, the variables, the
+addresses and the default database engine. The Python reader gives the
+packages of PyPI, the variables and the default database engine. The
+TypeScript and JavaScript reader also reads the import map of a Rails or a
+Symfony app. The core finds in them the packages and the hosts of the
 catalog of outside services and databases (`crates/model/catalog/`). A reader only reads files; the Rust reader also runs `cargo metadata`, and
 the Go reader `go list`. No reader builds or runs your code. The TypeScript and
-JavaScript reader and the Ruby reader also give the static folder of a
-website and the paths of the files that the code reads; the core finds
-the content folders from these paths. The core
+JavaScript reader, the Ruby reader and the PHP reader also give the static
+folder of a website and the paths of the files that the code reads; the core finds
+the content folders from these paths. The Python reader gives only the static
+folders. The core
 turns the facts of the readers into the map data: the parts, their
 relations, the parts inside each part and the place of each box. The same map data gives
 the committed map in `docs/ikarita/` (markdown pages with Mermaid
@@ -477,15 +483,17 @@ not show yet:
 The jobs come only from declared schedules: the crons and the queue
 consumers of a Wrangler file, the crons of `vercel.json`, and the
 schedule files of Solid Queue, sidekiq-cron, sidekiq-scheduler and
-whenever. A cron of a server, a timer in code, another scheduler package
-and the jobs of other hosts are not on the map. A schedule of GitHub Actions is CI, not a job of the app. The first page
-of the map lists what the map did not look for.
+whenever, and the schedules that the code of a Laravel or a Symfony app
+declares. A cron of a server, a timer in code, another scheduler package
+and the jobs of other hosts are not on the map. A schedule of GitHub
+Actions is CI, not a job of the app. The first page of the map lists what the map did not look for.
 
-The map shows the content folders that TypeScript, JavaScript and Ruby
-code reads, and the static folders of their websites and of PHP and Python apps. It
-does not show yet:
+The map shows the content folders that TypeScript, JavaScript, Ruby and
+PHP code reads, and the static folders of their websites and of Python
+apps. It does not show yet:
 
-- the content folders of PHP and Python, the content and static folders of Go and
+
+- the content folders of Python, the content and static folders of Go and
   Rust code, and the source folder of a Wrangler file;
 - a content folder whose path is not a fixed text in the code. The first
   page of the map names the call;
@@ -512,9 +520,10 @@ of `config/routes.rb` and the views of Rails, the jobs of the schedule
 files, the services of the gems and of the addresses, and the import map.
 It does not find yet:
 
-- the routes that a gem adds with a method (`devise_for`), a route whose
-  path is not a fixed text, and an inflection rule with a complex regular
-  expression. The first page of the map names each one at its line;
+- the routes that a gem adds with a method (`devise_for`), and an
+  inflection rule with a complex regular expression. The first page of the
+  map names each one at its line. A part of a route that the code gives
+  only when it runs shows as `…`;
 - the content of a template (`render`, `link_to`), so a view that
   another controller renders by name is no page of it;
 - the tables and the queries of Active Record;
@@ -531,16 +540,19 @@ convention, `require` of a fixed path, the services of the packages, and
 the static folder. The JavaScript that the app builds is inside its box.
 The card of a controller of Laravel, Symfony or CakePHP lists its routes
 and its views, and the card of a command its name. A part of a route that
-the code gives only when it runs shows as `…`.
+the code gives only when it runs shows as `…`. The declared schedules of
+Laravel and Symfony are jobs. The map also shows the services that PHP
+code reaches by an address, the content folders that it reads, and a line
+from the JavaScript of an app to the route that answers its call.
 ikarita runs no PHP code and never opens `.env`. When only
 `.env.example` or the configuration names the database engine, the card
 says that it is a default. It does not find yet:
 
-- the schedules, the services by address and the content folders of PHP: a
-  later release;
 - the routes that a package adds (`Auth::routes()`, Filament, API
   Platform, a Symfony bundle) and the routes of another framework, for
   example Slim. The first page of the map names each place that it found;
+- a schedule whose time or command the code makes when it runs, and the
+  schedules of CakePHP, which has none in its code;
 - the content of a Blade, Twig or CakePHP template;
 - a class that a service container, a facade, a hook or a name in a
   string gives, so the hooks of WordPress and Drupal and the XML
@@ -592,7 +604,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.20+source`). The first release
+with `+source` (for example `0.1.0-alpha.22+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that

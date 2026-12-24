@@ -12,7 +12,7 @@ x-ikarita-format: "1"
 - Kind: CakePHP app
 - Output: website
 - Code: [`composer.json`](../../../composer.json)
-- Tags: `cakephp/cakephp`
+- Tags: `cakephp/cakephp`, `vite`
 
 ## What it does
 
@@ -65,19 +65,25 @@ None.
 
 ## Inside
 
-This part has 2 parts inside, 0 related parts outside and 0 relations.
+This part has 3 parts inside, 0 related parts outside and 1 relation.
 
 ```mermaid
 flowchart TB
   subgraph php_app___Aroot ["CakePHP app garden · website"]
+    php_app___Aroot__assets["browser code assets"]
     php_app___Aroot__plugins["CakePHP plugins plugins"]
     php_app___Aroot__src["folder src"]
   end
+  php_app___Aroot__assets -.-> php_app___Aroot__src
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 
 ### Row 1
 
+- [browser code `assets`](@root/assets.md) · No description yet. · uses 1, used by 0
 - [CakePHP plugins `plugins`](@root/plugins.md) · No description yet. · uses 0, used by 0
-- [folder `src`](@root/src.md) · No description yet. · uses 0, used by 0
+
+### Row 2
+
+- [folder `src`](@root/src.md) · No description yet. · uses 0, used by 1

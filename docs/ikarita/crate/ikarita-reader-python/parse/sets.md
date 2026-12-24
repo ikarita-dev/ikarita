@@ -28,7 +28,7 @@ None.
 - [module `ikarita-reader-python::parse::walk`](walk.md) · approximate · `use` line · [`crates/reader-python/src/parse/sets.rs:4`](../../../../../crates/reader-python/src/parse/sets.rs#L4)
 - [module `ikarita-reader-python::parse::web`](web.md) · approximate · `use` line · [`crates/reader-python/src/parse/sets.rs:5`](../../../../../crates/reader-python/src/parse/sets.rs#L5)
 
-Indirect: 12 more parts, through the parts above.
+Indirect: 13 more parts, through the parts above.
 
 ## Used by
 

@@ -1,7 +1,9 @@
 //! 31d, "Size and speed" (D318): a Laravel app of 1 000 PHP files of about
 //! 5 KB (models, services and controllers that name each other, with and
 //! without a `use`) has its map in the time of the tests of D318. Since
-//! release B (31e) each controller has 9 routes and 2 views. The goal
+//! release B (31e) each controller has 9 routes and 2 views. Since release
+//! C (31f) each tenth file calls a web address, and each thirtieth class has
+//! a schedule. The goal
 //! (at most 1 second for the release build) is measured on the computer of
 //! the measures of 19a.
 
@@ -42,8 +44,16 @@ fn php_file(n: usize) -> (String, String) {
     } else {
         String::new()
     };
+    let call = if n.is_multiple_of(10) {
+        format!(
+            "    public function fetch()\n    {{\n        return Http::get(\"https://api.area{}.dev/items/{{$this->id}}\");\n    }}\n\n",
+            n % 20
+        )
+    } else {
+        String::new()
+    };
     let text = format!(
-        "<?php\n\nnamespace {};\n\nuse {}\\Item{next};\n{import}\n/**\n * The item {n} of the area.\n */\nfinal class Item{n}{base}\n{{\n    public function next(Item{near} $near): Item{next}\n    {{\n        return new Item{next}($near);\n    }}\n\n{shown}{methods}}}\n",
+        "<?php\n\nnamespace {};\n\nuse {}\\Item{next};\n{import}\n/**\n * The item {n} of the area.\n */\nfinal class Item{n}{base}\n{{\n    public function next(Item{near} $near): Item{next}\n    {{\n        return new Item{next}($near);\n    }}\n\n{shown}{call}{methods}}}\n",
         space(n),
         space(next)
     );
@@ -66,6 +76,22 @@ fn routes() -> String {
             ));
         }
         text.push_str("});\n");
+    }
+    text
+}
+
+/// A schedule for each thirtieth class.
+fn schedules() -> String {
+    let mut text = String::from("<?php\n\nuse Illuminate\\Support\\Facades\\Schedule;\n\n");
+    for n in (1..1_000).step_by(30) {
+        let (path, _) = php_file(n);
+        let class = path
+            .trim_start_matches("app/")
+            .trim_end_matches(".php")
+            .replace('/', "\\");
+        text.push_str(&format!(
+            "Schedule::job(new \\App\\{class}())->dailyAt('03:10');\n"
+        ));
     }
     text
 }
@@ -94,6 +120,7 @@ fn a_thousand_php_files_have_their_map_in_time() {
         }
     }
     repo.write("routes/web.php", &routes());
+    repo.write("routes/console.php", &schedules());
     repo.commit_all();
     let ran = map_in_time(&repo, "php");
     let count = |word: &str| ran.stdout.matches(word).count();
@@ -107,5 +134,10 @@ fn a_thousand_php_files_have_their_map_in_time() {
     // 333 controllers with 8 routes of `Route::resource` and one more.
     assert_eq!(count("\"laravel-route\""), 333 * 9, "each route");
     assert_eq!(count("\"laravel-view\""), 333 * 2, "each view");
+    assert_eq!(
+        count("\"kind\": \"laravel-schedule\"") + count("\"kind\":\"laravel-schedule\""),
+        34
+    );
+    assert!(ran.stdout.contains("web-address:area10.dev"), "an address");
     assert!(ran.stdout.contains("database:mysql"), "the models use it");
 }

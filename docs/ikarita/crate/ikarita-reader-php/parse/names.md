@@ -32,7 +32,7 @@ None.
 - [module `ikarita-reader-php::parse::eval`](eval.md) · approximate · `use` line · [`crates/reader-php/src/parse/eval.rs:5`](../../../../../crates/reader-php/src/parse/eval.rs#L5)
 - [module `ikarita-reader-php::parse::members`](members.md) · approximate · `use` line · [`crates/reader-php/src/parse/members.rs:5`](../../../../../crates/reader-php/src/parse/members.rs#L5)
 - [module `ikarita-reader-php::parse::script`](script.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parse/script.rs:6`](../../../../../crates/reader-php/src/parse/script.rs#L6)
-- [module `ikarita-reader-php::parse::walk`](walk.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-php/src/parse/walk.rs:10`](../../../../../crates/reader-php/src/parse/walk.rs#L10)
+- [module `ikarita-reader-php::parse::walk`](walk.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-php/src/parse/walk.rs:12`](../../../../../crates/reader-php/src/parse/walk.rs#L12)
 
 ## Neighbours
 

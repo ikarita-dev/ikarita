@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > The value of a PHP expression as data: a text with a mark for each part that is not fixed, a class, a list, a closure, or a chain of calls.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit b2d7cb5.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 41f3510.
 
 ## Entry points and pages
 
@@ -24,7 +24,7 @@ None.
 
 ## Uses
 
-None.
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`crates/reader-php/src/parse/value.rs:3`](../../../../../crates/reader-php/src/parse/value.rs#L3)
 
 ## Used by
 
@@ -39,6 +39,7 @@ Indirect: 1 more part, through the parts above.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_reader_php__parse__annotation["module annotation"]
   crate__ikarita_reader_php__parse__eval["module eval"]
   crate__ikarita_reader_php__parse__members["module members"]
@@ -48,5 +49,7 @@ flowchart TB
   crate__ikarita_reader_php__parse__eval -.-> crate__ikarita_reader_php__parse__value
   crate__ikarita_reader_php__parse__members -.-> crate__ikarita_reader_php__parse__value
   crate__ikarita_reader_php__parse__script -.-> crate__ikarita_reader_php__parse__value
+  crate__ikarita_reader_php__parse__value -.-> crate__ikarita_model
   classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
 ```

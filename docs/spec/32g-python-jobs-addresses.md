@@ -4,7 +4,7 @@ title: "ikarita spec 32g — the Python reader, release C: jobs, addresses, cont
 description: "What release C of the Python reader adds: the declared schedules of Celery beat, APScheduler and Airflow as jobs, why a queue is no job, the services that Python code reaches by an address, the content folders and model files that it reads with the fact shown at, each notebook as a part with its title, and the dashed line from the JavaScript of an app to its Python route, also when the frontend is another App of the same repository. The seventh of eight files on the Python reader. A draft."
 tags: [ikarita, spec, python, issue-10]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T00:43:33+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T09:57:02+09:00" }
 ---
 
 This file is the seventh of eight files on the Python reader (release C).
@@ -150,6 +150,19 @@ also helps Go, Rust, Rails and Laravel.
 - A frontend that calls a client that a tool writes (`openapi-ts`) keeps
   the path in the written file. That file is mostly left out as
   `generated`, so there is no line: the entry of 22c.
+
+# The rules that Python shares with PHP
+
+Release A of Python has no routes, no jobs, no content folders and no
+addresses, so these rules have no effect there. They hold from the release
+that brings the piece:
+
+| Rule | In Python | Release |
+| --- | --- | --- |
+| D656 | a part of a route path that is not a fixed text shows as `…` | B (32f) |
+| D657 | the schedules with one label are one job of the App, with each time on its card | C |
+| D658 | a folder with a template that a part shows is no content folder: the core does it for each language | B, C |
+| D659 | an address with a sample text (`/your-…`) is none, and a name with two values in one function gives no address | C |
 
 # Examples and tests
 

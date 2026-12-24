@@ -837,10 +837,6 @@
       "place": null
     },
     {
-      "text": "PHP schedules, addresses and content folders",
-      "place": null
-    },
-    {
       "text": "SQL tables",
       "place": null
     },
@@ -862,6 +858,10 @@
     },
     {
       "text": "classes and functions that a service container, a facade, a hook or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "cron jobs of the server: no file of the repository declares them",
       "place": null
     },
     {

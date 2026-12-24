@@ -44,18 +44,26 @@ None.
 
 ## Used by
 
-None.
+- [browser code `assets`](../assets.md) · approximate · 2 relations of parts inside · [`assets/beds.js:7`](../../../../../assets/beds.js#L7)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__assets["browser code assets"]:::outside
+  php_app___Aroot__src___Pc_Pontroller["CakePHP controllers Controller"]:::this
+  php_app___Aroot__assets -.-> php_app___Aroot__src___Pc_Pontroller
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```
 
 ## Inside
 
-This part has 5 parts inside, 0 related parts outside and 0 relations.
+This part has 5 parts inside, 1 related part outside and 2 relations.
 
 ```mermaid
 flowchart TB
+  php_app___Aroot__assets["browser code assets"]:::outside
   subgraph php_app___Aroot__src___Pc_Pontroller ["CakePHP controllers Controller"]
     php_app___Aroot__src___Pc_Pontroller___Pa_Ppp_Pc_Pontroller_T2ephp["PHP file AppController.php"]
     php_app___Aroot__src___Pc_Pontroller___Pg_Parden_Pb_Peds_Pc_Pontroller_T2ephp["PHP file GardenBedsController.php"]
@@ -63,6 +71,9 @@ flowchart TB
     php_app___Aroot__src___Pc_Pontroller___Pa_Pdmin["folder Admin"]
     php_app___Aroot__src___Pc_Pontroller___Pa_Ppi["folder Api"]
   end
+  php_app___Aroot__assets -.-> php_app___Aroot__src___Pc_Pontroller___Pg_Parden_Pb_Peds_Pc_Pontroller_T2ephp
+  php_app___Aroot__assets -.-> php_app___Aroot__src___Pc_Pontroller___Pa_Ppi
+  classDef outside stroke-dasharray:4 3
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
@@ -70,7 +81,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [PHP file `src/Controller/AppController.php`](+c+ontroller/+a+pp+c+ontroller~2ephp.md) · No description yet. · uses 0, used by 0
-- [PHP file `src/Controller/GardenBedsController.php`](+c+ontroller/+g+arden+b+eds+c+ontroller~2ephp.md) · Shows the beds of the garden and who has them. · uses 0, used by 0
+- [PHP file `src/Controller/GardenBedsController.php`](+c+ontroller/+g+arden+b+eds+c+ontroller~2ephp.md) · Shows the beds of the garden and who has them. · uses 0, used by 1
 - [PHP file `src/Controller/PagesController.php`](+c+ontroller/+p+ages+c+ontroller~2ephp.md) · No description yet. · uses 0, used by 0
 - [folder `src/Controller/Admin`](+c+ontroller/+a+dmin.md) · No description yet. · uses 0, used by 0
-- [folder `src/Controller/Api`](+c+ontroller/+a+pi.md) · No description yet. · uses 0, used by 0
+- [folder `src/Controller/Api`](+c+ontroller/+a+pi.md) · No description yet. · uses 0, used by 1

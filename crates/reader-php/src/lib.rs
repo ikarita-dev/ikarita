@@ -3,6 +3,7 @@
 mod apps;
 mod cake;
 mod child;
+mod classes;
 mod commands;
 mod comments;
 mod composer;
@@ -13,12 +14,14 @@ mod entry_points;
 mod facts;
 mod frameworks;
 mod index;
+mod jobs;
 mod keep;
 mod kinds;
 mod lines;
 mod parse;
 mod parts;
 mod paths;
+mod reads;
 mod require;
 mod routes;
 mod run;
@@ -30,7 +33,7 @@ mod views;
 mod word;
 
 pub use entries::not_looked_for_texts;
-pub use kinds::{PHP_APP, PHP_FILE, PHP_FOLDER};
+pub use kinds::{LARAVEL_SCHEDULE, PHP_APP, PHP_FILE, PHP_FOLDER, SYMFONY_SCHEDULE};
 
 use ikarita_model::{
     CommandRunner, Facts, PARSE_STACK, ParseServer, PartKind, Reader, ReaderError, ReaderId, Tree,

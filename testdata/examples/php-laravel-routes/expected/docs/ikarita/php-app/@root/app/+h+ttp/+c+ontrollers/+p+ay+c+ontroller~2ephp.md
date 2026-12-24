@@ -30,15 +30,17 @@ x-ikarita-format: "1"
 
 ## Used by
 
-None.
+- [folder `resources`](../../../resources.md) · approximate · 1 relation of a part inside · [`resources/js/cakes.js:11`](../../../../../../../resources/js/cakes.js#L11)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  php_app___Aroot__resources["folder resources"]:::outside
   php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pp_Pay_Pc_Pontroller_T2ephp["PHP file PayController.php"]:::this
   php_app___Aroot__app___Pm_Pail["Laravel mails Mail"]:::outside
   php_app___Aroot__app___Pm_Podels["Eloquent models Models"]:::outside
+  php_app___Aroot__resources -.-> php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pp_Pay_Pc_Pontroller_T2ephp
   php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pp_Pay_Pc_Pontroller_T2ephp --> php_app___Aroot__app___Pm_Pail
   php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pp_Pay_Pc_Pontroller_T2ephp --> php_app___Aroot__app___Pm_Podels
   classDef this stroke-width:3px
