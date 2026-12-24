@@ -4,7 +4,7 @@ title: "ikarita spec 30b — the install by an agent: setup.md and its place on 
 description: "The first way to install and to use ikarita: the person pastes one line into a coding agent, and the agent reads https://ikarita.dev/setup.md. The rules and the steps of that runbook, the line, its places on the home page, in the guide and in the README, how a robot finds the pages for agents, the routes and the tests."
 tags: [ikarita, spec, install, agent, site]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T10:04:03+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T10:27:37+09:00" }
 ---
 
 This file specifies the install by an agent. Most software engineers work
@@ -60,6 +60,10 @@ agent:
 - **The report**, with no empty heading, and **what to do when it fails**:
   Windows and other systems, an old git, no network, a wrong checksum, a
   warning of the skill, an error of `open`.
+
+The languages are in two places of step 1 only: the bullet `Languages`, and
+the line that looks for a manifest. A release that adds a language
+changes them, and no other text of the page.
 
 Covered: macOS and Linux, and each agent that can read an address and run a
 command. The page names Claude Code and Codex as examples and needs none of

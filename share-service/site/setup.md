@@ -2,7 +2,7 @@
 type: Runbook
 title: "Set up {{NAME}} for a person"
 description: "What a coding agent does to install {{NAME}} and open the map, with the approval of the person."
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T09:54:06+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T10:27:37+09:00" }
 ---
 
 # Set up {{NAME}} for a person
@@ -32,16 +32,17 @@ uname -sm; git --version
 ~/.local/bin/{{NAME}} --version; ls -d ~/.claude
 grep {{NAME}}-version ~/.claude/skills/{{NAME}}/SKILL.md ~/.agents/skills/{{NAME}}/SKILL.md
 git rev-parse --show-toplevel && ls docs/{{NAME}}/README.md
-git ls-files | grep -E '(Cargo.toml|go.mod|package.json|composer.json|Gemfile)$' | head -20
+git ls-files | grep -E '(Cargo.toml|go.mod|package.json|composer.json|Gemfile|pyproject.toml|setup.py|requirements.txt|manage.py)$' | head -20
 command -v cargo go
 ```
 
 - **System:** macOS or Linux, on arm64 or x86-64, with git 2.31 or later. If not, see the end.
 - **{{NAME}}:** {{VERSION}} or newer: install nothing. Older: update it in the folder where it is.
-- **`PATH`:** the second line shows what a new terminal finds. Your own shell can differ.
+- **`PATH`:** the second line shows what a new terminal finds. Your own shell can differ. The file
+  to change: `~/.zshrc`; for bash `~/.bashrc`, or `~/.bash_profile` on macOS; fish needs no file.
 - **Repository:** the current folder. If it is in no git repository, ask which one.
-- **Languages:** {{NAME}} reads Rust, Go, TypeScript, JavaScript, Ruby and PHP. Rust code needs
-  `cargo`, and Go code needs `go`. If it is missing, say so in the list. Do not install it.
+- **Languages:** {{NAME}} reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python. Rust code
+  needs `cargo`, and Go code needs `go`. If it is missing, say so in the list. Do not install it.
 
 ## Step 2: show the list and stop
 
@@ -85,7 +86,7 @@ Run `curl -fsSL https://{{NAME}}.dev/install.sh | sh`
 - Check that `~/.local/bin/{{NAME}} --version` prints `{{NAME}} {{VERSION}}`. Use this full path in
   the next steps, because your shell keeps its old `PATH`.
 - When the script prints a `PATH` line and the list had it, add it as a new last line of the file
-  that the script names. Then run the second line of step 1 again: it must find `{{NAME}}`.
+  that the script names (with fish, run it). Then run the second line of step 1 again: it must find `{{NAME}}`.
 
 ## Step 4: open the map
 
