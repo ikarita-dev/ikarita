@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-24"
 description: "The state of the work on ikarita: the published version, the release that is prepared, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T11:25:05+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T12:52:45+09:00" }
 ---
 
 # Handoff — the state of 2026-12-24
@@ -42,6 +42,13 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.24`** (prepared on `release/0.1.0-alpha.24`, not
+  published): release B of the Python reader
+  ([32f](/spec/32f-python-routes-commands.md)): the routes of Django and its
+  REST framework, FastAPI and Flask, the templates, the commands and the
+  tools of an MCP server. The map finds all 855 routes of open-webui, all
+  179 of healthchecks and all 98 tools of mcp-atlassian. A badge is never
+  cut (D677). No new crate.
 - **`0.1.0-alpha.23`** (prepared on `release/0.1.0-alpha.23`, not
   published): release A of the Python reader
   ([32a](/spec/32a-python-reader.md) to
@@ -94,9 +101,9 @@ The order of the next releases (the owner, 2026-12-23):
    schedules, the addresses, the content folders and the
    calls of the JavaScript. Issue #9 closes with this release.
 2. **Python (issue #10), in three small releases** (specs `32a` to `32h`).
-   Release A, `0.1.0-alpha.23`, is prepared (section 2). Release B is ready
-   on `feat/python-b`: the routes, the templates, the commands and the MCP
-   tools. Release C is in build on `feat/python-c`: the schedules, the
+   Release A is `0.1.0-alpha.23`. Release B, `0.1.0-alpha.24`, is prepared
+   (section 2): the routes, the templates, the commands and the MCP tools.
+   Release C is in build on `feat/python-c`: the schedules, the
    addresses, the content folders, the notebooks and the calls of the
    JavaScript. Issue #10 stays open until release C.
 3. **Release B of the content folders and the static folders:** Go, Rust
@@ -121,7 +128,7 @@ The order of the next releases (the owner, 2026-12-23):
   repositories), #20 (polish the grid of dots; it waits for the end of the
   holidays).
 - **Sizes:** the page `example-fleet` is 283 421 of 285 000 bytes. The page
-  script and style in mode `local` are 177 647 of 180 000 bytes.
+  script and style in mode `local` are 177 764 of 180 000 bytes.
 - **Known points of the map from the Ruby tests:** dense model folders,
   a long list of entry points on the card of a Rails app, no phone layout
   of the map.

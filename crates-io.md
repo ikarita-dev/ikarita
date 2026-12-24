@@ -14,73 +14,70 @@ always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.23`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.24`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.22`: ikarita reads Python, and your coding agent can
-install ikarita for you.
+New since `0.1.0-alpha.23`: the map shows what a user, a terminal or an AI
+assistant can reach in a Python app. This is the second of three small
+releases for Python.
 
-**Python.** This is the first of three small releases for Python.
+- **Routes.** The card of a file lists the routes that it answers in Django,
+  Django REST framework, FastAPI and Flask, for example
+  `GET /api/v1/items/{id}`, each at the line of its function. ikarita follows
+  the prefix of each router, blueprint and `include`.
+- **Templates and pages.** The card also lists the templates that a view
+  shows, and the pages of a Streamlit app.
+- **Commands.** The card shows each command as a person types it, for example
+  `manage.py close_orders` or `parcel send`: the commands of the manifest,
+  Django, Click, Typer and Flask.
+- **Tools of an MCP server.** The card lists each tool with the name that the
+  assistant sees, for example `tool jira_find`.
+- **No wrong address.** A part of a path that the code gives only when it
+  runs shows as `…`. `ANY` says that the code names no method.
+- **For each language:** a badge on a box shows whole or not at all. The card
+  has each of them.
 
-- **Python apps.** Each Django project, FastAPI or Flask app, Streamlit app,
-  MCP server, package and folder of scripts is one box. ikarita runs no
-  Python code and needs no Python.
-- **The words of your framework.** Open the app to see its folders and
-  files, for example `Django models`, `FastAPI router` or `Flask
-  blueprint`.
-- **What uses what.** Each import gives an exact line to the file that
-  defines the name, also when an `__init__.py` repeats it. So you see what
-  can break when you change a model.
-- **What each part does.** The docstring of a file is its description.
-  `ikarita describe` writes a missing one, with no change to the code.
-- **Services and data.** The packages give the outside services, also the AI
-  services and the vector databases, for example Anthropic or Qdrant. The
-  settings give the database engine; when only a default names it, the card
-  says so. ikarita never opens `.env`.
-- **Static folders.** The folders that Django, Flask or FastAPI serves are
-  boxes inside the app.
+We compared the map with the code of three public projects: it finds all 855
+routes of open-webui, all 179 routes of healthchecks and all 98 tools of
+mcp-atlassian.
 
 **What the map does not find yet in Python:**
 
-- the routes, the templates, the commands and the tools of an MCP server:
-  the next release;
 - the schedules, the services that the code reaches by an address, the
-  content folders and the notebooks: the release after it;
+  content folders and the notebooks: the next release;
+- the routes that a package or a function adds, for example Flask-RESTful or
+  `include("allauth.urls")`: the map shows the address or names the place;
+- the commands of `argparse`, and the resources and prompts of an MCP server;
 - a function that a signal, a plugin or a name in another string gives.
 
 "Known limits" has the complete list.
 
-**The install by your agent.** Paste one line into your coding agent:
-`Read https://ikarita.dev/setup.md and follow it.` The agent shows you a list
-and stops. It installs after your yes, and opens the map. The commands by
-hand are the same as before. The install script now names the right file for
-the `PATH` line with bash on macOS: `~/.bash_profile`, not `~/.bashrc`.
-
-**When you update from `0.1.0-alpha.22`,** the committed map changes one
+**When you update from `0.1.0-alpha.23`,** the committed map changes one
 time:
 
 - CI installs the version that the CI job file names. So CI stays on
-  `0.1.0-alpha.22` until you commit the new map.
-- With `0.1.0-alpha.23`, `ikarita check` fails until you run
+  `0.1.0-alpha.23` until you commit the new map.
+- With `0.1.0-alpha.24`, `ikarita check` fails until you run
   `ikarita map`, or commit, one time. Commit `docs/ikarita/`, `AGENTS.md`
   and the CI job file together.
 - **With no Python code,** only the version changes.
-- **With Python code,** the map gets a page for each app, folder and file of
-  Python, and for each new service and database. Before, the first page only
-  said `Python: 28 files` under "Languages that the map cannot read". JavaScript
-  with a `package.json` in the folder of a Python app can move into the box
-  of that app, with its pages.
-- **With only Python code,** `ikarita map` stopped with an error before. Now
-  it makes the map.
-- Your descriptions stay, also when their part moves into another box.
-- Then each person of the team needs `0.1.0-alpha.23`: an older ikarita
+- **With Python code,** no page comes or goes. The routes, the templates, the
+  commands and the tools come into the pages of their files, of the folders
+  around them and of the app. "What the map did not look for" on the first
+  page changes too.
+- Your descriptions stay as they are.
+- Then each person of the team needs `0.1.0-alpha.24`: an older ikarita
   never writes over the map of a newer one, and its `ikarita check` says
   which version to install.
 - A link that an older ikarita shared still opens, with the view of its
   own version. The map data keeps format 8 (`ikarita map --json`).
+
+An update from `0.1.0-alpha.22` or older changes more, because
+`0.1.0-alpha.23` was the first version that reads Python: see the
+[README of 0.1.0-alpha.23](https://github.com/ikarita-dev/ikarita/blob/v0.1.0-alpha.23/README.md#status).
 
 ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python, Wrangler
 files and `vercel.json`, on any host: the catalog has 82 services and
@@ -143,14 +140,14 @@ With Rust and [cargo-binstall](https://github.com/cargo-bins/cargo-binstall),
 cargo downloads the same binary, with no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.23
+cargo binstall ikarita@0.1.0-alpha.24
 ```
 
 Or build it from source. `cargo install` needs Rust 1.89 or later and a C
 compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.23
+cargo install ikarita --locked --version 0.1.0-alpha.24
 ```
 
 Each version is a pre-release for now, so both cargo commands name it.
@@ -614,7 +611,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.23+source`). The first release
+with `+source` (for example `0.1.0-alpha.24+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that
