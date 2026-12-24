@@ -1,8 +1,8 @@
 //! The pages and the files of the site (D180, 14e "The pages of the
 //! service"): `/`, `/privacy`, the guide at `/guide/` and
-//! `/guide/<page>`, the live map at `/example`, `/robots.txt`, the
-//! install script at `/install.sh`, the page for agents at `/llms.txt`,
-//! and the files at `/site/<path>`. A page of the site is a file of
+//! `/guide/<page>`, the live map at `/example`, `/robots.txt`,
+//! `/sitemap.xml`, the install script at `/install.sh`, the pages for
+//! agents at `/llms.txt` and `/setup.md`, and the files at `/site/<path>`. A page of the site is a file of
 //! `assets/site/`; its route is its only address.
 
 use crate::answer::{self, Answer, EXAMPLE_POLICY, HOME_POLICY, HTML, ONE_HOUR, SITE_POLICY};
@@ -11,6 +11,22 @@ use crate::platform::{Platform, log_failure};
 
 /// The token of the report section of the privacy page (14f, "Abuse").
 const REPORT_TOKEN: &str = "{{REPORT}}";
+
+/// The files of the site that are also at the top of the service.
+pub const TOP_FILES: [&str; 5] = [
+    "/robots.txt",
+    "/sitemap.xml",
+    "/install.sh",
+    "/llms.txt",
+    "/setup.md",
+];
+
+/// The header `Link` of a page of the site and of `/setup.md`: the page for
+/// agents that covers them, as llmstxt.org recommends (D696).
+const DESCRIBED_BY: (&str, &str) = (
+    "Link",
+    "</llms.txt>; rel=\"describedby\"; type=\"text/plain\"",
+);
 
 /// A page of the site: the file under `assets/site/` and its content
 /// policy.
@@ -68,7 +84,9 @@ pub async fn page(platform: &impl Platform, page: &Page, report_address: &str) -
         Ok(Some(asset)) => {
             let text = String::from_utf8_lossy(&asset.bytes)
                 .replace(REPORT_TOKEN, &report_line(report_address));
-            Answer::new(200, Some(HTML), ONE_HOUR, text.into_bytes()).with_policy(page.policy)
+            Answer::new(200, Some(HTML), ONE_HOUR, text.into_bytes())
+                .with_policy(page.policy)
+                .with(DESCRIBED_BY.0, DESCRIBED_BY.1)
         }
         Ok(None) => error_page(platform, "no-page", 404, None).await,
         Err(error) => {
@@ -90,6 +108,9 @@ fn file_type(name: &str) -> Option<&'static str> {
         "svg" => Some("image/svg+xml"),
         // The install script is text: a browser shows it (30a).
         "txt" | "sh" => Some("text/plain; charset=utf-8"),
+        // The runbook for an agent (30b).
+        "md" => Some("text/markdown; charset=utf-8"),
+        "xml" => Some("application/xml; charset=utf-8"),
         _ => None,
     }
 }
@@ -108,15 +129,20 @@ fn is_site_path(path: &str) -> bool {
 }
 
 /// `GET /site/<path>` (the style, the script, the fonts, their licence
-/// texts, the pictures and the icon), and `GET /robots.txt`,
-/// `GET /install.sh` and `GET /llms.txt` (30a).
+/// texts, the pictures and the icon), and `GET` of each of `TOP_FILES`
+/// (30a, 30b).
 pub async fn file(platform: &impl Platform, path: &str) -> Answer {
     let Some(kind) = file_type(path).filter(|_| is_site_path(path)) else {
         return error_page(platform, "no-page", 404, None).await;
     };
     match platform.asset(&format!("/site/{path}")).await {
         Ok(Some(asset)) => {
-            Answer::new(200, Some(kind), ONE_HOUR, asset.bytes).with_policy(SITE_POLICY)
+            let answer =
+                Answer::new(200, Some(kind), ONE_HOUR, asset.bytes).with_policy(SITE_POLICY);
+            if path == "setup.md" {
+                return answer.with(DESCRIBED_BY.0, DESCRIBED_BY.1);
+            }
+            answer
         }
         Ok(None) => error_page(platform, "no-page", 404, None).await,
         Err(error) => {
