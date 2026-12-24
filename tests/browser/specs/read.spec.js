@@ -19,7 +19,7 @@ const FILES = {
   'README.md': '---\ntitle: The shop\ntype: Guide\n---\nHow to start. See [the plan](docs/plan.md#second-part), [line 90](lib/cart.js#L90), [below](#below), [nowhere](gone.md) and [outside](https://outside.example/a).\n\n'
     + `| # | Name |\n|---|---|\n| 1 | A cart |\n\n- [x] done\n- [ ] open\n\n${'text\n\n'.repeat(60)}## Below\n\nend\n`,
   'docs/plan.md': `# Plan\n\n${'text\n\n'.repeat(60)}## Second part\n\nBack to [the start](../README.md).\n`,
-  'docs/wide.md': `# Wide\n\n|${' a long name of a column |'.repeat(14)}\n|${'---|'.repeat(14)}\n|${' value |'.repeat(14)}\n\n\`\`\`\n${'word '.repeat(80)}\n\`\`\`\n`,
+  'docs/wide.md': `# Wide\n\n|${' a long name of a column |'.repeat(30)}\n|${'---|'.repeat(30)}\n|${' value |'.repeat(30)}\n\n\`\`\`\n${'word '.repeat(80)}\n\`\`\`\n`,
   'docs/empty.txt': '',
   '.env': 'TOKEN=HIDDEN-VALUE\n',
 };

@@ -22,8 +22,8 @@ Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 7de8d4c.
 
 The doc comment:
 
-> The files that usually hold a secret, by their name (34a, "Files that
-> ikarita does not show"). The page never shows them, also when git has
+> The files that usually hold a secret, by their name (34a, "Files that the
+> page does not show"). The page never shows them, also when git has
 > them: a person can show the page to others.
 
 ## Entry points and pages
