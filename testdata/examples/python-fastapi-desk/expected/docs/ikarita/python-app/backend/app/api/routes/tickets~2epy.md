@@ -28,17 +28,20 @@ x-ikarita-format: "1"
 
 ## Used by
 
+- [Vite website `frontend`](../../../../../js-app/frontend.md) · approximate · 1 relation of a part inside · [`frontend/src/tickets.ts:2`](../../../../../../../frontend/src/tickets.ts#L2)
 - [FastAPI router `backend/app/api/main.py`](../main~2epy.md) · exact · import · [`backend/app/api/main.py:3`](../../../../../../../backend/app/api/main.py#L3)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  js_app__frontend("Vite website frontend"):::outside
   python_app__backend__app__api__main_T2epy["FastAPI router main.py"]:::outside
   python_app__backend__app__api__routes__tickets_T2epy["FastAPI router tickets.py"]:::this
   python_app__backend__app__crud_T2epy["Python file crud.py"]:::outside
   python_app__backend__app__models_T2epy["database models models.py"]:::outside
   python_app__backend__app__core["folder core"]:::outside
+  js_app__frontend -.-> python_app__backend__app__api__routes__tickets_T2epy
   python_app__backend__app__api__main_T2epy --> python_app__backend__app__api__routes__tickets_T2epy
   python_app__backend__app__api__routes__tickets_T2epy --> python_app__backend__app__crud_T2epy
   python_app__backend__app__api__routes__tickets_T2epy --> python_app__backend__app__models_T2epy

@@ -5,7 +5,7 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use ikarita_model::{
-    FactKind, Interface, NotLookedFor, PartFact, PathCallFact, Place, StableName, route_match,
+    FactKind, Interface, NotLookedFor, PartFact, PathCallFact, Place, Role, StableName, route_match,
 };
 
 use crate::merge::Use;
@@ -16,9 +16,21 @@ use crate::served::Parts;
 pub(crate) const NO_SERVER: &str = "calls of a website to a path that no part of the map serves";
 
 /// The words of the Apps of a framework that serve their own routes
-/// (22c, case 3); a Rails app serves the calls of its own browser code
-/// (27e, D421).
-const FRAMEWORKS: [&str; 4] = ["Next.js app", "Astro website", "SvelteKit app", "Rails app"];
+/// (22c, case 3); a Rails app and an app of a Python framework serve the
+/// calls of their own browser code (27e, D421; 32g, D639).
+const FRAMEWORKS: [&str; 7] = [
+    "Next.js app",
+    "Astro website",
+    "SvelteKit app",
+    "Rails app",
+    "Django project",
+    "FastAPI app",
+    "Flask app",
+];
+
+/// The text of the entry of a website App whose call more than one App of
+/// the repository can answer (22c, case 4; D708).
+pub(crate) const MANY_SERVERS: &str = "calls of a website that two or more apps can answer";
 
 /// The servers of a website App: by the App, each part that serves it,
 /// and whether it is a Worker (cases 1 and 2) or the framework (case 3).
@@ -48,7 +60,8 @@ pub(crate) fn calls_uses(all: &[ReaderFacts], servers: &Servers) -> (Vec<Use>, V
     }
     let mut routes: HashMap<&StableName, Vec<Route<'_>>> = HashMap::new();
     let mut uses: BTreeMap<(StableName, StableName, String), Place> = BTreeMap::new();
-    let mut lonely: BTreeMap<&StableName, &Place> = BTreeMap::new();
+    let mut lonely: BTreeMap<(&str, &StableName), &Place> = BTreeMap::new();
+    let mut backends: Option<Vec<&StableName>> = None;
     for fact in facts {
         let from = &fact.from;
         let app = parts.top(from);
@@ -71,13 +84,8 @@ pub(crate) fn calls_uses(all: &[ReaderFacts], servers: &Servers) -> (Vec<Use>, V
         {
             found.push((app, false));
         }
-        if found.is_empty() {
-            let first = lonely.entry(app).or_insert(&fact.place);
-            if fact.place < **first {
-                *first = &fact.place;
-            }
-            continue;
-        }
+        let alone = found.is_empty();
+        let mut drawn = false;
         for (server, worker) in found {
             let list = routes
                 .entry(server)
@@ -92,13 +100,50 @@ pub(crate) fn calls_uses(all: &[ReaderFacts], servers: &Servers) -> (Vec<Use>, V
                 _ if worker && !chain.contains(&server) => Some(server),
                 _ => None,
             };
+            drawn |= worker || !matched.is_empty();
             if let Some(to) = target {
-                let key = (from.clone(), to.clone(), fact.path.clone());
-                let place = uses.entry(key).or_insert_with(|| fact.place.clone());
-                if fact.place < *place {
-                    *place = fact.place.clone();
-                }
+                add(&mut uses, from, to, fact);
             }
+        }
+        if drawn {
+            continue;
+        }
+        // Case 4: an App beside the website answers the path (D639).
+        let backends = backends.get_or_insert_with(|| {
+            let beside = |part: &&&PartFact| is_backend(&parts, &children, part);
+            let apps = parts.by_name.values().filter(beside);
+            let mut apps: Vec<&StableName> = apps.map(|part| &part.name).collect();
+            apps.sort();
+            apps
+        });
+        let mut answers: Vec<BTreeSet<&StableName>> = Vec::new();
+        for server in backends.iter().filter(|server| **server != app) {
+            let list = routes
+                .entry(server)
+                .or_insert_with(|| routes_of(&parts, &children, server));
+            let matched: Vec<&Route<'_>> = list
+                .iter()
+                .filter(|(_, _, route)| is_named(route, &fact.path))
+                .filter(|(_, _, route)| route_match(route, &fact.path, fact.open).is_some())
+                .collect();
+            if !matched.is_empty() {
+                answers.push(owners_of(&matched, fact.method.as_deref()));
+            }
+        }
+        let text = match answers.as_slice() {
+            [owners] => {
+                if let (Some(to), 1) = (owners.first(), owners.len()) {
+                    add(&mut uses, from, to, fact);
+                }
+                continue;
+            }
+            [] if alone => NO_SERVER,
+            [] => continue,
+            _ => MANY_SERVERS,
+        };
+        let first = lonely.entry((text, app)).or_insert(&fact.place);
+        if fact.place < **first {
+            *first = &fact.place;
         }
     }
     let uses = uses
@@ -112,13 +157,51 @@ pub(crate) fn calls_uses(all: &[ReaderFacts], servers: &Servers) -> (Vec<Use>, V
         })
         .collect();
     let entries = lonely
-        .into_values()
-        .map(|place| NotLookedFor {
-            text: NO_SERVER.to_owned(),
+        .into_iter()
+        .map(|((text, _), place)| NotLookedFor {
+            text: text.to_owned(),
             place: Some(place.clone()),
         })
         .collect();
     (uses, entries)
+}
+
+/// Adds a line, or keeps the lowest place of the line that is there.
+fn add(
+    uses: &mut BTreeMap<(StableName, StableName, String), Place>,
+    from: &StableName,
+    to: &StableName,
+    fact: &PathCallFact,
+) {
+    let key = (from.clone(), to.clone(), fact.path.clone());
+    let place = uses.entry(key).or_insert_with(|| fact.place.clone());
+    if fact.place < *place {
+        *place = fact.place.clone();
+    }
+}
+
+/// True for an App that can answer a website beside it: it has a route, and
+/// it is no website of a framework of JavaScript, whose routes are for its
+/// own pages.
+fn is_backend<'a>(
+    parts: &Parts<'a>,
+    children: &HashMap<&'a StableName, Vec<&'a PartFact>>,
+    part: &'a PartFact,
+) -> bool {
+    part.role == Role::App
+        && part.parent.is_none()
+        && !matches!(
+            part.word.as_str(),
+            "Next.js app" | "Astro website" | "SvelteKit app"
+        )
+        && !routes_of(parts, children, &part.name).is_empty()
+}
+
+/// True for a route whose first segment is the first one of the path: a
+/// route such as `/{path:path}` answers each path, so it proves nothing.
+fn is_named(route: &str, path: &str) -> bool {
+    let first = |path: &str| path.split('/').find(|s| !s.is_empty()).map(str::to_owned);
+    first(route).is_some() && first(route) == first(path)
 }
 
 /// A route of a server: its owner, its method and its path.

@@ -1,0 +1,626 @@
+{
+  "format": 8,
+  "parts": [
+    {
+      "name": "js-app:frontend",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "website",
+      "label": "market",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The pages of a market.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Starts the page of the market.",
+          "place": {
+            "path": "frontend/src/main.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": {
+          "text": "The pages of a market.",
+          "place": {
+            "path": "frontend/package.json",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [
+        "react",
+        "vite"
+      ],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "index.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "frontend/index.html",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "frontend/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "frontend/index.html",
+        "frontend/package.json"
+      ]
+    },
+    {
+      "name": "js-file:frontend/src/cart.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "cart.ts",
+      "parent": "js-folder:frontend/src",
+      "outputs": [],
+      "description": {
+        "summary": "Puts an item in the cart.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Puts an item in the cart.",
+          "place": {
+            "path": "frontend/src/cart.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "frontend/src/cart.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "frontend/src/cart.ts"
+      ]
+    },
+    {
+      "name": "js-file:frontend/src/main.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "main.ts",
+      "parent": "js-folder:frontend/src",
+      "outputs": [],
+      "description": {
+        "summary": "Starts the page of the market.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Starts the page of the market.",
+          "place": {
+            "path": "frontend/src/main.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "frontend/src/main.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "frontend/src/main.ts"
+      ]
+    },
+    {
+      "name": "js-file:frontend/src/stalls.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "stalls.ts",
+      "parent": "js-folder:frontend/src",
+      "outputs": [],
+      "description": {
+        "summary": "Asks for the stalls and shows them.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Asks for the stalls and shows them.",
+          "place": {
+            "path": "frontend/src/stalls.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "frontend/src/stalls.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "frontend/src/stalls.ts"
+      ]
+    },
+    {
+      "name": "js-folder:frontend/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:frontend",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "frontend/src/cart.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "python-app:backend",
+      "kind": "python-app",
+      "role": "app",
+      "form": "plain",
+      "word": "FastAPI app",
+      "label": "market-api",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The API of a market.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "The API of a market.",
+          "place": {
+            "path": "backend/pyproject.toml",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [
+        "fastapi"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "backend/pyproject.toml",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "backend/pyproject.toml"
+      ]
+    },
+    {
+      "name": "python-file:backend/market/config.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "config.py",
+      "parent": "python-folder:backend/market",
+      "outputs": [],
+      "description": {
+        "summary": "The settings of the API.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The settings of the API.",
+          "place": {
+            "path": "backend/market/config.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "backend/market/config.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "backend/market/config.py"
+      ]
+    },
+    {
+      "name": "python-file:backend/market/main.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "main.py",
+      "parent": "python-folder:backend/market",
+      "outputs": [],
+      "description": {
+        "summary": "Starts the API and serves the pages.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Starts the API and serves the pages.",
+          "place": {
+            "path": "backend/market/main.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /{rest:path}",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "backend/market/main.py",
+            "line": 13
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "backend/market/main.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "backend/market/main.py"
+      ]
+    },
+    {
+      "name": "python-file:backend/market/routers/carts.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "FastAPI router",
+      "label": "carts.py",
+      "parent": "python-folder:backend/market/routers",
+      "outputs": [],
+      "description": {
+        "summary": "Keeps the cart of a visitor.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Keeps the cart of a visitor.",
+          "place": {
+            "path": "backend/market/routers/carts.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "POST /api/v1/carts/{cart_id}/items",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "backend/market/routers/carts.py",
+            "line": 8
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "backend/market/routers/carts.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "backend/market/routers/carts.py"
+      ]
+    },
+    {
+      "name": "python-file:backend/market/routers/stalls.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "FastAPI router",
+      "label": "stalls.py",
+      "parent": "python-folder:backend/market/routers",
+      "outputs": [],
+      "description": {
+        "summary": "Lists the stalls of the market.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Lists the stalls of the market.",
+          "place": {
+            "path": "backend/market/routers/stalls.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /api/v1/stalls/",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "backend/market/routers/stalls.py",
+            "line": 8
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /api/v1/stalls/{stall_id}",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "backend/market/routers/stalls.py",
+            "line": 13
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "backend/market/routers/stalls.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "backend/market/routers/stalls.py"
+      ]
+    },
+    {
+      "name": "python-folder:backend/market",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "market",
+      "parent": "python-app:backend",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "backend/market/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "backend/market/__init__.py"
+      ]
+    },
+    {
+      "name": "python-folder:backend/market/routers",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "routers",
+      "parent": "python-folder:backend/market",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "backend/market/routers/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "backend/market/routers/__init__.py"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "js-file:frontend/src/cart.ts",
+      "to": "python-file:backend/market/routers/carts.py",
+      "exact": false,
+      "found": [
+        {
+          "fact": "calls",
+          "place": {
+            "path": "frontend/src/cart.ts",
+            "line": 3
+          },
+          "name": "/api/v1/carts/"
+        }
+      ]
+    },
+    {
+      "from": "js-file:frontend/src/main.ts",
+      "to": "js-file:frontend/src/cart.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "frontend/src/main.ts",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:frontend/src/main.ts",
+      "to": "js-file:frontend/src/stalls.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "frontend/src/main.ts",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:frontend/src/stalls.ts",
+      "to": "python-file:backend/market/routers/stalls.py",
+      "exact": false,
+      "found": [
+        {
+          "fact": "calls",
+          "place": {
+            "path": "frontend/src/stalls.ts",
+            "line": 3
+          },
+          "name": "/api/v1/stalls/"
+        }
+      ]
+    },
+    {
+      "from": "python-file:backend/market/main.py",
+      "to": "python-file:backend/market/config.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "backend/market/main.py",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:backend/market/main.py",
+      "to": "python-file:backend/market/routers/carts.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "backend/market/main.py",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:backend/market/main.py",
+      "to": "python-file:backend/market/routers/stalls.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "backend/market/main.py",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls of a website to a path that no part of the map serves",
+      "place": {
+        "path": "frontend/src/cart.ts",
+        "line": 4
+      }
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "cron jobs of the server: no file of the repository declares them",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "functions and classes that a signal, a plugin or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

@@ -30,7 +30,7 @@ Indirect: 1 more part, through the parts above.
 
 - [folder `backend/app/api`](api.md) · exact · 2 relations of parts inside · [`backend/app/api/routes/agents.py:10`](../../../../../backend/app/api/routes/agents.py#L10)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

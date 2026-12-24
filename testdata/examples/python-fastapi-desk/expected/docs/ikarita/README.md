@@ -15,8 +15,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - SQL tables
 - UTCP entry points
 - a static folder that a configuration of the framework moves
-- calls of a website to a path that no part of the map serves
-  - [`frontend/src/tickets.ts:2`](../../frontend/src/tickets.ts#L2)
 - calls over the network with no fixed address or path in the code
 - calls through a trait
 - cron jobs of the server: no file of the repository declares them
@@ -49,13 +47,14 @@ The description of a part is its entry in `docs/ikarita/descriptions/`, else its
 
 ## The top of the repository
 
-The top of the repository has 3 parts and 1 relation.
+The top of the repository has 3 parts and 2 relations.
 
 ```mermaid
 flowchart TB
   data_store__database_postgresql[("PostgreSQL database PostgreSQL")]
   js_app__frontend("Vite website frontend")
   python_app__backend("FastAPI app backend · website")
+  js_app__frontend -.-> python_app__backend
   python_app__backend --> data_store__database_postgresql
 ```
 
@@ -63,9 +62,12 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [Vite website `frontend`](js-app/frontend.md) · Starts the pages of the desk. · uses 0, used by 0
-- [FastAPI app `backend`](python-app/backend.md) · website · No description yet. · uses 1, used by 0
+- [Vite website `frontend`](js-app/frontend.md) · Starts the pages of the desk. · uses 1, used by 0
 
 ### Row 2
+
+- [FastAPI app `backend`](python-app/backend.md) · website · No description yet. · uses 1, used by 1
+
+### Row 3
 
 - [PostgreSQL database `PostgreSQL`](data-store/database-postgresql.md) · PostgreSQL database. · uses 0, used by 1

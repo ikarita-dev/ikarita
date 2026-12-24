@@ -22,7 +22,7 @@ None.
 
 ## Uses
 
-None.
+- [FastAPI app `backend`](../../../python-app/backend.md) · approximate · 1 relation of a part inside · [`frontend/src/tickets.ts:2`](../../../../../frontend/src/tickets.ts#L2)
 
 ## Used by
 
@@ -34,6 +34,9 @@ None.
 flowchart TB
   js_app__frontend__src__main_T2etsx["TypeScript file main.tsx"]
   js_app__frontend__src__tickets_T2ets["TypeScript file tickets.ts"]:::this
+  python_app__backend("FastAPI app backend · website"):::outside
   js_app__frontend__src__main_T2etsx --> js_app__frontend__src__tickets_T2ets
+  js_app__frontend__src__tickets_T2ets -.-> python_app__backend
   classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
 ```

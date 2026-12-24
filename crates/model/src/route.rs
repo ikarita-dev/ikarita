@@ -51,6 +51,9 @@ fn walk(route: &[&str], path: &[&str], last: Option<&str>, open: bool) -> Option
 /// `Some(optional)` for a catch-all segment: `[...x]`, `{*x}`, `*x`, and
 /// `[[...x]]`, which also matches no segment.
 fn catch_all(segment: &str) -> Option<bool> {
+    if is_python_rest(segment) {
+        return Some(false);
+    }
     if segment.starts_with("[[...") && segment.ends_with("]]") {
         Some(true)
     } else if (segment.starts_with("[...") && segment.ends_with(']'))
@@ -63,10 +66,18 @@ fn catch_all(segment: &str) -> Option<bool> {
     }
 }
 
-/// A dynamic segment: `[x]`, `[x=m]`, `[[x]]`, `{x}`, `:x`, `$x`.
+/// The rest of a path in the frameworks of Python (32g): `<path:x>` of Django
+/// and Flask, `{x:path}` of FastAPI.
+fn is_python_rest(segment: &str) -> bool {
+    (segment.starts_with("<path:") && segment.ends_with('>'))
+        || (segment.starts_with('{') && segment.ends_with(":path}"))
+}
+
+/// A dynamic segment: `[x]`, `[x=m]`, `[[x]]`, `{x}`, `<x>`, `<int:x>`, `:x`, `$x`.
 fn dynamic(segment: &str) -> bool {
     (segment.starts_with('[') && segment.ends_with(']'))
         || (segment.starts_with('{') && segment.ends_with('}'))
+        || (segment.starts_with('<') && segment.ends_with('>'))
         || (segment.len() > 1 && (segment.starts_with(':') || segment.starts_with('$')))
 }
 
@@ -120,6 +131,21 @@ mod tests {
         assert_eq!(route_match("/files/*rest", "/files/a", false), Some(false));
         assert_eq!(route_match("/", "/", false), Some(true));
         assert_eq!(route_match("/api", "/api/x", false), None);
+    }
+
+    #[test]
+    fn the_segments_of_the_python_frameworks() {
+        for (route, path, found) in [
+            ("/orders/<int:id>/", "/orders/7", Some(false)),
+            ("/orders/<id>/close/", "/orders/7/close/", Some(false)),
+            ("/orders/<int:id>/", "/orders", None),
+            ("/files/<path:rest>", "/files/a/b", Some(false)),
+            ("/files/{rest:path}", "/files/a/b", Some(false)),
+            ("/files/{rest:path}", "/files", None),
+            ("/items/{id:int}", "/items/7/x", None),
+        ] {
+            assert_eq!(route_match(route, path, false), found, "{route} {path}");
+        }
     }
 
     #[test]

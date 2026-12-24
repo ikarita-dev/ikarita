@@ -29,6 +29,7 @@ No description yet.
 
 ## Used by
 
+- [Vite website `frontend`](../../../../js-app/frontend.md) · approximate · 1 relation of a part inside · [`frontend/src/tickets.ts:2`](../../../../../../frontend/src/tickets.ts#L2)
 - [FastAPI router `backend/app/api/main.py`](main~2epy.md) · exact · 2 relations of parts inside · [`backend/app/api/main.py:3`](../../../../../../backend/app/api/main.py#L3)
 
 Indirect: 1 more part, through the parts above.
@@ -37,11 +38,13 @@ Indirect: 1 more part, through the parts above.
 
 ```mermaid
 flowchart TB
+  js_app__frontend("Vite website frontend"):::outside
   python_app__backend__app__api__main_T2epy["FastAPI router main.py"]
   python_app__backend__app__crud_T2epy["Python file crud.py"]:::outside
   python_app__backend__app__models_T2epy["database models models.py"]:::outside
   python_app__backend__app__api__routes["folder routes"]:::this
   python_app__backend__app__core["folder core"]:::outside
+  js_app__frontend -.-> python_app__backend__app__api__routes
   python_app__backend__app__api__main_T2epy --> python_app__backend__app__api__routes
   python_app__backend__app__api__routes --> python_app__backend__app__crud_T2epy
   python_app__backend__app__api__routes --> python_app__backend__app__models_T2epy
@@ -52,10 +55,11 @@ flowchart TB
 
 ## Inside
 
-This part has 2 parts inside, 4 related parts outside and 7 relations.
+This part has 2 parts inside, 5 related parts outside and 8 relations.
 
 ```mermaid
 flowchart TB
+  js_app__frontend("Vite website frontend"):::outside
   python_app__backend__app__api__main_T2epy["FastAPI router main.py"]:::outside
   python_app__backend__app__crud_T2epy["Python file crud.py"]:::outside
   python_app__backend__app__models_T2epy["database models models.py"]:::outside
@@ -64,6 +68,7 @@ flowchart TB
     python_app__backend__app__api__routes__agents_T2epy["FastAPI router agents.py"]
     python_app__backend__app__api__routes__tickets_T2epy["FastAPI router tickets.py"]
   end
+  js_app__frontend -.-> python_app__backend__app__api__routes__tickets_T2epy
   python_app__backend__app__api__main_T2epy --> python_app__backend__app__api__routes__agents_T2epy
   python_app__backend__app__api__main_T2epy --> python_app__backend__app__api__routes__tickets_T2epy
   python_app__backend__app__api__routes__agents_T2epy --> python_app__backend__app__crud_T2epy
@@ -79,4 +84,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [FastAPI router `backend/app/api/routes/agents.py`](routes/agents~2epy.md) · No description yet. · uses 2, used by 1
-- [FastAPI router `backend/app/api/routes/tickets.py`](routes/tickets~2epy.md) · Opens, reads and closes the tickets. · uses 3, used by 1
+- [FastAPI router `backend/app/api/routes/tickets.py`](routes/tickets~2epy.md) · Opens, reads and closes the tickets. · uses 3, used by 2
