@@ -5,7 +5,7 @@
 // share-service/, and worker-build.
 //
 //   node tests/browser/pictures/make.js
-//   node tests/browser/pictures/make.js service   (only step 4)
+//   node tests/browser/pictures/make.js service   (only step 5)
 //
 // 1. A scratch copy of example-shop, with example-shop-before as the
 //    compared point, gives the snapshot of the live map of the home page:
@@ -20,7 +20,9 @@
 //    the home page, and writes them to share-service/site/img/ as WebP
 //    (the preview of a link as PNG). It prints the output of `share`, for
 //    the text of the home page.
-// 4. The card of the service Stripe of `services-catalog`, with `Used
+// 4. The first picture of a CakePHP app, the path of a request (33a), from a
+//    page of `open --out` of `php-cakephp-library`.
+// 5. The card of the service Stripe of `services-catalog`, with `Used
 //    for` (22d, D322), from a page of `open --out`: the view of this
 //    build, so a branch can make it before a release.
 
@@ -229,7 +231,7 @@ async function pictures(browser, origin, link) {
   await context.close();
 }
 
-// Step 4: the card of an outside service, on the dark ground, with the
+// Step 5: the card of an outside service, on the dark ground, with the
 // section Used for at its top.
 async function servicePicture(browser, scratch) {
   const repo = ScratchRepo.ofExample(scratch, 'services', 'services-catalog', 'shop');
@@ -243,6 +245,19 @@ async function servicePicture(browser, scratch) {
   await save(browser, 'service.webp', await page.screenshot({ clip: {
     x: card.x, y: card.y, width: card.width, height: Math.round(facts.y - 14 - card.y),
   } }));
+  await page.context().close();
+}
+
+// Step 4: the first picture of a CakePHP app: the complete page with no
+// list, as wide as the picture of a shared link.
+async function requestPicture(browser, scratch) {
+  const repo = ScratchRepo.ofExample(scratch, 'request', 'php-cakephp-library', 'library');
+  const file = path.join(scratch, 'request.html');
+  repo.run(['open', '--out', file]);
+  const page = await mapPage(browser, null, { width: 1170, height: 780 }, false);
+  await openMap(page, pathToFileURL(file).href);
+  await fitPicture(page);
+  await save(browser, 'request.webp', await page.screenshot());
   await page.context().close();
 }
 
@@ -279,6 +294,7 @@ async function main() {
     // still opens.
     browser = await chromium.launch();
     await pictures(browser, service.origin, link.trim());
+    await requestPicture(browser, scratch);
     await servicePicture(browser, scratch);
   } finally {
     if (browser) await browser.close();

@@ -128,8 +128,9 @@ function snapshotNine() {
 // 0.1.0-alpha.20 (D84, D345). A share of 0.1.0-alpha.21 holds the same
 // snapshot: the live map that 0.1.0-alpha.21 made for its site differs from
 // this one only in `made`, and it opens with the view of 0.1.0-alpha.21.
-// The same is true for a share of 0.1.0-alpha.22 to 0.1.0-alpha.26. The
-// next version writes a snapshot 12 with map data of format 9 (D770).
+// The same is true for a share of 0.1.0-alpha.22 to 0.1.0-alpha.26. 0.1.0-alpha.27
+// writes a snapshot 12 with map data of format 9 (D770), so its view refuses
+// this snapshot, and the view of 0.1.0-alpha.26 opens it.
 function snapshotTen() {
   return keptSnapshot('snapshot-10.json');
 }
