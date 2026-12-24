@@ -54,15 +54,18 @@ flowchart TB
 
 ## Inside
 
-This part has 1 part inside, 1 related part outside and 1 relation.
+This part has 3 parts inside, 1 related part outside and 2 relations.
 
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   subgraph crate__ikarita_reader_rust__code__folders ["module folders"]
+    crate__ikarita_reader_rust__code__folders__mount["module mount"]
     crate__ikarita_reader_rust__code__folders__path["module path"]
+    crate__ikarita_reader_rust__code__folders__text["module text"]
   end
-  crate__ikarita_reader_rust__code__folders__path -.-> crate__ikarita_model
+  crate__ikarita_reader_rust__code__folders__path -.-> crate__ikarita_reader_rust__code__folders__text
+  crate__ikarita_reader_rust__code__folders__text -.-> crate__ikarita_model
   classDef outside stroke-dasharray:4 3
 ```
 
@@ -70,4 +73,9 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
+- [module `ikarita-reader-rust::code::folders::mount`](folders/mount.md) · The path where Rust code serves a folder (28a, D719): the pieces of a mount, and the calls in the value that a mount gets. · uses 0, used by 0
 - [module `ikarita-reader-rust::code::folders::path`](folders/path.md) · The path of an expression (28a, D713): where it starts and its fixed text, through `Path::new`, `join`, `format!`, `concat!`, `env!("CARGO_MANIFEST_DIR")` and the names of the function and of the scope, at most 4. · uses 1, used by 0
+
+### Row 2
+
+- [module `ikarita-reader-rust::code::folders::text`](folders/text.md) · The text of a path while the reader follows it (28a, D713): its start, its fixed part, and whether a build writes it. · uses 1, used by 1

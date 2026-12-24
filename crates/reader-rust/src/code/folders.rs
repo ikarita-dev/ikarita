@@ -17,10 +17,14 @@ use super::address::Locals;
 use super::budget::PathBudget;
 use crate::attrs::{impl_item_attrs, is_test_item, item_attrs, line, trait_item_attrs};
 
+mod mount;
 mod path;
+mod text;
 
-use path::Value;
-pub(crate) use path::{Start, Values};
+use mount::{Spot, Spots, mounted, scope_of, spot};
+use path::Values;
+pub(crate) use text::Start;
+use text::Value;
 
 /// One call of the scope that names a folder.
 #[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
@@ -46,9 +50,6 @@ const READS: [&str; 3] = ["read_to_string", "read", "read_dir"];
 
 /// The libraries whose module `fs` has these functions.
 const FILES: [&str; 4] = ["std", "tokio", "async_std", "fs_err"];
-
-/// A line and a column.
-type Spot = (usize, usize);
 
 /// A served folder, before the path where the code serves it is known.
 struct Served {
@@ -95,32 +96,6 @@ pub(super) fn scope_folders(items: &[Item], uses: &[UsePath], budget: &PathBudge
 fn lowest(first: &mut Option<u32>, at: usize) {
     let at = line(at);
     *first = Some(first.map_or(at, |old| old.min(at)));
-}
-
-/// The path of a mount with its prefix: `/a` and `/b` give `/a/b`.
-fn mounted(prefix: &[String], path: &str) -> String {
-    let mut whole = String::new();
-    for piece in prefix.iter().map(String::as_str).chain([path]) {
-        let piece = piece.trim_matches('/');
-        if !piece.is_empty() {
-            whole.push('/');
-            whole.push_str(piece);
-        }
-    }
-    if whole.is_empty() {
-        "/".to_owned()
-    } else {
-        whole
-    }
-}
-
-/// The start of a function name.
-fn spot(call: &ExprCall) -> Option<Spot> {
-    let Expr::Path(function) = &*call.func else {
-        return None;
-    };
-    let start = function.path.segments.last()?.ident.span().start();
-    Some((start.line, start.column))
 }
 
 impl<'a> Walk<'a, '_> {
@@ -232,50 +207,6 @@ impl<'a> Walk<'a, '_> {
                 .or_insert_with(|| mounted(&self.prefix, path));
         }
     }
-}
-
-/// The calls and the names in an expression.
-#[derive(Default)]
-struct Spots {
-    found: Vec<Spot>,
-    names: Vec<String>,
-}
-
-impl<'a> Visit<'a> for Spots {
-    fn visit_expr_call(&mut self, call: &'a ExprCall) {
-        self.found.extend(spot(call));
-        visit::visit_expr_call(self, call);
-    }
-
-    fn visit_expr_method_call(&mut self, call: &'a ExprMethodCall) {
-        // A mount inside has its own path.
-        if !matches!(
-            call.method.to_string().as_str(),
-            "nest_service" | "route_service" | "nest" | "mount"
-        ) {
-            visit::visit_expr_method_call(self, call);
-        }
-    }
-
-    fn visit_expr_path(&mut self, path: &'a syn::ExprPath) {
-        if let Some(name) = path.path.get_ident() {
-            self.names.push(name.to_string());
-        }
-    }
-}
-
-/// The path of the `scope("/a")` that starts a chain of method calls.
-fn scope_of(mut receiver: &Expr) -> Option<&Expr> {
-    while let Expr::MethodCall(call) = receiver {
-        receiver = &call.receiver;
-    }
-    let Expr::Call(call) = receiver else {
-        return None;
-    };
-    let Expr::Path(function) = &*call.func else {
-        return None;
-    };
-    (function.path.segments.last()?.ident == "scope").then(|| call.args.first())?
 }
 
 impl<'a> Visit<'a> for Walk<'a, '_> {

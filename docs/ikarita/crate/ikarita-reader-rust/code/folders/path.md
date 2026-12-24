@@ -22,7 +22,9 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../../ikarita-model.md) · approximate · `use` line · [`crates/reader-rust/src/code/folders/path.rs:8`](../../../../../../crates/reader-rust/src/code/folders/path.rs#L8)
+- [module `ikarita-reader-rust::code::folders::text`](text.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/code/folders/path.rs:8`](../../../../../../crates/reader-rust/src/code/folders/path.rs#L8)
+
+Indirect: 1 more part, through the parts above.
 
 ## Used by
 
@@ -32,9 +34,8 @@ None.
 
 ```mermaid
 flowchart TB
-  crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_reader_rust__code__folders__path["module path"]:::this
-  crate__ikarita_reader_rust__code__folders__path -.-> crate__ikarita_model
+  crate__ikarita_reader_rust__code__folders__text["module text"]
+  crate__ikarita_reader_rust__code__folders__path -.-> crate__ikarita_reader_rust__code__folders__text
   classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
 ```

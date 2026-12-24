@@ -412,6 +412,7 @@ the folder of an App.
   and through at most 4 names of the same file (D542).
 - The Rust reader does not look inside macro calls. It reads only the
   path of the three macros above.
+  So an `include_str!` in the body of `lazy_static!` gives nothing.
 - **What an embedded folder is for** (D717): a file server gets it: a
   static folder. A template engine gets it (`template.ParseFS`): nothing.
   The code does not say it: a folder with an `index.html`, or with a

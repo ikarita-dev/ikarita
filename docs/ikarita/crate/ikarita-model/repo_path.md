@@ -34,7 +34,7 @@ None.
 - [crate `ikarita-reader-python`](../ikarita-reader-python.md) · approximate · 1 relation of a part inside · [`crates/reader-python/src/paths.rs:4`](../../../../crates/reader-python/src/paths.rs#L4)
 - [crate `ikarita-reader-ruby`](../ikarita-reader-ruby.md) · approximate · 1 relation of a part inside · [`crates/reader-ruby/src/paths.rs:4`](../../../../crates/reader-ruby/src/paths.rs#L4)
 - [crate `ikarita-reader-rust`](../ikarita-reader-rust.md) · approximate · 1 relation of a part inside · [`crates/reader-rust/src/packages.rs:7`](../../../../crates/reader-rust/src/packages.rs#L7)
-- [module `ikarita-model::folder_call`](folder_call.md) · approximate · `use` line · [`crates/model/src/folder_call.rs:12`](../../../../crates/model/src/folder_call.rs#L12)
+- [module `ikarita-model::folder_call`](folder_call.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/model/src/folder_call.rs:12`](../../../../crates/model/src/folder_call.rs#L12)
 
 ## Neighbours
 

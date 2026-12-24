@@ -4,13 +4,17 @@
 //! its path can start. The rules after that are the same for both: which
 //! folder it is, and which folder is no content.
 
-use std::collections::{BTreeMap, HashSet};
+use std::collections::BTreeMap;
 
 use crate::boundary::ServedFact;
 use crate::folder_part::{FOLDER_NOT_FIXED, ReadFact};
 use crate::map::{NotLookedFor, Place};
-use crate::repo_path::{file_name, folder_of, folders_below, in_folder, is_skipped, join};
+use crate::repo_path::{file_name, folder_of, folders_below, in_folder, join};
 use crate::stable_name::StableName;
+
+mod listed;
+
+use listed::{Listed, NOT_SERVED, has_name, holds_browser_files};
 
 /// The entry of a served folder whose path is not a fixed text (28a, D718).
 pub const SERVED_NOT_FIXED: &str =
@@ -29,61 +33,6 @@ pub const SERVED_NOT_HERE: &str =
 /// The entry of a served folder that holds code of the map, so it is no
 /// static folder (28a, D715).
 pub const SERVED_WITH_CODE: &str = "folders that the code serves and that hold code of the map";
-
-/// The folders that hold no content (28a, D717): tests and examples,
-/// scripts, migrations and seeds, templates, what a build writes and what
-/// the app writes.
-const NO_CONTENT: [&str; 33] = [
-    "test",
-    "tests",
-    "__tests__",
-    "test_data",
-    "test-data",
-    "fixtures",
-    "example",
-    "examples",
-    "bench",
-    "benches",
-    "benchmarks",
-    "script",
-    "scripts",
-    "migration",
-    "migrations",
-    "seed",
-    "seeds",
-    "template",
-    "templates",
-    "tmpl",
-    "views",
-    "dist",
-    "build",
-    "out",
-    "coverage",
-    "uploads",
-    "cache",
-    "tmp",
-    "temp",
-    "log",
-    "logs",
-    "queries",
-    "sql",
-];
-
-/// The folders that no app serves from its own code.
-const NOT_SERVED: [&str; 8] = [
-    "test", "tests", "fixtures", "example", "examples", "bench", "benches", "testdata",
-];
-
-/// The files that are no content: the queries of a database and the
-/// templates that an engine fills.
-const NO_CONTENT_FILES: [&str; 13] = [
-    "sql", "tmpl", "gotmpl", "gohtml", "tpl", "j2", "jinja", "jinja2", "hbs", "tera", "askama",
-    "mustache", "liquid",
-];
-
-/// The files that only a browser reads: a folder with one of them, or with
-/// an `index.html`, that the program holds is a static folder.
-const BROWSER_FILES: [&str; 8] = ["css", "js", "mjs", "wasm", "woff", "woff2", "ttf", "ico"];
 
 /// What a call does with its folder.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize, serde::Deserialize)]
@@ -121,84 +70,6 @@ pub struct FolderFacts {
     pub reads: Vec<ReadFact>,
     pub served: Vec<ServedFact>,
     pub entries: Vec<NotLookedFor>,
-}
-
-/// The files of the repository, and the folders that hold a file that is
-/// not hidden.
-struct Listed<'a> {
-    files: &'a [String],
-    folders: HashSet<&'a str>,
-}
-
-fn extension(path: &str) -> String {
-    let name = file_name(path);
-    let end = name.rsplit_once('.').map_or("", |(_, end)| end);
-    end.to_ascii_lowercase()
-}
-
-/// The names of the folder and of each folder above it.
-fn has_name(folder: &str, names: &[&str]) -> bool {
-    folder
-        .split('/')
-        .any(|name| names.contains(&name.to_ascii_lowercase().as_str()))
-}
-
-impl<'a> Listed<'a> {
-    fn new(files: &'a [String]) -> Self {
-        let mut folders = HashSet::new();
-        for path in files.iter().filter(|p| !file_name(p).starts_with('.')) {
-            let mut folder = folder_of(path);
-            while folders.insert(folder) && folder != "." {
-                folder = folder_of(folder);
-            }
-        }
-        Listed { files, folders }
-    }
-
-    fn is_file(&self, path: &str) -> bool {
-        self.files
-            .binary_search_by(|file| file.as_str().cmp(path))
-            .is_ok()
-    }
-
-    fn has(&self, path: &str) -> bool {
-        self.folders.contains(path) || self.is_file(path)
-    }
-
-    /// The files of a folder that are not hidden, at any depth.
-    fn below(&self, folder: &str) -> impl Iterator<Item = &'a String> {
-        let start = format!("{folder}/");
-        let from = self.files.partition_point(|path| *path < start);
-        self.files[from..]
-            .iter()
-            .take_while(move |path| path.starts_with(&start))
-            .filter(|path| !file_name(path).starts_with('.'))
-    }
-
-    /// How many folders of the path are in the repository.
-    fn known(&self, path: &str) -> usize {
-        let mut folder = path;
-        while folder != "." && !self.folders.contains(folder) {
-            folder = folder_of(folder);
-        }
-        folders_below(".", &in_folder(folder, "x")).len()
-    }
-
-    /// True when a read of the path is a read of content (28a, D717).
-    fn is_content(&self, path: &str) -> bool {
-        let is_file = self.is_file(path);
-        let folder = if is_file { folder_of(path) } else { path };
-        let inside = in_folder(folder, "x");
-        if is_skipped(&inside) || has_name(folder, &NO_CONTENT) {
-            return false;
-        }
-        let no_content = |path: &str| NO_CONTENT_FILES.contains(&extension(path).as_str());
-        if is_file {
-            !no_content(path)
-        } else {
-            folder == "." || self.below(folder).any(|path| !no_content(path))
-        }
-    }
 }
 
 /// The place of a call in the repository.
@@ -337,12 +208,6 @@ pub fn folder_facts(files: &[String], calls: &[FolderCall]) -> FolderFacts {
             .map(|((text, file), line)| folder_entry(text, file, line))
             .collect(),
     }
-}
-
-fn holds_browser_files(listed: &Listed<'_>, folder: &str) -> bool {
-    listed.below(folder).any(|path| {
-        file_name(path) == "index.html" || BROWSER_FILES.contains(&extension(path).as_str())
-    })
 }
 
 /// The entry of a path that is not a fixed text, at the first call of a
