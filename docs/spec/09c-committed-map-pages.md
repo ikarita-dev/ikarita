@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: links, text from the code and the
 description: "Specifies the links, the text from the code in a page, and, line by line, the README page of docs/ikarita/ (level 1) and the page of each part: the path, the facts, what it does, the entry points and pages, Uses, Used by, Neighbours and Inside."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T01:29:36+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T02:52:41+09:00" }
 ---
 
 This file is the third of five files on the committed map. It specifies
@@ -96,6 +96,8 @@ blocks, in order:
    path (33b, D783): `- The way in: <link> · URLs: <n>`, `- The code that
    answers: <link>`, `- The data: <link>`, `- The pages: <link>`, `- The files
    for the browser: <link>`.
+   Then, when a route reaches a file, `## Addresses to check`: one line that
+   says what the section of a page is, and what it leaves out (D793).
 7. `## The top of the repository`, then the line `The top of the repository has <parts> and <relations>.`, with
    `parts` and `relations` of `LevelFacts` of level 1 (`9 parts`,
    `1 part`; `12 relations`, `1 relation`).

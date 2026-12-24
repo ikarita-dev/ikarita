@@ -4,7 +4,7 @@ title: "ikarita spec 33b — the map follows the folder tree and the path of a r
 description: "What the map data, the core, the readers, the page, the committed map and a share need for the picture of 33a, the layout of frames in the core, the size of the page, the releases, the test that a person finds the parts, the decisions that change and the answers of the owner."
 tags: [ikarita, spec, page, layout, tree, work]
 status: stable
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T01:42:31+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T02:52:41+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-24T17:16:40+09:00" }
 ---
 
@@ -143,7 +143,7 @@ judges before the publication.
 | D578 | A view is an item on a card, with no box and no line | The folders of the templates are parts with lines; a view is still no box on the first picture |
 | D92, 08a | A part is above the parts that it uses | In an App with stations, the path goes from left to right |
 
-The new rows are D740 to D749, D759 and D770 to D784, and D786 to D792 for release C, in
+The new rows are D740 to D749, D759 and D770 to D784, and D786 to D794 for release C, in
 [decisions](/decisions.md).
 
 # What release B leaves for later
@@ -179,6 +179,14 @@ exact or approximate; a *start* is a route with the method that answers it.
 gives for each file the exact routes and the approximate ones. The result is
 in the snapshot (D786) and in the pages of the committed map (D791), not in
 the map data.
+
+**What the reader does not follow** (D793) is one sentence for each App, with
+the end of the paths of its code. The page shows it on the card and the
+committed map in its README.
+
+**The view Change of a full frame** (D794): the level has a second picture
+only when the first one hides something that changed. It keeps the number of
+the items of the first one.
 
 **For the next step** (follow one address) the same graph says which method
 uses which file of a table. Missing: if it reads or writes, and the name of

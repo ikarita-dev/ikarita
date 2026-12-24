@@ -2,6 +2,7 @@
 
 ## 2026-12-25
 
+- The list of the addresses to check says what it can miss (D793), and the view Change shows a changed folder or file that a full frame hid (D794). Both are on the branch `feat/pages-to-check`.
 - Release C of the new map (33a) is built on the branch `feat/pages-to-check`, for `0.1.0-alpha.28` (initiative I1); the version is not raised and nothing is published. For CakePHP and Laravel, the card of a changed or a selected file names the addresses to check, the boxes of the path have their number, and the committed map has the section `Addresses to check`. The PHP reader follows a request from method to method, with the types of the objects. A mark on a small box is only its sign, so a name is never cut for it. The snapshot is version 13; the map data stays format 9. The rows are D786 to D792; the owner has not confirmed them.
 - The page leaves out the comment lines of its own script and style (initiative I2, D785); the source keeps them. The style and the script of the local page had 191 335 bytes and then 159 266 bytes of 192 000, before release C.
 - Read a file in the map (I7) is built on the branch `feat/read-files`; the version is not raised and nothing is published. A click on a file of the list opens its text over the map of `ikarita open`: Markdown as a document, each other text file with line numbers; a part has the button `Read the file` on its card. The server gives the text (`POST /read`), with `pulldown-cmark` as a new library. The new spec is [34a](/spec/34a-read-files.md), and the rows are D810 to D815.

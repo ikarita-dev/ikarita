@@ -4,7 +4,7 @@ title: "ikarita spec 33a — the map follows the folder tree and the path of a r
 description: "The new picture of an App: the same folders as on the disk, opened where a request passes (the way in, the code that answers, the data, the pages, the files for the browser), short words on the lines, the list Parts as the complete tree with a reason for each folder with no box, the card of the routes, the settings, and what a change of one file means for the pages."
 tags: [ikarita, spec, page, layout, tree]
 status: stable
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T01:29:36+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T02:52:41+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-24T17:16:40+09:00" }
 ---
 
@@ -130,6 +130,11 @@ for its path of a request (D782).
   then `+N more`, and a click opens the folder. The folders that call an
   outside service stay before the others, at most four (D776). The number of
   items never hides a top folder.
+- **The view Change hides no change** (D794): a changed folder or file that is
+  under `+N more` takes the place of the last one with no change, and no other
+  box moves. When more changed than fit, the row says `+21 more, 3 changed`.
+  A changed file that is a row has the sign `~` in the place of its icon. The
+  view Structure and the view Impact do not change.
 
 ## The other top folders
 
@@ -263,6 +268,13 @@ for sure. When more than half of the routes of the app are only approximate,
 the line is `Many routes can use it; the code does not say which.`, and only
 the exact ones show and count (D790). A file that no route reaches has the
 line `The map found no route that uses it.`
+
+**What the list can miss** (D793) is one quiet sentence at its end, for a
+table, a model or another class: `An address that uses it only through an
+association of another table is not in this list.` (CakePHP, when the app has
+associations), or `through a relation of another model, an event, a queue or
+a facade` (Laravel; with no relation in the app, without the first words).
+Templates and the code that answers a route have no such sentence.
 
 **Before a change** the view Impact has the same section for the selected
 file or folder: "What breaks if I change this?"

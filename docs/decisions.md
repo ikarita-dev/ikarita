@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T02:23:35+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T02:52:41+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -698,6 +698,8 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D790 | 2026-12-25 | **A box of the path has at most one number of routes to check** (33a): the changed or the selected part, and the code and the pages that these routes go through. When more than half of the routes of the app are only approximate, the list and the number have only the exact ones, and one sentence says why. A list with almost each route helps nobody. Proposed by the lead; the owner has not confirmed it. |
 | D791 | 2026-12-25 | **The committed map has the section `Addresses to check`** (09c): for each file of a folder of templates, and for a file of code, at most 16 addresses, else `More than 16 routes`. It has no total, because each new route would then change many pages. A controller whose routes are only its own has no section: they are its entry points. Proposed by the lead; the owner has not confirmed it. |
 | D792 | 2026-12-25 | **The title is `Addresses to check` for each app, not `Pages to check`.** The address of an API gives no page, and one word for all is simpler. In an app of another framework whose routes the map knows, the view Impact says one time that the map does not know the addresses for this framework yet; a library and a command line tool say nothing. Proposed by the lead; the owner has not confirmed it. |
+| D793 | 2026-12-25 | **The list of the addresses to check says what it can miss, at the place where a person reads it** (33a): one quiet sentence at the end of the list of a table, a model or another class. For CakePHP it names the associations of the tables, and shows only when the app has some; for Laravel the relations of the models, events, queues and facades. The list of a template has no such sentence, and a controller has none. The README of the committed map says it one time, so no other page changes. Proposed by the lead; the owner has not confirmed it. |
+| D794 | 2026-12-25 | **A full frame never hides a change without a word** (33a). In the view Change, a changed folder or file that `+N more` hides takes the place of the last one with no change, and no other box moves. When more changed than fit, the row says it: `+21 more, 3 changed`. To put the changed ones first would move each box of the frame between two views. A changed file with no box of its own has the sign `~`. The view Structure stays the same. Proposed by the lead; the owner has not confirmed it. |
 | D810 | 2026-12-25 | **A click on a file of the list "Parts" opens its text over the map** ([34a](/spec/34a-read-files.md), I7; it changes D755): a Markdown file as a formatted document, each other text file as plain text with line numbers. Asked for by the owner on 2026-12-25 for the Markdown files; the lead added the other text files, because a click on them also opened nothing. The text of now, read at the click. Only the local server of `open` gives it: a shared map, `open --out` and `open` with no terminal never hold the text of a file, and say in one sentence where it shows. The details are proposed by the lead; the owner has not confirmed them. |
 | D811 | 2026-12-25 | **A part keeps its card and its place in the picture; its card gets the button `Read the file`.** One click opens the text only for a file with no card. A text over the picture at each click on a part would hide what the part impacts. The text covers the picture and not the list, so the person can click the next file (34a). Proposed by the lead; the owner has not confirmed it. |
 | D812 | 2026-12-25 | **The server parses the Markdown with `pulldown-cmark` and sends a small tree of JSON; the page draws it with a fixed list of elements** (34a, 16d; D91 stays). The route is `POST /read`, so the `Origin` counts and no address holds a name. `/read.js` and `/read.css` are in no delivery, with at most 16 000 bytes (the rules of D391). Proposed by the lead; the owner has not confirmed it. |
@@ -707,7 +709,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 
 # Notes
 
-- D786–D792 come from the build of release C of 33a (the addresses to check, initiative I1) on 2026-12-25. The lead proposed them; the owner has not confirmed them.
+- D786–D794 come from the build of release C of 33a (the addresses to check, initiative I1) on 2026-12-25. The lead proposed them; the owner has not confirmed them.
 - D810–D815 come from the build of I7 (34a, read a file in the map) on 2026-12-25. The owner asked for the feature; the details are proposals of the lead.
 - D785 is the first decision of the initiatives of the lead ([initiatives](/initiatives.md)), on 2026-12-25.
 - D759 is a decision of the owner. D770–D784 come from the build of release B of 33a (the path of a request for CakePHP and Laravel) on 2026-12-24. The lead proposed them; the owner has not confirmed them.
