@@ -1,0 +1,30 @@
+---
+type: Decision Log
+title: Initiatives of the lead
+description: "What the lead chose to build with no question to the owner, why it helps a person to understand their app, and how to take it back."
+tags: [ikarita, initiatives]
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T00:52:31+09:00" }
+---
+
+# Initiatives of the lead
+
+On 2026-12-25 the owner asked the lead to keep improving ikarita and to
+document each initiative. The test for each one: **does it help a person to
+see how the code fits together and how the data moves through it?** Work that
+does not help is not built.
+
+Each row says what the lead chose, which question of the
+[brief](/brief.md) it answers, and how to take it back. The rules of a
+feature are in its spec and in the [decisions](/decisions.md), with the words
+"Proposed by the lead". The owner can change each one.
+
+The lead still asks the owner before it raises a limit that the owner set
+(D338, D748) and before it deletes a branch.
+
+| # | Date | Initiative | Why it helps | State | How to take it back |
+| --- | --- | --- | --- | --- | --- |
+| I1 | 2026-12-25 | **The pages to check after a change** (release C of [33a](/spec/33a-request-map.md)), for CakePHP and Laravel: the card of a changed file names the addresses that show it. | Question 4: a person knows what a change impacts, in words that they can open in a browser. | planned for `0.1.0-alpha.28` | remove the section of the card; the map data stays |
+| I2 | 2026-12-25 | **The page leaves out the comments of its own script and style.** The source keeps them. | It gives room for I1 and I4 and keeps the limit of 192 000 bytes (D748). | planned for `0.1.0-alpha.28` | one step of the build of the view |
+| I3 | 2026-12-25 | **The speed tests compare two sizes on the same machine.** A slow machine stopped a release two times on 2026-12-24, with no slower code. | It helps no reader directly. It keeps the releases reliable, and it finds a rule that grows too fast. | planned for `0.1.0-alpha.28` | the old limits stay in the tests |
+| I4 | 2026-12-25 | **Follow one address:** a person chooses a URL, and the picture shows only its way: the route, the code, the models and tables that it reads or writes, the page that comes back. | Questions 1 and 2: the first picture shows how all requests move; this shows how the data of one request moves. | needs a spec first; after `0.1.0-alpha.28` | not built |
+| I5 | 2026-12-25 | **The path of a request for more frameworks** (releases D and E of [33b](/spec/33b-request-map-work.md)): Rails, Django, Symfony, FastAPI and Flask first. | The same picture for any user on any stack, not only for PHP. | after I4 | each framework is a part of its reader |
