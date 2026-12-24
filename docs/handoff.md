@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-24"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T19:02:01+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T22:31:41+09:00" }
 ---
 
 # Handoff — the state of 2026-12-24
@@ -14,10 +14,10 @@ and the newest entries of the [log](/log.md).
 
 ## 1. State
 
-- **Published:** `0.1.0-alpha.25` (2026-12-24, run 51527679141), tag
-  `v0.1.0-alpha.25` on `c86dfbd9`. Fifteen crates on crates.io, the GitHub Release with the
+- **Published:** `0.1.0-alpha.26` (2026-12-24, run 51578594693), tag
+  `v0.1.0-alpha.26` on `88b19791`. Fifteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
-- **Prepared, not published:** `0.1.0-alpha.26` (section 2).
+- **Prepared, not published:** `0.1.0-alpha.27` (section 2).
 - **Ruby, PHP and Python are complete as planned.** Ruby (issue #8, closed):
   `0.1.0-alpha.13` to `0.1.0-alpha.15`. PHP (issue #9, closed):
   `0.1.0-alpha.20` to `0.1.0-alpha.22`. Python (issue #10, closed):
@@ -25,11 +25,12 @@ and the newest entries of the [log](/log.md).
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `release/0.1.0-alpha.26` (section 2), the
-  branches of the new map (section 3), and the branches of the audit (below).
-  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.25`, for example
-  `feat/description-file` and `release/0.1.0-alpha.19`, are merged into
-  `development`; delete them only with the owner's yes.
+- **Branches with work on them:** `release/0.1.0-alpha.27` (section 2) and the
+  branches of the audit (below).
+  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.26`, for example
+  `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the
+  new map (`docs/request-map-spec`, `feat/tree-list`, `feat/request-map`) are
+  merged into `development`; delete them only with the owner's yes.
 - **The audit of December** runs on its own branches. Its reports are on
   `audit/2026-12-reports`. Its repairs are on `fix/fleet-size-check`
   (pull request 21, open), `fix/browser-service-ports` and
@@ -43,8 +44,17 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
-- **`0.1.0-alpha.26`** (prepared on `release/0.1.0-alpha.26`, not
-  published): release B of the content folders and the static folders
+- **`0.1.0-alpha.27`** (prepared on `release/0.1.0-alpha.27`, not
+  published): the releases A and B of the new map
+  ([33a](/spec/33a-request-map.md), [33b](/spec/33b-request-map-work.md)). The
+  list "Parts" is the file list of the repository as GitHub shows it (D740 to
+  D758), each top folder has a box (D759), and the first picture of a CakePHP
+  or a Laravel app follows a request (D770 to D784). A shared map names no file
+  that is in no commit (D757, D780): from `0.1.0-alpha.18` to `0.1.0-alpha.26`
+  the content folders and the static folders did. The Python reader is faster
+  (32e). Map data format 9, snapshot 12. No new crate. The owner has not
+  confirmed D747, D751 to D758 and D770 to D784.
+- **`0.1.0-alpha.26`** (run 51578594693): release B of the content folders and the static folders
   ([28a](/spec/28a-content-and-static-folders.md), D713 to D719): the folders
   that Go and Rust code reads, embeds and serves, and the assets folder of a
   Wrangler file; and the routes of CakePHP with `:controller` and `:action`
@@ -107,10 +117,13 @@ app and what a person does not need to understand it.
 
 The plan of the owner of 2026-12-23 (PHP, then Python) is built. Next:
 
-1. **The new map:** the specs `33a` and `33b`, on the branches
-   `docs/request-map-spec` and `feat/tree-list`. They are not merged, and
-   nothing of them is on `development`.
-2. **A command `ikarita uninstall`** (section 4). It needs a spec first.
+1. **Release C of the new map** ([33b](/spec/33b-request-map-work.md), "The
+   releases"): the pages to check after a change, for CakePHP and Laravel. The
+   style and the script have 665 of 192 000 bytes free, so release C needs a
+   decision of the owner on the limit (D748), or smaller code first.
+2. **Release D** (Rails, Django, Symfony, FastAPI and Flask), then **release E**
+   (Next.js, Astro, SvelteKit, Nuxt, Go and Rust).
+3. **A command `ikarita uninstall`** (section 4). It needs a spec first.
 
 ## 4. Other open items
 
@@ -127,8 +140,13 @@ The plan of the owner of 2026-12-23 (PHP, then Python) is built. Next:
   drop today), #19 (test the component files on real Vue, Nuxt and Svelte
   repositories), #20 (polish the grid of dots; it waits for the end of the
   holidays).
-- **Sizes:** the page `example-fleet` is 283 421 of 285 000 bytes. The page
-  script and style in mode `local` are 177 764 of 180 000 bytes.
+- **Sizes:** the data and the HTML of the page `example-fleet` are 283 928 of
+  285 000 bytes. The page script and style in mode `local` are 191 335 of
+  192 000 bytes. The page of one very large app is 11.8 MB.
+- **An idea, not built:** a speed test that compares 500 and 1 000 files on one
+  machine, so that it finds a slower tool and not a slower machine.
+- **A share of the button `Share`** has no list: when its message is closed, a
+  person cannot delete it early (14c).
 - **Edit in the map when an agent opened it.** An agent runs `ikarita open`
   with no terminal, or with `--json`, so there is no local server, and the
   card has no `Edit` (23b, 29c). The person must run `ikarita open` in a

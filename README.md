@@ -21,84 +21,100 @@ always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.26`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.27`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.25`: the map shows the folders that Go and Rust code
-reads and serves, and all the routes of more CakePHP apps.
+New since `0.1.0-alpha.26`: the map looks like your repository, and the first
+picture of a CakePHP or a Laravel app follows a request.
 
-- **Content folders of Go and Rust.** A folder of files that the code reads
-  or embeds (texts, data, translations) is one box, with a dashed line from
-  the code that reads it: `os.ReadFile("content/faq.md")`, `//go:embed`,
-  `std::fs`, `include_str!` or `include_dir!`.
-- **Static folders of Go and Rust.** The folder that a program serves is a box
-  inside it, and its card says the address (`served at`). In Go this works
-  for net/http (also with chi and gorilla/mux), Gin, Echo and Fiber. In
-  Rust it works for tower-http (Axum), Actix, Rocket, Warp, rust-embed and
-  include_dir.
-- **The assets folder of a Cloudflare Worker**, from its Wrangler file, is a
-  box too.
-- **CakePHP routes with `:controller` and `:action`.** An app that writes its
-  routes in this form had almost no route on its map. The map now gives each
-  action its route, reads the route files that `config/routes.php` includes,
-  and follows the order in which CakePHP tries the routes.
-- **What no address reaches in CakePHP.** The first page of the map names each
-  controller that no route reaches, and each action that `DashedRoute` makes
-  unreachable, for example `add_agency`.
+- **The list "Parts" is the file list of your repository,** as GitHub shows
+  it: the hidden files too, folders first. A folder in grey has no part on the
+  map, and the words after its name say why, for example `test code`. This works
+  for each language.
+- **Each folder at the top of an app has a box in the picture,** for each
+  language. A small quiet box says why the folder has no part, or how much is
+  in it. Click it to see its files.
+- **The path of a request, for CakePHP and Laravel.** The first picture shows
+  the routes, the controllers, the models, the templates, the files for the
+  browser and the database, each in the frame of its folder, with words on the
+  lines: `runs`, `asks`, `shows`, `reads and writes`. Click the routes and paste
+  a URL: the card shows the code that answers and the page that it shows. The
+  settings are on the map too, with the database that a file chooses, never with
+  a value.
+- **Python code is read faster:** 5 to 30 % less time in the public projects
+  that we measured, for example 2.09 s in place of 2.87 s, with the same map.
+- **An app with templates keeps its map after the commit of the map.** The
+  pages in `docs/ikarita/` are never read as code.
 
-We compared the map with public projects. Of the folders of Go and Rust, 37
-boxes are right, none is wrong, and 2 are missing: their code is inside
-`lazy_static!`. In Tatoeba, a CakePHP app, all 190 public actions have their
-route (177 before).
+An app of another framework, for example Symfony, Rails, Django, FastAPI or
+Next.js, gets the list and the boxes of its top folders, but not the path of a
+request. The first page of the map says it.
 
-**What the map does not find in these folders and routes:**
+### Fixed: a shared map could name files that you never committed
 
-- a static folder of another library, for example Beego in Go, or Poem,
-  Salvo and Tide in Rust;
-- a path that the code makes when it runs, or that fits two places of the
-  repository: the first page of the map names the call;
-- a CakePHP action that comes from a base class or a trait, and the routes
-  that a function of the project adds.
+From `0.1.0-alpha.18` to `0.1.0-alpha.26`, a shared map could hold the names of
+new files that are in no commit, when they were in a **content folder** or a
+**static folder** of the map, for example `content/` or `public/`. The box
+counted them, and the change view named them. This is true for `ikarita share`,
+for the button `Share` and for `ikarita open --out`. The content of these files
+was never in the map, and files that git ignores were not named. The share
+service cannot read a map, so only a person with the complete link, or with the
+file, could see the names.
 
-"Known limits" has the complete list.
+Now a shared map is made without the files that are in no commit. Two kinds
+stay: new code that has its own box, and a new manifest such as `package.json`.
 
-**When you update from `0.1.0-alpha.25`,** the committed map changes one
-time:
+What you can do for an older share:
+
+- **A link of the command:** `ikarita share --list` shows the links of this
+  computer that still work. `ikarita unshare <id>` deletes one now.
+- **A link of the button `Share`:** click `Delete link` in its message. When the
+  message is closed, the link stops on its date, after 30 days.
+- **A file of `ikarita open --out`:** delete it where you put it.
+
+Then share again with this version. Each link stops by itself, after at most 90
+days.
+
+### When you update from `0.1.0-alpha.26`
+
+The committed map changes one time:
 
 - CI installs the version that the CI job file names. So CI stays on
-  `0.1.0-alpha.25` until you commit the new map.
-- With `0.1.0-alpha.26`, `ikarita check` fails until you run
+  `0.1.0-alpha.26` until you commit the new map.
+- With `0.1.0-alpha.27`, `ikarita check` fails until you run
   `ikarita map`, or commit, one time. Commit `docs/ikarita/`, `AGENTS.md`
   and the CI job file together.
-- **In each repository,** the first page loses or changes a line in "What the
-  map did not look for", because ikarita now reads the folders of Go and
-  Rust.
-- **With Go or Rust code, or a Wrangler file,** the map gets a page for each
-  new folder, and the pages of the parts around it change.
-- **With CakePHP,** the routes change on the pages of the controllers. A route
-  that another one always answers first goes from the map.
-- **With other code,** nothing else changes but the version.
+- **In each repository,** the first page gets one more line in "What the map did
+  not look for": the path of a request in another framework.
+- **With CakePHP or Laravel,** the map gets a page for the routes, for the
+  settings and for each folder of templates, and the pages around them change.
+  The first page gets the section "The path of a request". A class that only
+  names an error of a database library has no line to the database any more.
+- **With another PHP program,** the first page can name an app whose routes no
+  pattern of ikarita knows.
+- **With other code,** nothing else changes but the version. The list and the
+  quiet boxes are only on the page of `ikarita open`.
 - Your descriptions stay as they are, and none becomes old by the update
-  itself. When this version finds more in a part, for example a folder that
-  it serves, `ikarita map` and the hook write a new code hash into its
-  description, and one line says how many. Two kinds of text can say "The code
-  changed after this text" with no change of the code: a text in a folder
-  that git ignores, and a text that comes later from a branch of an older
-  version. Write such a text again.
-- When a folder of code becomes a static folder, it needs no description:
-  `ikarita describe --prune` removes its old text.
-- Then each person of the team needs `0.1.0-alpha.26`: an older ikarita
+  itself. `ikarita map` and the hook write a new code hash into the description
+  of a part whose files moved into a new part, and one line says how many. Two
+  kinds of text can say "The code changed after this text" with no change of
+  the code: a text in a folder that git ignores, and a text that comes later
+  from a branch of an older version. Write such a text again.
+- Then each person of the team needs `0.1.0-alpha.27`: an older ikarita
   never writes over the map of a newer one, and its `ikarita check` says
   which version to install.
 - A link that an older ikarita shared still opens, with the view of its
-  own version. The map data keeps format 8 (`ikarita map --json`).
+  own version. The map data has format 9 (`ikarita map --json`): the new keys
+  are there only when a part has them.
 
-An update from `0.1.0-alpha.24` or older changes more, for example in a
-repository with Python, or with a website beside its API: see the
-[README of 0.1.0-alpha.25](https://github.com/ikarita-dev/ikarita/blob/v0.1.0-alpha.25/README.md#status).
+An update from `0.1.0-alpha.25` or older changes more, for example in a
+repository with Go or Rust code that reads a folder: see the
+[README of 0.1.0-alpha.26](https://github.com/ikarita-dev/ikarita/blob/v0.1.0-alpha.26/README.md#status).
+
+### What ikarita reads
 
 ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python, Wrangler
 files and `vercel.json`, on any host: the catalog has 82 services and
@@ -162,14 +178,14 @@ With Rust, `cargo install` builds ikarita in one to two minutes. It needs
 Rust 1.89 or later and a C compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.26
+cargo install ikarita --locked --version 0.1.0-alpha.27
 ```
 
 With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall#installation),
 an extra tool of cargo, there is no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.26
+cargo binstall ikarita@0.1.0-alpha.27
 ```
 
 Each version is a pre-release for now, so both cargo commands name it.
@@ -243,8 +259,8 @@ part of the link after `#`, so the service cannot read the map. Each
 person who has the complete link can open the map until the link stops
 (30 days by default, at most 90).
 A shared map holds the names of the files of your commits, also of the hidden
-files, and new code that has its own box. It names and counts no other file
-that is in no commit. Only the computer that made a share
+files, new code that has its own box, and a new manifest such as
+`package.json`. It names and counts no other file that is in no commit. Only the computer that made a share
 can delete it early: `ikarita share --list` shows the shares of the
 command, and the message of the page deletes a share of the page.
 `share` and `unshare` are the only commands that use the network.
@@ -647,8 +663,19 @@ A folder with many layers of imports opens small. In `example-fleet`,
 `crates/` (24 parts in six layers) opens at 63 % in a window of
 1440 × 900, and a large folder inside an app, for example one with 18
 files, at about 51 % with the card open. Make it larger with Ctrl or Cmd
-and the wheel. The page needs a window at least 1040 px wide; a narrower
-window scrolls it sideways.
+and the wheel. In a window of 1024 × 768 the text is small: the first picture
+of a small CakePHP app opens at about 66 %. The page needs a window at least
+1024 px wide; a narrower window scrolls it sideways.
+
+The path of a request is on the map only for CakePHP and Laravel. An app of
+another framework has the boxes of its top folders. In a Laravel app with its
+models directly in `app/`, the picture shows no box for the data. A CakePHP
+plugin with its own routes is a quiet box.
+
+The page holds the complete map, so a very large app makes a large page: the
+largest that we measured has 11.8 MB. The list "Parts" shows at most 5 000 files
+that have no part; above it, the deepest folders show only the number of their
+files.
 
 The hooks do not update the map at a rebase, at a cherry-pick
 or a revert of several commits, at `git commit --no-verify`, or at a
@@ -657,7 +684,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.26+source`). The first release
+with `+source` (for example `0.1.0-alpha.27+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that
