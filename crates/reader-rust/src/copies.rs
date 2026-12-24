@@ -5,7 +5,7 @@
 
 use std::collections::BTreeSet;
 
-use ikarita_model::{NotLookedFor, Place};
+use ikarita_model::{LeftOutReason, NotLookedFor, Place};
 
 use crate::resolve::parent;
 
@@ -42,6 +42,14 @@ pub(crate) struct Split {
 }
 
 impl Split {
+    /// Each file of a copy, with its reason (33a, D750).
+    pub(crate) fn left(&self) -> Vec<(String, LeftOutReason)> {
+        let files = self.not_owned.iter();
+        files
+            .map(|path| (path.clone(), LeftOutReason::ThirdParty))
+            .collect()
+    }
+
     /// One entry for each copy, with the place of its `Cargo.toml`.
     pub(crate) fn entries(&self) -> Vec<NotLookedFor> {
         self.copies

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the change view: now, the looks and the compared poi
 description: "Specifies the map of now, the record of the looks, how the tool chooses the compared point, the words that the page shows for it, how the tool makes the map of a commit, and the cache of these maps."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T17:31:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T17:52:43+09:00" }
 ---
 
 This file specifies the two points in time that the change view compares:
@@ -331,14 +331,17 @@ The core keeps the map of a commit in
 `<common>/ikarita/cache/<tool version>/<commit>.json`:
 
 ```text
-{ "cache": 1, "tool": "<tool version>", "commit": "<full commit>",
-  "map": <map data>, "content": [PartContent] }
+{ "cache": 2, "tool": "<tool version>", "commit": "<full commit>",
+  "map": <map data>, "content": [PartContent],
+  "folders": { <stable name>: <folder> } }
 ```
 
 - `map` is the map data of [The map data](/spec/02c-map-data.md).
-  `content` is the list of `PartContent` of `07a`. These two are all that
-  the change needs from the compared map.
-- The tool reads the file only when `cache` is 1, `tool` is its own
+  `content` is the list of `PartContent` of `07a`. `folders` is the folder
+  of each part that has one, for the removed rows of the list "Parts"
+  (12d; `cache` 2, D751). These three are all that the change needs from
+  the compared map.
+- The tool reads the file only when `cache` is 2, `tool` is its own
   version, `commit` is the commit of the name, the JSON is valid, and its
   map has the `format` of this version (a build from source can have the
   version of an older format, D543).

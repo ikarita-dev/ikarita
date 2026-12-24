@@ -28,11 +28,14 @@ fn the_map_of_a_commit_is_kept_and_read_again() {
     let made = history.old_map(&first).expect("the old map");
     let path = cache_file(&hist, &first);
     let mut json = read_json(&path);
-    assert_eq!(json["cache"], 1);
+    assert_eq!(json["cache"], 2);
     assert_eq!(json["tool"], VERSION);
     assert_eq!(json["commit"], first.as_str());
     let keys: Vec<&String> = json.as_object().expect("an object").keys().collect();
-    assert_eq!(keys, ["cache", "commit", "content", "map", "tool"]);
+    assert_eq!(
+        keys,
+        ["cache", "commit", "content", "folders", "map", "tool"]
+    );
     // The content of each part, by stable name: the binary first (D366).
     assert_eq!(json["content"][0]["part"], "binary:src/main.rs");
     let content = &json["content"][1];
@@ -70,7 +73,7 @@ fn an_invalid_cache_file_is_ignored_and_made_again() {
     let good = read_json(&path);
     let mut cases: Vec<String> = vec!["not JSON".to_owned()];
     for (key, value) in [
-        ("cache", Value::from(2)),
+        ("cache", Value::from(1)),
         ("tool", Value::from("0.0.1")),
         ("commit", Value::from(format!("{:040x}", 1))),
         ("map", Value::from("no map")),

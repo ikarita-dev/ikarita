@@ -4,7 +4,7 @@
 //! and the values of the top level. So `share` sends what `open` shows at
 //! that moment.
 
-use ikarita_core::CoreMap;
+use ikarita_core::{CoreMap, PartTree, TreeEntry, TreeInput, tree_rows};
 use ikarita_model::Map;
 
 use super::{Run, map_now};
@@ -16,6 +16,7 @@ use crate::messages::compared_map_failed;
 use crate::position::Position;
 use crate::repository::Repository;
 use crate::snapshot::{CodeLinks, Commit, Header, Mode, Views, name_root_apps, snapshot_json};
+use crate::tree_json::tree_entries;
 
 /// The snapshot of now, before its time and its mode are set.
 pub struct Now<'a> {
@@ -35,6 +36,8 @@ pub struct Now<'a> {
     views: Views,
     /// The map of the compared point, for the page that is made again.
     before: Option<CoreMap>,
+    /// The paths of the list "Parts" (33a).
+    entries: Vec<TreeEntry>,
 }
 
 impl<'a> Now<'a> {
@@ -72,6 +75,7 @@ impl<'a> Now<'a> {
                 Some(CoreMap {
                     map: old.map,
                     contents: old.contents,
+                    tree: old.tree,
                 }),
                 None,
             ),
@@ -81,6 +85,12 @@ impl<'a> Now<'a> {
         if let (Some(message), Some(commit)) = (&failure, &point.commit) {
             run.output.warning(compared_map_failed(commit, message));
         }
+        // The signs need a compared map, as the marks of the parts.
+        let changes = match (&before, &point.commit) {
+            (Some(_), Some(commit)) => history.changed_files(commit),
+            _ => Vec::new(),
+        };
+        let entries = tree_entries(&repository.root, &repository.paths, &changes, &status);
         let repository = repository_name(history.common());
         // The page shows the name of the repository for an App in the root
         // folder, whose label in the map data is `.` (D427).
@@ -117,6 +127,7 @@ impl<'a> Now<'a> {
             map: now,
             views,
             before,
+            entries,
         })
     }
 
@@ -155,13 +166,29 @@ impl<'a> Now<'a> {
         let mut now = self.map.clone();
         all.put_into(&mut now, root).ok()?;
         let views = Views::of(&now, self.before.as_ref(), &self.repository);
-        Some(snapshot_json(header, &now.map, &views))
+        let tree = self.tree(header, &now, &views);
+        Some(snapshot_json(header, &now.map, &views, &tree))
     }
 
     /// The bytes of the snapshot with this header (14a, "The encoding").
     #[must_use]
     pub fn json(&self, header: &Header) -> String {
-        snapshot_json(header, &self.map.map, &self.views)
+        let tree = self.tree(header, &self.map, &self.views);
+        snapshot_json(header, &self.map.map, &self.views, &tree)
+    }
+
+    /// The rows of the list "Parts" for the mode of the page.
+    fn tree(&self, header: &Header, now: &CoreMap, views: &Views) -> PartTree {
+        tree_rows(&TreeInput {
+            now,
+            before: self.before.as_ref(),
+            removed: views
+                .change
+                .as_ref()
+                .map_or(&[], |change| &change.removed_parts),
+            entries: &self.entries,
+            leaves: header.mode != Mode::Local,
+        })
     }
 }
 

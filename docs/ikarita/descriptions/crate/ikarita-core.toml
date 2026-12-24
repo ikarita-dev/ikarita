@@ -1,0 +1,50 @@
+# The descriptions of the parts of ikarita-core. Write them with: ikarita describe
+
+["module:ikarita-core::tree"]
+text = "Makes the list \"Parts\": the folders and files of the repository as GitHub lists them, with the row of each part and the reason of each folder with no box."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T18:03:47+09:00
+commit = "94e2196f7ed61fe0296e3c41c4d1488c68878312"
+code = "sha256:4cc606a84cb61054"
+
+["module:ikarita-core::tree::entries"]
+text = "Holds what git gives for the list \"Parts\": each path with its change, in folders with the order of GitHub."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T18:03:48+09:00
+commit = "94e2196f7ed61fe0296e3c41c4d1488c68878312"
+code = "sha256:3d2f53756a84e10a"
+
+["module:ikarita-core::tree::homes"]
+text = "Finds the row of each part in the list \"Parts\": its folder, its file or a row under one of them."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T18:03:49+09:00
+commit = "94e2196f7ed61fe0296e3c41c4d1488c68878312"
+code = "sha256:5c4a7729ab74335c"
+
+["module:ikarita-core::tree::reasons"]
+text = "Says for each file why it has no box: the reason of a reader, the part that has it, its folder or its name."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T18:03:50+09:00
+commit = "94e2196f7ed61fe0296e3c41c4d1488c68878312"
+code = "sha256:64e73d40dfb09e41"
+
+["module:ikarita-core::tree::rows"]
+text = "Makes the rows of the list \"Parts\" with their parts, reasons and signs, and counts the files of the deepest folders of a very large repository."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T18:03:51+09:00
+commit = "94e2196f7ed61fe0296e3c41c4d1488c68878312"
+code = "sha256:8e8c6fafe40de659"
+
+["module:ikarita-core::tree::sums"]
+text = "Counts the reasons of the files of a folder and gives the reason of the folder."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T18:03:52+09:00
+commit = "94e2196f7ed61fe0296e3c41c4d1488c68878312"
+code = "sha256:7d8fcfa0b4927a48"
+
+["module:ikarita-core::tree::words"]
+text = "Holds the words of the reasons, and says what a file is by its name."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T18:03:53+09:00
+commit = "94e2196f7ed61fe0296e3c41c4d1488c68878312"
+code = "sha256:2adedf5e86a496ee"

@@ -31,14 +31,14 @@ None.
 - [module `ikarita-reader-rust::attrs`](attrs.md) · approximate · `use` line, and 5 relations of parts inside · [`crates/reader-rust/src/code.rs:17`](../../../../crates/reader-rust/src/code.rs#L17)
 - [module `ikarita-reader-rust::source`](source.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/reader-rust/src/code.rs:18`](../../../../crates/reader-rust/src/code.rs#L18)
 
-Indirect: 16 more parts, through the parts above.
+Indirect: 15 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-rust::entries`](entries.md) · approximate · path in the code · [`crates/reader-rust/src/entries.rs:71`](../../../../crates/reader-rust/src/entries.rs#L71)
 - [module `ikarita-reader-rust::lookup`](lookup.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-rust/src/lookup.rs:14`](../../../../crates/reader-rust/src/lookup.rs#L14)
 - [module `ikarita-reader-rust::packages`](packages.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/packages.rs:13`](../../../../crates/reader-rust/src/packages.rs#L13)
-- [module `ikarita-reader-rust::parts`](parts.md) · approximate · `use` line · [`crates/reader-rust/src/parts.rs:9`](../../../../crates/reader-rust/src/parts.rs#L9)
+- [module `ikarita-reader-rust::parts`](parts.md) · approximate · `use` line · [`crates/reader-rust/src/parts.rs:10`](../../../../crates/reader-rust/src/parts.rs#L10)
 - [module `ikarita-reader-rust::patterns`](patterns.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/reader-rust/src/patterns.rs:25`](../../../../crates/reader-rust/src/patterns.rs#L25)
 - [module `ikarita-reader-rust::source`](source.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-rust/src/source.rs:14`](../../../../crates/reader-rust/src/source.rs#L14)
 - [module `ikarita-reader-rust::uses`](uses.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-rust/src/uses.rs:13`](../../../../crates/reader-rust/src/uses.rs#L13)

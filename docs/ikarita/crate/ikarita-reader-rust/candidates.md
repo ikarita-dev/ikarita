@@ -29,16 +29,8 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-rust::parts`](parts.md) · approximate · `use` line · [`crates/reader-rust/src/parts.rs:8`](../../../../crates/reader-rust/src/parts.rs#L8)
-
-Indirect: 15 more parts, through the parts above.
+None.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_reader_rust__candidates["module candidates"]:::this
-  crate__ikarita_reader_rust__parts["module parts"]
-  crate__ikarita_reader_rust__parts -.-> crate__ikarita_reader_rust__candidates
-  classDef this stroke-width:3px
-```
+None.

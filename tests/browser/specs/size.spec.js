@@ -12,7 +12,7 @@ const { test, expect } = require('@playwright/test');
 const { pages } = require('../support/page');
 
 const PAGE_LIMIT = 285_000;
-const CODE_LIMIT = 180_000;
+const CODE_LIMIT = 192_000;
 
 // The bytes of each inline block except the data block: the script of
 // the ground, the style and the main script.

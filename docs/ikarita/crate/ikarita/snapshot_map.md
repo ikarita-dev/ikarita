@@ -28,7 +28,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/snapshot_map.rs:14`](../../../../src/snapshot_map.rs#L14)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/snapshot_map.rs:15`](../../../../src/snapshot_map.rs#L15)
 
 ## Used by
 

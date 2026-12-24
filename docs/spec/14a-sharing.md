@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the snapshot and the link"
 description: "Specifies the two ways to share a map, the snapshot document that the local page and a shared link both hold, what a snapshot must never hold, and the form of a shared link and of the address of a share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T00:56:25+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T17:52:43+09:00" }
 ---
 
 This file is the first of six files on sharing. It specifies the two ways
@@ -81,6 +81,8 @@ snapshot; a new run makes a new one.
 
 **From the description files** the snapshot is version 9: its `now` is map data of format 7 ([29a](/spec/29a-description-file.md), D548). A description has the key `descriptionFile` (`text`, `by`, `at`, `commit`, `codeChanged`) only for a part with an entry. The key `descriptionFiles` at the top level is null, but in a page of the local server it holds, for each description file, its path, its revision and whether git ignores it. The keys of the template of `0.1.0-alpha.10` are gone (D590).
 
+**From the list "Parts" as a tree** the snapshot is version 11: it has the key `tree` after `folders`, and a part whose row is the file of its code has no `code.path` (D751). The map data stays format 8, so the committed map and `map.json` do not change.
+
 **From the PHP reader** the snapshot is version 10: its `now` is map data of format 8 ([31d](/spec/31d-php-examples.md), D575).
 
 **A snapshot that leaves the computer has no name of a person** (D596). In the modes `shared` and `file`, `by` is `a person` for each text that a person wrote, also in the parts of the change; `<tool>/<model>` and `unknown` stay. The mode `local` has the name.
@@ -105,6 +107,7 @@ Snapshot {
   uncommitted: boolean          // the map includes changes that are not committed
   start:       string           // the start position; "" is home
   homeOpen:    string | null    // the open part of home
+  tree:        { words: [string], rows: [Row] }  // the list "Parts"
   now:         SnapshotMap      // the map data of the working folder
   compared:    Compared         // the compared point, or why there is none
   change:      Change | null    // the change data
@@ -132,6 +135,7 @@ place of the relations: see "The lines of a level in the snapshot".
 | `start` | the position text given to `open` or `share`, in its canonical text; `""` when none was given | [The position](/spec/12f-page-position-keys.md) |
 | `homeOpen` | the part that home has open, or null | [The core: levels](/spec/07b-core-levels.md) |
 | `folders` | the folders of the map of now, sorted by `name`: `{ name, path, label, holder, items, relations }` | [The folder map](/spec/20a-folder-map.md) |
+| `tree` | the rows of the list "Parts": see "The list Parts" | this file; the rules: [The list](/spec/12d-page-tree-path.md) |
 | `now` | the map data of the working folder, without the keys that the page never reads: see "The map data in the snapshot" | [The map data](/spec/02c-map-data.md); the keys left out: this file |
 | `compared` | the compared point (D8, D80): below | this file; the cases and the words: [The compared point](/spec/13a-compared-point.md) |
 | `change` | what is new, changed, changed inside, removed and may be affected, with the content of each removed part (in the form of a part of `now`), and the new and removed entry points and pages of each part (`PartChange.entryPoints`, `pages`: `ItemChange`); null when `compared.case` is not `look`, `parent` or `since` | [The core: the change](/spec/07c-core-change.md) |
@@ -276,6 +280,38 @@ Each change of the shape or of the meaning of the snapshot adds 1 to
 `snapshot`. A change of the map data adds 1 to `now.format` and also to
 `snapshot`.
 
+## The list Parts
+
+`tree` holds the rows of the list "Parts" (D751). `words` are the reasons,
+each one time. `rows` are the items of the root folder, in the order of the
+page:
+
+- a text is a file;
+- a list is a folder: its first item is its text, then come its numbers and
+  its items;
+- a number after a text is a part, by its position in `now.parts`, then in
+  `change.removedParts`. The first number is the part of the row itself, or
+  -1 for none; each other one is a row under it. The numbers at the start
+  of `rows` are of the row of the repository.
+
+The text of a row is `<word><sign>/<name>`, or only the name when it has no
+word and no sign. `<word>` is a position in `words`. `<sign>` is `+` for a
+new file, `~` for a changed one, `-` for a removed one, and `?` for a new
+one that is in no commit. The name of a folder ends with `/`. A name never
+holds another `/`, so the form has one meaning.
+
+```json
+{ "words": ["CI", "settings"],
+  "rows": [["0/.github/", ["0/workflows/", "0/ci.yml"]],
+           ["api/", 0, ["src/", "auth.rs", 1], "1~/Cargo.toml"]] }
+```
+
+- The page gives `code.path` to a part whose row is its file.
+- A part that `rows` does not name is outside the folder.
+- A file of the committed map has no sign: the tool writes it at each
+  commit.
+- The signs need a compared point, except `?`.
+
 ## What a snapshot must never hold
 
 The snapshot holds the values above and nothing else. It must never hold:
@@ -296,13 +332,14 @@ The snapshot holds the values above and nothing else. It must never hold:
    branch of `origin` contains the commit
    ([The card](/spec/12e-page-card.md) owns the rule).
 6. The key of a link, a delete token, or the address of a share service.
-7. The path of a file that neither the map of now nor the map of the
-   compared point names. The one list of
-   files of the working folder, `codeLinks.notCommitted`, holds only the
-   paths of the places of the map
-   ([The card](/spec/12e-page-card.md), step 5). So the name of an
-   unrelated file that is not committed never leaves the computer, and a
-   large folder that is not ignored does not make the snapshot large.
+7. The name of a file that is in no commit, when no part of the map comes
+   from it (D757). The list "Parts" holds the names of the files that are
+   in a commit, also of the hidden ones. In the mode `local` it also holds
+   the new files that are not ignored, with the sign `?`. `share` and
+   `open --out` leave them out, and the button `Share` takes them out
+   before the lock. So the name of an unrelated file that is not committed
+   never leaves the computer. `codeLinks.notCommitted` holds only the paths
+   of the places of the map ([The card](/spec/12e-page-card.md), step 5).
 
 A test checks these rules on the snapshot of each example repository
 ("Tests").

@@ -35,8 +35,6 @@ Indirect: 3 more parts, through the parts above.
 
 - [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line · [`crates/model/src/boundary.rs:22`](../../../../crates/model/src/boundary.rs#L22)
 
-Indirect: 1 more part, through the parts above.
-
 ## Neighbours
 
 ```mermaid

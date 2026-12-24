@@ -97,6 +97,7 @@ impl ikarita_model::Reader for RustReader {
         if candidates.is_empty() {
             let mut facts = Facts {
                 not_looked_for: split.entries(),
+                left: split.left(),
                 not_owned: split.not_owned,
                 ..Facts::default()
             };
@@ -182,6 +183,8 @@ impl ikarita_model::Reader for RustReader {
         facts.reads = parts.reads;
         facts.served = parts.served;
         facts.not_owned = parts.not_owned;
+        facts.left = parts.left;
+        facts.left.extend(split.left());
         facts.not_owned.extend(split.not_owned);
         facts.not_looked_for.extend(parts.not_looked_for);
         facts.sort();

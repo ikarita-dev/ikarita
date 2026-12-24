@@ -6,7 +6,7 @@
 
 use std::collections::BTreeMap;
 
-use crate::boundary::ServedFact;
+use crate::folder_part::ServedFact;
 use crate::folder_part::{FOLDER_NOT_FIXED, ReadFact};
 use crate::map::{NotLookedFor, Place};
 use crate::repo_path::{file_name, folder_of, folders_below, in_folder, join};

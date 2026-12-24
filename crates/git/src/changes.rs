@@ -94,6 +94,30 @@ impl Git {
         Ok(paths)
     }
 
+    /// The files that differ between the commit `base` and the working
+    /// folder, each with the letter of git: `A` for a new file, `D` for a
+    /// removed one, another letter for a changed one
+    /// (`git diff --name-status -z --no-renames <base> --`). The files that
+    /// git does not track are not in it.
+    ///
+    /// # Errors
+    ///
+    /// `Failed` when the call fails.
+    pub fn changed_files(&self, top: &Path, base: &str) -> Result<Vec<(char, String)>, GitError> {
+        const COMMAND: &str = "git diff";
+        let mut args = vec!["diff", "--name-status", "-z", "--no-renames"];
+        args.extend(["--no-relative", "--no-ext-diff", "--no-textconv"]);
+        args.extend(["--ignore-submodules", base, "--"]);
+        let finished = succeeded(self.call(top, &args, COMMAND)?, COMMAND)?;
+        let fields = split_paths(&finished.stdout);
+        Ok(fields
+            .as_chunks::<2>()
+            .0
+            .iter()
+            .filter_map(|[letter, path]| Some((letter.chars().next()?, path.clone())))
+            .collect())
+    }
+
     /// The hunks of one file between the commit `base` and the side:
     /// `git diff --no-renames -U0 --inter-hunk-context=0 --no-relative
     /// --no-color --no-ext-diff --no-textconv [--cached] <base> -- <path>`,

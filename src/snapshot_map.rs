@@ -7,6 +7,7 @@
 //! `now` and the removed parts of the change data have this form.
 
 use std::borrow::Cow;
+use std::collections::HashSet;
 
 use serde::Serialize;
 
@@ -38,13 +39,21 @@ pub struct MapData<'a> {
 impl<'a> MapData<'a> {
     /// The form of the map data in a snapshot.
     #[must_use]
-    pub fn of(map: &'a Map, people: People) -> Self {
+    pub fn of(map: &'a Map, people: People, in_files: &[StableName]) -> Self {
+        let in_files: HashSet<&StableName> = in_files.iter().collect();
         MapData {
             format: map.format,
             parts: map
                 .parts
                 .iter()
-                .map(|part| PartData::of(part, people))
+                .map(|part| {
+                    let mut data = PartData::of(part, people);
+                    // The page takes the path from the row of the file.
+                    if in_files.contains(&part.name) {
+                        data.code.path = None;
+                    }
+                    data
+                })
                 .collect(),
             relations: &map.relations,
             not_looked_for: map
@@ -74,7 +83,7 @@ pub struct PartData<'a> {
     tags: &'a [String],
     entry_points: Vec<EntryData<'a>>,
     pages: Vec<PageData<'a>>,
-    code: &'a Place,
+    code: CodeData<'a>,
 }
 
 impl<'a> PartData<'a> {
@@ -97,9 +106,21 @@ impl<'a> PartData<'a> {
             tags: &part.tags,
             entry_points: part.entry_points.iter().map(EntryData::of).collect(),
             pages: part.pages.iter().map(PageData::of).collect(),
-            code: &part.code,
+            code: CodeData {
+                path: Some(&part.code.path),
+                line: part.code.line,
+            },
         }
     }
+}
+
+/// The place of the code of a part. A part whose row is the file of its
+/// code has no `path`: the list "Parts" has it (14a, D751).
+#[derive(Serialize)]
+struct CodeData<'a> {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    path: Option<&'a str>,
+    line: Option<u32>,
 }
 
 /// The description of a part as the page gets it.

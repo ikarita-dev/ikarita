@@ -32,7 +32,7 @@ None.
 - [module `ikarita-core::sentence`](sentence.md) · approximate · `use` line · [`crates/core/src/entries.rs:14`](../../../../crates/core/src/entries.rs#L14)
 - [module `ikarita-core::source`](source.md) · approximate · `use` line · [`crates/core/src/entries.rs:15`](../../../../crates/core/src/entries.rs#L15)
 
-Indirect: 20 more parts, through the parts above.
+Indirect: 21 more parts, through the parts above.
 
 ## Used by
 

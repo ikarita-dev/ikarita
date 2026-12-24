@@ -34,7 +34,7 @@ None.
 - [module `ikarita-model::code_files`](code_files.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/model/src/code_files.rs:8`](../../../../crates/model/src/code_files.rs#L8)
 - [module `ikarita-model::runner`](runner.md) · approximate · `use` line · [`crates/model/src/runner.rs:6`](../../../../crates/model/src/runner.rs#L6)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 

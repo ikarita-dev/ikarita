@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > The edit of a description (29c; D526): its script and its style, which
 > only the local server sends, next to the page. No delivery of the page
-> holds them, so the limit of 180 000 bytes of each delivery stays (D336);
+> holds them, so the limit of 192 000 bytes of each delivery stays (D336);
 > the two files together have at most 24 000 bytes, with no minification.
 
 ## Entry points and pages

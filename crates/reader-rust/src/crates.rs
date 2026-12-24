@@ -253,6 +253,15 @@ pub(crate) fn catalog_dependencies(dependencies: &[Dependency]) -> Vec<CatalogDe
 }
 
 impl Crate {
+    /// The path of `build.rs` in the folder of the crate.
+    pub fn build_script(&self) -> String {
+        if self.folder.is_empty() {
+            "build.rs".to_owned()
+        } else {
+            format!("{}/build.rs", self.folder)
+        }
+    }
+
     /// The main target (04a, 02d): the library target; else the `bin`
     /// target with `<crate folder>/src/main.rs`; else the first `bin`
     /// target in byte order of name.

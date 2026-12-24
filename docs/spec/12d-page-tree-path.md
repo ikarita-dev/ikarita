@@ -1,144 +1,167 @@
 ---
 type: Spec
 title: "ikarita v0 spec — the interactive page: the tree and the path"
-description: "Specifies the tree of parts in the aside and the path in the bar: the rows, the folder rows, the order, the indent, the chevron, the looks, the click, the double click, the keys, the mark between the tree and the map, the button Parts, and each item of the path."
+description: "Specifies the tree of parts in the aside and the path in the bar: the rows of the file list of GitHub, the row of a part, the reason of a folder with no box, the order, the indent, the chevron, the looks, the click, the double click, the keys, the mark between the tree and the map, the button Parts, and each item of the path."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T17:38:28+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T18:31:50+09:00" }
 ---
 
 This file specifies the two controls that show the reader where they are
-(D94): the tree of all parts at the left, in the aside, and the path at the
+(D94): the list "Parts" at the left, in the aside, and the path at the
 top, in the bar. The marks in the tree are in
 [The views and the marks](/spec/12c-page-views.md). The actions "show",
 "open" and "go to level 1" change the position as
 [The position](/spec/12f-page-position-keys.md) says.
 
-# The tree
+# The list "Parts"
 
-**From `0.1.0-alpha.6`** a folder row whose folder is a folder box of the map (the same name `dir:<path>`) acts as the row of a part ([The folder map: the layout](/spec/20b-folder-pictures.md), "The tree", D255). The path in the bar names the folders too, and the boxes of the path are also at the top of each picture (D257).
+**The list is the file list of the repository, as GitHub shows it** (D750),
+with the parts of the map on their rows. A person finds each folder of
+their repository at its place, and sees why a folder has no box (33a). It
+has the role `tree` and the label `Parts of the repository`.
 
-The tree is a list of all parts of the repository, at the left of the
-page. A part is under the part that contains it, and the parts of level 1
-are under the folders of the repository that hold them, so that a reader
-sees the folders of their own project (D94, D167). It has the role `tree`
-and the label `Parts of the repository`.
-
-The tree takes the folders only from the paths that the map data already
-has (`code.path` of each part); the map data, the boxes, the levels, the
-path and the position do not change (D167). `treeModel` in
-`js/treerows.js` makes the rows from the parts of one view; it has no DOM
-code.
-
-## The folder of a part
-
-The rules use the role and the stable name, not the kind (D204):
-
-- An app or a part inside an app whose stable name names the folder of its code
-  (`<kind>:<folder>`, 02d) has that folder: today a Go module (the folder of
-  its `go.mod`) and a Go package (the folder of its file).
-- Another app, today a crate: the folder above the last folder `src` of the path of its root
-  file (`crates/mail-links/src/lib.rs` gives `crates/mail-links`), else
-  the folder of its root file (a root file at another path, 04a). The map
-  data has no folder of the `Cargo.toml`, so this is the rule.
-- A Rails app: the folder above `config` of its root file
-  `config/application.rb` (D429).
-- Another part inside an app, today a module, has no folder: it is under the
-  row of its parent.
-- A data store, an outside service and a job have no folder: each is it under the row of the repository.
+The core makes the rows (`tree_rows` in `ikarita-core`) and the snapshot
+holds them ([Sharing](/spec/14a-sharing.md), "The list Parts"). `treeModel`
+in `js/treerows.js` reads them for one view; it has no DOM code. The
+levels, the boxes, the path and the position do not change.
 
 ## The rows
 
 - The first row is the repository: its name, 600, with an icon of 14 ×
   14 px with a 2 px border `--text`. It has no chevron. It is the row of
   level 1.
-- **The part of the root folder.** When exactly one crate, Go module or
-  other App of level 1 has its folder in the root folder of the
-  repository, it has no row of its own: it is one row with the repository
-  (D167, D429).
-  - A crate of the root folder with modules: its modules are under a
-    **source folder row**, the first folder of the path of its root file
-    (`src/` for `src/lib.rs`). This row is the row of that crate: its key
-    is the stable name of the crate, and it takes the marks of the crate
-    (open, selected, under the pointer, the change mark, the impact mark).
-    Only this crate gets a source folder row; the modules of a crate in a
-    folder stay directly under its row.
-  - A crate of the root folder with no module, or with its root file in
-    the root folder, has no source folder row. Its modules (if any) are
-    directly under the row of the repository.
-  - A Go module of the root folder: its Go packages are under the row of
-    the repository, in their folders (below).
-  - Another App of the root folder, for example a Rails app: the parts
-    inside it are under the row of the repository, in their folders; only
-    a root file in `src/` gives a source folder row (D429).
-  - In these cases, the row of the repository shows the mark of that
-    part, and the look of the open part also when that part is open.
-  - When two parts of level 1 are in the root folder (a crate and a Go
-    module), each keeps its own row under the repository, and the Go
-    packages of that Go module are one list under it, with their labels.
-- **Folder rows.** A part of level 1 whose folder is not the root folder
-  is under a row for each folder above it that no part owns
-  (`crates/mail-links` is under `crates/`). The Go packages of a Go module
-  follow the folders inside the Go module in the same way; a folder that
-  is itself a Go package is that one row, and the packages inside it are
-  under it. The Go package of the folder of its Go module (label `.`) is
-  directly under the row of the Go module.
-- A folder row whose only row inside is another folder row is one row
-  with it: `internal/plan/`.
-- A folder row: the chevron, a folder icon, and the name of the folder
-  with a final `/` in `--quiet`. The folder icon is 14 × 11 px, the
-  outline of a folder with a tab and a line under the tab, not filled,
-  1.1 px `--quiet`: it is not the shape of a part. Its tooltip is
-  `folder <path>/`, for example `folder crates/`. The source folder row
-  has the same look; its tooltip is `crate <label>: its code is in
-  <folder>/`.
-- The name of a part under a folder row does not repeat the folder: a Go
-  module with the label `tools/sync` under the row `tools/` shows `sync`,
-  a Go package `internal/api/v2` under the row `internal/api` shows `v2`.
-  The tooltip keeps the full label. A crate shows its package name.
-- Under the row of a part, the parts whose parent is that part, and the
-  parts of level 1 whose folder is inside its folder.
-- **The order under one row:** first the rows that have rows inside
-  (folder rows and parts together), then the rows with nothing inside,
-  each group by name in byte order, then by key; then the parts that are not code (data
-  stores, outside services, jobs), by name in byte order (D167). "Rows inside" counts the rows of the view.
-- A removed part (in the map of the compared point only) has a row only
-  in the change view, in its folder
-  ([The core: the change](/spec/07c-core-change.md) gives the removed
-  parts and their parents). A click on the row of a removed part whose
-  parent is also removed shows the level of now that contains its
-  highest removed ancestor, with that ancestor selected.
+- Then each folder and each file that git tracks, or that is new and not
+  ignored, also the hidden ones (`.github/`, `.gitignore`). Only `.git` is
+  not in the list. ikarita shows the name of a hidden file; it never opens
+  a file such as `.env` for the list (D750).
+- **The order** is the one of the page of GitHub (D750): the folders first,
+  then the files, each group by the bytes of the name. A folder counts with
+  its final `/`, as git sorts it: `rustdoc-js/` is before `rustdoc/`. So a
+  dot is first, then the digits, the capitals and the small letters:
+  `README.md` is before `composer.json`.
+- **A folder whose only content is one folder** is one row with it, as on
+  GitHub: `.github/workflows/`. When more than one folder of the row has a
+  part, each name in the row is its part: a click on `plugins/` or on
+  `Fines/` in `plugins/Fines/` shows that part, and the keyboard takes the
+  last one (D753).
+- A folder that holds only code of a third party (`vendor/`) is one row
+  that does not open. A submodule, or another repository inside this one,
+  is one row too.
+- Below the tree, under the row `Outside the folder`: each database,
+  outside service and job, by name in byte order. They are not on the disk.
+  A content folder is on the disk, so it has the row of its folder.
 - Each row: 24 px high, padding 0 6 px 0 (8 + 13 × depth) px, where the
-  depth of the row of the repository is 0, the rows under it have depth
-  1, and so on. 12.5px, `--soft`. In one line, with a gap of 5 px: the
-  chevron, the icon, the name, the mark.
+  depth of the row of the repository is 0. 12.5px, `--soft`. In one line,
+  with a gap of 5 px: the chevron, the icon, the name, the words, the mark.
 - The chevron: 12 px wide, `›`, 14px, `--quiet`, turned 90° when the row is
   expanded (0.12 s; no motion when the browser asks for reduced motion).
   Under the pointer: background `--panel-3`, text `--text`. A row with no
   row under it has an empty space in place of the chevron.
-- The icon of the role: a small shape of 14 × 11 px, filled `--box`, with
-  a 1.1 px border `--muted`: a crate has round corners of 3.2; a module
-  of 0.6; a Go module has its corners cut by 3; a Go package has a
-  folded corner of 4; a data store is a cylinder with a rim of 2.4; an outside service leans by
-  4; a job has a point of 4.5 at its right side. These
-  are the shapes of [The map of a level](/spec/12b-page-map.md), small.
-- The name: one line, cut with `…`. The tooltip of a part is the kind
-  word and the label, for example `module routes`; for an outside service and
-  a job, then `, outside service` or `, job`.
-- The mark, at the right end (see [The views](/spec/12c-page-views.md)).
-- The tree has no search: a search in the tree is after v0 (D107).
+- The icon, 14 × 11 px, 1.1 px `--quiet`, not filled: the outline of a
+  folder with a tab and a line under the tab, or the outline of a page
+  with a cut corner for a file. A row under a file or a folder, and a row
+  below `Outside the folder`, has the icon of its role, filled `--box`,
+  with a 1.1 px border `--muted`: the shapes of
+  [The map of a level](/spec/12b-page-map.md), small.
+- The name: one line, cut with `…`. The name of a folder has a final `/`
+  in `--quiet`. A row with no box at it or below it has its name in
+  `--quiet`.
+- The tooltip: the path from the root, then ` · ` and the part or the
+  reason, for example `src/ · crate shelf`.
+- The list has no search: a search is after v0 (D107).
 
-An example: a repository with a crate in its root folder (code in `src/`)
-and two crates in `crates/`, at the start:
+## The row of a part
+
+A part stands on the row of its own folder or file. A part that has none is
+a row under it, as the outline of a file in an editor (D753). So the tree
+is the tree of the disk, and no part is lost.
+
+| Part | Its row |
+| --- | --- |
+| a part with a folder of its own on the disk (an App, a Go package, a folder part, a content folder) | this folder |
+| a Rust module with the root file `mod.rs` | the folder of this file |
+| each other part with a file (a module, a class, a binary) | its file |
+| a Rust module that is written inside a file | a row under the file |
+| the Go package of the folder of its Go module (label `.`) | a row under this folder |
+| two Apps in one folder (a crate and a Go module) | two rows under this folder |
+| the only App of the root folder | the row of the repository |
+| a crate of the root folder with modules and its code in `src/` | the folder `src/` (D167): a click on the row of the repository goes to level 1 |
+| a database, an outside service, a job | a row below `Outside the folder` |
+
+- **The words of a part.** When the name of a part is not the name of its
+  row, the row shows it in grey after the name: `core/ ikarita-core`. A row
+  under a file or a folder shows its kind word: `. Go package`.
+- A removed part has a row only in the change view, at its place.
+
+## The reasons
+
+A row with no part shows its reason in a few words, 11px, `--quiet`, after
+the name: a folder always, a file under the pointer or with the focus
+(D754, D755). The reason of a file is the first of these:
+
+1. a file of the committed map: `the map of ikarita`;
+2. what the reader says (`Facts.left`, [03a](/spec/03a-reader-boundary.md)):
+   `test code`, `benchmarks`, `examples`, `stories`, `scripts` (in `bin/`:
+   `command line`; in `migrations/` or `migrate/`: `migrations`),
+   `one-time helpers`, `settings` (in a folder of languages:
+   `translations`; in `routes/`: `routes`), `generated code`, `built files`,
+   `types`, `minified code`, `packaging`, `third-party code`;
+3. the part that has the file, when it is not an App and the file is no
+   document and no template: `part of module routes`;
+4. the name of a known folder: `vendor`, `node_modules`, `third_party`;
+   `test`, `tests`, `testdata`, `__tests__`, `fixtures`, `e2e`; `benches`,
+   `benchmarks`; `example`, `examples`; `bin`, `script`, `scripts`;
+5. what the file is by its name: `CI`, `settings of git`, `settings`,
+   `documents`, `images`, `fonts`, `sound and video`, `styles`,
+   `translations`, `HTML of the app` (a template that gives HTML),
+   `templates` (each other template), `web pages`, `SQL`, `data files`;
+6. the App that has the file: `part of crate shop-api`;
+7. the language that no reader reads: `Zig, not read`;
+8. `code in no part` for a language that a reader reads, else
+   `not read by ikarita`. A hidden file with none of these has no reason.
+
+**A reason never repeats the name of its row** (D758): `templates/` does not
+say `templates`. The test takes the name in lowercase, in the singular and
+with no extension; a chain of folders in one row has all its names. Then the
+reason is another word with the same meaning: `migrations`:
+`changes of the database`; `routes`: `URLs of the app`; `translations`:
+`texts in each language`; `examples`: `not part of the app`; `benchmarks`:
+`speed tests`; `scripts`: `helper programs`; `stories`:
+`examples of components`; `types`: `type definitions`. For each other word
+(`images/`, `style.css`) the row shows no reason.
+
+A link is `a link`, a submodule is `another repository`.
+
+**A folder** with a part at it or below it has no reason. Else its reason is
+the one of most of its files, and a second one when the first has less than
+half of them (`documents, images`). A folder with no file, or only with
+`.gitkeep`, `.keep` or `.gitignore`, is `empty`, and shows this file. The list never guesses:
+what no rule knows says that ikarita does not read it.
+
+## A very large repository
+
+The list has at most 5 000 rows of files with no part (D752). Above it, the
+deepest folders show the number of their files in place of the rows
+(`test code, 24 files not listed`), of two folders at the same depth the one with
+the most files first. All folders stay, and so do the files of the root folder, the
+files with a part and the files with a change.
+
+An example, at the start:
 
 ```text
 shelf
-├── crates/
-│   ├── card-payments
-│   └── mail-links
-└── src/
-    ├── › accounts
-    └── config
+├── › .github/workflows/  CI
+├── ⌄ crates/
+│   ├── › card-payments/
+│   └── › mail-links/
+├── › src/  shelf
+├── › tests/  test code
+├── .gitignore
+├── Cargo.toml
+└── README.md
+OUTSIDE THE FOLDER
+└── shelf-db
 ```
 
 ## The looks of a row
@@ -153,13 +176,10 @@ shelf
 
 ## Expanded rows
 
-- At the start, the row of the repository is expanded, and each folder
-  row that is not inside a part and has a part of level 1 below it (D167),
-  so that the reader sees all crates and Go modules with no click.
-- The source folder row of the root crate, and the folder rows of the Go
-  packages of a Go module of the root folder, are expanded at the start
-  when level 1 has at most 5 code parts (`FEW_PARTS`). Each other row is
-  not expanded: the modules stay closed.
+- At the start, the row of the repository, the row `Outside the folder`
+  and each folder with no part that has an App below it are expanded
+  (D756), so that the reader sees each crate, package and Go module with no
+  click. Each other row is not expanded.
 - When the open part or the selected part changes (by any action), each
   row above the open part and above the selected part is expanded, also
   the folder rows, and the row of the selected part (else of the open
@@ -178,10 +198,11 @@ shelf
 | --- | --- |
 | a click on the row of a part | shows the part: the page shows the level that the part is on, with the part selected; when the part is the open part, it selects it |
 | a click on the row of the repository | goes to level 1, with no part selected and no automatic open (D109) |
-| a click on a folder row | expands or closes it; it changes no position (D167) |
-| a click on the source folder row of the root crate | shows the crate, as a click on the row of a crate (D167) |
-| a double click on the row of a part with parts inside (also the source folder row) | opens the part, and goes through a folder that is alone (D243, [The map of a level](/spec/12b-page-map.md)) |
-| a double click on a folder row | expands or closes it one time: the second click does nothing |
+| a click on a folder row that is a folder box of the map | shows the box, as the row of a part (D255) |
+| a click on another row with rows below it | expands or closes it; it changes no position (D167) |
+| a click on a file with no part, or on a folder that does not open | gives it the focus, which shows its reason; it changes no position (D755) |
+| a double click on the row of a part with parts inside | opens the part, and goes through a folder that is alone (D243, [The map of a level](/spec/12b-page-map.md)) |
+| a double click on another folder row | expands or closes it one time: the second click does nothing |
 | Enter | the row of a part with parts inside: opens it; else the same as a click |
 | Down, Up | the focus goes to the next or the previous row that shows |
 | Home, End | the focus goes to the first or the last row that shows |
@@ -203,7 +224,7 @@ shelf
   nothing.
 - Each row, also a folder row, has the role `treeitem`, `aria-level` (its
   depth + 1), `aria-expanded` when it has rows below it, `aria-selected`
-  (true for the selected part; false for a folder row), and
+  (true for the selected part; false for each other row), and
   `aria-current="location"` for the open part. Right, Left, Up, Down,
   Home and End work on a folder row as on the row of a part.
 - The first click of a double click draws the rows again, so the browser
@@ -285,9 +306,16 @@ There is no "Back" button: the Escape key goes up one level (D94; see
 | --- | --- |
 | D41 | The path |
 | D81 | Expanded rows; The mark between the tree and the map; The button "Parts" |
-| D94 | The tree; The mark between the tree and the map; The path |
-| D167 | The tree; The folder of a part; The rows; Expanded rows; A click, a double click and the keys |
-| D429 | The folder of a part; The rows (the part of the root folder); The path |
+| D94 | The list "Parts"; The mark between the tree and the map; The path |
+| D167 | The row of a part; A click, a double click and the keys |
+| D750 | The rows |
+| D752 | A very large repository |
+| D753 | The row of a part |
+| D754 | The reasons |
+| D758 | The reasons (no reason repeats the name) |
+| D755 | The reasons; A click, a double click and the keys |
+| D756 | Expanded rows |
+| D429 | The row of a part (the root folder); The path |
 | D169 | Expanded rows (only the aside scrolls) |
 | D102 | A click, a double click and the keys |
 | D107 | The rows (no search) |

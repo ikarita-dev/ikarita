@@ -5,8 +5,8 @@
 use serde::Serialize;
 
 use ikarita_core::{
-    Change, CoreMap, Folder, Folders, Level, LevelPlaces, folders, home_open, page_change,
-    page_levels, part_folder, places,
+    Change, CoreMap, Folder, Folders, Level, LevelPlaces, PartTree, folders, home_open,
+    page_change, page_levels, part_folder, places,
 };
 use ikarita_model::{Map, Part, Role, StableName};
 
@@ -16,10 +16,11 @@ use crate::history::{Compared, DescriptionAge};
 use crate::levels_json::LevelData;
 use crate::places_json::SnapshotPlaces;
 use crate::snapshot_map::{MapData, People};
+use crate::tree_json::TreeData;
 
-/// The version of the snapshot document (14a): 10 since the format 8 of
-/// the map data (31d, D575).
-pub const SNAPSHOT: u32 = 10;
+/// The version of the snapshot document (14a): 11 since the list "Parts" is
+/// the tree of the repository (33a, D751).
+pub const SNAPSHOT: u32 = 11;
 
 /// The mode of a page (12a, "The three modes").
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -157,6 +158,7 @@ struct Snapshot<'a> {
     start: &'a str,
     home_open: Option<&'a StableName>,
     folders: Vec<FolderData<'a>>,
+    tree: TreeData<'a>,
     now: MapData<'a>,
     compared: &'a Compared,
     change: Option<ChangeData<'a>>,
@@ -233,7 +235,7 @@ struct SnapshotLevel<'a> {
 /// end between the tokens, the keys in the order of 14a, and one LF at the
 /// end.
 #[must_use]
-pub fn snapshot_json(header: &Header, now: &Map, views: &Views) -> String {
+pub fn snapshot_json(header: &Header, now: &Map, views: &Views, tree: &PartTree) -> String {
     // A share and a page in a file leave the computer (D596).
     let people = if header.mode == Mode::Local {
         People::Shown
@@ -255,7 +257,8 @@ pub fn snapshot_json(header: &Header, now: &Map, views: &Views) -> String {
             .iter()
             .map(|folder| FolderData::of(folder, now))
             .collect(),
-        now: MapData::of(now, people),
+        tree: TreeData::of(tree),
+        now: MapData::of(now, people, &tree.in_files),
         compared: &header.compared,
         change: views
             .change

@@ -36,7 +36,7 @@ None.
 - [module `ikarita-core::served`](served.md) · approximate · `use` line · [`crates/core/src/served.rs:16`](../../../../crates/core/src/served.rs#L16)
 - [module `ikarita-core::services`](services.md) · approximate · `use` line · [`crates/core/src/services.rs:13`](../../../../crates/core/src/services.rs#L13)
 
-Indirect: 9 more parts, through the parts above.
+Indirect: 10 more parts, through the parts above.
 
 ## Neighbours
 

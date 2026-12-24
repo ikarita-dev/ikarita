@@ -4,7 +4,7 @@ title: "ikarita spec — the folder map: the layout, the lines and the page"
 description: "The layout of each picture of 0.1.0-alpha.6 with the boxes of the path at the top, the frame and its head, the grey line contains, the fit in the window, the routes of the lines and how the tests prove that no line passes behind a box, the folder box, its marks, its card and its row in the tree, the legend, the screen reader and the keyboard, the size of the script, and what waits for a later release. The second of two files on the folder map."
 tags: [ikarita, spec, alpha-6]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-21T01:06:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T17:52:43+09:00" }
 ---
 
 This file is the second of two files on the folder map of `0.1.0-alpha.6`.
@@ -298,7 +298,7 @@ It has no "What it does" and no "Not looked for here".
 
 ## The tree
 
-The tree keeps the rows of D167. A folder row whose folder is a folder box
+The list keeps its rows ([12d](/spec/12d-page-tree-path.md), D750). A folder row whose folder is a folder box
 (the same name `dir:<path>`) acts as the row of a part: a click shows the
 folder (the picture of its holder, the folder selected), a double click
 and Enter open it, it takes the looks "open", "selected" and "under the

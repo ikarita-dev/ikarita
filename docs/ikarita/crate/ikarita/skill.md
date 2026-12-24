@@ -33,7 +33,7 @@ None.
 - [module `ikarita::version`](version.md) · approximate · 1 relation of a part inside · [`src/skill/at_map.rs:18`](../../../../src/skill/at_map.rs#L18)
 - [module `ikarita::write`](write.md) · approximate · 1 relation of a part inside · [`src/skill/install.rs:12`](../../../../src/skill/install.rs#L12)
 
-Indirect: 32 more parts, through the parts above.
+Indirect: 33 more parts, through the parts above.
 
 ## Used by
 

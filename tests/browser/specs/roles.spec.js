@@ -27,8 +27,9 @@ test('each role has its shape, its word and a sign that is not a colour', async 
   // The shapes, with each number removed, are all different.
   const shapes = await page.locator('#map .box .shape').evaluateAll((all) => all.map((shape) => shape.getAttribute('d').replace(/[\d.-]+/g, '')));
   expect(new Set(shapes).size).toBe(4);
+  // The list has a row for a part of each of the five roles.
   const icons = await page.locator('.tree .row .icon').evaluateAll((all) => all.map((icon) => icon.innerHTML));
-  expect(new Set(icons).size).toBe(4);
+  expect(new Set(icons).size).toBe(5);
   expect(await watched.all()).toEqual([]);
 });
 

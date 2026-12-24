@@ -37,8 +37,6 @@ Indirect: 3 more parts, through the parts above.
 - [module `ikarita-model::code_files`](code_files.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/model/src/code_files.rs:9`](../../../../crates/model/src/code_files.rs#L9)
 - [module `ikarita-model::stack`](stack.md) · approximate · `use` line, path in the code · [`crates/model/src/stack.rs:5`](../../../../crates/model/src/stack.rs#L5)
 
-Indirect: 1 more part, through the parts above.
-
 ## Neighbours
 
 ```mermaid

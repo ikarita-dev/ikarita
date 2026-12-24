@@ -1,7 +1,8 @@
-// The rows of the tree as a pure function of the parts (12d, "The rows";
-// D167): the folder rows, the row of the repository and the root crate,
-// the order, the names and the rows that are open at the start. No
-// browser: the test runs the files of the script in a context of Node.
+// The rows of the list "Parts" as a pure function of the snapshot (12d,
+// "The rows"; D750 to D756): the rows of the disk, the parts under a row,
+// a chain of folders in one row, the reasons, the signs and the rows that
+// are open at the start. No browser: the test runs the files of the
+// script in a context of Node.
 
 const fs = require('node:fs');
 const path = require('node:path');
@@ -10,203 +11,136 @@ const { test, expect } = require('@playwright/test');
 const { ROOT } = require('../support/repo');
 
 // `treeModel` from the files of the view, in the order of the page.
-function load() {
-  const files = ['dom.js', 'words.js', 'shapes.js', 'treerows.js']
-    .map((file) => fs.readFileSync(path.join(ROOT, 'crates/view/files/js', file), 'utf8'));
-  return vm.runInNewContext(`${files.join('\n')}\n({ treeModel });`, {});
-}
-const { treeModel } = load();
+const source = ['dom.js', 'words.js', 'shapes.js', 'treerows.js']
+  .map((file) => fs.readFileSync(path.join(ROOT, 'crates/view/files/js', file), 'utf8')).join('\n');
+const { treeModel } = vm.runInNewContext(`${source}\n({ treeModel });`, {});
 
-// A part of the map data, with only the keys that the tree reads: the role
-// and the word, never a kind (D204).
-function part(name, role, word, label, parent, file) {
-  return { name, role, form: 'plain', word, label, parent, code: { path: file, line: null } };
-}
-const crate = (label, file) => part(`crate:${label}`, 'app', 'crate', label, null, file);
-const mod = (crateLabel, pathText, file) => {
-  const segments = pathText.split('::');
-  const parent = segments.length === 1 ? `crate:${crateLabel}` : `module:${crateLabel}::${segments.slice(0, -1).join('::')}`;
-  return part(`module:${crateLabel}::${pathText}`, 'inside', 'module', segments[segments.length - 1], parent, file);
-};
-const goModule = (folder, label) => part(`go-module:${folder}`, 'app', 'Go module', label, null, folder === '.' ? 'go.mod' : `${folder}/go.mod`);
-const goPackage = (moduleFolder, label, file) => {
-  const full = moduleFolder === '.' ? label : (label === '.' ? moduleFolder : `${moduleFolder}/${label}`);
-  return part(`go-package:${full}`, 'inside', 'Go package', label, `go-module:${moduleFolder}`, file);
-};
+const part = (name, role, word, label, file) => ({ name, role, form: 'plain', word, label, parent: null, code: file ? { path: file, line: null } : { line: null } });
+const crate = (label) => part(`crate:${label}`, 'app', 'crate', label, `${label}/src/lib.rs`);
 
-// The tree as text: one line for each row, two spaces for each depth, the
-// name, `+` when it is open at the start, and the key in brackets.
-function outline(model) {
+function model(rows, { words = [], parts = [], removed = null, changed = false } = {}) {
+  const change = removed && { removedParts: removed };
+  return treeModel({ repository: 'shop', tree: { words, rows }, now: { parts }, change }, changed);
+}
+
+// The list as text: two spaces for each depth, the name, `+` when it is
+// open at the start, the words after the name, and the key.
+function outline(made) {
   const lines = [];
   const walk = (key, depth) => {
-    const node = model.nodes.get(key);
-    lines.push(`${'  '.repeat(depth)}${node.label}${model.opened.includes(key) ? ' +' : ''} [${key}]`);
+    const node = made.nodes.get(key);
+    lines.push(`${'  '.repeat(depth)}${node.label}${made.opened.includes(key) ? ' +' : ''}${node.why ? ` · ${node.why}` : ''} [${key}]`);
     for (const child of node.children) walk(child, depth + 1);
   };
-  walk('', 0);
+  for (const key of ['', '//']) if (made.nodes.has(key)) walk(key, 0);
   return lines;
 }
 
-test('the root crate is one row with the repository, its modules are under its source folder, the crates under their folders', () => {
-  const model = treeModel('shelf', [
-    crate('shelf', 'src/lib.rs'),
-    mod('shelf', 'config', 'src/config.rs'),
-    mod('shelf', 'accounts', 'src/accounts/mod.rs'),
-    mod('shelf', 'accounts::login', 'src/accounts/login.rs'),
-    mod('shelf', 'admin', 'src/admin/mod.rs'),
-    mod('shelf', 'admin::users', 'src/admin/users.rs'),
-    mod('shelf', 'cli', 'src/cli.rs'),
-    crate('mail-links', 'crates/mail-links/src/lib.rs'),
-    crate('card-payments', 'crates/card-payments/src/lib.rs'),
-    mod('card-payments', 'webhook', 'crates/card-payments/src/webhook.rs'),
+test('the rows of the disk keep their order; a row with no part says its reason, a part with another name says its name', () => {
+  const parts = [crate('shop-api'), part('module:shop-api::auth', 'inside', 'module', 'auth')];
+  const made = model([
+    ['0/.github/', ['0/workflows/', '0/ci.yml']],
+    ['api/', 0, ['src/', 'auth.rs', 1, 'lib.rs'], '1/Cargo.toml'],
+    ['2/tests/', '2/a.rs'],
+    '1/Cargo.toml',
+  ], { words: ['CI', 'settings', 'test code'], parts });
+  expect(outline(made)).toEqual([
+    'shop + []',
+    '  .github/workflows/ · CI [dir:.github/workflows]',
+    '    ci.yml · CI [/.github/workflows/ci.yml]',
+    '  api/ · shop-api [crate:shop-api]',
+    '    src/ [dir:api/src]',
+    '      auth.rs [module:shop-api::auth]',
+    '      lib.rs · part of crate shop-api [/api/src/lib.rs]',
+    '    Cargo.toml · settings [/api/Cargo.toml]',
+    '  tests/ · test code [dir:tests]',
+    '    a.rs · test code [/tests/a.rs]',
+    '  Cargo.toml · settings [/Cargo.toml]',
   ]);
-  expect(outline(model)).toEqual([
-    'shelf []',
-    '  crates/ + [dir:crates]',
-    '    card-payments [crate:card-payments]',
-    '      webhook [module:card-payments::webhook]',
-    '    mail-links [crate:mail-links]',
-    '  src/ + [crate:shelf]',
-    '    accounts [module:shelf::accounts]',
-    '      login [module:shelf::accounts::login]',
-    '    admin [module:shelf::admin]',
-    '      users [module:shelf::admin::users]',
-    '    cli [module:shelf::cli]',
-    '    config [module:shelf::config]',
-  ]);
-  const source = model.nodes.get('crate:shelf');
-  expect(source).toMatchObject({ type: 'part', source: true, title: 'crate shelf: its code is in src/' });
-  expect(model.nodes.get('dir:crates')).toMatchObject({ type: 'folder', part: null, title: 'folder crates/' });
-  expect(model.nodes.get('').carries).toBe(null);
+  // The list gives the part the path of its code (14a, D751).
+  expect(parts[1].code.path).toBe('api/src/auth.rs');
+  expect(made.nodes.get('dir:.github').key).toBe('dir:.github/workflows');
+  expect(made.nodes.get('dir:tests').title).toBe('tests/ · test code');
+  expect(made.nodes.get('crate:shop-api').title).toBe('api/ · crate shop-api');
+  // Grey: a row with no box at or below it.
+  expect(['dir:tests', 'dir:api/src', '/Cargo.toml'].map((key) => made.nodes.get(key).bare)).toEqual([true, false, true]);
 });
 
-test('the source folder row of the root crate is closed at the start when level 1 has more than five code parts', () => {
-  const others = ['a', 'b', 'c', 'd', 'e'].map((label) => crate(label, `crates/${label}/src/lib.rs`));
-  const model = treeModel('big', [crate('big', 'src/main.rs'), mod('big', 'cli', 'src/cli.rs'), ...others]);
-  expect(model.opened).toEqual(['dir:crates']);
-  const few = treeModel('small', [crate('small', 'src/main.rs'), mod('small', 'cli', 'src/cli.rs'), ...others.slice(1)]);
-  expect(few.opened).toEqual(['dir:crates', 'crate:small']);
+test('a part that is no folder and no file is a row under its file or its folder', () => {
+  const parts = [
+    part('go-module:sync', 'app', 'Go module', 'sync', 'sync/go.mod'), part('go-package:sync', 'inside', 'Go package', '.', 'sync/main.go'),
+    part('module:a::b', 'inside', 'module', 'b'), part('module:a::b::c', 'inside', 'module', 'c'),
+    crate('x'), part('go-module:x', 'app', 'Go module', 'x', 'x/go.mod'),
+  ];
+  const made = model([['sync/', 0, 1, 'main.go'], ['x/', -1, 4, 5, 'b.rs', 2, 3]], { parts });
+  expect(outline(made)).toEqual([
+    'shop + []',
+    '  sync/ [go-module:sync]',
+    '    . · Go package [go-package:sync]',
+    '    main.go · part of Go module sync [/sync/main.go]',
+    '  x/ + [dir:x]',
+    '    x · crate [crate:x]',
+    '    x · Go module [go-module:x]',
+    '    b.rs [module:a::b]',
+    '      c · module [module:a::b::c]',
+  ]);
+  expect(made.nodes.get('module:a::b::c').alone).toBe(true);
 });
 
-test('a root crate with no module has no row: the row of the repository carries it', () => {
-  const model = treeModel('tiny', [crate('tiny', 'src/main.rs'), crate('helper', 'helper/src/lib.rs')]);
-  expect(outline(model)).toEqual(['tiny []', '  helper [crate:helper]']);
-  expect(model.nodes.get('').carries).toBe('crate:tiny');
+test('the parts with no folder and no file stand outside the folder; no part is lost', () => {
+  const parts = [crate('api'), part('d1:db', 'data', 'D1 database', 'db', 'api/wrangler.toml'), part('service:mail', 'outside', 'email service', 'Mail', 'api/a.rs')];
+  const made = model([['api/', 0]], { parts });
+  expect(outline(made)).toEqual(['shop + []', '  api/ [crate:api]', 'Outside the folder + [//]', '  Mail [service:mail]', '  db [d1:db]']);
+  expect(made.nodes.get('service:mail').title).toBe('email service Mail, outside service');
+  // A code part that the rows do not name is there too, not lost.
+  expect(outline(model([], { parts })).at(-1)).toBe('  db [d1:db]');
+  expect(model([], { parts }).nodes.has('crate:api')).toBe(true);
 });
 
-test('a repository with one crate in the root folder keeps two rows: the repository and src/', () => {
-  const model = treeModel('one', [crate('one', 'src/lib.rs'), mod('one', 'parse', 'src/parse.rs')]);
-  expect(outline(model)).toEqual(['one []', '  src/ + [crate:one]', '    parse [module:one::parse]']);
+test('the row of the repository carries the App of the root folder', () => {
+  const made = model([0, ['0/tests/', '0/a.php'], '1/index.php'], { words: ['test code', 'code in no part'], parts: [part('php-app:.', 'app', 'CakePHP app', 'shop', 'composer.json')] });
+  expect(made.nodes.get('').carries).toBe('php-app:.');
+  expect(made.opened).toEqual(['', '//']);
 });
 
-test('crates in folders that hold one crate each need no folder row; a custom root file gives its own folder', () => {
-  const model = treeModel('flat', [
-    crate('api', 'api/src/lib.rs'),
-    crate('core', 'core/src/lib.rs'),
-    crate('gen', 'tools/gen/main.rs'),
-    crate('runner', 'tools/runner/src/bin/run.rs'),
+test('a chain of folders is one row that keeps each part on its name', () => {
+  const parts = [crate('a'), crate('b'), crate('c')];
+  const made = model([['a/', 0, ['b/', 1, 'x']], ['c/', 2, ['src/', 'lib.rs']], ['2 files/', ['3/d/', 'x']], ['0/e/', ['f/', 'x']]], { words: ['data files, 3 files not listed', '', '', 'CI'], parts });
+  expect(outline(made).filter((line) => line.includes('/'))).toEqual([
+    '  a/b/ [crate:b]',
+    '    x · part of crate b [/a/b/x]',
+    '  c/src/ [crate:c]',
+    '    lib.rs · part of crate c [/c/src/lib.rs]',
+    '  2 files/d/ · CI [dir:2 files/d]',
+    '    x [/2 files/d/x]',
+    '  e/ · data files, 3 files not listed [dir:e]',
+    '    f/ [dir:e/f]',
+    '      x [/e/f/x]',
   ]);
-  expect(outline(model)).toEqual([
-    'flat []',
-    '  tools/ + [dir:tools]',
-    '    gen [crate:gen]',
-    '    runner [crate:runner]',
-    '  api [crate:api]',
-    '  core [crate:core]',
-  ]);
+  expect(made.nodes.get('crate:a').key).toBe('crate:b');
+  expect(made.nodes.get('crate:a').steps.map((step) => [step.name, step.part.name])).toEqual([['a/', 'crate:a'], ['b/', 'crate:b']]);
+  // The row of the crate has also the key of the folder in its name.
+  expect(made.nodes.get('dir:c/src').key).toBe('crate:c');
+  expect(made.nodes.get('/c/src/lib.rs').parent).toBe('dir:c/src');
 });
 
-test('the order: rows with rows inside, then rows with nothing inside, each by name in byte order, then the data stores', () => {
-  const model = treeModel('shop', [
-    crate('zeta', 'zeta/src/lib.rs'),
-    mod('zeta', 'inner', 'zeta/src/inner.rs'),
-    crate('alpha', 'alpha/src/lib.rs'),
-    crate('Beta', 'Beta/src/lib.rs'),
-    part('d1:shop-db', 'data', 'D1 database', 'shop-db', null, 'zeta/wrangler.toml'),
-    part('kv:CACHE', 'data', 'KV namespace', 'CACHE', null, 'zeta/wrangler.toml'),
-    crate('omega', 'libs/omega/src/lib.rs'),
+test('a name with a digit, a sign or a slash after it is not read as a reason', () => {
+  const made = model([['12/', '3/7'], ['+/', '0?/new file.txt'], '404.html', '~backup'], { words: ['a', 'b', 'c', 'd'] });
+  expect(outline(made).slice(1)).toEqual([
+    '  12/ [dir:12]', '    7 · d [/12/7]', '  +/ [dir:+]', '    new file.txt · a [/+/new file.txt]', '  404.html [/404.html]', '  ~backup [/~backup]',
   ]);
-  expect(outline(model).slice(1)).toEqual([
-    '  libs/ + [dir:libs]',
-    '    omega [crate:omega]',
-    '  zeta [crate:zeta]',
-    '    inner [module:zeta::inner]',
-    '  Beta [crate:Beta]',
-    '  alpha [crate:alpha]',
-    '  CACHE [kv:CACHE]',
-    '  shop-db [d1:shop-db]',
-  ]);
+  expect(made.nodes.get('/+/new file.txt').sign).toBe('?');
 });
 
-test('the packages of a Go module follow their folders; a package folder that holds packages is one row', () => {
-  const model = treeModel('garden', [
-    goModule('.', 'example.com/garden'),
-    goPackage('.', '.', 'garden.go'),
-    goPackage('.', 'cmd/garden', 'cmd/garden/main.go'),
-    goPackage('.', 'internal/api', 'internal/api/api.go'),
-    goPackage('.', 'internal/api/v2', 'internal/api/v2/v2.go'),
-    goPackage('.', 'internal/store', 'internal/store/store.go'),
-    goModule('tools/sync', 'tools/sync'),
-    goPackage('tools/sync', '.', 'tools/sync/main.go'),
-    goPackage('tools/sync', 'internal/plan/steps', 'tools/sync/internal/plan/steps/steps.go'),
+test('only the change view has the removed rows and parts', () => {
+  const parts = [crate('api')];
+  const removed = [crate('old'), part('module:api::gone', 'inside', 'module', 'gone', 'api/src/lib.rs')];
+  const rows = [['api/', 0, ['src/', 'lib.rs', -1, 2]], ['-/old/', 1, '-/lib.rs'], '-/gone.md'];
+  expect(outline(model(rows, { parts, removed }))).toEqual(['shop + []', '  api/src/ [crate:api]', '    lib.rs · part of crate api [/api/src/lib.rs]']);
+  const changed = model(rows, { parts, removed, changed: true });
+  expect(outline(changed)).toEqual([
+    'shop + []', '  api/src/ [crate:api]', '    lib.rs · part of crate api [/api/src/lib.rs]', '      gone · module [module:api::gone]',
+    '  old/ [crate:old]', '    lib.rs · part of crate old [/old/lib.rs]', '  gone.md [/gone.md]',
   ]);
-  expect(outline(model)).toEqual([
-    'garden []',
-    '  cmd/ + [dir:cmd]',
-    '    garden [go-package:cmd/garden]',
-    '  internal/ + [dir:internal]',
-    '    api [go-package:internal/api]',
-    '      v2 [go-package:internal/api/v2]',
-    '    store [go-package:internal/store]',
-    '  tools/ + [dir:tools]',
-    '    sync [go-module:tools/sync]',
-    '      internal/plan/ [dir:tools/sync/internal/plan]',
-    '        steps [go-package:tools/sync/internal/plan/steps]',
-    '      . [go-package:tools/sync]',
-    '  . [go-package:.]',
-  ]);
-  expect(model.nodes.get('').carries).toBe('go-module:.');
-  expect(model.nodes.get('go-module:tools/sync').title).toBe('Go module tools/sync');
-  expect(model.nodes.get('go-package:internal/api/v2').title).toBe('Go package internal/api/v2');
-});
-
-test('a crate and a Go module both in the root folder keep their own rows and today\'s labels', () => {
-  const model = treeModel('mixed', [
-    crate('mixed', 'src/lib.rs'),
-    mod('mixed', 'util', 'src/util.rs'),
-    goModule('.', 'example.com/mixed'),
-    goPackage('.', 'internal/x', 'internal/x/x.go'),
-  ]);
-  expect(outline(model)).toEqual([
-    'mixed []',
-    '  example.com/mixed [go-module:.]',
-    '    internal/x [go-package:internal/x]',
-    '  mixed [crate:mixed]',
-    '    util [module:mixed::util]',
-  ]);
-  expect(model.opened).toEqual([]);
-  expect(model.nodes.get('').carries).toBe(null);
-});
-
-test('the folders and the files of a language that the page does not know follow the same rules', () => {
-  const app = (folder, file) => part(`ruby-app:${folder}`, 'app', 'Rails app', folder, null, file);
-  const inside = (word, pathText, parent, file) => part(`ruby-${word}:${pathText}`, 'inside', word, pathText.split('/').pop(), parent, file);
-  const model = treeModel('later', [
-    app('web/shop', 'web/shop/Gemfile'),
-    inside('folder', 'web/shop/app/models', 'ruby-app:web/shop', 'web/shop/app/models/models.rb'),
-    inside('class', 'web/shop/app/models/cart.rb', 'ruby-folder:web/shop/app/models', 'web/shop/app/models/cart.rb'),
-    part('gem-service:stripe', 'outside', 'payment API', 'stripe', null, 'web/shop/Gemfile'),
-    part('ruby-cron:nightly', 'job', 'scheduled task', 'nightly', null, 'web/shop/recurring.yml'),
-  ]);
-  expect(outline(model)).toEqual([
-    'later []',
-    '  web/ + [dir:web]',
-    '    shop [ruby-app:web/shop]',
-    '      app/ [dir:web/shop/app]',
-    '        models [ruby-folder:web/shop/app/models]',
-    '          cart.rb [ruby-class:web/shop/app/models/cart.rb]',
-    '  nightly [ruby-cron:nightly]',
-    '  stripe [gem-service:stripe]',
-  ]);
-  expect(model.nodes.get('gem-service:stripe').title).toBe('payment API stripe, outside service');
+  expect(changed.nodes.get('/gone.md').sign).toBe('-');
 });
