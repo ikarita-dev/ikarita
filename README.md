@@ -81,11 +81,15 @@ time:
 - **With CakePHP,** the routes change on the pages of the controllers. A route
   that another one always answers first goes from the map.
 - **With other code,** nothing else changes but the version.
-- Your descriptions stay in their files. Two cases need a look. When a folder
-  of code becomes a static folder, it needs no description, and
-  `ikarita describe --prune` removes its old text. When files of an app move
-  into a new folder box, the card of the app says "The code changed after
-  this text", also when no code changed.
+- Your descriptions stay as they are, and none becomes old by the update
+  itself. When this version finds more in a part, for example a folder that
+  it serves, `ikarita map` and the hook write a new code hash into its
+  description, and one line says how many. Two kinds of text can say "The code
+  changed after this text" with no change of the code: a text in a folder
+  that git ignores, and a text that comes later from a branch of an older
+  version. Write such a text again.
+- When a folder of code becomes a static folder, it needs no description:
+  `ikarita describe --prune` removes its old text.
 - Then each person of the team needs `0.1.0-alpha.26`: an older ikarita
   never writes over the map of a newer one, and its `ikarita check` says
   which version to install.

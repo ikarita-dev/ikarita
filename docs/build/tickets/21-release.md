@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T18:29:45+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T19:02:01+09:00" }
 ---
 
 ## Question
@@ -722,12 +722,18 @@ keeps format 8 and the snapshot version 10:
     CakePHP routes. New pages come in 4 of them. No page goes.
   - In 4 of these examples, `open` on the old map gives exit 0, `check` on it
     gives exit 1, and `check` of `0.1.0-alpha.25` on the new map gives exit 2.
-  - A text that `0.1.0-alpha.25` wrote stays in its file, with two effects. A
-    folder of code that becomes a static folder needs no description: `map`
-    names its old text and `ikarita describe --prune`. An App whose files
-    move into a new folder part has another hash, so its card says "The code
-    changed after this text", also when no code changed (29a, "The hash of
-    the code").
+  - A text that `0.1.0-alpha.25` wrote stays, with no mark that the code
+    changed, also when the files of an App move into a new folder part
+    (D760, from `fix/old-text-after-update`). The binary of `0.1.0-alpha.25`,
+    then the one of this branch, ran on `content-rust`, `content-go`,
+    `content-worker`, `mixed-worker-website-cases`, `php-cakephp-colon-keys`
+    and `mixed-react-fastapi`, with a text for each part, by `map` and by the
+    hook: only values of `code` change in the description files, `check`
+    passes after the update, also in a clone with one commit. In a commit
+    that adds a file to the App of the root folder, this App has the mark,
+    because its files changed.
+  - A folder of code that becomes a static folder needs no description: `map`
+    names its old text and `ikarita describe --prune`.
 
 **What is built.** `.github/workflows/release.yml`, as
 [16b](/spec/16b-tests-release.md) says ("The release" and "The workflow

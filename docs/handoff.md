@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-24"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T18:29:45+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T19:02:01+09:00" }
 ---
 
 # Handoff — the state of 2026-12-24
@@ -50,9 +50,9 @@ and the newest entries of the [log](/log.md).
   Wrangler file; and the routes of CakePHP with `:controller` and `:action`
   ([31e](/spec/31e-php-routes-views.md), D730 to D736). In Tatoeba, 190 of
   190 public actions have a route (177 before). No new crate. The owner has
-  not confirmed D713 to D719 and D730 to D736. After the update, the text of
-  an App whose files move into a new folder part says "The code changed after
-  this text", also when no code changed (ticket 21).
+  not confirmed D713 to D719 and D730 to D736. An update of
+  the tool does not make a text old when the code did not change (D760,
+  [29a](/spec/29a-description-file.md); not confirmed by the owner).
 - **`0.1.0-alpha.25`** (run 51527679141): release C of the Python reader
   ([32g](/spec/32g-python-jobs-addresses.md)), the last one: the schedules of
   Celery beat, APScheduler and Airflow, the services by address, the content
