@@ -3,8 +3,9 @@
 //! of a `controller :x do` or of a resource, the resource around, and
 //! the rule of `shallow`.
 
-use super::{option, word};
+use super::{option, path_text, word};
 use crate::parse::Arg;
+use ikarita_model::HOLE;
 
 /// The resource around a block.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -102,9 +103,7 @@ impl Scope {
                 let Some(name) = first else {
                     return next;
                 };
-                let path = option(args, "path")
-                    .and_then(word)
-                    .unwrap_or_else(|| name.clone());
+                let path = option(args, "path").map_or_else(|| name.clone(), path_text);
                 let module = option(args, "module").and_then(word).unwrap_or(name);
                 next.path = join(&self.path, &path);
                 next.shallow_path = join(&self.shallow_path, &path);
@@ -113,7 +112,8 @@ impl Scope {
                 next.resource = None;
             }
             "scope" => {
-                if let Some(path) = first.or_else(|| option(args, "path").and_then(word)) {
+                let first = args.first().filter(|arg| !matches!(arg, Arg::Pair(..)));
+                if let Some(path) = first.or_else(|| option(args, "path")).map(path_text) {
                     next.path = join(&self.path, &path);
                 }
                 if let Some(module) = option(args, "module").and_then(word) {
@@ -122,7 +122,7 @@ impl Scope {
                 if let Some(controller) = option(args, "controller").and_then(word) {
                     next.controller = Some(next.full(&controller));
                 }
-                if let Some(path) = option(args, "shallow_path").and_then(word) {
+                if let Some(path) = option(args, "shallow_path").map(path_text) {
                     next.shallow_path = join(&self.shallow_path, &path);
                 }
             }
@@ -161,6 +161,12 @@ impl Scope {
         if let Some(to) = to {
             let text = match to {
                 Arg::Str(text) | Arg::Sym(text) => text,
+                // `to: "pages##{page}"`: the controller with no action.
+                Arg::Open(text) => {
+                    let controller = text.split_once('#').map(|(controller, _)| controller);
+                    let fixed = controller.filter(|name| !name.contains(HOLE) && !name.is_empty());
+                    return Some((fixed.map(|name| self.full(name)), None));
+                }
                 _ => return None,
             };
             return Some(match text.split_once('#') {

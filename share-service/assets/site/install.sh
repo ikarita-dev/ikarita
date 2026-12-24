@@ -6,7 +6,7 @@
 #
 #   curl -fsSL https://ikarita.dev/install.sh | sh
 #
-# IKARITA_VERSION       the version to install (default: 0.1.0-alpha.20)
+# IKARITA_VERSION       the version to install (default: 0.1.0-alpha.23)
 # IKARITA_INSTALL_DIR   the folder of the binary (default: ~/.local/bin)
 # IKARITA_NO_SKILL=1    do not install the skill
 #
@@ -18,7 +18,7 @@ set -u
 
 NAME="ikarita"
 REPO="https://github.com/ikarita-dev/ikarita"
-SITE_VERSION="0.1.0-alpha.20"
+SITE_VERSION="0.1.0-alpha.23"
 
 say() { printf '%s\n' "$*"; }
 note() { printf '%s install: %s\n' "$NAME" "$*" >&2; }
@@ -157,6 +157,35 @@ in_path() {
   return 1
 }
 
+# Sets profile to the file that a new terminal window of the person reads,
+# or to nothing for fish, which has its own command. Terminal on macOS
+# starts a login shell, and bash then reads only the first of its three
+# files that is there; a terminal on Linux starts bash with no login.
+choose_profile() {
+  # The words of a path for the person, not a path to expand.
+  # shellcheck disable=SC2088
+  case "${SHELL:-}" in
+    */zsh)
+      profile="~/.zshrc"
+      if [ -n "${ZDOTDIR:-}" ]; then profile="$(shown "${ZDOTDIR%/}")/.zshrc"; fi
+      ;;
+    */bash)
+      profile="~/.bashrc"
+      if [ "$suffix" = apple-darwin ]; then
+        profile="~/.bash_profile"
+        for name in .bash_profile .bash_login .profile; do
+          if [ -f "${HOME:-}/$name" ]; then
+            profile="~/$name"
+            break
+          fi
+        done
+      fi
+      ;;
+    */fish) profile="" ;;
+    *) profile="~/.profile" ;;
+  esac
+}
+
 # The line that puts the folder first in PATH, for the shell of the
 # person.
 path_advice() {
@@ -165,14 +194,7 @@ path_advice() {
     "~"/*) value="\$HOME${folder#"~"}" ;;
     *) value=$dir ;;
   esac
-  # The words of a path for the person, not a path to expand.
-  # shellcheck disable=SC2088
-  case "${SHELL:-}" in
-    */zsh) profile="~/.zshrc" ;;
-    */bash) profile="~/.bashrc" ;;
-    */fish) profile="" ;;
-    *) profile="~/.profile" ;;
-  esac
+  choose_profile
   say "$folder is not in your PATH."
   if [ -z "$profile" ]; then
     say "Run this line once, then open a new terminal:"

@@ -2,6 +2,106 @@
   "format": 8,
   "parts": [
     {
+      "name": "js-file:assets/app.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "app.js",
+      "parent": "js-folder:assets",
+      "outputs": [],
+      "description": {
+        "summary": "Starts the pages of the library.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Starts the pages of the library.",
+          "place": {
+            "path": "assets/app.js",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "assets/app.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "assets/app.js"
+      ]
+    },
+    {
+      "name": "js-file:assets/loans/index.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "index.js",
+      "parent": "js-folder:assets/loans",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "assets/loans/index.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "assets/loans/index.js"
+      ]
+    },
+    {
+      "name": "js-folder:assets",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "browser code",
+      "label": "assets",
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "assets/app.js",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:assets/loans",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "loans",
+      "parent": "js-folder:assets",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "assets/loans/index.js",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
       "name": "php-app:.",
       "kind": "php-app",
       "role": "app",
@@ -71,6 +171,7 @@
         "config/routes.yaml",
         "config/routes/dev.php",
         "config/routes/security.yaml",
+        "importmap.php",
         "templates/base.html.twig",
         "templates/book/_loan.html.twig",
         "templates/book/list.html.twig",
@@ -660,9 +761,95 @@
       },
       "span": null,
       "files": []
+    },
+    {
+      "name": "service:stripe",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "payment service",
+      "label": "Stripe",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "@stripe/stripe-js 4.0.0 in importmap.php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "importmap.php",
+        "line": 9
+      },
+      "span": null,
+      "files": []
     }
   ],
   "relations": [
+    {
+      "from": "js-file:assets/app.js",
+      "to": "js-file:assets/loans/index.js",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "assets/app.js",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:assets/app.js",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "assets/app.js",
+            "line": 3
+          },
+          "name": "@stripe/stripe-js"
+        }
+      ]
+    },
+    {
+      "from": "js-file:assets/loans/index.js",
+      "to": "php-file:src/Controller/BookController.php",
+      "exact": false,
+      "found": [
+        {
+          "fact": "calls",
+          "place": {
+            "path": "assets/loans/index.js",
+            "line": 3
+          },
+          "name": "/books/"
+        }
+      ]
+    },
+    {
+      "from": "php-app:.",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "importmap.php",
+            "line": 9
+          },
+          "name": "@stripe/stripe-js"
+        }
+      ]
+    },
     {
       "from": "php-file:src/Command/RemindCommand.php",
       "to": "php-file:src/Mail/ReminderMailer.php",
@@ -682,10 +869,6 @@
   "notLookedFor": [
     {
       "text": "PHP code in configuration files",
-      "place": null
-    },
-    {
-      "text": "PHP schedules, addresses and content folders",
       "place": null
     },
     {
@@ -710,6 +893,10 @@
     },
     {
       "text": "classes and functions that a service container, a facade, a hook or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "cron jobs of the server: no file of the repository declares them",
       "place": null
     },
     {

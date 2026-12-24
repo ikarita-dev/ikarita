@@ -90,6 +90,16 @@ impl<'a> Repo<'a> {
                             .insert(rails.to_owned(), crate::importmap::read(&text));
                     }
                 }
+                "importmap.php" => {
+                    let bytes = bytes(path)?;
+                    if bytes.len() <= LIMIT {
+                        let text = String::from_utf8_lossy(&bytes);
+                        repo.importmaps.insert(
+                            folder_of(path).to_owned(),
+                            crate::importmap::read_php(&text),
+                        );
+                    }
+                }
                 "Cargo.toml" | "go.mod" => {
                     repo.manifests.insert(folder_of(path));
                 }

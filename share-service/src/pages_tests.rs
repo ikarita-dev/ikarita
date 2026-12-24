@@ -21,6 +21,8 @@ pub fn site() -> Fake {
         ("robots.txt", "robots"),
         ("install.sh", "install script"),
         ("llms.txt", "llms"),
+        ("setup.md", "setup"),
+        ("sitemap.xml", "sitemap"),
         ("not-found.html", "not-found page"),
         ("no-page.html", "no-page page"),
         ("stopped.html", "stopped on {{DATE}} UTC"),

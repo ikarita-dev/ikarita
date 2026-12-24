@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T02:34:37+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T11:18:02+09:00" }
 ---
 
 ## Question
@@ -458,8 +458,12 @@ do not change. The map data has format 7 and the snapshot is version 9
     exit 2. The README tells the user.
 
 The release `0.1.0-alpha.20` (release A of the PHP reader, `31a` to `31d`,
-D552 to D575 and D597 to D608) is prepared, and nothing is published. The
-branch starts from the merge of `feat/php-a` into `development`
+D552 to D575 and D597 to D608) was followed on 2026-12-24 (run 51458292181),
+with the tag on 03254066 (run 51454615097 of `ci`); each job passed. After
+step 7 the lead published the three crates of the script with the token of
+the owner, on a checkout of the tag, and added the trusted publisher of
+`ikarita-reader-php` on crates.io. The public install script installed
+`0.1.0-alpha.20` on macOS arm64. The branch starts from the merge of `feat/php-a` into `development`
 (c026a578). It is a release with a new crate, `ikarita-reader-php`, the
 fourteenth, so it uses the steps of "A new crate" of
 [16b](/spec/16b-tests-release.md):
@@ -504,6 +508,116 @@ fourteenth, so it uses the steps of "A new crate" of
   - The description of a JavaScript file stays; its entry goes to the
     description file of the app. An entry of the old JavaScript box gives
     the warning `description-orphan`, and `describe --prune` removes it.
+
+The release `0.1.0-alpha.21` (release B of the PHP reader, `31e`, D576 to
+D579 and D650 to D655: the routes, the views and the commands) was followed
+on 2026-12-24 (run 51471196311), with the tag on b2738dca (run 51467732904
+of `ci`); each job passed, and the job `crates` published
+`ikarita-reader-php` with Trusted Publishing. The public install script
+installed `0.1.0-alpha.21` on macOS arm64. The branch starts from the merge of `feat/php-b`
+into `development` (cc23c098). It adds no crate: the list of
+`.github/release/publish-new-crates.sh` is empty (its dry run says "nothing
+to publish"), and the fourteen crates are the fourteen of
+`0.1.0-alpha.20`. So the job `crates` publishes the fourteen with Trusted
+Publishing. **It needs the trusted publisher of `ikarita-reader-php`**,
+which the release `0.1.0-alpha.20` adds after its publish by hand.
+`cargo xtask view --check 0.1.0-alpha.21` passes; the views of
+`0.1.0-alpha.2` to `0.1.0-alpha.20` do not change. The map data keeps
+format 8 and the snapshot version 10:
+
+- **An older share.** A share of `0.1.0-alpha.20` holds the same snapshot
+  version, and opens with the view of its version. The test of the older
+  shares gives it the live map that `0.1.0-alpha.20` made for its site
+  (`snapshot-10.json`). A real share that a release build of the tag
+  `v0.1.0-alpha.20` sent to a local service with this commit also opened
+  with its view.
+- **A repository on `0.1.0-alpha.20`.** A release build of the tag
+  `v0.1.0-alpha.20` made the map of seven examples, then a release build of
+  this commit ran on each. `check` on the old map gives exit 1 and `open`
+  exit 0. After the new map, `check` of `0.1.0-alpha.20` gives exit 2.
+  - `example-shop` and `ruby-rails-shop` (no PHP): only the version changes,
+    in three files.
+  - The five examples with PHP: no page comes or goes. `php-laravel-shop`
+    changes 6 of 37 pages, `php-laravel-routes` 20 of 33,
+    `php-symfony-routes` 17 of 19, `php-cakephp-routes` 26 of 30, and
+    `php-website-plain` only its first page.
+  - Two texts that `0.1.0-alpha.20` wrote in `php-laravel-routes` stay, and
+    `describe --stale` names none.
+
+The release `0.1.0-alpha.22` (release C of the PHP reader, `31f`, D580 to
+D584 and D656 to D659: the schedules, the services by address, the content
+folders and the calls of the JavaScript) is prepared, and nothing is
+published. The branch starts from the merge of `feat/php-c` into
+`development` (fbbb6296). It adds no crate: the list of
+`.github/release/publish-new-crates.sh` is empty (its dry run says "nothing
+to publish"), and the job `crates` publishes the fourteen crates with
+Trusted Publishing. `cargo xtask view --check 0.1.0-alpha.22` passes; the
+views of `0.1.0-alpha.2` to `0.1.0-alpha.21` do not change. The map data
+keeps format 8 and the snapshot version 10:
+
+- **An older share.** The live map that `0.1.0-alpha.21` made for its site
+  differs from the one of `0.1.0-alpha.20` only in `made`, so the test of
+  the older shares gives both the same file (`snapshot-10.json`). A real
+  share that the published `0.1.0-alpha.21` sent to a local service with
+  this commit also opened with its view.
+- **A repository on `0.1.0-alpha.21`.** The published binary of
+  `0.1.0-alpha.21` made the map of each example of `testdata/examples/`
+  that has a map (150), then a release build of this commit ran on each.
+  - The examples with no PHP change only their version, except
+    `ruby-rails-routes`, which gets the routes with `…` (D656).
+  - New pages come only in five examples with PHP: 6 jobs in
+    `php-laravel-schedule`, 3 in `php-symfony-schedule`, 5 services in
+    `php-addresses`, 1 in `php-symfony-routes`, and 2 content folders in
+    `content-laravel`. No page goes in any example.
+  - In `php-laravel-schedule`, `open` on the old map gives exit 0, and
+    `check` of `0.1.0-alpha.21` on the new map gives exit 2.
+
+The release `0.1.0-alpha.23` (release A of the Python reader, `32a` to
+`32e`, D610 to D640 and D660 to D667; the install by an agent, `30b`, D690
+to D699) is prepared, and nothing is published. The branch starts from the
+merge of `feat/agent-first-install` into `development` (9b2c2165). It is a
+release with a new crate, `ikarita-reader-python`, the fifteenth, so it uses
+the steps of "A new crate" of [16b](/spec/16b-tests-release.md):
+
+- **The list** of `.github/release/publish-new-crates.sh` is
+  `ikarita-model ikarita-reader-python`, and it is complete: the new crate
+  needs only the model of the tool. The dry run passes: `ikarita-model` is
+  on crates.io without `0.1.0-alpha.23`, `ikarita-reader-python` is new, and
+  both build from their packages.
+- **The job `crates`** has `ikarita-reader-python` after
+  `ikarita-reader-php` and before `ikarita`. It skips the two crates of the
+  script and publishes the other thirteen with Trusted Publishing.
+- **After the script,** the new crate gets its trusted publisher
+  (`ikarita-dev/ikarita`, `release.yml`, environment `release`) and its
+  other owners; then the job runs again.
+
+**The new files of the site.** `check-service.sh` checks `/setup.md` and
+`/sitemap.xml` with the others; it passed against a local service (25 files,
+14 pages). `setup.md` names `0.1.0-alpha.23`. Between step 6 and step 9 an
+agent that follows `setup.md` finds no binary of this version, so do these
+steps with no pause (16b, "The version of the site").
+
+`cargo xtask view --check 0.1.0-alpha.23` passes; the views of
+`0.1.0-alpha.2` to `0.1.0-alpha.22` do not change. The map data keeps format
+8 and the snapshot version 10:
+
+- **An older share.** The live map that `0.1.0-alpha.22` made for its site
+  differs from the one of `0.1.0-alpha.20` only in `made`, so the test of
+  the older shares gives both the same file (`snapshot-10.json`). A real
+  share that a release build of the tag `v0.1.0-alpha.22` sent to a local
+  service with this commit also opened with its view.
+- **A repository on `0.1.0-alpha.22`.** A release build of the tag
+  `v0.1.0-alpha.22` made the map of each example of `testdata/examples/`
+  that it can read (153), then a release build of this commit ran on each.
+  - The 150 examples with no Python change only their version.
+  - `python-django-shop` (`Python: 28 files` before) gets 32 new pages,
+    `python-fastapi-desk` 15 and `python-in-rust` 4. No page goes.
+  - On the seven examples with only Python, `map` of `0.1.0-alpha.22`
+    stopped with exit 2. Now it makes the map.
+  - In a small test repository, a JavaScript app in the folder of a Flask
+    app moved into the box of that app, and its descriptions stayed.
+  - In `python-fastapi-desk`, `open` on the old map gives exit 0, and
+    `check` of `0.1.0-alpha.22` on the new map gives exit 2.
 
 **What is built.** `.github/workflows/release.yml`, as
 [16b](/spec/16b-tests-release.md) says ("The release" and "The workflow

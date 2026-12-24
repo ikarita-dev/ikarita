@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the shared page"
 description: "Specifies what the browser does when it opens a shared link, each message, the line of a shared page, Share position in a shared page, the safety rules of the view and the headers, and the site of the share service: its pages, its guide and its live map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T19:29:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T10:04:03+09:00" }
 ---
 
 This file specifies the shared page: what the browser does from a shared
@@ -217,7 +217,9 @@ the `Copy` buttons, which show only with the script.
 | `/guide/` | the guide, page 1 `Start`; `/guide` goes there with `301` |
 | `/guide/<page>` | `read-the-map`, `see-a-change`, `keep-it-current`, `share-with-your-team`, `use-it-with-your-agent`, `commands` |
 | `/example` | the live map: the view of this version with the snapshot of `example-shop` in its data block, in the mode `file` |
-| `/robots.txt` | no search engine reads `/s/`, `/api/` and `/example` |
+| `/robots.txt` | no search engine reads `/s/`, `/api/` and `/example`; it names the sitemap |
+| `/sitemap.xml` | the home page, the privacy page and the pages of the guide (30b, D696) |
+| `/setup.md` | the runbook that a coding agent follows, as markdown (30b, D692) |
 | `/install.sh` | the install script, as text (30a, D531 to D534, D539) |
 | `/llms.txt` | the page for agents, as text (30a, D536) |
 | `/s/<id>` with no share | the page `not-found`, with `404` |
@@ -250,9 +252,9 @@ the `Copy` buttons, which show only with the script.
   1.89 or later and a C compiler" (the home page links to it). Each has
   the version of the site: cargo finds a pre-release only by its exact
   version, and the install script installs the version of the site
-  (D531). The home page and the guide page `Use it with your agent` show
-  the prompt for an agent, the part `parts/prompt.html`, with `Copy`
-  (D538). So the site goes live only with the release of its version
+  (D531). Before them, the home page and `Start` show the way with an
+  agent: the line of the part `parts/prompt.html`, with `Copy` (30b, D690,
+  D691). So the site goes live only with the release of its version
   ([The tests and the release](/spec/16b-tests-release.md), "The version of
   the site").
 - **The hero of the home page** (D240) has the title `Understand any
@@ -262,10 +264,10 @@ the `Copy` buttons, which show only with the script.
   `ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python code and draws
   a map of its parts. Git hooks and CI keep it current.` (Ruby since
   `0.1.0-alpha.13`.) The description of the
-  page has the same text. The line of the platforms follows, then the buttons
-  `Install` and `GitHub`. At 1440 x 900, the buttons and the commands are
+  page has the same text. The line of the platforms follows, then the line for
+  an agent and the buttons `What it will do` and `Do it yourself` (30b, D690). At 1440 x 900, the buttons and the commands are
   in the first screen. The `og:image:alt` of each page names the title.
-- **What ikarita needs** (D247) is under the platforms at Install, and in
+- **What ikarita needs** (D247) is under the platforms at Install (`Or do it yourself`), and in
   the page `Start`: git 2.31 or later; `cargo` to read Rust code; `go` to
   read Go code; nothing more for TypeScript and JavaScript.
 - **Where ikarita runs** (D108, D202) is in two places of the home page.
@@ -294,8 +296,9 @@ the `Copy` buttons, which show only with the script.
   `assets/site/` (`xtask/src/site.rs`): each page with the parts of
   `parts/` (the head, the bar, the footer, the platforms), the menu of the guide and the
   link to its next page; `site.css`, the files of `css/` joined in a fixed
-  order; `site.js`; the fonts with their licence texts, the pictures, the
-  icon and `robots.txt` as they are; and `example.html`. Only the tokens
+  order; `site.js`; the fonts with their licence texts, the pictures and the
+  icon as they are; `install.sh`, `llms.txt`, `setup.md` and `robots.txt`
+  with their tokens replaced; `sitemap.xml`; and `example.html`. Only the tokens
   `{{DATE}}` and `{{REPORT}}` stay for the Worker
   ([The share service](/spec/14b-share-service.md)).
 
@@ -337,8 +340,8 @@ the `Copy` buttons, which show only with the script.
    sideways scroll and nothing cut off at 360, 390, 768, 1024 and 1440 px;
    the contrast of AA (4.5, or 3 for a large text) of each text; the
    order of the ways to install, `/install.sh` and `/llms.txt` as text
-   with the version of the site, the one prompt for an agent on the
-   home page and in the guide (30a), and no inline code that breaks over
+   with the version of the site, the way with an agent
+   (30b, "Tests"), and no inline code that breaks over
    two lines at 360 and 390 px.
 
 # Decisions covered

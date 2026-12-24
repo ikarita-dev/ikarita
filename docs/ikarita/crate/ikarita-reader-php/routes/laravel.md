@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Finds the routes of a Laravel app: it follows the route files that the bootstrap file and the providers load.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 5cf9771.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 41f3510.
 
 ## Entry points and pages
 
@@ -29,12 +29,13 @@ None.
 - [module `ikarita-reader-php::apps`](../apps.md) · approximate · `use` line · [`crates/reader-php/src/routes/laravel.rs:7`](../../../../../crates/reader-php/src/routes/laravel.rs#L7)
 - [module `ikarita-reader-php::child`](../child.md) · approximate · `use` line · [`crates/reader-php/src/routes/laravel.rs:8`](../../../../../crates/reader-php/src/routes/laravel.rs#L8)
 - [module `ikarita-reader-php::entries`](../entries.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-php/src/routes/laravel.rs:9`](../../../../../crates/reader-php/src/routes/laravel.rs#L9)
-- [module `ikarita-reader-php::parse`](../parse.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/reader-php/src/routes/laravel.rs:10`](../../../../../crates/reader-php/src/routes/laravel.rs#L10)
-- [module `ikarita-reader-php::paths`](../paths.md) · approximate · `use` line · [`crates/reader-php/src/routes/laravel.rs:11`](../../../../../crates/reader-php/src/routes/laravel.rs#L11)
+- [module `ikarita-reader-php::jobs`](../jobs.md) · approximate · 1 relation of a part inside · [`crates/reader-php/src/routes/laravel.rs:10`](../../../../../crates/reader-php/src/routes/laravel.rs#L10)
+- [module `ikarita-reader-php::parse`](../parse.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/reader-php/src/routes/laravel.rs:11`](../../../../../crates/reader-php/src/routes/laravel.rs#L11)
+- [module `ikarita-reader-php::paths`](../paths.md) · approximate · `use` line · [`crates/reader-php/src/routes/laravel.rs:12`](../../../../../crates/reader-php/src/routes/laravel.rs#L12)
 
 ## Used by
 
-- [module `ikarita-reader-php::entry_points`](../entry_points.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/entry_points.rs:15`](../../../../../crates/reader-php/src/entry_points.rs#L15)
+- [module `ikarita-reader-php::entry_points`](../entry_points.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/entry_points.rs:17`](../../../../../crates/reader-php/src/entry_points.rs#L17)
 
 ## Neighbours
 

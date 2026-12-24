@@ -29,7 +29,7 @@ None.
 - [module `ikarita-reader-php::parse::names`](names.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parse/script.rs:6`](../../../../../crates/reader-php/src/parse/script.rs#L6)
 - [module `ikarita-reader-php::parse::value`](value.md) · approximate · `use` line · [`crates/reader-php/src/parse/script.rs:8`](../../../../../crates/reader-php/src/parse/script.rs#L8)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 

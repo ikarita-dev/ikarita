@@ -46,23 +46,107 @@
       "lines": []
     },
     {
+      "open": "js-folder:assets",
+      "width": 454,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 41.6,
+        "y": 134,
+        "width": 370,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 55.6,
+        "y": 148,
+        "width": 236,
+        "height": 28,
+        "text": "browser code assets · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-cakephp-routes",
+          "x": 30,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "garden",
+          "x": 228.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:assets",
+          "text": "assets",
+          "x": 334.4,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M378.8 64C378.8 95 173.6 95 173.6 126L173.6 142L173.6 148",
+      "boxes": [
+        {
+          "part": "js-file:assets/beds.js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 124.6,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:src",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 140.6,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:assets/beds.js",
+          "to": "php-folder:src",
+          "removed": false,
+          "path": "M226.6 298L226.6 318L226.6 334L226.6 389",
+          "arrow": {
+            "x": 226.6,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
       "open": "php-app:.",
       "width": 582,
-      "height": 328,
-      "rowCount": 3,
+      "height": 478,
+      "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 522,
-        "height": 192,
-        "heightNow": 192
+        "height": 342,
+        "heightNow": 342
       },
       "head": {
         "x": 44,
         "y": 148,
         "width": 228.8,
         "height": 28,
-        "text": "CakePHP app garden · 2 inside"
+        "text": "CakePHP app garden · 3 inside"
       },
       "path": [
         {
@@ -85,7 +169,7 @@
       "contains": "M390.2 64C390.2 95 158.4 95 158.4 126L158.4 142L158.4 148",
       "boxes": [
         {
-          "part": "php-folder:plugins",
+          "part": "js-folder:assets",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -96,7 +180,7 @@
           "height": 96
         },
         {
-          "part": "php-folder:src",
+          "part": "php-folder:plugins",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -105,9 +189,32 @@
           "y": 202,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "php-folder:src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 189,
+          "y": 352,
+          "width": 204,
+          "height": 96
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "js-folder:assets",
+          "to": "php-folder:src",
+          "removed": false,
+          "path": "M172 298C172 321.5 291 321.5 291 345",
+          "arrow": {
+            "x": 291,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
     },
     {
       "open": "php-folder:plugins",
@@ -511,18 +618,18 @@
     {
       "open": "php-folder:src",
       "width": 820,
-      "height": 478,
-      "rowCount": 4,
+      "height": 586,
+      "rowCount": 5,
       "frame": {
         "x": 30,
-        "y": 134,
+        "y": 242,
         "width": 760,
         "height": 342,
         "heightNow": 342
       },
       "head": {
         "x": 44,
-        "y": 148,
+        "y": 256,
         "width": 171.2,
         "height": 28,
         "text": "folder src · 4 inside"
@@ -553,16 +660,27 @@
           "height": 34
         }
       ],
-      "contains": "M562.2 64C562.2 95 129.6 95 129.6 126L129.6 142L129.6 148",
+      "contains": "M562.2 64C562.2 87 307 87 307 110L307 180C307 207 129.6 207 129.6 234L129.6 250L129.6 256",
       "boxes": [
+        {
+          "part": "js-folder:assets",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 324,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
         {
           "part": "php-file:src/Application.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 70,
-          "y": 202,
+          "y": 310,
           "width": 204,
           "height": 96
         },
@@ -571,9 +689,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 308,
-          "y": 202,
+          "y": 310,
           "width": 204,
           "height": 96
         },
@@ -582,9 +700,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 546,
-          "y": 202,
+          "y": 310,
           "width": 204,
           "height": 96
         },
@@ -593,22 +711,33 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
+          "row": 4,
           "x": 308,
-          "y": 352,
+          "y": 460,
           "width": 204,
           "height": 96
         }
       ],
       "lines": [
         {
+          "from": "js-folder:assets",
+          "to": "php-folder:src/Controller",
+          "removed": false,
+          "path": "M410 172L410 234L410 250L410 248L410 292L410 303",
+          "arrow": {
+            "x": 410,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
           "from": "php-file:src/Application.php",
           "to": "php-folder:src/Command",
           "removed": false,
-          "path": "M172 298C172 321.5 410 321.5 410 345",
+          "path": "M172 406C172 429.5 410 429.5 410 453",
           "arrow": {
             "x": 410,
-            "y": 352,
+            "y": 460,
             "direction": "down"
           }
         }
@@ -742,18 +871,18 @@
     {
       "open": "php-folder:src/Controller",
       "width": 820,
-      "height": 478,
-      "rowCount": 4,
+      "height": 586,
+      "rowCount": 5,
       "frame": {
         "x": 30,
-        "y": 134,
+        "y": 242,
         "width": 760,
         "height": 342,
         "heightNow": 342
       },
       "head": {
         "x": 44,
-        "y": 148,
+        "y": 256,
         "width": 308,
         "height": 28,
         "text": "CakePHP controllers Controller · 5 inside"
@@ -792,16 +921,27 @@
           "height": 34
         }
       ],
-      "contains": "M615.2 64C615.2 95 198 95 198 126L198 142L198 148",
+      "contains": "M615.2 64C615.2 87 513 87 513 110L513 180C513 207 198 207 198 234L198 250L198 256",
       "boxes": [
+        {
+          "part": "js-folder:assets",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 324,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
         {
           "part": "php-file:src/Controller/AppController.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 70,
-          "y": 202,
+          "y": 310,
           "width": 204,
           "height": 96
         },
@@ -810,9 +950,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 308,
-          "y": 202,
+          "y": 310,
           "width": 204,
           "height": 96
         },
@@ -821,9 +961,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 546,
-          "y": 202,
+          "y": 310,
           "width": 204,
           "height": 96
         },
@@ -832,9 +972,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
+          "row": 4,
           "x": 189,
-          "y": 352,
+          "y": 460,
           "width": 204,
           "height": 96
         },
@@ -843,14 +983,37 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
+          "row": 4,
           "x": 427,
-          "y": 352,
+          "y": 460,
           "width": 204,
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "js-folder:assets",
+          "to": "php-file:src/Controller/GardenBedsController.php",
+          "removed": false,
+          "path": "M377.3 172C377.3 203 410 203 410 234L410 250L410 248L410 292L410 303",
+          "arrow": {
+            "x": 410,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-folder:assets",
+          "to": "php-folder:src/Controller/Api",
+          "removed": false,
+          "path": "M442.7 172C442.7 203 450.5 203 450.5 234L450.5 250L450.5 248L450.5 292C450.5 297 529 297 529 302L529 414L529 453",
+          "arrow": {
+            "x": 529,
+            "y": 460,
+            "direction": "down"
+          }
+        }
+      ]
     },
     {
       "open": "php-folder:src/Controller/Admin",
@@ -1028,18 +1191,18 @@
     {
       "open": "php-folder:src/Controller/Api",
       "width": 679,
-      "height": 328,
-      "rowCount": 3,
+      "height": 436,
+      "rowCount": 4,
       "frame": {
         "x": 186.6,
-        "y": 134,
+        "y": 242,
         "width": 305.2,
         "height": 192,
         "heightNow": 192
       },
       "head": {
         "x": 200.6,
-        "y": 148,
+        "y": 256,
         "width": 171.2,
         "height": 28,
         "text": "folder Api · 1 inside"
@@ -1086,21 +1249,44 @@
           "height": 34
         }
       ],
-      "contains": "M612.4 64C612.4 95 286.2 95 286.2 126L286.2 142L286.2 148",
+      "contains": "M612.4 64C612.4 87 474.8 87 474.8 110L474.8 180C474.8 207 286.2 207 286.2 234L286.2 250L286.2 256",
       "boxes": [
+        {
+          "part": "js-folder:assets",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 253.2,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
         {
           "part": "php-file:src/Controller/Api/HarvestsController.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 237.2,
-          "y": 202,
+          "y": 310,
           "width": 204,
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "js-folder:assets",
+          "to": "php-file:src/Controller/Api/HarvestsController.php",
+          "removed": false,
+          "path": "M339.2 172C339.2 203 388.8 203 388.8 234L388.8 250L388.8 248L388.8 292C388.8 297.5 339.2 297.5 339.2 303",
+          "arrow": {
+            "x": 339.2,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
     },
     {
       "open": "php-folder:src/Mailer",

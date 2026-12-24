@@ -30,9 +30,11 @@ None.
 - [module `ikarita-reader-ruby::parse::env`](env.md) · approximate · path in the code · [`crates/reader-ruby/src/parse/walk.rs:96`](../../../../../crates/reader-ruby/src/parse/walk.rs#L96)
 - [module `ikarita-reader-ruby::parse::model`](model.md) · approximate · path in the code · [`crates/reader-ruby/src/parse/walk.rs:120`](../../../../../crates/reader-ruby/src/parse/walk.rs#L120)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
-- [module `ikarita-reader-ruby::parse::dsl`](dsl.md) · approximate · `use` line · [`crates/reader-ruby/src/parse/dsl.rs:12`](../../../../../crates/reader-ruby/src/parse/dsl.rs#L12)
+- [module `ikarita-reader-ruby::parse::dsl`](dsl.md) · approximate · `use` line · [`crates/reader-ruby/src/parse/dsl.rs:13`](../../../../../crates/reader-ruby/src/parse/dsl.rs#L13)
 
 ## Neighbours
 

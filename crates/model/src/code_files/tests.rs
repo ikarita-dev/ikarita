@@ -27,13 +27,18 @@ impl CodeParser for FirstLine {
     fn script(&mut self, source: &str) -> usize {
         source.lines().count()
     }
+
+    fn both(&mut self, path: &str, source: &str) -> (String, Option<usize>) {
+        let script = path.starts_with("both").then_some(100);
+        (self.code(source), script)
+    }
 }
 
 type Read = CodeRead<String, usize>;
 
 fn content(bytes: &[u8]) -> Read {
     CodeServer::<FirstLine>::new(".".into())
-        .content("a.code", bytes, false)
+        .content("a.x", bytes, false)
         .0
         .expect("a reply")
 }
@@ -154,4 +159,14 @@ fn the_calls_of_a_file_are_a_request_of_their_own() {
     assert_eq!(files.code("a"), None);
     files.read_all([&path]).expect("the facts");
     assert_eq!(files.code("a").map(String::as_str), Some("x"));
+}
+
+#[test]
+fn the_calls_that_come_with_the_facts_need_no_second_parse() {
+    let mut files = CodeFiles::<FirstLine>::in_memory(&[("both", "x\ny\n")]);
+    let path = "both".to_owned();
+    files.read_all([&path]).expect("the facts");
+    assert_eq!(files.code("both"), Some(&"x".to_owned()));
+    // A request for the calls alone would give 2.
+    assert_eq!(files.script(&path).expect("the calls"), Some(&100));
 }

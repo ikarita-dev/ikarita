@@ -21,6 +21,13 @@ at = 2026-12-24T00:29:57+09:00
 commit = "92004a06055310e6f76255b33d4013d5595b4b4e"
 code = "sha256:3c2c9f260687ddb0"
 
+["module:ikarita-reader-php::classes"]
+text = "Finds the kept file of a PHP class for the routes, the views, the commands and the jobs of an app."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T08:52:52+09:00
+commit = "41f3510c06456b296c18760478434fb151e9f20c"
+code = "sha256:2e2f933d874e81fc"
+
 ["module:ikarita-reader-php::commands"]
 text = "Finds the commands of a PHP app and their names: a signature of Laravel, an attribute of Symfony, or a command class of CakePHP."
 by = "claude-code/claude-opus-5-6"
@@ -66,9 +73,9 @@ code = "sha256:c0a8e0c197571e83"
 ["module:ikarita-reader-php::entry_points"]
 text = "Puts the routes of a PHP app on the files that answer them, at the line of the method."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T07:52:52+09:00
-commit = "0a6dede48989bf25c5dfe671fd5254dabe271c94"
-code = "sha256:20775c60db4a3471"
+at = 2026-12-24T08:52:43+09:00
+commit = "41f3510c06456b296c18760478434fb151e9f20c"
+code = "sha256:ad4f7ae6dd236723"
 
 ["module:ikarita-reader-php::facts"]
 text = "Puts together what the PHP reader gives to the map: the parts, the files that no part owns, and what the map did not look for."
@@ -90,6 +97,20 @@ by = "claude-code/claude-opus-5-6"
 at = 2026-12-24T00:48:14+09:00
 commit = "c9f513f818614a3760b5bc8c7725e253091f7f63"
 code = "sha256:7323c2f4330c2a34"
+
+["module:ikarita-reader-php::jobs"]
+text = "Makes the jobs of a PHP app from the schedules that its code declares, with the file or the app that each one runs."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T08:52:52+09:00
+commit = "41f3510c06456b296c18760478434fb151e9f20c"
+code = "sha256:6a558fb4f08b700d"
+
+["module:ikarita-reader-php::jobs::laravel"]
+text = "Reads one schedule of Laravel: what it runs, its time as the code writes it, and its environments."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T08:52:53+09:00
+commit = "41f3510c06456b296c18760478434fb151e9f20c"
+code = "sha256:1d1655cba4f1aeb6"
 
 ["module:ikarita-reader-php::keep"]
 text = "Decides which PHP files are on the map: the code that Composer loads, without tests, migrations, configuration and built files."
@@ -119,12 +140,26 @@ at = 2026-12-24T01:22:20+09:00
 commit = "f30c41becb7eddf96f54658f1e235e3ad79271db"
 code = "sha256:6203fc4613be764c"
 
+["module:ikarita-reader-php::parse::address"]
+text = "Finds the web addresses in PHP code, which of them a request reaches, and the local addresses with a port."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T09:13:58+09:00
+commit = "2e6e6b5208bf9f1adcd936b39c8b27a26b67ffd9"
+code = "sha256:a7d12ee7e7fcadcf"
+
 ["module:ikarita-reader-php::parse::annotation"]
 text = "Reads the routes that a doc comment of a PHP method or class holds, from before the attributes of PHP 8."
 by = "claude-code/claude-opus-5-6"
 at = 2026-12-24T07:56:46+09:00
 commit = "4319349043245c32d509200b435e2e7aa61683ce"
 code = "sha256:a6b22a1f01961c25"
+
+["module:ikarita-reader-php::parse::collect"]
+text = "Walks a PHP file a second time, only when it can hold an address or a read of a file, and keeps its texts, its calls and the values of its names."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T08:59:15+09:00
+commit = "86ad92986afe7bb9d5bd848a5dd694ac68284c87"
+code = "sha256:ab76eb8b92588464"
 
 ["module:ikarita-reader-php::parse::convention"]
 text = "Finds the words in PHP code that CakePHP resolves by its convention: tables, associations, components and behaviors."
@@ -157,16 +192,16 @@ code = "sha256:cbafec24352de4b7"
 ["module:ikarita-reader-php::parse::eval"]
 text = "Gives the value of a PHP expression from its tree, with the constants and the properties that the class of the file declares."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T07:45:33+09:00
-commit = "b2d7cb5d79d66db5bde17fced64e007827bc4784"
-code = "sha256:4bc22f31ebc9f9dd"
+at = 2026-12-24T08:52:36+09:00
+commit = "41f3510c06456b296c18760478434fb151e9f20c"
+code = "sha256:4d79567598f425d2"
 
 ["module:ikarita-reader-php::parse::eval::chain"]
 text = "Reads a chain of PHP calls, such as Route::prefix('x')->group(…), with no recursion over its length."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T07:41:56+09:00
-commit = "5cf977140fc683184f58d3266e8aea2eb9d126bd"
-code = "sha256:1722072f09079a9e"
+at = 2026-12-24T08:52:37+09:00
+commit = "41f3510c06456b296c18760478434fb151e9f20c"
+code = "sha256:7615f5964b3c691b"
 
 ["module:ikarita-reader-php::parse::eval::texts"]
 text = "Reads a PHP text with its joined parts and a path that starts at the folder of the file or of the app."
@@ -178,9 +213,9 @@ code = "sha256:d1b3aa1799a44153"
 ["module:ikarita-reader-php::parse::members"]
 text = "Takes from a PHP class its methods, its attributes, the views that it names and the texts that name a command."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T07:56:38+09:00
-commit = "4319349043245c32d509200b435e2e7aa61683ce"
-code = "sha256:88c525c60d1b28e2"
+at = 2026-12-24T08:52:39+09:00
+commit = "41f3510c06456b296c18760478434fb151e9f20c"
+code = "sha256:a302a6994a897881"
 
 ["module:ikarita-reader-php::parse::names"]
 text = "Gives each class and function name of a PHP file its full name, by the namespace and the use lines, as PHP does."
@@ -195,6 +230,20 @@ by = "claude-code/claude-opus-5-6"
 at = 2026-12-24T00:30:02+09:00
 commit = "92004a06055310e6f76255b33d4013d5595b4b4e"
 code = "sha256:0b340b73b76e5443"
+
+["module:ikarita-reader-php::parse::reads"]
+text = "Finds the paths that PHP code reads, as far as the text of the code fixes them."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T09:13:59+09:00
+commit = "2e6e6b5208bf9f1adcd936b39c8b27a26b67ffd9"
+code = "sha256:60ced529f21e3601"
+
+["module:ikarita-reader-php::parse::reads::fixed"]
+text = "A path in PHP code as far as its text is fixed, with the folder where it starts."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T09:14:00+09:00
+commit = "2e6e6b5208bf9f1adcd936b39c8b27a26b67ffd9"
+code = "sha256:ccae487f6fbbdb6d"
 
 ["module:ikarita-reader-php::parse::script"]
 text = "Reads the calls of a file of routes, commands or providers in the order of the code; nothing runs."
@@ -213,9 +262,9 @@ code = "sha256:11a585abef1c2784"
 ["module:ikarita-reader-php::parse::value"]
 text = "The value of a PHP expression as data: a text with a mark for each part that is not fixed, a class, a list, a closure, or a chain of calls."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T07:45:33+09:00
-commit = "b2d7cb5d79d66db5bde17fced64e007827bc4784"
-code = "sha256:9d8a45917fcf2c5a"
+at = 2026-12-24T08:52:35+09:00
+commit = "41f3510c06456b296c18760478434fb151e9f20c"
+code = "sha256:37b2e63d0f48d261"
 
 ["module:ikarita-reader-php::parse::walk"]
 text = "Walks the syntax tree of a PHP file and collects the names, calls, require lines and comments that become lines and descriptions on the map."
@@ -259,6 +308,13 @@ at = 2026-12-24T00:30:04+09:00
 commit = "92004a06055310e6f76255b33d4013d5595b4b4e"
 code = "sha256:ebf1a60546208054"
 
+["module:ikarita-reader-php::reads"]
+text = "Gives the paths that a PHP app reads as facts for the content folders, without the folders that the app writes or the framework reads."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T08:59:16+09:00
+commit = "86ad92986afe7bb9d5bd848a5dd694ac68284c87"
+code = "sha256:8ca8af021ff448cd"
+
 ["module:ikarita-reader-php::require"]
 text = "Finds the file that a require line of PHP reaches."
 by = "claude-code/claude-opus-5-6"
@@ -269,9 +325,9 @@ code = "sha256:643b783c103b3fbd"
 ["module:ikarita-reader-php::routes"]
 text = "What a route of PHP is: its method, its path and the code that answers it, for the three frameworks."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T07:48:57+09:00
-commit = "61079ffbd51c25f48f21ed2d4545947d7f96f232"
-code = "sha256:ef5812fc44679df7"
+at = 2026-12-24T08:52:40+09:00
+commit = "41f3510c06456b296c18760478434fb151e9f20c"
+code = "sha256:6a20b1754340337e"
 
 ["module:ikarita-reader-php::routes::cake"]
 text = "Finds the routes of a CakePHP app and of its plugins: the calls of the route builder, and the fallbacks for each action."
@@ -304,9 +360,9 @@ code = "sha256:59a081ed25f86e12"
 ["module:ikarita-reader-php::routes::laravel"]
 text = "Finds the routes of a Laravel app: it follows the route files that the bootstrap file and the providers load."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T07:41:59+09:00
-commit = "5cf977140fc683184f58d3266e8aea2eb9d126bd"
-code = "sha256:2303bb5cd30f672b"
+at = 2026-12-24T08:52:40+09:00
+commit = "41f3510c06456b296c18760478434fb151e9f20c"
+code = "sha256:38e6f0b3e3f742aa"
 
 ["module:ikarita-reader-php::routes::laravel::registrar"]
 text = "Reads the calls of the class Route of Laravel: groups, verbs, and routes with no controller."

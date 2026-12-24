@@ -33,7 +33,7 @@ None.
 - [crate `ikarita-core`](../ikarita-core.md) · approximate · 2 relations of parts inside · [`crates/core/src/addresses.rs:10`](../../../../crates/core/src/addresses.rs#L10)
 - [crate `ikarita-reader-go`](../ikarita-reader-go.md) · approximate · 1 relation of a part inside · [`crates/reader-go/src/packages.rs:10`](../../../../crates/reader-go/src/packages.rs#L10)
 - [crate `ikarita-reader-js`](../ikarita-reader-js.md) · approximate · 1 relation of a part inside · [`crates/reader-js/src/packages.rs:9`](../../../../crates/reader-js/src/packages.rs#L9)
-- [crate `ikarita-reader-php`](../ikarita-reader-php.md) · approximate · 2 relations of parts inside · [`crates/reader-php/src/services.rs:5`](../../../../crates/reader-php/src/services.rs#L5)
+- [crate `ikarita-reader-php`](../ikarita-reader-php.md) · approximate · 2 relations of parts inside · [`crates/reader-php/src/services.rs:6`](../../../../crates/reader-php/src/services.rs#L6)
 - [crate `ikarita-reader-python`](../ikarita-reader-python.md) · approximate · 2 relations of parts inside · [`crates/reader-python/src/databases.rs:3`](../../../../crates/reader-python/src/databases.rs#L3)
 - [crate `ikarita-reader-ruby`](../ikarita-reader-ruby.md) · approximate · 1 relation of a part inside · [`crates/reader-ruby/src/services.rs:10`](../../../../crates/reader-ruby/src/services.rs#L10)
 - [crate `ikarita-reader-rust`](../ikarita-reader-rust.md) · approximate · 2 relations of parts inside · [`crates/reader-rust/src/crates.rs:230`](../../../../crates/reader-rust/src/crates.rs#L230)

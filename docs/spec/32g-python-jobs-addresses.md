@@ -4,7 +4,7 @@ title: "ikarita spec 32g — the Python reader, release C: jobs, addresses, cont
 description: "What release C of the Python reader adds: the declared schedules of Celery beat, APScheduler and Airflow as jobs, why a queue is no job, the services that Python code reaches by an address, the content folders and model files that it reads with the fact shown at, each notebook as a part with its title, and the dashed line from the JavaScript of an app to its Python route, also when the frontend is another App of the same repository. The seventh of eight files on the Python reader. A draft."
 tags: [ikarita, spec, python, issue-10]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T11:14:34+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T12:46:01+09:00" }
 ---
 
 This file is the seventh of eight files on the Python reader (release C).
@@ -180,6 +180,15 @@ Each slice ends with its own commit and with passing tests.
 | 5 | **The calls of the JavaScript** to an App beside it | `mixed-react-fastapi` |
 | 6 | **The routes with a path that no text says** (from release B) | redash |
 | 7 | **The end:** the speed test, the real apps, the pictures, the README, the guide, `llms.txt`, 32h and the rows of the other specs | All tests, also the browser suite in three engines |
+
+# The rules that Python shares with PHP
+
+| Rule | In Python | Release |
+| --- | --- | --- |
+| D656 | a part of a route path that is not a fixed text shows as `…` | B (32f) |
+| D657 | the schedules with one label are one job of the App, with each time on its card (D679) | C |
+| D658 | a folder with a template that a part shows is no content folder: the core does it for each language | B, C |
+| D659 | an address with a sample text (`/your-…`) is none, and a plain path counts only when the repository holds it (D703) | C |
 
 # Examples and tests
 

@@ -587,6 +587,15 @@
             "path": "app/controllers/pages_controller.rb",
             "line": 5
           }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /…",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/pages_controller.rb",
+            "line": 2
+          }
         }
       ],
       "pages": [

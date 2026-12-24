@@ -48,7 +48,7 @@ Not on the map: 3 configuration files.
 
 ## Uses
 
-None.
+- [payment service `Stripe`](../outside-service/service-stripe.md) · exact · package `@stripe/stripe-js`, and 1 relation of a part inside · [`importmap.php:9`](../../../importmap.php#L9)
 
 ## Used by
 
@@ -56,21 +56,36 @@ None.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot("Symfony app library · website"):::this
+  outside_service__service_stripe[/"payment service Stripe"/]
+  php_app___Aroot --> outside_service__service_stripe
+  classDef this stroke-width:3px
+```
 
 ## Inside
 
-This part has 1 part inside, 0 related parts outside and 0 relations.
+This part has 2 parts inside, 1 related part outside and 2 relations.
 
 ```mermaid
 flowchart TB
+  outside_service__service_stripe[/"payment service Stripe"/]:::outside
   subgraph php_app___Aroot ["Symfony app library · website"]
+    php_app___Aroot__assets["browser code assets"]
     php_app___Aroot__src["folder src"]
   end
+  php_app___Aroot__assets -.-> php_app___Aroot__src
+  php_app___Aroot__assets --> outside_service__service_stripe
+  classDef outside stroke-dasharray:4 3
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 
 ### Row 1
 
-- [folder `src`](@root/src.md) · No description yet. · uses 0, used by 0
+- [browser code `assets`](@root/assets.md) · No description yet. · uses 2, used by 0
+
+### Row 2
+
+- [folder `src`](@root/src.md) · No description yet. · uses 0, used by 1

@@ -89,11 +89,27 @@ impl<P: CodeParser> CodeFiles<P> {
     ///
     /// As `read_all`.
     pub fn script(&mut self, path: &String) -> Result<Option<&P::Script>, ReaderError> {
-        self.read([path], true)?;
-        Ok(match self.scripts.get(path) {
-            Some(CodeRead::Script(script)) => Some(script),
-            _ => None,
-        })
+        // The facts of the file can have its calls already.
+        let known = matches!(
+            self.done.get(path),
+            Some(CodeRead::Code {
+                script: Some(_),
+                ..
+            })
+        );
+        if !known {
+            self.read([path], true)?;
+        }
+        Ok(
+            match self.scripts.get(path).or_else(|| self.done.get(path)) {
+                Some(CodeRead::Code {
+                    script: Some(script),
+                    ..
+                }) => Some(script),
+                Some(CodeRead::Script(script)) => Some(script),
+                _ => None,
+            },
+        )
     }
 
     fn done(&self, scripts: bool) -> &HashMap<String, ReadOf<P>> {

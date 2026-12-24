@@ -2,34 +2,34 @@
   "now": [
     {
       "open": null,
-      "width": 409,
-      "height": 328,
-      "rowCount": 3,
+      "width": 416,
+      "height": 478,
+      "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 348.4,
-        "height": 192,
-        "heightNow": 192
+        "width": 355.6,
+        "height": 342,
+        "heightNow": 342
       },
       "head": {
         "x": 44,
         "y": 148,
-        "width": 214.4,
+        "width": 221.6,
         "height": 28,
-        "text": "php-symfony-routes · 1 part"
+        "text": "php-symfony-routes · 2 parts"
       },
       "path": [
         {
           "name": null,
           "text": "php-symfony-routes",
-          "x": 122,
+          "x": 125.6,
           "y": 30,
           "width": 164.4,
           "height": 34
         }
       ],
-      "contains": "M204.2 64C204.2 95 151.2 95 151.2 126L151.2 142L151.2 148",
+      "contains": "M207.8 64C207.8 95 154.8 95 154.8 126L154.8 142L154.8 148",
       "boxes": [
         {
           "part": "php-app:.",
@@ -37,32 +37,297 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 102.2,
+          "x": 105.8,
           "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:stripe",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 105.8,
+          "y": 352,
           "width": 204,
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "php-app:.",
+          "to": "service:stripe",
+          "removed": false,
+          "path": "M207.8 298L207.8 345",
+          "arrow": {
+            "x": 207.8,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:assets",
+      "width": 460,
+      "height": 630,
+      "rowCount": 5,
+      "frame": {
+        "x": 44.9,
+        "y": 134,
+        "width": 370,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 58.9,
+        "y": 148,
+        "width": 236,
+        "height": 28,
+        "text": "browser code assets · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-symfony-routes",
+          "x": 30,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "library",
+          "x": 228.4,
+          "y": 30,
+          "width": 78.6,
+          "height": 34
+        },
+        {
+          "name": "js-folder:assets",
+          "text": "assets",
+          "x": 341,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M385.4 64C385.4 95 176.9 95 176.9 126L176.9 142L176.9 148",
+      "boxes": [
+        {
+          "part": "js-file:assets/app.js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 127.9,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:assets/loans",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 127.9,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:src",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 40.9,
+          "y": 546,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "service:stripe",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 246.9,
+          "y": 546,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:assets/app.js",
+          "to": "js-folder:assets/loans",
+          "removed": false,
+          "path": "M191.1 298C191.1 321.5 229.9 321.5 229.9 345",
+          "arrow": {
+            "x": 229.9,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:assets/app.js",
+          "to": "service:stripe",
+          "removed": false,
+          "path": "M268.7 298C268.7 321 348.9 321 348.9 344L348.9 456L348.9 468L348.9 484C348.9 511.5 332.9 511.5 332.9 539",
+          "arrow": {
+            "x": 332.9,
+            "y": 546,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-folder:assets/loans",
+          "to": "php-folder:src",
+          "removed": false,
+          "path": "M229.9 448L229.9 468L229.9 484C229.9 511.5 126.9 511.5 126.9 539",
+          "arrow": {
+            "x": 126.9,
+            "y": 546,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:assets/loans",
+      "width": 558,
+      "height": 588,
+      "rowCount": 5,
+      "frame": {
+        "x": 119.2,
+        "y": 242,
+        "width": 319.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 133.2,
+        "y": 256,
+        "width": 185.6,
+        "height": 28,
+        "text": "folder loans · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-symfony-routes",
+          "x": 30,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "library",
+          "x": 228.4,
+          "y": 30,
+          "width": 78.6,
+          "height": 34
+        },
+        {
+          "name": "js-folder:assets",
+          "text": "assets",
+          "x": 341,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:assets/loans",
+          "text": "loans",
+          "x": 447,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M487.5 64C487.5 87 377.2 87 377.2 110L377.2 180C377.2 207 226 207 226 234L226 250L226 256",
+      "boxes": [
+        {
+          "part": "js-file:assets/app.js",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 193,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "js-file:assets/loans/index.js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 177,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:src",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 193,
+          "y": 504,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:assets/app.js",
+          "to": "js-file:assets/loans/index.js",
+          "removed": false,
+          "path": "M279 172C279 203 335.8 203 335.8 234L335.8 250L335.8 248L335.8 292C335.8 297.5 279 297.5 279 303",
+          "arrow": {
+            "x": 279,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:assets/loans/index.js",
+          "to": "php-folder:src",
+          "removed": false,
+          "path": "M279 406L279 426L279 442L279 497",
+          "arrow": {
+            "x": 279,
+            "y": 504,
+            "direction": "down"
+          }
+        }
+      ]
     },
     {
       "open": "php-app:.",
       "width": 430,
-      "height": 328,
-      "rowCount": 3,
+      "height": 630,
+      "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 370,
-        "height": 192,
-        "heightNow": 192
+        "height": 342,
+        "heightNow": 342
       },
       "head": {
         "x": 44,
         "y": 148,
         "width": 236,
         "height": 28,
-        "text": "Symfony app library · 1 inside"
+        "text": "Symfony app library · 2 inside"
       },
       "path": [
         {
@@ -85,7 +350,7 @@
       "contains": "M314.2 64C314.2 95 162 95 162 126L162 142L162 148",
       "boxes": [
         {
-          "part": "php-folder:src",
+          "part": "js-folder:assets",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -94,25 +359,70 @@
           "y": 202,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "php-folder:src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 113,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:stripe",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 129,
+          "y": 546,
+          "width": 172,
+          "height": 54
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "js-folder:assets",
+          "to": "php-folder:src",
+          "removed": false,
+          "path": "M253.8 298C253.8 321.5 215 321.5 215 345",
+          "arrow": {
+            "x": 215,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-folder:assets",
+          "to": "service:stripe",
+          "removed": false,
+          "path": "M176.2 298C176.2 321 96 321 96 344L96 456L96 468L96 484C96 511.5 215 511.5 215 539",
+          "arrow": {
+            "x": 215,
+            "y": 546,
+            "direction": "down"
+          }
+        }
+      ]
     },
     {
       "open": "php-folder:src",
-      "width": 820,
-      "height": 628,
-      "rowCount": 5,
+      "width": 1058,
+      "height": 736,
+      "rowCount": 6,
       "frame": {
         "x": 30,
-        "y": 134,
-        "width": 760,
+        "y": 242,
+        "width": 998,
         "height": 492,
         "heightNow": 492
       },
       "head": {
         "x": 44,
-        "y": 148,
+        "y": 256,
         "width": 171.2,
         "height": 28,
         "text": "folder src · 6 inside"
@@ -121,7 +431,7 @@
         {
           "name": null,
           "text": "php-symfony-routes",
-          "x": 218.5,
+          "x": 337.5,
           "y": 30,
           "width": 164.4,
           "height": 34
@@ -129,7 +439,7 @@
         {
           "name": "php-app:.",
           "text": "library",
-          "x": 416.9,
+          "x": 535.9,
           "y": 30,
           "width": 78.6,
           "height": 34
@@ -137,22 +447,33 @@
         {
           "name": "php-folder:src",
           "text": "src",
-          "x": 529.5,
+          "x": 648.5,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M565.5 64C565.5 95 129.6 95 129.6 126L129.6 142L129.6 148",
+      "contains": "M684.5 64C684.5 87 426 87 426 110L426 180C426 207 129.6 207 129.6 234L129.6 250L129.6 256",
       "boxes": [
+        {
+          "part": "js-folder:assets",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 443,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
         {
           "part": "php-file:src/Kernel.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 70,
-          "y": 202,
+          "y": 310,
           "width": 204,
           "height": 96
         },
@@ -161,9 +482,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 308,
-          "y": 202,
+          "y": 310,
           "width": 204,
           "height": 96
         },
@@ -172,9 +493,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 546,
-          "y": 202,
+          "y": 310,
           "width": 204,
           "height": 96
         },
@@ -184,8 +505,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 189,
-          "y": 352,
+          "x": 784,
+          "y": 310,
           "width": 204,
           "height": 96
         },
@@ -194,9 +515,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
+          "row": 4,
           "x": 427,
-          "y": 352,
+          "y": 460,
           "width": 204,
           "height": 96
         },
@@ -205,22 +526,33 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 308,
-          "y": 502,
+          "row": 5,
+          "x": 427,
+          "y": 610,
           "width": 204,
           "height": 96
         }
       ],
       "lines": [
         {
+          "from": "js-folder:assets",
+          "to": "php-folder:src/Controller",
+          "removed": false,
+          "path": "M529 172C529 203 613.5 203 613.5 234L613.5 250L613.5 248L613.5 292C613.5 297.5 648 297.5 648 303",
+          "arrow": {
+            "x": 648,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
           "from": "php-folder:src/Command",
           "to": "php-folder:src/Mail",
           "removed": false,
-          "path": "M410 298L410 344L410 456L410 495",
+          "path": "M410 406L410 452L410 564C410 583.5 529 583.5 529 603",
           "arrow": {
-            "x": 410,
-            "y": 502,
+            "x": 529,
+            "y": 610,
             "direction": "down"
           }
         }
@@ -343,18 +675,18 @@
     {
       "open": "php-folder:src/Controller",
       "width": 820,
-      "height": 328,
-      "rowCount": 3,
+      "height": 436,
+      "rowCount": 4,
       "frame": {
         "x": 30,
-        "y": 134,
+        "y": 242,
         "width": 760,
         "height": 192,
         "heightNow": 192
       },
       "head": {
         "x": 44,
-        "y": 148,
+        "y": 256,
         "width": 308,
         "height": 28,
         "text": "Symfony controllers Controller · 3 inside"
@@ -393,16 +725,27 @@
           "height": 34
         }
       ],
-      "contains": "M618.5 64C618.5 95 198 95 198 126L198 142L198 148",
+      "contains": "M618.5 64C618.5 87 513 87 513 110L513 180C513 207 198 207 198 234L198 250L198 256",
       "boxes": [
+        {
+          "part": "js-folder:assets",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 324,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
         {
           "part": "php-file:src/Controller/BookController.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 70,
-          "y": 202,
+          "y": 310,
           "width": 204,
           "height": 96
         },
@@ -411,9 +754,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 308,
-          "y": 202,
+          "y": 310,
           "width": 204,
           "height": 96
         },
@@ -422,14 +765,26 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 546,
-          "y": 202,
+          "y": 310,
           "width": 204,
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "js-folder:assets",
+          "to": "php-file:src/Controller/BookController.php",
+          "removed": false,
+          "path": "M410 172C410 203 369 203 369 234L369 250L369 248L369 292C369 297.5 172 297.5 172 303",
+          "arrow": {
+            "x": 172,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
     },
     {
       "open": "php-folder:src/Desk",

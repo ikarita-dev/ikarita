@@ -1,0 +1,562 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "content-folder:content",
+        "boxes": [
+          {
+            "part": "php-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:.",
+            "to": "content-folder:content",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "content-folder:resources/data",
+        "boxes": [
+          {
+            "part": "php-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:.",
+            "to": "content-folder:resources/data",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-app:.",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "content-folder:resources/data",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:.",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-app:.",
+            "to": "content-folder:resources/data",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-app:.",
+    "selected": [
+      {
+        "part": "content-folder:content",
+        "boxes": [
+          {
+            "part": "php-folder:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app",
+            "to": "content-folder:content",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "content-folder:resources/data",
+        "boxes": [
+          {
+            "part": "php-folder:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app",
+            "to": "content-folder:resources/data",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-app:.",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "content-folder:resources/data",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app",
+            "to": "content-folder:resources/data",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "content-folder:resources/data",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app",
+            "to": "content-folder:resources/data",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app",
+    "selected": [
+      {
+        "part": "content-folder:content",
+        "boxes": [
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Support",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Support",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Support",
+            "to": "content-folder:content",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "content-folder:resources/data",
+        "boxes": [
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Support",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Support",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Support",
+            "to": "content-folder:resources/data",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "content-folder:resources/data",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Support",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Support",
+            "to": "content-folder:resources/data",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Http",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "content-folder:resources/data",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Support",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Support",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Support",
+            "to": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Support",
+            "to": "content-folder:resources/data",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Support",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "content-folder:resources/data",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Support",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Support",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Support",
+            "to": "content-folder:resources/data",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Http",
+    "selected": [
+      {
+        "part": "php-folder:app/Http",
+        "boxes": [
+          {
+            "part": "php-folder:app/Support",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Support",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Http/Controllers",
+        "boxes": [
+          {
+            "part": "php-folder:app/Support",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Support",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Support",
+        "boxes": [
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Support",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Http/Controllers",
+    "selected": [
+      {
+        "part": "php-file:app/Http/Controllers/RecipeController.php",
+        "boxes": [
+          {
+            "part": "php-folder:app/Support",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/RecipeController.php",
+            "to": "php-folder:app/Support",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Http/Controllers",
+        "boxes": [
+          {
+            "part": "php-folder:app/Support",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/RecipeController.php",
+            "to": "php-folder:app/Support",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Support",
+        "boxes": [
+          {
+            "part": "php-file:app/Http/Controllers/RecipeController.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/RecipeController.php",
+            "to": "php-folder:app/Support",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Support",
+    "selected": [
+      {
+        "part": "content-folder:content",
+        "boxes": [
+          {
+            "part": "php-file:app/Support/RecipeBook.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:content",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Support/RecipeBook.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "content-folder:resources/data",
+        "boxes": [
+          {
+            "part": "php-file:app/Support/RecipeBook.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:resources/data",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Support/RecipeBook.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Support/RecipeBook.php",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "content-folder:resources/data",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:resources/data",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Support/RecipeBook.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Http",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "content-folder:resources/data",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Support/RecipeBook.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:resources/data",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Support/RecipeBook.php",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Support",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "content-folder:resources/data",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:resources/data",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Support/RecipeBook.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

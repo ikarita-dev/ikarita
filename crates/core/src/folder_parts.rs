@@ -113,7 +113,7 @@ pub(crate) fn reads(all: &[ReaderFacts], files: &[String]) -> Reads {
         return found;
     }
     // Each folder that holds a file of the tree, and each folder that holds
-    // a code part at any depth.
+    // a code part, or a page of one, at any depth.
     let listed: HashSet<&str> = files.iter().map(String::as_str).collect();
     let mut tree: HashSet<&str> = HashSet::new();
     for path in files {
@@ -133,6 +133,11 @@ pub(crate) fn reads(all: &[ReaderFacts], files: &[String]) -> Reads {
         }
         for path in part.own_files.iter().chain([&part.code.path]) {
             add_upward(&mut code, folder_of(path));
+        }
+        // A template that a part shows is a page of the map, no content
+        // (31f, D658).
+        for page in &part.pages {
+            add_upward(&mut code, folder_of(&page.place.path));
         }
     }
     let mut folders: BTreeSet<&str> = BTreeSet::new();

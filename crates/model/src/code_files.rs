@@ -56,6 +56,12 @@ pub trait CodeParser: Sized + Send {
 
     /// The calls of a file within the limits.
     fn script(&mut self, source: &str) -> Self::Script;
+
+    /// The facts of a code file, and its calls from the same parse for a file
+    /// that the reader needs in both ways (31f).
+    fn both(&mut self, _path: &str, source: &str) -> (Self::File, Option<Self::Script>) {
+        (self.code(source), None)
+    }
 }
 
 /// One request to the parse child (03e): the paths of its files, in order.
@@ -74,7 +80,12 @@ pub enum CodeRead<F, S = ()> {
     Refused,
     /// The facts of a code file; `generated` when one of its first 5 lines
     /// says that a tool wrote it (27b).
-    Code { generated: bool, file: Box<F> },
+    Code {
+        generated: bool,
+        file: Box<F>,
+        /// The calls too, when the parser gives both.
+        script: Option<Box<S>>,
+    },
     /// The calls of a file of calls.
     Script(Box<S>),
 }
@@ -172,9 +183,13 @@ impl<P: CodeParser> CodeServer<P> {
         if scripts {
             return (Ok(CodeRead::Script(Box::new(parser.script(source)))), count);
         }
-        let file = Box::new(parser.code(source));
-        let generated = is_generated(source);
-        (Ok(CodeRead::Code { generated, file }), count)
+        let (file, script) = parser.both(path, source);
+        let read = CodeRead::Code {
+            generated: is_generated(source),
+            file: Box::new(file),
+            script: script.map(Box::new),
+        };
+        (Ok(read), count)
     }
 }
 

@@ -32,23 +32,12 @@ pub(crate) struct LocalAddress {
     pub line: u32,
 }
 
-/// The port of a local address, if the text is one.
-fn port_of(address: &str) -> Option<u16> {
-    let rest = address
-        .strip_prefix("http://127.0.0.1:")
-        .or_else(|| address.strip_prefix("http://localhost:"))?;
-    let digits: &str = &rest[..rest
-        .find(|c: char| !c.is_ascii_digit())
-        .unwrap_or(rest.len())];
-    digits.parse().ok().filter(|port| *port > 0)
-}
-
 /// The local address that a string node is, if any, with the constant
 /// that it is assigned to (`ENDPOINT = "http://…".freeze`). The search
 /// up the tree runs only for such a rare string.
 pub(super) fn local(node: Node<'_>, source: &str) -> Option<LocalAddress> {
     let address = fixed_text(node, source)?;
-    let port = port_of(&address)?;
+    let port = ikarita_model::local_port(&address)?;
     let mut up = node.parent();
     if up.is_some_and(|call| call.kind() == "call") {
         up = up.and_then(|call| call.parent());

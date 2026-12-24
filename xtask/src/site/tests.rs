@@ -35,6 +35,8 @@ fn each_page_has_its_title_its_description_and_the_preview_of_a_link() {
             "<meta property=\"og:description\" content=\"",
             "<meta property=\"og:image\" content=\"https://",
             "<link rel=\"icon\"",
+            // The page for agents that covers the page (D696).
+            "<link rel=\"describedby\" type=\"text/plain\" href=\"/llms.txt\">",
             "<header class=\"bar\">",
             "<main id=\"main\"",
             "<footer class=\"foot\">",
@@ -113,18 +115,20 @@ fn the_home_page_and_the_page_start_show_the_same_platforms() {
     }
 }
 
+/// The text of a file of the site.
+fn text(name: &str) -> String {
+    let files = site_files(&root(), VERSION).expect("the site");
+    let (_, bytes) = files
+        .iter()
+        .find(|(path, _)| path == &format!("site/{name}"))
+        .expect(name);
+    String::from_utf8(bytes.clone()).expect("UTF-8")
+}
+
 /// The install script and the page for agents name the version of the
 /// site and have no token left (30a, D531).
 #[test]
 fn the_install_script_and_llms_txt_name_the_version_of_the_site() {
-    let files = site_files(&root(), VERSION).expect("the site");
-    let text = |name: &str| {
-        let (_, bytes) = files
-            .iter()
-            .find(|(path, _)| path == &format!("site/{name}"))
-            .expect(name);
-        String::from_utf8(bytes.clone()).expect("UTF-8")
-    };
     let script = text("install.sh");
     assert!(script.starts_with("#!/bin/sh\n"));
     assert!(script.contains(&format!("SITE_VERSION=\"{VERSION}\"\n")));
@@ -136,4 +140,38 @@ fn the_install_script_and_llms_txt_name_the_version_of_the_site() {
     for (name, body) in [("install.sh", &script), ("llms.txt", &llms)] {
         assert!(!body.contains("{{"), "{name}");
     }
+}
+
+/// The runbook of the agent names the version, has no token left, and
+/// stays short: an agent reads it in one time (30b, D690).
+#[test]
+fn setup_md_names_the_version_and_is_short() {
+    let setup = text("setup.md");
+    assert!(setup.starts_with("---\ntype: Runbook\n"));
+    assert!(setup.contains(&format!("{} {VERSION}", ikarita_model::NAME)));
+    assert!(!setup.contains("{{"));
+    assert!(setup.lines().count() <= 120, "{}", setup.lines().count());
+}
+
+/// The sitemap has each page of the site for a reader, no page that
+/// `robots.txt` disallows, and `robots.txt` names it (D696).
+#[test]
+fn the_sitemap_has_each_page_and_robots_txt_names_it() {
+    let host = format!("https://{}.dev", ikarita_model::NAME);
+    let sitemap = text("sitemap.xml");
+    let found: Vec<&str> = sitemap
+        .split("<loc>")
+        .skip(1)
+        .filter_map(|rest| rest.split_once("</loc>"))
+        .map(|(address, _)| address.strip_prefix(&host).expect("the host"))
+        .collect();
+    let mut expected = vec!["/".to_owned(), "/privacy".to_owned(), "/guide/".to_owned()];
+    expected.extend(GUIDE[1..].iter().map(|(name, _)| format!("/guide/{name}")));
+    assert_eq!(found, expected);
+    assert_eq!(
+        text("robots.txt"),
+        format!(
+            "User-agent: *\nDisallow: /s/\nDisallow: /api/\nDisallow: /example\n\nSitemap: {host}/sitemap.xml\n"
+        )
+    );
 }

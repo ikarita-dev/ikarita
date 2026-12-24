@@ -20,9 +20,37 @@ pub(crate) struct Pin {
     pub version: Option<String>,
 }
 
+/// Where an import map is and where its code is, from the folder of the app.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub(crate) enum Source {
+    /// `config/importmap.rb` of Rails.
+    #[default]
+    Rails,
+    /// `importmap.php` of Symfony (31f, D584).
+    Symfony,
+}
+
+impl Source {
+    pub(crate) fn file(self) -> &'static str {
+        match self {
+            Source::Rails => "config/importmap.rb",
+            Source::Symfony => "importmap.php",
+        }
+    }
+
+    /// The folder of the browser code.
+    pub(crate) fn code(self) -> &'static str {
+        match self {
+            Source::Rails => "app/javascript",
+            Source::Symfony => "assets",
+        }
+    }
+}
+
 /// The pins of one file.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub(crate) struct Importmap {
+    pub source: Source,
     pub pins: Vec<Pin>,
     /// Each `pin_all_from`: the folder from the Rails app, and `under:`.
     pub all: Vec<(String, Option<String>)>,
@@ -102,6 +130,45 @@ pub(crate) fn read(text: &str) -> Importmap {
     map
 }
 
+/// The pins of the text of `importmap.php`: each item with a `path` is a
+/// file from the folder of the app, and one with only a `version` is a
+/// package (31f, D584). No PHP runs: only the literal lines count.
+pub(crate) fn read_php(text: &str) -> Importmap {
+    let mut map = Importmap {
+        source: Source::Symfony,
+        ..Importmap::default()
+    };
+    let mut open: Option<Pin> = None;
+    for (at, raw) in text.lines().enumerate() {
+        let line = raw.trim();
+        if line.starts_with(['/', '*', '#']) {
+            continue;
+        }
+        let mut words = strings(line).into_iter().map(|(_, text)| text);
+        if open.is_none() && line.contains("=>") && line.contains('[') {
+            open = words.next().map(|name| Pin {
+                name,
+                to: String::new(),
+                line: u32::try_from(at + 1).unwrap_or(u32::MAX),
+                version: None,
+            });
+        }
+        if let Some(pin) = &mut open {
+            while let (Some(key), Some(value)) = (words.next(), words.next()) {
+                match key.as_str() {
+                    "path" => pin.to = value,
+                    "version" => pin.version = Some(value),
+                    _ => {}
+                }
+            }
+        }
+        if line.contains(']') {
+            map.pins.extend(open.take());
+        }
+    }
+    map
+}
+
 impl Importmap {
     /// What a module name gives, with the folder of the Rails app;
     /// `exists` says that a path finds a file.
@@ -111,9 +178,13 @@ impl Importmap {
         name: &str,
         exists: &dyn Fn(&str) -> bool,
     ) -> Option<Pinned> {
-        let javascript = in_folder(rails, "app/javascript");
+        // Rails writes a path from its code, Symfony from its app.
+        let javascript = match self.source {
+            Source::Rails => in_folder(rails, self.source.code()),
+            Source::Symfony => rails.to_owned(),
+        };
         if let Some(pin) = self.pins.iter().rev().find(|pin| pin.name == name) {
-            if pin.to.contains("://") {
+            if pin.to.is_empty() || pin.to.contains("://") {
                 return Some(Pinned::Package);
             }
             return Some(match join(&javascript, &pin.to) {

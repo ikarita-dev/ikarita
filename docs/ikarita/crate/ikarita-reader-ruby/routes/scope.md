@@ -25,6 +25,7 @@ None.
 
 ## Uses
 
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`crates/reader-ruby/src/routes/scope.rs:8`](../../../../../crates/reader-ruby/src/routes/scope.rs#L8)
 - [module `ikarita-reader-ruby::parse`](../parse.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/routes/scope.rs:7`](../../../../../crates/reader-ruby/src/routes/scope.rs#L7)
 
 ## Used by
@@ -36,11 +37,13 @@ None.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_reader_ruby__parse["module parse"]:::outside
   crate__ikarita_reader_ruby__routes__resources["module resources"]
   crate__ikarita_reader_ruby__routes__scope["module scope"]:::this
   crate__ikarita_reader_ruby__routes__verbs["module verbs"]
   crate__ikarita_reader_ruby__routes__resources -.-> crate__ikarita_reader_ruby__routes__scope
+  crate__ikarita_reader_ruby__routes__scope -.-> crate__ikarita_model
   crate__ikarita_reader_ruby__routes__scope -.-> crate__ikarita_reader_ruby__parse
   crate__ikarita_reader_ruby__routes__verbs -.-> crate__ikarita_reader_ruby__routes__scope
   classDef this stroke-width:3px

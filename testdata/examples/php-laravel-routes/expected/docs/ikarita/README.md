@@ -13,7 +13,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 ## What the map did not look for
 
 - PHP code in configuration files
-- PHP schedules, addresses and content folders
 - SQL tables
 - UTCP entry points
 - a static folder that a configuration of the framework moves
@@ -21,6 +20,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - calls through a trait
 - classes and functions that a service container, a facade, a hook or a name in a string gives
 - components that a template uses with no import line
+- cron jobs of the server: no file of the repository declares them
 - entry points of frameworks with no pattern
 - outside services and databases that no package of the catalog names
 - pages that show a content folder through more than 6 steps, or with no line of the map
@@ -44,10 +44,12 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-22 of 30 parts have no description.
+24 of 32 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
+- [JavaScript file `resources/js/app.js`](php-app/@root/resources/js/app~2ejs.md) · [`resources/js/app.js`](../../resources/js/app.js)
+- [JavaScript file `resources/js/cakes.js`](php-app/@root/resources/js/cakes~2ejs.md) · [`resources/js/cakes.js`](../../resources/js/cakes.js)
 - [folder `resources`](php-app/@root/resources.md) · [`resources/js/Pages/Cakes/Index.vue`](../../resources/js/Pages/Cakes/Index.vue)
 - [browser code `resources/js`](php-app/@root/resources/js.md) · [`resources/js/Pages/Cakes/Index.vue`](../../resources/js/Pages/Cakes/Index.vue)
 - [folder `resources/js/Pages`](php-app/@root/resources/js/+p+ages.md) · [`resources/js/Pages/Cakes/Index.vue`](../../resources/js/Pages/Cakes/Index.vue)

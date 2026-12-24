@@ -24,6 +24,7 @@ None.
 
 ## Uses
 
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`crates/reader-python/src/parse/expr.rs:7`](../../../../../crates/reader-python/src/parse/expr.rs#L7)
 - [module `ikarita-reader-python::parse::names`](names.md) · approximate · `use` line · [`crates/reader-python/src/parse/expr.rs:4`](../../../../../crates/reader-python/src/parse/expr.rs#L4)
 
 ## Used by
@@ -40,6 +41,7 @@ Indirect: 2 more parts, through the parts above.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_reader_python__parse__classes["module classes"]
   crate__ikarita_reader_python__parse__expr["module expr"]:::this
   crate__ikarita_reader_python__parse__jobs["module jobs"]
@@ -48,10 +50,12 @@ flowchart TB
   crate__ikarita_reader_python__parse__top["module top"]
   crate__ikarita_reader_python__parse__web["module web"]
   crate__ikarita_reader_python__parse__classes -.-> crate__ikarita_reader_python__parse__expr
+  crate__ikarita_reader_python__parse__expr -.-> crate__ikarita_model
   crate__ikarita_reader_python__parse__expr -.-> crate__ikarita_reader_python__parse__names
   crate__ikarita_reader_python__parse__jobs -.-> crate__ikarita_reader_python__parse__expr
   crate__ikarita_reader_python__parse__sets -.-> crate__ikarita_reader_python__parse__expr
   crate__ikarita_reader_python__parse__top -.-> crate__ikarita_reader_python__parse__expr
   crate__ikarita_reader_python__parse__web -.-> crate__ikarita_reader_python__parse__expr
   classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
 ```

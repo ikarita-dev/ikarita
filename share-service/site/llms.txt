@@ -6,6 +6,10 @@
 > do? What changed? What does each part impact? Version {{VERSION}}, for
 > macOS and Linux. Windows is not supported yet.
 
+To install {{NAME}} and open the map for a person, follow
+https://{{NAME}}.dev/setup.md. It says what to show the person first, and when
+to wait for a yes. This page is the reference of the commands.
+
 ## Install
 
     curl -fsSL https://{{NAME}}.dev/install.sh | sh
@@ -26,13 +30,13 @@
 
 - The parts of the code and the lines between them, and the outside
   services, databases and jobs that the code proves.
-- For TypeScript, JavaScript and Ruby: each content folder that the code
+- For TypeScript, JavaScript, Ruby and PHP: each content folder that the code
   reads, with the pages that show it (`shown at`), and the static folder
   of a website. One box for each folder.
 - For PHP: the apps of Laravel, Symfony and CakePHP, Composer packages and
   plain PHP, with their classes, services and static folder, and the
-  routes, views and commands of the three frameworks. Not yet: the
-  schedules and content folders of PHP.
+  routes, views, commands and declared schedules of the frameworks. Not
+  yet: the routes that a package adds. Not planned: the hooks of WordPress.
 - For Python: Django projects, FastAPI and Flask apps, packages and scripts,
   with their imports, services, database engine and static folders, their
   routes, templates and commands, the tools of an MCP server, the schedules
@@ -82,6 +86,7 @@ Run each command in a folder of the git repository.
 
 ## More
 
-- The guide: https://{{NAME}}.dev/guide/
-- Use it with your agent: https://{{NAME}}.dev/guide/use-it-with-your-agent
-- The source: https://github.com/{{NAME}}-dev/{{NAME}}
+- [Set up {{NAME}} for a person](https://{{NAME}}.dev/setup.md): the steps for an agent
+- [The guide](https://{{NAME}}.dev/guide/): for a person, each step with its output
+- [Use it with your agent](https://{{NAME}}.dev/guide/use-it-with-your-agent): what to ask
+- [The source](https://github.com/{{NAME}}-dev/{{NAME}})

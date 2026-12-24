@@ -1,7 +1,7 @@
 //! The unit tests of the pages and the files of the site (D180, 14e "The
 //! pages of the service"; 14f "Tests", 2).
 
-use crate::api_tests::{NOW, send, settings};
+use crate::api_tests::{NOW, send, settings, stored};
 use crate::fake::{Sent, run};
 use crate::pages_tests::{body, site};
 use crate::platform::Settings;
@@ -31,6 +31,30 @@ fn the_privacy_page_has_the_report_line_of_the_address() {
     );
 }
 
+/// Each page of the site and the runbook name the page for agents that
+/// covers them (llmstxt.org, D696). A shared map does not.
+#[test]
+fn a_page_names_llms_txt_in_the_header_link() {
+    let fake = site();
+    for path in ["/", "/privacy", "/guide/", "/guide/commands", "/setup.md"] {
+        let answer = send(&fake, Sent::new("GET", path), NOW);
+        assert_eq!(
+            answer.header("Link"),
+            Some("</llms.txt>; rel=\"describedby\"; type=\"text/plain\""),
+            "{path}"
+        );
+    }
+    let id = stored(&fake, "30");
+    for path in ["/llms.txt", "/site/site.css", &format!("/s/{id}")] {
+        let answer = send(&fake, Sent::new("GET", path), NOW);
+        assert_eq!(
+            (answer.status, answer.header("Link")),
+            (200, None),
+            "{path}"
+        );
+    }
+}
+
 #[test]
 fn the_pages_and_the_files_of_the_site_have_their_routes() {
     let fake = site();
@@ -54,6 +78,10 @@ fn the_pages_and_the_files_of_the_site_have_their_routes() {
         ),
         ("/llms.txt", "llms", "text/plain; charset=utf-8"),
         ("/site/llms.txt", "llms", "text/plain; charset=utf-8"),
+        // The runbook for an agent and the sitemap (30b, D690, D696).
+        ("/setup.md", "setup", "text/markdown; charset=utf-8"),
+        ("/site/setup.md", "setup", "text/markdown; charset=utf-8"),
+        ("/sitemap.xml", "sitemap", "application/xml; charset=utf-8"),
     ] {
         let answer = send(&fake, Sent::new("GET", path), NOW);
         assert_eq!(
@@ -76,6 +104,8 @@ fn the_pages_and_the_files_of_the_site_have_their_routes() {
         "/robots",
         "/install",
         "/guide/install.sh",
+        "/setup",
+        "/guide/setup.md",
     ] {
         let answer = send(&fake, Sent::new("GET", path), NOW);
         assert_eq!(

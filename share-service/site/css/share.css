@@ -68,8 +68,8 @@
 .browser-shot img { width: 100%; border: 0; border-radius: 0; }
 
 /* Install: the install script and cargo binstall side by side, on the
-   columns of the hero, the prompt for an agent, then the first two
-   commands and the link to the guide. */
+   columns of the hero, then the first two commands and the link to the
+   guide. The way with an agent, above them, is in agent.css. */
 .needs { margin-top: var(--s-2); color: var(--soft); }
 .needs code { white-space: nowrap; }
 .options {
@@ -78,7 +78,7 @@
   gap: var(--s-4) var(--gap);
   margin-top: var(--s-4);
 }
-.option h3 { margin-bottom: 12px; font-size: 17px; font-weight: 650; }
+.option h4 { margin-bottom: 12px; font-size: 17px; font-weight: 650; }
 .install .command { min-height: 56px; }
 .install .command code { white-space: nowrap; }
 .link-row {
@@ -100,13 +100,6 @@
 .link-row:hover .arrow, .guide-link:hover .arrow { transform: translateX(3px); }
 .option-note { margin-top: 10px; color: var(--muted); font-size: 15px; }
 
-/* The prompt for an agent (D538): a text to paste, under the two ways. */
-.agent-prompt { margin-top: var(--s-4); }
-.agent-prompt h3 { font-size: 17px; font-weight: 650; }
-.agent-prompt p { margin-top: 8px; color: var(--soft); }
-.agent-prompt .command { margin-top: var(--s-2); }
-.install .ask code { white-space: normal; }
-
 .then {
   display: grid;
   grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
@@ -116,7 +109,7 @@
   padding-top: var(--s-4);
   border-top: 1px solid var(--line);
 }
-.then h3 { grid-column: 1 / -1; font-size: 17px; font-weight: 650; }
+.then h4 { grid-column: 1 / -1; font-size: 17px; font-weight: 650; }
 .then-steps { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .then-steps li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
 .then-steps code { display: inline-block; min-width: 15ch; padding: 4px 10px; border-radius: 6px; background: var(--panel); font-size: 15px; }

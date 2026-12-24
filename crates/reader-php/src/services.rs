@@ -1,8 +1,9 @@
 use std::collections::BTreeSet;
 
+use ikarita_jsonc::yaml;
 use ikarita_model::{
-    Ecosystem, NotLookedFor, PackageFact, PartFact, Place, ReaderError, StableName, VariableFact,
-    catalog,
+    Address, AddressFact, Ecosystem, HOST_NOT_FIXED, LocalCallFact, NotLookedFor, PackageFact,
+    PartFact, Place, ReaderError, StableName, VariableFact, address_of, catalog,
 };
 
 use crate::apps::Source;
@@ -29,6 +30,9 @@ pub(crate) const AWS: &str = "aws/aws-sdk-php";
 pub(crate) struct Services {
     pub packages: Vec<PackageFact>,
     pub variables: Vec<VariableFact>,
+    /// The addresses of the code and of its configuration (31f, D582).
+    pub addresses: Vec<AddressFact>,
+    pub locals: Vec<LocalCallFact>,
     pub entries: Vec<NotLookedFor>,
 }
 
@@ -99,6 +103,7 @@ pub(crate) fn services(
             });
         }
         variables(&mut out, &part.name, path, file);
+        addresses(&mut out, &part.name, path, file);
     }
     for (at, context) in contexts.iter().enumerate() {
         declared(&mut out, &apps[at], context, &aws[at]);
@@ -109,6 +114,10 @@ pub(crate) fn services(
         }
         configuration(&mut out, repo, run, at, &apps[at], files)?;
     }
+    // One address for each part, host and request, at its lowest place.
+    out.addresses.sort();
+    out.addresses
+        .dedup_by(|b, a| (&a.from, &a.host, a.request) == (&b.from, &b.host, b.request));
     // One fact for each variable of a part, at its lowest place.
     out.variables.sort();
     out.variables
@@ -180,6 +189,7 @@ fn configuration(
     for path in config_files(repo, run, at) {
         if let Some(file) = files.code(path) {
             variables(out, app, path, file);
+            addresses(out, app, path, file);
         } else if run.apps.list[at].source == Source::Symfony && is_yaml(path) {
             let text = files.bytes(path, engine::LIMIT)?;
             let found = yaml_variables(&String::from_utf8_lossy(&text));
@@ -189,9 +199,72 @@ fn configuration(
                     name,
                     place: Place::line(path, line),
                 }));
+            for (host, line) in clients(&text) {
+                out.addresses.push(AddressFact {
+                    from: app.clone(),
+                    host,
+                    request: true,
+                    variable: None,
+                    place: Place::line(path, line),
+                });
+            }
         }
     }
     Ok(())
+}
+
+/// The hosts of the clients that a file of Symfony declares: `base_uri:`
+/// below `scoped_clients:`.
+fn clients(text: &[u8]) -> Vec<(String, u32)> {
+    fn walk(map: &[yaml::Entry], inside: bool, found: &mut Vec<(String, u32)>) {
+        for entry in map {
+            match &entry.value {
+                yaml::Value::Map(inner) => {
+                    walk(inner, inside || entry.key == "scoped_clients", found);
+                }
+                yaml::Value::Text(text) if inside && entry.key == "base_uri" => {
+                    if let Address::Host(host) = address_of(text, true) {
+                        found.push((host, entry.line));
+                    }
+                }
+                _ => {}
+            }
+        }
+    }
+    let mut found = Vec::new();
+    let has = text.windows(14).any(|word| word == b"scoped_clients");
+    if let Some(top) = has
+        .then(|| yaml::read(&String::from_utf8_lossy(text)))
+        .flatten()
+    {
+        walk(&top, false, &mut found);
+    }
+    found
+}
+
+/// The addresses of one file, for its part or for the App.
+fn addresses(out: &mut Services, from: &StableName, path: &str, file: &PhpFile) {
+    let place = |line| Place::line(path, line);
+    out.addresses
+        .extend(file.addresses.iter().map(|found| AddressFact {
+            from: from.clone(),
+            host: found.host.clone(),
+            request: found.request,
+            variable: None,
+            place: place(found.line),
+        }));
+    out.locals
+        .extend(file.locals.iter().map(|local| LocalCallFact {
+            from: from.clone(),
+            port: local.port,
+            address: local.address.clone(),
+            variable: local.variable.clone(),
+            place: place(local.line),
+        }));
+    let open = file
+        .host_dynamic
+        .map(|line| entry(HOST_NOT_FIXED, Some(place(line))));
+    out.entries.extend(open);
 }
 
 /// The files of `config/` of an App with a manifest, and of `app/config/`
