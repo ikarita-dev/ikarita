@@ -35,8 +35,14 @@ None.
 
 ## Used by
 
-None.
+- [module `ikarita-model::code_files`](code_files.md) · approximate · 1 relation of a part inside · [`crates/model/src/code_files/files.rs:7`](../../../../crates/model/src/code_files/files.rs#L7)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  crate__ikarita_model__code_Ufiles["module code_files"]
+  crate__ikarita_model__parse_Ubound["module parse_bound"]:::this
+  crate__ikarita_model__code_Ufiles -.-> crate__ikarita_model__parse_Ubound
+  classDef this stroke-width:3px
+```

@@ -1,0 +1,93 @@
+use std::collections::BTreeSet;
+
+use ikarita_model::{Facts, Place, ReaderError};
+
+use crate::apps::{PyFiles, Source};
+use crate::entries::{self, LATER, OVER_FILES, STRINGS, UNREADABLE, entry};
+use crate::keep::{Plan, by_folder, by_path};
+use crate::kinds::PYTHON_APP;
+use crate::lines::lines;
+use crate::parts::{name, parts};
+use crate::paths::{Repo, is_python};
+use crate::run::Run;
+use crate::services::services;
+
+/// The most kept code files of a repository (32e).
+pub(crate) const FILES: usize = 20_000;
+
+/// The facts of a run.
+pub(crate) fn facts(repo: &Repo<'_>, run: &Run, files: &PyFiles) -> Result<Facts, ReaderError> {
+    let mut list = Vec::new();
+    let over = run.kept.iter().nth(FILES);
+    list.extend(over.map(|first| entry(OVER_FILES, Some(Place::file(first)))));
+    let mut kept: Vec<Vec<&str>> = vec![Vec::new(); run.apps.list.len()];
+    for path in run.kept.iter().take(FILES) {
+        kept[run.plan[path].app].push(path);
+        list.extend(entries::of_file(path, files.reply(path)));
+    }
+    let parts = parts(repo, run, &kept, files)?;
+    let lines = lines(repo, run, &kept, files, &parts)?;
+    list.extend(lines.entries);
+    // A file beside the module of a project that builds Rust code is on no
+    // map, as a loose file.
+    let beside = run
+        .plan
+        .iter()
+        .filter(|(path, code)| code.plan == Plan::Outside && by_path(repo, ".", path).is_none())
+        .map(|(path, _)| path);
+    list.extend(entries::loose(run.loose.iter().chain(beside)));
+    list.extend(
+        run.apps
+            .unreadable
+            .iter()
+            .map(|path| entry(UNREADABLE, Some(Place::file(path)))),
+    );
+    if !run.apps.list.is_empty() {
+        list.push(entry(STRINGS, None));
+        list.extend(LATER.map(|text| entry(text, None)));
+    }
+    // The Apps whose box takes the JavaScript of their folder (32a, D423).
+    let hosts = run
+        .apps
+        .list
+        .iter()
+        .filter(|app| app.source != Source::Scripts)
+        .map(|app| name(&PYTHON_APP, &app.folder))
+        .collect::<Result<Vec<_>, _>>()?;
+    let services = services(repo, run, &kept, files, &parts)?;
+    list.extend(services.entries);
+    let parts = parts.list;
+    let own_files: BTreeSet<&String> = parts.iter().flat_map(|part| &part.own_files).collect();
+    let not_owned = repo
+        .files
+        .iter()
+        .filter(|path| !own_files.contains(path) && is_not_owned(repo, run, path))
+        .cloned()
+        .collect();
+    let mut facts = Facts {
+        parts,
+        hosts,
+        uses: lines.uses,
+        packages: services.packages,
+        variables: services.variables,
+        not_owned,
+        not_looked_for: list,
+        ..Facts::default()
+    };
+    facts.sort();
+    facts.check_unique_names()?;
+    Ok(facts)
+}
+
+/// True for a file of an App that the map leaves out: a change of it does
+/// not mark a part as changed (D126).
+fn is_not_owned(repo: &Repo<'_>, run: &Run, path: &str) -> bool {
+    if let Some(code) = run.plan.get(path) {
+        return code.plan != Plan::Kept;
+    }
+    let Some(at) = run.apps.owner(path) else {
+        return false;
+    };
+    let folder = &run.apps.list[at].folder;
+    !is_python(path) && by_folder(repo, folder, path).is_some()
+}

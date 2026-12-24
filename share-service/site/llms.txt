@@ -1,7 +1,7 @@
 # {{NAME}}
 
 > {{NAME}} is a CLI tool. It reads the Rust, Go, TypeScript, JavaScript,
-> Ruby and PHP code of one git repository and draws a map of its parts. The map
+> Ruby, PHP and Python code of one git repository and draws a map of its parts. The map
 > answers four questions: What is the architecture now? What does each part
 > do? What changed? What does each part impact? Version {{VERSION}}, for
 > macOS and Linux. Windows is not supported yet.
@@ -36,7 +36,10 @@ to wait for a yes. This page is the reference of the commands.
 - For PHP: the apps of Laravel, Symfony and CakePHP, Composer packages and
   plain PHP, with their classes, services and static folder, and the
   routes, views, commands and declared schedules of the frameworks. Not
-  yet: the routes that a package adds.
+  yet: the routes that a package adds. Not planned: the hooks of WordPress.
+- For Python: Django projects, FastAPI and Flask apps, packages and scripts,
+  with their imports, services, database engine and static folders. Not yet:
+  the routes, commands, schedules, content folders and notebooks.
 - Not covered yet: content and static folders of Go and Rust, and the
   source folder of a Wrangler file.
 

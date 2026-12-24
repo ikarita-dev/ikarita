@@ -1,6 +1,6 @@
 # The packages of the catalog of known packages (21b, D274, D275): each
-# package of npm, crates.io, Go modules, RubyGems or Packagist that names
-# a target of targets.txt.
+# package of npm, crates.io, Go modules, RubyGems, Packagist or PyPI that
+# names a target of targets.txt.
 #
 # One row on each line; the fields are separated by `|`; `-` is an empty
 # field. The rows are sorted by ecosystem, then package, then variant (`-`
@@ -13,8 +13,12 @@
 # variant of `activerecord` is an adapter of `config/database.yml`. For a
 # package of Packagist, the lib is its namespace (`Aws\S3`); an extension of
 # PHP (`ext-pdo_mysql`) is a package too, and can have no lib. The variant
-# is a service of AWS, or an engine of a framework (`mysql`, `pgsql`). The
-# target `-` is a database library that names no engine by itself.
+# is a service of AWS, or an engine of a framework (`mysql`, `pgsql`). For a
+# package of PyPI, the name is in its normal form (lowercase, with `-`) and
+# the lib is the name of its import (`google.genai`); the variant is an
+# extra (`celery[redis]`), a service of AWS or an engine. `sqlite3` is a
+# module of Python itself. The target `-` is a database library that names
+# no engine by itself.
 #
 # To add a row: find the exact name on its registry, add the line in its
 # place, run `cargo xtask ci`, and give the address of the package in the
@@ -321,6 +325,168 @@ packagist   | vonage/client                                   | -             | 
 packagist   | vonage/client-core                              | -             | Vonage | vonage
 packagist   | wildbit/postmark-php                            | -             | Postmark | postmark
 packagist   | workos/workos-php                               | -             | WorkOS | workos
+pypi        | ably                                            | -             | ably | ably
+pypi        | aio-pika                                        | -             | aio_pika | rabbitmq
+pypi        | aioboto3                                        | s3            | aioboto3 | s3
+pypi        | aioboto3                                        | ses           | aioboto3 | amazon-ses
+pypi        | aioboto3                                        | sesv2         | aioboto3 | amazon-ses
+pypi        | aioboto3                                        | sqs           | aioboto3 | amazon-sqs
+pypi        | aiogram                                         | -             | aiogram | telegram
+pypi        | aiokafka                                        | -             | aiokafka | kafka
+pypi        | aiomysql                                        | -             | aiomysql | mysql
+pypi        | aiosqlite                                       | -             | aiosqlite | sqlite
+pypi        | algoliasearch                                   | -             | algoliasearch | algolia
+pypi        | amplitude-analytics                             | -             | amplitude | amplitude
+pypi        | anthropic                                       | -             | anthropic | anthropic
+pypi        | asyncmy                                         | -             | asyncmy | mysql
+pypi        | asyncpg                                         | -             | asyncpg | postgresql
+pypi        | auth0-python                                    | -             | auth0 | auth0
+pypi        | azure-storage-blob                              | -             | azure.storage.blob | azure-blob-storage
+pypi        | beanie                                          | -             | beanie | mongodb
+pypi        | boto3                                           | s3            | boto3 | s3
+pypi        | boto3                                           | ses           | boto3 | amazon-ses
+pypi        | boto3                                           | sesv2         | boto3 | amazon-ses
+pypi        | boto3                                           | sqs           | boto3 | amazon-sqs
+pypi        | bugsnag                                         | -             | bugsnag | bugsnag
+pypi        | celery                                          | redis         | celery | redis
+pypi        | channels-redis                                  | -             | channels_redis | redis
+pypi        | chromadb                                        | -             | chromadb | chroma
+pypi        | clerk-backend-api                               | -             | clerk_backend_api | clerk
+pypi        | clickhouse-connect                              | -             | clickhouse_connect | clickhouse
+pypi        | clickhouse-driver                               | -             | clickhouse_driver | clickhouse
+pypi        | cloudinary                                      | -             | cloudinary | cloudinary
+pypi        | cohere                                          | -             | cohere | cohere
+pypi        | confluent-kafka                                 | -             | confluent_kafka | kafka
+pypi        | cx-oracle                                       | -             | cx_Oracle | oracle
+pypi        | diffusers                                       | from-pretrained | diffusers | hugging-face
+pypi        | django                                          | mysql         | django.db | mysql
+pypi        | django                                          | oracle        | django.db | oracle
+pypi        | django                                          | postgresql    | django.db | postgresql
+pypi        | django                                          | sql-server    | django.db | sql-server
+pypi        | django                                          | sqlite        | django.db | sqlite
+pypi        | django                                          | -             | django.db | -
+pypi        | django-redis                                    | -             | django_redis | redis
+pypi        | django-storages                                 | azure         | storages | azure-blob-storage
+pypi        | django-storages                                 | boto3         | storages | s3
+pypi        | django-storages                                 | google        | storages | google-cloud-storage
+pypi        | django-storages                                 | s3            | storages | s3
+pypi        | duckdb                                          | -             | duckdb | duckdb
+pypi        | elasticsearch                                   | -             | elasticsearch | elasticsearch
+pypi        | firebase-admin                                  | -             | firebase_admin | firebase
+pypi        | flask-sqlalchemy                                | mysql         | flask_sqlalchemy | mysql
+pypi        | flask-sqlalchemy                                | oracle        | flask_sqlalchemy | oracle
+pypi        | flask-sqlalchemy                                | postgresql    | flask_sqlalchemy | postgresql
+pypi        | flask-sqlalchemy                                | sql-server    | flask_sqlalchemy | sql-server
+pypi        | flask-sqlalchemy                                | sqlite        | flask_sqlalchemy | sqlite
+pypi        | flask-sqlalchemy                                | -             | flask_sqlalchemy | -
+pypi        | gcsfs                                           | -             | gcsfs | google-cloud-storage
+pypi        | google-api-python-client                        | -             | googleapiclient | google
+pypi        | google-cloud-bigquery                           | -             | google.cloud.bigquery | bigquery
+pypi        | google-cloud-storage                            | -             | google.cloud.storage | google-cloud-storage
+pypi        | google-genai                                    | -             | google.genai | google-gemini
+pypi        | google-generativeai                             | -             | google.generativeai | google-gemini
+pypi        | groq                                            | -             | groq | groq
+pypi        | huggingface-hub                                 | -             | huggingface_hub | hugging-face
+pypi        | inngest                                         | -             | inngest | inngest
+pypi        | kafka-python                                    | -             | kafka | kafka
+pypi        | lancedb                                         | -             | lancedb | lancedb
+pypi        | langchain-anthropic                             | -             | langchain_anthropic | anthropic
+pypi        | langchain-chroma                                | -             | langchain_chroma | chroma
+pypi        | langchain-cohere                                | -             | langchain_cohere | cohere
+pypi        | langchain-google-genai                          | -             | langchain_google_genai | google-gemini
+pypi        | langchain-groq                                  | -             | langchain_groq | groq
+pypi        | langchain-huggingface                           | -             | langchain_huggingface | hugging-face
+pypi        | langchain-mistralai                             | -             | langchain_mistralai | mistral
+pypi        | langchain-ollama                                | -             | langchain_ollama | ollama
+pypi        | langchain-openai                                | -             | langchain_openai | openai
+pypi        | langchain-pinecone                              | -             | langchain_pinecone | pinecone
+pypi        | langchain-qdrant                                | -             | langchain_qdrant | qdrant
+pypi        | libsql                                          | -             | libsql | libsql
+pypi        | libsql-client                                   | -             | libsql_client | libsql
+pypi        | mailgun                                         | -             | mailgun | mailgun
+pypi        | meilisearch                                     | -             | meilisearch | meilisearch
+pypi        | minio                                           | -             | minio | s3
+pypi        | mistralai                                       | -             | mistralai | mistral
+pypi        | mixpanel                                        | -             | mixpanel | mixpanel
+pypi        | mlflow                                          | -             | mlflow | mlflow
+pypi        | mongoengine                                     | -             | mongoengine | mongodb
+pypi        | motor                                           | -             | motor | mongodb
+pypi        | mysql-connector-python                          | -             | mysql.connector | mysql
+pypi        | mysqlclient                                     | -             | MySQLdb | mysql
+pypi        | neo4j                                           | -             | neo4j | neo4j
+pypi        | ollama                                          | -             | ollama | ollama
+pypi        | openai                                          | -             | openai | openai
+pypi        | opensearch-py                                   | -             | opensearchpy | opensearch
+pypi        | oracledb                                        | -             | oracledb | oracle
+pypi        | paddle-python-sdk                               | -             | paddle_billing | paddle
+pypi        | paypal-server-sdk                               | -             | paypalserversdk | paypal
+pypi        | peewee                                          | mysql         | peewee | mysql
+pypi        | peewee                                          | oracle        | peewee | oracle
+pypi        | peewee                                          | postgresql    | peewee | postgresql
+pypi        | peewee                                          | sql-server    | peewee | sql-server
+pypi        | peewee                                          | sqlite        | peewee | sqlite
+pypi        | peewee                                          | -             | peewee | -
+pypi        | pg8000                                          | -             | pg8000 | postgresql
+pypi        | pgvector                                        | -             | pgvector | postgresql
+pypi        | pika                                            | -             | pika | rabbitmq
+pypi        | pinecone                                        | -             | pinecone | pinecone
+pypi        | posthog                                         | -             | posthog | posthog
+pypi        | postmarker                                      | -             | postmarker | postmark
+pypi        | psycopg                                         | -             | psycopg | postgresql
+pypi        | psycopg2                                        | -             | psycopg2 | postgresql
+pypi        | psycopg2-binary                                 | -             | psycopg2 | postgresql
+pypi        | pusher                                          | -             | pusher | pusher
+pypi        | pygithub                                        | -             | github | github
+pypi        | pymilvus                                        | -             | pymilvus | milvus
+pypi        | pymongo                                         | -             | pymongo | mongodb
+pypi        | pymssql                                         | -             | pymssql | sql-server
+pypi        | pymysql                                         | -             | pymysql | mysql
+pypi        | python-telegram-bot                             | -             | telegram | telegram
+pypi        | qdrant-client                                   | -             | qdrant_client | qdrant
+pypi        | qstash                                          | -             | qstash | qstash
+pypi        | redis                                           | -             | redis | redis
+pypi        | replicate                                       | -             | replicate | replicate
+pypi        | resend                                          | -             | resend | resend
+pypi        | rollbar                                         | -             | rollbar | rollbar
+pypi        | rq                                              | -             | rq | redis
+pypi        | s3fs                                            | -             | s3fs | s3
+pypi        | segment-analytics-python                        | -             | segment.analytics | segment
+pypi        | sendgrid                                        | -             | sendgrid | sendgrid
+pypi        | sentence-transformers                           | from-pretrained | sentence_transformers | hugging-face
+pypi        | sentry-sdk                                      | -             | sentry_sdk | sentry
+pypi        | slack-bolt                                      | -             | slack_bolt | slack
+pypi        | slack-sdk                                       | -             | slack_sdk | slack
+pypi        | snowflake-connector-python                      | -             | snowflake.connector | snowflake
+pypi        | sqlalchemy                                      | mysql         | sqlalchemy | mysql
+pypi        | sqlalchemy                                      | oracle        | sqlalchemy | oracle
+pypi        | sqlalchemy                                      | postgresql    | sqlalchemy | postgresql
+pypi        | sqlalchemy                                      | sql-server    | sqlalchemy | sql-server
+pypi        | sqlalchemy                                      | sqlite        | sqlalchemy | sqlite
+pypi        | sqlalchemy                                      | -             | sqlalchemy | -
+pypi        | sqlite3                                         | -             | sqlite3 | sqlite
+pypi        | sqlmodel                                        | mysql         | sqlmodel | mysql
+pypi        | sqlmodel                                        | oracle        | sqlmodel | oracle
+pypi        | sqlmodel                                        | postgresql    | sqlmodel | postgresql
+pypi        | sqlmodel                                        | sql-server    | sqlmodel | sql-server
+pypi        | sqlmodel                                        | sqlite        | sqlmodel | sqlite
+pypi        | sqlmodel                                        | -             | sqlmodel | -
+pypi        | stripe                                          | -             | stripe | stripe
+pypi        | supabase                                        | -             | supabase | supabase
+pypi        | tokenizers                                      | from-pretrained | tokenizers | hugging-face
+pypi        | tortoise-orm                                    | mysql         | tortoise | mysql
+pypi        | tortoise-orm                                    | oracle        | tortoise | oracle
+pypi        | tortoise-orm                                    | postgresql    | tortoise | postgresql
+pypi        | tortoise-orm                                    | sql-server    | tortoise | sql-server
+pypi        | tortoise-orm                                    | sqlite        | tortoise | sqlite
+pypi        | tortoise-orm                                    | -             | tortoise | -
+pypi        | transformers                                    | from-pretrained | transformers | hugging-face
+pypi        | twilio                                          | -             | twilio | twilio
+pypi        | typesense                                       | -             | typesense | typesense
+pypi        | upstash-redis                                   | -             | upstash_redis | redis
+pypi        | vonage                                          | -             | vonage | vonage
+pypi        | wandb                                           | -             | wandb | weights-and-biases
+pypi        | weaviate-client                                 | -             | weaviate | weaviate
+pypi        | workos                                          | -             | workos | workos
 rubygems    | ably                                            | -             | Ably | ably
 rubygems    | activerecord                                    | mysql2        | ActiveRecord::Base | mysql
 rubygems    | activerecord                                    | postgis       | ActiveRecord::Base | postgresql

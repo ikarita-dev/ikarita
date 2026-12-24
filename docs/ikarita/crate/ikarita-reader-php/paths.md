@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > The path helpers of the PHP reader: the folder and the name of a file, a path from a folder, and which files are PHP code.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 92004a0.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 92004a0. The code changed after this text.
 
 ## Entry points and pages
 
@@ -24,7 +24,7 @@ None.
 
 ## Uses
 
-None.
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · 1 relation of a part inside · [`crates/reader-php/src/paths.rs:2`](../../../../crates/reader-php/src/paths.rs#L2)
 
 ## Used by
 

@@ -1,0 +1,359 @@
+{
+  "format": 8,
+  "parts": [
+    {
+      "name": "python-app:.",
+      "kind": "python-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Python scripts",
+      "label": ".",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "torch"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "data/words/clean.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "explore.ipynb"
+      ]
+    },
+    {
+      "name": "python-file:data/words/clean.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "clean.py",
+      "parent": "python-folder:data/words",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "data/words/clean.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "data/words/clean.py"
+      ]
+    },
+    {
+      "name": "python-file:data/words/prepare.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "prepare.py",
+      "parent": "python-folder:data/words",
+      "outputs": [],
+      "description": {
+        "summary": "Downloads the words and cleans them.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Downloads the words and cleans them.",
+          "place": {
+            "path": "data/words/prepare.py",
+            "line": 5
+          },
+          "lastLine": 5
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "data/words/prepare.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "data/words/prepare.py"
+      ]
+    },
+    {
+      "name": "python-file:model.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "model.py",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": {
+        "summary": "The net.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The net.",
+          "place": {
+            "path": "model.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "model.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "model.py"
+      ]
+    },
+    {
+      "name": "python-file:train.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "train.py",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": {
+        "summary": "Trains the model on the words.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Trains the model on the words.",
+          "place": {
+            "path": "train.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "train.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "train.py"
+      ]
+    },
+    {
+      "name": "python-folder:data",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "data",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "data/words/clean.py",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "python-folder:data/words",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "words",
+      "parent": "python-folder:data",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "data/words/clean.py",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:weights-and-biases",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "experiment tracking",
+      "label": "Weights & Biases",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "wandb in train.py"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "train.py",
+        "line": 4
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "python-file:data/words/prepare.py",
+      "to": "python-file:data/words/clean.py",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "data/words/prepare.py",
+            "line": 7
+          },
+          "name": "import clean"
+        }
+      ]
+    },
+    {
+      "from": "python-file:data/words/prepare.py",
+      "to": "python-file:model.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "data/words/prepare.py",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:train.py",
+      "to": "python-file:model.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "train.py",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:train.py",
+      "to": "service:weights-and-biases",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "train.py",
+            "line": 4
+          },
+          "name": "wandb"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Python routes, templates and commands",
+      "place": null
+    },
+    {
+      "text": "Python schedules, addresses, content folders and notebooks",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "functions and classes that a signal, a plugin or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": [
+    {
+      "language": "Jupyter notebook",
+      "files": 1
+    }
+  ]
+}

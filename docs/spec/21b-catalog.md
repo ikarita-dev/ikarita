@@ -4,7 +4,7 @@ title: "ikarita spec — the catalog of known packages"
 description: "The one reviewed catalog that maps a package of npm, crates.io or Go modules to an outside service or a database engine in 0.1.0-alpha.7: where it lives, its format, the match of a package, the rules of review, its tests, how a contributor adds a row, and the first 58 targets with their exact package names. The second of four files on 0.1.0-alpha.7."
 tags: [ikarita, spec, alpha-7]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T14:18:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T08:03:02+09:00" }
 ---
 
 This file is the second of four files on `0.1.0-alpha.7`. [21a](/spec/21a-services-databases.md)
@@ -67,8 +67,8 @@ crates      | sqlx                       | -        | -      | -
 | --- | --- |
 | `ecosystem` | `npm`, `crates`, `go`, `packagist` (31c, D572) or `rubygems` (27c, D408) |
 | `package` | npm: a package name, a scope (`@sentry`) or a package with a subpath (`drizzle-orm/pg-core`); crates: a package name of crates.io; go: a module path or a family of import paths |
-| `variant` | crates: one feature; npm: a Prisma provider for `@prisma/client`; rubygems: an adapter of `config/database.yml` for `activerecord`; packagist: a service of `aws/aws-sdk-php`, or an engine of a framework; else `-` |
-| `lib` | crates: the name of the library in the code, only when it is not the package name with `-` changed to `_`; rubygems: the constant of the gem (`Aws::S3`), on each row; packagist: the namespace (`Aws\S3`), on each row except an extension of PHP; else `-` |
+| `variant` | crates: one feature; npm: a Prisma provider for `@prisma/client`; rubygems: an adapter of `config/database.yml` for `activerecord`; packagist: a service of `aws/aws-sdk-php`, or an engine of a framework; pypi: an extra, a service of `boto3`, or an engine of a framework; else `-` |
+| `lib` | crates: the name of the library in the code, only when it is not the package name with `-` changed to `_`; rubygems: the constant of the gem (`Aws::S3`), on each row; packagist: the namespace (`Aws\S3`), on each row except an extension of PHP; pypi: the name of the import (`google.genai`), on each row; else `-` |
 | `target` | the `id` of a target, or `-`: a package that is a database library but names no engine without a variant (21a, "A dependency that names no engine") |
 
 The rows are sorted by `ecosystem`, then `package`, then `variant` (`-`
@@ -96,6 +96,7 @@ of one repository use the same words:
 | `job service` | outside |
 | `message broker` | outside |
 | `realtime service` | outside |
+| `experiment tracking` | outside |
 | `<name> database` | data: the name of the target and the word `database` (`PostgreSQL database`) |
 
 A new word is a change of this file and of the words of the page (21d).
@@ -183,6 +184,10 @@ do not change.
 `rubygems` with 52 rows (45 gems and 7 rows of `activerecord`) and the
 three targets of sign-in above; the rows are in 27c, "The first rows". The
 test checks that each `rubygems` row has a `lib`.
+
+**Python** (D624) added the ecosystem `pypi` with 162 rows and 16 targets:
+the vector databases, five more engines, `ollama`, `opensearch` and the two
+services of `experiment tracking` (32d).
 
 **PHP** (`0.1.0-alpha.20`, D572) added the ecosystem `packagist` with 103
 rows for 84 packages and extensions; the rows are in 31c, "The first rows".

@@ -27,6 +27,8 @@ None.
 - [crate `ikarita-jsonc`](../ikarita-jsonc.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/composer.rs:1`](../../../../crates/reader-php/src/composer.rs#L1)
 - [module `ikarita-reader-php::paths`](paths.md) · approximate · `use` line · [`crates/reader-php/src/composer.rs:3`](../../../../crates/reader-php/src/composer.rs#L3)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
 - [module `ikarita-reader-php::apps`](apps.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/apps.rs:6`](../../../../crates/reader-php/src/apps.rs#L6)

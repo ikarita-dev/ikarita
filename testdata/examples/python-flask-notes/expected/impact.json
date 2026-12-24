@@ -1,0 +1,874 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "database:redis",
+        "boxes": [
+          {
+            "part": "python-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:.",
+            "to": "database:redis",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "database:sqlite",
+        "boxes": [
+          {
+            "part": "python-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:.",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:.",
+        "boxes": [
+          {
+            "part": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:.",
+            "to": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-app:.",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-app:.",
+    "selected": [
+      {
+        "part": "database:redis",
+        "boxes": [
+          {
+            "part": "python-file:notes.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:notes.py",
+            "to": "python-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:app",
+            "to": "database:redis",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "database:sqlite",
+        "boxes": [
+          {
+            "part": "python-file:notes.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:notes.py",
+            "to": "python-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:app",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:.",
+        "boxes": [
+          {
+            "part": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:app",
+            "to": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:app",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:config.py",
+        "boxes": [
+          {
+            "part": "python-file:notes.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:notes.py",
+            "to": "python-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:app",
+            "to": "python-file:config.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:notes.py",
+        "boxes": [
+          {
+            "part": "database:redis",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:config.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:app",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:notes.py",
+            "to": "python-folder:app",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:app",
+            "to": "database:redis",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:app",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:app",
+            "to": "python-file:config.py",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:app",
+        "boxes": [
+          {
+            "part": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:config.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:notes.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:notes.py",
+            "to": "python-folder:app",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:app",
+            "to": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:app",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:app",
+            "to": "python-file:config.py",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:app",
+    "selected": [
+      {
+        "part": "database:redis",
+        "boxes": [
+          {
+            "part": "python-file:app/cache.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:app/cache.py",
+            "to": "database:redis",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "database:sqlite",
+        "boxes": [
+          {
+            "part": "python-file:app/__init__.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:app/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:notes.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:app/main",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:app/__init__.py",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:app/__init__.py",
+            "to": "python-folder:app/main",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:app/models.py",
+            "to": "python-file:app/__init__.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:notes.py",
+            "to": "python-file:app/__init__.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:notes.py",
+            "to": "python-file:app/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:app/main",
+            "to": "python-file:app/__init__.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:app/main",
+            "to": "python-file:app/models.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:app/__init__.py",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:app/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:config.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:notes.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:app/main",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:app/__init__.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:app/__init__.py",
+            "to": "python-file:config.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:app/__init__.py",
+            "to": "python-folder:app/main",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:app/models.py",
+            "to": "python-file:app/__init__.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:notes.py",
+            "to": "python-file:app/__init__.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:notes.py",
+            "to": "python-file:app/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:app/main",
+            "to": "python-file:app/__init__.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:app/main",
+            "to": "python-file:app/models.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:app/cache.py",
+        "boxes": [
+          {
+            "part": "database:redis",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:app/cache.py",
+            "to": "database:redis",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:app/models.py",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:app/__init__.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:config.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:notes.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:app/main",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:app/__init__.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:app/__init__.py",
+            "to": "python-file:config.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:app/__init__.py",
+            "to": "python-folder:app/main",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:app/models.py",
+            "to": "python-file:app/__init__.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:notes.py",
+            "to": "python-file:app/__init__.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:notes.py",
+            "to": "python-file:app/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:app/main",
+            "to": "python-file:app/__init__.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:app/main",
+            "to": "python-file:app/models.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:config.py",
+        "boxes": [
+          {
+            "part": "python-file:app/__init__.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:app/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:notes.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:app/main",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:app/__init__.py",
+            "to": "python-file:config.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:app/__init__.py",
+            "to": "python-folder:app/main",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:app/models.py",
+            "to": "python-file:app/__init__.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:notes.py",
+            "to": "python-file:app/__init__.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:notes.py",
+            "to": "python-file:app/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:app/main",
+            "to": "python-file:app/__init__.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:app/main",
+            "to": "python-file:app/models.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:notes.py",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:app/__init__.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:app/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:config.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:app/main",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:app/__init__.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:app/__init__.py",
+            "to": "python-file:config.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:app/__init__.py",
+            "to": "python-folder:app/main",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:app/models.py",
+            "to": "python-file:app/__init__.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:notes.py",
+            "to": "python-file:app/__init__.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:notes.py",
+            "to": "python-file:app/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:app/main",
+            "to": "python-file:app/__init__.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:app/main",
+            "to": "python-file:app/models.py",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:app",
+        "boxes": [
+          {
+            "part": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:config.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:notes.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:app/__init__.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:app/__init__.py",
+            "to": "python-file:config.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:app/cache.py",
+            "to": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:notes.py",
+            "to": "python-file:app/__init__.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:notes.py",
+            "to": "python-file:app/models.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:app/main",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:app/__init__.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:app/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:config.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:notes.py",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:app/__init__.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:app/__init__.py",
+            "to": "python-file:config.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:app/__init__.py",
+            "to": "python-folder:app/main",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:app/models.py",
+            "to": "python-file:app/__init__.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:notes.py",
+            "to": "python-file:app/__init__.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:notes.py",
+            "to": "python-file:app/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:app/main",
+            "to": "python-file:app/__init__.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:app/main",
+            "to": "python-file:app/models.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "static-folder:app/static",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "python-folder:app/main",
+    "selected": [
+      {
+        "part": "python-file:app/__init__.py",
+        "boxes": [
+          {
+            "part": "python-file:app/main/__init__.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:app/main/routes.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:app/__init__.py",
+            "to": "python-file:app/main/__init__.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:app/main/routes.py",
+            "to": "python-file:app/__init__.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:app/main/__init__.py",
+        "boxes": [
+          {
+            "part": "python-file:app/__init__.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:app/main/routes.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:app/__init__.py",
+            "to": "python-file:app/main/__init__.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:app/main/routes.py",
+            "to": "python-file:app/__init__.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:app/main/routes.py",
+            "to": "python-file:app/main/__init__.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:app/main/routes.py",
+        "boxes": [
+          {
+            "part": "python-file:app/__init__.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:app/main/__init__.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:app/models.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:app/__init__.py",
+            "to": "python-file:app/main/__init__.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:app/main/routes.py",
+            "to": "python-file:app/__init__.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:app/main/routes.py",
+            "to": "python-file:app/main/__init__.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:app/main/routes.py",
+            "to": "python-file:app/models.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:app/models.py",
+        "boxes": [
+          {
+            "part": "python-file:app/main/routes.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:app/main/routes.py",
+            "to": "python-file:app/models.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:app/main",
+        "boxes": [
+          {
+            "part": "python-file:app/__init__.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:app/models.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:app/__init__.py",
+            "to": "python-file:app/main/__init__.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:app/main/routes.py",
+            "to": "python-file:app/__init__.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:app/main/routes.py",
+            "to": "python-file:app/models.py",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -32,7 +32,7 @@ None.
 - [module `ikarita-reader-php::parts`](parts.md) · approximate · `use` line · [`crates/reader-php/src/jobs.rs:12`](../../../../crates/reader-php/src/jobs.rs#L12)
 - [module `ikarita-reader-php::run`](run.md) · approximate · `use` line · [`crates/reader-php/src/jobs.rs:13`](../../../../crates/reader-php/src/jobs.rs#L13)
 
-Indirect: 17 more parts, through the parts above.
+Indirect: 16 more parts, through the parts above.
 
 ## Used by
 

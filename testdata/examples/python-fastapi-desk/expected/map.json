@@ -1,0 +1,878 @@
+{
+  "format": 8,
+  "parts": [
+    {
+      "name": "database:postgresql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "PostgreSQL database",
+      "label": "PostgreSQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "psycopg in backend/pyproject.toml"
+        },
+        {
+          "name": "package",
+          "value": "sqlmodel in backend/pyproject.toml"
+        },
+        {
+          "name": "schema",
+          "value": "backend/app/core/config.py"
+        },
+        {
+          "name": "variable-by-name",
+          "value": "DATABASE_URL"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "backend/pyproject.toml",
+        "line": 3
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-app:frontend",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Vite website",
+      "label": "desk-web",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "Starts the pages of the desk.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Starts the pages of the desk.",
+          "place": {
+            "path": "frontend/src/main.tsx",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "react",
+        "vite"
+      ],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "index.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "frontend/index.html",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "frontend/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "frontend/index.html",
+        "frontend/package.json",
+        "frontend/vite.config.ts"
+      ]
+    },
+    {
+      "name": "js-file:frontend/src/main.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "main.tsx",
+      "parent": "js-folder:frontend/src",
+      "outputs": [],
+      "description": {
+        "summary": "Starts the pages of the desk.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Starts the pages of the desk.",
+          "place": {
+            "path": "frontend/src/main.tsx",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "frontend/src/main.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "frontend/src/main.tsx"
+      ]
+    },
+    {
+      "name": "js-file:frontend/src/tickets.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "tickets.ts",
+      "parent": "js-folder:frontend/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "frontend/src/tickets.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "frontend/src/tickets.ts"
+      ]
+    },
+    {
+      "name": "js-folder:frontend/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:frontend",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "frontend/src/main.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "python-app:backend",
+      "kind": "python-app",
+      "role": "app",
+      "form": "plain",
+      "word": "FastAPI app",
+      "label": "backend",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "fastapi",
+        "pydantic",
+        "sqlmodel"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "backend/pyproject.toml",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "backend/pyproject.toml"
+      ]
+    },
+    {
+      "name": "python-file:backend/app/api/main.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "FastAPI router",
+      "label": "main.py",
+      "parent": "python-folder:backend/app/api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "backend/app/api/main.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "backend/app/api/main.py"
+      ]
+    },
+    {
+      "name": "python-file:backend/app/api/routes/agents.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "FastAPI router",
+      "label": "agents.py",
+      "parent": "python-folder:backend/app/api/routes",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "backend/app/api/routes/agents.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "backend/app/api/routes/agents.py"
+      ]
+    },
+    {
+      "name": "python-file:backend/app/api/routes/tickets.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "FastAPI router",
+      "label": "tickets.py",
+      "parent": "python-folder:backend/app/api/routes",
+      "outputs": [],
+      "description": {
+        "summary": "Opens, reads and closes the tickets.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Opens, reads and closes the tickets.",
+          "place": {
+            "path": "backend/app/api/routes/tickets.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "backend/app/api/routes/tickets.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "backend/app/api/routes/tickets.py"
+      ]
+    },
+    {
+      "name": "python-file:backend/app/core/config.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "config.py",
+      "parent": "python-folder:backend/app/core",
+      "outputs": [],
+      "description": {
+        "summary": "The settings of the desk, from the environment.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The settings of the desk, from the environment.",
+          "place": {
+            "path": "backend/app/core/config.py",
+            "line": 6
+          },
+          "lastLine": 6
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "backend/app/core/config.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "backend/app/core/config.py"
+      ]
+    },
+    {
+      "name": "python-file:backend/app/core/db.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "db.py",
+      "parent": "python-folder:backend/app/core",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "backend/app/core/db.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "backend/app/core/db.py"
+      ]
+    },
+    {
+      "name": "python-file:backend/app/crud.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "crud.py",
+      "parent": "python-folder:backend/app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "backend/app/crud.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "backend/app/crud.py"
+      ]
+    },
+    {
+      "name": "python-file:backend/app/main.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "main.py",
+      "parent": "python-folder:backend/app",
+      "outputs": [],
+      "description": {
+        "summary": "The API of the help desk.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The API of the help desk.",
+          "place": {
+            "path": "backend/app/main.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "backend/app/main.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "backend/app/main.py"
+      ]
+    },
+    {
+      "name": "python-file:backend/app/models.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "database models",
+      "label": "models.py",
+      "parent": "python-folder:backend/app",
+      "outputs": [],
+      "description": {
+        "summary": "The tables of the desk: agents and tickets.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The tables of the desk: agents and tickets.",
+          "place": {
+            "path": "backend/app/models.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "backend/app/models.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "backend/app/models.py"
+      ]
+    },
+    {
+      "name": "python-folder:backend/app",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "parent": "python-app:backend",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "backend/app/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "backend/app/__init__.py"
+      ]
+    },
+    {
+      "name": "python-folder:backend/app/api",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "api",
+      "parent": "python-folder:backend/app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "backend/app/api/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "backend/app/api/__init__.py"
+      ]
+    },
+    {
+      "name": "python-folder:backend/app/api/routes",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "routes",
+      "parent": "python-folder:backend/app/api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "backend/app/api/routes/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "backend/app/api/routes/__init__.py"
+      ]
+    },
+    {
+      "name": "python-folder:backend/app/core",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "core",
+      "parent": "python-folder:backend/app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "backend/app/core/config.py",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "static-folder:backend/app/static",
+      "kind": "static-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "static folder",
+      "label": "static",
+      "parent": "python-folder:backend/app",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .css"
+        },
+        {
+          "name": "served-at",
+          "value": "/static"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "backend/app/static/desk.css",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "backend/app/static/desk.css"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "js-file:frontend/src/main.tsx",
+      "to": "js-file:frontend/src/tickets.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "frontend/src/main.tsx",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-app:backend",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "backend/pyproject.toml",
+            "line": 3
+          },
+          "name": "psycopg"
+        },
+        {
+          "fact": "package",
+          "place": {
+            "path": "backend/pyproject.toml",
+            "line": 3
+          },
+          "name": "sqlmodel"
+        }
+      ]
+    },
+    {
+      "from": "python-file:backend/app/api/main.py",
+      "to": "python-file:backend/app/api/routes/agents.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "backend/app/api/main.py",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:backend/app/api/main.py",
+      "to": "python-file:backend/app/api/routes/tickets.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "backend/app/api/main.py",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:backend/app/api/routes/agents.py",
+      "to": "python-file:backend/app/crud.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "backend/app/api/routes/agents.py",
+            "line": 10
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:backend/app/api/routes/agents.py",
+      "to": "python-file:backend/app/models.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "backend/app/api/routes/agents.py",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:backend/app/api/routes/tickets.py",
+      "to": "python-file:backend/app/core/db.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "backend/app/api/routes/tickets.py",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:backend/app/api/routes/tickets.py",
+      "to": "python-file:backend/app/crud.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "backend/app/api/routes/tickets.py",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:backend/app/api/routes/tickets.py",
+      "to": "python-file:backend/app/models.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "backend/app/api/routes/tickets.py",
+            "line": 7
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:backend/app/core/db.py",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "backend/app/core/db.py",
+            "line": 1
+          },
+          "name": "sqlmodel"
+        }
+      ]
+    },
+    {
+      "from": "python-file:backend/app/core/db.py",
+      "to": "python-file:backend/app/core/config.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "backend/app/core/db.py",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:backend/app/crud.py",
+      "to": "python-file:backend/app/models.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "backend/app/crud.py",
+            "line": 1
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:backend/app/main.py",
+      "to": "python-file:backend/app/api/main.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "backend/app/main.py",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:backend/app/main.py",
+      "to": "python-file:backend/app/core/config.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "backend/app/main.py",
+            "line": 7
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:backend/app/models.py",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "backend/app/models.py",
+            "line": 3
+          },
+          "name": "sqlmodel"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Python routes, templates and commands",
+      "place": null
+    },
+    {
+      "text": "Python schedules, addresses, content folders and notebooks",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls of a website to a path that no part of the map serves",
+      "place": {
+        "path": "frontend/src/tickets.ts",
+        "line": 2
+      }
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "functions and classes that a signal, a plugin or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "js-app:frontend",
+      "reason": "configuration",
+      "files": 1
+    },
+    {
+      "app": "python-app:backend",
+      "reason": "tests",
+      "files": 1
+    },
+    {
+      "app": "python-app:backend",
+      "reason": "scripts",
+      "files": 2
+    }
+  ],
+  "notRead": []
+}

@@ -1,0 +1,344 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 380,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 319.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "python-library · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-library",
+          "x": 123.2,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        }
+      ],
+      "contains": "M189.8 64C189.8 95 136.8 95 136.8 126L136.8 142L136.8 148",
+      "boxes": [
+        {
+          "part": "python-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 87.8,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "python-app:.",
+      "width": 502,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 442,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 308,
+        "height": 28,
+        "text": "command-line program parcel-post · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-library",
+          "x": 103.5,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "python-app:.",
+          "text": "parcel-post",
+          "x": 270.7,
+          "y": 30,
+          "width": 127.8,
+          "height": 34
+        }
+      ],
+      "contains": "M334.6 64C334.6 95 198 95 198 126L198 142L198 148",
+      "boxes": [
+        {
+          "part": "python-folder:src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 149,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "python-folder:src",
+      "width": 443,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 68.9,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 82.9,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-library",
+          "x": 30,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "python-app:.",
+          "text": "parcel-post",
+          "x": 197.2,
+          "y": 30,
+          "width": 109.8,
+          "height": 34
+        },
+        {
+          "name": "python-folder:src",
+          "text": "src",
+          "x": 341,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M377 64C377 95 168.5 95 168.5 126L168.5 142L168.5 148",
+      "boxes": [
+        {
+          "part": "python-folder:src/parcel",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 119.5,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "python-folder:src/parcel",
+      "width": 820,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 192.8,
+        "height": 28,
+        "text": "folder parcel · 5 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-library",
+          "x": 157.1,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "python-app:.",
+          "text": "parcel-post",
+          "x": 324.3,
+          "y": 30,
+          "width": 109.8,
+          "height": 34
+        },
+        {
+          "name": "python-folder:src",
+          "text": "src",
+          "x": 468.1,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:src/parcel",
+          "text": "parcel",
+          "x": 574.1,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M618.5 64C618.5 95 140.4 95 140.4 126L140.4 142L140.4 148",
+      "boxes": [
+        {
+          "part": "python-file:src/parcel/cli.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 189,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:src/parcel/plugins.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 427,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:src/parcel/client.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:src/parcel/_models.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:src/parcel/errors.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 546,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-file:src/parcel/cli.py",
+          "to": "python-file:src/parcel/_models.py",
+          "removed": false,
+          "path": "M291 298C291 321.5 410 321.5 410 345",
+          "arrow": {
+            "x": 410,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:src/parcel/cli.py",
+          "to": "python-file:src/parcel/client.py",
+          "removed": false,
+          "path": "M239.3 298C239.3 321.5 133.2 321.5 133.2 345",
+          "arrow": {
+            "x": 133.2,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:src/parcel/cli.py",
+          "to": "python-file:src/parcel/errors.py",
+          "removed": false,
+          "path": "M342.7 298C342.7 321.5 648 321.5 648 345",
+          "arrow": {
+            "x": 648,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:src/parcel/client.py",
+          "to": "python-file:src/parcel/_models.py",
+          "removed": false,
+          "path": "M274 400L301 400",
+          "arrow": {
+            "x": 308,
+            "y": 400,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "python-file:src/parcel/client.py",
+          "to": "python-file:src/parcel/errors.py",
+          "removed": false,
+          "path": "M210.8 352C210.8 326 596.3 319 596.3 345",
+          "arrow": {
+            "x": 596.3,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:src/parcel/plugins.py",
+          "to": "python-file:src/parcel/errors.py",
+          "removed": false,
+          "path": "M529 298C529 321.5 699.7 321.5 699.7 345",
+          "arrow": {
+            "x": 699.7,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

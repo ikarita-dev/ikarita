@@ -1,0 +1,279 @@
+{
+  "format": 8,
+  "parts": [
+    {
+      "name": "crate:quick",
+      "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
+      "label": "quick",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Counts words fast.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Counts the words of a text.",
+          "place": {
+            "path": "crates/quick/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": {
+          "text": "Counts words fast.",
+          "place": {
+            "path": "crates/quick/Cargo.toml",
+            "line": 5
+          },
+          "lastLine": 5
+        }
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/quick/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/quick/Cargo.toml",
+        "crates/quick/src/lib.rs"
+      ]
+    },
+    {
+      "name": "python-app:.",
+      "kind": "python-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Python package",
+      "label": "quick",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Counts words fast, from Python.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Counts words.",
+          "place": {
+            "path": "python/quick/__init__.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": {
+          "text": "Counts words fast, from Python.",
+          "place": {
+            "path": "pyproject.toml",
+            "line": 7
+          },
+          "lastLine": 7
+        }
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "pyproject.toml",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "Cargo.toml",
+        "crates/quick/cases/one/pyproject.toml",
+        "pyproject.toml"
+      ]
+    },
+    {
+      "name": "python-file:python/quick/text.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "text.py",
+      "parent": "python-folder:python/quick",
+      "outputs": [],
+      "description": {
+        "summary": "Cleans a text before the count.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Cleans a text before the count.",
+          "place": {
+            "path": "python/quick/text.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "python/quick/text.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "python/quick/text.py"
+      ]
+    },
+    {
+      "name": "python-folder:python",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "python",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "python/quick/text.py",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "python-folder:python/quick",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "quick",
+      "parent": "python-folder:python",
+      "outputs": [],
+      "description": {
+        "summary": "Counts words.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Counts words.",
+          "place": {
+            "path": "python/quick/__init__.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "python/quick/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "python/quick/__init__.py",
+        "python/quick/_quick.pyi"
+      ]
+    }
+  ],
+  "relations": [],
+  "notLookedFor": [
+    {
+      "text": "Python files outside a Python project",
+      "place": {
+        "path": "crates/quick/cases/one/main.py",
+        "line": null
+      }
+    },
+    {
+      "text": "Python files outside a Python project",
+      "place": {
+        "path": "generate/tables.py",
+        "line": null
+      }
+    },
+    {
+      "text": "Python routes, templates and commands",
+      "place": null
+    },
+    {
+      "text": "Python schedules, addresses, content folders and notebooks",
+      "place": null
+    },
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "functions and classes that a signal, a plugin or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

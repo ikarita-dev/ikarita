@@ -1,0 +1,231 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 416,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 355.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 221.6,
+        "height": 28,
+        "text": "python-read-in-part · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-read-in-part",
+          "x": 121.7,
+          "y": 30,
+          "width": 172.2,
+          "height": 34
+        }
+      ],
+      "contains": "M207.8 64C207.8 95 154.8 95 154.8 126L154.8 142L154.8 148",
+      "boxes": [
+        {
+          "part": "python-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 105.8,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "python-app:.",
+      "width": 438,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 377.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 243.2,
+        "height": 28,
+        "text": "Python program parts · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-read-in-part",
+          "x": 75,
+          "y": 30,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "python-app:.",
+          "text": "parts",
+          "x": 281.2,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M321.7 64C321.7 95 165.6 95 165.6 126L165.6 142L165.6 148",
+      "boxes": [
+        {
+          "part": "python-folder:parts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 116.6,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "python-folder:parts",
+      "width": 582,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "folder parts · 4 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-read-in-part",
+          "x": 94.4,
+          "y": 30,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "python-app:.",
+          "text": "parts",
+          "x": 300.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:parts",
+          "text": "parts",
+          "x": 406.6,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M447.1 64C447.1 95 136.8 95 136.8 126L136.8 142L136.8 148",
+      "boxes": [
+        {
+          "part": "python-file:parts/broken.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:parts/old.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:parts/lazy.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:parts/clean.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-file:parts/broken.py",
+          "to": "python-file:parts/clean.py",
+          "removed": false,
+          "path": "M210.8 298C210.8 321.5 410 321.5 410 345",
+          "arrow": {
+            "x": 410,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:parts/broken.py",
+          "to": "python-file:parts/lazy.py",
+          "removed": false,
+          "path": "M133.2 298C133.2 321.5 172 321.5 172 345",
+          "arrow": {
+            "x": 172,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:parts/lazy.py",
+          "to": "python-file:parts/clean.py",
+          "removed": false,
+          "path": "M274 400L301 400",
+          "arrow": {
+            "x": 308,
+            "y": 400,
+            "direction": "right"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

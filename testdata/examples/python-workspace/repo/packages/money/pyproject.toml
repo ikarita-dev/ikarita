@@ -1,0 +1,10 @@
+[build-system]
+requires = ["uv_build"]
+build-backend = "uv_build"
+
+[project]
+name = "acme-money"
+description = "Amounts and currencies."
+
+[tool.uv.build-backend]
+module-name = "acme.money"

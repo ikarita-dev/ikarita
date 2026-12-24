@@ -27,12 +27,12 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · 2 relations of parts inside · [`crates/reader-php/src/parse/address.rs:4`](../../../../crates/reader-php/src/parse/address.rs#L4)
 - [module `ikarita-reader-php::jobs`](jobs.md) · approximate · 1 relation of a part inside · [`crates/reader-php/src/parse/eval/chain.rs:6`](../../../../crates/reader-php/src/parse/eval/chain.rs#L6)
 
-Indirect: 22 more parts, through the parts above.
+Indirect: 21 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-php::cake`](cake.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/cake.rs:2`](../../../../crates/reader-php/src/cake.rs#L2)
-- [module `ikarita-reader-php::child`](child.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/child.rs:7`](../../../../crates/reader-php/src/child.rs#L7)
+- [module `ikarita-reader-php::child`](child.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/child.rs:3`](../../../../crates/reader-php/src/child.rs#L3)
 - [module `ikarita-reader-php::classes`](classes.md) · approximate · `use` line · [`crates/reader-php/src/classes.rs:6`](../../../../crates/reader-php/src/classes.rs#L6)
 - [module `ikarita-reader-php::commands`](commands.md) · approximate · `use` line · [`crates/reader-php/src/commands.rs:4`](../../../../crates/reader-php/src/commands.rs#L4)
 - [module `ikarita-reader-php::comments`](comments.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/comments.rs:3`](../../../../crates/reader-php/src/comments.rs#L3)

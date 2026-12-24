@@ -1,0 +1,13 @@
+[project]
+name = "shop"
+description = "Orders and refunds for small sellers."
+dependencies = [
+    "django>=6.1",
+    "djangorestframework>=3.18",
+    "psycopg[binary]>=3.3",
+    "stripe>=17",
+    "celery[redis]>=5.7",
+]
+
+[dependency-groups]
+dev = ["pytest"]

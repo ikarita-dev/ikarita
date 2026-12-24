@@ -24,11 +24,11 @@ None.
 ## Uses
 
 - [crate `ikarita-jsonc`](ikarita-jsonc.md) · exact · Cargo dependency, and 6 relations of parts inside · [`crates/reader-php/Cargo.toml:11`](../../../crates/reader-php/Cargo.toml#L11)
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 36 relations of parts inside · [`crates/reader-php/Cargo.toml:12`](../../../crates/reader-php/Cargo.toml#L12)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 35 relations of parts inside · [`crates/reader-php/Cargo.toml:12`](../../../crates/reader-php/Cargo.toml#L12)
 
 ## Used by
 
-- [crate `ikarita`](ikarita.md) · exact · Cargo dependency · [`Cargo.toml:83`](../../../Cargo.toml#L83)
+- [crate `ikarita`](ikarita.md) · exact · Cargo dependency · [`Cargo.toml:85`](../../../Cargo.toml#L85)
 
 ## Neighbours
 
@@ -46,7 +46,7 @@ flowchart TB
 
 ## Inside
 
-This part has 30 parts inside, 2 related parts outside and 155 relations.
+This part has 29 parts inside, 2 related parts outside and 155 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -70,7 +70,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 4
 
 - [module `ikarita-reader-php::apps`](ikarita-reader-php/apps.md) · Finds the PHP Apps of a repository: Laravel, Symfony and CakePHP apps, Composer packages, and websites with no composer.json. · uses 5, used by 13
-- [module `ikarita-reader-php::child`](ikarita-reader-php/child.md) · Parses the PHP files in the parse child and refuses a file over a limit, so that one bad file never stops the map. · uses 3, used by 12
+- [module `ikarita-reader-php::child`](ikarita-reader-php/child.md) · Parses the PHP files in the parse child and refuses a file over a limit, so that one bad file never stops the map. · uses 2, used by 12
 - [module `ikarita-reader-php::reads`](ikarita-reader-php/reads.md) · Gives the paths that a PHP app reads as facts for the content folders, without the folders that the app writes or the framework reads. · uses 8, used by 1
 
 ### Row 5
@@ -108,6 +108,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita-reader-php::entries`](ikarita-reader-php/entries.md) · The texts of what the PHP reader did not look for, or could not read, with their places. · uses 2, used by 7
 - [module `ikarita-reader-php::kinds`](ikarita-reader-php/kinds.md) · Names the kinds of part of the PHP reader: an App, a folder and a file. · uses 1, used by 7
-- [module `ikarita-reader-php::paths`](ikarita-reader-php/paths.md) · The path helpers of the PHP reader: the folder and the name of a file, a path from a folder, and which files are PHP code. · uses 0, used by 18
-- [module `ikarita-reader-php::stack`](ikarita-reader-php/stack.md) · The size of the stack for the parse of PHP files. · uses 0, used by 1
+- [module `ikarita-reader-php::paths`](ikarita-reader-php/paths.md) · The path helpers of the PHP reader: the folder and the name of a file, a path from a folder, and which files are PHP code. · uses 1, used by 18
 - [module `ikarita-reader-php::word`](ikarita-reader-php/word.md) · Gives each PHP App its word, for example Laravel app, its output and its tags. · uses 2, used by 1

@@ -94,7 +94,7 @@ fn nothing_to_map() {
         &repo,
         &[],
         "nothing-to-map",
-        "found no Cargo.toml, go.mod or Wrangler file and no TypeScript, JavaScript, Ruby or PHP app in this repository, outside the folders that ikarita skips (testdata, node_modules, target, vendor, and names that start with \".\"). ikarita v0 maps Rust, Go, TypeScript, JavaScript, Ruby and PHP code.",
+        "found no Cargo.toml, go.mod or Wrangler file and no TypeScript, JavaScript, Ruby, PHP or Python app in this repository, outside the folders that ikarita skips (testdata, node_modules, target, vendor, and names that start with \".\"). ikarita v0 maps Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python code.",
     );
 }
 
@@ -114,7 +114,7 @@ fn a_gemfile_of_tools_only_is_nothing_to_map() {
         &repo,
         &[],
         "nothing-to-map",
-        "found no Cargo.toml, go.mod or Wrangler file and no TypeScript, JavaScript, Ruby or PHP app in this repository, outside the folders that ikarita skips (testdata, node_modules, target, vendor, and names that start with \".\"). ikarita v0 maps Rust, Go, TypeScript, JavaScript, Ruby and PHP code.",
+        "found no Cargo.toml, go.mod or Wrangler file and no TypeScript, JavaScript, Ruby, PHP or Python app in this repository, outside the folders that ikarita skips (testdata, node_modules, target, vendor, and names that start with \".\"). ikarita v0 maps Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python code.",
     );
 }
 

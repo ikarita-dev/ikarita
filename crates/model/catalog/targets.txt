@@ -74,3 +74,19 @@ libsql                 | data    | libSQL               | libSQL database      |
 mongodb                | data    | MongoDB              | MongoDB database     | MONGODB_ MONGO_
 redis                  | data    | Redis                | Redis database       | REDIS_ UPSTASH_REDIS_
 sql-server             | data    | SQL Server           | SQL Server database  | MSSQL_ SQLSERVER_
+ollama                 | outside | Ollama               | AI service           | OLLAMA_
+weights-and-biases     | outside | Weights & Biases     | experiment tracking  | WANDB_
+mlflow                 | outside | MLflow               | experiment tracking  | MLFLOW_
+opensearch             | outside | OpenSearch           | search service       | OPENSEARCH_
+chroma                 | data    | Chroma               | Chroma database      | CHROMA_
+qdrant                 | data    | Qdrant               | Qdrant database      | QDRANT_
+pinecone               | data    | Pinecone             | Pinecone database    | PINECONE_
+weaviate               | data    | Weaviate             | Weaviate database    | WEAVIATE_
+milvus                 | data    | Milvus               | Milvus database      | MILVUS_
+lancedb                | data    | LanceDB              | LanceDB database     | LANCEDB_
+duckdb                 | data    | DuckDB               | DuckDB database      | DUCKDB_
+clickhouse             | data    | ClickHouse           | ClickHouse database  | CLICKHOUSE_
+snowflake              | data    | Snowflake            | Snowflake database   | SNOWFLAKE_
+bigquery               | data    | BigQuery             | BigQuery database    | BIGQUERY_
+neo4j                  | data    | Neo4j                | Neo4j database       | NEO4J_
+oracle                 | data    | Oracle               | Oracle database      | ORACLE_

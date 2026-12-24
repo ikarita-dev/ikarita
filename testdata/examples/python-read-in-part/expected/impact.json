@@ -1,0 +1,127 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "python-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "python-app:.",
+    "selected": [
+      {
+        "part": "python-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "python-folder:parts",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "python-folder:parts",
+    "selected": [
+      {
+        "part": "python-file:parts/broken.py",
+        "boxes": [
+          {
+            "part": "python-file:parts/clean.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:parts/lazy.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:parts/broken.py",
+            "to": "python-file:parts/clean.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:parts/broken.py",
+            "to": "python-file:parts/lazy.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:parts/lazy.py",
+            "to": "python-file:parts/clean.py",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:parts/clean.py",
+        "boxes": [
+          {
+            "part": "python-file:parts/broken.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:parts/lazy.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:parts/broken.py",
+            "to": "python-file:parts/clean.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:parts/broken.py",
+            "to": "python-file:parts/lazy.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:parts/lazy.py",
+            "to": "python-file:parts/clean.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:parts/lazy.py",
+        "boxes": [
+          {
+            "part": "python-file:parts/broken.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:parts/clean.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:parts/broken.py",
+            "to": "python-file:parts/lazy.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:parts/lazy.py",
+            "to": "python-file:parts/clean.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:parts/old.py",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "python-folder:parts",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

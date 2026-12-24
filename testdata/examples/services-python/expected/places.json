@@ -1,0 +1,852 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 1058,
+      "height": 778,
+      "rowCount": 6,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 998,
+        "height": 642,
+        "heightNow": 642
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 207.2,
+        "height": 28,
+        "text": "services-python · 11 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "services-python",
+          "x": 458.5,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        }
+      ],
+      "contains": "M529 64C529 95 147.6 95 147.6 126L147.6 142L147.6 148",
+      "boxes": [
+        {
+          "part": "python-app:by-address",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-app:by-driver",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-app:by-example",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-app:django-choice",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 784,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-app:no-engine",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 189,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-app:plain",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 427,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-app:variables",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 665,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:mysql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 189,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 427,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:sqlite",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 665,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:stripe",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 427,
+          "y": 652,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-app:by-address",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M172 298L172 344L172 456C172 475.5 252.2 475.5 252.2 495",
+          "arrow": {
+            "x": 252.2,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-app:by-driver",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M410 298L410 344L410 456C410 475.5 529 475.5 529 495",
+          "arrow": {
+            "x": 529,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-app:by-example",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M648 298L648 344L648 456C648 475.5 580.7 475.5 580.7 495",
+          "arrow": {
+            "x": 580.7,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-app:django-choice",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M886 298L886 344L886 456C886 475.5 805.8 475.5 805.8 495",
+          "arrow": {
+            "x": 805.8,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-app:no-engine",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M252.2 448C252.2 471.5 329.8 471.5 329.8 495",
+          "arrow": {
+            "x": 329.8,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-app:no-engine",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M329.8 448C329.8 471.5 477.3 471.5 477.3 495",
+          "arrow": {
+            "x": 477.3,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-app:plain",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M567.8 448C567.8 471.5 728.2 471.5 728.2 495",
+          "arrow": {
+            "x": 728.2,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-app:plain",
+          "to": "service:stripe",
+          "removed": false,
+          "path": "M490.2 448C490.2 471 410 471 410 494L410 606C410 625.5 529 625.5 529 645",
+          "arrow": {
+            "x": 529,
+            "y": 652,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-app:by-address",
+      "width": 474,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 413.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 279.2,
+        "height": 28,
+        "text": "Python program by-address · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "services-python",
+          "x": 89.1,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "python-app:by-address",
+          "text": "by-address",
+          "x": 264.1,
+          "y": 30,
+          "width": 120,
+          "height": 34
+        }
+      ],
+      "contains": "M324.1 64C324.1 95 183.6 95 183.6 126L183.6 142L183.6 148",
+      "boxes": [
+        {
+          "part": "python-file:by-address/db.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 134.6,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:mysql",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 150.6,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-file:by-address/db.py",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M236.6 298L236.6 318L236.6 334L236.6 389",
+          "arrow": {
+            "x": 236.6,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-app:by-driver",
+      "width": 466,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 406,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 272,
+        "height": 28,
+        "text": "Python program by-driver · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "services-python",
+          "x": 89.4,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "python-app:by-driver",
+          "text": "by-driver",
+          "x": 264.4,
+          "y": 30,
+          "width": 112.2,
+          "height": 34
+        }
+      ],
+      "contains": "M320.5 64C320.5 95 180 95 180 126L180 142L180 148",
+      "boxes": [
+        {
+          "part": "python-file:by-driver/db.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 131,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:postgresql",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 132.8,
+          "y": 396,
+          "width": 200.4,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-file:by-driver/db.py",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M233 298L233 318L233 334L233 389",
+          "arrow": {
+            "x": 233,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-app:by-example",
+      "width": 474,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 413.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 279.2,
+        "height": 28,
+        "text": "Python program by-example · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "services-python",
+          "x": 89.1,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "python-app:by-example",
+          "text": "by-example",
+          "x": 264.1,
+          "y": 30,
+          "width": 120,
+          "height": 34
+        }
+      ],
+      "contains": "M324.1 64C324.1 95 183.6 95 183.6 126L183.6 142L183.6 148",
+      "boxes": [
+        {
+          "part": "python-file:by-example/db.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 134.6,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:postgresql",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 136.4,
+          "y": 396,
+          "width": 200.4,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-file:by-example/db.py",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M236.6 298L236.6 318L236.6 334L236.6 389",
+          "arrow": {
+            "x": 236.6,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-app:django-choice",
+      "width": 495,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 434.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 300.8,
+        "height": 28,
+        "text": "Django project django-choice · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "services-python",
+          "x": 88.2,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "python-app:django-choice",
+          "text": "django-choice",
+          "x": 263.2,
+          "y": 30,
+          "width": 143.4,
+          "height": 34
+        }
+      ],
+      "contains": "M334.9 64C334.9 95 194.4 95 194.4 126L194.4 142L194.4 148",
+      "boxes": [
+        {
+          "part": "python-folder:django-choice/site",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 145.4,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:sqlite",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 161.4,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-folder:django-choice/site",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M247.4 298L247.4 318L247.4 334L247.4 389",
+          "arrow": {
+            "x": 247.4,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-app:no-engine",
+      "width": 466,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 406,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 272,
+        "height": 28,
+        "text": "Python program no-engine · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "services-python",
+          "x": 89.4,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "python-app:no-engine",
+          "text": "no-engine",
+          "x": 264.4,
+          "y": 30,
+          "width": 112.2,
+          "height": 34
+        }
+      ],
+      "contains": "M320.5 64C320.5 95 180 95 180 126L180 142L180 148",
+      "boxes": [
+        {
+          "part": "python-file:no-engine/db.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 131,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "python-app:plain",
+      "width": 438,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 30.4,
+        "y": 134,
+        "width": 377.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44.4,
+        "y": 148,
+        "width": 243.2,
+        "height": 28,
+        "text": "Python scripts plain · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "services-python",
+          "x": 91,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "python-app:plain",
+          "text": "plain",
+          "x": 266,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M306.5 64C306.5 95 166 95 166 126L166 142L166 148",
+      "boxes": [
+        {
+          "part": "python-file:plain/log.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 117,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:sqlite",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 30,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "service:stripe",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 236,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-file:plain/log.py",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M180.2 298L180.2 318L180.2 334C180.2 361.5 116 361.5 116 389",
+          "arrow": {
+            "x": 116,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:plain/log.py",
+          "to": "service:stripe",
+          "removed": false,
+          "path": "M257.8 298L257.8 318L257.8 334C257.8 361.5 322 361.5 322 389",
+          "arrow": {
+            "x": 322,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-app:variables",
+      "width": 466,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 406,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 272,
+        "height": 28,
+        "text": "Python program variables · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "services-python",
+          "x": 89.4,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "python-app:variables",
+          "text": "variables",
+          "x": 264.4,
+          "y": 30,
+          "width": 112.2,
+          "height": 34
+        }
+      ],
+      "contains": "M320.5 64C320.5 95 180 95 180 126L180 142L180 148",
+      "boxes": [
+        {
+          "part": "python-file:variables/settings.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 131,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "python-folder:django-choice/site",
+      "width": 582,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 207.2,
+        "height": 28,
+        "text": "Django app site · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "services-python",
+          "x": 87.2,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "python-app:django-choice",
+          "text": "django-choice",
+          "x": 262.2,
+          "y": 30,
+          "width": 125.4,
+          "height": 34
+        },
+        {
+          "name": "python-folder:django-choice/site",
+          "text": "site",
+          "x": 421.6,
+          "y": 30,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M458.2 64C458.2 95 147.6 95 147.6 126L147.6 142L147.6 148",
+      "boxes": [
+        {
+          "part": "python-file:django-choice/site/models.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:django-choice/site/settings.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:sqlite",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 205,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-file:django-choice/site/models.py",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M172 298L172 318L172 334C172 361.5 291 361.5 291 389",
+          "arrow": {
+            "x": 291,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

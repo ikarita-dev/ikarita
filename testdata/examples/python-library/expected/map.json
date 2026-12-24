@@ -1,0 +1,457 @@
+{
+  "format": 8,
+  "parts": [
+    {
+      "name": "python-app:.",
+      "kind": "python-app",
+      "role": "app",
+      "form": "plain",
+      "word": "command-line program",
+      "label": "parcel-post",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "Sends parcels and follows them.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Sends parcels.",
+          "place": {
+            "path": "src/parcel/__init__.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": {
+          "text": "Sends parcels and follows them.",
+          "place": {
+            "path": "pyproject.toml",
+            "line": 7
+          },
+          "lastLine": 7
+        }
+      },
+      "facts": [],
+      "tags": [
+        "click"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "pyproject.toml",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "pyproject.toml"
+      ]
+    },
+    {
+      "name": "python-file:src/parcel/_models.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "_models.py",
+      "parent": "python-folder:src/parcel",
+      "outputs": [],
+      "description": {
+        "summary": "One box with an address.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "One box with an address.",
+          "place": {
+            "path": "src/parcel/_models.py",
+            "line": 5
+          },
+          "lastLine": 9
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/parcel/_models.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/parcel/_models.py"
+      ]
+    },
+    {
+      "name": "python-file:src/parcel/cli.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "cli.py",
+      "parent": "python-folder:src/parcel",
+      "outputs": [],
+      "description": {
+        "summary": "The command `parcel`.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The command `parcel`.",
+          "place": {
+            "path": "src/parcel/cli.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/parcel/cli.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/parcel/cli.py"
+      ]
+    },
+    {
+      "name": "python-file:src/parcel/client.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "client.py",
+      "parent": "python-folder:src/parcel",
+      "outputs": [],
+      "description": {
+        "summary": "Asks the post for the state of a parcel.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Asks the post for the state of a parcel.",
+          "place": {
+            "path": "src/parcel/client.py",
+            "line": 1
+          },
+          "lastLine": 6
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/parcel/client.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/parcel/client.py"
+      ]
+    },
+    {
+      "name": "python-file:src/parcel/errors.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "errors.py",
+      "parent": "python-folder:src/parcel",
+      "outputs": [],
+      "description": {
+        "summary": "The post does not find the parcel.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The post does not find the parcel.",
+          "place": {
+            "path": "src/parcel/errors.py",
+            "line": 5
+          },
+          "lastLine": 5
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/parcel/errors.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/parcel/errors.py"
+      ]
+    },
+    {
+      "name": "python-file:src/parcel/plugins.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "plugins.py",
+      "parent": "python-folder:src/parcel",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/parcel/plugins.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/parcel/plugins.py"
+      ]
+    },
+    {
+      "name": "python-folder:src",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/parcel/_models.py",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "python-folder:src/parcel",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "parcel",
+      "parent": "python-folder:src",
+      "outputs": [],
+      "description": {
+        "summary": "Sends parcels.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Sends parcels.",
+          "place": {
+            "path": "src/parcel/__init__.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/parcel/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/parcel/__init__.py",
+        "src/parcel/_fast.pyi"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "python-file:src/parcel/cli.py",
+      "to": "python-file:src/parcel/_models.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/parcel/cli.py",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:src/parcel/cli.py",
+      "to": "python-file:src/parcel/client.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/parcel/cli.py",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:src/parcel/cli.py",
+      "to": "python-file:src/parcel/errors.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/parcel/cli.py",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:src/parcel/client.py",
+      "to": "python-file:src/parcel/_models.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/parcel/client.py",
+            "line": 17
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:src/parcel/client.py",
+      "to": "python-file:src/parcel/errors.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/parcel/client.py",
+            "line": 14
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:src/parcel/plugins.py",
+      "to": "python-file:src/parcel/errors.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/parcel/plugins.py",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Python routes, templates and commands",
+      "place": null
+    },
+    {
+      "text": "Python schedules, addresses, content folders and notebooks",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "functions and classes that a signal, a plugin or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "imports of a file that the repository does not hold",
+      "place": {
+        "path": "src/parcel/client.py",
+        "line": 13
+      }
+    },
+    {
+      "text": "imports whose module is not a fixed text",
+      "place": {
+        "path": "src/parcel/plugins.py",
+        "line": 6
+      }
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "python-app:.",
+      "reason": "tests",
+      "files": 1
+    },
+    {
+      "app": "python-app:.",
+      "reason": "examples",
+      "files": 2
+    },
+    {
+      "app": "python-app:.",
+      "reason": "configuration",
+      "files": 1
+    }
+  ],
+  "notRead": []
+}

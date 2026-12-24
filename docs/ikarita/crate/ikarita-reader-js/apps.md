@@ -25,7 +25,7 @@ None.
 
 ## Uses
 
-- [module `ikarita-reader-js::browser`](browser.md) · approximate · path in the code · [`crates/reader-js/src/apps.rs:235`](../../../../crates/reader-js/src/apps.rs#L235)
+- [module `ikarita-reader-js::browser`](browser.md) · approximate · path in the code · [`crates/reader-js/src/apps.rs:139`](../../../../crates/reader-js/src/apps.rs#L139)
 - [module `ikarita-reader-js::host`](host.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/apps.rs:8`](../../../../crates/reader-js/src/apps.rs#L8)
 - [module `ikarita-reader-js::leave`](leave.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/apps.rs:9`](../../../../crates/reader-js/src/apps.rs#L9)
 - [module `ikarita-reader-js::paths`](paths.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/apps.rs:11`](../../../../crates/reader-js/src/apps.rs#L11)

@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <title>{{NAME}}: the map of your code</title>
-<meta name="description" content="{{NAME}} is a CLI tool. It reads Rust, Go, TypeScript, JavaScript, Ruby and PHP code and draws a map of its parts. Git hooks and CI keep it current.">
+<meta name="description" content="{{NAME}} is a CLI tool. It reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python code and draws a map of its parts. Git hooks and CI keep it current.">
 {{HEAD}}
 </head>
 <body>
@@ -14,7 +14,7 @@
 <div>
 <h1 id="title">Understand any codebase at a glance.</h1>
 <p class="subtitle">The map of your code</p>
-<p class="lede">{{NAME}} is a CLI tool. It reads Rust, Go, TypeScript, JavaScript, Ruby and PHP code and draws a map of its parts. Git hooks and CI keep it current.</p>
+<p class="lede">{{NAME}} is a CLI tool. It reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python code and draws a map of its parts. Git hooks and CI keep it current.</p>
 <p class="lede-note"><span class="nw">For macOS and Linux.</span> <span class="nw">Windows is not supported yet.</span></p>
 <div class="hero-agent">
 <h2>Let your agent do it</h2>
@@ -117,7 +117,7 @@
 <div class="by-hand" id="by-hand">
 <h3 class="way-title">Or do it yourself</h3>
 {{PLATFORMS}}
-<p class="needs">It needs git 2.31 or later. Rust code also needs <code>cargo</code>, and Go code needs <code>go</code>. TypeScript, JavaScript, Ruby and PHP need nothing more.</p>
+<p class="needs">It needs git 2.31 or later. Rust code also needs <code>cargo</code>, and Go code needs <code>go</code>. TypeScript, JavaScript, Ruby, PHP and Python need nothing more.</p>
 <div class="options">
 <div class="option">
 <h4>macOS and Linux</h4>
@@ -144,8 +144,9 @@
 
 <section class="limits" aria-label="Limits">
 <div class="in">
-<p><strong>On the map:</strong> the code, the outside services, databases and jobs that it proves, the <a href="/guide/read-the-map#folders">static files that a website serves</a> and the content that the code reads (TypeScript, JavaScript, Ruby and PHP).</p>
-<p><strong>Not on the map yet:</strong> the routes that a PHP package adds, the content and static folders of Go, Rust and a Wrangler file, the cron jobs of a server, and the routes of Express, Hono, Fastify, Remix and React Router. <a href="/guide/read-the-map#not-there">All the limits</a></p>
+<p><strong>On the map:</strong> the code, the outside services, databases and jobs that it proves, the <a href="/guide/read-the-map#folders">static files that a website serves</a> (TypeScript, JavaScript, Ruby, PHP and Python), and the content that the code reads (not for Python yet).</p>
+<p><strong>Not on the map yet:</strong> the routes, commands and schedules of Python, the routes that a PHP package adds, the content and static folders of Go, Rust and a Wrangler file, the cron jobs of a server, and the routes of Express, Hono, Fastify, Remix and React Router. <a href="/guide/read-the-map#not-there">All the limits</a></p>
+<p><strong>PHP is complete as planned:</strong> Laravel, Symfony, CakePHP and plain PHP. The map does not follow the hooks of WordPress, and this is not planned.</p>
 </div>
 </section>
 </main>

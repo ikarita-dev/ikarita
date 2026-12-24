@@ -246,7 +246,11 @@ impl Reader for Waits {
         let kind = match self.id {
             ReaderId::Rust => &CRATE,
             ReaderId::Go => &GO_MODULE,
-            ReaderId::Wrangler | ReaderId::Js | ReaderId::Ruby | ReaderId::Php => &D1,
+            ReaderId::Wrangler
+            | ReaderId::Js
+            | ReaderId::Ruby
+            | ReaderId::Php
+            | ReaderId::Python => &D1,
         };
         Ok(facts_with(&format!("{}:x", kind.value), kind))
     }

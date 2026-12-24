@@ -37,7 +37,7 @@ tree. Each step uses only the result of the steps before it.
    linter, D236, or whose only `Gemfile` installs tools, 27a), the tool stops and writes no map (D59). The error is `NothingToMap`. It has no field.
    [The commands: output and messages](/spec/10d-commands-output.md) gives its message: it must say
    that the tool found no `Cargo.toml`, no `go.mod`, no Wrangler file and
-   no TypeScript, JavaScript, Ruby or PHP app outside the skipped folders, and
+   no TypeScript, JavaScript, Ruby, PHP or Python app outside the skipped folders, and
    that ikarita maps Rust, Go, TypeScript, JavaScript and Ruby (D460). In a hook, it is one line and the commit passes (D73).
 4. The core calls `read` of each reader that recognises files. The readers
    run at the same time, each on its own thread, with the same tree and the

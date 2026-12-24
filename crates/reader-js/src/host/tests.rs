@@ -36,6 +36,23 @@ fn a_package_that_builds_with_vite_joins_only_a_host() {
 }
 
 #[test]
+fn a_package_that_only_builds_joins_a_python_project() {
+    let python = |package: &'static str, file: &'static str| {
+        apps(&[
+            ("manage.py", ""),
+            ("package.json", package),
+            ("vite.config.js", ""),
+            ("assets/app.js", ""),
+            (file, ""),
+        ])
+    };
+    assert_eq!(python(VITE, "x.md"), one(".", true));
+    assert_eq!(python(VITE, "index.html"), one(".", false));
+    let server = r#"{ "scripts": { "start": "node chat/server.js", "build": "vite build" } }"#;
+    assert_eq!(python(server, "chat/server.js"), one(".", false));
+}
+
+#[test]
 fn in_the_folder_of_a_php_app_only_a_program_or_a_website_stays_beside() {
     let php = |package: &'static str, file: &'static str| {
         apps(&[

@@ -4,7 +4,7 @@ title: "ikarita spec 28a — content folders and static folders: the rule, the p
 description: "How the map shows the pieces of an app that are not code: a folder of content that the code reads (lessons, articles, data files) as a data part on level 1, and the static folder that a website serves (fonts, pictures, text files) as a part inside its App. One box for each folder, with facts in place of a description, a line from the parts that read it, and the fact `shown at`: the pages and routes that show the content. The stacks of the first release and of the second release. The owner accepted the design on 2026-12-23; release A (JavaScript and Ruby) is built."
 tags: [ikarita, spec, content, static, map-every-piece]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T09:06:49+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T09:57:02+09:00" }
 ---
 
 This file is the first of two files on the pieces of an app that are not
@@ -231,6 +231,7 @@ the folder. From a part P it goes to each part that uses P (the relation
 | `SvelteKit app` | JavaScript | `static/` in the App folder (D333) |
 | `Rails app` | Ruby | `public/` in the App folder |
 | `Laravel app`, `Symfony app`, `CakePHP app`, `Slim app`, `PHP website` | PHP | built with the PHP reader: `public/`, `webroot/` or `web/`, by the table of [31b](/spec/31b-php-inside.md) (D561) |
+| `Django project`, `Flask app`, `FastAPI app` | Python | built with the Python reader, by the table of [32b](/spec/32b-python-inside.md) (D617) |
 
 - **No line from its App.** The App contains the static folder, and the
   map draws no line between a part and a part inside it (19d, step 3).

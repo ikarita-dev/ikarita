@@ -1,0 +1,6 @@
+[project]
+name = "acme-admin"
+dependencies = ["acme-tax", "streamlit"]
+
+[tool.uv.sources]
+acme-tax = { workspace = true }
