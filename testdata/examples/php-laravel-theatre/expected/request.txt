@@ -1,0 +1,70 @@
+# The path of each request, written by hand from the code in repo/.
+# "~" is approximate: the code has more than one way.
+# A route parameter with the type of a model reads its table.
+
+DELETE /tickets/{ticket}
+  answer app/Http/Controllers/TicketController.php destroy
+  code app/Models/Record.php entries
+  code app/Models/Record.php log
+  code app/Models/Record.php newestfirst
+  read tickets
+  write log_entries
+  write tickets
+
+GET /
+  answer app/Http/Controllers/ShowController.php index
+  code app/Models/Show.php scopeonsale
+  code app/helpers.php setting()
+  read seats
+  read settings
+  read shows
+
+GET /about
+  answer app/Http/Controllers/ShowController.php about
+
+GET /account
+  answer app/Http/Controllers/AccountController.php show
+  code app/Models/User.php tickets
+  read tickets
+
+GET /account/export/{table}
+  answer app/Http/Controllers/AccountController.php export
+  open app/Http/Controllers/AccountController.php:22
+
+GET /report
+  answer app/Http/Controllers/ShowController.php report
+  read shows
+  read ticket_sales
+
+GET /shows/{show}
+  answer app/Http/Controllers/ShowController.php show
+  read halls
+  read shows
+  read tags
+
+GET /tickets/{ticket}
+  answer app/Http/Controllers/TicketController.php show
+  read halls
+  read seats
+  read shows
+  read tickets
+
+POST /shows/{show}/tickets
+  answer app/Http/Controllers/TicketController.php store
+  code app/Actions/SellTicket.php run
+  code app/Models/Record.php entries
+  code app/Models/Record.php log
+  code app/Models/Record.php newestfirst
+  code app/Models/Show.php seats
+  code app/Models/User.php tickets
+  read seats
+  read shows
+  write log_entries
+  write seats
+  write tickets
+
+PUT /shows/{show}/tags
+  answer app/Http/Controllers/ShowController.php tags
+  code app/Models/Show.php tags
+  read shows
+  write show_tag

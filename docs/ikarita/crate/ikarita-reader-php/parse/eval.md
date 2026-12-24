@@ -33,6 +33,7 @@ Indirect: 1 more part, through the parts above.
 
 ## Used by
 
+- [module `ikarita-reader-php::parse::asks`](asks.md) · approximate · `use` line · [`crates/reader-php/src/parse/asks.rs:8`](../../../../../crates/reader-php/src/parse/asks.rs#L8)
 - [module `ikarita-reader-php::parse::members`](members.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parse/members.rs:4`](../../../../../crates/reader-php/src/parse/members.rs#L4)
 - [module `ikarita-reader-php::parse::script`](script.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parse/script.rs:5`](../../../../../crates/reader-php/src/parse/script.rs#L5)
 - [module `ikarita-reader-php::parse::walk`](walk.md) · approximate · `use` line · [`crates/reader-php/src/parse/walk.rs:10`](../../../../../crates/reader-php/src/parse/walk.rs#L10)
@@ -44,6 +45,7 @@ Indirect: 3 more parts, through the parts above.
 ```mermaid
 flowchart TB
   crate__ikarita_reader_php__jobs["module jobs"]:::outside
+  crate__ikarita_reader_php__parse__asks["module asks"]
   crate__ikarita_reader_php__parse__eval["module eval"]:::this
   crate__ikarita_reader_php__parse__members["module members"]
   crate__ikarita_reader_php__parse__names["module names"]
@@ -51,6 +53,7 @@ flowchart TB
   crate__ikarita_reader_php__parse__script["module script"]
   crate__ikarita_reader_php__parse__value["module value"]
   crate__ikarita_reader_php__parse__walk["module walk"]
+  crate__ikarita_reader_php__parse__asks -.-> crate__ikarita_reader_php__parse__eval
   crate__ikarita_reader_php__parse__eval -.-> crate__ikarita_reader_php__jobs
   crate__ikarita_reader_php__parse__eval -.-> crate__ikarita_reader_php__parse__names
   crate__ikarita_reader_php__parse__eval -.-> crate__ikarita_reader_php__parse__path

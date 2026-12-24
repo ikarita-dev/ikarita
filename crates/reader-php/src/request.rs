@@ -8,7 +8,9 @@ use ikarita_model::{PartFact, Place, RouteStart, StableName, Stop};
 
 use crate::paths::at_or_below;
 
+mod data;
 mod folders;
+mod functions;
 mod layouts;
 mod lines;
 mod not_followed;

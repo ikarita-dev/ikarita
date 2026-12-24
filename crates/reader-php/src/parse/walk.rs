@@ -13,7 +13,7 @@ use super::names::Names;
 use super::path::{Constants, constant, define, fixed};
 use super::reads::{has_read, reads};
 use super::settings::{settings, words};
-use super::{Call, ClassRef, PhpFile, REFERENCES, Require, doc, line_of, text};
+use super::{Call, ClassRef, PhpFile, REFERENCES, Require, asks, doc, line_of, text};
 
 mod blocks;
 mod classes;
@@ -331,6 +331,7 @@ impl<'t> Walk<'_, 't> {
             above: &[],
         };
         seen.texts(&mut self.file);
+        self.file.inside.table = asks::table(&self.members, self.source);
         for at in 0..self.file.decls.len() {
             let name = self.file.decls[at].name.clone();
             self.file.decls[at].doc = self

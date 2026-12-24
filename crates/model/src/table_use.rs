@@ -11,6 +11,24 @@ pub enum TableAccess {
     Write,
 }
 
+/// A query whose table the code does not name: a person must know that the
+/// tables of a request can miss one (35a).
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct OpenQuery {
+    pub from: Stop,
+    pub place: Place,
+}
+
+/// The lines of a function, for the place of what it does (35a).
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct FunctionLines {
+    pub at: Stop,
+    /// The name for a person: `BooksController::lend`.
+    pub name: String,
+    pub first: u32,
+    pub last: u32,
+}
+
 /// One table that a function can read or write.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct TableFact {

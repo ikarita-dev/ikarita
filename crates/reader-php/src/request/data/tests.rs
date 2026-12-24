@@ -1,0 +1,106 @@
+use ikarita_model::{Facts, TableAccess};
+
+use crate::child::PhpFiles;
+use crate::{facts, run};
+
+const CAKE: &str = r#"{ "name": "shop/shop", "require": { "cakephp/cakephp": "^5.0" }, "autoload": { "psr-4": { "App\\": "src/" } } }"#;
+const LARAVEL: &str = r#"{ "name": "shop/shop", "require": { "laravel/framework": "^12.0" }, "autoload": { "psr-4": { "App\\": "app/" } } }"#;
+
+fn facts_of(files: &[(&str, &str)]) -> Facts {
+    let mut repo: Vec<String> = files.iter().map(|(path, _)| (*path).to_owned()).collect();
+    repo.sort();
+    let mut memory = PhpFiles::in_memory(files);
+    let found = run::run(&repo, &mut memory).expect("a run");
+    facts::facts(&repo, &found, &mut memory).expect("the facts")
+}
+
+/// The tables of the methods with this name: `r orders`, with `~` for one
+/// that is not sure.
+fn tables(facts: &Facts, method: &str) -> Vec<String> {
+    let own = facts.tables.iter();
+    let own = own.filter(|fact| fact.from.member.as_deref() == Some(method));
+    let mut found: Vec<String> = own
+        .map(|fact| {
+            let access = match fact.access {
+                TableAccess::Read => "r",
+                TableAccess::Write => "w",
+            };
+            let sign = if fact.sure { "" } else { "~" };
+            format!("{access} {sign}{}", fact.table)
+        })
+        .collect();
+    found.sort();
+    found.dedup();
+    found
+}
+
+#[test]
+fn a_method_that_changes_the_table_for_one_query_does_not_name_it() {
+    let facts = facts_of(&[
+        ("composer.json", CAKE),
+        ("bin/cake.php", "<?php"),
+        (
+            "src/Model/Table/OrdersTable.php",
+            "<?php namespace App\\Model\\Table; class OrdersTable extends \\Cake\\ORM\\Table {
+                function old() { $this->setTable('old_orders'); }
+                function last() { return $this->find()->first(); } }",
+        ),
+    ]);
+    assert_eq!(tables(&facts, "last"), ["r orders"]);
+}
+
+#[test]
+fn the_method_of_a_base_class_uses_the_table_of_the_class_below_it() {
+    let facts = facts_of(&[
+        ("composer.json", CAKE),
+        ("bin/cake.php", "<?php"),
+        (
+            "src/Controller/AppController.php",
+            "<?php namespace App\\Controller; class AppController extends \\Cake\\Controller\\Controller {
+                protected function one($id) { return $this->fetchTable()->get($id); } }",
+        ),
+        (
+            "src/Controller/OrdersController.php",
+            "<?php namespace App\\Controller; class OrdersController extends AppController {
+                function view($id) { $this->one($id); } }",
+        ),
+    ]);
+    assert_eq!(tables(&facts, "one"), ["r orders"]);
+    // The base class alone names no table, and that is no gap.
+    assert!(facts.open_queries.is_empty(), "{:?}", facts.open_queries);
+}
+
+#[test]
+fn a_table_that_only_the_run_knows_is_an_open_query_and_no_table() {
+    let facts = facts_of(&[
+        ("composer.json", LARAVEL),
+        ("artisan", "<?php"),
+        (
+            "app/Export.php",
+            "<?php namespace App; use Illuminate\\Support\\Facades\\DB; class Export {
+                function run($name) { return DB::table($name)->get(); } }",
+        ),
+    ]);
+    assert!(facts.tables.is_empty());
+    let open: Vec<_> = facts
+        .open_queries
+        .iter()
+        .map(|open| open.from.member.as_deref())
+        .collect();
+    assert_eq!(open, [Some("run")]);
+}
+
+#[test]
+fn two_methods_that_call_each_other_end() {
+    let facts = facts_of(&[
+        ("composer.json", LARAVEL),
+        ("artisan", "<?php"),
+        (
+            "app/Models/Order.php",
+            "<?php namespace App\\Models; use Illuminate\\Database\\Eloquent\\Model; class Order extends Model {
+                function one() { return $this->two()->first(); }
+                function two() { if ($this->id) { return $this->one(); } return $this->newQuery(); } }",
+        ),
+    ]);
+    assert_eq!(tables(&facts, "one"), ["r orders"]);
+}
