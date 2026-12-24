@@ -33,9 +33,9 @@ fn no_crate_gives_no_entry() {
 }
 
 #[test]
-fn a_crate_gives_the_three_entries_and_one_for_each_library_that_it_uses() {
+fn a_crate_gives_the_four_entries_and_one_for_each_library_that_it_uses() {
     let made = texts(&[a_crate(&["serde"]), a_crate(&["tauri", "axum"])]);
-    assert_eq!(made.len(), 5);
+    assert_eq!(made.len(), 6);
     assert!(made.contains(&"Rust code inside macro calls".to_owned()));
     assert!(made.contains(&"whether a Tauri command is registered".to_owned()));
     assert!(!made.contains(&"routes of worker::Router".to_owned()));

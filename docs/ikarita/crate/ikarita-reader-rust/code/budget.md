@@ -30,8 +30,14 @@ None.
 
 ## Used by
 
-None.
+- [module `ikarita-reader-rust::code::folders`](folders.md) · approximate · `use` line · [`crates/reader-rust/src/code/folders.rs:17`](../../../../../crates/reader-rust/src/code/folders.rs#L17)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  crate__ikarita_reader_rust__code__budget["module budget"]:::this
+  crate__ikarita_reader_rust__code__folders["module folders"]
+  crate__ikarita_reader_rust__code__folders -.-> crate__ikarita_reader_rust__code__budget
+  classDef this stroke-width:3px
+```

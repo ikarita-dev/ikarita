@@ -7,10 +7,11 @@ use ikarita_model::NotLookedFor;
 use crate::crates::Crate;
 
 /// The entries when the reader found at least one crate.
-const CRATE_EXISTS: [&str; 3] = [
+const CRATE_EXISTS: [&str; 4] = [
     "Rust relations through a re-export, a glob import or a method call",
     "which Rust code a cfg condition or a feature turns off",
     "Rust code inside macro calls",
+    "static folders of Rust code in a library other than tower-http, Actix, Rocket, Warp, rust-embed and include_dir",
 ];
 
 /// The entries when a crate has a normal dependency on the library.
@@ -56,6 +57,11 @@ pub fn not_looked_for_texts() -> Vec<String> {
         crate::packages::NO_ENGINE,
         crate::packages::ENV_DYNAMIC,
         ikarita_model::HOST_NOT_FIXED,
+        ikarita_model::FOLDER_NOT_FIXED,
+        ikarita_model::SERVED_NOT_FIXED,
+        ikarita_model::SERVED_NOT_HERE,
+        ikarita_model::SERVED_WITH_CODE,
+        ikarita_model::TWO_FOLDERS,
         crate::copies::COPIES,
         crate::workspaces::NOT_INCLUDED,
         crate::walk::NO_FILE,

@@ -22,6 +22,7 @@ mod binding;
 mod budget;
 mod env;
 mod expand;
+mod folders;
 
 pub(crate) use address::ScopeAddresses;
 pub(crate) use binding::{BindingCall, BindingName, path_of};
@@ -30,6 +31,7 @@ pub(crate) use budget::PATHS;
 pub(crate) use budget::{OVER_PATHS, PathBudget};
 pub(crate) use env::VariableRead;
 pub(crate) use expand::expand;
+pub(crate) use folders::{ScopeFolders, Start};
 
 /// A path as the text writes it, with the line of its place.
 #[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
@@ -63,6 +65,8 @@ pub(crate) struct ScopeCode {
     pub variables: Vec<VariableRead>,
     /// The addresses (22a).
     pub addresses: ScopeAddresses,
+    /// The folders that the code reads or serves (28a).
+    pub folders: ScopeFolders,
     /// `extern crate x as y;` at the top level of a file: (x, y).
     pub externs: Vec<(String, String)>,
     /// Each `mod x { … }` inside a function body or a block: its code is
@@ -91,6 +95,7 @@ pub(crate) fn scope_code(items: &[Item], top: bool, budget: &PathBudget) -> Scop
         }
     }
     collector.code.addresses = address::scope_addresses(items);
+    collector.code.folders = folders::scope_folders(items, &collector.code.uses, budget);
     collector.code
 }
 

@@ -32,7 +32,7 @@ None.
 
 ## Used by
 
-None.
+- [module `ikarita-reader-rust::code::folders`](folders.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/code/folders.rs:16`](../../../../../crates/reader-rust/src/code/folders.rs#L16)
 
 ## Neighbours
 
@@ -42,9 +42,11 @@ flowchart TB
   crate__ikarita_reader_rust__attrs["module attrs"]:::outside
   crate__ikarita_reader_rust__code__address["module address"]:::this
   crate__ikarita_reader_rust__code__env["module env"]
+  crate__ikarita_reader_rust__code__folders["module folders"]
   crate__ikarita_reader_rust__code__address -.-> crate__ikarita_model
   crate__ikarita_reader_rust__code__address -.-> crate__ikarita_reader_rust__attrs
   crate__ikarita_reader_rust__code__address -.-> crate__ikarita_reader_rust__code__env
+  crate__ikarita_reader_rust__code__folders -.-> crate__ikarita_reader_rust__code__address
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

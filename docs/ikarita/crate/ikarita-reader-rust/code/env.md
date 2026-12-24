@@ -31,6 +31,8 @@ None.
 
 - [module `ikarita-reader-rust::code::address`](address.md) · approximate · 1 relation of a part inside · [`crates/reader-rust/src/code/address/head.rs:12`](../../../../../crates/reader-rust/src/code/address/head.rs#L12)
 
+Indirect: 1 more part, through the parts above.
+
 ## Neighbours
 
 ```mermaid
