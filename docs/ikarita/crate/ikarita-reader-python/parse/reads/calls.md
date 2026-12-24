@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Knows which calls read a file or a folder, and which argument is the path.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 3d2115e.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 3d2115e. The code changed after this text.
 
 ## Entry points and pages
 

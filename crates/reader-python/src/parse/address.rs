@@ -97,10 +97,15 @@ pub(super) fn addresses(collector: &Collector<'_, '_>, names: &Names, file: &mut
     let source = collector.source;
     let mut out = Addresses::default();
     let mut known: HashSet<usize> = HashSet::new();
+    let options = OPTIONS.iter().any(|name| source.contains(name));
     for (call, scope) in &collector.calls {
+        let requests = REQUEST.contains(&collector.called(*call));
+        if !requests && !options {
+            continue;
+        }
         let given = arguments(*call, source);
         let mut values = Vec::new();
-        if REQUEST.contains(&collector.called(*call)) {
+        if requests {
             values.extend(given.plain.iter().take(3).copied());
             values.extend(given.of(&["url", "uri"]));
         }

@@ -47,22 +47,48 @@ const METHODS: [&str; 6] = [
     "rglob",
 ];
 
-/// True when the text of a file can hold one of the calls.
+/// The words before `(` of the calls that can read a file.
+const WORDS: [&str; 14] = [
+    "open",
+    "listdir",
+    "scandir",
+    "walk",
+    "glob",
+    "iglob",
+    "rglob",
+    "iterdir",
+    "read_text",
+    "read_bytes",
+    "load_file",
+    "load_dataset",
+    "from_pretrained",
+    "InferenceSession",
+];
+
+/// True when the text of a file can hold one of the calls: one look at the
+/// word before each `(`.
 pub(in crate::parse) fn has_read(source: &str) -> bool {
-    let names = [
-        "open(", "listdir(", "scandir(", "walk(", "glob(", "iterdir(",
-    ];
-    let more = [
-        "read_",
-        "scan_",
-        ".load(",
-        "load_file(",
-        "load_dataset(",
-        "from_pretrained(",
-        "InferenceSession(",
-        "FileSystemLoader(",
-    ];
-    names.iter().chain(&more).any(|name| source.contains(name))
+    let bytes = source.as_bytes();
+    let loads = ["joblib", "torch", "numpy"]
+        .iter()
+        .any(|name| source.contains(name));
+    source.match_indices('(').any(|(at, _)| {
+        let word = bytes[..at]
+            .iter()
+            .rev()
+            .take_while(|byte| byte.is_ascii_alphanumeric() || **byte == b'_')
+            .count();
+        let word = &source[at - word..at];
+        WORDS.contains(&word)
+            || TABLES.contains(&word)
+            || word == "FileSystemLoader"
+            || (loads && word == "load")
+    })
+}
+
+/// True for the last word of a call that can read a file.
+fn can_read(word: &str) -> bool {
+    WORDS.contains(&word) || TABLES.contains(&word) || matches!(word, "load" | "FileSystemLoader")
 }
 
 /// The path that a call reads; true for a function that always reads a
@@ -75,6 +101,9 @@ pub(super) fn argument<'t>(
     let source = collector.source;
     let function = call.child_by_field_name("function")?;
     let last = collector.called(call);
+    if !can_read(last) {
+        return None;
+    }
     let given = arguments(call, source);
     let full = names.full(function, source).unwrap_or_default();
     let mode = |at: usize| {
