@@ -50,7 +50,7 @@ None.
 - [module `ikarita-core::source`](source.md) · approximate · `use` line · [`crates/core/src/build.rs:30`](../../../../crates/core/src/build.rs#L30)
 - [module `ikarita-core::tree`](tree.md) · approximate · `use` line, path in the code · [`crates/core/src/build.rs:31`](../../../../crates/core/src/build.rs#L31)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Used by
 

@@ -357,6 +357,13 @@ at = 2026-12-24T20:09:11+09:00
 commit = "f5d29a10829f1ad4db6a2924994b30c41cd22b0d"
 code = "sha256:86244f921a8a6cbd"
 
+["module:ikarita-reader-php::request::not_followed"]
+text = "Says in one sentence which addresses the list of a CakePHP or Laravel class can miss, for example the ones that use a table only through an association."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T02:52:43+09:00
+commit = "2ea6a64928edcec4ff32fba5eaee8409e98a1aab"
+code = "sha256:0768136d7049dc99"
+
 ["module:ikarita-reader-php::request::objects"]
 text = "Knows the class behind each property, table and component of a CakePHP or Laravel class, and which method a call of it runs."
 by = "claude-code/claude-opus-5-6"

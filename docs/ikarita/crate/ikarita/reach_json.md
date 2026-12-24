@@ -18,7 +18,7 @@ The description file:
 
 > Writes, in the data of the page, the routes that reach each file. The page reads it for the list Addresses to check. Each file has the exact routes first, then the approximate ones, as runs of numbers.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 4a21546.
+Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 4a21546. The code changed after this text.
 
 The doc comment:
 
@@ -34,7 +34,7 @@ None.
 
 ## Used by
 
-- [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line · [`src/snapshot.rs:19`](../../../../src/snapshot.rs#L19)
+- [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line · [`src/snapshot.rs:21`](../../../../src/snapshot.rs#L21)
 
 Indirect: 18 more parts, through the parts above.
 

@@ -18,6 +18,8 @@
 /* The sign takes the place of the icon: the name keeps its room (D789). */
 .item.marked:not(.quiet-box) .icon { display: none; }
 .open-folder .mark-word, .small:not(.quiet-box) .mark-word { order: -1; width: 14px; padding: 0; text-align: center; }
+/* A changed file with no box of its own. */
+.row-sign { width: 14px; background: var(--changed); font-weight: 700; line-height: 14px; text-align: center; color: var(--box); }
 /* The number of the routes to check on a box (33a). */
 .route-count { flex-shrink: 0; font-size: 10.5px; font-weight: 600; color: var(--text); }
 .quiet-box .mark-word { grid-column: 2; justify-self: start; }
@@ -39,7 +41,7 @@
 /* The card of the routes. */
 .route-field { width: 100%; padding: 6px 9px; border: 1px solid var(--line-bright); background: var(--panel-3); font: 12.5px var(--mono); color: var(--text); }
 .route-field:focus { outline: 1px solid var(--text); }
-.route-hint { margin-top: 6px !important; font-size: 11.5px; color: var(--quiet); }
+.route-hint, .not-in-list { margin-top: 6px !important; font-size: 11.5px; color: var(--quiet); }
 .route-group { padding: 8px 0 4px; border-top: 1px dashed var(--line); content-visibility: auto; contain-intrinsic-size: auto 120px; }
 .route { display: flex; justify-content: space-between; gap: 14px; width: 100%; padding: 2px 0; border: 0; background: none; font: 11.5px/1.35 var(--mono); text-align: left; color: var(--text); overflow-wrap: anywhere; cursor: pointer; }
 .route:hover { background: var(--panel-3); }

@@ -18,7 +18,7 @@ The description file:
 
 > The facts of the path of a request: a stop is a file or one method of it, a step goes from one stop to the next, and a start is a route.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 57fb140.
+Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 57fb140. The code changed after this text.
 
 The doc comment:
 

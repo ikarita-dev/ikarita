@@ -32,7 +32,7 @@ None.
 - [module `ikarita-core::merge`](merge.md) · approximate · `use` line · [`crates/core/src/served.rs:16`](../../../../crates/core/src/served.rs#L16)
 - [module `ikarita-core::run`](run.md) · approximate · `use` line · [`crates/core/src/served.rs:17`](../../../../crates/core/src/served.rs#L17)
 
-Indirect: 23 more parts, through the parts above.
+Indirect: 24 more parts, through the parts above.
 
 ## Used by
 

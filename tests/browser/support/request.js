@@ -5,6 +5,8 @@
 //   real app.
 // - `reading`: the CakePHP app of the pages to check, with a folder of a long
 //   name and a class that each request can use, and changes of some files.
+// - `crowded`: the same app with more folders of templates and more settings
+//   than a frame shows, and a change of two that it hides.
 // - `nested`: a repository whose only App is in the folder `site/`.
 
 const fs = require('node:fs');
@@ -33,6 +35,10 @@ const READING = {
 };
 const CHANGED = ['templates/element/loans.php', 'templates/layout/default.php', 'src/Model/Table/LoansTable.php', LONG];
 
+const CROWDED = Object.fromEntries(Array.from({ length: 20 }, (item, at) => String(at + 10)).flatMap((at) => [
+  [`templates/Area${at}/index.php`, '<p>area</p>\n'], [`config/part${at}.ini`, 'a = 1\n']]));
+const HIDDEN = ['templates/Area27/index.php', 'config/part27.ini'];
+
 function requestPages(scratch, out) {
   const orders = ScratchRepo.ofExample(scratch, 'orders', 'php-laravel-shop', 'orders');
   write(orders.root, ORDERS);
@@ -48,8 +54,14 @@ function requestPages(scratch, out) {
   reading.commitAll();
   for (const file of CHANGED) fs.appendFileSync(path.join(reading.root, file), '\n');
   reading.commitAll();
-  const pages = { reading: out(scratch, 'reading.html'), orders: out(scratch, 'orders.html'), nested: out(scratch, 'nested.html') };
+  const crowded = ScratchRepo.ofExample(scratch, 'crowded', 'php-cakephp-pages', 'crowded');
+  write(crowded.root, CROWDED);
+  crowded.commitAll();
+  for (const file of HIDDEN) fs.appendFileSync(path.join(crowded.root, file), '\n');
+  crowded.commitAll();
+  const pages = { crowded: out(scratch, 'crowded.html'), reading: out(scratch, 'reading.html'), orders: out(scratch, 'orders.html'), nested: out(scratch, 'nested.html') };
   reading.run(['open', '--out', pages.reading, '--since', 'HEAD~1']);
+  crowded.run(['open', '--out', pages.crowded, '--since', 'HEAD~1']);
   orders.run(['open', '--out', pages.orders]);
   nested.run(['open', '--out', pages.nested]);
   return pages;

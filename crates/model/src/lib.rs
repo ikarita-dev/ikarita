@@ -66,7 +66,7 @@ pub use parse::{
 pub use parse_bound::ParseBound;
 pub use path::is_relative_path;
 pub use pattern::{Budget, Gives, Listed, PatternFound, PatternItem, over_the_limit};
-pub use request_path::{RouteStart, StepFact, Stop};
+pub use request_path::{NotFollowed, RouteStart, StepFact, Stop};
 pub use route::{HOLE, route_match};
 pub use runner::{CommandRunner, ReaderError, RunError, RunOutput};
 pub use stable_name::{CrateKey, Folder, NameError, Qualifier, StableName};

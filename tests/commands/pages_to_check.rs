@@ -126,3 +126,30 @@ fn each_file_of_a_laravel_app_names_the_pages_to_check() {
         assert_eq!(found.get(file).map(String::as_str), Some(routes), "{file}");
     }
 }
+
+/// The README of the committed map says one time what the lists leave out,
+/// and the page has the same words (33a).
+#[test]
+fn the_map_says_one_time_which_addresses_can_be_missing() {
+    for (example, ways) in [
+        ("php-cakephp-pages", "an association of another table"),
+        (
+            "php-laravel-shop",
+            "a relation of another model, an event, a queue or a facade",
+        ),
+    ] {
+        let words = format!("An address that uses it only through {ways} is not in this list.");
+        let data = &snapshot_of(example)["notFollowed"];
+        assert_eq!(data[0][2], words.as_str(), "{example}");
+        assert_eq!(data.as_array().map(Vec::len), Some(1));
+        let repo = TestRepo::with_example(example);
+        assert_eq!(repo.run(&["map"]).code, Some(0));
+        let files = repo.all_files().into_iter();
+        let named: Vec<String> = files
+            .filter(|(_, bytes)| String::from_utf8_lossy(bytes).contains(&words))
+            .map(|(path, _)| path)
+            .collect();
+        assert_eq!(named.len(), 1, "{example}: {named:?}");
+        assert!(named[0].ends_with("README.md"), "{example}: {named:?}");
+    }
+}

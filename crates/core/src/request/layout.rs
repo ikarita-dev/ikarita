@@ -5,7 +5,7 @@
 use ikarita_model::{StableName, Station};
 
 use super::shapes::{GRID, Rect, on_grid, text_width};
-use super::{Item, Look};
+use super::{Item, Look, More};
 use crate::tree::TopFolder;
 
 mod quiet;
@@ -75,7 +75,7 @@ pub(super) struct Layout<'a> {
 
 impl<'a> Layout<'a> {
     /// Places the items of the App with its frame at `x`, `y`.
-    pub(super) fn new(app: &'a StableName, items: &'a [Item], more: usize, x: i32, y: i32) -> Self {
+    pub(super) fn new(app: &'a StableName, items: &'a [Item], more: More, x: i32, y: i32) -> Self {
         let mut layout = Layout::default();
         let mut columns: [Vec<&Item>; 3] = Default::default();
         for item in items.iter().filter(|item| item.is_big()) {
@@ -100,7 +100,7 @@ impl<'a> Layout<'a> {
             for item in column {
                 next = layout.item(item, left, next, width) + GAP;
             }
-            if at == 0 && more > 0 {
+            if at == 0 && more.count > 0 {
                 next = layout.more(app, more, left, next - GAP, width) + GAP;
             }
             if at == 1 {
@@ -208,7 +208,7 @@ impl<'a> Layout<'a> {
             });
             next += ROW_STEP;
         }
-        if item.more > 0 {
+        if item.more.count > 0 {
             next = self.more(&item.part, item.more, left, next, inner);
         }
         let bottom = next + GRID;
@@ -221,10 +221,10 @@ impl<'a> Layout<'a> {
         bottom
     }
 
-    fn more(&mut self, holder: &'a StableName, more: usize, x: i32, y: i32, width: i32) -> i32 {
+    fn more(&mut self, holder: &'a StableName, more: More, x: i32, y: i32, width: i32) -> i32 {
         self.rows.push(PlacedRow {
             holder,
-            name: format!("+{more} more"),
+            name: more.text(),
             note: None,
             more: true,
             rect: row_at(x, y, width),

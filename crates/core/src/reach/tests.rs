@@ -46,6 +46,7 @@ fn a_route_reaches_a_file_by_the_best_way() {
     let reader = ReaderId::Php;
     let found = reach(&map, &[ReaderFacts { reader, facts }]);
     let rows: Vec<(&str, &[u32], &[u32])> = found
+        .files
         .iter()
         .map(|(path, reached)| (path.as_str(), &*reached.sure, &*reached.approximate))
         .collect();

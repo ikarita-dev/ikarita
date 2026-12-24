@@ -12,7 +12,7 @@ use std::collections::HashSet;
 
 use ikarita_model::{Map, Relation, StableName};
 
-use crate::request::{Request, with_request};
+use crate::request::{Changed, Request, with_request};
 use crate::tree::TopFolder;
 
 pub use folders::{FOLDER_PREFIX, Folder, Folders, folder_name, folders, is_folder, part_folder};
@@ -153,6 +153,9 @@ pub struct Level {
     /// The frames and the words of an App with a request (33a); `None` for
     /// each other level, which keeps the picture of 08a.
     pub request: Option<Request>,
+    /// The picture of the view Change, when it has other boxes: a full
+    /// frame of this one hides something that changed (33a).
+    pub in_change: Option<Box<Level>>,
 }
 
 impl Level {
@@ -221,7 +224,7 @@ impl Level {
 /// and the neighbours use them (20a, "The committed map").
 #[must_use]
 pub fn levels(now: &Map, compared: Option<&Map>) -> Vec<Level> {
-    levels_with(now, compared, None)
+    levels_with(now, compared, None, None)
 }
 
 /// The levels of the page (20a, D252): the levels of the map data, with
@@ -230,7 +233,7 @@ pub fn levels(now: &Map, compared: Option<&Map>) -> Vec<Level> {
 #[must_use]
 pub fn page_levels(now: &Map, compared: Option<&Map>) -> Vec<Level> {
     let folders = folders(now);
-    levels_with(now, compared, Some(&folders))
+    levels_with(now, compared, Some(&folders), None)
 }
 
 /// The levels of `levels` with the folders of now, or with no folder.
@@ -238,6 +241,7 @@ pub(crate) fn levels_with(
     now: &Map,
     compared: Option<&Map>,
     folders: Option<&Folders>,
+    changed: Option<&Changed>,
 ) -> Vec<Level> {
     let now = MapLevels::new(now, folders);
     let before = compared.map(|compared| MapLevels::new(compared, folders));
@@ -247,7 +251,7 @@ pub(crate) fn levels_with(
             let level = one_map::level(&now, before.as_ref(), open);
             // The committed map keeps one picture for each part (33b).
             if folders.is_some() {
-                with_request(&now, before.as_ref(), level)
+                with_request(&now, before.as_ref(), changed, level)
             } else {
                 level
             }

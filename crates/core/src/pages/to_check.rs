@@ -17,7 +17,7 @@ const MOST: usize = 16;
 pub(super) fn to_check(pages: &Pages, part: &Part, blocks: &mut Blocks) {
     let lines: Vec<String> = if is_templates(part) {
         let folder = format!("{}/", part.name.key());
-        let files = pages.reach.range(folder.clone()..);
+        let files = pages.reach.files.range(folder.clone()..);
         files
             .take_while(|(path, _)| path.starts_with(&folder))
             .filter(|(path, _)| !in_a_part_inside(pages, part, path))
@@ -30,7 +30,7 @@ pub(super) fn to_check(pages: &Pages, part: &Part, blocks: &mut Blocks) {
         && !part.is_route_part()
         && part.name.key() == part.code.path
     {
-        let reached = pages.reach.get(&part.code.path);
+        let reached = pages.reach.files.get(&part.code.path);
         let own: BTreeSet<&str> = part
             .entry_points
             .iter()
@@ -52,6 +52,22 @@ pub(super) fn to_check(pages: &Pages, part: &Part, blocks: &mut Blocks) {
         blocks.push("## Addresses to check");
         blocks.lines(&lines);
     }
+}
+
+/// The same words in the README: what the section says, and one time what it
+/// leaves out, so that no page changes with it.
+pub(super) fn about(pages: &Pages, blocks: &mut Blocks) {
+    if pages.reach.files.is_empty() {
+        return;
+    }
+    let limits = pages.reach.not_followed.iter();
+    let limits: BTreeSet<&str> = limits.map(|limit| limit.text.as_str()).collect();
+    let mut words = vec![
+        "A page with the section \"Addresses to check\" names the addresses that use its file: check them after a change of it.",
+    ];
+    words.extend(limits);
+    blocks.push("## Addresses to check");
+    blocks.push(words.join(" "));
 }
 
 fn is_templates(part: &Part) -> bool {

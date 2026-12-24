@@ -2,7 +2,7 @@
 
 use std::collections::{BTreeMap, HashMap};
 
-use ikarita_model::{Interface, Map, StableName, Stop};
+use ikarita_model::{Interface, Map, NotFollowed, StableName, Stop};
 
 use crate::run::ReaderFacts;
 
@@ -17,8 +17,14 @@ pub struct Reached {
     pub approximate: Vec<u32>,
 }
 
-/// The files that a route reaches, by path.
-pub type Reach = BTreeMap<String, Reached>;
+/// The files that a route reaches, and what the readers do not follow.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Reach {
+    /// By path.
+    pub files: BTreeMap<String, Reached>,
+    /// One sentence for an App.
+    pub not_followed: Vec<NotFollowed>,
+}
 
 /// The steps as a graph of numbers.
 #[derive(Default)]
@@ -75,7 +81,7 @@ pub(crate) fn reach(map: &Map, all: &[ReaderFacts]) -> Reach {
             starts.entry(key).or_insert((&start.place.path, to));
         }
     }
-    let mut reach = Reach::new();
+    let mut reach: BTreeMap<String, Reached> = BTreeMap::new();
     for (number, route) in (0..).zip(routes(map)) {
         let Some((declared, to)) = starts.get(&route) else {
             continue;
@@ -98,7 +104,11 @@ pub(crate) fn reach(map: &Map, all: &[ReaderFacts]) -> Reach {
             }
         }
     }
-    reach
+    let limits = all.iter().flat_map(|reader| &reader.facts.not_followed);
+    Reach {
+        not_followed: limits.filter(|_| !reach.is_empty()).cloned().collect(),
+        files: reach,
+    }
 }
 
 #[cfg(test)]

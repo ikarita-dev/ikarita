@@ -33,7 +33,7 @@ fn small() -> Map {
 
 #[test]
 fn the_map_files_are_sorted_by_path_with_the_gitattributes() {
-    let files = map_files(&small(), &Reach::new(), "1.2.3");
+    let files = map_files(&small(), &Reach::default(), "1.2.3");
     let paths: Vec<&str> = files.iter().map(|file| file.path.as_str()).collect();
     assert_eq!(
         paths,
@@ -59,7 +59,7 @@ fn the_map_files_are_sorted_by_path_with_the_gitattributes() {
 
 #[test]
 fn a_line_with_no_direct_relation_links_the_first_relation_behind_it() {
-    let files = map_files(&small(), &Reach::new(), "0.0.0");
+    let files = map_files(&small(), &Reach::default(), "0.0.0");
     let a = file(&files, "crate/a.md");
     assert!(
         a.contains(
@@ -76,7 +76,7 @@ fn a_line_with_no_direct_relation_links_the_first_relation_behind_it() {
 
 #[test]
 fn one_part_with_no_description_has_the_singular() {
-    let files = map_files(&small(), &Reach::new(), "0.0.0");
+    let files = map_files(&small(), &Reach::default(), "0.0.0");
     let readme = file(&files, "README.md");
     assert!(
         readme.contains("\n1 of 4 parts has no description.\n"),
@@ -103,7 +103,7 @@ fn one_part_with_no_description_has_the_singular() {
 
 #[test]
 fn an_indirect_part_has_the_singular() {
-    let files = map_files(&small(), &Reach::new(), "0.0.0");
+    let files = map_files(&small(), &Reach::default(), "0.0.0");
     let y = file(&files, "crate/a/y.md");
     assert!(
         y.contains("\n\nIndirect: 1 more part, through the parts above.\n"),
@@ -120,7 +120,7 @@ fn the_neighbours_of_6_parts_are_not_drawn() {
             .part(user, None)
             .uses(user, "crate:z", FactKind::CargoDependency);
     }
-    let files = map_files(&maker.build(), &Reach::new(), "0.0.0");
+    let files = map_files(&maker.build(), &Reach::default(), "0.0.0");
     let z = file(&files, "crate/z.md");
     assert!(z.contains("This part has too many neighbours"), "{z}");
     let five = file(&files, "crate/u1.md");
@@ -191,7 +191,7 @@ fn the_pages_of_a_large_level_are_fast() {
     let map = large(10_000, 4);
     assert_eq!(map.relations.len(), 39_990);
     let started = Instant::now();
-    let files = map_files(&map, &Reach::new(), "0.0.0");
+    let files = map_files(&map, &Reach::default(), "0.0.0");
     let took = started.elapsed();
     eprintln!(
         "{} map files of a level of 10 000 parts took {took:?}",
@@ -224,7 +224,7 @@ fn the_entry_point_of_a_deep_part_is_on_the_page_of_each_part_above() {
             });
         })
         .build();
-    let files = map_files(&map, &Reach::new(), "0.0.0");
+    let files = map_files(&map, &Reach::default(), "0.0.0");
     let paths = page_paths(&map);
     for (_, path) in &paths {
         let page = file(&files, path);
@@ -238,7 +238,7 @@ fn the_pages_of_a_level_with_many_relations_are_fast() {
     // with 40 relations. The rows of the page need no route.
     let map = large(4_000, 40);
     let started = Instant::now();
-    let files = map_files(&map, &Reach::new(), "0.0.0");
+    let files = map_files(&map, &Reach::default(), "0.0.0");
     let took = started.elapsed();
     eprintln!(
         "{} map files of 4 000 parts and 159 180 relations took {took:?}",
@@ -262,7 +262,7 @@ fn the_page_of_a_data_store_says_what_uses_it_for() {
         .uses("module:a::y", "d1:db", FactKind::Binding)
         .with("module:a::y", |part| part.description = None)
         .build();
-    let files = map_files(&map, &Reach::new(), "1.2.3");
+    let files = map_files(&map, &Reach::default(), "1.2.3");
     let page = file(&files, "data-store/d1-db.md");
     let section = page
         .split("## Used for\n\n")

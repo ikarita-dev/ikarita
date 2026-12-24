@@ -62,17 +62,15 @@ pub(crate) fn facts(
     let classes = Classes::new(repo, run, &kept, files);
     request::add_stations(run, &kept, files, &classes, &folders, &passes, &mut parts);
     let around = request::layouts(repo, run, files, &classes, &passes);
-    let (steps, routes) = {
-        let context = request::Context {
-            repo,
-            run,
-            kept: &kept,
-            files,
-            classes: &classes,
-            folders: &folders,
-        };
-        request::steps(&context, &passes, &around)?
+    let context = request::Context {
+        repo,
+        run,
+        kept: &kept,
+        files,
+        classes: &classes,
+        folders: &folders,
     };
+    let (steps, routes) = request::steps(&context, &passes, &around)?;
     let of_request = request::uses(
         repo,
         run,
@@ -171,6 +169,7 @@ pub(crate) fn facts(
         shown: request::shown(run, &passes),
         steps,
         starts: routes,
+        not_followed: request::not_followed(&context, &apps),
         not_owned,
         not_looked_for: list,
         ..Facts::default()

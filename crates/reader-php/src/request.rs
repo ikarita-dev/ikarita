@@ -11,6 +11,7 @@ use crate::paths::at_or_below;
 mod folders;
 mod layouts;
 mod lines;
+mod not_followed;
 mod objects;
 mod settings;
 mod shown;
@@ -21,6 +22,7 @@ mod templates;
 pub(crate) use folders::add as add_folders;
 pub(crate) use layouts::layouts;
 pub(crate) use lines::{shown, uses};
+pub(crate) use not_followed::not_followed;
 pub(crate) use stations::{add as add_stations, is_mailer};
 pub(crate) use steps::{Context, steps};
 

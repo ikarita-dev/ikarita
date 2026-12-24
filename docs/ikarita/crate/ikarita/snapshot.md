@@ -24,15 +24,15 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line · [`src/snapshot.rs:9`](../../../../src/snapshot.rs#L9)
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:12`](../../../../src/snapshot.rs#L12)
-- [module `ikarita::change_json`](change_json.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:14`](../../../../src/snapshot.rs#L14)
-- [module `ikarita::history`](history.md) · approximate · `use` line, and 1 relation of a part inside · [`src/snapshot.rs:16`](../../../../src/snapshot.rs#L16)
-- [module `ikarita::levels_json`](levels_json.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:17`](../../../../src/snapshot.rs#L17)
-- [module `ikarita::places_json`](places_json.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:18`](../../../../src/snapshot.rs#L18)
-- [module `ikarita::reach_json`](reach_json.md) · approximate · `use` line · [`src/snapshot.rs:19`](../../../../src/snapshot.rs#L19)
-- [module `ikarita::snapshot_map`](snapshot_map.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:20`](../../../../src/snapshot.rs#L20)
-- [module `ikarita::tree_json`](tree_json.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:21`](../../../../src/snapshot.rs#L21)
+- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line, and 1 relation of a part inside · [`src/snapshot.rs:13`](../../../../src/snapshot.rs#L13)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/snapshot.rs:16`](../../../../src/snapshot.rs#L16)
+- [module `ikarita::change_json`](change_json.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:18`](../../../../src/snapshot.rs#L18)
+- [module `ikarita::history`](history.md) · approximate · `use` line, and 1 relation of a part inside · [`src/snapshot.rs:20`](../../../../src/snapshot.rs#L20)
+- [module `ikarita::levels_json`](levels_json.md) · approximate · 1 relation of a part inside · [`src/snapshot/levels.rs:9`](../../../../src/snapshot/levels.rs#L9)
+- [module `ikarita::places_json`](places_json.md) · approximate · 1 relation of a part inside · [`src/snapshot/levels.rs:10`](../../../../src/snapshot/levels.rs#L10)
+- [module `ikarita::reach_json`](reach_json.md) · approximate · `use` line · [`src/snapshot.rs:21`](../../../../src/snapshot.rs#L21)
+- [module `ikarita::snapshot_map`](snapshot_map.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:22`](../../../../src/snapshot.rs#L22)
+- [module `ikarita::tree_json`](tree_json.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:23`](../../../../src/snapshot.rs#L23)
 
 Indirect: 34 more parts, through the parts above.
 
@@ -47,3 +47,29 @@ Indirect: 15 more parts, through the parts above.
 ## Neighbours
 
 This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.
+
+## Inside
+
+This part has 1 part inside, 4 related parts outside and 4 relations.
+
+```mermaid
+flowchart TB
+  crate__ikarita_core("crate ikarita-core · library"):::outside
+  crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita__levels_Ujson["module levels_json"]:::outside
+  crate__ikarita__places_Ujson["module places_json"]:::outside
+  subgraph crate__ikarita__snapshot ["module snapshot"]
+    crate__ikarita__snapshot__levels["module levels"]
+  end
+  crate__ikarita__snapshot__levels -.-> crate__ikarita_core
+  crate__ikarita__snapshot__levels -.-> crate__ikarita_model
+  crate__ikarita__snapshot__levels -.-> crate__ikarita__levels_Ujson
+  crate__ikarita__snapshot__levels -.-> crate__ikarita__places_Ujson
+  classDef outside stroke-dasharray:4 3
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita::snapshot::levels`](snapshot/levels.md) · Puts the pictures of the map with their places into the data of the page, with the second picture that only the view Change draws. · uses 4, used by 0

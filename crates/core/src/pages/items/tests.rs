@@ -62,7 +62,7 @@ fn section(page: &str) -> Vec<&str> {
 #[test]
 fn the_page_above_lists_the_items_of_each_part_in_order_with_their_part() {
     let map = two_owners();
-    let files = map_files(&map, &Reach::new(), "0.0.0");
+    let files = map_files(&map, &Reach::default(), "0.0.0");
     let paths = page_paths(&map);
     let path = |name: &str| {
         paths

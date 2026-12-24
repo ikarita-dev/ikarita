@@ -18,7 +18,7 @@ The description file:
 
 > Finds the routes that reach each file of an app, thus the pages that a person must check after a change. It follows the steps of the readers from each route, first the sure steps and then all.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 57fb140.
+Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 57fb140. The code changed after this text.
 
 The doc comment:
 
@@ -33,7 +33,7 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/reach.rs:5`](../../../../crates/core/src/reach.rs#L5)
 - [module `ikarita-core::run`](run.md) · approximate · `use` line · [`crates/core/src/reach.rs:7`](../../../../crates/core/src/reach.rs#L7)
 
-Indirect: 26 more parts, through the parts above.
+Indirect: 27 more parts, through the parts above.
 
 ## Used by
 

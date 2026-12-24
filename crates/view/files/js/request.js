@@ -49,9 +49,9 @@ function quietPlaces(places, model) {
 }
 
 // A row of a frame; a click on `+N more` opens the folder.
-function rowNode(row, open) {
+function rowNode(row, open, holder) {
   const content = row.more ? actionButton('more-row', row.text, () => open(row.part))
-    : element('div', 'frame-row', [pathName(row.text, 'row-name'), row.note && element('span', 'item-text', row.note)]);
+    : element('div', 'frame-row', [pathName(row.text, 'row-name'), row.note && element('span', 'item-text', row.note)], { 'data-path': `${pathOf(holder)}/${row.text}` });
   return svgElement('foreignObject', { x: row.x, y: row.y, width: row.width, height: ROW_HEIGHT }, content);
 }
 

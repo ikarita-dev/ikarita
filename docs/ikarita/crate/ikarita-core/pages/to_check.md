@@ -18,7 +18,7 @@ The description file:
 
 > Writes in the committed map which addresses to check after a change of a template, a controller or a model. A list with more than 16 addresses is one sentence, so a new route does not change many pages.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 31f88ba.
+Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 31f88ba. The code changed after this text.
 
 The doc comment:
 
@@ -37,6 +37,9 @@ None.
 ## Used by
 
 - [module `ikarita-core::pages::part_page`](part_page.md) · approximate · `use` line · [`crates/core/src/pages/part_page.rs:13`](../../../../../crates/core/src/pages/part_page.rs#L13)
+- [module `ikarita-core::pages::readme`](readme.md) · approximate · `use` line · [`crates/core/src/pages/readme.rs:10`](../../../../../crates/core/src/pages/readme.rs#L10)
+
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 
@@ -44,10 +47,12 @@ None.
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_core__pages__part_Upage["module part_page"]
+  crate__ikarita_core__pages__readme["module readme"]
   crate__ikarita_core__pages__text["module text"]
   crate__ikarita_core__pages__to_Ucheck["module to_check"]:::this
   crate__ikarita_core__reach["module reach"]:::outside
   crate__ikarita_core__pages__part_Upage -.-> crate__ikarita_core__pages__to_Ucheck
+  crate__ikarita_core__pages__readme -.-> crate__ikarita_core__pages__to_Ucheck
   crate__ikarita_core__pages__to_Ucheck -.-> crate__ikarita_model
   crate__ikarita_core__pages__to_Ucheck -.-> crate__ikarita_core__pages__text
   crate__ikarita_core__pages__to_Ucheck -.-> crate__ikarita_core__reach

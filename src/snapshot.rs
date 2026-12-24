@@ -2,21 +2,23 @@
 //! interactive page draws. `open` makes it and puts it into the page;
 //! `share` makes it with the same code and locks it (D84, D89).
 
+mod levels;
+
 use serde::Serialize;
 use serde_json::Value;
 
+use levels::{Placed, SnapshotLevel};
+
 use ikarita_core::{
     Change, CoreMap, Folder, Folders, Level, LevelPlaces, PartTree, folders, home_open,
-    page_change, page_levels, part_folder,
+    page_change, part_folder, view_levels,
 };
 use ikarita_model::{Map, Part, Role, StableName};
 
 use crate::change_json::ChangeData;
 use crate::history::time::utc_time;
 use crate::history::{Compared, DescriptionAge};
-use crate::levels_json::LevelData;
-use crate::places_json::SnapshotPlaces;
-use crate::reach_json::{ReachData, reach_data};
+use crate::reach_json::{ReachData, not_followed_data, reach_data};
 use crate::snapshot_map::{MapData, People};
 use crate::tree_json::TreeData;
 
@@ -87,7 +89,7 @@ impl Views {
     /// when there is one and it could be made.
     #[must_use]
     pub fn of(now: &CoreMap, before: Option<&CoreMap>) -> Views {
-        let mut all = page_levels(&now.map, before.map(|before| &before.map));
+        let mut all = view_levels(now, before);
         all.sort_by(|a, b| a.open.cmp(&b.open));
         Views {
             change: before.map(|before| page_change(now, before)),
@@ -169,6 +171,8 @@ struct Snapshot<'a> {
     /// the map does not follow (33b, D786).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     reach: ReachData<'a>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    not_followed: Vec<(&'a str, &'a str, &'a str)>,
     compared: &'a Compared,
     change: Option<ChangeData<'a>>,
     levels: Vec<SnapshotLevel<'a>>,
@@ -236,14 +240,6 @@ fn top_of<'m>(map: &'m Map, name: &StableName) -> Option<&'m Part> {
     None
 }
 
-/// `SnapshotLevel { open, places, data }`.
-#[derive(Serialize)]
-struct SnapshotLevel<'a> {
-    open: Option<&'a StableName>,
-    places: SnapshotPlaces<'a>,
-    data: LevelData<'a>,
-}
-
 /// The bytes of the snapshot (14a, "The encoding"): no space and no line
 /// end between the tokens, the keys in the order of 14a, and one LF at the
 /// end.
@@ -255,7 +251,7 @@ pub fn snapshot_json(
     tree: &PartTree,
     leaving: &[Value],
 ) -> String {
-    let places = views.places(now, header.repository, tree);
+    let placed = Placed::of(now, views, header.repository, tree);
     let (now, reach) = (&now.map, &now.reach);
     // A share and a page in a file leave the computer (D596).
     let people = match header.mode {
@@ -280,21 +276,13 @@ pub fn snapshot_json(
         tree: TreeData::of(tree),
         now: MapData::of(now, people, &tree.in_files),
         reach: reach_data(reach),
+        not_followed: not_followed_data(reach),
         compared: &header.compared,
         change: views
             .change
             .as_ref()
             .map(|change| ChangeData::snapshot(change, people)),
-        levels: views
-            .levels
-            .iter()
-            .zip(&places)
-            .map(|(level, placed)| SnapshotLevel {
-                open: level.open.as_ref(),
-                places: SnapshotPlaces::of(placed),
-                data: LevelData::of(level, now),
-            })
-            .collect(),
+        levels: placed.levels(views, now),
         ages: header.ages,
         code_links: &header.code_links,
         description_files: &header.description_files,

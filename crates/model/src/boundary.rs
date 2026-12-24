@@ -21,7 +21,7 @@ use crate::kind::{Kind, PartKind};
 use crate::map::{EntryPoint, Fact, NotLookedFor, Page, Place, Span};
 use crate::package::{PackageFact, RunsFact, VariableFact, WorkerMainFact};
 use crate::parse::ParseServer;
-use crate::request_path::{RouteStart, StepFact};
+use crate::request_path::{NotFollowed, RouteStart, StepFact};
 use crate::runner::{CommandRunner, ReaderError};
 use crate::stable_name::{Folder, StableName};
 use crate::values::{
@@ -136,6 +136,8 @@ pub struct Facts {
     /// The path of each request, for the addresses to check (33b).
     pub starts: Vec<RouteStart>,
     pub steps: Vec<StepFact>,
+    /// The ways of a request that the steps leave out (33b).
+    pub not_followed: Vec<NotFollowed>,
 }
 
 /// The word of a known folder of an App of `hosts` (27b, D431), for
@@ -255,63 +257,9 @@ impl PartFact {
             left_out: Vec::new(),
         }
     }
-
-    /// Puts each list of the part in the order of 03a, with no equal
-    /// items.
-    pub fn sort(&mut self) {
-        sort_unique(&mut self.outputs);
-        sort_unique(&mut self.stations);
-        sort_unique(&mut self.facts);
-        sort_unique(&mut self.tags);
-        sort_unique(&mut self.entry_points);
-        sort_unique(&mut self.pages);
-        sort_unique(&mut self.own_files);
-        sort_unique(&mut self.shared_names);
-        sort_unique(&mut self.left_out);
-    }
-}
-
-fn sort_unique<T: Ord>(list: &mut Vec<T>) {
-    list.sort();
-    list.dedup();
 }
 
 impl Facts {
-    /// Puts each list in the order of 03a. It removes only equal items:
-    /// keeping the lowest line for each (from, to or toName, fact, file)
-    /// is a rule of the reader (02b), not of this sort. Two parts with the
-    /// same stable name both stay, so that `check_unique_names` can still
-    /// find them.
-    pub fn sort(&mut self) {
-        for part in &mut self.parts {
-            part.sort();
-        }
-        self.parts.sort_by(|a, b| a.name.cmp(&b.name));
-        sort_unique(&mut self.uses);
-        sort_unique(&mut self.not_owned);
-        sort_unique(&mut self.left);
-        sort_unique(&mut self.not_looked_for);
-        sort_unique(&mut self.served);
-        sort_unique(&mut self.packages);
-        sort_unique(&mut self.variables);
-        sort_unique(&mut self.runs);
-        sort_unique(&mut self.mains);
-        sort_unique(&mut self.addresses);
-        sort_unique(&mut self.path_calls);
-        sort_unique(&mut self.routes);
-        sort_unique(&mut self.var_addresses);
-        sort_unique(&mut self.joins);
-        sort_unique(&mut self.hosts);
-        sort_unique(&mut self.folder_words);
-        sort_unique(&mut self.inside);
-        sort_unique(&mut self.local_calls);
-        sort_unique(&mut self.listens);
-        sort_unique(&mut self.reads);
-        sort_unique(&mut self.shown);
-        sort_unique(&mut self.starts);
-        sort_unique(&mut self.steps);
-    }
-
     /// Checks that each stable name is unique (02d).
     ///
     /// # Errors

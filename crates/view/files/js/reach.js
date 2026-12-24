@@ -14,6 +14,7 @@ function readReach(data, parts) {
     routes,
     apps: new Map(),
     files: data.reach || [],
+    notFollowed: data.notFollowed || [],
     changed: new Set(changed.flatMap((item) => item.files || (parts.has(item.part) ? [parts.get(item.part).code.path] : []))),
   };
 }
@@ -73,6 +74,16 @@ function usedWords(part, world, changed) {
   return files[0].split('/').pop();
 }
 
+// What the list of a class can miss (D788), in the words of the reader: not
+// for templates, whose list is complete, and not for the code that answers.
+function missingWords(part, world) {
+  const app = nearestApp(part, world.parts);
+  const { files, notFollowed } = world.reach;
+  const own = app && !hasFiles(part) && !answers(part, world) && notFollowed.find(([name]) => name === app.name);
+  if (!own || ![[part.code.path], ...files].some(([path]) => path.endsWith(own[1]) && holdsPath(part, path))) return null;
+  return element('p', 'not-in-list', own[2]);
+}
+
 // The routes by the code that answers them, as on the card of the way in.
 function reachSection(part, world) {
   const changed = world.view === 'change';
@@ -89,7 +100,8 @@ function reachSection(part, world) {
   }
   const numbers = routeNumbers(part, world, changed);
   const used = usedWords(part, world, changed);
-  if (numbers.size === 0) return quiet(`The map found no route that uses ${used}.`);
+  const missing = missingWords(part, world);
+  if (numbers.size === 0) return section('to-check', 'Addresses to check', null, [element('p', 'none-here', `The map found no route that uses ${used}.`), missing]);
   const { sure, unsure, many, words } = checkList(numbers, mine, world.reach);
   const rows = routeGroups(sure.concat(unsure)).sort((a, b) => Boolean(b.sure) - Boolean(a.sure));
   const mixed = sure.length > 0;
@@ -107,11 +119,21 @@ function reachSection(part, world) {
     element('p', 'route-hint', hints.filter(Boolean).join(' ')),
     draw(rows.slice(0, first)),
     rows.length > first && element('details', 'more-items', [element('summary', null, `+${rows.length - first} more`), draw(rows.slice(first))]),
+    missing,
   ]);
 }
 
 const answers = (part, world) => insideParts(part.name, world.parts).concat(part)
   .some(({ entryPoints }) => entryPoints.some((item) => item.interface === 'rest'));
+
+// The sign of each changed file and folder in a row of a frame: it has no box.
+function markRows(svg, { changed }) {
+  for (const row of svg.querySelectorAll('.frame-row')) {
+    const { path } = row.dataset;
+    const marked = path.endsWith('/') ? [...changed].some((file) => file.startsWith(path)) : changed.has(path);
+    if (marked) row.firstChild.replaceWith(element('span', 'row-sign', '~', { title: 'changed' }));
+  }
+}
 
 // The numbers on the boxes of the path: the changed or the selected part,
 // and the code and the pages that its routes go through (33a, D790).

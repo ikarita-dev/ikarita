@@ -20,6 +20,10 @@ In [Laravel app `shop`](php-app/@root.md):
 - The pages: [templates `resources/views`](php-app/@root/resources/views.md)
 - The files for the browser: [static folder `public`](php-app/@root/public.md)
 
+## Addresses to check
+
+A page with the section "Addresses to check" names the addresses that use its file: check them after a change of it. An address that uses it only through a relation of another model, an event, a queue or a facade is not in this list.
+
 ## What the map did not look for
 
 - PHP code in configuration files

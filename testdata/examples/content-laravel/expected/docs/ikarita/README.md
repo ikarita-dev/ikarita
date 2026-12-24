@@ -18,6 +18,10 @@ In [Laravel app `recipes`](php-app/@root.md):
 - The code that answers: [Laravel controllers `app/Http/Controllers`](php-app/@root/app/+h+ttp/+c+ontrollers.md)
 - The pages: [templates `resources/views`](php-app/@root/resources-views.md)
 
+## Addresses to check
+
+A page with the section "Addresses to check" names the addresses that use its file: check them after a change of it. An address that uses it only through an event, a queue or a facade is not in this list.
+
 ## What the map did not look for
 
 - PHP code in configuration files

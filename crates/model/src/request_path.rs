@@ -41,6 +41,17 @@ pub struct StepFact {
     pub sure: bool,
 }
 
+/// The ways of a request that a reader does not follow in an App: a person
+/// who reads the addresses of a file must know that one can be missing.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct NotFollowed {
+    pub app: StableName,
+    /// The end of the paths of the code that it is about: `.php`.
+    pub ending: String,
+    /// One sentence for the page and the committed map.
+    pub text: String,
+}
+
 /// One route with the first place of its path.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct RouteStart {

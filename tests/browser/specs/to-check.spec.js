@@ -99,3 +99,41 @@ test('an app whose requests the map does not follow says so one time, and not on
   await show('models', 'note.rb', 'change');
   await expect(section(page)).toHaveCount(0);
 });
+
+test('the list of a table says what it can miss; a template and a controller do not', async ({ page }) => {
+  const words = 'An address that uses it only through an association of another table is not in this list.';
+  for (const view of ['impact', 'change']) {
+    await at(page, `view=${view}&open=php-folder:src/Model/Table&sel=php-file:src/Model/Table/LoansTable.php`);
+    await expect(section(page).locator('.not-in-list')).toHaveText(words);
+    expect(await section(page).evaluate((node) => node.lastElementChild.className)).toBe('not-in-list');
+  }
+  for (const position of [`sel=${ELEMENT}`, 'open=php-folder:src/Controller&sel=php-file:src/Controller/BooksController.php']) {
+    await at(page, `view=impact&${position}`);
+    await expect(section(page).locator('.route').first()).toBeVisible();
+    await expect(section(page).locator('.not-in-list')).toHaveCount(0);
+  }
+});
+
+test('the view Change shows a changed folder and file that a full frame hides, and no other box moves', async ({ page }) => {
+  const area = box(page, 'template-folder:templates/Area27');
+  const row = (name) => page.locator('#map .frame-row', { hasText: name });
+  const places = () => page.locator('#map .box').evaluateAll((all) => all.map((item) => [item.dataset.part, item.getAttribute('transform')]));
+  await open(page, pages().crowded, 'view=structure');
+  await expect(area).toHaveCount(0);
+  await expect(row('part27.ini')).toHaveCount(0);
+  const before = new Map(await places());
+  await page.getByRole('tab', { name: 'Change' }).click();
+  await expect(area).toHaveClass(/m-changed/);
+  await expect(row('part27.ini').locator('.row-sign')).toHaveText('~');
+  await expect(page.locator('#map .row-sign')).toHaveCount(1);
+  const after = new Map(await places());
+  const gone = [...before.keys()].filter((name) => !after.has(name));
+  expect(gone).toHaveLength(1);
+  for (const [name, place] of after) expect(place, name).toBe(before.get(name) || before.get(gone[0]));
+  // The selection and the way back.
+  await area.click();
+  await expect(page.locator('.card h2')).toHaveText('Area27');
+  await page.getByRole('tab', { name: 'Structure' }).click();
+  await expect(area).toHaveCount(0);
+  expect(await places()).toEqual([...before]);
+});

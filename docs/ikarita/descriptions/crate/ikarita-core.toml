@@ -14,6 +14,13 @@ at = 2026-12-25T01:13:43+09:00
 commit = "57fb140ffabb306a09c959f9f217bcd95a00aa56"
 code = "sha256:e3984dc5aa40eaeb"
 
+["module:ikarita-core::request::changed"]
+text = "Shows a changed folder or file in the view Change when its frame is too full: it takes the place of one with no change, so a person sees each change and no other box moves."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T02:52:42+09:00
+commit = "2ea6a64928edcec4ff32fba5eaee8409e98a1aab"
+code = "sha256:ebd9a0183c5101bd"
+
 ["module:ikarita-core::tree"]
 text = "Makes the list \"Parts\": the folders and files of the repository as GitHub lists them, with the row of each part and the reason of each folder with no part. The quiet boxes of a picture come from the same rows."
 by = "claude-code/claude-opus-5-6"
