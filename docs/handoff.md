@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-24"
 description: "The state of the work on ikarita: the published version, the release that is prepared, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T08:02:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T09:06:49+09:00" }
 ---
 
 # Handoff — the state of 2026-12-24
@@ -86,7 +86,8 @@ The order of the next releases (the owner, 2026-12-23):
 1. **PHP (issue #9), in three small releases** (specs `31a` to `31g`):
    release A is `0.1.0-alpha.20` (section 2). Release B, `0.1.0-alpha.21`,
    is built on `feat/php-b`: the routes, the views and the commands.
-   Release C is `0.1.0-alpha.22`. Issue #9 stays open until release C.
+   Release C, `0.1.0-alpha.22`, is
+   built on `feat/php-c` (31f). Issue #9 stays open until release C.
 2. **Python (issue #10).** Its release A is in build on `feat/python-a`.
 3. **Release B of the content folders and the static folders:** Go, Rust
    and the source folder of a Wrangler file (D510).

@@ -97,7 +97,7 @@ read yet:
 - The routes of Express, Hono, Fastify, Remix and React Router, and the
   server routes of Nuxt.
 - A job of another scheduler than Wrangler, `vercel.json`, Solid Queue,
-  sidekiq-cron, sidekiq-scheduler and whenever, for example a cron of a
+  sidekiq-cron, sidekiq-scheduler, whenever, Laravel and Symfony, for example a cron of a
   server or a timer in code.
 - The code of another language, for example Python. The map
   names it with its number of files, for example `not read: Python 40
@@ -475,16 +475,15 @@ not show yet:
 The jobs come only from declared schedules: the crons and the queue
 consumers of a Wrangler file, the crons of `vercel.json`, and the
 schedule files of Solid Queue, sidekiq-cron, sidekiq-scheduler and
-whenever. A cron of a server, a timer in code, another scheduler package
+whenever, and the schedules of Laravel and of the Scheduler of Symfony. A cron of a server, a timer in code, another scheduler package
 and the jobs of other hosts are not on the map. A schedule of GitHub Actions is CI, not a job of the app. The first page
 of the map lists what the map did not look for.
 
-The map shows the content folders that TypeScript, JavaScript and Ruby
-code reads, and the static folders of their websites and of PHP apps. It
-does not show yet:
+The map shows the content folders that TypeScript, JavaScript, Ruby and
+PHP code reads, and the static folders of their websites. It does not
+show yet:
 
-- the content folders of PHP, the content and static folders of Go and
-  Rust code, and the source folder of a Wrangler file;
+- the content and static folders of Go and Rust code, and the source folder of a Wrangler file;
 - a content folder whose path is not a fixed text in the code. The first
   page of the map names the call;
 - a static folder that a configuration moves, for example `publicDir` of
@@ -529,16 +528,19 @@ convention, `require` of a fixed path, the services of the packages, and
 the static folder. The JavaScript that the app builds is inside its box.
 The card of a controller of Laravel, Symfony or CakePHP lists its routes
 and its views, and the card of a command its name. A part of a route that
-the code gives only when it runs shows as `…`.
+the code gives only when it runs shows as `…`. The declared schedules of
+Laravel and Symfony are jobs. The map also shows the services that PHP
+code reaches by an address, the content folders that it reads, and a line
+from the JavaScript of an app to the route that answers its call.
 ikarita runs no PHP code and never opens `.env`. When only
 `.env.example` or the configuration names the database engine, the card
 says that it is a default. It does not find yet:
 
-- the schedules, the services by address and the content folders of PHP: a
-  later release;
 - the routes that a package adds (`Auth::routes()`, Filament, API
   Platform, a Symfony bundle) and the routes of another framework, for
   example Slim. The first page of the map names each place that it found;
+- a schedule whose time or command the code makes when it runs, and the
+  schedules of CakePHP, which has none in its code;
 - the content of a Blade, Twig or CakePHP template;
 - a class that a service container, a facade, a hook or a name in a
   string gives, so the hooks of WordPress and Drupal and the XML
