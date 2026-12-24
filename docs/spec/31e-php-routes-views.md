@@ -4,7 +4,7 @@ title: "ikarita spec 31e — the PHP reader, release B: routes, views and comman
 description: "How release B of the PHP reader reads the routes of Laravel (routes/*.php), Symfony (the attribute Route, routes.yaml, routes.php) and CakePHP (config/routes.php with its fallbacks) into REST entry points on the controller files, lists the Blade, Twig and CakePHP templates and the Inertia pages that a controller renders as its pages, and lists the commands of the three frameworks as CLI entry points; with the forms that give nothing and their entries. The fifth of seven files on the PHP reader; the owner accepted the plan on 2026-12-23."
 tags: [ikarita, spec, php, issue-9]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T08:15:17+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T16:51:50+09:00" }
 ---
 
 This file is the fifth of seven files on the PHP reader (release B,
@@ -117,7 +117,8 @@ are the list form `[X::class, 'y']`.
 # CakePHP
 
 The files are `config/routes.php` and the `config/routes.php` of each
-plugin of the App.
+plugin of the App, and each file that one of them includes with a fixed
+path (`__DIR__ . '/routes/api.php'`, `CONFIG . 'routes/api.php'`, D735).
 
 | Form | Gives |
 | --- | --- |
@@ -143,6 +144,49 @@ as the fallbacks. The names follow the route class of the scope
 (`DashedRoute`, `InflectedRoute`, else as the class writes them). `routes()`
 of the plugin class counts, as the `config/routes.php` of a plugin at any
 depth of `plugins/`.
+
+**The keys of a path** (D730). These forms give the same routes:
+
+| Form | Where it is a key |
+| --- | --- |
+| `/{controller}/{action}/*` | CakePHP 3, 4 and 5 |
+| `/:controller/:action/*`, also with the options `'controller' => ':controller'`, `'action' => ':action'` | CakePHP 3 and 4, in a path with no `{name}`; in CakePHP 5 a fixed text |
+| `{prefix}` and `{plugin}` | the same |
+
+A key wins over the option with its name. A pattern that is a list of words
+(`['action' => 'view|edit']`, `setPatterns`) keeps only these words; each
+other pattern keeps all. `routeClass` in the options is the class of that
+route. A prefix in small letters (`admins`) is the folder `Admins`, and with
+`DashedRoute` the target `order-items` is `OrderItems`.
+
+**Which route answers** (D731, D732). CakePHP tries the route with the
+longest fixed start first, then the order of the code; the first one that
+fits the path wins, also when its controller does not exist. So a route of a
+key or of the fallbacks is not on the map when another route always answers
+its path: `/pages/*` hides `/pages/display/*`. A route with a pattern, a
+host, a method or a branch around it hides nothing. An action with two paths
+that both work shows both. `index` shows as `/orders/index/*` only when no
+shorter route reaches it.
+
+**A scope with no `/`** (D733): `scope('admins', …)` at the root gives no
+route, because CakePHP never reaches it.
+
+**What the map says** when it finds no way in:
+
+| Case | Entry |
+| --- | --- |
+| A controller that no route reaches, in an app with routes (D734) | `controllers that no route of the map reaches` |
+| A target that the code makes when it runs, or that the map does not have | `routes whose controller is not on the map` |
+| `require $file` | `requires whose path is not a fixed text` |
+
+An action that comes from a base class or from a trait still gives no route
+(D653). A project with its own function for `connect` gives none either; its
+controllers then have the first entry. Three public apps were counted by
+hand on 2026-12-24, public actions with a route before and after: Tatoeba
+(CakePHP 4) 177 and 190 of 190; Croogo (CakePHP 3) 157 and 157 of 179, the
+other ones are behind a function of its own or in an example folder, and one
+has no route; Passbolt (CakePHP 5) 272 and 272 of 280, the other ones are
+seven methods that are no action and one controller that no route names.
 
 # Views (D578)
 
@@ -215,8 +259,9 @@ Each slice ends with a commit and with passing tests.
 - **Shared code** (D586): the inflection rules and the YAML subset of the
   Ruby reader move to one shared place; the YAML subset learns a one-line
   list as a value (`methods: [GET, HEAD]`).
-- **Examples:** `php-laravel-routes`, `php-symfony-routes` and
-  `php-cakephp-routes` show each form of the tables above.
+- **Examples:** `php-laravel-routes`, `php-symfony-routes`,
+  `php-cakephp-routes` and `php-cakephp-colon-keys` show each form of the
+  tables above.
 - **The proof on real apps** (2026-12-24), with lists that the projects
   publish: BookStack (its API page) 87 of 87 routes, wallabag (its API
   page) 30 of 30, Passbolt (its OpenAPI file) 37 of 37, one of them as

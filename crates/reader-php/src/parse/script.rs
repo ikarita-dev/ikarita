@@ -13,6 +13,9 @@ use super::value::Value;
 pub(crate) struct Script {
     pub body: Vec<Value>,
     pub methods: Vec<(String, Vec<Value>)>,
+    /// The first and the last line of each branch and of each loop: this code
+    /// does not always run.
+    pub branches: Vec<(u32, u32)>,
     /// True when the tree has an error, or a value is too deep.
     pub partial: bool,
 }
@@ -47,6 +50,7 @@ pub(super) fn script(tree: &Tree, source: &str) -> Script {
                     eval.limit = limit;
                     methods(node, &mut eval, &mut script);
                     script.partial |= eval.over;
+                    script.branches.append(&mut eval.branches);
                 }
                 _ => {}
             }
@@ -55,6 +59,7 @@ pub(super) fn script(tree: &Tree, source: &str) -> Script {
         eval.limit = limit;
         eval.steps(space, ROOM, &mut script.body);
         script.partial |= eval.over;
+        script.branches.append(&mut eval.branches);
     }
     script
 }

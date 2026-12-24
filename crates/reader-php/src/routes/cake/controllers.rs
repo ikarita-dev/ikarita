@@ -1,5 +1,8 @@
+use std::collections::BTreeSet;
+
 use crate::child::PhpFiles;
 use crate::parse::Decl;
+use crate::paths::file_name;
 
 /// The public methods of a controller of CakePHP that are no action.
 const NO_ACTION: [&str; 9] = [
@@ -22,6 +25,20 @@ pub(super) struct Controller {
     /// Its name without `Controller`.
     pub name: String,
     pub actions: Vec<String>,
+    /// Its file and its line.
+    pub path: String,
+    pub line: u32,
+    /// True for a controller with no action of its own that is the base of
+    /// another one, and for the controller of the error pages: CakePHP calls
+    /// it with no route. Also for a class in the file of another one:
+    /// CakePHP does not find it.
+    pub needs_none: bool,
+}
+
+impl Controller {
+    pub(super) fn class(&self) -> String {
+        format!("{}{}Controller", self.folder, self.name)
+    }
 }
 
 /// The actions that a controller declares itself.
@@ -44,16 +61,28 @@ pub(crate) fn controller(decl: &Decl) -> Option<(&str, &str)> {
 }
 
 pub(super) fn find(mine: &[&str], files: &PhpFiles) -> Vec<Controller> {
-    let mut found: Vec<Controller> = mine
-        .iter()
-        .filter_map(|path| files.code(path))
-        .flat_map(|file| &file.decls)
-        .filter_map(|decl| {
+    let decls = || {
+        mine.iter()
+            .filter_map(|path| Some((*path, files.code(path)?)))
+            .flat_map(|(path, file)| file.decls.iter().map(move |decl| (path, decl)))
+    };
+    let bases: BTreeSet<&str> = decls()
+        .flat_map(|(_, decl)| &decl.extends)
+        .map(String::as_str)
+        .collect();
+    let mut found: Vec<Controller> = decls()
+        .filter_map(|(path, decl)| {
             let (folder, name) = controller(decl)?;
+            let actions: Vec<String> = actions(decl).map(str::to_owned).collect();
+            let is_own = file_name(path).strip_suffix("Controller.php") == Some(name);
+            let is_base = actions.is_empty() && bases.contains(decl.name.as_str());
             Some(Controller {
                 folder: folder.to_owned(),
                 name: name.to_owned(),
-                actions: actions(decl).map(str::to_owned).collect(),
+                actions,
+                path: path.to_owned(),
+                line: decl.line,
+                needs_none: is_base || name == "Error" || !is_own,
             })
         })
         .collect();

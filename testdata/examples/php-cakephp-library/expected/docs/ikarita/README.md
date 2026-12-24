@@ -19,6 +19,8 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - calls over the network with no fixed address or path in the code
 - calls through a trait
 - classes and functions that a service container, a facade, a hook or a name in a string gives
+- controllers that no route of the map reaches
+  - [`plugins/Fines/src/Controller/FinesController.php:10`](../../plugins/Fines/src/Controller/FinesController.php#L10)
 - cron jobs of the server: no file of the repository declares them
 - entry points of frameworks with no pattern
 - outside services and databases that no package of the catalog names

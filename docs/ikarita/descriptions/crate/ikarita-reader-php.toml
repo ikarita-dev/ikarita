@@ -336,12 +336,33 @@ at = 2026-12-24T07:50:42+09:00
 commit = "e0f4249c2b4faa6106b1b2379843898bcc5c0db1"
 code = "sha256:5632b403b5373419"
 
+["module:ikarita-reader-php::routes::cake::connect"]
+text = "Keeps each route that a CakePHP route file connects, with its path, its target, its options and its place in the code. The routes of the map come from this list only after all files are read, because a later route can answer before an earlier one."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T16:52:09+09:00
+commit = "4e6b92e92bb4e25f109c52fc3ad1d55cb5ab4557"
+code = "sha256:792e5935b2952a4c"
+
 ["module:ikarita-reader-php::routes::cake::controllers"]
 text = "Lists the controllers of a CakePHP app with the actions that a fallback route can reach."
 by = "claude-code/claude-opus-5-6"
 at = 2026-12-24T07:49:02+09:00
 commit = "61079ffbd51c25f48f21ed2d4545947d7f96f232"
 code = "sha256:6cce7904492ab41e"
+
+["module:ikarita-reader-php::routes::cake::expand"]
+text = "Turns the connected routes of a CakePHP app into the routes of the map: one for each controller and each action that a key such as :controller can name. It leaves out a route that another one always answers first, and names each controller that no route reaches."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T16:52:10+09:00
+commit = "4e6b92e92bb4e25f109c52fc3ad1d55cb5ab4557"
+code = "sha256:f81ec6881355e259"
+
+["module:ikarita-reader-php::routes::cake::limits"]
+text = "Reads what the options of a CakePHP route let it answer: the patterns of its keys, its host and its list of controllers or actions. A route with a limit hides no other route."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T16:52:11+09:00
+commit = "4e6b92e92bb4e25f109c52fc3ad1d55cb5ab4557"
+code = "sha256:9189837b15b2639f"
 
 ["module:ikarita-reader-php::routes::cake::resources"]
 text = "Gives the routes of a resource of CakePHP, with its options and the routes inside one item."
@@ -356,6 +377,13 @@ by = "claude-code/claude-opus-5-6"
 at = 2026-12-24T07:49:03+09:00
 commit = "61079ffbd51c25f48f21ed2d4545947d7f96f232"
 code = "sha256:59a081ed25f86e12"
+
+["module:ikarita-reader-php::routes::cake::template"]
+text = "Reads the keys in the path of a CakePHP route ({id}, or :id before CakePHP 5) and says which route answers a path first. The longest fixed start wins, then the order of the code."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T16:52:11+09:00
+commit = "4e6b92e92bb4e25f109c52fc3ad1d55cb5ab4557"
+code = "sha256:75cddb4cee4b4477"
 
 ["module:ikarita-reader-php::routes::laravel"]
 text = "Finds the routes of a Laravel app: it follows the route files that the bootstrap file and the providers load."

@@ -132,6 +132,11 @@ impl Budget {
         Self::spend(&mut self.steps, count, &mut self.spent)
     }
 
+    /// Stops the pattern: another budget of the same work is spent.
+    pub fn stop(&mut self) {
+        self.spent = true;
+    }
+
     /// True when the pattern stopped at the end of the budget.
     #[must_use]
     pub fn is_spent(&self) -> bool {

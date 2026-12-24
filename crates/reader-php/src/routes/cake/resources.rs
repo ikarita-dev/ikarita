@@ -1,8 +1,9 @@
 use ikarita_model::Place;
 
 use super::super::methods;
-use super::Cake;
+use super::limits::Limits;
 use super::scope::{Goal, Scope};
+use super::{Cake, Call};
 use crate::cake::delimited;
 use crate::parse::Value;
 
@@ -47,6 +48,12 @@ impl Cake<'_> {
             .filter(|only| !only.is_empty());
         let has = |name: &str| only.as_ref().is_none_or(|only| only.contains(&name));
         let id = if self.old { ":id" } else { "{id}" };
+        let call = |limits| Call {
+            place,
+            scope,
+            limits,
+            class: None,
+        };
         for (name, verbs, one, action) in MAP {
             if !has(name) {
                 continue;
@@ -59,7 +66,12 @@ impl Cake<'_> {
             } else {
                 format!("/{path}")
             };
-            self.connect(&whole, &goal, &verbs, place, scope);
+            let limits = if one {
+                Limits::identifier()
+            } else {
+                Limits::default()
+            };
+            self.connect(&whole, goal.clone(), verbs, call(limits));
         }
         for item in get("map").map_or(&[][..], Value::items) {
             let Some(name) = item.key.as_deref().filter(|name| has(name)) else {
@@ -75,7 +87,8 @@ impl Cake<'_> {
                 Some(method) => methods(Some(method)),
                 None => vec!["GET".to_owned()],
             };
-            self.connect(&format!("/{path}/{end}"), &goal, &verbs, place, scope);
+            let limits = Limits::identifier();
+            self.connect(&format!("/{path}/{end}"), goal.clone(), verbs, call(limits));
         }
         let one = self.rules.singular(&delimited(name, '_'));
         let hole = if self.old {

@@ -689,15 +689,6 @@
             "path": "src/Controller/PagesController.php",
             "line": 8
           }
-        },
-        {
-          "interface": "rest",
-          "label": "ANY /pages/display/*",
-          "pattern": "cakephp-route",
-          "place": {
-            "path": "src/Controller/PagesController.php",
-            "line": 8
-          }
         }
       ],
       "pages": [],
