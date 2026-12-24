@@ -206,6 +206,7 @@ impl ikarita_model::Reader for RustReader {
         facts.starts = parts.starts;
         facts.steps = parts.steps;
         facts.tables = parts.tables;
+        facts.can_reach = true;
         facts.not_owned = parts.not_owned;
         facts.left = parts.left;
         facts.left.extend(split.left());

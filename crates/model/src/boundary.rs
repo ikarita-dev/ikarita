@@ -141,6 +141,9 @@ pub struct Facts {
     pub steps: Vec<StepFact>,
     /// The ways of a request that the steps leave out (33b).
     pub not_followed: Vec<NotFollowed>,
+    /// True when the steps say what the code can reach, and not what each
+    /// request does (33c, D835).
+    pub can_reach: bool,
 }
 
 /// The word of a known folder of an App of `hosts` (27b, D431), for

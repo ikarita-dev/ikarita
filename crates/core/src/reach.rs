@@ -2,7 +2,7 @@
 
 use std::collections::{BTreeMap, HashMap};
 
-use ikarita_model::{Interface, Map, NotFollowed, ReaderId, StableName, Stop};
+use ikarita_model::{Interface, Map, NotFollowed, StableName, Stop};
 
 use crate::run::ReaderFacts;
 
@@ -69,8 +69,9 @@ pub(crate) fn routes(map: &Map) -> impl Iterator<Item = (&StableName, &str)> {
 pub(crate) fn reach(map: &Map, all: &[ReaderFacts]) -> Reach {
     let mut graph = Graph::default();
     let mut starts: HashMap<(&StableName, &str), (&str, Option<usize>)> = HashMap::new();
-    // The words of the card say "uses", and the ones of Rust are not made yet: they say "can" (33c, D835).
-    let ready = all.iter().filter(|all| all.reader != ReaderId::Rust);
+    // The words of the card say "uses". Steps that only "can" reach a file
+    // need other words first (33c, D835).
+    let ready = all.iter().filter(|all| !all.facts.can_reach);
     for ReaderFacts { facts, .. } in ready {
         for step in &facts.steps {
             let from = graph.stop(&step.from);
