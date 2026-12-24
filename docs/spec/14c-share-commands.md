@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the commands"
 description: "Specifies ikarita share as far as sharing goes, its request, output and errors, the local record of shares, ikarita unshare and share --list."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T08:36:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T17:52:43+09:00" }
 ---
 
 This file is the third of six files on sharing. It specifies the steps
@@ -144,7 +144,7 @@ Shared the map of example-shop at commit 3f2a9c1, with changes that are not comm
 https://ikarita.dev/s/3q2-7wAAAAC-ASNFZ4mrzQ#k=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8&view=impact&open=crate:shop-api
 Sent 49357 bytes of locked data to https://ikarita.dev.
 The link stops on 2027-01-12 (UTC). To delete it before: ikarita unshare 3q2-7wAAAAC-ASNFZ4mrzQ
-Each person who has the complete link can open the map.
+Each person who has the complete link can open the map and read the names of the files.
 ```
 
 - Line 1 ends with `.` and no clause when `uncommitted` is false. With no

@@ -4,7 +4,7 @@ title: "ikarita spec 33a — the map follows the folder tree and the path of a r
 description: "The new picture of an App: the same folders as on the disk, opened where a request passes (the way in, the code that answers, the data, the pages, the files for the browser), short words on the lines, the list Parts as the complete tree with a reason for each folder with no box, the card of the routes, the settings, and what a change of one file means for the pages."
 tags: [ikarita, spec, page, layout, tree]
 status: stable
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T17:04:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T17:52:43+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-24T17:16:40+09:00" }
 ---
 
@@ -189,11 +189,14 @@ answers a part of issue #11.
 
 # The list "Parts"
 
-**The list is the tree of the repository, as an editor shows it.**
+**The list is the file list of the repository, as GitHub shows it** (D750,
+decided by the owner on 2026-12-24; [12d](/spec/12d-page-tree-path.md) has
+the complete rules).
 
-- Each folder and each file that git knows or that is new, with no hidden
-  file. Folders first, then files, by name, small and capital letters
-  together.
+- Each folder and each file that git knows or that is new, also the hidden
+  ones (`.github/`, `.gitignore`); only `.git` is not there. Folders first,
+  then files, by the bytes of the name, as on the page of GitHub. A chain
+  of folders with one folder each is one row.
 - **A folder with no box is in the list, in grey, with its reason:**
   `tests/ · test code`, `vendor/ · third-party code`, `plugins/ · empty`,
   `resources/ · translations`, `bin/ · command line`. The reasons are the
@@ -202,6 +205,7 @@ answers a part of issue #11.
 - The content of a folder of third-party code is not in the list.
 - The databases, the services and the jobs are not on the disk. They stand
   below the tree, under `Outside the folder`.
+- No message and no date of a commit: only the names and the order.
 - The selection works in the two directions, as today.
 
 This changes D167: the list showed the parts with their folders. Now it

@@ -4,7 +4,7 @@ title: "ikarita spec 33b — the map follows the folder tree and the path of a r
 description: "What the map data, the core, the readers, the page, the committed map and a share need for the picture of 33a, the layout of frames in the core, the size of the page, the releases, the test that a person finds the parts, the decisions that change and the answers of the owner."
 tags: [ikarita, spec, page, layout, tree, work]
 status: stable
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T17:16:40+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T17:52:43+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-24T17:16:40+09:00" }
 ---
 
@@ -71,8 +71,10 @@ file one time, and gives the complete list; the page cuts it.
   (D748).
 - **The list of all files** makes the data larger. `example-fleet` has
   283 421 of 285 000 bytes (D338). The tree is written with each folder one
-  time. A repository with more than 5 000 files in the list has only its
-  folders, with the number of files of each.
+  time. A repository with more than 5 000 files with no part has only the
+  number of files of its deepest folders (D752). Measured: the tree of
+  `example-fleet` is 3 516 bytes, and the page has 281 851 bytes, because a
+  part whose row is its file has its path one time (D751).
 - The first picture still shows in less than 300 ms (D339, D712).
 
 # The committed map and a share
@@ -109,7 +111,8 @@ judges before the publication.
   the first picture, or in the card after one click. A fact that needs more
   clicks fails.
 - **The tree test:** the list has exactly the folders and files that git
-  gives, without the hidden ones. A test compares them for each example.
+  gives, also the hidden ones, in the order of the page of GitHub (D750). A
+  test compares them for each example.
 - **The rule of the folders:** each box that has a code path is in the frame
   of its folder. A test fails when a part is outside its folder.
 - **The places:** no line crosses a box, no word is on a line, and the same
@@ -137,7 +140,7 @@ The new rows are D740 to D749 in [decisions](/decisions.md).
 - The order in which the code runs inside one function.
 - The content of a template, except the names of the templates that it
   includes.
-- Hidden files and folders, for example `.github/`.
+- The messages and the dates of the commits in the list.
 
 # The answers of the owner
 

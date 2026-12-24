@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T13:18:35+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T17:52:43+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -179,7 +179,7 @@ page of `open --out` has neither: it sends nothing.
   without its style and its script (D338). The accepted prototype was
   293 KB with its code.
 - The style and the script together, without the data, must be at most
-  180 KB (180000 bytes; D262, D286, D336), with no minification. The script has no outside
+  192 KB (192000 bytes; D748; before it D262, D286, D336), with no minification. The script has no outside
   library (D91). The limit applies to each of the three deliveries of the
   view, and the largest counts (D336): the local page of `open` (mode
   `local`), the page of `open --out` (mode `file`) and the view of the
@@ -306,20 +306,16 @@ and view. For each combination it checks:
   button in the change view).
 - The keys: Escape in each of its steps; Enter and the arrow keys in the
   tree; the order of Tab.
-- The rows of the tree (D167): `treeModel` runs in Node, with no browser,
-  on small lists of parts: the root crate with its modules under `src/`
-  and crates in `crates/`, the root crate with no module, one crate in the
-  root folder, crates with no folder row, a root file at another path,
-  the order of the rows, a Go module of the root folder with nested
-  packages and a second Go module, a crate and a Go module both in the
-  root folder, and the rows open at the start (at most 5 code parts or
-  more). In the browser, two small repositories that the setup writes (a
-  root crate with `crates/`, and Go modules with nested packages): the
-  rows, their names, `aria-level` and `aria-expanded`, the folder icon
-  and the quiet `/`, a click and a double click on the source folder row
-  and on a folder row, the keys on a folder row, the dashed line on a
-  closed folder, a removed part in its folder and the mark of a closed
-  folder in the change view and in the impact view.
+- The rows of the list "Parts" (D750 to D757): `treeModel` runs in Node,
+  with no browser, on small snapshots: the parts under a file and under a
+  folder, a chain of folders, the reasons, the parts outside the folder,
+  the names with a digit or a sign, and the removed rows. The list of three
+  repositories has the rows of the page of GitHub: the test makes them
+  from `git ls-tree`. In Rust, each example of `testdata/examples/` has the
+  rows of its disk, and each part has one row. In the browser: a person
+  finds each folder of a PHP app and its reason with no click, the focus
+  shows the reason of a file, and a file that is in no commit is in the
+  local page and in no page that leaves the computer.
 - The map in a frame (D169): the browser of the test serves a page with
   the map in a frame of the same origin, below the first screen; when the
   map starts, opens a level and goes home, the page around it stays at
