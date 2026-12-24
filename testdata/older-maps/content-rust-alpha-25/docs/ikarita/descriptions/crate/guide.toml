@@ -1,0 +1,8 @@
+# The descriptions of the parts of guide. Write them with: ikarita describe
+
+["crate:guide"]
+text = "Holds the tips of the garden."
+by = "test/old"
+at = 2026-12-24T09:00:00+09:00
+commit = "1fd0b72c1fd0b72c1fd0b72c1fd0b72c1fd0b72c"
+code = "sha256:9ddc979640beaf81"

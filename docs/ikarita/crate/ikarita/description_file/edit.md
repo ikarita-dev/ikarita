@@ -33,7 +33,7 @@ None.
 - [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/description_file/edit.rs:16`](../../../../../src/description_file/edit.rs#L16)
 - [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/description_file/edit.rs:17`](../../../../../src/description_file/edit.rs#L17)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Used by
 

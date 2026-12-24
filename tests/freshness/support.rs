@@ -24,7 +24,12 @@ pub struct Fresh {
 impl Fresh {
     /// The example committed, with no map and no hook.
     pub fn bare() -> Fresh {
-        let repo = TestRepo::with_example("rust-one-crate");
+        Fresh::of("rust-one-crate")
+    }
+
+    /// An example committed, with no map and no hook.
+    pub fn of(example: &str) -> Fresh {
+        let repo = TestRepo::with_example(example);
         let bin = repo.folder().join("bin");
         fs::create_dir_all(&bin).expect("a folder");
         symlink(BINARY, bin.join("ikarita")).expect("a link");

@@ -30,7 +30,7 @@ None.
 
 ## Used by
 
-- [module `ikarita::description_file`](description_file.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/description_file.rs:19`](../../../../src/description_file.rs#L19)
+- [module `ikarita::description_file`](description_file.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/description_file.rs:20`](../../../../src/description_file.rs#L20)
 - [module `ikarita::parse_child`](parse_child.md) · approximate · `use` line · [`src/parse_child.rs:16`](../../../../src/parse_child.rs#L16)
 
 Indirect: 16 more parts, through the parts above.

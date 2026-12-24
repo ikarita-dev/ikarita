@@ -10,6 +10,7 @@ use crate::describe::{code_description, uniform_text};
 use crate::error::CoreError;
 use crate::hash::{Lines, lfs_oid, sha256_hex};
 use crate::pages::page_paths;
+use crate::pages::text::one_line;
 use crate::sentence::first_sentence;
 use crate::source::FileBytes;
 
@@ -37,6 +38,33 @@ pub struct Entry {
     pub commit: Option<String>,
     /// The hash of the code of the part when the text was written.
     pub code: Option<String>,
+}
+
+impl Entry {
+    /// The entry as the map has it.
+    fn shown(&self, code_changed: bool) -> EntryText {
+        EntryText {
+            text: self.text.clone(),
+            by: self.by.clone(),
+            at: self.at.clone(),
+            commit: self.commit.clone(),
+            code_changed,
+        }
+    }
+}
+
+/// True when a page of the committed map shows the entry as the text of
+/// the code of its part: it has the quiet line of the entry, and not the
+/// line that says that the code changed (29a, "An update of the tool").
+#[must_use]
+pub fn says_current(page: &str, entry: &Entry) -> bool {
+    let has = |code_changed: bool| {
+        entry
+            .shown(code_changed)
+            .written()
+            .map(|line| page.lines().any(|at| at == one_line(&line)))
+    };
+    has(false).unwrap_or(true) && has(true) != Some(true)
 }
 
 /// The text of an entry in its uniform form (29a, "The entry"), or the
@@ -109,13 +137,7 @@ pub fn put_entries(
         });
         made.push(Some(Description {
             summary,
-            description_file: Some(EntryText {
-                text: entry.text.clone(),
-                by: entry.by.clone(),
-                at: entry.at.clone(),
-                commit: entry.commit.clone(),
-                code_changed,
-            }),
+            description_file: Some(entry.shown(code_changed)),
             doc_comment,
             manifest_description,
         }));

@@ -22,22 +22,26 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](../../ikarita-core.md) · approximate · `use` line · [`src/description_file/keep.rs:5`](../../../../../src/description_file/keep.rs#L5)
-- [crate `ikarita-git`](../../ikarita-git.md) · approximate · `use` line · [`src/description_file/keep.rs:6`](../../../../../src/description_file/keep.rs#L6)
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/description_file/keep.rs:7`](../../../../../src/description_file/keep.rs#L7)
-- [module `ikarita::commands`](../commands.md) · approximate · `use` line · [`src/description_file/keep.rs:10`](../../../../../src/description_file/keep.rs#L10)
-- [module `ikarita::errors`](../errors.md) · approximate · `use` line · [`src/description_file/keep.rs:11`](../../../../../src/description_file/keep.rs#L11)
-- [module `ikarita::history`](../history.md) · approximate · `use` line, path in the code · [`src/description_file/keep.rs:12`](../../../../../src/description_file/keep.rs#L12)
-- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/description_file/keep.rs:13`](../../../../../src/description_file/keep.rs#L13)
-- [module `ikarita::output`](../output.md) · approximate · `use` line · [`src/description_file/keep.rs:14`](../../../../../src/description_file/keep.rs#L14)
-- [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/description_file/keep.rs:15`](../../../../../src/description_file/keep.rs#L15)
+- [crate `ikarita-core`](../../ikarita-core.md) · approximate · `use` line · [`src/description_file/keep.rs:6`](../../../../../src/description_file/keep.rs#L6)
+- [crate `ikarita-git`](../../ikarita-git.md) · approximate · `use` line · [`src/description_file/keep.rs:7`](../../../../../src/description_file/keep.rs#L7)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/description_file/keep.rs:8`](../../../../../src/description_file/keep.rs#L8)
+- [module `ikarita::commands`](../commands.md) · approximate · `use` line · [`src/description_file/keep.rs:12`](../../../../../src/description_file/keep.rs#L12)
+- [module `ikarita::description_file::renew`](renew.md) · approximate · `use` line, path in the code · [`src/description_file/keep.rs:10`](../../../../../src/description_file/keep.rs#L10)
+- [module `ikarita::errors`](../errors.md) · approximate · `use` line · [`src/description_file/keep.rs:13`](../../../../../src/description_file/keep.rs#L13)
+- [module `ikarita::history`](../history.md) · approximate · `use` line, path in the code · [`src/description_file/keep.rs:14`](../../../../../src/description_file/keep.rs#L14)
+- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/description_file/keep.rs:16`](../../../../../src/description_file/keep.rs#L16)
+- [module `ikarita::output`](../output.md) · approximate · `use` line · [`src/description_file/keep.rs:18`](../../../../../src/description_file/keep.rs#L18)
+- [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/description_file/keep.rs:19`](../../../../../src/description_file/keep.rs#L19)
+- [module `ikarita::version`](../version.md) · approximate · 1 relation of a part inside · [`src/description_file/keep.rs:20`](../../../../../src/description_file/keep.rs#L20)
+
+Indirect: 2 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita::commands`](../commands.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:17`](../../../../../src/commands/map.rs#L17)
 - [module `ikarita::hook`](../hook.md) · approximate · 1 relation of a part inside · [`src/hook/events.rs:20`](../../../../../src/hook/events.rs#L20)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

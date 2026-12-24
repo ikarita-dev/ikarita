@@ -1,0 +1,15 @@
+# The descriptions of the parts of api. Write them with: ikarita describe
+
+["crate:api"]
+text = "Answers the questions of the garden."
+by = "test/old"
+at = 2026-12-24T09:00:00+09:00
+commit = "1fd0b72c1fd0b72c1fd0b72c1fd0b72c1fd0b72c"
+code = "sha256:ba2f724752ab722f"
+
+["module:api::plants"]
+text = "Reads the plants."
+by = "test/old"
+at = 2026-12-24T09:00:00+09:00
+commit = "1fd0b72c1fd0b72c1fd0b72c1fd0b72c1fd0b72c"
+code = "sha256:0000000000000000"
