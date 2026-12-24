@@ -29,6 +29,8 @@ None.
 
 - [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 34 relations of parts inside · [`crates/reader-rust/Cargo.toml:11`](../../../crates/reader-rust/Cargo.toml#L11)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
 - [crate `ikarita`](ikarita.md) · exact · Cargo dependency · [`Cargo.toml:80`](../../../Cargo.toml#L80)

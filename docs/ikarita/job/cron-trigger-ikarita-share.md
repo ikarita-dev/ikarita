@@ -31,7 +31,7 @@ x-ikarita-format: "1"
 
 - [crate `ikarita-share-service`](../crate/ikarita-share-service.md) · exact · runs `scheduled` · [`share-service/wrangler.toml:45`](../../../share-service/wrangler.toml#L45)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Used by
 

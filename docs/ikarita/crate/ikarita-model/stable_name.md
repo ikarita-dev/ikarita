@@ -33,6 +33,7 @@ None.
 - [module `ikarita-model::address`](address.md) · approximate · `use` line · [`crates/model/src/address.rs:7`](../../../../crates/model/src/address.rs#L7)
 - [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line · [`crates/model/src/boundary.rs:25`](../../../../crates/model/src/boundary.rs#L25)
 - [module `ikarita-model::check`](check.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/model/src/check.rs:12`](../../../../crates/model/src/check.rs#L12)
+- [module `ikarita-model::folder_call`](folder_call.md) · approximate · `use` line · [`crates/model/src/folder_call.rs:13`](../../../../crates/model/src/folder_call.rs#L13)
 - [module `ikarita-model::folder_part`](folder_part.md) · approximate · `use` line · [`crates/model/src/folder_part.rs:5`](../../../../crates/model/src/folder_part.rs#L5)
 - [module `ikarita-model::map`](map.md) · approximate · `use` line · [`crates/model/src/map.rs:12`](../../../../crates/model/src/map.rs#L12)
 - [module `ikarita-model::package`](package.md) · approximate · `use` line · [`crates/model/src/package.rs:7`](../../../../crates/model/src/package.rs#L7)

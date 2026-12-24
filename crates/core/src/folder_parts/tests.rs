@@ -316,6 +316,7 @@ fn a_served_static_folder_keeps_the_line_of_a_worker_of_another_app() {
             to_path: "app/public".to_owned(),
             place: Place::line("edge/w.toml", 4),
             name: "../app/public".to_owned(),
+            served_at: None,
         }],
         ..Facts::default()
     };

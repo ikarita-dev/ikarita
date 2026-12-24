@@ -280,7 +280,7 @@ fn take(into: &mut PartFact, part: PartFact) {
 }
 
 /// Names the part that took each removed part in each fact.
-fn rename(facts: &mut Facts, renamed: &HashMap<StableName, StableName>) {
+pub(crate) fn rename(facts: &mut Facts, renamed: &HashMap<StableName, StableName>) {
     let swap = |name: &mut StableName| {
         if let Some(to) = renamed.get(name) {
             *name = to.clone();

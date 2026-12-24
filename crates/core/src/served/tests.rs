@@ -26,6 +26,7 @@ fn run(files: &[&str]) -> Vec<(String, String, FactKind)> {
             to_path: "two/dist".to_owned(),
             place: Place::line("two/wrangler.jsonc", 3),
             name: "dist".to_owned(),
+            served_at: None,
         }],
         ..Facts::default()
     };

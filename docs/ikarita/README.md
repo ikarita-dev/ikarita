@@ -26,6 +26,46 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`src/sharing/address.rs:16`](../../src/sharing/address.rs#L16)
 - calls over the network with no fixed address or path in the code
 - calls through a trait
+- content folders that the code names by a path that is not a fixed text
+  - [`crates/core/src/source.rs:44`](../../crates/core/src/source.rs#L44)
+  - [`crates/exec/src/call.rs:162`](../../crates/exec/src/call.rs#L162)
+  - [`crates/model/src/code_files.rs:135`](../../crates/model/src/code_files.rs#L135)
+  - [`crates/model/src/code_files/files.rs:64`](../../crates/model/src/code_files/files.rs#L64)
+  - [`crates/reader-go/src/lib.rs:104`](../../crates/reader-go/src/lib.rs#L104)
+  - [`crates/reader-go/src/package.rs:38`](../../crates/reader-go/src/package.rs#L38)
+  - [`crates/reader-go/src/patterns/source.rs:105`](../../crates/reader-go/src/patterns/source.rs#L105)
+  - [`crates/reader-js/src/child.rs:127`](../../crates/reader-js/src/child.rs#L127)
+  - [`crates/reader-js/src/lib.rs:141`](../../crates/reader-js/src/lib.rs#L141)
+  - [`crates/reader-ruby/src/child.rs:114`](../../crates/reader-ruby/src/child.rs#L114)
+  - [`crates/reader-rust/src/child.rs:156`](../../crates/reader-rust/src/child.rs#L156)
+  - [`crates/reader-rust/src/lib.rs:91`](../../crates/reader-rust/src/lib.rs#L91)
+  - [`crates/reader-wrangler/src/lib.rs:159`](../../crates/reader-wrangler/src/lib.rs#L159)
+  - [`src/agents.rs:79`](../../src/agents.rs#L79)
+  - [`src/commands.rs:221`](../../src/commands.rs#L221)
+  - [`src/commands/open/page_file.rs:97`](../../src/commands/open/page_file.rs#L97)
+  - [`src/comment_reader.rs:100`](../../src/comment_reader.rs#L100)
+  - [`src/compare.rs:83`](../../src/compare.rs#L83)
+  - [`src/description_file.rs:98`](../../src/description_file.rs#L98)
+  - [`src/folder.rs:130`](../../src/folder.rs#L130)
+  - [`src/history/ages/cache.rs:72`](../../src/history/ages/cache.rs#L72)
+  - [`src/history/ages/calls.rs:41`](../../src/history/ages/calls.rs#L41)
+  - [`src/history/looks.rs:95`](../../src/history/looks.rs#L95)
+  - [`src/history/map_cache.rs:60`](../../src/history/map_cache.rs#L60)
+  - [`src/history/old_map.rs:114`](../../src/history/old_map.rs#L114)
+  - [`src/hook/events.rs:144`](../../src/hook/events.rs#L144)
+  - [`src/hook/replace.rs:35`](../../src/hook/replace.rs#L35)
+  - [`src/merge_driver.rs:33`](../../src/merge_driver.rs#L33)
+  - [`src/serve/describe.rs:46`](../../src/serve/describe.rs#L46)
+  - [`src/settings.rs:39`](../../src/settings.rs#L39)
+  - [`src/setup.rs:54`](../../src/setup.rs#L54)
+  - [`src/setup/ci_job.rs:110`](../../src/setup/ci_job.rs#L110)
+  - [`src/sharing/record.rs:120`](../../src/sharing/record.rs#L120)
+  - [`src/write.rs:177`](../../src/write.rs#L177)
+  - [`xtask/src/exceptions.rs:30`](../../xtask/src/exceptions.rs#L30)
+  - [`xtask/src/files.rs:54`](../../xtask/src/files.rs#L54)
+  - [`xtask/src/readme.rs:81`](../../xtask/src/readme.rs#L81)
+  - [`xtask/src/site.rs:89`](../../xtask/src/site.rs#L89)
+  - [`xtask/src/view.rs:100`](../../xtask/src/view.rs#L100)
 - entry points of frameworks with no pattern
 - environment variables with a name that is not a fixed text
   - [`src/main.rs:11`](../../src/main.rs#L11)
@@ -35,7 +75,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - outside services and databases that no package of the catalog names
 - pages that show a content folder through more than 6 steps, or with no line of the map
 - services that the code reaches by an address from configuration or a variable
-- static and content folders of Go and Rust code
+- static folders of Rust code in a library other than tower-http, Actix, Rocket, Warp, rust-embed and include_dir
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 - variables and secrets of a Worker
@@ -50,13 +90,13 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-0 of 613 parts have no description.
+0 of 615 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 ## The top of the repository
 
-The top of the repository has 19 parts and 34 relations.
+The top of the repository has 22 parts and 37 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -68,7 +108,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [crate `ikarita`](crate/ikarita.md) · library, binary · The map of your code: a CLI tool that writes an always-current graphic view of the architecture of a Rust, Go, TypeScript, JavaScript, Ruby, PHP or Python repository. · uses 13, used by 0
+- [crate `ikarita`](crate/ikarita.md) · library, binary · The map of your code: a CLI tool that writes an always-current graphic view of the architecture of a Rust, Go, TypeScript, JavaScript, Ruby, PHP or Python repository. · uses 14, used by 0
 - [crate `ikarita-share-service`](crate/ikarita-share-service.md) · Worker · The share service: one Cloudflare Worker that stores and serves locked snapshots. · uses 2, used by 1
 - [crate `xtask`](crate/xtask.md) · binary · The tasks of the repository. · uses 2, used by 0
 
@@ -91,13 +131,16 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [crate `ikarita-reader-rust`](crate/ikarita-reader-rust.md) · library · The Rust reader: crates, modules, relations and patterns of a Rust repository. · uses 1, used by 1
 - [crate `ikarita-reader-wrangler`](crate/ikarita-reader-wrangler.md) · library · The Wrangler reader: the data stores of a Wrangler file. · uses 2, used by 1
 - [crate `ikarita-share`](crate/ikarita-share.md) · library · The share format: the API version 1 and the layout of the locked bytes, with the lock as an option. · uses 1, used by 2
-- [crate `ikarita-view`](crate/ikarita-view.md) · library · The view: the HTML, the style and the script of the interactive page, without data. · uses 1, used by 2
+- [crate `ikarita-view`](crate/ikarita-view.md) · library · The view: the HTML, the style and the script of the interactive page, without data. · uses 2, used by 2
 
 ### Row 6
 
 - [crate `ikarita-jsonc`](crate/ikarita-jsonc.md) · library · The data files of the readers: the parser of JSON and JSONC with the line of each key, a small reader of YAML, and the English plural and singular rules. · uses 0, used by 4
-- [crate `ikarita-model`](crate/ikarita-model.md) · library · The map data, its JSON form, the stable names and the types of the reader boundary. · uses 0, used by 13
+- [crate `ikarita-model`](crate/ikarita-model.md) · library · The map data, its JSON form, the stable names and the types of the reader boundary. · uses 1, used by 13
 
 ### Row 7
 
+- [content folder `crates/model/catalog`](data-store/content-folder-crates~2fmodel~2fcatalog.md) · Content folder: files `3 .txt`. · uses 0, used by 1
+- [content folder `crates/view/files`](data-store/content-folder-crates~2fview~2ffiles.md) · Content folder: files `34 .js, 10 .css, 1 .html`. · uses 0, used by 1
+- [content folder `skill`](data-store/content-folder-skill.md) · Content folder: files `1 .md`. · uses 0, used by 1
 - [R2 bucket `ikarita-shares`](data-store/r2-ikarita-shares.md) · R2 bucket: binding `SHARES`, bucket name `ikarita-shares`. · uses 0, used by 1
