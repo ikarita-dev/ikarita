@@ -70,14 +70,12 @@ time:
 - **With no Python code,** only the version changes.
 - **With Python code,** the map gets a page for each app, folder and file of
   Python, and for each new service and database. Before, the first page only
-  said `Python: 28 files` under "Languages that the map cannot read". When a
-  `package.json` in the folder of a Python app builds its browser code, the
-  pages of that JavaScript move into the box of the app.
+  said `Python: 28 files` under "Languages that the map cannot read". JavaScript
+  with a `package.json` in the folder of a Python app can move into the box
+  of that app, with its pages.
 - **With only Python code,** `ikarita map` stopped with an error before. Now
   it makes the map.
-- Your descriptions stay. When a box of JavaScript is now inside a Python
-  app, a description of the old box can have no part any more: ikarita names
-  it, and `ikarita describe --prune` removes it.
+- Your descriptions stay, also when their part moves into another box.
 - Then each person of the team needs `0.1.0-alpha.23`: an older ikarita
   never writes over the map of a newer one, and its `ikarita check` says
   which version to install.
