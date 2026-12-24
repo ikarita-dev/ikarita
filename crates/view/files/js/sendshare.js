@@ -45,6 +45,10 @@ function sharedSnapshot(position) {
     // `<tool>/<model>` and `unknown` stay.
     if (own && own.by && own.by !== 'unknown' && !/^(?!human).*\//.test(own.by)) own.by = 'a person';
   }
+  // No file that is in no commit and that no part names (D757).
+  const committed = (rows) => rows.filter((row) => !/^\d*\?\//.test(Array.isArray(row) ? row[0] : row))
+    .map((row) => (Array.isArray(row) ? committed(row) : row));
+  data.tree.rows = committed(data.tree.rows);
   return `${JSON.stringify({ ...data, mode: 'shared', start: position, descriptionFiles: null, served: false })}\n`;
 }
 
@@ -230,7 +234,7 @@ function startShare(button, tip, position) {
     field.value = shared.link;
     show([
       ...(copied
-        ? [element('strong', null, 'Link copied.'), ' Each person who has this link can open the map.']
+        ? [element('strong', null, 'Link copied.'), ' Each person who has this link can open the map and read the names of the files.']
         : [element('div', null, 'The browser did not copy the link. Copy it from here.'), field]),
       line(`The link stops on ${shared.expires.slice(0, 10)} ${shared.expires.slice(11, 16)} UTC.`),
       shared.kept ? null : line('This browser did not keep the delete key: only this message can delete the link.'),

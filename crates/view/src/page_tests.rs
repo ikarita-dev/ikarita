@@ -50,8 +50,7 @@ fn the_script_has_the_words_of_the_tree_the_path_the_card_and_the_position() {
     for words in [
         // 12d.
         "'Parts of the repository'",
-        "`folder ${pathText}/`",
-        ": its code is in ",
+        "'Outside the folder'",
         " · inside this folder`",
         "`${CHANGED_INSIDE} this folder`",
         "'The top of the repository'",
@@ -93,6 +92,7 @@ fn the_script_has_the_words_of_the_tree_the_path_the_card_and_the_position() {
         // The button Share of a local page (D192 to D195).
         "'Link copied.'",
         "' Each person who has this link can open the map.'",
+        "' Each person who has this link can open the map and read the names of the files.'",
         "`The link stops on ${shared.expires.slice(0, 10)} ${shared.expires.slice(11, 16)} UTC.`",
         "'This browser did not keep the delete key: only this message can delete the link.'",
         "'Link deleted.'",

@@ -99,7 +99,7 @@ test('Share sends only the locked map, after the click, copies the link, and Del
   expect(list[0].token).toMatch(/^[A-Za-z0-9_-]{43}$/);
   expect(JSON.stringify(list).includes(key)).toBe(false);
   await expect(page.locator('#tip')).toHaveText(
-    `Link copied. Each person who has this link can open the map.The link stops on ${minute(list[0].expires)}.Delete linkClose`,
+    `Link copied. Each person who has this link can open the map and read the names of the files.The link stops on ${minute(list[0].expires)}.Delete linkClose`,
   );
   // One request, to the service, with only locked bytes.
   expect(watched.requests.map((r) => `${r.method} ${r.url}`)).toEqual([`POST ${origin()}/api/v1/shares`]);
