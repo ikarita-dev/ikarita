@@ -1,9 +1,9 @@
 ---
 type: Handoff
 title: "Handoff — the state of 2026-12-24"
-description: "The state of the work on ikarita: the published version, the release that is prepared, the branches with work on them, what is in build, the open items and how the work is done."
+description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T13:34:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T15:57:51+09:00" }
 ---
 
 # Handoff — the state of 2026-12-24
@@ -14,23 +14,21 @@ and the newest entries of the [log](/log.md).
 
 ## 1. State
 
-- **Published:** `0.1.0-alpha.21` (2026-12-24), tag `v0.1.0-alpha.21` on
-  `b2738dca`. Fourteen crates on crates.io, the GitHub Release with the
+- **Published:** `0.1.0-alpha.25` (2026-12-24, run 51527679141), tag
+  `v0.1.0-alpha.25` on `c86dfbd9`. Fifteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
-- **Also published:** `0.1.0-alpha.22` (2026-12-24, run 51487132155), tag
-  `v0.1.0-alpha.22` on `674512d4`. **Prepared, not published:**
-  `0.1.0-alpha.23`, `0.1.0-alpha.24` and `0.1.0-alpha.25` (section 2).
+- **No release is prepared.** Section 3 says what comes next.
 - **Ruby, PHP and Python are complete as planned.** Ruby (issue #8, closed):
   `0.1.0-alpha.13` to `0.1.0-alpha.15`. PHP (issue #9, closed):
-  `0.1.0-alpha.20` to `0.1.0-alpha.22`. Python (issue #10): `0.1.0-alpha.23`
-  to `0.1.0-alpha.25`; it closes when `0.1.0-alpha.25` is published.
+  `0.1.0-alpha.20` to `0.1.0-alpha.22`. Python (issue #10, closed):
+  `0.1.0-alpha.23` to `0.1.0-alpha.25`.
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `release/0.1.0-alpha.25` (section 2), and
-  the branches of the audit (below). `feat/description-file`, `chore/ci-macos-and-prompt` and
-  `release/0.1.0-alpha.19` are merged into `development`; delete them only
-  with the owner's yes.
+- **Branches with work on them:** only the branches of the audit (below).
+  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.25`, for example
+  `feat/description-file` and `release/0.1.0-alpha.19`, are merged into
+  `development`; delete them only with the owner's yes.
 - **The audit of December** runs on its own branches. Its reports are on
   `audit/2026-12-reports`. Its repairs are on `fix/fleet-size-check`
   (pull request 21, open), `fix/browser-service-ports` and
@@ -44,32 +42,26 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
-- **`0.1.0-alpha.25`** (prepared on `release/0.1.0-alpha.25`, not
-  published): release C of the Python reader
+- **`0.1.0-alpha.25`** (run 51527679141): release C of the Python reader
   ([32g](/spec/32g-python-jobs-addresses.md)), the last one: the schedules of
   Celery beat, APScheduler and Airflow, the services by address, the content
   folders and model files, the notebooks, and the dashed line from a website
   to the app beside it that answers, in each language (D708). With Rust, the
-  site shows `cargo install` first (D711). No new crate. Issue #10 closes
-  when it is published.
-- **`0.1.0-alpha.24`** (prepared on `release/0.1.0-alpha.24`, not
-  published): release B of the Python reader
+  site shows `cargo install` first (D711). No new crate. Issue #10 is
+  closed.
+- **`0.1.0-alpha.24`** (run 51515937672): release B of the Python reader
   ([32f](/spec/32f-python-routes-commands.md)): the routes of Django and its
   REST framework, FastAPI and Flask, the templates, the commands and the
   tools of an MCP server. The map finds all 855 routes of open-webui, all
   179 of healthchecks and all 98 tools of mcp-atlassian. A badge is never
   cut (D677). No new crate.
-- **`0.1.0-alpha.23`** (prepared on `release/0.1.0-alpha.23`, not
-  published): release A of the Python reader
+- **`0.1.0-alpha.23`** (run 51509075709): release A of the Python reader
   ([32a](/spec/32a-python-reader.md) to
   [32e](/spec/32e-python-examples.md)): the Django, FastAPI and Flask apps,
   packages and scripts, their imports, descriptions, services, database
   engine and static folders; and the install by an agent
   ([30b](/spec/30b-agent-install.md)): the line to paste, `setup.md` and the
-  sitemap. **It adds the fifteenth crate, `ikarita-reader-python`,** which
-  needs a first publish by hand, with a token for `ikarita-model` and
-  `ikarita-reader-python`, then its trusted publisher (`16b`, "A new
-  crate").
+  sitemap. It added the fifteenth crate, `ikarita-reader-python`.
 - **`0.1.0-alpha.22`** (run 51487132155): release C of the PHP reader
   ([31f](/spec/31f-php-jobs-addresses.md), D580 to D584 and D656 to D659):
   the schedules of Laravel and Symfony, the services by address, the
@@ -92,7 +84,8 @@ The map data is format 8 and the snapshot is version 10 (D575). A share of
 an older version opens with the view of its version (D84). The records are
 in [ticket 21](/build/tickets/21-release.md). The owner gave the lead the
 open decisions and the publication of each finished release until release C
-of the Python reader is published (2026-12-24). There is no Windows and no
+of the Python reader was published. This ended with `0.1.0-alpha.25`: ask the
+owner before the next publication. There is no Windows and no
 Homebrew yet.
 
 ## 3. Next: each piece that makes the app

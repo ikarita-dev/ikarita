@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T13:39:55+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T15:57:51+09:00" }
 ---
 
 ## Question
@@ -546,8 +546,9 @@ format 8 and the snapshot version 10:
 
 The release `0.1.0-alpha.22` (release C of the PHP reader, `31f`, D580 to
 D584 and D656 to D659: the schedules, the services by address, the content
-folders and the calls of the JavaScript) is prepared, and nothing is
-published. The branch starts from the merge of `feat/php-c` into
+folders and the calls of the JavaScript) was followed
+on 2026-12-24 (run 51487132155), with the tag on 674512d4 (run 51481256089 of `ci`). The public
+install script installed `0.1.0-alpha.22` on macOS arm64. The branch starts from the merge of `feat/php-c` into
 `development` (fbbb6296). It adds no crate: the list of
 `.github/release/publish-new-crates.sh` is empty (its dry run says "nothing
 to publish"), and the job `crates` publishes the fourteen crates with
@@ -574,7 +575,13 @@ keeps format 8 and the snapshot version 10:
 
 The release `0.1.0-alpha.23` (release A of the Python reader, `32a` to
 `32e`, D610 to D640 and D660 to D667; the install by an agent, `30b`, D690
-to D699) is prepared, and nothing is published. The branch starts from the
+to D699) was followed
+on 2026-12-24 (run 51509075709), with the tag on 77add30b (run 51502921671 of `ci`). The lead published
+`ikarita-model` and `ikarita-reader-python` by hand and added the trusted
+publisher of the new crate. The first CI run of `main` (66b9c60a) found a
+`Copy` button that moved by 1 pixel on Linux (repaired in 77add30b); the
+speed test then failed one time on a slow machine (D712). The public
+install script installed `0.1.0-alpha.23` on macOS arm64. The branch starts from the
 merge of `feat/agent-first-install` into `development` (9b2c2165). It is a
 release with a new crate, `ikarita-reader-python`, the fifteenth, so it uses
 the steps of "A new crate" of [16b](/spec/16b-tests-release.md):
@@ -621,8 +628,10 @@ steps with no pause (16b, "The version of the site").
 
 The release `0.1.0-alpha.24` (release B of the Python reader, `32f`, D630 to
 D634 and D668 to D678: the routes, the templates, the commands and the tools
-of an MCP server; and a badge that is never cut, D677) is prepared, and
-nothing is published. The branch starts from the merge of `feat/python-b`
+of an MCP server; and a badge that is never cut, D677) was followed
+on 2026-12-24 (run 51515937672), with the tag on 52fbc0f9 (run 51510472372 of `ci`). The macOS arm64
+build waited about one hour for a runner. The public
+install script installed `0.1.0-alpha.24` on macOS arm64. The branch starts from the merge of `feat/python-b`
 into `development` (11c26868), and it has the repair of the width of a `Copy`
 button from `release/0.1.0-alpha.23` (77add30b). It adds no crate: the list of
 `.github/release/publish-new-crates.sh` is empty (its dry run says "nothing
@@ -651,8 +660,11 @@ which the release `0.1.0-alpha.23` adds after its publish by hand.
 The release `0.1.0-alpha.25` (release C of the Python reader, `32g`, D635 to
 D639, D679 and D700 to D710: the schedules, the services by address, the
 content and model files, the notebooks and the line from a website to the
-app beside it; `cargo install` first with Rust, D711) is prepared, and
-nothing is published. The branch starts from the merge of
+app beside it; `cargo install` first with Rust, D711) was followed
+on 2026-12-24 (run 51527679141), with the tag on c86dfbd9 (run 51524000336 of `ci`). In this CI run the
+speed test of D712 gave 245 ms for the page on the normal machine, and
+345 ms for the page that is 40 % slower. The public
+install script installed `0.1.0-alpha.25` on macOS arm64. The branch starts from the merge of
 `fix/binstall-note` into `development` (b84127a6), and it has the speed test
 of D712 (9d2a9121). It adds no crate: the list
 of `.github/release/publish-new-crates.sh` is empty (its dry run says

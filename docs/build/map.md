@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T13:34:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T15:57:51+09:00" }
 ---
 
 ## Destination
@@ -127,20 +127,18 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
   released, with no new crate.
   `0.1.0-alpha.22` is release C of the PHP reader (`31f`, D580 to D584 and
   D656 to D659), the last one of issue #9, with the same map data format 8
-  and snapshot 10: it is built, and its release is prepared, with no new
-  crate.
+  and snapshot 10: it is released, with no new crate.
   `0.1.0-alpha.23` is release A of the Python reader (issue #10, `32a` to
   `32e`, D610 to D640 and D660 to D667) and the install by an agent (`30b`,
   D690 to D699), with the same map data format 8 and snapshot 10: it is
-  built, and its release is prepared, with the new crate
-  `ikarita-reader-python`.
+  released, with the new crate `ikarita-reader-python`.
   `0.1.0-alpha.24` is release B of the Python reader (`32f`, D630 to D634
   and D668 to D678), with the same map data format 8 and snapshot 10: it is
-  built, and its release is prepared, with no new crate.
+  released, with no new crate.
   `0.1.0-alpha.25` is release C of the Python reader (`32g`, D635 to D639,
   D679 and D700 to D710), the last one of issue #10, and `cargo install`
   first with Rust (D711), with the same map data format 8 and snapshot 10:
-  it is built, and its release is prepared, with no new crate.
+  it is released, with no new crate.
 
 ## Decisions so far
 
