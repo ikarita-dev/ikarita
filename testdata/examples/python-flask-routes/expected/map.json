@@ -649,6 +649,10 @@
       "place": null
     },
     {
+      "text": "the path of a request in an app of a framework other than CakePHP and Laravel",
+      "place": null
+    },
+    {
       "text": "views with a name that is not a fixed text",
       "place": {
         "path": "library/pages.py",

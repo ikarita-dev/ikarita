@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T19:02:01+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T22:34:35+09:00" }
 ---
 
 ## Question
@@ -697,8 +697,9 @@ keeps format 8 and the snapshot version 10:
 The release `0.1.0-alpha.26` (release B of the content folders and the static
 folders, `28a`, D713 to D719: Go, Rust and the assets folder of a Wrangler
 file; the routes of CakePHP with `:controller` and `:action`, `31e`, D730 to
-D736) is prepared, and nothing is published. The branch starts from the merge
-of `feat/folders-go-rust` into `development` (aa2b1c74). It adds no crate: the
+D736) was followed on 2026-12-24 (run 51578594693), with the tag on 88b19791.
+The fifteen crates are on crates.io, and the public install was tested. The
+branch starts from the merge of `feat/folders-go-rust` into `development` (aa2b1c74). It adds no crate: the
 list of `.github/release/publish-new-crates.sh` is empty (its dry run says
 "nothing to publish"), and the job `crates` publishes the fifteen crates with
 Trusted Publishing. `cargo xtask view --check 0.1.0-alpha.26` passes; the
@@ -734,6 +735,48 @@ keeps format 8 and the snapshot version 10:
     because its files changed.
   - A folder of code that becomes a static folder needs no description: `map`
     names its old text and `ikarita describe --prune`.
+
+The release `0.1.0-alpha.27` (the releases A and B of the new map, `33a` and
+`33b`, D740 to D759 and D770 to D784; the faster Python reader, `32e`) is
+prepared, and nothing is published. The branch starts from the merge of
+`feat/request-map` into `development` (2e5fc45f). It adds no crate: the list of
+`.github/release/publish-new-crates.sh` is empty (its dry run says "nothing to
+publish"), and the job `crates` publishes the fifteen crates with Trusted
+Publishing. `cargo xtask view --check 0.1.0-alpha.27` passes; the views of
+`0.1.0-alpha.2` to `0.1.0-alpha.26` do not change. The map data has format 9
+and the snapshot version 12 (D770):
+
+- **Two repairs on the release branch.** The general entry of D782 was in the
+  spec and in no code, so no map said that it did not look for the path of a
+  request in another framework. And the page of the settings of CakePHP named
+  `config/routes.php` as a folder.
+- **An older share.** A share of `0.1.0-alpha.26` holds a snapshot 10, so the
+  test of the older shares gives it the file `snapshot-10.json`, and the view of
+  this version refuses it. A real share that a release build of
+  `0.1.0-alpha.26` (88b19791) sent to a local service with this branch opened
+  with its own view.
+- **A repository on `0.1.0-alpha.26`.** A release build of `0.1.0-alpha.26`
+  (88b19791) made the map of each example of `testdata/examples/` that it can
+  read (176), then a release build of this branch ran on each.
+  - In each one, `open` on the old map gives exit 0, `check` on it gives exit 1,
+    and `check` of `0.1.0-alpha.26` on the new map gives exit 2. No page goes.
+  - In 165 examples only the version and the general entry of D782 change.
+  - The 11 others have PHP. New pages come in 9 of them (CakePHP and Laravel):
+    the routes, the settings and the folders of templates.
+  - A text that `0.1.0-alpha.26` wrote stays, with no mark that the code
+    changed (D760): tested by `map` and by the hook, with a text for each part
+    of ten examples (eight with PHP, one with Rust, one with Python). In a
+    commit that adds a file to the App of the root folder, this App has the
+    mark, because its files changed.
+- **The names of files in no commit (D757, D780).** A release build of
+  `0.1.0-alpha.26` names new files in a page of `open --out`, for content
+  folders and static folders: the path of the folder part, the list of the
+  changed files and `codeLinks.notCommitted`. It counts them too. Files that
+  git ignores are not named. The build of this branch names none.
+- **The text of the GitHub Release.** The workflow writes only "ikarita
+  <version>." After the publication the lead adds the section "Fixed: a shared
+  map could name files that you never committed" of the README to it, with
+  `gh release edit`.
 
 **What is built.** `.github/workflows/release.yml`, as
 [16b](/spec/16b-tests-release.md) says ("The release" and "The workflow

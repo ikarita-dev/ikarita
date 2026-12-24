@@ -4,9 +4,15 @@
 
 use std::collections::BTreeMap;
 
-use ikarita_model::{CONFIG_FOLDER, Fact, FactName, Map, StableName, TEMPLATE_FOLDER};
+use ikarita_model::{CONFIG_FOLDER, Fact, FactName, Map, Part, StableName, TEMPLATE_FOLDER};
 
 use super::{NAMES, files_value};
+
+/// True for a part whose stable name is the path of a file of its own.
+fn is_file(part: &Part) -> bool {
+    let path = part.name.as_str().split_once(':').map(|(_, path)| path);
+    part.files.iter().any(|file| Some(file.as_str()) == path)
+}
 
 /// Gives each such folder with no files of its own its facts.
 pub(crate) fn add_holders(map: &mut Map) {
@@ -27,7 +33,14 @@ pub(crate) fn add_holders(map: &mut Map) {
             continue;
         }
         let own = children.get(&part.name).map_or(&[][..], Vec::as_slice);
-        let mut labels: Vec<&str> = own.iter().map(|&at| map.parts[at].label.as_str()).collect();
+        // A route file such as `config/routes.php` is a part of the folder,
+        // but it is no folder.
+        let mut labels: Vec<&str> = own
+            .iter()
+            .map(|&at| &map.parts[at])
+            .filter(|part| !is_file(part))
+            .map(|part| part.label.as_str())
+            .collect();
         labels.sort_unstable();
         let more = labels.len() > NAMES;
         labels.truncate(NAMES);

@@ -1182,6 +1182,10 @@
       "place": null
     },
     {
+      "text": "the path of a request in an app of a framework other than CakePHP and Laravel",
+      "place": null
+    },
+    {
       "text": "the way in of this app: no pattern of this tool knows its routes",
       "place": {
         "path": "chosen/composer.json",

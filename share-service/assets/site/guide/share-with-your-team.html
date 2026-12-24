@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.26 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.27 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>Share with your team: the guide of ikarita</title>
@@ -10,8 +10,8 @@
 <link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.26">
-<script src="/site/site.js?v=0.1.0-alpha.26"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.27">
+<script src="/site/site.js?v=0.1.0-alpha.27"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -76,7 +76,7 @@
 <pre class="g-out"><code>Shared the map of shop at commit b9a67ee.
 https://ikarita.dev/s/&lt;id&gt;#k=&lt;key&gt;
 The link stops on &lt;date&gt; (UTC). To delete it before: ikarita unshare &lt;id&gt;
-Each person who has the complete link can open the map.</code></pre>
+Each person who has the complete link can open the map and read the names of the files.</code></pre>
 <p>Send the complete link. The part after <code>#</code> is the key: without it, the map does not open.</p>
 </section>
 <section aria-labelledby="position">
@@ -88,7 +88,7 @@ Each person who has the complete link can open the map.</code></pre>
 </section>
 <section aria-labelledby="snapshot">
 <h2 id="snapshot"><a href="#snapshot">What your teammate sees</a></h2>
-<p>The map as it was when you ran the command, also with your changes that are not committed. A line at the top gives the commit and the dates. The link does not follow the code: share again to show a newer map.</p>
+<p>The map as it was when you ran the command, also with your changes that are not committed. The map names the files of your commits, new code that has its own box, and a new manifest such as <code>package.json</code>. It names no other file that is in no commit. A link that <code>0.1.0-alpha.18</code> to <code>0.1.0-alpha.26</code> made can name such files of a content folder or a static folder. Delete such a link when that is a problem, and share again. A line at the top gives the commit and the dates. The link does not follow the code: share again to show a newer map.</p>
 <p>The page needs Chrome or Edge 103, Firefox 113, Safari 16.4, or a newer version.</p>
 </section>
 <section aria-labelledby="time">

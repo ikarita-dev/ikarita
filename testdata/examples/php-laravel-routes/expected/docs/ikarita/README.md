@@ -48,6 +48,7 @@ In [Laravel app `bakery`](php-app/@root.md):
 - the database engine that the environment chooses: the map shows the default of the configuration
   - [`.env.example:1`](../../.env.example#L1)
 - the difference between a read and a write
+- the path of a request in an app of a framework other than CakePHP and Laravel
 - views with a name that is not a fixed text
   - [`app/Http/Controllers/CakeController.php:42`](../../app/Http/Controllers/CakeController.php#L42)
 

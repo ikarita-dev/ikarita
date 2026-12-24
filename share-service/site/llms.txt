@@ -31,6 +31,12 @@ to wait for a yes. This page is the reference of the commands.
 
 - The parts of the code and the lines between them, and the outside
   services, databases and jobs that the code proves.
+- The list "Parts": the folders and files of the repository in the order of
+  GitHub, also the hidden ones, and why a folder is no part.
+- A box for each folder at the top of an app.
+- For Laravel and CakePHP: the first picture follows a request (the routes,
+  the controllers, the models, the templates, the files for the browser, the
+  database). Not yet for another framework.
 - For TypeScript, JavaScript, Ruby, PHP, Python, Go and Rust: each content folder that the code
   reads, with the pages that show it (`shown at`), and the static folder
   of a website or a program. One box for each folder.
