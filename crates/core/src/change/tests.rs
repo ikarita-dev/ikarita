@@ -25,7 +25,11 @@ pub(super) fn core(map: Map) -> CoreMap {
             span: None,
         })
         .collect();
-    CoreMap { map, contents }
+    CoreMap {
+        map,
+        contents,
+        tree: Default::default(),
+    }
 }
 
 /// The same map, with a different hash of the file of one part.

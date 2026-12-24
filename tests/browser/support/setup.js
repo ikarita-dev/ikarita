@@ -126,9 +126,9 @@ module.exports = async function setup() {
   pages.limits = out(scratch, 'limits.html');
   ScratchRepo.ofExample(scratch, 'limits', 'rust-syntax-error').run(['open', '--out', pages.limits]);
 
-  // The folder rows of the tree (12d, D167): a crate in the root folder
-  // with crates in `crates/`, and Go modules with nested packages.
-  Object.assign(pages, folderPages(scratch, out));
+  // The list "Parts" (12d, D750): a crate in the root folder with crates
+  // in `crates/`, Go modules with nested packages, and a PHP app.
+  Object.assign(pages, folderPages(scratch, out, localPage));
 
   // The pages of the TypeScript and JavaScript reader (19a to 19e).
   Object.assign(pages, jsPages(scratch, out));

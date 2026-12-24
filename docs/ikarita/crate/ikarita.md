@@ -30,9 +30,9 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, and 31 relations of parts inside · [`Cargo.toml:87`](../../../Cargo.toml#L87)
+- [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, and 32 relations of parts inside · [`Cargo.toml:87`](../../../Cargo.toml#L87)
 - [crate `ikarita-exec`](ikarita-exec.md) · exact · Cargo dependency, path in the code, and 9 relations of parts inside · [`Cargo.toml:88`](../../../Cargo.toml#L88)
-- [crate `ikarita-git`](ikarita-git.md) · exact · Cargo dependency, and 21 relations of parts inside · [`Cargo.toml:89`](../../../Cargo.toml#L89)
+- [crate `ikarita-git`](ikarita-git.md) · exact · Cargo dependency, and 22 relations of parts inside · [`Cargo.toml:89`](../../../Cargo.toml#L89)
 - [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 83 relations of parts inside · [`Cargo.toml:79`](../../../Cargo.toml#L79)
 - [crate `ikarita-reader-go`](ikarita-reader-go.md) · exact · Cargo dependency, and 1 relation of a part inside · [`Cargo.toml:81`](../../../Cargo.toml#L81)
 - [crate `ikarita-reader-js`](ikarita-reader-js.md) · exact · Cargo dependency, and 1 relation of a part inside · [`Cargo.toml:83`](../../../Cargo.toml#L83)
@@ -56,7 +56,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 32 parts inside, 8 related parts outside and 192 relations.
+This part has 33 parts inside, 8 related parts outside and 196 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -74,7 +74,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 3
 
 - [module `ikarita::agents`](ikarita/agents.md) · The block of the tool in `AGENTS.md` (D340): the rules for any agent, between two marker lines, which `map` and the hook keep current. · uses 5, used by 2
-- [module `ikarita::commands`](ikarita/commands.md) · The commands `map` and `check` (10b), and what they share: the map of the working folder, the version rule of the README, and the shapes of their JSON results (10d). · uses 29, used by 5
+- [module `ikarita::commands`](ikarita/commands.md) · The commands `map` and `check` (10b), and what they share: the map of the working folder, the version rule of the README, and the shapes of their JSON results (10d). · uses 30, used by 5
 - [module `ikarita::serve`](ikarita/serve.md) · The local server of `open` in a terminal (23b; D347 to D350): only the standard library, `127.0.0.1` only, one thread for each connection, the page as one complete file. · uses 13, used by 1
 
 ### Row 4
@@ -110,7 +110,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita::errors`](ikarita/errors.md) · The messages of the errors that stop the core (10d, "The errors of the readers" and `internal`; 10a, "Standard output and standard error"): the code, the line `<reason>. <repair>`, and the detail lines. · uses 4, used by 13
 - [module `ikarita::messages`](ikarita/messages.md) · The messages of the commands `map` and `check` (10d): the common errors, the messages of map and check, and the usage errors. · uses 7, used by 17
 - [module `ikarita::parse_child`](ikarita/parse_child.md) · The parse child of the tool (03e, "The parse child"; D156, D163): the binary turns it on with the path of its own executable, and the runner of `cargo` and `go` then starts the tool again as a child for the parse of the files of a language. · uses 4, used by 3
-- [module `ikarita::snapshot`](ikarita/snapshot.md) · The snapshot (14a, "The snapshot"): the one JSON document that the interactive page draws. · uses 7, used by 3
+- [module `ikarita::snapshot`](ikarita/snapshot.md) · The snapshot (14a, "The snapshot"): the one JSON document that the interactive page draws. · uses 8, used by 3
 
 ### Row 9
 
@@ -119,4 +119,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita::readers`](ikarita/readers.md) · The fixed list of readers (16a, 03a, D75): the core gets it as an argument, so it does not depend on a reader. · uses 1, used by 3
 - [module `ikarita::shown`](ikarita/shown.md) · The rule of the characters that cannot be printed (10a, "Standard output and standard error"): in a line of text, each control character and each other character that cannot be printed is its escape, so that a file name cannot add a line, move the cursor or change a colour. · uses 0, used by 7
 - [module `ikarita::snapshot_map`](ikarita/snapshot_map.md) · The map data in a snapshot (14a, "The map data in the snapshot"; D162): the map data of 02c, in its key order, without the keys that the page never reads: `kind`, `span` and `files` of a part, `place` and `lastLine` of a text of a description, and `pattern` of an entry point and of a page. · uses 1, used by 3
+- [module `ikarita::tree_json`](ikarita/tree_json.md) · Gives the list "Parts" the paths and changes of git, and writes its rows into the snapshot of the page. · uses 2, used by 2
 - [module `ikarita::version`](ikarita/version.md) · The versions of a map (11c, "The versions"): `x-<name>-version` of the README, compared with the version of the tool by the rules of SemVer 2.0 (D157). · uses 1, used by 5

@@ -16,6 +16,7 @@ use ikarita_model::StableName;
 use super::committed::check_committed;
 use super::harness::{Run, Update, difference, map_of, write};
 use super::places::check_places;
+use super::tree_list::check_list;
 
 /// The name of the expected file of the impact marks.
 const IMPACT: &str = "impact.json";
@@ -59,6 +60,7 @@ pub fn check_extras(example: &Path, made: &CoreMap, run: &Run) -> Result<(), Str
         compared.as_ref().map(|compared| &compared.map),
         run,
     )?;
+    check_list(example, made)?;
     check_committed(example, made, run)
 }
 

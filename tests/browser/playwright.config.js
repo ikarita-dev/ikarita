@@ -5,7 +5,7 @@
 
 const { defineConfig } = require('@playwright/test');
 
-const FILE_TESTS = /(privacy|size|tree-rows)\.spec\.js$/;
+const FILE_TESTS = /(privacy|size|tree-rows|tree-files)\.spec\.js$/;
 
 module.exports = defineConfig({
   testDir: './specs',

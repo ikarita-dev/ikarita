@@ -1,12 +1,15 @@
-// The two small repositories of the tests of the folder rows of the tree
-// (12d, "The rows"; D167), written by the global setup in its scratch
-// folder:
+// The small repositories of the tests of the list "Parts" (12d, "The
+// rows"; D750), written by the global setup in its scratch folder:
 //
 // - `shelf`: a crate in the root folder with modules in `src/`, and a
 //   workspace with crates in `crates/`. The compared point has one more
 //   crate (removed now) and an older file of a module.
 // - `garden`: a Go module in the root folder with nested packages, and a
 //   second Go module in `tools/sync` with its own nested package.
+// - `library`: the CakePHP app of the examples with the folders of a real
+//   app that have no box: the tests, the translations, a committed
+//   `vendor/`, an empty folder and the hidden files. Its compared point is
+//   the example alone, and one file is in no commit.
 
 const fs = require('node:fs');
 const path = require('node:path');
@@ -51,9 +54,27 @@ const GARDEN = {
   'tools/sync/internal/plan/steps/steps.go': '// Package steps plans the copy.\npackage steps\n',
 };
 
-// Writes the two repositories and their pages; gives the paths of the
-// pages by name.
-function folderPages(scratch, out) {
+const LIBRARY = {
+  '.github/workflows/ci.yml': 'on: push\n',
+  '.gitignore': '/tmp/*\n!/tmp/.gitkeep\n',
+  '.htaccess': 'RewriteEngine on\n',
+  'ARCHITECTURE.md': '# The library\n',
+  'README.md': '# The library\n',
+  'phpunit.xml': '<phpunit/>\n',
+  'resources/locales/fr/default.po': 'msgid "Book"\nmsgstr "Livre"\n',
+  'tests/TestCase/BookTest.php': '<?php\nclass BookTest {}\n',
+  'tests/bootstrap.php': '<?php\n',
+  'tmp/.gitkeep': '',
+  'vendor/acme/paper/src/Paper.php': '<?php\nclass Paper {}\n',
+  'vendor/acme/paper/composer.json': '{}\n',
+};
+
+// The file of the library that is in no commit.
+const NOT_COMMITTED = 'config/draft-prices.php';
+
+// Writes the repositories and their pages; gives the paths of the pages by
+// name.
+function folderPages(scratch, out, localPage) {
   const shelf = new ScratchRepo(scratch, 'shelf');
   write(shelf.root, SHELF_BEFORE);
   shelf.commitAll();
@@ -63,10 +84,26 @@ function folderPages(scratch, out) {
   const garden = new ScratchRepo(scratch, 'garden');
   write(garden.root, GARDEN);
   garden.commitAll();
-  const pages = { shelf: out(scratch, 'shelf.html'), garden: out(scratch, 'garden.html') };
+  const library = ScratchRepo.ofExample(scratch, 'library', 'php-cakephp-library', 'library');
+  write(library.root, { 'docs/old-notes.md': '# Old notes\n' });
+  library.commitAll();
+  library.git(['rm', '-q', '--', 'docs/old-notes.md']);
+  write(library.root, LIBRARY);
+  library.git(['add', '-A', '-f']);
+  library.commitAll();
+  write(library.root, { [NOT_COMMITTED]: '<?php\n' });
+  const pages = {
+    shelf: out(scratch, 'shelf.html'), garden: out(scratch, 'garden.html'), library: out(scratch, 'library.html'),
+    libraryLocal: localPage(library, ['open', '--since', 'HEAD~1'], out(scratch, 'library-local.html')),
+  };
+  library.run(['open', '--out', pages.library, '--since', 'HEAD~1']);
+  // The names that git gives, to compare the list with them.
+  fs.writeFileSync(`${pages.library}.git`, library.git(['ls-tree', '-r', '-z', '--name-only', 'HEAD']));
+  fs.writeFileSync(`${pages.shelf}.git`, shelf.git(['ls-tree', '-r', '-z', '--name-only', 'HEAD']));
+  fs.writeFileSync(`${pages.garden}.git`, garden.git(['ls-tree', '-r', '-z', '--name-only', 'HEAD']));
   shelf.run(['open', '--out', pages.shelf, '--since', 'HEAD~1']);
   garden.run(['open', '--out', pages.garden]);
   return pages;
 }
 
-module.exports = { folderPages };
+module.exports = { folderPages, NOT_COMMITTED };

@@ -2,16 +2,21 @@
 //! `<common>/<name>/cache/<tool version>/<commit>.json`, read only when it
 //! is valid and of this version, written with a rename, at most 50 files.
 
+use std::collections::BTreeMap;
 use std::fs::{self, File};
 use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
-use ikarita_core::{FileHash, PartContent};
+use ikarita_core::{FileHash, PartContent, TreeFacts};
 use ikarita_model::{FORMAT, Map, StableName};
 use serde::{Deserialize, Serialize};
 
 use super::looks::{is_full_commit, tool_folder};
 use super::old_map::OldMap;
+
+/// The version of the form of a cache file: 2 since the folders of the
+/// parts (12d).
+const CACHE: u32 = 2;
 
 /// At most this many maps of commits, in all version folders.
 const MOST: usize = 50;
@@ -24,6 +29,7 @@ struct CacheFile {
     commit: String,
     map: Map,
     content: Vec<ContentJson>,
+    folders: BTreeMap<StableName, String>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -58,7 +64,7 @@ fn cache_path(common: &Path, version: &str, commit: &str) -> PathBuf {
 pub(super) fn read(common: &Path, version: &str, commit: &str) -> Option<OldMap> {
     let path = cache_path(common, version, commit);
     let file: CacheFile = serde_json::from_slice(&fs::read(&path).ok()?).ok()?;
-    if file.cache != 1 || file.tool != version || file.commit != commit {
+    if file.cache != CACHE || file.tool != version || file.commit != commit {
         return None;
     }
     // A build from source can have the version of an older format (02c).
@@ -85,6 +91,10 @@ pub(super) fn read(common: &Path, version: &str, commit: &str) -> Option<OldMap>
     Some(OldMap {
         map: file.map,
         contents,
+        tree: TreeFacts {
+            folders: file.folders,
+            reasons: BTreeMap::new(),
+        },
     })
 }
 
@@ -99,7 +109,7 @@ pub(super) fn touch(path: &Path) {
 /// limit. A failure is ignored: the cache never stops a command.
 pub(super) fn write(common: &Path, version: &str, commit: &str, old: &OldMap) {
     let file = CacheFile {
-        cache: 1,
+        cache: CACHE,
         tool: version.to_owned(),
         commit: commit.to_owned(),
         map: old.map.clone(),
@@ -119,6 +129,7 @@ pub(super) fn write(common: &Path, version: &str, commit: &str, old: &OldMap) {
                 span: content.span.clone(),
             })
             .collect(),
+        folders: old.tree.folders.clone(),
     };
     let Ok(bytes) = serde_json::to_vec(&file) else {
         return;

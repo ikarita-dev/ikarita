@@ -206,7 +206,7 @@ fn no_text_of_the_data_ends_its_block_or_becomes_a_token() {
 #[test]
 fn the_script_knows_the_versions_of_the_documents() {
     let code = script("0.1.0", Mode::File);
-    assert!(code.contains("const SNAPSHOT_VERSION = 10;"));
+    assert!(code.contains("const SNAPSHOT_VERSION = 11;"));
     assert!(code.contains(&format!("const MAP_FORMAT = {FORMAT};")));
 }
 

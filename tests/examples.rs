@@ -20,6 +20,7 @@ mod examples {
     pub mod shop_levels;
     pub mod shop_pages;
     pub mod texts;
+    pub mod tree_list;
 }
 
 use examples::harness;

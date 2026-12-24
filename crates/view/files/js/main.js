@@ -17,6 +17,8 @@ function startGround() {
 }
 
 function startMap(data) {
+  // First: the list gives some parts the path of their code (12d).
+  const models = { plain: treeModel(data, false), change: treeModel(data, true) };
   // The folders are parts of the page with the role `folder` (20a); the
   // tree keeps the parts of the map data (12d).
   const held = new Map(data.folders.flatMap((folder) => folder.items.map((item) => [item, folder.name])));
@@ -149,9 +151,8 @@ function startMap(data) {
   const editor = globalThis.{{NAME}}Editor;
   world.edit = editor && data.served
     ? editor({ element, describe }, data, () => go({ ...state }, { replace: true })) : (part, texts) => texts;
-  const plain = (all) => new Map(all.map((part) => [part.name, part]));
   const tree = makeTree(byId('aside'), {
-    repository: data.repository, parts: plain(data.now.parts), removed: plain(change ? change.removedParts : []), open: openLevel, markOf: treeMark,
+    models, removed, open: openLevel, markOf: treeMark,
     isBox: (key) => levels.has(key) && key.startsWith('dir:'),
     show: (name) => (name === null ? levelOne() : showPart(name)),
     canOpen: (name) => name !== '' && insideOf(levelOf(name), state.view === 'change') > 0,

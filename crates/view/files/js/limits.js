@@ -1,5 +1,24 @@
 // The limits of the map on the card (12e, "Not looked for here"; D186).
 
+const folderOf = (file) => file.split('/').slice(0, -1);
+
+// The stable name is the folder of the code: a Go module, not a crate (02d).
+function isFolderPart(part) {
+  const key = part.name.slice(part.name.indexOf(':') + 1);
+  return key === (folderOf(part.code.path).join('/') || '.');
+}
+
+// As names (empty: the root): of the stable name, else above the last
+// `src` of the code, else above `config` of a Rails app (D429), else of
+// the code (04a).
+function partFolder(part) {
+  const folder = folderOf(part.code.path);
+  if (isFolderPart(part)) return folder;
+  if (/(^|\/)config\/application\.rb$/.test(part.code.path)) return folder.slice(0, -1);
+  const src = folder.lastIndexOf('src');
+  return src === -1 ? folder : folder.slice(0, src);
+}
+
 // The folder of a code part ('' is the root), or null (12d): `a/b` for
 // the module `a/b.rs` or `a/b/mod.rs`.
 function heldFolder(part) {

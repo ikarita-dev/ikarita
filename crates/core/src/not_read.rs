@@ -46,20 +46,22 @@ fn is_skipped(path: &str) -> bool {
         .any(|name| name.starts_with('.') || SKIPPED.contains(name))
 }
 
+/// The language of a file that no reader reads, by its extension.
+pub(crate) fn language(path: &str) -> Option<&'static str> {
+    let name = path.rsplit('/').next().unwrap_or(path);
+    let extension = name.rsplit_once('.')?.1.to_ascii_lowercase();
+    LANGUAGES
+        .iter()
+        .find(|(_, extensions)| extensions.contains(&extension.as_str()))
+        .map(|(language, _)| *language)
+}
+
 /// Each language of the table that the files have, with its number of
 /// files, in byte order of language.
 pub(crate) fn not_read(files: &[String]) -> Vec<NotRead> {
     let mut counts: BTreeMap<&str, u32> = BTreeMap::new();
     for path in files.iter().filter(|path| !is_skipped(path)) {
-        let name = path.rsplit('/').next().unwrap_or(path);
-        let Some((_, extension)) = name.rsplit_once('.') else {
-            continue;
-        };
-        let extension = extension.to_ascii_lowercase();
-        if let Some((language, _)) = LANGUAGES
-            .iter()
-            .find(|(_, extensions)| extensions.contains(&extension.as_str()))
-        {
+        if let Some(language) = language(path) {
             *counts.entry(language).or_default() += 1;
         }
     }

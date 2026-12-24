@@ -31,7 +31,7 @@ None.
 - [module `ikarita-core::content`](content.md) · approximate · `use` line · [`crates/core/src/content.rs:12`](../../../../crates/core/src/content.rs#L12)
 - [module `ikarita-core::entries`](entries.md) · approximate · `use` line · [`crates/core/src/entries.rs:14`](../../../../crates/core/src/entries.rs#L14)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

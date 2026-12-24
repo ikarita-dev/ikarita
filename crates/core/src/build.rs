@@ -26,6 +26,7 @@ use crate::served::served_uses;
 use crate::services::catalog_join;
 use crate::shown_at::add_shown_at;
 use crate::source::FileBytes;
+use crate::tree::{self, TreeFacts};
 
 /// The map data of a tree, and the content of each part, which the core
 /// keeps beside it (07a). The content is never in the map data.
@@ -34,6 +35,8 @@ pub struct CoreMap {
     pub map: Map,
     /// One item for each part, sorted by `part`.
     pub contents: Vec<PartContent>,
+    /// What the list "Parts" needs (33a).
+    pub tree: TreeFacts,
 }
 
 /// Makes the map data from the facts of the readers that ran. `files`
@@ -107,6 +110,7 @@ pub fn build_map(
         .collect();
     let relations = merge(uses, &parents);
     let contents = contents(&parts, &owned, files)?;
+    let listed = tree::facts(tree, &all, &parts, &owned);
     let mut map = Map {
         format: FORMAT,
         parts: parts.iter().map(|part| map_part(part, &owned)).collect(),
@@ -120,7 +124,11 @@ pub fn build_map(
     map.check().map_err(|problem| CoreError::Internal {
         message: format!("the map data breaks a rule of the model: {problem}"),
     })?;
-    Ok(CoreMap { map, contents })
+    Ok(CoreMap {
+        map,
+        contents,
+        tree: listed,
+    })
 }
 
 /// The `Part` of a `PartFact`: its fields, without `ownFiles`, `folder`

@@ -34,6 +34,7 @@ mod served;
 mod services;
 mod shown_at;
 mod source;
+mod tree;
 
 use ikarita_model::{CommandRunner, Reader, Tree};
 
@@ -66,6 +67,9 @@ pub use places::{
 };
 pub use run::{ReaderFacts, run_readers};
 pub use source::{DiskFiles, FileBytes};
+pub use tree::{
+    Entry as TreeEntry, EntryKind, PartTree, Reason, Row, Sign, TreeFacts, TreeInput, tree_rows,
+};
 
 /// Makes the map data of a tree, as the command `map` does (07a): runs the
 /// readers, then makes the map data from their facts and from the files

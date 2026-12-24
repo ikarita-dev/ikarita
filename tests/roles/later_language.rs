@@ -9,7 +9,7 @@ use std::path::PathBuf;
 
 use ikarita::history::Compared;
 use ikarita::snapshot::{CodeLinks, Header, Mode, Views, snapshot_json};
-use ikarita_core::{Band, CoreMap, levels, map_files, map_tree};
+use ikarita_core::{Band, CoreMap, PartTree, levels, map_files, map_tree};
 use ikarita_model::{
     CommandRunner, Folder, Map, Program, Role, RunError, RunOutput, StableName, Tree,
 };
@@ -162,7 +162,7 @@ fn the_interactive_page_has_a_part_of_each_role() {
         description_files: None,
         served: false,
     };
-    let snapshot = snapshot_json(&header, &now.map, &views);
+    let snapshot = snapshot_json(&header, &now.map, &views, &PartTree::default());
     for role in Role::ALL {
         assert!(snapshot.contains(&format!("\"role\":\"{role}\"")), "{role}");
     }

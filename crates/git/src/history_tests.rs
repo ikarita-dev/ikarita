@@ -50,6 +50,25 @@ fn entry(index: u8, worktree: u8, path: &str, old: Option<&str>) -> StatusEntry 
 }
 
 #[test]
+fn the_changed_files_have_the_letter_of_git_and_no_untracked_file() {
+    let folder = Folder::new();
+    let repo = empty(&folder);
+    commit(&repo, "kept.rs", "k\n", 1_000);
+    commit(&repo, "gone.rs", "g\n", 1_000);
+    let base = commit(&repo, "a b/é.rs", "a\n", 1_000);
+    commit(&repo, "new.rs", "n\n", 2_000);
+    fs::remove_file(repo.join("gone.rs")).expect("no file");
+    fs::write(repo.join("a b/é.rs"), "b\n").expect("a file");
+    fs::write(repo.join("untracked.rs"), "u\n").expect("a file");
+    let git = git(&folder.0);
+    let mut files = git.changed_files(&repo, &base).expect("the files");
+    files.sort();
+    let list = [('A', "new.rs"), ('D', "gone.rs"), ('M', "a b/é.rs")];
+    assert_eq!(files, list.map(|(letter, path)| (letter, path.to_owned())));
+    assert!(git.changed_files(&repo, &"0".repeat(40)).is_err());
+}
+
+#[test]
 fn the_status_has_each_change_but_the_map_folder() {
     let folder = Folder::new();
     let repo = empty(&folder);
