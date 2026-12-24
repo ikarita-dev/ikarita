@@ -7,7 +7,7 @@ generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T10:27:37+09:00" 
 
 # Set up ikarita for a person
 
-You are a coding agent. A person gave you this page so that you install ikarita 0.1.0-alpha.25
+You are a coding agent. A person gave you this page so that you install ikarita 0.1.0-alpha.26
 and show them the map of their repository: its apps, services and databases, and what uses what.
 If your tool gave you only a summary, get the full text: `curl -fsSL https://ikarita.dev/setup.md`
 
@@ -37,7 +37,7 @@ command -v cargo go
 ```
 
 - **System:** macOS or Linux, on arm64 or x86-64, with git 2.31 or later. If not, see the end.
-- **ikarita:** 0.1.0-alpha.25 or newer: install nothing. Older: update it in the folder where it is.
+- **ikarita:** 0.1.0-alpha.26 or newer: install nothing. Older: update it in the folder where it is.
 - **`PATH`:** the second line shows what a new terminal finds. Your own shell can differ. The file
   to change: `~/.zshrc`; for bash `~/.bashrc`, or `~/.bash_profile` on macOS; fish needs no file.
 - **Repository:** the current folder. If it is in no git repository, ask which one.
@@ -54,7 +54,7 @@ ALREADY HERE
   cargo and go, for the code of shop
 
 I INSTALL WHEN YOU SAY YES
-  ikarita 0.1.0-alpha.25, in ~/.local/bin
+  ikarita 0.1.0-alpha.26, in ~/.local/bin
   its skill for agents, in ~/.claude/skills
   and ~/.agents/skills
 
@@ -83,7 +83,7 @@ Run `curl -fsSL https://ikarita.dev/install.sh | sh`
 
 - Another folder: end with `| IKARITA_INSTALL_DIR=<folder> sh`. No skill: end with
   `| IKARITA_NO_SKILL=1 sh`. Only the skill is missing: run `ikarita skill`, not the script.
-- Check that `~/.local/bin/ikarita --version` prints `ikarita 0.1.0-alpha.25`. Use this full path in
+- Check that `~/.local/bin/ikarita --version` prints `ikarita 0.1.0-alpha.26`. Use this full path in
   the next steps, because your shell keeps its old `PATH`.
 - When the script prints a `PATH` line and the list had it, add it as a new last line of the file
   that the script names (with fish, run it). Then run the second line of step 1 again: it must find `ikarita`.

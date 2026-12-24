@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.25 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.26 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>Read the map: the guide of ikarita</title>
@@ -10,8 +10,8 @@
 <link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.25">
-<script src="/site/site.js?v=0.1.0-alpha.25"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.26">
+<script src="/site/site.js?v=0.1.0-alpha.26"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -199,15 +199,15 @@
 </section>
 <section aria-labelledby="folders">
 <h2 id="folders"><a href="#folders">Content and static folders</a></h2>
-<p>An app is more than its code. The map also shows two kinds of folder: content folders and static folders, for TypeScript, JavaScript, Ruby, PHP and Python. Each folder is one box, never one box for each file.</p>
+<p>An app is more than its code. The map also shows two kinds of folder: content folders and static folders, for TypeScript, JavaScript, Ruby, PHP, Python, Go and Rust. Each folder is one box, never one box for each file.</p>
 <ul class="g-list">
-<li>A <strong>content folder</strong> holds files that the code reads while the app runs, for example the lessons in <code>content/</code>. Its box is on the first picture, with a dashed line from the app that reads it. The path must be a fixed text in the code, for example <code>path.join(process.cwd(), "content")</code>, <code>Rails.root.join("content")</code>, <code>base_path('content')</code> or <code>Path(__file__).parent / "prompts"</code>.</li>
-<li>A <strong>static folder</strong> holds files that a website sends to the browser as they are, for example fonts and pictures. Its box is inside the app. It is <code>public/</code> of Next.js, Astro, Nuxt, React Router, Vite, Vue, Svelte, Rails, Laravel and Symfony, <code>static/</code> of SvelteKit, <code>webroot/</code> of CakePHP, <code>STATICFILES_DIRS</code> and the <code>static/</code> folders of Django, and the folder that Flask or FastAPI serves.</li>
+<li>A <strong>content folder</strong> holds files that the code reads while the app runs, for example the lessons in <code>content/</code>. Its box is on the first picture, with a dashed line from the app that reads it. The path must be a fixed text in the code, for example <code>path.join(process.cwd(), "content")</code>, <code>Rails.root.join("content")</code>, <code>base_path('content')</code>, <code>Path(__file__).parent / "prompts"</code>, <code>os.ReadFile("content/faq.md")</code> or <code>include_str!("../data/terms.json")</code>.</li>
+<li>A <strong>static folder</strong> holds files that a website sends to the browser as they are, for example fonts and pictures. Its box is inside the app. It is <code>public/</code> of Next.js, Astro, Nuxt, React Router, Vite, Vue, Svelte, Rails, Laravel and Symfony, <code>static/</code> of SvelteKit, <code>webroot/</code> of CakePHP, <code>STATICFILES_DIRS</code> and the <code>static/</code> folders of Django, the folder that Flask or FastAPI serves, and the assets folder of a Cloudflare Worker. For Go and Rust it is the folder that the code serves or embeds, for example <code>http.Dir("static")</code>, <code>//go:embed</code>, <code>ServeDir::new("assets")</code> or rust-embed.</li>
 <li>The box counts the files, for example <code>files 92 .mdx, 15 .md</code>. The card also gives the folders inside, and <strong>served at</strong> for a static folder.</li>
 <li><strong>shown at</strong>, on the card of a content folder, lists the pages and the routes that show the content, for example <code>/learn/[slug]</code> or <code>GET /api/search</code>. It is approximate: it follows the lines of the map from the file that reads the folder. It lists at most 5.</li>
 <li>These folders need no description, and the map never asks for one.</li>
 </ul>
-<p>Not covered yet: the folders that Go or Rust code reads or serves, and the source folder of a Wrangler file. A folder that only a test or a script reads has no box.</p>
+<p>Not covered yet: the static folders of a Go library other than net/http, Gin, Echo and Fiber, and of a Rust library other than tower-http, Actix, Rocket, Warp, rust-embed and include_dir. A path of Go or Rust code that fits two places of the repository gives no box: the map names the call. A folder that only a test or a script reads has no box.</p>
 </section>
 <section aria-labelledby="not-there">
 <h2 id="not-there"><a href="#not-there">What is not on the map</a></h2>
@@ -225,7 +225,6 @@
 <li>content folders that the code names by a path that is not a fixed text</li>
 <li>a static folder that a configuration of the framework moves</li>
 <li>pages that show a content folder through more than 6 steps, or with no line of the map</li>
-<li>static and content folders of Go and Rust code</li>
 </ul>
 <p>For Rust, it also does not look for code inside macro calls, relations through a re-export, a glob import or a method call, and code that a <code>cfg</code> condition or a feature turns off.</p>
 <p>For TypeScript and JavaScript, it does not find yet the routes of Express, Hono, Fastify, Remix and React Router, the server routes of Nuxt, the code that uses a database of Cloudflare, and the template of a Vue, Svelte or Astro component.</p>
