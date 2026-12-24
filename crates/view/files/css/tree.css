@@ -76,7 +76,7 @@
 /* The reason of a row with no box, or the name of its part. A file shows
    it under the pointer or with the focus. */
 .row .why { flex: 1 1 0; min-width: 0; overflow: hidden; font-size: 11px; text-overflow: ellipsis; color: var(--quiet); }
-.row.bare:not(:hover, .lit) .name { color: var(--quiet); }
+.row.bare:not(:hover, .lit, .selected) .name { color: var(--quiet); }
 .row.file:not(:hover, :focus) .why { display: none; }
 .row.outside { margin-top: 8px; border-top: 1px solid var(--line); }
 .row.outside .name { font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--quiet); }

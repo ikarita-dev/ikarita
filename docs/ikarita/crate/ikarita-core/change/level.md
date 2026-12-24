@@ -24,8 +24,9 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/change/level.rs:6`](../../../../../crates/core/src/change/level.rs#L6)
-- [module `ikarita-core::levels`](../levels.md) · approximate · `use` line · [`crates/core/src/change/level.rs:9`](../../../../../crates/core/src/change/level.rs#L9)
-- [module `ikarita-core::request`](../request.md) · approximate · path in the code · [`crates/core/src/change/level.rs:125`](../../../../../crates/core/src/change/level.rs#L125)
+- [module `ikarita-core::flow`](../flow.md) · approximate · `use` line · [`crates/core/src/change/level.rs:9`](../../../../../crates/core/src/change/level.rs#L9)
+- [module `ikarita-core::levels`](../levels.md) · approximate · `use` line · [`crates/core/src/change/level.rs:10`](../../../../../crates/core/src/change/level.rs#L10)
+- [module `ikarita-core::request`](../request.md) · approximate · path in the code · [`crates/core/src/change/level.rs:130`](../../../../../crates/core/src/change/level.rs#L130)
 
 ## Used by
 
@@ -37,9 +38,11 @@ None.
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_core__change__level["module level"]:::this
+  crate__ikarita_core__flow["module flow"]:::outside
   crate__ikarita_core__levels["module levels"]:::outside
   crate__ikarita_core__request["module request"]:::outside
   crate__ikarita_core__change__level -.-> crate__ikarita_model
+  crate__ikarita_core__change__level -.-> crate__ikarita_core__flow
   crate__ikarita_core__change__level -.-> crate__ikarita_core__levels
   crate__ikarita_core__change__level -.-> crate__ikarita_core__request
   classDef this stroke-width:3px

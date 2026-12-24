@@ -103,6 +103,7 @@ mod tests {
             request: None,
             quiet: Vec::new(),
             holder: None,
+            flow: None,
         }
     }
 

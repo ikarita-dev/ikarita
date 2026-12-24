@@ -32,6 +32,17 @@
 .quiet-line:not(.chosen, .marked) { display: none; }
 .request .path { fill: none; stroke: var(--accent); opacity: var(--rest); }
 .request .head { fill: var(--accent); opacity: var(--rest); }
+/* The columns of `src/` (33c). A real pair shows with its box. */
+.has-flow .quiet-line.lit { display: inline; }
+.station .text { padding: 7px 11px 0; }
+.has-flow .station .label { margin: 0; line-height: 17px; }
+.station .l1 { flex-wrap: nowrap; height: 20px; margin: -2px 0 -3px; }
+.aside-word { flex-shrink: 0; margin-left: auto; color: var(--quiet); }
+.fact-line { overflow: hidden; line-height: 14.5px; white-space: nowrap; text-overflow: ellipsis; color: var(--soft); }
+/* The words "description not updated" take the place of the last line. */
+.station .stale-word { flex-shrink: 0; line-height: 11px; }
+.station .stale-word:not([hidden]) ~ .fact-line:last-child { display: none; }
+.has-flow .frame-row .item-text { margin-left: auto; }
 /* A quiet box: the name, and the reason under it. */
 .quiet-box .shape { fill: none; stroke: var(--line-bright); }
 .quiet-box .text { display: grid; grid-template-columns: auto 1fr; align-content: center; gap: 0 7px; }

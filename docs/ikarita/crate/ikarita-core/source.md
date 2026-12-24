@@ -27,11 +27,11 @@ None.
 
 ## Used by
 
-- [module `ikarita-core::build`](build.md) · approximate · `use` line · [`crates/core/src/build.rs:30`](../../../../crates/core/src/build.rs#L30)
+- [module `ikarita-core::build`](build.md) · approximate · `use` line · [`crates/core/src/build.rs:31`](../../../../crates/core/src/build.rs#L31)
 - [module `ikarita-core::content`](content.md) · approximate · `use` line · [`crates/core/src/content.rs:12`](../../../../crates/core/src/content.rs#L12)
 - [module `ikarita-core::entries`](entries.md) · approximate · `use` line · [`crates/core/src/entries.rs:15`](../../../../crates/core/src/entries.rs#L15)
 
-Indirect: 22 more parts, through the parts above.
+Indirect: 23 more parts, through the parts above.
 
 ## Neighbours
 

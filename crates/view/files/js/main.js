@@ -167,7 +167,7 @@ function startMap(data) {
   // And the text of a file (`read.js`, 34a).
   world.read = data.served ? globalThis.{{NAME}}Reader?.({ element, paths: models.plain.paths }) : null;
   const tree = makeTree(byId('aside'), {
-    models, read: world.read, removed, open: openLevel, markOf: treeMark,
+    models, home: data.homeOpen, read: world.read, removed, open: openLevel, markOf: treeMark,
     isBox: (key) => quiet.has(key) || (levels.has(key) && key.startsWith('dir:')),
     show: (name) => (name === null ? levelOne() : showPart(name)),
     canOpen: (name) => name !== '' && insideOf(levelOf(name), inChange()) > 0,

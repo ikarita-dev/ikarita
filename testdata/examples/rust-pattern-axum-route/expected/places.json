@@ -47,69 +47,112 @@
     },
     {
       "open": "crate:api",
-      "width": 406,
-      "height": 352,
-      "rowCount": 3,
+      "width": 420,
+      "height": 324,
+      "rowCount": 1,
       "frame": {
-        "x": 42.7,
-        "y": 134,
-        "width": 302,
-        "height": 216,
-        "heightNow": 216
+        "x": 84,
+        "y": 60,
+        "width": 312,
+        "height": 240,
+        "heightNow": 240
       },
       "head": {
-        "x": 56.7,
-        "y": 148,
-        "width": 164,
+        "x": 96,
+        "y": 64,
+        "width": 239,
         "height": 28,
-        "text": "crate api · 1 inside"
+        "text": "crate api · 1 file at the top"
       },
       "path": [
         {
           "name": null,
           "text": "rust-pattern-axum-route",
-          "x": 48,
-          "y": 30,
+          "x": 85.3,
+          "y": 12,
           "width": 203.4,
           "height": 34
         },
         {
           "name": "crate:api",
           "text": "api",
-          "x": 285.4,
-          "y": 30,
+          "x": 322.7,
+          "y": 12,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M321.4 64C321.4 95 138.7 95 138.7 126L138.7 142L138.7 148",
+      "contains": "M358.7 46V60",
       "boxes": [
         {
           "part": "dir:crates/api/src",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 62.7,
-          "y": 188,
-          "width": 262,
-          "height": 150,
+          "row": 0,
+          "x": 96,
+          "y": 96,
+          "width": 228,
+          "height": 192,
           "look": "frame",
-          "name": "src/"
+          "name": "src/",
+          "text": "5 files"
         },
         {
           "part": "module:api::routes",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 100.7,
-          "y": 226,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 132,
+          "width": 192,
+          "height": 73,
+          "look": "large",
+          "name": "routes/",
+          "text": "5 URLs in 2 files\n/admin, /orders, /products",
+          "kind": "routes"
+        },
+        {
+          "part": "file:crates/api/src/lib.rs",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 241,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "lib.rs",
+          "text": "library"
         }
       ],
-      "lines": []
+      "lines": [],
+      "request": {
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      },
+      "flow": {
+        "shared": [],
+        "captions": [
+          {
+            "text": "helpers · used by",
+            "x": 108,
+            "y": 229
+          }
+        ],
+        "summary": "5 URLs in 2 files"
+      }
     },
     {
       "open": "module:api::routes",

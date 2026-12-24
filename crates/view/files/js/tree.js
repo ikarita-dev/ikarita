@@ -142,7 +142,8 @@ function makeTree(aside, world) {
       if (!tree.contains(document.activeElement)) focusKey = null;
     }
     render();
-    if (moved) reveal(rowOf([keyOf(state.sel), keyOf(state.open), ''].find((key) => key !== null && rowOf(key))));
+    // The first picture leaves the list at its top.
+    if (moved && (state.sel !== null || state.open !== world.home)) reveal(rowOf([keyOf(state.sel), keyOf(state.open), ''].find((key) => key !== null && rowOf(key))));
   }
 
   function toggle(key) {

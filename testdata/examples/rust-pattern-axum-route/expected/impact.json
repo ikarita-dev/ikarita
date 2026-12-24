@@ -18,6 +18,16 @@
         "lines": []
       },
       {
+        "part": "dir:crates/api/src",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "file:crates/api/src/lib.rs",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "module:api::routes",
         "boxes": [],
         "lines": []

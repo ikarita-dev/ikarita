@@ -1,0 +1,42 @@
+---
+type: Part
+title: "module ikarita-core::flow::facts"
+description: "The flow of each App from the steps of its reader (33c): what the requests reach in each folder and file of `src/`."
+x-ikarita-format: "1"
+---
+
+[Map](../../../README.md) › [crate `ikarita-core`](../../ikarita-core.md) › [module `ikarita-core::flow`](../flow.md) › module `ikarita-core::flow::facts`
+
+# module `ikarita-core::flow::facts`
+
+- Kind: module
+- Code: [`crates/core/src/flow/facts.rs`](../../../../../crates/core/src/flow/facts.rs)
+
+## What it does
+
+> The flow of each App from the steps of its reader (33c): what the
+> requests reach in each folder and file of `src/`.
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/flow/facts.rs:6`](../../../../../crates/core/src/flow/facts.rs#L6)
+- [module `ikarita-core::flow::asks`](asks.md) · approximate · `use` line, path in the code · [`crates/core/src/flow/facts.rs:9`](../../../../../crates/core/src/flow/facts.rs#L9)
+- [module `ikarita-core::flow::boxes`](boxes.md) · approximate · `use` line, path in the code · [`crates/core/src/flow/facts.rs:10`](../../../../../crates/core/src/flow/facts.rs#L10)
+- [module `ikarita-core::flow::pages`](pages.md) · approximate · `use` line · [`crates/core/src/flow/facts.rs:11`](../../../../../crates/core/src/flow/facts.rs#L11)
+- [module `ikarita-core::flow::source`](source.md) · approximate · `use` line, path in the code · [`crates/core/src/flow/facts.rs:12`](../../../../../crates/core/src/flow/facts.rs#L12)
+- [module `ikarita-core::flow::texts`](texts.md) · approximate · `use` line, path in the code · [`crates/core/src/flow/facts.rs:13`](../../../../../crates/core/src/flow/facts.rs#L13)
+- [module `ikarita-core::request`](../request.md) · approximate · `use` line · [`crates/core/src/flow/facts.rs:14`](../../../../../crates/core/src/flow/facts.rs#L14)
+- [module `ikarita-core::run`](../run.md) · approximate · `use` line · [`crates/core/src/flow/facts.rs:15`](../../../../../crates/core/src/flow/facts.rs#L15)
+- [module `ikarita-core::tree`](../tree.md) · approximate · `use` line · [`crates/core/src/flow/facts.rs:16`](../../../../../crates/core/src/flow/facts.rs#L16)
+
+## Used by
+
+None.
+
+## Neighbours
+
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

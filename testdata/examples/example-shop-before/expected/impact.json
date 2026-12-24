@@ -102,6 +102,11 @@
         ],
         "lines": [
           {
+            "from": "file:crates/shop-api/src/lib.rs",
+            "to": "r2:shop-files",
+            "mark": "uses-direct"
+          },
+          {
             "from": "module:shop-api::mcp",
             "to": "crate:shop-core",
             "mark": "uses-direct"
@@ -137,6 +142,11 @@
         ],
         "lines": [
           {
+            "from": "dir:crates/shop-api/src",
+            "to": "crate:shop-core",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "module:shop-api::mcp",
             "to": "crate:shop-core",
             "mark": "used-by-direct"
@@ -166,6 +176,11 @@
         ],
         "lines": [
           {
+            "from": "dir:crates/shop-api/src",
+            "to": "crate:shop-store",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "module:shop-api::auth",
             "to": "module:shop-api::state",
             "mark": "used-by-indirect"
@@ -184,6 +199,56 @@
             "from": "module:shop-api::state",
             "to": "crate:shop-store",
             "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "dir:crates/shop-api/src",
+        "boxes": [
+          {
+            "part": "crate:shop-core",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:shop-store",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "r2:shop-files",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:crates/shop-api/src",
+            "to": "crate:shop-core",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:crates/shop-api/src",
+            "to": "crate:shop-store",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:crates/shop-api/src",
+            "to": "r2:shop-files",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:crates/shop-api/src/lib.rs",
+        "boxes": [
+          {
+            "part": "r2:shop-files",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:crates/shop-api/src/lib.rs",
+            "to": "r2:shop-files",
+            "mark": "uses-direct"
           }
         ]
       },
@@ -390,11 +455,25 @@
         "part": "r2:shop-files",
         "boxes": [
           {
+            "part": "file:crates/shop-api/src/lib.rs",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "module:shop-api::routes",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "dir:crates/shop-api/src",
+            "to": "r2:shop-files",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:crates/shop-api/src/lib.rs",
+            "to": "r2:shop-files",
+            "mark": "used-by-direct"
+          },
           {
             "from": "module:shop-api::routes",
             "to": "r2:shop-files",

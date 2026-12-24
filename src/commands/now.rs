@@ -96,6 +96,7 @@ impl<'a> Now<'a> {
                     contents: old.contents,
                     tree: old.tree,
                     reach: Default::default(),
+                    flows: Vec::new(),
                 }),
                 None,
             ),

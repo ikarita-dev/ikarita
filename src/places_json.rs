@@ -10,7 +10,7 @@ mod request;
 
 use serde::{Serialize, Serializer};
 
-use ikarita_core::{Arrow, BoxPlace, Decimal, LevelPlaces, LinePlace, PathPlace};
+use ikarita_core::{Arrow, BoxPlace, Decimal, LevelPlaces, LinePlace, Look, PathPlace};
 use ikarita_model::StableName;
 
 use frame::{FrameData, HeadData};
@@ -123,7 +123,7 @@ impl<'a> SnapshotPlaces<'a> {
             now: placed.now.as_deref().map(|now| {
                 // In the picture of a request, a removed box moves the
                 // others in both directions: all its places are here.
-                if now.boxes.iter().any(|item| item.look.is_some()) {
+                if now.request.is_some() || has_other_frame(placed, now) {
                     NowData::Whole(Box::new(SnapshotPlaces::of(now)))
                 } else {
                     NowData::Short(now::SnapshotNow::of(placed, now))
@@ -131,6 +131,17 @@ impl<'a> SnapshotPlaces<'a> {
             }),
         }
     }
+}
+
+/// True when an open folder has another size in the places of now: the short
+/// form has only the y of a box.
+fn has_other_frame(placed: &LevelPlaces, now: &LevelPlaces) -> bool {
+    let frames = now.boxes.iter().filter(|item| item.look.is_some());
+    let size = |item: &BoxPlace| (item.x, item.width, item.height);
+    frames.into_iter().any(|item| {
+        let old = placed.boxes.iter().find(|own| own.part == item.part);
+        old.map(size) != Some(size(item))
+    })
 }
 
 /// The places of now in a snapshot.
@@ -162,14 +173,18 @@ impl<'a> SnapshotPath<'a> {
     }
 }
 
-/// A box in a snapshot: `BoxData` without `row`.
+/// A box in a snapshot: `BoxData` without `row`. An open folder leaves out
+/// `removed`, `changeOnly` and the name that the page has from its path: each
+/// crate has one, and the page of `example-fleet` stays under its limit.
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 struct SnapshotBox<'a> {
     part: &'a StableName,
     band: &'static str,
-    removed: bool,
-    change_only: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    removed: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    change_only: Option<bool>,
     x: Number,
     y: Number,
     width: Number,
@@ -180,16 +195,18 @@ struct SnapshotBox<'a> {
 
 impl<'a> SnapshotBox<'a> {
     fn of(item: &'a BoxPlace) -> Self {
+        let is_frame = item.look == Some(Look::Frame);
+        let own = |value: bool| (value || !is_frame).then_some(value);
         SnapshotBox {
             part: &item.part,
             band: item.band.as_str(),
-            removed: item.removed,
-            change_only: item.change_only,
+            removed: own(item.removed),
+            change_only: own(item.change_only),
             x: Number(item.x),
             y: Number(item.y),
             width: Number(item.width),
             height: Number(item.height),
-            item: ItemData::of(item),
+            item: ItemData::in_snapshot(item),
         }
     }
 }

@@ -39,12 +39,13 @@ None.
 - [module `ikarita-core::not_read`](not_read.md) · approximate · 1 relation of a part inside · [`crates/core/src/tree/reasons.rs:12`](../../../../crates/core/src/tree/reasons.rs#L12)
 - [module `ikarita-core::run`](run.md) · approximate · 1 relation of a part inside · [`crates/core/src/tree/reasons.rs:13`](../../../../crates/core/src/tree/reasons.rs#L13)
 
-Indirect: 25 more parts, through the parts above.
+Indirect: 26 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-core::build`](build.md) · approximate · `use` line, path in the code · [`crates/core/src/build.rs:31`](../../../../crates/core/src/build.rs#L31)
-- [module `ikarita-core::levels`](levels.md) · approximate · `use` line · [`crates/core/src/levels.rs:16`](../../../../crates/core/src/levels.rs#L16)
+- [module `ikarita-core::build`](build.md) · approximate · `use` line, path in the code · [`crates/core/src/build.rs:32`](../../../../crates/core/src/build.rs#L32)
+- [module `ikarita-core::flow`](flow.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/core/src/flow.rs:26`](../../../../crates/core/src/flow.rs#L26)
+- [module `ikarita-core::levels`](levels.md) · approximate · `use` line · [`crates/core/src/levels.rs:18`](../../../../crates/core/src/levels.rs#L18)
 - [module `ikarita-core::places`](places.md) · approximate · 1 relation of a part inside · [`crates/core/src/places/quiet.rs:8`](../../../../crates/core/src/places/quiet.rs#L8)
 - [module `ikarita-core::request`](request.md) · approximate · 4 relations of parts inside · [`crates/core/src/request/deeper.rs:11`](../../../../crates/core/src/request/deeper.rs#L11)
 
@@ -56,6 +57,7 @@ Indirect: 19 more parts, through the parts above.
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_core__build["module build"]
+  crate__ikarita_core__flow["module flow"]
   crate__ikarita_core__levels["module levels"]
   crate__ikarita_core__not_Uread["module not_read"]
   crate__ikarita_core__places["module places"]
@@ -63,6 +65,7 @@ flowchart TB
   crate__ikarita_core__run["module run"]
   crate__ikarita_core__tree["module tree"]:::this
   crate__ikarita_core__build -.-> crate__ikarita_core__tree
+  crate__ikarita_core__flow -.-> crate__ikarita_core__tree
   crate__ikarita_core__levels -.-> crate__ikarita_core__tree
   crate__ikarita_core__places -.-> crate__ikarita_core__tree
   crate__ikarita_core__request -.-> crate__ikarita_core__tree

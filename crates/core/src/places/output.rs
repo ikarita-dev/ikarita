@@ -50,6 +50,8 @@ pub(super) fn output(
                 look: None,
                 name: None,
                 text: None,
+                kind: None,
+                aside: None,
             }
         }))
         .collect();
@@ -126,6 +128,7 @@ pub(super) fn output(
         lines,
         rows: Vec::new(),
         request: None,
+        flow: None,
         quiet: None,
         now: None,
     }

@@ -45,12 +45,12 @@ impl Rect {
 }
 
 /// The next number of the grid at or above a number.
-pub(super) fn on_grid(value: i32) -> i32 {
+pub(crate) fn on_grid(value: i32) -> i32 {
     value.div_euclid(GRID) * GRID + if value.rem_euclid(GRID) == 0 { 0 } else { GRID }
 }
 
 /// The width of a text: tenths of a point for each character.
-pub(super) fn text_width(text: &str, tenths: i32) -> i32 {
+pub(crate) fn text_width(text: &str, tenths: i32) -> i32 {
     let count = i32::try_from(text.chars().filter(|c| *c != '`').count()).unwrap_or(i32::MAX / 100);
     (count.min(200) * tenths + 9) / 10
 }

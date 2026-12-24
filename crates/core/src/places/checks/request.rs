@@ -25,6 +25,48 @@ fn corners(path: &str) -> Vec<(f64, f64)> {
     points
 }
 
+/// One line that several boxes share, by its straight pieces.
+type Pieces = Vec<((f64, f64), (f64, f64))>;
+
+/// The shared lines (33c), each with its pieces up to its arrow heads.
+fn shared(placed: &LevelPlaces) -> Vec<(&str, Pieces)> {
+    let lines = placed.flow.iter().flat_map(|flow| &flow.shared);
+    lines
+        .map(|line| (line.path.as_str(), pieces(&line.path)))
+        .collect()
+}
+
+fn pieces(path: &str) -> Pieces {
+    let mut pieces = Vec::new();
+    let mut at = (0.0, 0.0);
+    let mut rest = path;
+    while let Some(sign) = rest.chars().next() {
+        let end = rest[1..]
+            .find(['M', 'L', 'Q', 'H', 'V'])
+            .map_or(rest.len(), |at| at + 1);
+        let numbers: Vec<f64> = rest[1..end]
+            .split(' ')
+            .filter_map(|number| number.parse().ok())
+            .collect();
+        let next = match (sign, numbers.as_slice()) {
+            ('M', [x, y]) => {
+                at = (*x, *y);
+                at
+            }
+            ('H', [x]) => (*x, at.1),
+            ('V', [y]) => (at.0, *y),
+            (_, [.., x, y]) => (*x, *y),
+            _ => at,
+        };
+        if next != at {
+            pieces.push((at, next));
+        }
+        at = next;
+        rest = &rest[end..];
+    }
+    pieces
+}
+
 /// The area that a straight line has, a little inside its ends.
 fn crosses(a: (f64, f64), b: (f64, f64), rect: Rect) -> bool {
     let (x0, x1) = (a.0.min(b.0), a.0.max(b.0));
@@ -123,14 +165,34 @@ pub(super) fn problems(placed: &LevelPlaces) -> Vec<String> {
                 problems.push(format!("{name} runs on the border of {}", frame.0));
             }
         }
-        routes.push((name, points));
+        // A quiet line shows only with its box, above the words.
+        if !(line.quiet && placed.flow.is_some()) {
+            routes.push((name, points));
+        }
+    }
+    for (number, shared) in shared(placed).iter().enumerate() {
+        let name = format!("the shared line {number}");
+        for (a, b) in &shared.1 {
+            if let Some((other, _)) = solid.iter().find(|(_, r)| crosses(*a, *b, *r)) {
+                problems.push(format!("{name} goes through the box {other}"));
+            }
+            routes.push((name.clone(), vec![*a, *b]));
+        }
     }
     if let Some(request) = &placed.request {
         routes.push(("the line of the request".to_owned(), corners(&request.path)));
     }
     let mut words: Vec<(&str, Rect)> = Vec::new();
     let places = lines().filter_map(|line| line.word.as_ref());
-    for place in places.chain(placed.request.as_ref().map(|request| &request.word)) {
+    let places = places.chain(placed.request.as_ref().map(|request| &request.word));
+    let flow = placed.flow.iter();
+    let own = flow.flat_map(|flow| {
+        flow.shared
+            .iter()
+            .map(|line| &line.word)
+            .chain(&flow.captions)
+    });
+    for place in places.chain(own) {
         let rect = word(place);
         let text = place.text.as_str();
         for (name, points) in &routes {
@@ -207,7 +269,13 @@ fn folders(placed: &LevelPlaces) -> Vec<String> {
                 continue;
             }
             let below = format!("{}/", frame.part.key());
-            let belongs = item.part.key().starts_with(&below);
+            // The name of a part of `src/` has no path (33c): the examples
+            // compare its file with the frame.
+            let belongs = if placed.flow.is_some() {
+                inside(rect, Rect::of(frame))
+            } else {
+                item.part.key().starts_with(&below)
+            };
             if belongs != inside(rect, Rect::of(frame)) {
                 problems.push(format!(
                     "the box {} is not in the frame of its folder: {}",

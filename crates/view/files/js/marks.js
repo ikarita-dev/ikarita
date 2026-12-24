@@ -124,6 +124,9 @@ function impactMarks(level, selected) {
     if (other && other.direct && d > 1) continue;
     boxes.set(name, { uses: false, direct: d === 1 });
   }
+  // The boxes in the open folder `src/` have the marks, not the folder (33c).
+  const folder = places.flow && now.find((place) => place.look === 'frame' && place.text);
+  for (const all of folder ? [boxes, uses, usedBy] : []) all.delete(folder.part);
   const own = new Set(seeds);
   const marks = new Map();
   for (const line of lines) {

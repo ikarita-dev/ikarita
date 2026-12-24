@@ -10,8 +10,8 @@ use serde_json::Value;
 use levels::{Placed, SnapshotLevel};
 
 use ikarita_core::{
-    Change, CoreMap, Folder, Folders, Level, LevelPlaces, PartTree, folders, home_open,
-    page_change, part_folder, view_levels,
+    Change, CoreMap, Folder, Folders, Level, LevelPlaces, PartTree, folders, page_change,
+    page_home, part_folder, view_levels,
 };
 use ikarita_model::{Map, Part, Role, StableName};
 
@@ -94,7 +94,7 @@ impl Views {
         Views {
             change: before.map(|before| page_change(now, before)),
             levels: all,
-            home_open: home_open(&now.map),
+            home_open: page_home(now),
             folders: folders(&now.map),
         }
     }

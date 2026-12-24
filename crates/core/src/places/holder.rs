@@ -34,5 +34,7 @@ pub(super) fn holder(level: &Level, rows: &[Row], placement: &Placement) -> Opti
         look: Some(Look::Frame),
         name: Some(name.clone()),
         text: None,
+        kind: None,
+        aside: None,
     })
 }

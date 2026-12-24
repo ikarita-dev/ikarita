@@ -7,6 +7,7 @@ use std::collections::HashSet;
 
 use ikarita_model::StableName;
 
+use crate::flow::folder_box;
 use crate::levels::Level;
 use crate::neighbours::Graph;
 
@@ -78,10 +79,13 @@ pub fn impact(levels: &[Level]) -> Vec<LevelImpact> {
 pub fn impact_of(level: &Level, selected: &StableName) -> Impact {
     let graph = Graph::new(level);
     let seeds: Vec<usize> = if level.open.as_ref() == Some(selected) {
-        // The parts of now of the level: the bands code and store.
+        // The parts of now of the level: the bands code and store. In a flow,
+        // also the files of the App with no part (33c).
+        let flow = level.flow.iter().flat_map(|flow| &flow.boxes);
         level
             .parts
             .iter()
+            .chain(flow.filter(|own| !own.removed).map(|own| &own.part))
             .filter_map(|part| graph.number.get(part).copied())
             .collect()
     } else {
@@ -99,8 +103,11 @@ pub fn impact_of(level: &Level, selected: &StableName) -> Impact {
     let used_by = graph.depths(&seeds, true);
     let seed: HashSet<usize> = seeds.iter().copied().collect();
     let result = |depth: Option<usize>| depth.filter(|depth| *depth > 0);
+    // The boxes in the open folder `src/` have the marks, not the folder (33c).
+    let folder = level.flow.as_ref().map(|flow| folder_box(&flow.source));
+    let folder = folder.and_then(|name| graph.number.get(&name).copied());
     for (at, name) in graph.names.iter().enumerate() {
-        if seed.contains(&at) {
+        if seed.contains(&at) || folder == Some(at) {
             continue;
         }
         let mark = match (result(uses[at]), result(used_by[at])) {
@@ -113,8 +120,8 @@ pub fn impact_of(level: &Level, selected: &StableName) -> Impact {
         };
         impact.boxes.push(((*name).clone(), mark));
     }
-    let in_uses = |at: usize| !seed.contains(&at) && uses[at].is_some();
-    let in_used_by = |at: usize| !seed.contains(&at) && used_by[at].is_some();
+    let in_uses = |at: usize| !seed.contains(&at) && folder != Some(at) && uses[at].is_some();
+    let in_used_by = |at: usize| !seed.contains(&at) && folder != Some(at) && used_by[at].is_some();
     for line in level.lines_of_now() {
         let (Some(&from), Some(&to)) = (graph.number.get(&line.from), graph.number.get(&line.to))
         else {

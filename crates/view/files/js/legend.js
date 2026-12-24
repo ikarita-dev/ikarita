@@ -79,7 +79,7 @@ function olderMap() {
 function showLegend(node, data, view, places) {
   const has = (test) => places.boxes.some(test);
   const entries = FRAME_ENTRIES.concat(
-    has((place) => place.part.startsWith('dir:')) ? [FOLDER_ENTRY] : [],
+    has((place) => place.part.startsWith('dir:') && place.look !== 'frame') ? [FOLDER_ENTRY] : [],
     has((place) => place.band.endsWith('level')) ? [OUTSIDE_ENTRY] : [],
     VIEW_ENTRIES[view], roleEntries(data), noDescriptionEntry(data),
   );
