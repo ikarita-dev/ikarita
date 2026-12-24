@@ -26,6 +26,7 @@ mod rows;
 
 use ikarita_model::StableName;
 
+use crate::flow::FlowPlaces;
 use crate::levels::{Band, LevelPicture};
 use crate::request::Look;
 
@@ -160,6 +161,8 @@ pub struct LevelPlaces {
     pub rows: Vec<RowPlace>,
     /// The line of the request, into the way in (33a).
     pub request: Option<RequestPlace>,
+    /// The shared lines of an App with no fixed folder names (33c).
+    pub flow: Option<FlowPlaces>,
     /// The top folders with no part in the picture (33a, D759).
     pub quiet: Option<QuietPlaces>,
     /// The places that the structure view and the impact view draw, when
@@ -229,6 +232,10 @@ pub struct BoxPlace {
     pub look: Option<Look>,
     pub name: Option<String>,
     pub text: Option<String>,
+    /// Only in the picture of 33c: the kind word of a large box, and the
+    /// words for whom it is there. The text then has one line for each fact.
+    pub kind: Option<String>,
+    pub aside: Option<String>,
 }
 
 /// The route of one line: its path in the text form of 08b, and its
@@ -252,6 +259,9 @@ pub struct LinePlace {
 pub fn places(picture: &LevelPicture) -> LevelPlaces {
     if let Some(request) = &picture.request {
         return crate::request::places(picture, request);
+    }
+    if let Some(flow) = &picture.flow {
+        return crate::flow::places(picture, flow);
     }
     quiet::with_block(picture, |least| parts_places(picture, least))
 }

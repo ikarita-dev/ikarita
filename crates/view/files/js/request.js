@@ -24,7 +24,7 @@ function itemGroup(place, part, look) {
   const quiet = place.height === QUIET_HEIGHT;
   const label = partName(part);
   const head = [pathName(place.name, 'label'), markWord('mark-word'), markWord('stale-word')];
-  const end = frame ? look.insideCount > 0 && insideButton(look.insideCount, look.open)
+  const end = frame && !place.text ? look.insideCount > 0 && insideButton(look.insideCount, look.open)
     : place.text && element('span', 'item-text', withCode(place.text));
   return svgElement('g', boxAttributes(place, `box item ${frame ? 'open-folder' : 'small'}${quiet ? ' quiet-box' : ''}`, label, part.name), [
     svgElement('path', { class: 'shape', d: roundedRectangle(place.width, place.height, frame ? 8 : 2.5) }),
@@ -77,22 +77,58 @@ function folderPart(name, label, parent, path, more) {
 }
 
 // An open folder around the parts is a row of the list too: when the row
-// carries a part (`src/` of a crate), the frame is the box of this part.
+// carries a part (`src/` of a crate), the frame is the box of this part. The
+// key of the row of a file starts with `/`.
 function nameFrames({ folders, levels }, { nodes, paths }) {
   const boxes = new Set(folders.map((folder) => folder.name));
-  const named = (name) => (name.startsWith('dir:') && !boxes.has(name) ? nodes.get(paths.get(name.slice(4)))?.key ?? name : name);
+  const named = (name) => (name.startsWith('file:') ? `/${name.slice(5)}`
+    : name.startsWith('dir:') && !boxes.has(name) ? nodes.get(paths.get(name.slice(4)))?.key ?? name : name);
   for (const { places } of levels.flatMap((level) => [level, level.changed || level])) {
-    for (const place of [places.boxes, places.now?.boxes].flat()) if (place) place.part = named(place.part);
+    const y = places.now?.y;
+    for (const name of Object.keys(y || {})) y[named(name)] = y[name];
+    for (const { boxes: all, lines } of [places, places.now || {}]) {
+      for (const place of all || []) {
+        if (place.look === 'frame') place.name ??= `${place.part.split(/[:/]/).pop()}/`;
+        place.part = named(place.part);
+      }
+      if (places.flow) for (const line of lines || []) Object.assign(line, { from: named(line.from), to: named(line.to) });
+    }
   }
+}
+
+// A large box of `src/` (33c): the kind with the words for whom it is there,
+// the name, and one line for each fact.
+function flowBox(place, part, look) {
+  const label = partName(part);
+  return svgElement('g', boxAttributes(place, 'box station', label, part.name), [
+    svgElement('path', { class: 'shape', d: roundedRectangle(place.width, place.height, 2.5) }),
+    placedText(place, '', [
+      element('div', 'l1', [markWord('mark-word'), element('span', 'kind', place.kind),
+        place.aside ? element('span', 'aside-word', place.aside) : look.insideCount > 0 && insideButton(look.insideCount, look.open)]),
+      element('div', 'label', pathName(place.name, 'label').slice(1)),
+      markWord('stale-word'),
+      (place.text || '').split('\n').map((line) => element('div', 'fact-line', line)),
+    ]),
+    svgElement('title', {}, label),
+  ]);
+}
+
+// One line that several boxes share (33c, D833).
+function sharedNode({ path, arrows, word }) {
+  return svgElement('g', { class: 'request' }, [
+    svgElement('path', { class: 'path', d: path }),
+    arrows.map((arrow) => svgElement('path', { class: 'head', d: arrowHead(arrow) })),
+    wordNode(word),
+  ]);
 }
 
 // The folders of the pictures that are no part, each with its row of the
 // list: the quiet ones, and the open one around the parts (D839).
 function quietParts(levels, model) {
   const { nodes } = model;
-  return levels.flatMap((level) => [...quietPlaces(level.places, model), ...level.places.boxes.filter((place) => place.look === 'frame')]
+  return levels.flatMap((level) => [...quietPlaces(level.places, model), ...level.places.boxes.filter((place) => place.look === 'frame' || /^(dir:|\/)/.test(place.part))]
     .filter(({ part }) => nodes.has(part) && !nodes.get(part).part)
-    .map(({ part }) => folderPart(part, nodes.get(part).label, level.open, `${part.slice(4)}/`, { quiet: nodes.get(part) })));
+    .map(({ part }) => folderPart(part, nodes.get(part).label, level.open, part.startsWith('dir:') ? `${part.slice(4)}/` : part.slice(1), { quiet: nodes.get(part) })));
 }
 
 // The change mark of a quiet box: its own sign, or one below it (12c).

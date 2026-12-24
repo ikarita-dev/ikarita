@@ -144,13 +144,16 @@ fn facts_of(reader: &dyn Reader, tree: &Tree) -> Result<Facts, String> {
         .map_err(|error| format!("{error:?}"))
 }
 
-fn check(reader: &dyn Reader, example: &str) {
+fn check(reader: &dyn Reader, example: &str, ways_in: &[&str]) {
     let example = Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("testdata/examples")
         .join(example);
     let files = snapshot(&example.join("repo")).expect("the example can be read");
     let copy = RepoCopy::of(&files).expect("the example can be copied");
     let facts = facts_of(reader, &copy.tree).expect("the reader gives facts");
+    // Each request comes in where the routers are joined.
+    let ways: BTreeSet<&str> = facts.starts.iter().map(|own| own.way_in.as_str()).collect();
+    assert_eq!(ways.into_iter().collect::<Vec<_>>(), ways_in);
     let expected = fs::read_to_string(example.join("expected/request.txt"));
     let expected = expected.expect("the file is there");
     let expected: Vec<&str> = expected.lines().filter(|line| !is_comment(line)).collect();
@@ -161,12 +164,21 @@ fn check(reader: &dyn Reader, example: &str) {
 
 #[test]
 fn each_request_of_the_rust_example_reaches_what_a_person_found_in_the_code() {
-    check(&RustReader, "rust-request-library");
+    check(&RustReader, "rust-request-library", &["src/routes.rs"]);
 }
 
 #[test]
 fn each_request_of_the_go_example_reaches_what_a_person_found_in_the_code() {
-    check(&GoReader, "go-request-workshop");
+    check(
+        &GoReader,
+        "go-request-workshop",
+        &[
+            "cmd/board/main.go",
+            "cmd/desk/main.go",
+            "cmd/kiosk/main.go",
+            "cmd/status/main.go",
+        ],
+    );
 }
 
 fn is_comment(line: &str) -> bool {

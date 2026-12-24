@@ -22,6 +22,7 @@ function showFacts(node, level, buttons, notRead, parts) {
   if (level.data.open === null && notRead.length > 0) {
     items.push(`not read: ${notRead.map((item) => `${item.language} ${plural(item.files, 'file', 'files')}`).join(', ')}`);
   }
+  if (level.places.flow) items.splice(0, items.length, level.places.flow.summary);
   const text = element('span', 'facts-text', items.join(' · '), { title: items.join(' · ') });
   node.replaceChildren(text, ...buttons.filter(Boolean));
   node.hidden = false;

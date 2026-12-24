@@ -193,6 +193,7 @@ pub(crate) fn level(
         facts,
         path,
         request: None,
+        flow: None,
         in_change: None,
     }
 }

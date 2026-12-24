@@ -63,6 +63,8 @@ pub(super) struct Route {
     pub label: String,
     pub place: Place,
     pub file: usize,
+    /// The file that makes the outer router of this route.
+    pub way_in: String,
     pub answer: Option<Answer>,
 }
 

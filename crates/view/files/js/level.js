@@ -41,7 +41,7 @@ function lineGroup(place, line, parts, relations) {
 }
 
 // Not the open folder around the parts (D839).
-const insideBoxes = (level) => level.places.boxes.filter((place) => !place.band.endsWith('level') && !(place.look && place.part.startsWith('dir:')));
+const insideBoxes = (level) => level.places.boxes.filter((place) => !place.band.endsWith('level') && !(place.look === 'frame' && (level.places.flow || !level.places.request)));
 
 // `<n> inside ›`: the parts of now of its level, or the inside boxes that
 // the change view shows (12b).
@@ -182,7 +182,7 @@ function drawLevel(svg, view, entering) {
       (place.look === 'frame' ? frames : boxes).appendChild(itemGroup(place, part, look));
       continue;
     }
-    const group = part.folder ? folderGroup(place, part, {
+    const group = place.kind ? flowBox(place, part, look) : part.folder ? folderGroup(place, part, {
       ...look,
       items: part.folder.items.map((name) => parts.get(name).label).join(', '),
       counts: all && view.counts.get(part.name),
@@ -192,6 +192,7 @@ function drawLevel(svg, view, entering) {
   for (const place of quietPlaces(places, view.model)) boxes.appendChild(quietGroup(place, parts.get(place.part), view.model.nodes.get(place.part)));
   const words = svgElement('g', { class: 'words' }, [
     places.request && requestNode(places.request),
+    places.flow && [places.flow.shared.map(sharedNode), places.flow.captions.map(wordNode)],
     places.lines.filter((line) => line.word && !line.quiet && (all || !line.removed)).map((line) => wordNode(line.word)),
     (places.rows || []).map((row) => rowNode(row, view.open, parts.get(row.part))),
   ]);
@@ -200,7 +201,7 @@ function drawLevel(svg, view, entering) {
     lines.classList.add('entering');
     boxes.classList.add('entering');
   }
-  svg.setAttribute('class', `map view-${view.view}${places.request ? ' has-request' : ''}`);
+  svg.setAttribute('class', `map view-${view.view}${places.request ? ' has-request' : ''}${places.flow ? ' has-flow' : ''}`);
   svg.replaceChildren(path, frames, lines, words, boxes);
 }
 

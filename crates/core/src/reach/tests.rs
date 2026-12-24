@@ -31,6 +31,7 @@ fn a_route_reaches_a_file_by_the_best_way() {
             owner: map.parts[0].name.clone(),
             label: "GET /one".to_owned(),
             place: Place::file("routes.php"),
+            way_in: "routes.php".to_owned(),
             to: Some(one.clone()),
         }],
         steps: vec![

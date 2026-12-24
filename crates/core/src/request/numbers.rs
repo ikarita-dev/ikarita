@@ -131,7 +131,7 @@ pub(super) fn line_of(part: &Part, inside: &[&Part]) -> Option<String> {
 }
 
 /// `526 .svg, 79 .css, 102 other`: the two largest kinds of files.
-fn files(all: &str) -> String {
+pub(crate) fn files(all: &str) -> String {
     let groups: Vec<&str> = all.split(", ").collect();
     let [one, two, rest @ ..] = groups.as_slice() else {
         return all.to_owned();

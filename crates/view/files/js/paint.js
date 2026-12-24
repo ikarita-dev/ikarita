@@ -50,7 +50,7 @@ function markBox(box, mark) {
   // A path box, an open folder and a small box show the sign of the mark
   // (20b, D789): the name needs the room. The frame takes its colour.
   const path = box.classList.contains('path-box');
-  word.textContent = path || box.matches('.item:not(.quiet-box)') ? mark.word[0] : mark.word;
+  word.textContent = path || box.matches('.item:not(.quiet-box), .station') ? mark.word[0] : mark.word;
   word.dataset.word = mark.word;
   if (path) box.ownerSVGElement.querySelector('.frame').classList.add('marked', ...mark.classes);
   word.hidden = false;

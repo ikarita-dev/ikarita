@@ -27,12 +27,17 @@ async function marksAt(text) {
   return { hash: window.location.href.split('#')[1], marks: { boxes, lines } };
 }
 
-for (const [example, key] of [['example-shop', 'shop'], ['example-fleet', 'fleet']]) {
+for (const [example, name] of [['example-shop', 'shop'], ['example-fleet', 'fleet']]) {
   test(`the impact marks of ${example} are the marks of the core`, async ({ page }) => {
     test.setTimeout(300_000);
-    const file = pages()[key];
+    const file = pages()[name];
     const data = snapshot(file);
-    const expected = JSON.parse(fs.readFileSync(path.join(EXAMPLES, example, 'expected', 'impact.json'), 'utf8'));
+    // The page names a file with no part by the key of its row in the list.
+    const text = fs.readFileSync(path.join(EXAMPLES, example, 'expected', 'impact.json'), 'utf8');
+    const expected = JSON.parse(text.replaceAll('"file:', '"/'));
+    const key = (item) => item.part || `${item.from}\n${item.to}`;
+    const byKey = (a, b) => (key(a) < key(b) ? -1 : 1);
+    for (const item of expected.flatMap((level) => level.selected)) for (const list of [item.boxes, item.lines]) list.sort(byKey);
     expect(expected.map((level) => level.open)).toEqual(data.levels.map((level) => level.open));
     const watched = await watch(page, file);
     await open(page, file, '');

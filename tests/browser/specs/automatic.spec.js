@@ -15,7 +15,7 @@ const WINDOWS = [{ width: 1440, height: 900 }, { width: 1280, height: 800 }];
 // box (and the open part), or the first box of each row.
 function impactSelections(level, each) {
   const now = level.places.boxes.filter((place) => !place.changeOnly);
-  if (each) return now.map((place) => place.part).concat(level.open === null ? [] : [level.open]);
+  if (each) return now.map((place) => place.part.replace(/^file:/, '/')).concat(level.open === null ? [] : [level.open]);
   const rows = new Map();
   for (const place of now) {
     if (!rows.has(place.y) || rows.get(place.y).x > place.x) rows.set(place.y, place);

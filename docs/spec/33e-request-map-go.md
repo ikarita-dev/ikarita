@@ -154,8 +154,12 @@ older patterns read the tree of a file again. The rule is at most 15 % more
 - A handler that a library makes (a file server, a captcha) is a route with no
   handler in the map.
 - A route that only a value of the running program chooses is not found.
-- The facts are ready; the picture, the card and the committed map show them
-  with step 3 of 33d, for Rust and Go together.
+- **The picture of 33c is not there for Go yet.** It opens the one folder of
+  the code (`src/`), and a Go module has none: its code is in `internal/`,
+  in `cmd/`, in several folders at the top or in the root folder itself. So a
+  Go app keeps its folder map. The core needs a rule for the folder that it
+  opens, and the lead decides it (I6). The routes with their joined paths are
+  on the map now.
 
 # The decisions
 

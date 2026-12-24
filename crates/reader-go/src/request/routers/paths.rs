@@ -5,8 +5,11 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 
 use ikarita_model::{Budget, HOLE, Place};
 
-use super::{Found, Route, Routers};
+use super::{Found, Key, Route, Routers};
 use crate::request::words::Routes;
+
+/// The path of the routers around a router, and the outer one.
+type Way = (String, Option<usize>);
 
 /// The most prefixes of one router.
 const PREFIXES: usize = 64;
@@ -15,6 +18,7 @@ impl Routers<'_, '_, '_> {
     /// The routes with their complete paths.
     pub(super) fn labels(mut self) -> Found {
         let mut known = HashMap::new();
+        let makers = self.makers();
         let mut found = Found {
             middleware: self.middleware,
             ..Found::default()
@@ -24,12 +28,12 @@ impl Routers<'_, '_, '_> {
         for raw in std::mem::take(&mut self.raws) {
             let prefixes = match raw.node {
                 Some(node) => self.prefixes(self.first(node), &mut known, &mut Vec::new()),
-                None => vec![String::new()],
+                None => vec![(String::new(), None)],
             };
             // The same route at a known path says more than `/…/books`.
             let is_known = |own: &String| !own.contains(HOLE);
-            let known_one = prefixes.iter().any(is_known);
-            for prefix in prefixes {
+            let known_one = prefixes.iter().any(|own| is_known(&own.0));
+            for (prefix, top) in prefixes {
                 if known_one && !is_known(&prefix) {
                     continue;
                 }
@@ -49,6 +53,12 @@ impl Routers<'_, '_, '_> {
                     label,
                     place: raw.place.clone(),
                     file: raw.file,
+                    way_in: top
+                        .and_then(|top| makers.get(&top))
+                        .map_or(raw.place.path.as_str(), |own| {
+                            self.values.index.path_of(*own)
+                        })
+                        .to_owned(),
                     answer: raw.answer.clone(),
                 });
             }
@@ -63,13 +73,31 @@ impl Routers<'_, '_, '_> {
         found
     }
 
-    /// The prefixes of a router: one for each way to it.
+    /// The function that makes each router, else the first one that gets it.
+    fn makers(&self) -> HashMap<usize, usize> {
+        let mut own: Vec<(usize, bool, usize)> = Vec::new();
+        for (key, node) in &self.keys {
+            match key {
+                Key::Made(function, _) => own.push((self.first(*node), false, *function)),
+                Key::Parameter(function, _, _) => own.push((self.first(*node), true, *function)),
+                Key::Field(..) | Key::Default => {}
+            }
+        }
+        own.sort_unstable();
+        own.dedup_by_key(|own| own.0);
+        own.into_iter()
+            .map(|(node, _, function)| (node, function))
+            .collect()
+    }
+
+    /// The prefixes of a router: one for each way to it, with the outer
+    /// router of this way.
     fn prefixes(
         &self,
         node: usize,
-        known: &mut HashMap<usize, Vec<String>>,
+        known: &mut HashMap<usize, Vec<Way>>,
         open: &mut Vec<usize>,
-    ) -> Vec<String> {
+    ) -> Vec<Way> {
         if let Some(own) = known.get(&node) {
             return own.clone();
         }
@@ -77,18 +105,18 @@ impl Routers<'_, '_, '_> {
             return Vec::new();
         }
         open.push(node);
-        let mut found: Vec<String> = Vec::new();
+        let mut found: Vec<Way> = Vec::new();
         for (around, prefix) in &self.nodes[node].around {
-            for before in self.prefixes(self.first(*around), known, open) {
+            for (before, top) in self.prefixes(self.first(*around), known, open) {
                 let own = path(&before, prefix, Routes::Chi);
-                if found.len() < PREFIXES && !found.contains(&own) {
-                    found.push(own);
+                if found.len() < PREFIXES && !found.iter().any(|other| other.0 == own) {
+                    found.push((own, top));
                 }
             }
         }
         open.pop();
         if found.is_empty() {
-            found.push(String::new());
+            found.push((String::new(), Some(node)));
         }
         known.insert(node, found.clone());
         found

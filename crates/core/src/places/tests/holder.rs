@@ -30,6 +30,7 @@ fn picture(removed: bool) -> LevelPicture {
         removed: false,
     };
     LevelPicture {
+        flow: None,
         open: Some(stable(OPEN)),
         boxes: held
             .iter()

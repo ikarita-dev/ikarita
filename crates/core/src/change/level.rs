@@ -6,6 +6,7 @@ use std::collections::{BTreeSet, HashMap, HashSet};
 use ikarita_model::{Map, Role, StableName};
 
 use super::{BoxMark, Counts, LevelChange, LineChange, Mark, NewOrRemoved};
+use crate::flow::folder_box;
 use crate::levels::{Level, LevelLine};
 
 /// The pairs (from, to) of the lines of each level of one map, by the
@@ -78,9 +79,12 @@ pub(crate) fn level_change(
             affected.insert(&line.to);
         }
     }
+    // The open folder `src/` has no mark: the boxes in it have theirs (33c).
+    let open = level.flow.as_ref().map(|flow| folder_box(&flow.source));
     let boxes: Vec<BoxMark> = level
         .boxes
         .iter()
+        .filter(|item| Some(&item.part) != open.as_ref())
         .filter_map(|item| {
             let mark = marks
                 .get(&item.part)
@@ -92,10 +96,11 @@ pub(crate) fn level_change(
             })
         })
         .collect();
-    let before = match &level.request {
+    let before = match (&level.request, &level.flow) {
         // The lines between the boxes of this picture (33b).
-        Some(request) => Some(&request.before),
-        None => before_lines.get(&level.open),
+        (Some(request), _) => Some(&request.before),
+        (_, Some(flow)) => Some(&flow.before),
+        _ => before_lines.get(&level.open),
     };
     let lines = level
         .lines

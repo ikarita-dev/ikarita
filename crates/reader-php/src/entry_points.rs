@@ -320,6 +320,7 @@ pub(crate) fn add(
                 start: RouteStart {
                     owner: part.clone(),
                     label: label.clone(),
+                    way_in: declared.path.clone(),
                     place: declared,
                     to: None,
                 },

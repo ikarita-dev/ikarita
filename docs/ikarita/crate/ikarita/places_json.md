@@ -26,7 +26,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line, and 3 relations of parts inside · [`src/places_json.rs:13`](../../../../src/places_json.rs#L13)
+- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`src/places_json.rs:13`](../../../../src/places_json.rs#L13)
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 2 relations of parts inside · [`src/places_json.rs:14`](../../../../src/places_json.rs#L14)
 
 ## Used by

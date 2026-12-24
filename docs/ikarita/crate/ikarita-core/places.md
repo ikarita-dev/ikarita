@@ -30,14 +30,16 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 3 relations of parts inside · [`crates/core/src/places.rs:27`](../../../../crates/core/src/places.rs#L27)
-- [module `ikarita-core::levels`](levels.md) · approximate · `use` line, and 7 relations of parts inside · [`crates/core/src/places.rs:29`](../../../../crates/core/src/places.rs#L29)
-- [module `ikarita-core::request`](request.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/places.rs:30`](../../../../crates/core/src/places.rs#L30)
+- [module `ikarita-core::flow`](flow.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/places.rs:29`](../../../../crates/core/src/places.rs#L29)
+- [module `ikarita-core::levels`](levels.md) · approximate · `use` line, and 7 relations of parts inside · [`crates/core/src/places.rs:30`](../../../../crates/core/src/places.rs#L30)
+- [module `ikarita-core::request`](request.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/places.rs:31`](../../../../crates/core/src/places.rs#L31)
 - [module `ikarita-core::tree`](tree.md) · approximate · 1 relation of a part inside · [`crates/core/src/places/quiet.rs:8`](../../../../crates/core/src/places/quiet.rs#L8)
 
 Indirect: 25 more parts, through the parts above.
 
 ## Used by
 
+- [module `ikarita-core::flow`](flow.md) · approximate · 4 relations of parts inside · [`crates/core/src/flow/around.rs:11`](../../../../crates/core/src/flow/around.rs#L11)
 - [module `ikarita-core::pages`](pages.md) · approximate · 1 relation of a part inside · [`crates/core/src/pages/levels.rs:15`](../../../../crates/core/src/pages/levels.rs#L15)
 - [module `ikarita-core::request`](request.md) · approximate · 4 relations of parts inside · [`crates/core/src/request/deeper.rs:10`](../../../../crates/core/src/request/deeper.rs#L10)
 
@@ -48,13 +50,16 @@ Indirect: 21 more parts, through the parts above.
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita_core__flow["module flow"]
   crate__ikarita_core__levels["module levels"]
   crate__ikarita_core__pages["module pages"]
   crate__ikarita_core__places["module places"]:::this
   crate__ikarita_core__request["module request"]
   crate__ikarita_core__tree["module tree"]
+  crate__ikarita_core__flow -.-> crate__ikarita_core__places
   crate__ikarita_core__pages -.-> crate__ikarita_core__places
   crate__ikarita_core__places -.-> crate__ikarita_model
+  crate__ikarita_core__places -.-> crate__ikarita_core__flow
   crate__ikarita_core__places -.-> crate__ikarita_core__levels
   crate__ikarita_core__places -.-> crate__ikarita_core__request
   crate__ikarita_core__places -.-> crate__ikarita_core__tree

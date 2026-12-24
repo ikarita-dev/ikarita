@@ -261,61 +261,22 @@
     "open": "crate:library-desk",
     "selected": [
       {
-        "part": "crate:ledger",
-        "boxes": [
-          {
-            "part": "module:library-desk::admin",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "module:library-desk::loans",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "module:library-desk::routes",
-            "mark": "used-by-indirect"
-          }
-        ],
-        "lines": [
-          {
-            "from": "module:library-desk::admin",
-            "to": "crate:ledger",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "module:library-desk::loans",
-            "to": "crate:ledger",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "module:library-desk::routes",
-            "to": "module:library-desk::admin",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "module:library-desk::routes",
-            "to": "module:library-desk::loans",
-            "mark": "used-by-indirect"
-          }
-        ]
-      },
-      {
         "part": "crate:library-desk",
         "boxes": [
           {
-            "part": "crate:ledger",
+            "part": "database:postgresql",
             "mark": "uses-direct"
           },
           {
-            "part": "database:postgresql",
-            "mark": "uses-direct"
+            "part": "dir:templates",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "module:library-desk::admin",
-            "to": "crate:ledger",
-            "mark": "uses-direct"
+            "from": "dir:templates",
+            "to": "static-folder:static",
+            "mark": "used-by-direct"
           },
           {
             "from": "module:library-desk::admin",
@@ -325,11 +286,6 @@
           {
             "from": "module:library-desk::error",
             "to": "database:postgresql",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "module:library-desk::loans",
-            "to": "crate:ledger",
             "mark": "uses-direct"
           },
           {
@@ -409,6 +365,11 @@
         ],
         "lines": [
           {
+            "from": "dir:src",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "module:library-desk::admin",
             "to": "database:postgresql",
             "mark": "used-by-direct"
@@ -431,6 +392,11 @@
           {
             "from": "module:library-desk::books",
             "to": "module:library-desk::error",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "module:library-desk::books",
+            "to": "module:library-desk::members",
             "mark": "used-by-indirect"
           },
           {
@@ -460,6 +426,11 @@
           },
           {
             "from": "module:library-desk::loans",
+            "to": "module:library-desk::members",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "module:library-desk::loans",
             "to": "module:library-desk::session",
             "mark": "used-by-indirect"
           },
@@ -476,6 +447,11 @@
           {
             "from": "module:library-desk::members",
             "to": "module:library-desk::error",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "module:library-desk::members",
+            "to": "module:library-desk::notify",
             "mark": "used-by-indirect"
           },
           {
@@ -566,12 +542,68 @@
         ]
       },
       {
-        "part": "module:library-desk::admin",
+        "part": "dir:src",
         "boxes": [
           {
-            "part": "crate:ledger",
+            "part": "database:postgresql",
             "mark": "uses-direct"
           },
+          {
+            "part": "dir:templates",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "static-folder:static",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:src",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:src",
+            "to": "dir:templates",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:templates",
+            "to": "static-folder:static",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "dir:templates",
+        "boxes": [
+          {
+            "part": "static-folder:static",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:src",
+            "to": "dir:templates",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "dir:templates",
+            "to": "static-folder:static",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:src/main.rs",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:library-desk::admin",
+        "boxes": [
           {
             "part": "database:postgresql",
             "mark": "uses-direct"
@@ -612,11 +644,6 @@
         "lines": [
           {
             "from": "module:library-desk::admin",
-            "to": "crate:ledger",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "module:library-desk::admin",
             "to": "database:postgresql",
             "mark": "uses-direct"
           },
@@ -653,6 +680,11 @@
           {
             "from": "module:library-desk::members",
             "to": "module:library-desk::error",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "module:library-desk::members",
+            "to": "module:library-desk::notify",
             "mark": "uses-indirect"
           },
           {
@@ -729,7 +761,7 @@
           },
           {
             "part": "module:library-desk::members",
-            "mark": "uses-indirect"
+            "mark": "uses-direct"
           },
           {
             "part": "module:library-desk::notify",
@@ -765,6 +797,11 @@
           {
             "from": "module:library-desk::books",
             "to": "module:library-desk::error",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:library-desk::books",
+            "to": "module:library-desk::members",
             "mark": "uses-direct"
           },
           {
@@ -805,6 +842,11 @@
           {
             "from": "module:library-desk::members",
             "to": "module:library-desk::error",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "module:library-desk::members",
+            "to": "module:library-desk::notify",
             "mark": "uses-indirect"
           },
           {
@@ -922,12 +964,22 @@
           },
           {
             "from": "module:library-desk::books",
+            "to": "module:library-desk::members",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "module:library-desk::books",
             "to": "module:library-desk::session",
             "mark": "used-by-indirect"
           },
           {
             "from": "module:library-desk::books",
             "to": "module:library-desk::state",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "module:library-desk::loans",
+            "to": "module:library-desk::members",
             "mark": "used-by-indirect"
           },
           {
@@ -944,6 +996,11 @@
             "from": "module:library-desk::members",
             "to": "module:library-desk::clock",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "module:library-desk::members",
+            "to": "module:library-desk::notify",
+            "mark": "used-by-indirect"
           },
           {
             "from": "module:library-desk::members",
@@ -1074,6 +1131,11 @@
           },
           {
             "from": "module:library-desk::books",
+            "to": "module:library-desk::members",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "module:library-desk::books",
             "to": "module:library-desk::session",
             "mark": "used-by-indirect"
           },
@@ -1094,6 +1156,11 @@
           },
           {
             "from": "module:library-desk::loans",
+            "to": "module:library-desk::members",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "module:library-desk::loans",
             "to": "module:library-desk::session",
             "mark": "used-by-indirect"
           },
@@ -1106,6 +1173,11 @@
             "from": "module:library-desk::members",
             "to": "module:library-desk::error",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "module:library-desk::members",
+            "to": "module:library-desk::notify",
+            "mark": "used-by-indirect"
           },
           {
             "from": "module:library-desk::members",
@@ -1173,10 +1245,6 @@
         "part": "module:library-desk::loans",
         "boxes": [
           {
-            "part": "crate:ledger",
-            "mark": "uses-direct"
-          },
-          {
             "part": "database:postgresql",
             "mark": "uses-indirect"
           },
@@ -1190,7 +1258,7 @@
           },
           {
             "part": "module:library-desk::members",
-            "mark": "uses-indirect"
+            "mark": "uses-direct"
           },
           {
             "part": "module:library-desk::notify",
@@ -1221,12 +1289,12 @@
           },
           {
             "from": "module:library-desk::loans",
-            "to": "crate:ledger",
+            "to": "module:library-desk::error",
             "mark": "uses-direct"
           },
           {
             "from": "module:library-desk::loans",
-            "to": "module:library-desk::error",
+            "to": "module:library-desk::members",
             "mark": "uses-direct"
           },
           {
@@ -1252,6 +1320,11 @@
           {
             "from": "module:library-desk::members",
             "to": "module:library-desk::error",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "module:library-desk::members",
+            "to": "module:library-desk::notify",
             "mark": "uses-indirect"
           },
           {
@@ -1324,7 +1397,7 @@
           },
           {
             "part": "module:library-desk::books",
-            "mark": "used-by-indirect"
+            "mark": "used-by-direct"
           },
           {
             "part": "module:library-desk::clock",
@@ -1336,7 +1409,7 @@
           },
           {
             "part": "module:library-desk::loans",
-            "mark": "used-by-indirect"
+            "mark": "used-by-direct"
           },
           {
             "part": "module:library-desk::notify",
@@ -1376,6 +1449,11 @@
           },
           {
             "from": "module:library-desk::books",
+            "to": "module:library-desk::members",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:library-desk::books",
             "to": "module:library-desk::session",
             "mark": "used-by-indirect"
           },
@@ -1388,6 +1466,11 @@
             "from": "module:library-desk::error",
             "to": "database:postgresql",
             "mark": "uses-indirect"
+          },
+          {
+            "from": "module:library-desk::loans",
+            "to": "module:library-desk::members",
+            "mark": "used-by-direct"
           },
           {
             "from": "module:library-desk::loans",
@@ -1412,6 +1495,11 @@
           {
             "from": "module:library-desk::members",
             "to": "module:library-desk::error",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:library-desk::members",
+            "to": "module:library-desk::notify",
             "mark": "uses-direct"
           },
           {
@@ -1520,7 +1608,7 @@
           },
           {
             "part": "module:library-desk::members",
-            "mark": "uses-direct"
+            "mark": "used-by-direct"
           },
           {
             "part": "module:library-desk::report",
@@ -1556,6 +1644,11 @@
           },
           {
             "from": "module:library-desk::books",
+            "to": "module:library-desk::members",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "module:library-desk::books",
             "to": "module:library-desk::session",
             "mark": "used-by-indirect"
           },
@@ -1568,6 +1661,11 @@
             "from": "module:library-desk::error",
             "to": "database:postgresql",
             "mark": "uses-indirect"
+          },
+          {
+            "from": "module:library-desk::loans",
+            "to": "module:library-desk::members",
+            "mark": "used-by-indirect"
           },
           {
             "from": "module:library-desk::loans",
@@ -1593,6 +1691,11 @@
             "from": "module:library-desk::members",
             "to": "module:library-desk::error",
             "mark": "uses-indirect"
+          },
+          {
+            "from": "module:library-desk::members",
+            "to": "module:library-desk::notify",
+            "mark": "used-by-direct"
           },
           {
             "from": "module:library-desk::members",
@@ -1756,6 +1859,11 @@
           },
           {
             "from": "module:library-desk::members",
+            "to": "module:library-desk::notify",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "module:library-desk::members",
             "to": "module:library-desk::state",
             "mark": "uses-indirect"
           },
@@ -1815,10 +1923,6 @@
         "part": "module:library-desk::routes",
         "boxes": [
           {
-            "part": "crate:ledger",
-            "mark": "uses-indirect"
-          },
-          {
             "part": "database:postgresql",
             "mark": "uses-indirect"
           },
@@ -1874,11 +1978,6 @@
         "lines": [
           {
             "from": "module:library-desk::admin",
-            "to": "crate:ledger",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "module:library-desk::admin",
             "to": "database:postgresql",
             "mark": "uses-indirect"
           },
@@ -1905,6 +2004,11 @@
           {
             "from": "module:library-desk::books",
             "to": "module:library-desk::error",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "module:library-desk::books",
+            "to": "module:library-desk::members",
             "mark": "uses-indirect"
           },
           {
@@ -1934,12 +2038,12 @@
           },
           {
             "from": "module:library-desk::loans",
-            "to": "crate:ledger",
+            "to": "module:library-desk::error",
             "mark": "uses-indirect"
           },
           {
             "from": "module:library-desk::loans",
-            "to": "module:library-desk::error",
+            "to": "module:library-desk::members",
             "mark": "uses-indirect"
           },
           {
@@ -1965,6 +2069,11 @@
           {
             "from": "module:library-desk::members",
             "to": "module:library-desk::error",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "module:library-desk::members",
+            "to": "module:library-desk::notify",
             "mark": "uses-indirect"
           },
           {
@@ -2140,6 +2249,11 @@
           },
           {
             "from": "module:library-desk::members",
+            "to": "module:library-desk::notify",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "module:library-desk::members",
             "to": "module:library-desk::state",
             "mark": "uses-indirect"
           },
@@ -2262,6 +2376,11 @@
           },
           {
             "from": "module:library-desk::books",
+            "to": "module:library-desk::members",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "module:library-desk::books",
             "to": "module:library-desk::session",
             "mark": "used-by-indirect"
           },
@@ -2277,12 +2396,22 @@
           },
           {
             "from": "module:library-desk::loans",
+            "to": "module:library-desk::members",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "module:library-desk::loans",
             "to": "module:library-desk::session",
             "mark": "used-by-indirect"
           },
           {
             "from": "module:library-desk::loans",
             "to": "module:library-desk::state",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "module:library-desk::members",
+            "to": "module:library-desk::notify",
             "mark": "used-by-indirect"
           },
           {
@@ -2417,6 +2546,11 @@
           },
           {
             "from": "module:library-desk::books",
+            "to": "module:library-desk::members",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "module:library-desk::books",
             "to": "module:library-desk::session",
             "mark": "used-by-indirect"
           },
@@ -2429,6 +2563,11 @@
             "from": "module:library-desk::error",
             "to": "database:postgresql",
             "mark": "uses-indirect"
+          },
+          {
+            "from": "module:library-desk::loans",
+            "to": "module:library-desk::members",
+            "mark": "used-by-indirect"
           },
           {
             "from": "module:library-desk::loans",
@@ -2454,6 +2593,11 @@
             "from": "module:library-desk::members",
             "to": "module:library-desk::error",
             "mark": "uses-indirect"
+          },
+          {
+            "from": "module:library-desk::members",
+            "to": "module:library-desk::notify",
+            "mark": "used-by-indirect"
           },
           {
             "from": "module:library-desk::members",
@@ -2536,11 +2680,20 @@
         "part": "static-folder:static",
         "boxes": [
           {
+            "part": "dir:templates",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "module:library-desk::routes",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "dir:templates",
+            "to": "static-folder:static",
+            "mark": "used-by-direct"
+          },
           {
             "from": "module:library-desk::routes",
             "to": "static-folder:static",

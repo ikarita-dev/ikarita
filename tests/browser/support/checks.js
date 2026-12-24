@@ -176,7 +176,7 @@ function inPage() {
       // and a box can show a longer path than the name of its part (33a).
       const shown = selected.querySelector('.label').textContent.replace(/\/$/, '');
       const named = label.replace(/^Card of /, '').replace(/\/$/, '');
-      if (shown !== named && !shown.endsWith(`/${named}`) && !shown.startsWith(`${named}/`)) problems.push(`6: the card is ${label}`);
+      if (shown !== named && !shown.endsWith(`/${named}`) && !shown.startsWith(`${named}/`) && shown.replace(/\.\w+$/, '') !== named) problems.push(`6: the card is ${label}`);
       const s = selected.querySelector('.shape').getBoundingClientRect();
       const limit = stageBox.left + stage.clientWidth - (card.offsetWidth + 12) - 16;
       const fits = s.width <= limit - stageBox.left - 16;
@@ -201,10 +201,13 @@ function afterFit() {
   const facts = document.getElementById('facts');
   const covers = [['the card', card.getBoundingClientRect()]];
   if (facts && facts.getClientRects().length > 0) covers.push(['the line of facts', facts.getBoundingClientRect()]);
+  // An open folder can be as wide as the picture: no fit shows all of it
+  // beside the card.
+  const room = card.getBoundingClientRect().left - document.getElementById('stage').getBoundingClientRect().left - 32;
   for (const box of document.querySelectorAll('#map .box')) {
     const s = box.querySelector('.shape').getBoundingClientRect();
     for (const [what, c] of covers) {
-      if (what === 'the card' && !box.classList.contains('selected')) continue;
+      if (what === 'the card' && (!box.classList.contains('selected') || (box.matches('.open-folder') && s.width > room))) continue;
       const x = Math.min(s.right, c.right) - Math.max(s.left, c.left);
       const y = Math.min(s.bottom, c.bottom) - Math.max(s.top, c.top);
       if (x > 0.5 && y > 0.5) problems.push(`6: after a fit, box ${box.dataset.part} is under ${what}`);
