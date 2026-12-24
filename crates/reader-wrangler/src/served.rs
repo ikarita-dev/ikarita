@@ -46,6 +46,8 @@ pub(crate) fn served(path: &str, top: &Node) -> Result<Vec<ServedFact>, ReaderEr
                 to_path: join(base, &folder)?,
                 place: Place::line(path, line),
                 name: folder,
+                // A Worker serves its folder at the root of its site.
+                served_at: Some("/".to_owned()),
             })
         })
         .collect();

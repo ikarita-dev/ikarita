@@ -33,7 +33,7 @@ None.
 - [module `ikarita::snapshot_map`](snapshot_map.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:18`](../../../../src/snapshot.rs#L18)
 - [module `ikarita::tree_json`](tree_json.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:19`](../../../../src/snapshot.rs#L19)
 
-Indirect: 31 more parts, through the parts above.
+Indirect: 32 more parts, through the parts above.
 
 ## Used by
 

@@ -38,6 +38,8 @@ None.
 - [crate `ikarita-jsonc`](ikarita-jsonc.md) · exact · Cargo dependency, `use` line, path in the code, and 4 relations of parts inside · [`crates/reader-wrangler/Cargo.toml:11`](../../../crates/reader-wrangler/Cargo.toml#L11)
 - [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 8 relations of parts inside · [`crates/reader-wrangler/Cargo.toml:12`](../../../crates/reader-wrangler/Cargo.toml#L12)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
 - [crate `ikarita`](ikarita.md) · exact · Cargo dependency · [`Cargo.toml:82`](../../../Cargo.toml#L82)

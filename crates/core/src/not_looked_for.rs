@@ -8,7 +8,7 @@ use crate::run::ReaderFacts;
 /// The general entries (02b; 21a; 22a; 28a). No reader gives them; they are always
 /// present, also when a reader did not run. The guide of the site lists
 /// each one (D186), and a test checks it.
-pub const GENERAL: [&str; 12] = [
+pub const GENERAL: [&str; 11] = [
     "calls over the network with no fixed address or path in the code",
     "calls through a trait",
     "SQL tables",
@@ -20,7 +20,6 @@ pub const GENERAL: [&str; 12] = [
     "tests, examples, benchmarks and build scripts",
     "a static folder that a configuration of the framework moves",
     "pages that show a content folder through more than 6 steps, or with no line of the map",
-    "static and content folders of Go and Rust code",
 ];
 
 /// One list: sorted by text in byte order, then by place (a null place
@@ -57,6 +56,8 @@ pub fn not_looked_for_texts() -> Vec<String> {
             crate::calls::NO_SERVER,
             crate::calls::MANY_SERVERS,
             ikarita_model::FOLDER_NOT_FIXED,
+            ikarita_model::SERVED_NOT_HERE,
+            ikarita_model::SERVED_WITH_CODE,
         ])
         .map(str::to_owned)
         .collect()

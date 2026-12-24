@@ -4,12 +4,13 @@
 
 use std::collections::BTreeMap;
 
+use ikarita_model::repo_path::folder_of;
 use ikarita_model::{
-    AddressFact, Ecosystem, HOST_NOT_FIXED, NotLookedFor, PackageFact, Place, StableName,
-    VariableFact, catalog,
+    AddressFact, Ecosystem, FolderCall, FolderFacts, HOST_NOT_FIXED, NotLookedFor, PackageFact,
+    Place, StableName, VariableFact, catalog, folder_facts, not_fixed,
 };
 
-use crate::code::{CodePath, ScopeCode};
+use crate::code::{CodePath, ScopeCode, Start};
 use crate::crates::{CatalogDependency, Crate};
 use crate::dependencies::key_lines;
 
@@ -34,6 +35,10 @@ pub(crate) struct Extra {
     /// The first line of an address whose host is not a fixed text, by
     /// file.
     host_dynamic: BTreeMap<String, u32>,
+    /// The folders that the code reads or serves, and the entries of the
+    /// paths that are not a fixed text (28a).
+    folders: Vec<FolderCall>,
+    folder_dynamic: BTreeMap<(bool, String), u32>,
 }
 
 impl Extra {
@@ -102,6 +107,64 @@ impl Extra {
             let line = self.host_dynamic.entry(file.to_owned()).or_insert(at);
             *line = (*line).min(at);
         }
+    }
+
+    /// The folders of some code of a crate (28a, D713): the build starts a
+    /// path of `include_str!` at the file and one of `rust-embed` at the
+    /// crate. A path of a running program starts where a person or a server
+    /// starts it: most often the folder of the workspace or of the crate.
+    pub(crate) fn folders(
+        &mut self,
+        from: &StableName,
+        krate: &Crate,
+        code: &ScopeCode,
+        file: &str,
+    ) {
+        let root = |folder: &str| if folder.is_empty() { "." } else { folder }.to_owned();
+        for found in &code.folders.found {
+            let starts = match found.start {
+                Start::File => vec![folder_of(file).to_owned()],
+                Start::Crate => vec![root(&krate.folder)],
+                Start::Run => vec![
+                    root(&krate.workspace_root),
+                    root(&krate.folder),
+                    ".".to_owned(),
+                ],
+            };
+            self.folders.push(FolderCall {
+                from: from.clone(),
+                file: file.to_owned(),
+                line: found.line,
+                starts,
+                path: found.path.clone(),
+                open: found.open,
+                used: found.used.clone(),
+            });
+        }
+        let dynamic = [
+            (false, code.folders.read_dynamic),
+            (true, code.folders.serve_dynamic),
+        ];
+        for (serves, at) in dynamic {
+            if let Some(at) = at {
+                let key = (serves, file.to_owned());
+                let line = self.folder_dynamic.entry(key).or_insert(at);
+                *line = (*line).min(at);
+            }
+        }
+    }
+
+    /// The facts of the folders, and the entries of the paths that the map
+    /// cannot know.
+    pub(crate) fn folder_facts(&mut self, files: &[String]) -> FolderFacts {
+        let mut facts = folder_facts(files, &std::mem::take(&mut self.folders));
+        let dynamic = std::mem::take(&mut self.folder_dynamic);
+        facts.entries.extend(
+            dynamic
+                .iter()
+                .map(|((serves, file), line)| not_fixed(*serves, file, *line)),
+        );
+        facts
     }
 
     /// The address facts, and the entries of a host that is not a fixed

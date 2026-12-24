@@ -30,7 +30,7 @@ None.
 - [module `ikarita-core::run`](run.md) · approximate · `use` line · [`crates/core/src/addresses.rs:14`](../../../../crates/core/src/addresses.rs#L14)
 - [module `ikarita-core::served`](served.md) · approximate · `use` line, path in the code · [`crates/core/src/addresses.rs:15`](../../../../crates/core/src/addresses.rs#L15)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Used by
 

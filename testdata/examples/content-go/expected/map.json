@@ -1,0 +1,533 @@
+{
+  "format": 8,
+  "parts": [
+    {
+      "name": "content-folder:content",
+      "kind": "content-folder",
+      "role": "data",
+      "form": "plain",
+      "word": "content folder",
+      "label": "content",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .md"
+        },
+        {
+          "name": "folders",
+          "value": "recipes"
+        },
+        {
+          "name": "shown-at",
+          "value": "ANY /, ANY /static/, GET /about, GET /recipes/{name}"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "content/recipes/bread.md",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "content/recipes/bread.md",
+        "content/recipes/cake.md"
+      ]
+    },
+    {
+      "name": "content-folder:internal/pages/locales",
+      "kind": "content-folder",
+      "role": "data",
+      "form": "plain",
+      "word": "content folder",
+      "label": "internal/pages/locales",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .json"
+        },
+        {
+          "name": "shown-at",
+          "value": "ANY /, ANY /static/, GET /about, GET /recipes/{name}"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/pages/locales/en.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/pages/locales/en.json",
+        "internal/pages/locales/fr.json"
+      ]
+    },
+    {
+      "name": "go-module:.",
+      "kind": "go-module",
+      "role": "app",
+      "form": "cut",
+      "word": "Go module",
+      "label": "bakery.dev/shop",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "go.mod",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "go.mod"
+      ]
+    },
+    {
+      "name": "go-package:cmd/shop",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "cmd/shop",
+      "parent": "go-module:.",
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "Command shop starts the server of the bakery.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Command shop starts the server of the bakery.",
+          "place": {
+            "path": "cmd/shop/main.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /",
+          "pattern": "net-http-route",
+          "place": {
+            "path": "cmd/shop/main.go",
+            "line": 16
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /static/",
+          "pattern": "net-http-route",
+          "place": {
+            "path": "cmd/shop/main.go",
+            "line": 15
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /about",
+          "pattern": "net-http-route",
+          "place": {
+            "path": "cmd/shop/main.go",
+            "line": 14
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /recipes/{name}",
+          "pattern": "net-http-route",
+          "place": {
+            "path": "cmd/shop/main.go",
+            "line": 13
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "cmd/shop/main.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "cmd/shop/main.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/pages",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/pages",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package pages holds the texts and the templates in the program.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Package pages holds the texts and the templates in the program.",
+          "place": {
+            "path": "internal/pages/pages.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/pages/pages.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/pages/migrations/1.sql",
+        "internal/pages/pages.go",
+        "internal/pages/templates/about.html"
+      ]
+    },
+    {
+      "name": "go-package:internal/recipes",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/recipes",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package recipes shows the recipes of the bakery.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Package recipes shows the recipes of the bakery.",
+          "place": {
+            "path": "internal/recipes/recipes.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/recipes/recipes.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/recipes/recipes.go"
+      ]
+    },
+    {
+      "name": "go-package:web",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "web",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package web holds the files of the website.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Package web holds the files of the website.",
+          "place": {
+            "path": "web/web.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "web/web.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "web/web.go"
+      ]
+    },
+    {
+      "name": "static-folder:static",
+      "kind": "static-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "static folder",
+      "label": "static",
+      "parent": "go-module:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .svg, 1 .txt"
+        },
+        {
+          "name": "served-at",
+          "value": "/static"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "static/bread.svg",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "static/bread.svg",
+        "static/robots.txt"
+      ]
+    },
+    {
+      "name": "static-folder:web/site",
+      "kind": "static-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "static folder",
+      "label": "site",
+      "parent": "go-module:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .css, 1 .html"
+        },
+        {
+          "name": "folders",
+          "value": "css"
+        },
+        {
+          "name": "served-at",
+          "value": "/"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "web/site/index.html",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "web/site/css/site.css",
+        "web/site/index.html"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "go-package:cmd/shop",
+      "to": "go-package:internal/pages",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "cmd/shop/main.go",
+            "line": 7
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:cmd/shop",
+      "to": "go-package:internal/recipes",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "cmd/shop/main.go",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:cmd/shop",
+      "to": "go-package:web",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "cmd/shop/main.go",
+            "line": 9
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:cmd/shop",
+      "to": "static-folder:static",
+      "exact": true,
+      "found": [
+        {
+          "fact": "served-folder",
+          "place": {
+            "path": "cmd/shop/main.go",
+            "line": 15
+          },
+          "name": "static"
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/pages",
+      "to": "content-folder:internal/pages/locales",
+      "exact": false,
+      "found": [
+        {
+          "fact": "reads-folder",
+          "place": {
+            "path": "internal/pages/pages.go",
+            "line": 10
+          },
+          "name": "internal/pages/locales"
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/recipes",
+      "to": "content-folder:content",
+      "exact": false,
+      "found": [
+        {
+          "fact": "reads-folder",
+          "place": {
+            "path": "internal/recipes/recipes.go",
+            "line": 14
+          },
+          "name": "content"
+        }
+      ]
+    },
+    {
+      "from": "go-package:web",
+      "to": "static-folder:web/site",
+      "exact": true,
+      "found": [
+        {
+          "fact": "served-folder",
+          "place": {
+            "path": "web/web.go",
+            "line": 9
+          },
+          "name": "site"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Go code that build constraints exclude for linux/amd64",
+      "place": null
+    },
+    {
+      "text": "Go imports that a replace directive sends to a different module",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "content folders that the code names by a path that is not a fixed text",
+      "place": {
+        "path": "internal/recipes/recipes.go",
+        "line": 24
+      }
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "net/http routes on a mux that the map does not know by its type or its constructor",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static folders of Go code in a library other than net/http, Gin, Echo and Fiber",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

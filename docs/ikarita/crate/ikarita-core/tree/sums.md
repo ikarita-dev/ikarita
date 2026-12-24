@@ -18,7 +18,7 @@ The description file:
 
 > Counts the reasons of the files of a folder and gives the reason of the folder.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 94e2196.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 94e2196. The code changed after this text.
 
 The doc comment:
 

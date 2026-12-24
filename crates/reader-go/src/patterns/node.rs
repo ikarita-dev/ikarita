@@ -206,6 +206,26 @@ pub(crate) fn is_qualified(
         && fields.contains(&text(name, source))
 }
 
+/// The name of the function or the method of a call, with the operand
+/// before it.
+pub(crate) fn call_name<'t, 's>(
+    call: Node<'t>,
+    source: &'s str,
+) -> Option<(Option<Node<'t>>, &'s str)> {
+    if call.kind() != "call_expression" {
+        return None;
+    }
+    let function = unparen(call.child_by_field_name("function")?);
+    match function.kind() {
+        "identifier" => Some((None, text(function, source))),
+        "selector_expression" => Some((
+            Some(unparen(function.child_by_field_name("operand")?)),
+            text(function.child_by_field_name("field")?, source),
+        )),
+        _ => None,
+    }
+}
+
 /// The method name and the operand of a call `<operand>.<method>(…)`, with
 /// its arguments.
 pub(crate) fn method_call<'t, 's>(

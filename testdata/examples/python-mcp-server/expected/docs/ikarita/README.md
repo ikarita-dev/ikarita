@@ -25,7 +25,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - resources and prompts of an MCP server
   - [`tide/server.py:30`](../../tide/server.py#L30)
 - services that the code reaches by an address from configuration or a variable
-- static and content folders of Go and Rust code
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 - tools with a name that is not a fixed text

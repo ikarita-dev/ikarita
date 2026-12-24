@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Gives the value of a PHP expression from its tree, with the constants and the properties that the class of the file declares.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 41f3510.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 41f3510. The code changed after this text.
 
 ## Entry points and pages
 

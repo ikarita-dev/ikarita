@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Go reader: descriptions, relations and tags"
 description: "How the Go reader of ikarita v0 reads the package doc comments, gives the relations from Go imports, and gives the tags of a Go package."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T16:53:32+09:00" }
 ---
 
 This file is the second of three files on the Go reader. It specifies the
@@ -96,6 +96,16 @@ with the fact `go-import`.
   (a workspace module that `go.mod` does not require is still a relation).
 - Go packages never contain each other, so no relation is between a part
   and a part that contains it.
+
+# Folders
+
+The reader gives the paths that the code reads (`reads`) and the folders
+that it serves (`served`), also of `//go:embed`. The calls, the start of
+each path and what is no content are in
+[the content folders and the static folders](/spec/28a-content-and-static-folders.md)
+(D713 to D719). A file gives its folders in the parse child; what an
+embedded folder is for is known only when each package is read, because a
+file server can get it through another package.
 
 # Tags
 

@@ -9,7 +9,7 @@ use ikarita_model::{Part, StableName};
 use super::entries::{Entry, EntryKind, Folder, Sign, folders_of};
 use super::homes::{Homes, carrier, homes};
 use super::sums::{Sum, Why};
-use super::words::{HIDDEN, LINK, REPOSITORY, keeps_folder, left_word};
+use super::words::{HIDDEN, LINK, REPOSITORY, keeps_folder, left_word, new_word};
 use super::{PartTree, Reason, Row};
 use crate::build::CoreMap;
 
@@ -63,7 +63,7 @@ pub fn tree_rows(input: &TreeInput) -> PartTree {
     maker.sum(&mut root);
     maker.count_files(&root);
     let mut rows = maker.parts(".", None, false);
-    rows.extend(maker.items(&root));
+    rows.extend(maker.items(&root, &[]));
     PartTree {
         words: maker.words,
         rows,
@@ -251,14 +251,19 @@ impl Maker<'_, '_> {
         all.into_iter().map(Row::Part).collect()
     }
 
-    /// The items of a folder: its folders, then its files.
-    fn items(&mut self, folder: &Folder) -> Vec<Row> {
+    /// The items of a folder: its folders, then its files. `names` are the
+    /// names of its row: a folder with only one folder is one row with it.
+    fn items(&mut self, folder: &Folder, names: &[&str]) -> Vec<Row> {
         let mut rows = Vec::new();
+        let is_chain = folder.folders.len() == 1 && folder.files.is_empty();
         for child in folder.folders.values() {
+            let name = child.path.rsplit('/').next().unwrap_or(&child.path);
+            let mut names = if is_chain { names.to_vec() } else { Vec::new() };
+            names.push(name);
             let mut word = if child.sign == Some(Sign::Removed) {
                 None
             } else {
-                child.sum.reason(|part| self.part_of(part))
+                child.sum.reason(&names, |part| self.part_of(part))
             };
             if self.counted.contains(&child.path) {
                 let files = self.quiet_files(child);
@@ -269,11 +274,10 @@ impl Maker<'_, '_> {
                 let word_of = word.filter(|word| !word.is_empty());
                 word = Some(word_of.map_or(count.clone(), |word| format!("{word}, {count}")));
             }
-            let name = child.path.rsplit('/').next().unwrap_or(&child.path);
             let mut row = vec![Row::File(self.text(word, child.sign, &format!("{name}/")))];
             row.extend(self.parts(&child.path, child.sign, false));
             if !child.sum.is_third_party() {
-                row.extend(self.items(child));
+                row.extend(self.items(child, &names));
             }
             rows.push(Row::Folder(row));
         }
@@ -287,7 +291,12 @@ impl Maker<'_, '_> {
             let has_part = matches!(parts.first(), Some(Row::Part(at)) if *at >= 0);
             let word = match self.why(entry) {
                 _ if has_part || entry.sign == Some(Sign::Removed) => None,
-                Why::Word(word) => Some(word),
+                Why::Word(word) => {
+                    let stem = name
+                        .rsplit_once('.')
+                        .map_or(name.as_str(), |(stem, _)| stem);
+                    Some(new_word(&word, &[stem]).to_owned())
+                }
                 Why::PartOf(part) if self.is_above(&part, &entry.path) => None,
                 Why::PartOf(part) => Some(self.part_of(&part)),
             };

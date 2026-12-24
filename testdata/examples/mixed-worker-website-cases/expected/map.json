@@ -158,7 +158,6 @@
       "span": null,
       "files": [
         "css/Cargo.toml",
-        "css/public/style.css",
         "css/src/lib.rs",
         "css/wrangler.toml"
       ]
@@ -653,7 +652,7 @@
       "form": "plain",
       "word": "JavaScript file",
       "label": "app.js",
-      "parent": "js-folder:own/public",
+      "parent": "static-folder:own/public",
       "outputs": [],
       "description": null,
       "facts": [],
@@ -846,29 +845,6 @@
       "files": []
     },
     {
-      "name": "js-folder:own/public",
-      "kind": "js-folder",
-      "role": "inside",
-      "form": "plain",
-      "word": "folder",
-      "label": "public",
-      "parent": "js-app:own",
-      "outputs": [],
-      "description": null,
-      "facts": [],
-      "tags": [],
-      "entryPoints": [],
-      "pages": [],
-      "code": {
-        "path": "own/public/app.js",
-        "line": null
-      },
-      "span": null,
-      "files": [
-        "own/public/style.css"
-      ]
-    },
-    {
       "name": "js-folder:own/src",
       "kind": "js-folder",
       "role": "inside",
@@ -930,6 +906,70 @@
       },
       "span": null,
       "files": []
+    },
+    {
+      "name": "static-folder:css/public",
+      "kind": "static-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "static folder",
+      "label": "public",
+      "parent": "crate:css-worker",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .css"
+        },
+        {
+          "name": "served-at",
+          "value": "/"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "css/public/style.css",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "css/public/style.css"
+      ]
+    },
+    {
+      "name": "static-folder:own/public",
+      "kind": "static-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "static folder",
+      "label": "public",
+      "parent": "js-app:own",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .css"
+        },
+        {
+          "name": "served-at",
+          "value": "/"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "own/public/style.css",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "own/public/style.css"
+      ]
     }
   ],
   "relations": [
@@ -1010,7 +1050,7 @@
     },
     {
       "from": "js-file:own/src/index.ts",
-      "to": "js-folder:own/public",
+      "to": "static-folder:own/public",
       "exact": true,
       "found": [
         {
@@ -1077,7 +1117,7 @@
       "place": null
     },
     {
-      "text": "static and content folders of Go and Rust code",
+      "text": "static folders of Rust code in a library other than tower-http, Actix, Rocket, Warp, rust-embed and include_dir",
       "place": null
     },
     {

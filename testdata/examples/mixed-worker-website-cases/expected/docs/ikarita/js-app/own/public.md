@@ -1,20 +1,21 @@
 ---
 type: Part
-title: "folder own/public"
-description: "No description yet."
+title: "static folder own/public"
+description: "Static folder: files `1 .css`."
 x-ikarita-format: "1"
 ---
 
-[Map](../../README.md) › [Worker `own`](../own.md) › folder `own/public`
+[Map](../../README.md) › [Worker `own`](../own.md) › static folder `own/public`
 
-# folder `own/public`
+# static folder `own/public`
 
-- Kind: folder
-- Code: [`own/public/app.js`](../../../../own/public/app.js)
+- Kind: static folder
+- Code: [`own/public/`](../../../../own/public/)
 
 ## What it does
 
-No description yet.
+- Files: `1 .css`
+- Served at: `/`
 
 ## Entry points and pages
 
@@ -32,8 +33,8 @@ None.
 
 ```mermaid
 flowchart TB
-  js_app__own__public["folder public"]:::this
   js_app__own__src["folder src"]
+  js_app__own__public["static folder public"]:::this
   js_app__own__src --> js_app__own__public
   classDef this stroke-width:3px
 ```
@@ -44,7 +45,7 @@ This part has 1 part inside, 0 related parts outside and 0 relations.
 
 ```mermaid
 flowchart TB
-  subgraph js_app__own__public ["folder public"]
+  subgraph js_app__own__public ["static folder public"]
     js_app__own__public__app_T2ejs["JavaScript file app.js"]
   end
 ```

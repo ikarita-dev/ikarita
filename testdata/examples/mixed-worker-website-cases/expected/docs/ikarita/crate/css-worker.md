@@ -33,3 +33,20 @@ None.
 ## Neighbours
 
 None.
+
+## Inside
+
+This part has 1 part inside, 0 related parts outside and 0 relations.
+
+```mermaid
+flowchart TB
+  subgraph crate__css_worker ["crate css-worker · Worker"]
+    crate__css_worker__static_folder_public["static folder public"]
+  end
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [static folder `css/public`](css-worker/static-folder-public.md) · Static folder: files `1 .css`. · uses 0, used by 0

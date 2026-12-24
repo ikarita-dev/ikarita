@@ -40,8 +40,9 @@ Indirect: 8 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita-core::build`](build.md) · approximate · `use` line · [`crates/core/src/build.rs:18`](../../../../crates/core/src/build.rs#L18)
+- [module `ikarita-core::folder_parts`](folder_parts.md) · approximate · 1 relation of a part inside · [`crates/core/src/folder_parts/served.rs:14`](../../../../crates/core/src/folder_parts/served.rs#L14)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 15 more parts, through the parts above.
 
 ## Neighbours
 
@@ -49,9 +50,11 @@ Indirect: 3 more parts, through the parts above.
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_core__build["module build"]
+  crate__ikarita_core__folder_Uparts["module folder_parts"]
   crate__ikarita_core__hosted["module hosted"]:::this
   crate__ikarita_core__run["module run"]
   crate__ikarita_core__build -.-> crate__ikarita_core__hosted
+  crate__ikarita_core__folder_Uparts -.-> crate__ikarita_core__hosted
   crate__ikarita_core__hosted -.-> crate__ikarita_model
   crate__ikarita_core__hosted -.-> crate__ikarita_core__run
   classDef this stroke-width:3px

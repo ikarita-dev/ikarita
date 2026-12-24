@@ -861,6 +861,13 @@
       "place": null
     },
     {
+      "text": "controllers that no route of the map reaches",
+      "place": {
+        "path": "plugins/Fines/src/Controller/FinesController.php",
+        "line": 10
+      }
+    },
+    {
       "text": "cron jobs of the server: no file of the repository declares them",
       "place": null
     },
@@ -878,10 +885,6 @@
     },
     {
       "text": "services that the code reaches by an address from configuration or a variable",
-      "place": null
-    },
-    {
-      "text": "static and content folders of Go and Rust code",
       "place": null
     },
     {

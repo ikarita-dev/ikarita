@@ -41,6 +41,8 @@ None.
 - [crate `ikarita-jsonc`](ikarita-jsonc.md) · exact · Cargo dependency, and 7 relations of parts inside · [`crates/reader-ruby/Cargo.toml:11`](../../../crates/reader-ruby/Cargo.toml#L11)
 - [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 29 relations of parts inside · [`crates/reader-ruby/Cargo.toml:12`](../../../crates/reader-ruby/Cargo.toml#L12)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
 - [crate `ikarita`](ikarita.md) · exact · Cargo dependency · [`Cargo.toml:84`](../../../Cargo.toml#L84)

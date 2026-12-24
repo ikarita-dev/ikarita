@@ -277,6 +277,10 @@ fn files_value(files: &[String]) -> String {
     words.join(", ")
 }
 
+mod served;
+
+pub(crate) use served::add_served;
+
 #[cfg(test)]
 mod change_tests;
 #[cfg(test)]

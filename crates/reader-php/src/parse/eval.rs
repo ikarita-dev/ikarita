@@ -70,6 +70,17 @@ pub(super) struct Eval<'a, 't> {
     pub limit: usize,
     /// True when a value was too deep or too many.
     pub over: bool,
+    /// The first and the last line of each branch and of each loop.
+    pub branches: Vec<(u32, u32)>,
+}
+
+/// True for code below `parent` that does not always run.
+fn is_branch(parent: &str, node: &str) -> bool {
+    match node {
+        "else_clause" | "else_if_clause" | "foreach_statement" | "for_statement"
+        | "while_statement" | "catch_clause" | "case_statement" | "default_statement" => true,
+        _ => parent == "if_statement",
+    }
 }
 
 impl<'a, 't> Eval<'a, 't> {
@@ -81,6 +92,7 @@ impl<'a, 't> Eval<'a, 't> {
             left: VALUES,
             limit: usize::MAX,
             over: false,
+            branches: Vec::new(),
         }
     }
 
@@ -156,6 +168,11 @@ impl<'a, 't> Eval<'a, 't> {
         for child in node.named_children(&mut cursor) {
             if child.start_byte() >= self.limit {
                 return;
+            }
+            if is_branch(node.kind(), child.kind()) {
+                let last = child.end_position().row;
+                let last = u32::try_from(last).map_or(u32::MAX, |row| row.saturating_add(1));
+                self.branches.push((line_of(child), last));
             }
             match child.kind() {
                 "expression_statement" | "return_statement" => {

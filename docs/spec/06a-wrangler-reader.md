@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Wrangler reader: files, parse and fields"
 description: "How the Wrangler reader of ikarita v0 finds the Wrangler files, parses TOML, JSON and JSONC with lines, which keys it reads for each kind of data store, its errors, what it does not read, and its example repositories."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T01:24:07+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T16:53:32+09:00" }
 ---
 
 This file is the first of two files on the Wrangler reader. The Wrangler
@@ -249,7 +249,9 @@ sees it.
 # Relations
 
 From `0.1.0-alpha.5`, the reader gives one relation: a Worker serves a
-website (D225, [19d](/spec/19d-served-website.md)).
+website (D225, [19d](/spec/19d-served-website.md)). The core makes a static
+folder from the served folder when it is in the tree and is no website
+([28a](/spec/28a-content-and-static-folders.md), D715).
 
 The Wrangler reader gives no `UsesFact` in v0. Its link to the code is the
 shared name of each binding (see

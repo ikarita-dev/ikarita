@@ -18,6 +18,15 @@ pub(super) const LINK: &str = "a link";
 pub(super) const REPOSITORY: &str = "another repository";
 const TRANSLATIONS: &str = "translations";
 pub(super) const TEMPLATES: &str = "templates";
+/// The templates that give HTML.
+pub(super) const HTML: &str = "HTML of the app";
+const MIGRATIONS: &str = "migrations";
+const ROUTES: &str = "routes";
+const EXAMPLES: &str = "examples";
+const BENCHMARKS: &str = "benchmarks";
+const SCRIPTS: &str = "scripts";
+const STORIES: &str = "stories";
+const TYPES: &str = "types";
 const SETTINGS: &str = "settings";
 const GIT: &str = "settings of git";
 
@@ -37,11 +46,11 @@ const KINDS: &[(&str, &[&str])] = &[
     ),
     ("styles", &["css", "scss", "sass", "less", "styl"]),
     (TRANSLATIONS, &["po", "pot", "mo", "xlf", "xliff", "arb"]),
+    (HTML, &["erb", "haml", "slim", "ctp", "phtml", "ejs", "pug"]),
     (
         TEMPLATES,
         &[
-            "twig", "erb", "haml", "slim", "ctp", "phtml", "tpl", "j2", "jinja", "jinja2", "hbs",
-            "mustache", "liquid", "njk", "ejs", "pug",
+            "twig", "tpl", "j2", "jinja", "jinja2", "hbs", "mustache", "liquid", "njk",
         ],
     ),
     ("web pages", &["html", "htm"]),
@@ -184,9 +193,67 @@ pub(super) fn kind(path: &str) -> Option<&'static str> {
     }
     let page = matches!(extension, "html" | "htm" | "php" | "txt");
     if page && folders(path).any(|name| TEMPLATE_FOLDERS.contains(&name.as_str())) {
+        return Some(template(path));
+    }
+    // `index.html.erb` gives HTML, `mail.txt.erb` and `Dockerfile.erb` do not.
+    let inner = name.trim_end_matches(extension).trim_end_matches('.');
+    if [HTML, TEMPLATES].contains(word) && inner.rsplit_once('.').is_some() {
+        return Some(template(inner));
+    }
+    if *word == HTML && extension == "erb" {
         return Some(TEMPLATES);
     }
     Some(word)
+}
+
+/// A template is HTML when its name says so.
+fn template(path: &str) -> &'static str {
+    let html = [".html", ".htm", ".php"];
+    if html
+        .iter()
+        .any(|end| path.to_ascii_lowercase().ends_with(end))
+    {
+        HTML
+    } else {
+        TEMPLATES
+    }
+}
+
+/// Other words for a reason that repeats the name of its row, with the same
+/// meaning (D758). The other reasons then say nothing.
+const OTHER_WORDS: &[(&str, &str)] = &[
+    (MIGRATIONS, "changes of the database"),
+    (ROUTES, "URLs of the app"),
+    (TRANSLATIONS, "texts in each language"),
+    (EXAMPLES, "not part of the app"),
+    (BENCHMARKS, "speed tests"),
+    (SCRIPTS, "helper programs"),
+    (STORIES, "examples of components"),
+    (TYPES, "type definitions"),
+];
+
+/// `Migrations`, `migration` and `__migrations__` are one name.
+fn singular(name: &str) -> String {
+    let name = name
+        .trim_matches(|c: char| !c.is_alphanumeric())
+        .to_lowercase();
+    match name.strip_suffix("ies") {
+        Some(stem) => format!("{stem}y"),
+        None => name.strip_suffix('s').unwrap_or(&name).to_owned(),
+    }
+}
+
+/// The reason of a row with these names: a chain of folders is one row. A
+/// reason that repeats a name says nothing new (D758).
+pub(super) fn new_word<'w>(word: &'w str, names: &[&str]) -> &'w str {
+    let said = singular(word);
+    if !names.iter().any(|name| singular(name) == said) {
+        return word;
+    }
+    OTHER_WORDS
+        .iter()
+        .find(|(known, _)| *known == word)
+        .map_or("", |(_, other)| *other)
 }
 
 /// The word of the reason of a reader for one path.
@@ -194,20 +261,22 @@ pub(super) fn left_word(reason: LeftOutReason, path: &str) -> &'static str {
     let within = |names: &[&str]| folders(path).any(|name| names.contains(&name.as_str()));
     match reason {
         LeftOutReason::Tests => "test code",
-        LeftOutReason::Benchmarks => "benchmarks",
-        LeftOutReason::Examples if within(&TEMPLATE_FOLDERS) && !within(&["examples"]) => TEMPLATES,
-        LeftOutReason::Examples => "examples",
-        LeftOutReason::Stories => "stories",
-        LeftOutReason::Scripts if within(&["migrations", "migrate"]) => "migrations",
+        LeftOutReason::Benchmarks => BENCHMARKS,
+        LeftOutReason::Examples if within(&TEMPLATE_FOLDERS) && !within(&["examples"]) => {
+            template(path)
+        }
+        LeftOutReason::Examples => EXAMPLES,
+        LeftOutReason::Stories => STORIES,
+        LeftOutReason::Scripts if within(&["migrations", "migrate"]) => MIGRATIONS,
         LeftOutReason::Scripts if within(&["bin"]) => "command line",
-        LeftOutReason::Scripts => "scripts",
+        LeftOutReason::Scripts => SCRIPTS,
         LeftOutReason::Helpers => "one-time helpers",
         LeftOutReason::Configuration if within(&LANGUAGES) => TRANSLATIONS,
-        LeftOutReason::Configuration if within(&["routes"]) => "routes",
+        LeftOutReason::Configuration if within(&["routes"]) => ROUTES,
         LeftOutReason::Configuration => SETTINGS,
         LeftOutReason::Generated => "generated code",
         LeftOutReason::Built => "built files",
-        LeftOutReason::Types => "types",
+        LeftOutReason::Types => TYPES,
         LeftOutReason::Minified => "minified code",
         LeftOutReason::Packaging => "packaging",
         LeftOutReason::ThirdParty => THIRD_PARTY,

@@ -163,6 +163,21 @@
     ]
   },
   {
+    "open": "crate:css-worker",
+    "selected": [
+      {
+        "part": "crate:css-worker",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "static-folder:css/public",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
     "open": "dir:mono/apps",
     "selected": [
       {
@@ -311,7 +326,23 @@
         "lines": []
       },
       {
-        "part": "js-folder:own/public",
+        "part": "js-folder:own/src",
+        "boxes": [
+          {
+            "part": "static-folder:own/public",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:own/src",
+            "to": "static-folder:own/public",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "static-folder:own/public",
         "boxes": [
           {
             "part": "js-folder:own/src",
@@ -321,24 +352,8 @@
         "lines": [
           {
             "from": "js-folder:own/src",
-            "to": "js-folder:own/public",
+            "to": "static-folder:own/public",
             "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
-        "part": "js-folder:own/src",
-        "boxes": [
-          {
-            "part": "js-folder:own/public",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "js-folder:own/src",
-            "to": "js-folder:own/public",
-            "mark": "uses-direct"
           }
         ]
       }
@@ -488,41 +503,42 @@
     ]
   },
   {
-    "open": "js-folder:own/public",
-    "selected": [
-      {
-        "part": "js-file:own/public/app.js",
-        "boxes": [],
-        "lines": []
-      },
-      {
-        "part": "js-folder:own/public",
-        "boxes": [],
-        "lines": []
-      }
-    ]
-  },
-  {
     "open": "js-folder:own/src",
     "selected": [
       {
         "part": "js-file:own/src/index.ts",
         "boxes": [
           {
-            "part": "js-folder:own/public",
+            "part": "static-folder:own/public",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "js-file:own/src/index.ts",
-            "to": "js-folder:own/public",
+            "to": "static-folder:own/public",
             "mark": "uses-direct"
           }
         ]
       },
       {
-        "part": "js-folder:own/public",
+        "part": "js-folder:own/src",
+        "boxes": [
+          {
+            "part": "static-folder:own/public",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:own/src/index.ts",
+            "to": "static-folder:own/public",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "static-folder:own/public",
         "boxes": [
           {
             "part": "js-file:own/src/index.ts",
@@ -532,24 +548,8 @@
         "lines": [
           {
             "from": "js-file:own/src/index.ts",
-            "to": "js-folder:own/public",
+            "to": "static-folder:own/public",
             "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
-        "part": "js-folder:own/src",
-        "boxes": [
-          {
-            "part": "js-folder:own/public",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "js-file:own/src/index.ts",
-            "to": "js-folder:own/public",
-            "mark": "uses-direct"
           }
         ]
       }
@@ -580,6 +580,21 @@
       },
       {
         "part": "js-folder:two/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "static-folder:own/public",
+    "selected": [
+      {
+        "part": "js-file:own/public/app.js",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "static-folder:own/public",
         "boxes": [],
         "lines": []
       }

@@ -12,6 +12,7 @@ fn package(name: &str, import_path: &str, files: &[(&str, &[(&str, u32)])]) -> R
                 .iter()
                 .map(|(path, line)| Import {
                     path: Some((*path).to_owned()),
+                    name: None,
                     line: *line,
                 })
                 .collect();
@@ -22,6 +23,7 @@ fn package(name: &str, import_path: &str, files: &[(&str, &[(&str, u32)])]) -> R
                 variables: Vec::new(),
                 addresses: Vec::new(),
                 host_dynamic: None,
+                folders: crate::folders::GoFolders::default(),
             };
             ((*path).to_owned(), file)
         })

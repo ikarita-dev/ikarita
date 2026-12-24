@@ -37,6 +37,7 @@ Indirect: 1 more part, through the parts above.
 - [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line · [`crates/model/src/boundary.rs:21`](../../../../crates/model/src/boundary.rs#L21)
 - [module `ikarita-model::check`](check.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/model/src/check.rs:10`](../../../../crates/model/src/check.rs#L10)
 - [module `ikarita-model::description`](description.md) · approximate · `use` line · [`crates/model/src/description.rs:5`](../../../../crates/model/src/description.rs#L5)
+- [module `ikarita-model::folder_call`](folder_call.md) · approximate · `use` line, path in the code · [`crates/model/src/folder_call.rs:11`](../../../../crates/model/src/folder_call.rs#L11)
 - [module `ikarita-model::folder_part`](folder_part.md) · approximate · `use` line · [`crates/model/src/folder_part.rs:4`](../../../../crates/model/src/folder_part.rs#L4)
 - [module `ikarita-model::json`](json.md) · approximate · `use` line · [`crates/model/src/json.rs:17`](../../../../crates/model/src/json.rs#L17)
 - [module `ikarita-model::package`](package.md) · approximate · `use` line · [`crates/model/src/package.rs:6`](../../../../crates/model/src/package.rs#L6)

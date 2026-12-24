@@ -3,10 +3,17 @@ use crate::child::PhpFiles;
 use crate::routes::{Drawn, Target};
 use crate::run;
 
+mod forms;
+
 fn app(files: &[(&str, &str)]) -> Drawn {
-    let composer = r#"{ "type": "project", "require": { "cakephp/cakephp": "^5.0" }, "autoload": { "psr-4": { "App\\": "src/", "Shop\\": "plugins/Shop/src/" } } }"#;
+    app_of("^5.0", files)
+}
+
+fn app_of(version: &str, files: &[(&str, &str)]) -> Drawn {
+    let composer = r#"{ "type": "project", "require": { "cakephp/cakephp": "VERSION" }, "autoload": { "psr-4": { "App\\": "src/", "Shop\\": "plugins/Shop/src/" } } }"#;
+    let composer = &composer.replace("VERSION", version);
     let mut all = vec![
-        ("composer.json", composer),
+        ("composer.json", composer.as_str()),
         ("webroot/index.php", "<?php\n"),
         (
             "src/Application.php",

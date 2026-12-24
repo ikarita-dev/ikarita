@@ -25,6 +25,7 @@ None.
 
 ## Uses
 
+- [content folder `skill`](../../data-store/content-folder-skill.md) · approximate · reads `skill` · [`src/skill.rs:19`](../../../../src/skill.rs#L19)
 - [crate `ikarita-exec`](../ikarita-exec.md) · approximate · 1 relation of a part inside · [`src/skill/mark.rs:39`](../../../../src/skill/mark.rs#L39)
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 2 relations of parts inside · [`src/skill.rs:14`](../../../../src/skill.rs#L14)
 - [module `ikarita::messages`](messages.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/skill.rs:16`](../../../../src/skill.rs#L16)

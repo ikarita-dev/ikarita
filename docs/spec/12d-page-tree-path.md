@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the tree and the path"
 description: "Specifies the tree of parts in the aside and the path in the bar: the rows of the file list of GitHub, the row of a part, the reason of a folder with no box, the order, the indent, the chevron, the looks, the click, the double click, the keys, the mark between the tree and the map, the button Parts, and each item of the path."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T17:52:43+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T18:31:50+09:00" }
 ---
 
 This file specifies the two controls that show the reader where they are
@@ -114,11 +114,22 @@ the name: a folder always, a file under the pointer or with the focus
    `benchmarks`; `example`, `examples`; `bin`, `script`, `scripts`;
 5. what the file is by its name: `CI`, `settings of git`, `settings`,
    `documents`, `images`, `fonts`, `sound and video`, `styles`,
-   `translations`, `templates`, `web pages`, `SQL`, `data files`;
+   `translations`, `HTML of the app` (a template that gives HTML),
+   `templates` (each other template), `web pages`, `SQL`, `data files`;
 6. the App that has the file: `part of crate shop-api`;
 7. the language that no reader reads: `Zig, not read`;
 8. `code in no part` for a language that a reader reads, else
    `not read by ikarita`. A hidden file with none of these has no reason.
+
+**A reason never repeats the name of its row** (D758): `templates/` does not
+say `templates`. The test takes the name in lowercase, in the singular and
+with no extension; a chain of folders in one row has all its names. Then the
+reason is another word with the same meaning: `migrations`:
+`changes of the database`; `routes`: `URLs of the app`; `translations`:
+`texts in each language`; `examples`: `not part of the app`; `benchmarks`:
+`speed tests`; `scripts`: `helper programs`; `stories`:
+`examples of components`; `types`: `type definitions`. For each other word
+(`images/`, `style.css`) the row shows no reason.
 
 A link is `a link`, a submodule is `another repository`.
 
@@ -301,6 +312,7 @@ There is no "Back" button: the Escape key goes up one level (D94; see
 | D752 | A very large repository |
 | D753 | The row of a part |
 | D754 | The reasons |
+| D758 | The reasons (no reason repeats the name) |
 | D755 | The reasons; A click, a double click and the keys |
 | D756 | Expanded rows |
 | D429 | The row of a part (the root folder); The path |

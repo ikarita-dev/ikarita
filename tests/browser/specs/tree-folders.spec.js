@@ -78,7 +78,7 @@ test('a person finds each folder of their repository, and sees why it has no box
   const watched = await watch(page, file);
   await open(page, file, '');
   const answers = {
-    '.github/workflows': 'CI', bin: 'command line', config: 'settings', 'resources/locales/fr': 'translations', 'templates/Books': 'templates',
+    '.github/workflows': 'CI', bin: 'command line', config: 'settings', 'resources/locales/fr': 'translations', 'templates/Books': 'HTML of the app',
     tests: 'test code', tmp: 'empty', vendor: 'third-party code',
   };
   for (const [folder, reason] of Object.entries(answers)) {

@@ -30,7 +30,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - routes whose path is not a fixed text
   - [`config/routes.php:30`](../../config/routes.php#L30)
 - services that the code reaches by an address from configuration or a variable
-- static and content folders of Go and Rust code
 - tests, examples, benchmarks and build scripts
 - the content of Blade, Twig and PHP templates
 - the difference between a read and a write

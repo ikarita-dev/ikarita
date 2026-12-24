@@ -22,7 +22,7 @@ None.
 
 ## Uses
 
-- [folder `own/public`](public.md) · exact · 1 relation of a part inside · [`own/wrangler.jsonc:3`](../../../../own/wrangler.jsonc#L3)
+- [static folder `own/public`](public.md) · exact · 1 relation of a part inside · [`own/wrangler.jsonc:3`](../../../../own/wrangler.jsonc#L3)
 
 ## Used by
 
@@ -32,8 +32,8 @@ None.
 
 ```mermaid
 flowchart TB
-  js_app__own__public["folder public"]
   js_app__own__src["folder src"]:::this
+  js_app__own__public["static folder public"]
   js_app__own__src --> js_app__own__public
   classDef this stroke-width:3px
 ```
@@ -44,7 +44,7 @@ This part has 1 part inside, 1 related part outside and 1 relation.
 
 ```mermaid
 flowchart TB
-  js_app__own__public["folder public"]:::outside
+  js_app__own__public["static folder public"]:::outside
   subgraph js_app__own__src ["folder src"]
     js_app__own__src__index_T2ets["TypeScript file index.ts"]
   end

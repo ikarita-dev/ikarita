@@ -4,7 +4,7 @@ use std::collections::BTreeMap;
 
 use ikarita_model::StableName;
 
-use super::words::{EMPTY, HIDDEN, MAP, THIRD_PARTY, UNKNOWN};
+use super::words::{EMPTY, HIDDEN, MAP, THIRD_PARTY, UNKNOWN, new_word};
 
 /// The reason of one file, for the count of a folder.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
@@ -49,8 +49,9 @@ impl Sum {
     /// The reason of the folder: the one of most of its files, and a second
     /// one when the first has less than half of them. `None` for a folder
     /// with a box at or below it. What the tool does not know counts only
-    /// when nothing else is there.
-    pub fn reason(&self, part: impl Fn(&StableName) -> String) -> Option<String> {
+    /// when nothing else is there. A word that repeats one of `names`, the
+    /// names of the row, says another thing or nothing.
+    pub fn reason(&self, names: &[&str], part: impl Fn(&StableName) -> String) -> Option<String> {
         if self.has_part {
             return None;
         }
@@ -67,9 +68,10 @@ impl Sum {
         let all: usize = known.iter().map(|(_, count)| count).sum();
         let most = if known[0].1 * 2 >= all { 1 } else { 2 };
         let words = known.iter().take(most).map(|(why, _)| match why {
-            Why::Word(word) => word.clone(),
+            Why::Word(word) => new_word(word, names).to_owned(),
             Why::PartOf(name) => part(name),
         });
-        Some(words.collect::<Vec<_>>().join(", "))
+        let words: Vec<String> = words.filter(|word| !word.is_empty()).collect();
+        Some(words.join(", "))
     }
 }

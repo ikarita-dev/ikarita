@@ -28,21 +28,14 @@ None.
 
 ## Used by
 
+- [crate `ikarita-core`](../ikarita-core.md) · approximate · 1 relation of a part inside · [`crates/core/src/folder_parts/served.rs:8`](../../../../crates/core/src/folder_parts/served.rs#L8)
+- [crate `ikarita-reader-go`](../ikarita-reader-go.md) · approximate · 2 relations of parts inside · [`crates/reader-go/src/folders/embed.rs:5`](../../../../crates/reader-go/src/folders/embed.rs#L5)
 - [crate `ikarita-reader-php`](../ikarita-reader-php.md) · approximate · 1 relation of a part inside · [`crates/reader-php/src/paths.rs:2`](../../../../crates/reader-php/src/paths.rs#L2)
 - [crate `ikarita-reader-python`](../ikarita-reader-python.md) · approximate · 1 relation of a part inside · [`crates/reader-python/src/paths.rs:4`](../../../../crates/reader-python/src/paths.rs#L4)
 - [crate `ikarita-reader-ruby`](../ikarita-reader-ruby.md) · approximate · 1 relation of a part inside · [`crates/reader-ruby/src/paths.rs:4`](../../../../crates/reader-ruby/src/paths.rs#L4)
+- [crate `ikarita-reader-rust`](../ikarita-reader-rust.md) · approximate · 1 relation of a part inside · [`crates/reader-rust/src/packages.rs:7`](../../../../crates/reader-rust/src/packages.rs#L7)
+- [module `ikarita-model::folder_call`](folder_call.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/model/src/folder_call.rs:12`](../../../../crates/model/src/folder_call.rs#L12)
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_reader_php("crate ikarita-reader-php · library"):::outside
-  crate__ikarita_reader_python("crate ikarita-reader-python · library"):::outside
-  crate__ikarita_reader_ruby("crate ikarita-reader-ruby · library"):::outside
-  crate__ikarita_model__repo_Upath["module repo_path"]:::this
-  crate__ikarita_reader_php -.-> crate__ikarita_model__repo_Upath
-  crate__ikarita_reader_python -.-> crate__ikarita_model__repo_Upath
-  crate__ikarita_reader_ruby -.-> crate__ikarita_model__repo_Upath
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

@@ -38,7 +38,7 @@ The doc comment:
 - [crate `ikarita-share`](ikarita-share.md) · exact · Cargo dependency, and 7 relations of parts inside · [`share-service/Cargo.toml:14`](../../../share-service/Cargo.toml#L14)
 - [R2 bucket `ikarita-shares`](../data-store/r2-ikarita-shares.md) · exact · 1 relation of a part inside · [`share-service/src/cloudflare.rs:26`](../../../share-service/src/cloudflare.rs#L26)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Used by
 
@@ -60,7 +60,7 @@ flowchart TB
 
 ## Inside
 
-This part has 12 parts inside, 2 related parts outside and 33 relations.
+This part has 13 parts inside, 2 related parts outside and 33 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -71,6 +71,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-share-service::cloudflare`](ikarita-share-service/cloudflare.md) · The real platform: the bindings of `wrangler.toml` in the Workers runtime (14b, "The parts of the service"), and the request and the answer of the runtime. · uses 3, used by 0
 - [module `ikarita-share-service::route`](ikarita-share-service/route.md) · The routes of the service (14b, "The API, version 1"), with no other route: each request goes through `answer`, which gives each header of the answer in one place (14e). · uses 7, used by 0
 - [module `ikarita-share-service::sweep`](ikarita-share-service/sweep.md) · The scheduled handler (14b, "Expiry", guard 2): it lists `shares/` page by page and deletes each share whose `expires` is not after the time of the run, with at most 40 calls to the bucket in one run. · uses 2, used by 0
+- [static folder `share-service/assets`](ikarita-share-service/static-folder-assets.md) · Static folder: files `49 .js, 38 .html, 25 .css, 19 other`. · uses 0, used by 0
 
 ### Row 2
 

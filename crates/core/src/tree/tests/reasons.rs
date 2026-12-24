@@ -74,7 +74,11 @@ fn a_file_says_what_it_is_by_its_name() {
         ("webroot/.htaccess", Some("settings")),
         ("locale/fr/default.po", Some("translations")),
         ("config/locales/fr.yml", Some("translations")),
-        ("templates/Pages/home.php", Some("templates")),
+        ("templates/Pages/home.php", Some("HTML of the app")),
+        ("templates/mail.txt", Some("templates")),
+        ("app/views/a.html.erb", Some("HTML of the app")),
+        ("app/views/a.text.erb", Some("templates")),
+        ("docker/Dockerfile.j2", Some("templates")),
         ("public/logo.svg", Some("images")),
         (".profile", None),
         ("tool", None),
@@ -91,6 +95,48 @@ fn a_file_says_what_it_is_by_its_name() {
     );
     assert_eq!(
         left_word(LeftOutReason::Examples, "templates/a.html"),
-        "templates"
+        "HTML of the app"
     );
+}
+
+#[test]
+fn a_reason_never_repeats_the_name_of_its_row() {
+    let scripts = left(LeftOutReason::Scripts);
+    let now = core(
+        MapMaker::new().map,
+        &[],
+        &[
+            ("db/Migrations/1.php", scripts.clone()),
+            ("db/a.md", Reason::Kind("documents")),
+            ("images/a.png", Reason::Kind("images")),
+            ("routes/web.php", left(LeftOutReason::Configuration)),
+            ("script/js/a.js", scripts.clone()),
+            ("script/js/b.js", scripts),
+            ("style.css", Reason::Kind("styles")),
+            ("templates/a.html", Reason::Kind("HTML of the app")),
+        ],
+    );
+    let paths = [
+        "db/Migrations/1.php",
+        "db/a.md",
+        "images/a.png",
+        "routes/web.php",
+        "script/js/a.js",
+        "script/js/b.js",
+        "style.css",
+        "templates/a.html",
+    ];
+    let list = text(&rows(&now, &entries(&paths)));
+    for line in [
+        "  Migrations/ {changes of the database}",
+        "images/ {}",
+        "routes/ {URLs of the app}",
+        "script/ {helper programs}",
+        // One row with `script/`.
+        "  js/ {helper programs}",
+        "style.css {}",
+        "templates/ {HTML of the app}",
+    ] {
+        assert!(list.iter().any(|row| row == line), "{line}: {list:#?}");
+    }
 }

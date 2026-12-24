@@ -40,8 +40,8 @@ This part has 2 parts inside, 0 related parts outside and 1 relation.
 ```mermaid
 flowchart TB
   subgraph js_app__own ["Worker own"]
-    js_app__own__public["folder public"]
     js_app__own__src["folder src"]
+    js_app__own__public["static folder public"]
   end
   js_app__own__src --> js_app__own__public
 ```
@@ -54,4 +54,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [folder `own/public`](own/public.md) · No description yet. · uses 0, used by 1
+- [static folder `own/public`](own/public.md) · Static folder: files `1 .css`. · uses 0, used by 1

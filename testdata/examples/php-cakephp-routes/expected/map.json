@@ -689,15 +689,6 @@
             "path": "src/Controller/PagesController.php",
             "line": 8
           }
-        },
-        {
-          "interface": "rest",
-          "label": "ANY /pages/display/*",
-          "pattern": "cakephp-route",
-          "place": {
-            "path": "src/Controller/PagesController.php",
-            "line": 8
-          }
         }
       ],
       "pages": [],
@@ -1118,10 +1109,6 @@
     },
     {
       "text": "services that the code reaches by an address from configuration or a variable",
-      "place": null
-    },
-    {
-      "text": "static and content folders of Go and Rust code",
       "place": null
     },
     {

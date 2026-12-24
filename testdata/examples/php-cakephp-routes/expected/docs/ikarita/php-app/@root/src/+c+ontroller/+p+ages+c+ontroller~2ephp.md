@@ -21,7 +21,6 @@ No description yet.
 
 - REST `ANY /` · [`src/Controller/PagesController.php:8`](../../../../../../src/Controller/PagesController.php#L8)
 - REST `ANY /pages/*` · [`src/Controller/PagesController.php:8`](../../../../../../src/Controller/PagesController.php#L8)
-- REST `ANY /pages/display/*` · [`src/Controller/PagesController.php:8`](../../../../../../src/Controller/PagesController.php#L8)
 
 ## Uses
 

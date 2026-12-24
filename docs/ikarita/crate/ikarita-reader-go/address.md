@@ -32,10 +32,11 @@ None.
 - [module `ikarita-reader-go::literal`](literal.md) · approximate · `use` line · [`crates/reader-go/src/address.rs:14`](../../../../crates/reader-go/src/address.rs#L14)
 - [module `ikarita-reader-go::parse`](parse.md) · approximate · `use` line · [`crates/reader-go/src/address.rs:15`](../../../../crates/reader-go/src/address.rs#L15)
 
-Indirect: 12 more parts, through the parts above.
+Indirect: 13 more parts, through the parts above.
 
 ## Used by
 
+- [module `ikarita-reader-go::folders`](folders.md) · approximate · 1 relation of a part inside · [`crates/reader-go/src/folders/path.rs:9`](../../../../crates/reader-go/src/folders/path.rs#L9)
 - [module `ikarita-reader-go::parse`](parse.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/parse.rs:7`](../../../../crates/reader-go/src/parse.rs#L7)
 
 Indirect: 7 more parts, through the parts above.
@@ -46,11 +47,13 @@ Indirect: 7 more parts, through the parts above.
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_reader_go__address["module address"]:::this
+  crate__ikarita_reader_go__folders["module folders"]
   crate__ikarita_reader_go__literal["module literal"]
   crate__ikarita_reader_go__parse["module parse"]
   crate__ikarita_reader_go__address -.-> crate__ikarita_model
   crate__ikarita_reader_go__address -.-> crate__ikarita_reader_go__literal
   crate__ikarita_reader_go__address -.-> crate__ikarita_reader_go__parse
+  crate__ikarita_reader_go__folders -.-> crate__ikarita_reader_go__address
   crate__ikarita_reader_go__parse -.-> crate__ikarita_reader_go__address
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

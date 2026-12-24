@@ -101,8 +101,17 @@ pub(crate) fn format_start(text: &str) -> (String, bool, Option<&str>) {
 
 /// The binding of each `let` with one name in a function.
 #[derive(Default)]
-struct Locals<'a> {
+pub(super) struct Locals<'a> {
     names: HashMap<String, &'a Expr>,
+}
+
+impl<'a> Locals<'a> {
+    /// The bindings of the body of a function.
+    pub(super) fn of(block: &'a syn::Block) -> HashMap<String, &'a Expr> {
+        let mut locals = Locals::default();
+        locals.visit_block(block);
+        locals.names
+    }
 }
 
 impl<'a> Visit<'a> for Locals<'a> {
@@ -242,17 +251,13 @@ impl<'a> Visit<'a> for Walk<'a> {
     }
 
     fn visit_item_fn(&mut self, item: &'a ItemFn) {
-        let mut locals = Locals::default();
-        locals.visit_block(&item.block);
-        self.functions.push(locals.names);
+        self.functions.push(Locals::of(&item.block));
         visit::visit_item_fn(self, item);
         self.functions.pop();
     }
 
     fn visit_impl_item_fn(&mut self, item: &'a ImplItemFn) {
-        let mut locals = Locals::default();
-        locals.visit_block(&item.block);
-        self.functions.push(locals.names);
+        self.functions.push(Locals::of(&item.block));
         visit::visit_impl_item_fn(self, item);
         self.functions.pop();
     }

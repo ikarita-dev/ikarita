@@ -7,7 +7,7 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 
 use ikarita_model::{LeftOutReason, NAME, PartFact, Role, StableName, Tree};
 
-use super::words::{CODE, DOCUMENTS, HIDDEN, MAP, TEMPLATES, UNKNOWN, kind};
+use super::words::{CODE, DOCUMENTS, HIDDEN, HTML, MAP, TEMPLATES, UNKNOWN, kind};
 use super::{Reason, TreeFacts};
 use crate::not_read::language;
 use crate::run::ReaderFacts;
@@ -61,7 +61,7 @@ pub(crate) fn facts(
         let owner = owners.get(path).copied();
         let word = kind(path);
         // A document or a template says more by what it is.
-        let own_word = matches!(word, Some(DOCUMENTS | TEMPLATES));
+        let own_word = matches!(word, Some(DOCUMENTS | TEMPLATES | HTML));
         let inside = owner.filter(|part| !apps.contains(part) && !own_word);
         if let Some(part) = inside {
             return Reason::PartOf(part.clone());
