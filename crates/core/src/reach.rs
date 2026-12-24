@@ -43,17 +43,29 @@ impl<'f> Graph<'f> {
         })
     }
 
-    /// Marks each stop that `front` reaches, only by sure steps or by each
-    /// step.
-    fn walk(&self, mut front: Vec<usize>, sure: bool, seen: &mut [bool]) {
+    /// Each stop that a route reaches from `start`, only by sure steps or by
+    /// each step.
+    fn walk(&self, start: usize, sure: bool, seen: &mut Seen) -> Vec<usize> {
+        seen.walk += 1;
+        let mut reached = Vec::new();
+        let mut front = vec![start];
         while let Some(at) = front.pop() {
-            if std::mem::replace(&mut seen[at], true) {
+            if std::mem::replace(&mut seen.last[at], seen.walk) == seen.walk {
                 continue;
             }
+            reached.push(at);
             let next = self.next[at].iter();
             front.extend(next.filter(|(_, own)| *own || !sure).map(|(to, _)| *to));
         }
+        reached
     }
+}
+
+/// The last walk that saw each stop, by its number from 1. All walks use one
+/// list, so a walk costs its own stops and not each stop of the map.
+struct Seen {
+    walk: usize,
+    last: Vec<usize>,
 }
 
 /// The routes of a map, in the order of their numbers.
@@ -84,22 +96,24 @@ pub(crate) fn reach(map: &Map, all: &[ReaderFacts]) -> Reach {
             starts.entry(key).or_insert((&start.place.path, to));
         }
     }
-    let mut reach: BTreeMap<String, Reached> = BTreeMap::new();
+    let mut seen = Seen {
+        walk: 0,
+        last: vec![0; graph.paths.len()],
+    };
+    let mut reach: BTreeMap<&str, Reached> = BTreeMap::new();
     for (number, route) in (0..).zip(routes(map)) {
         let Some((declared, to)) = starts.get(&route) else {
             continue;
         };
         // The best answer of each file.
         let mut files: BTreeMap<&str, bool> = BTreeMap::from([(*declared, true)]);
-        for sure in [true, false] {
-            let mut seen = vec![false; graph.paths.len()];
-            graph.walk(to.iter().copied().collect(), sure, &mut seen);
-            for (path, _) in graph.paths.iter().zip(&seen).filter(|(_, seen)| **seen) {
-                files.entry(path).or_insert(sure);
+        for (to, sure) in to.iter().flat_map(|to| [(*to, true), (*to, false)]) {
+            for at in graph.walk(to, sure, &mut seen) {
+                files.entry(graph.paths[at]).or_insert(sure);
             }
         }
         for (path, sure) in files {
-            let reached = reach.entry(path.to_owned()).or_default();
+            let reached = reach.entry(path).or_default();
             if sure {
                 reached.sure.push(number);
             } else {
@@ -110,7 +124,10 @@ pub(crate) fn reach(map: &Map, all: &[ReaderFacts]) -> Reach {
     let limits = all.iter().flat_map(|reader| &reader.facts.not_followed);
     Reach {
         not_followed: limits.filter(|_| !reach.is_empty()).cloned().collect(),
-        files: reach,
+        files: reach
+            .into_iter()
+            .map(|(path, reached)| (path.to_owned(), reached))
+            .collect(),
     }
 }
 

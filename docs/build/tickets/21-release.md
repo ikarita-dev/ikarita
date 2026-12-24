@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T00:47:05+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T06:58:56+09:00" }
 ---
 
 ## Question
@@ -778,6 +778,51 @@ and the snapshot version 12 (D770):
   <version>." After the publication the lead added the section "New since" of
   the README to it, with "Fixed: a shared map could name files that you never
   committed" and the notes for the update.
+
+The release `0.1.0-alpha.28` (the text of a file in the map, `34a`, D810 to
+D815, and release C of the new map, `33a` and `33b`, D785 to D794) is prepared
+on `release/0.1.0-alpha.28` and not published. The branch starts from dbf317b6 of
+`development`. It adds no crate: the list of
+`.github/release/publish-new-crates.sh` is empty (its dry run says "nothing to
+publish"). `cargo xtask view --check 0.1.0-alpha.28` passes; the views of
+`0.1.0-alpha.2` to `0.1.0-alpha.27` do not change. The map data keeps format 9
+and the snapshot has version 13 (D786):
+
+- **Texts.** `ikarita share --help` said that the snapshot is what `open` shows.
+  It now says what is not in it (D757, D780) and that it never holds the text of
+  a file. The skill has the section "Addresses to check" in step 3 of "Before
+  you change code". The guide "Read the map" has "Read a file in the map" and
+  "Addresses to check", with two pictures that
+  `tests/browser/pictures/guide.js` makes.
+- **An older share.** A share of `0.1.0-alpha.27` holds a snapshot 12, so the
+  test of the older shares gives it the file `snapshot-12.json`. A real share
+  that a release build of `0.1.0-alpha.27` (2f03ecf3) sent to a local service
+  with this branch opened with its own view. A share of this version shows the
+  addresses, sends no request for the text of a file, and says how to read one.
+- **A repository on `0.1.0-alpha.27`.** A release build of `0.1.0-alpha.27`
+  (2f03ecf3) made the map of each example of `testdata/examples/` that it can
+  read (177), then a release build of this branch ran on each.
+  - `check` on the old map gives exit 1, and `check` of `0.1.0-alpha.27` on the
+    new map gives exit 2. No page comes and no page goes.
+  - In 170 examples only the version changes. The 7 others are CakePHP and
+    Laravel: the section `Addresses to check`, and in 2 of them new lines from
+    the code to a setting or to a layout (D787).
+  - A text that `0.1.0-alpha.27` wrote stays, with no mark that the code
+    changed: tested by `map` and by the hook, with a text for each part of ten
+    examples (seven with PHP, one each with Rust and Python, and
+    `example-shop`). A real change of the code gives the mark.
+- **A fault that the new speed test found (D800).** The walk from each route
+  went two times through each stop of the map, so a large PHP app needed more
+  time with each route: the growth of PHP was 6.26 (at most 4) in the debug
+  build. A route now costs only its own way. In the page, a box counts the
+  addresses of the app no more: the view Change of a folder with 250 controllers
+  and 2 000 routes needs 100 ms in place of 175 ms. The map, the page data and
+  the committed pages of ten public PHP apps and of each example are the same
+  before and after.
+- **The packages.** `cargo package` makes the fifteen crates and builds each one.
+  `cargo install` of the unpacked packages, in an empty folder and with the
+  versions of the lock file, gives a command that makes, checks and opens a map.
+  The install from crates.io can be tested only after the publication.
 
 **What is built.** `.github/workflows/release.yml`, as
 [16b](/spec/16b-tests-release.md) says ("The release" and "The workflow

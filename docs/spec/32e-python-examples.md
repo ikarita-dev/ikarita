@@ -4,7 +4,7 @@ title: "ikarita spec 32e — the Python reader: parser, limits, speed, examples,
 description: "The parser tree-sitter-python with its measures (licence, Rust 1.89, size, speed, new syntax), the rule for a file with an error, the limits, the speed goal, the made-up example repositories of release A (a Django project, a FastAPI app with a frontend, a Flask app, a library, a workspace, scripts with no manifest, Python in a Rust repository, an AI app), the tests, the order of work in slices that each end with a commit, and the risks. The fifth of eight files on the Python reader. Built."
 tags: [ikarita, spec, python, issue-10]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T20:28:44+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T03:29:48+09:00" }
 ---
 
 This file is the fifth of eight files on the Python reader (release A).
@@ -183,7 +183,7 @@ unit tests of the reader.
 - **Services:** each row has a `lib`; the step of each engine; a default
   address with a password, which must be in no output.
 - **The parse child**, **sameness** (02a) and the **speed**: a new test of
-  1 000 files in one Django project, alone in `tests/speed.rs` (D495).
+  1 000 files in one Django project, alone in `tests/speed.rs` (D495, D800).
 - **Public repositories** (read only, never in the repository): one Django
   app, one FastAPI app, one Flask app, one library, one folder of scripts.
   The worker reports the Apps, the lines, the parts with no description and

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: open, skill, share and hook"
 description: "Specifies the steps, the options, the text output and the help text of ikarita open and ikarita skill, and gives the reference of share, unshare and hook."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-20T09:47:39+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T03:29:44+09:00" }
 ---
 
 This file is the third of five files on the commands. It gives the steps,
@@ -357,9 +357,11 @@ Usage: ikarita share [position] [--days <n>] [--service <address>]
                      [--since <revision>] [--json]
        ikarita share --list [--json]
 
-The snapshot is what "ikarita open" shows now. It is locked on this
-computer, and the key is only in the link. Each person who has the
-complete link can open the map until the link stops.
+The snapshot is the map of "ikarita open" without the files that are in no
+commit; only new code with its own box and a new manifest stay. It never
+holds the text of a file. It is locked on this computer, and the key is
+only in the link. Each person who has the complete link can open the map
+until the link stops.
 
 Arguments:
   position              Where the link opens: the text after # in the

@@ -1,6 +1,6 @@
-//! The limits of `example-fleet`: `ikarita map --dry-run` on it ends in
-//! less than 5 seconds, the time of `cargo metadata` included (16b), and
-//! its page is at most 465 KB (12g, "The size and the speed"; D162, D261, D330).
+//! The limits of `example-fleet`: `ikarita map --dry-run` on it does not
+//! hang, the time of `cargo metadata` included (16b), and its page is at
+//! most 465 KB (12g, "The size and the speed"; D162, D261, D330).
 
 use std::fs;
 use std::time::{Duration, Instant};
@@ -8,14 +8,17 @@ use std::time::{Duration, Instant};
 use super::harness::TestRepo;
 use super::open_change::before_and_after;
 
-const LIMIT: Duration = Duration::from_secs(5);
+/// A guard against a run that hangs (D801). This test runs next to the
+/// other tests of the commands, so a smaller limit measures the machine;
+/// `tests/speed.rs` finds slower code.
+const LIMIT: Duration = Duration::from_secs(60);
 
 /// The largest page of `example-fleet`: 465 KB, 1 KB is 1000 bytes (12g,
 /// D162, D261).
 const PAGE_LIMIT: u64 = 465_000;
 
 #[test]
-fn map_dry_run_on_example_fleet_takes_less_than_five_seconds() {
+fn map_dry_run_on_example_fleet_ends_in_time() {
     let repo = TestRepo::with_example("example-fleet");
     let started = Instant::now();
     let ran = repo.run(&["map", "--dry-run"]);

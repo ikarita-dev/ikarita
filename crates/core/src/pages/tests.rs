@@ -2,9 +2,7 @@
 //! `example-shop` that the spec gives are compared in the example tests.
 
 use crate::reach::Reach;
-use std::time::{Duration, Instant};
-
-use ikarita_model::{FactKind, Map, StableName};
+use ikarita_model::{FactKind, Map};
 
 use super::{MapFile, map_files, page_paths};
 use crate::tests::maps::MapMaker;
@@ -148,59 +146,6 @@ fn the_paths_of_the_pages_are_by_part() {
     );
 }
 
-/// One crate with `modules` modules on one level: module `i` uses the
-/// modules `i + 1` to `i + uses`, so module 0 reaches each module of the
-/// level.
-fn large(modules: usize, uses: usize) -> Map {
-    let names: Vec<String> = (0..modules).map(|n| format!("module:a::m{n:05}")).collect();
-    let refs: Vec<&str> = names.iter().map(String::as_str).collect();
-    let mut map = MapMaker::new()
-        .tops(&["crate:a"])
-        .inside("crate:a", &refs)
-        .map;
-    for from in 0..modules {
-        for to in from + 1..(from + uses + 1).min(modules) {
-            map.relations.push(ikarita_model::Relation {
-                from: StableName::from_text(&names[from]),
-                to: StableName::from_text(&names[to]),
-                exact: false,
-                found: vec![ikarita_model::Found {
-                    fact: FactKind::UseLine,
-                    place: ikarita_model::Place::line("a.rs", 1),
-                    name: None,
-                }],
-            });
-        }
-    }
-    map.sort();
-    map
-}
-
-/// The pages of the large level, in a release build, take less than
-/// this: a limit far above the time that the build measures (about 0.5
-/// s), so that the test is never flaky. A debug build is about ten times
-/// slower, so it has a limit ten times higher.
-const LARGE_LIMIT: Duration = if cfg!(debug_assertions) {
-    Duration::from_secs(60)
-} else {
-    Duration::from_secs(5)
-};
-
-#[test]
-fn the_pages_of_a_large_level_are_fast() {
-    let map = large(10_000, 4);
-    assert_eq!(map.relations.len(), 39_990);
-    let started = Instant::now();
-    let files = map_files(&map, &Reach::default(), "0.0.0");
-    let took = started.elapsed();
-    eprintln!(
-        "{} map files of a level of 10 000 parts took {took:?}",
-        files.len()
-    );
-    assert_eq!(files.len(), 10_003);
-    assert!(took < LARGE_LIMIT, "it took {took:?}");
-}
-
 #[test]
 fn the_entry_point_of_a_deep_part_is_on_the_page_of_each_part_above() {
     // A chain of 64 modules; the deepest one has an entry point.
@@ -230,22 +175,6 @@ fn the_entry_point_of_a_deep_part_is_on_the_page_of_each_part_above() {
         let page = file(&files, path);
         assert!(page.contains("`GET /deep`"), "{path}");
     }
-}
-
-#[test]
-fn the_pages_of_a_level_with_many_relations_are_fast() {
-    // The size of the audit (finding 5): 4 000 modules on one level, each
-    // with 40 relations. The rows of the page need no route.
-    let map = large(4_000, 40);
-    let started = Instant::now();
-    let files = map_files(&map, &Reach::default(), "0.0.0");
-    let took = started.elapsed();
-    eprintln!(
-        "{} map files of 4 000 parts and 159 180 relations took {took:?}",
-        files.len()
-    );
-    assert_eq!(map.relations.len(), 159_180);
-    assert!(took < LARGE_LIMIT, "it took {took:?}");
 }
 
 /// `## Used for` (22d, D322): each innermost part that uses the data
