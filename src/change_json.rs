@@ -3,8 +3,6 @@
 //! tests compare it with `expected/change.json`. A snapshot holds it with
 //! the parts and the items in the form of the snapshot (14a, D162).
 
-use std::collections::BTreeSet;
-
 use serde::Serialize;
 
 use ikarita_core::{
@@ -69,17 +67,16 @@ impl<'a> ChangeData<'a> {
     /// The full JSON form of the change data.
     #[must_use]
     pub fn of(change: &'a Change) -> Self {
-        Self::with(change, None, &BTreeSet::new())
+        Self::with(change, None)
     }
 
-    /// The form of the change data in a snapshot (14a, D162), with no file
-    /// of `hidden` (D757).
+    /// The form of the change data in a snapshot (14a, D162).
     #[must_use]
-    pub fn snapshot(change: &'a Change, people: People, hidden: &BTreeSet<String>) -> Self {
-        Self::with(change, Some(people), hidden)
+    pub fn snapshot(change: &'a Change, people: People) -> Self {
+        Self::with(change, Some(people))
     }
 
-    fn with(change: &'a Change, snapshot: Option<People>, hidden: &BTreeSet<String>) -> Self {
+    fn with(change: &'a Change, snapshot: Option<People>) -> Self {
         let part = |part: &'a Part| match snapshot {
             Some(people) => Form::Snapshot(SnapshotPart::of(part, people)),
             None => Form::Full(part),
@@ -88,7 +85,7 @@ impl<'a> ChangeData<'a> {
             parts: change
                 .parts
                 .iter()
-                .map(|part| PartData::of(part, snapshot.is_some(), hidden))
+                .map(|part| PartData::of(part, snapshot.is_some()))
                 .collect(),
             removed_parts: change.removed_parts.iter().map(part).collect(),
             levels: change.levels.iter().map(LevelData::of).collect(),
@@ -107,12 +104,12 @@ struct PartData<'a> {
     entry_points: Vec<ItemData<Form<&'a EntryPoint, EntryData<'a>>>>,
     pages: Vec<ItemData<Form<&'a Page, PageData<'a>>>>,
     /// Only for a changed folder part (28a, D507).
-    #[serde(skip_serializing_if = "Vec::is_empty")]
-    files: Vec<&'a String>,
+    #[serde(skip_serializing_if = "<[String]>::is_empty")]
+    files: &'a [String],
 }
 
 impl<'a> PartData<'a> {
-    fn of(part: &'a PartChange, snapshot: bool, hidden: &BTreeSet<String>) -> Self {
+    fn of(part: &'a PartChange, snapshot: bool) -> Self {
         let entry = |item: &'a EntryPoint| {
             if snapshot {
                 Form::Snapshot(EntryData::of(item))
@@ -142,11 +139,7 @@ impl<'a> PartData<'a> {
                 .iter()
                 .map(|item| ItemData::of(item, page))
                 .collect(),
-            files: part
-                .files
-                .iter()
-                .filter(|file| !hidden.contains(*file))
-                .collect(),
+            files: &part.files,
         }
     }
 }

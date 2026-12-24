@@ -162,7 +162,7 @@ fn the_interactive_page_has_a_part_of_each_role() {
         description_files: None,
         served: false,
     };
-    let snapshot = snapshot_json(&header, &now, &views, &PartTree::default());
+    let snapshot = snapshot_json(&header, &now, &views, &PartTree::default(), &[]);
     for role in Role::ALL {
         assert!(snapshot.contains(&format!("\"role\":\"{role}\"")), "{role}");
     }

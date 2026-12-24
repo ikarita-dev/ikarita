@@ -29,11 +29,11 @@ commit = "a90815d8efde1776d0b41c26c6e36afaaacf6bee"
 code = "sha256:6fe5781ed15fe1d8"
 
 ["module:ikarita-core::tree::rows"]
-text = "Makes the rows of the list \"Parts\" with their parts, reasons and signs, counts the files of the deepest folders of a very large repository, and lists the files that are in no commit."
+text = "Makes the rows of the list \"Parts\" with their parts, reasons and signs, and counts the files of the deepest folders of a very large repository."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T20:54:50+09:00
-commit = "a90815d8efde1776d0b41c26c6e36afaaacf6bee"
-code = "sha256:b47f1c5ce9505a9c"
+at = 2026-12-24T21:30:41+09:00
+commit = "4871be2e24b268a52c545d6c819c68047e6afa1b"
+code = "sha256:e1ec75418ef1d045"
 
 ["module:ikarita-core::tree::sums"]
 text = "Counts the reasons of the files of a folder and gives the reason of the folder, for example CI for .github/ with a workflow."

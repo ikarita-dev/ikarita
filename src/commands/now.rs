@@ -5,13 +5,16 @@
 //! that moment.
 
 use ikarita_core::{CoreMap, PartTree, TreeEntry, TreeInput, tree_rows};
+use ikarita_git::StatusEntry;
 use ikarita_model::Map;
 
-use super::{Run, map_now};
+use super::{Run, code_map_of_tree, map_now};
 use crate::description_file::EntryFiles;
 use crate::errors::ErrorMessage;
 use crate::history::{Compared, DescriptionAge};
 use crate::history::{ComparedPoint, History};
+use crate::json_edits::edits;
+use crate::leaving::{hidden, is_in_no_commit, touches};
 use crate::messages::compared_map_failed;
 use crate::position::Position;
 use crate::repository::Repository;
@@ -34,16 +37,27 @@ pub struct Now<'a> {
     pub words: String,
     map: CoreMap,
     views: Views,
+    /// For a local page, the map that its button `Share` sends, when a file
+    /// is in no commit (D780).
+    leaving: Option<Leaving>,
     /// The map of the compared point, for the page that is made again.
     before: Option<CoreMap>,
     /// The paths of the list "Parts" (33a).
     entries: Vec<TreeEntry>,
 }
 
+/// The map that leaves the computer: it names no file of `hidden`.
+struct Leaving {
+    map: CoreMap,
+    code_links: CodeLinks,
+    ages: Vec<DescriptionAge>,
+}
+
 impl<'a> Now<'a> {
     /// Makes the map of now, the compared point of `since` or of the
     /// default rule, its map, the change and the ages, then checks the
-    /// position with step 4 of "The position text" (10a). A failure of the
+    /// position with step 4 of "The position text" (10a). `leaves` is true
+    /// for a page or a share that leaves the computer (D780). A failure of the
     /// map of the compared point is a warning (13a).
     ///
     /// # Errors
@@ -55,6 +69,7 @@ impl<'a> Now<'a> {
         repository: &'a Repository,
         position: &Position,
         since: Option<&str>,
+        leaves: bool,
     ) -> Result<Now<'a>, ErrorMessage> {
         // The old temporary folders (13a, "The cleanup").
         let history = History::new(repository, run.env, run.version)?;
@@ -66,9 +81,13 @@ impl<'a> Now<'a> {
         // are only on this computer (29a, D593).
         let (all, _) = EntryFiles::load_all(&repository.root, &repository.paths)?;
         all.put_into(&mut now, &repository.root)?;
+        let status = history.uncommitted()?;
+        let mut other = without_hidden(run, repository, &now, &status, &all)?;
+        if let (true, Some(map)) = (leaves, other.take()) {
+            now = map;
+        }
         // The compared point, its map, the change and the ages.
         let point = history.compared_point(since)?;
-        let status = history.uncommitted()?;
         let (old, ages) = history.old_map_and_ages(point.commit.as_deref(), &now.map, &status);
         let (before, failure) = match old {
             Some(Ok(old)) => (
@@ -91,6 +110,7 @@ impl<'a> Now<'a> {
             _ => Vec::new(),
         };
         let entries = tree_entries(&repository.root, &repository.paths, &changes, &status);
+        let is_new = status.iter().any(is_in_no_commit);
         let repository = repository_name(history.common());
         // The page shows the name of the repository for an App in the root
         // folder, whose label in the map data is `.` (D427).
@@ -104,12 +124,26 @@ impl<'a> Now<'a> {
         position.check(|name| views.knows(&now.map, name))?;
         let uncommitted = !status.is_empty();
         let commit = commit(&history, &point)?;
-        let code_links = history.code_links(
-            commit.as_ref().map(|commit| commit.id.as_str()),
-            point.commit.as_deref(),
-            &status,
-            &now.map,
-        );
+        let links = |map: &Map| {
+            let head = commit.as_ref().map(|commit| commit.id.as_str());
+            history.code_links(head, point.commit.as_deref(), &status, map)
+        };
+        let code_links = links(&now.map);
+        let leaving = (is_new && !leaves).then(|| {
+            let mut map = other.unwrap_or_else(|| now.clone());
+            name_root_apps(&mut map.map, &repository);
+            let is_part = |age: &&DescriptionAge| {
+                let parts = &map.map.parts;
+                parts
+                    .binary_search_by(|part| part.name.cmp(&age.part))
+                    .is_ok()
+            };
+            Leaving {
+                code_links: links(&map.map),
+                ages: ages.iter().filter(is_part).cloned().collect(),
+                map,
+            }
+        });
         let words = match &failure {
             Some(message) => first_sentence(&point.failed_words(message)),
             None => point.words(uncommitted),
@@ -126,6 +160,7 @@ impl<'a> Now<'a> {
             history,
             map: now,
             views,
+            leaving,
             before,
             entries,
         })
@@ -166,19 +201,60 @@ impl<'a> Now<'a> {
         let mut now = self.map.clone();
         all.put_into(&mut now, root).ok()?;
         let views = Views::of(&now, self.before.as_ref());
-        let tree = self.tree(header, &now, &views);
-        Some(snapshot_json(header, &now, &views, &tree))
+        let leaving = match &self.leaving {
+            Some(leaving) => {
+                let mut map = leaving.map.clone();
+                all.put_into(&mut map, root).ok()?;
+                Some((leaving, map))
+            }
+            None => None,
+        };
+        let leaving = leaving.as_ref().map(|(leaving, map)| (*leaving, map));
+        Some(self.text(header, (&now, &views), leaving))
     }
 
     /// The bytes of the snapshot with this header (14a, "The encoding").
     #[must_use]
     pub fn json(&self, header: &Header) -> String {
-        let tree = self.tree(header, &self.map, &self.views);
-        snapshot_json(header, &self.map, &self.views, &tree)
+        let leaving = self.leaving.as_ref().map(|leaving| (leaving, &leaving.map));
+        self.text(header, (&self.map, &self.views), leaving)
+    }
+
+    /// The bytes of the snapshot; a local page also gets the edits that make
+    /// the map that leaves (`leaving`). The page itself sets the mode, the
+    /// position and the names of people, also after a Save.
+    fn text(
+        &self,
+        header: &Header,
+        (now, views): (&CoreMap, &Views),
+        leaving: Option<(&Leaving, &CoreMap)>,
+    ) -> String {
+        let tree = self.tree(header.mode != Mode::Local, now, views);
+        let text = snapshot_json(header, now, views, &tree, &[]);
+        let Some((leaving, map)) = leaving.filter(|_| header.mode == Mode::Local) else {
+            return text;
+        };
+        let other = Header {
+            ages: &leaving.ages,
+            code_links: leaving.code_links.clone(),
+            description_files: header.description_files.clone(),
+            start: header.start.clone(),
+            repository: header.repository,
+            commit: header.commit.clone(),
+            compared: header.compared.clone(),
+            ..*header
+        };
+        let views_there = Views::of(map, self.before.as_ref());
+        let tree_there = self.tree(true, map, &views_there);
+        let sent = snapshot_json(&other, map, &views_there, &tree_there, &[]);
+        // The text of a snapshot always parses.
+        let value = |text: &str| serde_json::from_str(text).unwrap_or_default();
+        let edits = edits(&value(&text), &value(&sent));
+        snapshot_json(header, now, views, &tree, &edits)
     }
 
     /// The rows of the list "Parts" for the mode of the page.
-    fn tree(&self, header: &Header, now: &CoreMap, views: &Views) -> PartTree {
+    fn tree(&self, leaves: bool, now: &CoreMap, views: &Views) -> PartTree {
         tree_rows(&TreeInput {
             now,
             before: self.before.as_ref(),
@@ -187,9 +263,30 @@ impl<'a> Now<'a> {
                 .as_ref()
                 .map_or(&[], |change| &change.removed_parts),
             entries: &self.entries,
-            leaves: header.mode != Mode::Local,
+            leaves,
         })
     }
+}
+
+/// The map of now from the tree without the files that must not leave the
+/// computer (D780), with the texts of the same description files; `None`
+/// when nothing in the map comes from such a file.
+fn without_hidden(
+    run: &Run,
+    repository: &Repository,
+    now: &CoreMap,
+    status: &[StatusEntry],
+    texts: &EntryFiles,
+) -> Result<Option<CoreMap>, ErrorMessage> {
+    let hidden = hidden(now, status);
+    if !touches(now, &hidden) {
+        return Ok(None);
+    }
+    let mut tree = repository.tree();
+    tree.files.retain(|path| !hidden.contains(path));
+    let mut made = code_map_of_tree(&tree, run.var("PATH").cloned())?;
+    texts.put_into(&mut made, &repository.root)?;
+    Ok(Some(made))
 }
 
 /// The name of the repository (07a): the last name of the folder of the

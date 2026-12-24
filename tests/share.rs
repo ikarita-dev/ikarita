@@ -15,6 +15,9 @@
 #[path = "commands/harness.rs"]
 mod harness;
 
+#[path = "commands/no_commit.rs"]
+mod no_commit;
+
 mod share {
     pub mod api;
     pub mod cors;
@@ -26,6 +29,7 @@ mod share {
     pub mod service;
     pub mod share_errors;
     pub mod share_link;
+    pub mod share_names;
     pub mod tool;
     pub mod unshare;
 }

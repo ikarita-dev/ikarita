@@ -13,6 +13,7 @@ const { startService, stop, olderVersions } = require('./service');
 const { hostileSnapshot } = require('./hostile');
 const { folderPages } = require('./folders');
 const { requestPages } = require('./request');
+const { leavingPages } = require('./leaving');
 const { laterPage } = require('./later');
 const { referencePage } = require('./reference');
 const { jsPages } = require('./js');
@@ -132,6 +133,7 @@ module.exports = async function setup() {
   Object.assign(pages, folderPages(scratch, out, localPage));
   // The picture of a request, in the first picture of an App (33a).
   Object.assign(pages, requestPages(scratch, out));
+  Object.assign(pages, leavingPages(scratch, out, localPage));
 
   // The pages of the TypeScript and JavaScript reader (19a to 19e).
   Object.assign(pages, jsPages(scratch, out));

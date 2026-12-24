@@ -34,7 +34,7 @@ Indirect: 7 more parts, through the parts above.
 
 - [module `ikarita::commands`](commands.md) · approximate · 2 relations of parts inside · [`src/commands/check.rs:23`](../../../../src/commands/check.rs#L23)
 
-Indirect: 16 more parts, through the parts above.
+Indirect: 18 more parts, through the parts above.
 
 ## Neighbours
 

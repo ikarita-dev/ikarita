@@ -2,9 +2,8 @@
 //! interactive page draws. `open` makes it and puts it into the page;
 //! `share` makes it with the same code and locks it (D84, D89).
 
-use std::collections::BTreeSet;
-
 use serde::Serialize;
+use serde_json::Value;
 
 use ikarita_core::{
     Change, CoreMap, Folder, Folders, Level, LevelPlaces, PartTree, folders, home_open,
@@ -172,6 +171,10 @@ struct Snapshot<'a> {
     code_links: &'a CodeLinks,
     description_files: &'a Option<DescriptionFiles>,
     served: bool,
+    /// Only in a local page with a file that is in no commit: the edits that
+    /// make the map that its button `Share` sends (D780).
+    #[serde(skip_serializing_if = "<[Value]>::is_empty")]
+    leaving: &'a [Value],
 }
 
 /// `{ name, path, label, holder, items, relations }` (20a, "The data"):
@@ -240,14 +243,20 @@ struct SnapshotLevel<'a> {
 /// end between the tokens, the keys in the order of 14a, and one LF at the
 /// end.
 #[must_use]
-pub fn snapshot_json(header: &Header, now: &CoreMap, views: &Views, tree: &PartTree) -> String {
+pub fn snapshot_json(
+    header: &Header,
+    now: &CoreMap,
+    views: &Views,
+    tree: &PartTree,
+    leaving: &[Value],
+) -> String {
     let places = views.places(now, header.repository, tree);
     let now = &now.map;
-    let local = header.mode == Mode::Local;
-    let none = BTreeSet::new();
-    let hidden = if local { &none } else { &tree.not_committed };
     // A share and a page in a file leave the computer (D596).
-    let people = if local { People::Shown } else { People::Hidden };
+    let people = match header.mode {
+        Mode::Local => People::Shown,
+        Mode::File | Mode::Shared => People::Hidden,
+    };
     let document = Snapshot {
         snapshot: SNAPSHOT,
         made: utc_time(header.made),
@@ -263,13 +272,13 @@ pub fn snapshot_json(header: &Header, now: &CoreMap, views: &Views, tree: &PartT
             .iter()
             .map(|folder| FolderData::of(folder, now))
             .collect(),
-        tree: TreeData::of(tree, local),
+        tree: TreeData::of(tree),
         now: MapData::of(now, people, &tree.in_files),
         compared: &header.compared,
         change: views
             .change
             .as_ref()
-            .map(|change| ChangeData::snapshot(change, people, hidden)),
+            .map(|change| ChangeData::snapshot(change, people)),
         levels: views
             .levels
             .iter()
@@ -284,6 +293,7 @@ pub fn snapshot_json(header: &Header, now: &CoreMap, views: &Views, tree: &PartT
         code_links: &header.code_links,
         description_files: &header.description_files,
         served: header.served,
+        leaving,
     };
     // Only strings, numbers, booleans, lists and objects with fixed keys:
     // serde_json cannot fail on them, so an error is a defect.

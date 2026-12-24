@@ -32,14 +32,14 @@ None.
 - [module `ikarita::messages`](messages.md) · approximate · 2 relations of parts inside · [`src/cli/args.rs:9`](../../../../src/cli/args.rs#L9)
 - [module `ikarita::output`](output.md) · approximate · `use` line, path in the code · [`src/cli.rs:21`](../../../../src/cli.rs#L21)
 
-Indirect: 32 more parts, through the parts above.
+Indirect: 34 more parts, through the parts above.
 
 ## Used by
 
 - [binary `src/main.rs`](binary-ikarita.md) · approximate · path in the code · [`src/main.rs:32`](../../../../src/main.rs#L32)
 - [module `ikarita::commands`](commands.md) · approximate · 2 relations of parts inside · [`src/commands/describe.rs:10`](../../../../src/commands/describe.rs#L10)
 
-Indirect: 14 more parts, through the parts above.
+Indirect: 16 more parts, through the parts above.
 
 ## Neighbours
 

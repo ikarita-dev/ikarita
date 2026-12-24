@@ -10,6 +10,8 @@ use ikarita_git::StatusEntry;
 use serde::ser::SerializeSeq;
 use serde::{Serialize, Serializer};
 
+use crate::leaving::is_in_no_commit;
+
 /// The entries of the list: each path of `paths` that is on the disk, and
 /// each removed file. `changes` are the files that changed since the
 /// compared commit, `status` the changes that are not committed. A file of
@@ -24,7 +26,7 @@ pub fn tree_entries(
     // The files of the working folder that `HEAD` does not have.
     let not_committed: HashSet<&str> = status
         .iter()
-        .filter(|entry| matches!(entry.index, b'?' | b'A' | b'R' | b'C') || entry.worktree == b'A')
+        .filter(|entry| is_in_no_commit(entry))
         .filter_map(|entry| std::str::from_utf8(&entry.path).ok())
         .collect();
     let letters: HashMap<&str, char> = changes
@@ -78,25 +80,20 @@ pub fn tree_entries(
     entries
 }
 
-/// `{ words, rows, notCommitted? }` (14a, "The list Parts").
+/// `{ words, rows }` (14a, "The list Parts").
 #[derive(Serialize)]
-#[serde(rename_all = "camelCase")]
 pub struct TreeData<'a> {
     words: &'a [String],
     rows: Rows<'a>,
-    /// Only in a local page: what its button `Share` takes out (D757).
-    #[serde(skip_serializing_if = "Vec::is_empty")]
-    not_committed: Vec<&'a String>,
 }
 
 impl<'a> TreeData<'a> {
     /// The JSON form of the list.
     #[must_use]
-    pub fn of(tree: &'a PartTree, local: bool) -> Self {
+    pub fn of(tree: &'a PartTree) -> Self {
         TreeData {
             words: &tree.words,
             rows: Rows(&tree.rows),
-            not_committed: tree.not_committed.iter().filter(|_| local).collect(),
         }
     }
 }

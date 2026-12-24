@@ -45,7 +45,7 @@ None.
 - [module `ikarita::sharing`](sharing.md) · approximate · 1 relation of a part inside · [`src/sharing/answer.rs:8`](../../../../src/sharing/answer.rs#L8)
 - [module `ikarita::write`](write.md) · approximate · `use` line · [`src/write.rs:17`](../../../../src/write.rs#L17)
 
-Indirect: 9 more parts, through the parts above.
+Indirect: 11 more parts, through the parts above.
 
 ## Neighbours
 

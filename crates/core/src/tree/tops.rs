@@ -189,7 +189,6 @@ mod tests {
                 file("-/gone.md"),
             ],
             in_files: Vec::new(),
-            not_committed: std::collections::BTreeSet::new(),
         };
         let top = tree.top(".");
         let all: Vec<_> = top

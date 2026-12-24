@@ -27,15 +27,18 @@ None.
 ## Uses
 
 - [crate `ikarita-core`](../../ikarita-core.md) · approximate · `use` line · [`src/commands/now.rs:7`](../../../../../src/commands/now.rs#L7)
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/commands/now.rs:8`](../../../../../src/commands/now.rs#L8)
-- [module `ikarita::description_file`](../description_file.md) · approximate · `use` line, path in the code · [`src/commands/now.rs:11`](../../../../../src/commands/now.rs#L11)
-- [module `ikarita::errors`](../errors.md) · approximate · `use` line · [`src/commands/now.rs:12`](../../../../../src/commands/now.rs#L12)
-- [module `ikarita::history`](../history.md) · approximate · `use` line, path in the code · [`src/commands/now.rs:13`](../../../../../src/commands/now.rs#L13)
-- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/commands/now.rs:15`](../../../../../src/commands/now.rs#L15)
-- [module `ikarita::position`](../position.md) · approximate · `use` line · [`src/commands/now.rs:16`](../../../../../src/commands/now.rs#L16)
-- [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/commands/now.rs:17`](../../../../../src/commands/now.rs#L17)
-- [module `ikarita::snapshot`](../snapshot.md) · approximate · `use` line, path in the code · [`src/commands/now.rs:18`](../../../../../src/commands/now.rs#L18)
-- [module `ikarita::tree_json`](../tree_json.md) · approximate · `use` line · [`src/commands/now.rs:19`](../../../../../src/commands/now.rs#L19)
+- [crate `ikarita-git`](../../ikarita-git.md) · approximate · `use` line · [`src/commands/now.rs:8`](../../../../../src/commands/now.rs#L8)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/commands/now.rs:9`](../../../../../src/commands/now.rs#L9)
+- [module `ikarita::description_file`](../description_file.md) · approximate · `use` line, path in the code · [`src/commands/now.rs:12`](../../../../../src/commands/now.rs#L12)
+- [module `ikarita::errors`](../errors.md) · approximate · `use` line · [`src/commands/now.rs:13`](../../../../../src/commands/now.rs#L13)
+- [module `ikarita::history`](../history.md) · approximate · `use` line, path in the code · [`src/commands/now.rs:14`](../../../../../src/commands/now.rs#L14)
+- [module `ikarita::json_edits`](../json_edits.md) · approximate · `use` line · [`src/commands/now.rs:16`](../../../../../src/commands/now.rs#L16)
+- [module `ikarita::leaving`](../leaving.md) · approximate · `use` line · [`src/commands/now.rs:17`](../../../../../src/commands/now.rs#L17)
+- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/commands/now.rs:18`](../../../../../src/commands/now.rs#L18)
+- [module `ikarita::position`](../position.md) · approximate · `use` line · [`src/commands/now.rs:19`](../../../../../src/commands/now.rs#L19)
+- [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/commands/now.rs:20`](../../../../../src/commands/now.rs#L20)
+- [module `ikarita::snapshot`](../snapshot.md) · approximate · `use` line, path in the code · [`src/commands/now.rs:21`](../../../../../src/commands/now.rs#L21)
+- [module `ikarita::tree_json`](../tree_json.md) · approximate · `use` line · [`src/commands/now.rs:22`](../../../../../src/commands/now.rs#L22)
 
 ## Used by
 

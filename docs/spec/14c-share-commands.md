@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the commands"
 description: "Specifies ikarita share as far as sharing goes, its request, output and errors, the local record of shares, ikarita unshare and share --list."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T17:52:43+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T21:29:39+09:00" }
 ---
 
 This file is the third of six files on sharing. It specifies the steps
@@ -145,8 +145,10 @@ https://ikarita.dev/s/3q2-7wAAAAC-ASNFZ4mrzQ#k=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXG
 Sent 49357 bytes of locked data to https://ikarita.dev.
 The link stops on 2027-01-12 (UTC). To delete it before: ikarita unshare 3q2-7wAAAAC-ASNFZ4mrzQ
 Each person who has the complete link can open the map and read the names of the files.
+New code in no commit can be on the map as a box. No other file that is in no commit is named.
 ```
 
+- The last line is there only when `uncommitted` is true (14a, D780).
 - Line 1 ends with `.` and no clause when `uncommitted` is false. With no
   commit, line 1 is
   `Shared the map of <name>, with no commit yet.`

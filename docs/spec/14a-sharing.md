@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the snapshot and the link"
 description: "Specifies the two ways to share a map, the snapshot document that the local page and a shared link both hold, what a snapshot must never hold, and the form of a shared link and of the address of a share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T20:54:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T21:30:02+09:00" }
 ---
 
 This file is the first of six files on sharing. It specifies the two ways
@@ -313,9 +313,24 @@ holds another `/`, so the form has one meaning.
 - A file of the committed map has no sign: the tool writes it at each
   commit.
 - The signs need a compared point, except `?`.
-- In the mode `local`, `notCommitted` after `rows` lists the paths of the files
-  with the sign `?`, and with a final `/` the folders with only such files. The
-  button `Share` takes them out (D780).
+
+## The key `leaving`
+
+(D780) Only the snapshot of the mode `local` has it, and only when a file is in
+no commit: the last key, a list of edits. They make the map that `share`
+sends from the map of the page. The button `Share` applies them in their order
+before the lock. So the button and the command send the same map, and no rule
+is written two times.
+
+```text
+[path, value]                       sets the value at the path
+[path]                              takes the key out
+[path, position, count, [values]]   puts the values in the place of count items
+```
+
+`path` is a list of keys and positions from the top of the snapshot. The page
+sets `mode`, `start`, `descriptionFiles`, `served` and the names of people
+itself, because they can change after the page is made.
 
 ## What a snapshot must never hold
 
@@ -340,11 +355,21 @@ The snapshot holds the values above and nothing else. It must never hold:
 7. The name of a file that is in no commit, when no part of the map comes
    from it (D757). The list "Parts" holds the names of the files that are
    in a commit, also of the hidden ones. In the mode `local` it also holds
-   the new files that are not ignored, with the sign `?`. `share` and
-   `open --out` leave them out, and the button `Share` takes them out
-   before the lock. So the name of an unrelated file that is not committed
-   never leaves the computer. The rule also counts for the files of a
-   changed folder part, the rows of a frame and the quiet boxes (D780).
+   the new files that are not ignored, with the sign `?`. So the name of an
+   unrelated file that is not committed never leaves the computer.
+   **The map that leaves is made from the tree without these files** (D780):
+   `share`, `open --out` and the button `Share` give the readers and the core
+   the list of files without them. So no path, no count (`1 .php`) and no
+   line comes from them, and a folder with only such files is no part.
+   Two kinds of new files stay in that tree:
+   - the file that a part of code comes from, for example a new class: its
+     box has this name. A new file of a package that also has files in a commit
+     does not stay. The parts that list their files (the settings, a folder of
+     templates, a content folder, a static folder) never count as such;
+   - the file by which a reader finds an App (`composer.json`, `package.json`,
+     `Cargo.toml`, `go.mod`, `Gemfile`, `pyproject.toml` and others): its name
+     is the same in each repository.
+
    `codeLinks.notCommitted` holds only the paths
    of the places of the map ([The card](/spec/12e-page-card.md), step 5).
 

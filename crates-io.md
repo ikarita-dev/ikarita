@@ -234,7 +234,10 @@ the page shows the command to run instead.
 your computer, and prints a link. In both ways the key is only in the
 part of the link after `#`, so the service cannot read the map. Each
 person who has the complete link can open the map until the link stops
-(30 days by default, at most 90). Only the computer that made a share
+(30 days by default, at most 90).
+A shared map holds the names of the files of your commits, also of the hidden
+files, and new code that has its own box. It names and counts no other file
+that is in no commit. Only the computer that made a share
 can delete it early: `ikarita share --list` shows the shares of the
 command, and the message of the page deletes a share of the page.
 `share` and `unshare` are the only commands that use the network.

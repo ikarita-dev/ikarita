@@ -73,7 +73,13 @@ pub fn open(run: &mut Run, options: &Options) -> Result<i32, ErrorMessage> {
     };
     // 3. to 6. The map of now, the compared point, its map, the change,
     // the ages, and the position, step 4.
-    let now = Now::make(run, &repository, &position, options.since)?;
+    let now = Now::make(
+        run,
+        &repository,
+        &position,
+        options.since,
+        options.out.is_some(),
+    )?;
     // The note `map-older` of `check`; the page names the version of the
     // committed map in its legend (D497).
     let older = older_map(&repository, run);

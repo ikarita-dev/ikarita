@@ -18,7 +18,7 @@ The description file:
 
 > Makes the list "Parts": the folders and files of the repository as GitHub lists them, with the row of each part and the reason of each folder with no part. The quiet boxes of a picture come from the same rows.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit a90815d.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit a90815d. The code changed after this text.
 
 The doc comment:
 
@@ -85,7 +85,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-core::tree::reasons`](tree/reasons.md) · Says for each file why it has no part on the map: the reason of a reader, the part that has it, its folder or its name. · uses 4, used by 0
-- [module `ikarita-core::tree::rows`](tree/rows.md) · Makes the rows of the list "Parts" with their parts, reasons and signs, counts the files of the deepest folders of a very large repository, and lists the files that are in no commit. · uses 6, used by 0
+- [module `ikarita-core::tree::rows`](tree/rows.md) · Makes the rows of the list "Parts" with their parts, reasons and signs, and counts the files of the deepest folders of a very large repository. · uses 6, used by 0
 - [module `ikarita-core::tree::tops`](tree/tops.md) · The folders at the top of an App or of the repository, as the rows of the list "Parts" have them (33a, D759): the picture shows a box for each one, with the name and the reason of its row. · uses 0, used by 0
 
 ### Row 2

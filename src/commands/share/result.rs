@@ -82,9 +82,15 @@ pub fn print(run: &mut Run, shared: &Shared, json: bool) {
     } else {
         format!("The link stops on {date} (UTC).")
     };
+    // Which names of files with no commit are in the map (14a, 7).
+    let unsaved = if shared.uncommitted {
+        "New code in no commit can be on the map as a box. No other file that is in no commit is named.\n"
+    } else {
+        ""
+    };
     let text = format!(
-        "{first}\n{}\nSent {} bytes of locked data to {}.\n{stops}\nEach person who has the complete link can open the map and read the names of the files.\n",
-        shared.link, shared.bytes, shared.service
+        "{first}\n{}\nSent {} bytes of locked data to {}.\n{stops}\nEach person who has the complete link can open the map and read the names of the files.\n{}",
+        shared.link, shared.bytes, shared.service, unsaved
     );
     run.output.result(&text);
 }

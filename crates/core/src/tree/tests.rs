@@ -271,17 +271,6 @@ fn the_signs_of_the_files_and_what_leaves_the_computer() {
             .any(|line| line.contains("s") && line.contains('?'))
     );
     assert!(left.contains(&"  used.rs + #0".to_owned()), "{left:?}");
-    // The other data of the page asks this list before it names a file.
-    let hidden = tree_rows(&input(true)).not_committed;
-    assert_eq!(
-        hidden.into_iter().collect::<Vec<_>>(),
-        ["secret/salary.xlsx"]
-    );
-    let hidden = tree_rows(&input(false)).not_committed;
-    assert_eq!(
-        hidden.into_iter().collect::<Vec<_>>(),
-        ["secret/", "secret/salary.xlsx"]
-    );
 }
 
 #[test]

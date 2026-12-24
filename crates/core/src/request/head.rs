@@ -3,7 +3,6 @@
 
 use ikarita_model::{Map, Part, Role, StableName};
 
-use super::Item;
 use crate::levels::{FOLDER_PREFIX, LevelPicture, home_open};
 use crate::tree::{PartTree, TopFolder, TreeFacts};
 
@@ -57,9 +56,6 @@ impl LevelPicture {
                 }
             }
         }
-        if let Some(request) = &mut self.request {
-            only_listed(&mut request.items, facts, tree);
-        }
         self.quiet = top
             .folders
             .into_iter()
@@ -83,24 +79,6 @@ impl LevelPicture {
             head.push_str(&format!(" · {count} {files} at the top"));
         }
         self
-    }
-}
-
-/// A row of a frame that the list does not name goes away: a page that leaves
-/// the computer names no file that is in no commit (D757).
-fn only_listed(items: &mut [Item], facts: &TreeFacts, tree: &PartTree) {
-    for item in items {
-        if let Some(folder) = facts.folders.get(&item.part)
-            && !item.rows.is_empty()
-        {
-            let top = tree.top(folder);
-            let is_listed = |name: &str| match name.strip_suffix('/') {
-                Some(_) => top.folders.iter().any(|f| f.name.starts_with(name)),
-                None => top.files.iter().any(|file| file == name),
-            };
-            item.rows.retain(|row| is_listed(&row.name));
-        }
-        only_listed(&mut item.items, facts, tree);
     }
 }
 
