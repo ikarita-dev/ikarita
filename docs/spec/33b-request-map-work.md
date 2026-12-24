@@ -4,7 +4,7 @@ title: "ikarita spec 33b — the map follows the folder tree and the path of a r
 description: "What the map data, the core, the readers, the page, the committed map and a share need for the picture of 33a, the layout of frames in the core, the size of the page, the releases, the test that a person finds the parts, the decisions that change and the answers of the owner."
 tags: [ikarita, spec, page, layout, tree, work]
 status: stable
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T20:53:21+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T21:12:24+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-24T17:16:40+09:00" }
 ---
 
@@ -144,7 +144,7 @@ judges before the publication.
 | D578 | A view is an item on a card, with no box and no line | The folders of the templates are parts with lines; a view is still no box on the first picture |
 | D92, 08a | A part is above the parts that it uses | In an App with stations, the path goes from left to right |
 
-The new rows are D740 to D749, D759 and D770 to D783 in
+The new rows are D740 to D749, D759 and D770 to D784 in
 [decisions](/decisions.md).
 
 # What release B leaves for later

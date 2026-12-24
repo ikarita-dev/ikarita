@@ -688,10 +688,11 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D781 | 2026-12-24 | **Below an App the words are on the card, not on the lines.** The boxes outside the open folder show their complete path. The places of 08a have no free place for a word, and a word on a line would hide it. Proposed by the lead; the owner has not confirmed it. |
 | D782 | 2026-12-24 | **One general entry says what the map did not look for:** the path of a request in an app of another framework than CakePHP and Laravel. One entry for each App would repeat the same words. Proposed by the lead; the owner has not confirmed it. |
 | D783 | 2026-12-24 | **The first page of the committed map names the path of a request** (09c): the way in, the answer, the data, the pages and the database, each with a link. An agent and a person on GitHub read it without the page. Proposed by the lead; the owner has not confirmed it. |
+| D784 | 2026-12-24 | **The page has a minimum width of 1024 px, not 1040.** 1024 px is a common width of a screen, and the page cut its last buttons there. A layout for a narrow window stays after v0 (D107). Proposed by the lead; the owner has not confirmed it. |
 
 # Notes
 
-- D759 is a decision of the owner. D770–D783 come from the build of release B of 33a (the path of a request for CakePHP and Laravel) on 2026-12-24. The lead proposed them; the owner has not confirmed them.
+- D759 is a decision of the owner. D770–D784 come from the build of release B of 33a (the path of a request for CakePHP and Laravel) on 2026-12-24. The lead proposed them; the owner has not confirmed them.
 - D713–D719 come from the build of release B of the content folders and the static folders (28a, 28b). The lead proposed them; the owner has not confirmed them.
 - D541–D546 come from the build of release A of the content folders and the static folders (28a, 28b). The owner confirmed them on 2026-12-23.
 - D500–D512 are the rules of the content folders and the static folders (`28a`, `28b`). Each row says which part the owner confirmed on 2026-12-23 and which part the lead proposed. The numbers D513–D540 belong to the specs 29 and 30a.

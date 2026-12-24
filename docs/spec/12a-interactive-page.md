@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the file and its areas"
 description: "Specifies what the interactive page is as a file, its three modes, the data inside it, its three areas, each control of the bar, the note under the bar, the line of facts, the controls for the size of the picture, the exact sizes and a narrow window."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-21T01:06:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T21:12:24+09:00" }
 ---
 
 This file is the first of seven files on the interactive page. It
@@ -194,7 +194,7 @@ content (D103). The page is one column of these, from the top:
   from the bottom layer to the top: the picture (the SVG, full size of the stage), the
   title of the level, the line of facts, the size controls, the card, the
   legend panel. The large card covers each of these.
-- `html` and `body` are 100 % high. In a window of 1040 px or wider, the
+- `html` and `body` are 100 % high. In a window of 1024 px or wider, the
   page has no scroll of its own.
 
 # The bar
@@ -335,7 +335,7 @@ each size and each move (D499).
 The page of v0 is made for a window of 1280 × 800 px or more. A layout for
 a narrow window is after v0 (D107).
 
-- The page has a minimum width of 1040 px (`body { min-width: 1040px }`).
+- The page has a minimum width of 1024 px (`body { min-width: 1024px }`; D784, before it 1040).
   In a narrower window the browser scrolls the page sideways, and each
   control still works.
 - At 1280 × 800 the small card can cover parts of the picture, and the

@@ -270,7 +270,7 @@
           "height": 96,
           "look": "large",
           "name": "Model/",
-          "text": "1 in `Entity/`, 3 tables"
+          "text": "3 tables, 1 in `Entity/`"
         },
         {
           "part": "template-folder:templates",

@@ -82,3 +82,12 @@ test('one App in a subfolder: the page opens the App, and the picture above it h
   await expect(box(page, 'dir:docs')).toContainText('documents');
   await expect(box(page, 'dir:infra')).toContainText('settings');
 });
+
+test('a window of 1024 px shows the bar and the controls of the size with no cut', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await open(page, pages().library);
+  const beyond = await page.evaluate(() => [...document.querySelectorAll('button')]
+    .filter((item) => item.getClientRects().length && !item.closest('#map') && item.getBoundingClientRect().right > innerWidth).map((item) => item.textContent));
+  expect(beyond).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1024);
+});

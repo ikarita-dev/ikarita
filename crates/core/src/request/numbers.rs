@@ -182,15 +182,15 @@ fn answer(part: &Part, inside: &[&Part]) -> Option<String> {
     })
 }
 
-/// `27 tables, 26 entities`: the folders directly in the models, by the
-/// last word of their kind; else the number of files.
+/// `27 tables, 26 entities`: the folders directly in the models, the
+/// largest first, by the last word of their kind; else the number of files.
 fn data(part: &Part, inside: &[&Part]) -> Option<String> {
     let children: Vec<&&Part> = inside
         .iter()
         .filter(|child| child.parent.as_ref() == Some(&part.name))
         .collect();
     let is_parent = |name: &StableName| inside.iter().any(|p| p.parent.as_ref() == Some(name));
-    let mut words: Vec<String> = children
+    let mut words: Vec<(usize, String)> = children
         .iter()
         .filter(|child| is_parent(&child.name))
         .map(|child| {
@@ -199,10 +199,11 @@ fn data(part: &Part, inside: &[&Part]) -> Option<String> {
                 .filter(|file| file.parent.as_ref() == Some(&child.name) && !is_parent(&file.name))
                 .count();
             let known = child.word.rsplit_once(' ').map(|(_, last)| last);
-            match known {
+            let text = match known {
                 Some(word) if files != 1 => format!("{files} {word}"),
                 _ => format!("{files} in `{}/`", child.label),
-            }
+            };
+            (files, text)
         })
         .collect();
     let files = children.len() - words.len();
@@ -212,16 +213,16 @@ fn data(part: &Part, inside: &[&Part]) -> Option<String> {
             .rsplit(' ')
             .next()
             .filter(|_| part.word.contains(' '));
-        words.insert(
-            0,
-            match word {
-                Some(word) if files != 1 => format!("{files} {word}"),
-                _ => count(files, "file", "files"),
-            },
-        );
+        let text = match word {
+            Some(word) if files != 1 => format!("{files} {word}"),
+            _ => count(files, "file", "files"),
+        };
+        words.insert(0, (files, text));
     }
+    words.sort_by_key(|(files, _)| std::cmp::Reverse(*files));
     words.truncate(3);
-    (!words.is_empty()).then(|| words.join(", "))
+    let texts: Vec<String> = words.into_iter().map(|(_, text)| text).collect();
+    (!texts.is_empty()).then(|| texts.join(", "))
 }
 
 #[cfg(test)]
