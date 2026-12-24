@@ -15,10 +15,6 @@
         {
           "name": "files",
           "value": "1 .php"
-        },
-        {
-          "name": "folders",
-          "value": "routes.php"
         }
       ],
       "tags": [],

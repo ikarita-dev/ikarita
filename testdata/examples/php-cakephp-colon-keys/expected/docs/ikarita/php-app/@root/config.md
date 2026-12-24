@@ -15,7 +15,6 @@ x-ikarita-format: "1"
 ## What it does
 
 - Files: `2 .php`
-- Folders: `routes.php`
 
 ## Entry points and pages
 
