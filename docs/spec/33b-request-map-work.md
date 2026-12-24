@@ -1,10 +1,11 @@
 ---
 type: Spec
 title: "ikarita spec 33b — the map follows the folder tree and the path of a request: the work"
-description: "What the map data, the core, the readers, the page, the committed map and a share need for the picture of 33a, the layout of frames in the core, the size of the page, the releases, the test that a person finds the parts, the decisions that change and the open questions."
+description: "What the map data, the core, the readers, the page, the committed map and a share need for the picture of 33a, the layout of frames in the core, the size of the page, the releases, the test that a person finds the parts, the decisions that change and the answers of the owner."
 tags: [ikarita, spec, page, layout, tree, work]
-status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T17:04:23+09:00" }
+status: stable
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T17:16:40+09:00" }
+verified: { by: "human:adusingi", at: "2026-12-24T17:16:40+09:00" }
 ---
 
 This file is the second of two files. [33a](/spec/33a-request-map.md) says
@@ -66,7 +67,8 @@ file one time, and gives the complete list; the page cuts it.
 - **The size.** The style and the script are 177 764 of 180 000 bytes (D336).
   The patch of the prototype has about 14 000 bytes with its places by
   hand, which the core will do. The estimate for the page alone is 8 000 to
-  10 000 bytes. **It does not fit.** Open question 1.
+  10 000 bytes. It does not fit in 180 000, so the limit is 192 000 bytes
+  (D748).
 - **The list of all files** makes the data larger. `example-fleet` has
   283 421 of 285 000 bytes (D338). The tree is written with each folder one
   time. A repository with more than 5 000 files in the list has only its
@@ -127,7 +129,7 @@ judges before the publication.
 | D578 | A view is an item on a card, with no box and no line | The folders of the templates are parts with lines; a view is still no box on the first picture |
 | D92, 08a | A part is above the parts that it uses | In an App with stations, the path goes from left to right |
 
-The new rows are D740 to D747 in [decisions](/decisions.md).
+The new rows are D740 to D749 in [decisions](/decisions.md).
 
 # Out of scope
 
@@ -137,14 +139,15 @@ The new rows are D740 to D747 in [decisions](/decisions.md).
   includes.
 - Hidden files and folders, for example `.github/`.
 
-# Open questions for the owner
+# The answers of the owner
 
-1. **The size of the page.** The hard maximum is 180 000 bytes (D336).
-   Proposal: 192 000 bytes, because the new picture is the purpose of the
-   tool, and the speed test (300 ms) protects the person, not the number of
-   bytes.
-2. **Release A first?** Proposal: yes. The complete tree helps in each
-   language at once, and it is the smallest step.
+The owner answered the two open questions on 2026-12-24:
+
+1. **The size of the page:** the style and the script have at most 192 000
+   bytes (D748). The first picture still shows in less than 300 ms.
+2. **Release A is first:** the complete tree (D749).
+
+There is no open question.
 
 # Related
 

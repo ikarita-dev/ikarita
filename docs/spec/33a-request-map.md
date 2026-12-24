@@ -3,8 +3,9 @@ type: Spec
 title: "ikarita spec 33a — the map follows the folder tree and the path of a request: what the reader sees"
 description: "The new picture of an App: the same folders as on the disk, opened where a request passes (the way in, the code that answers, the data, the pages, the files for the browser), short words on the lines, the list Parts as the complete tree with a reason for each folder with no box, the card of the routes, the settings, and what a change of one file means for the pages."
 tags: [ikarita, spec, page, layout, tree]
-status: draft
+status: stable
 generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T17:04:23+09:00" }
+verified: { by: "human:adusingi", at: "2026-12-24T17:16:40+09:00" }
 ---
 
 This file is the first of two files. [33b](/spec/33b-request-map-work.md)

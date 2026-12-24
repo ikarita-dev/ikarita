@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T17:04:37+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T17:16:40+09:00" }
 generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T13:18:35+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
@@ -649,6 +649,8 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D745 | 2026-12-24 | **The way in is a part with one list of all routes and a field for a URL** (33a). Proposed by the lead with the prototype; the owner accepted the picture on 2026-12-24. |
 | D746 | 2026-12-24 | **A changed file names the pages to check:** the walk goes from the file to the templates that include it, to the code that shows them, to the routes (33a, 33b). Proposed by the lead with the prototype; the owner accepted the picture on 2026-12-24. |
 | D747 | 2026-12-24 | **Each framework gets a test that a person finds the parts:** questions with one right answer, found in the first picture or after one click (33b). Proposed by the lead; the owner has not confirmed it. |
+| D748 | 2026-12-24 | **The limit of the style and the script of the page is 192 000 bytes, not 180 000** (it amends D336; each of the three deliveries). The new picture (33a) is the purpose of the tool and does not fit in 180 000 bytes. The page still shows its first picture in less than 300 ms (D339, D712). Decided by the owner on 2026-12-24. |
+| D749 | 2026-12-24 | **The new map comes in five small releases, and the complete tree in the list "Parts" is the first one** (33b, "The releases"). A share then holds the names of all files of the list, and `share` says it. Decided by the owner on 2026-12-24. |
 
 # Notes
 
