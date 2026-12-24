@@ -78,7 +78,7 @@ fn each_file_of_a_cakephp_app_names_the_pages_to_check() {
         // Only the methods that use the table; one uses it in a service.
         (
             "src/Model/Table/LoansTable.php",
-            "/admin/reports /books/{id} /members/{id} ~/books/{id}/lend",
+            "/admin/reports /books/{id} /books/{id}/lend /members/{id}",
         ),
         // Through a private method.
         (
@@ -103,5 +103,26 @@ fn each_file_of_a_cakephp_app_names_the_pages_to_check() {
 fn an_app_whose_requests_the_map_does_not_follow_has_no_pages_to_check() {
     for example in ["ruby-rails-shop", "php-symfony-desk", "python-django-shop"] {
         assert!(snapshot_of(example).get("reach").is_none(), "{example}");
+    }
+}
+
+/// A call goes to the class of its object, also through an interface with
+/// one class; a function of a file of helpers is approximate.
+#[test]
+fn each_file_of_a_laravel_app_names_the_pages_to_check() {
+    let found = reached(&snapshot_of("php-laravel-shop"));
+    let (show, refund) = ("/orders/{order}", "/orders/{order}/refund");
+    let both = format!("{show} {refund}");
+    for (file, routes) in [
+        ("resources/views/orders/show.blade.php", show),
+        ("app/Models/Order.php", &both),
+        ("app/Services/Billing/RefundOrder.php", refund),
+        ("app/Services/Billing/Receipt.php", refund),
+        ("app/Contracts/Gateway.php", refund),
+        ("app/Services/Billing/StripeGateway.php", refund),
+        ("app/helpers.php", "~/orders/{order}/refund"),
+        ("routes/web.php", &both),
+    ] {
+        assert_eq!(found.get(file).map(String::as_str), Some(routes), "{file}");
     }
 }

@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-php::request::layouts"
-description: "Finds the layout around each page of a CakePHP app, also when the code names none."
+description: "Finds the layout around each page of a CakePHP or Laravel app, also when the code of CakePHP does not name it."
 x-ikarita-format: "1"
 ---
 
@@ -16,9 +16,9 @@ x-ikarita-format: "1"
 
 The description file:
 
-> Finds the layout around each page of a CakePHP app, also when the code names none.
+> Finds the layout around each page of a CakePHP or Laravel app, also when the code of CakePHP does not name it.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 57fb140.
+Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 31f88ba.
 
 The doc comment:
 
@@ -43,7 +43,7 @@ None.
 - [module `ikarita-reader-php::request::lines`](lines.md) · approximate · `use` line · [`crates/reader-php/src/request/lines.rs:9`](../../../../../crates/reader-php/src/request/lines.rs#L9)
 - [module `ikarita-reader-php::request::steps`](steps.md) · approximate · `use` line · [`crates/reader-php/src/request/steps.rs:7`](../../../../../crates/reader-php/src/request/steps.rs#L7)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

@@ -24,7 +24,7 @@ None.
 ## Uses
 
 - [crate `ikarita-jsonc`](ikarita-jsonc.md) · exact · Cargo dependency, and 6 relations of parts inside · [`crates/reader-php/Cargo.toml:11`](../../../crates/reader-php/Cargo.toml#L11)
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 45 relations of parts inside · [`crates/reader-php/Cargo.toml:12`](../../../crates/reader-php/Cargo.toml#L12)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 46 relations of parts inside · [`crates/reader-php/Cargo.toml:12`](../../../crates/reader-php/Cargo.toml#L12)
 
 Indirect: 1 more part, through the parts above.
 

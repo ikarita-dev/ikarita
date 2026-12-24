@@ -22,7 +22,7 @@ Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 57fb140.
 
 The doc comment:
 
-> The routes that reach each file, in a snapshot (14a, "The pages to check"; 33b): the JSON form of the core data.
+> The routes that reach each file, in a snapshot (14a, "The top level"; 33b): the JSON form of the core data.
 
 ## Entry points and pages
 

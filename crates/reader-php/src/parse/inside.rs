@@ -1,10 +1,11 @@
-//! What each method of a file names, so that the map can follow one route to the code, the tables and the pages that its method uses (33b, "The pages to check").
+//! What each method of a file names, so that the map can follow one route to the code, the tables and the pages that its method uses (33b, "Release C").
 
 use std::collections::HashSet;
 
 use serde::{Deserialize, Serialize};
 use tree_sitter::Node;
 
+use super::calls::{self, Vars};
 use super::members::Seen;
 use super::value::HOLE;
 use super::{REFERENCES, fixed_text, line_of, text};
@@ -14,6 +15,10 @@ use super::{REFERENCES, fixed_text, line_of, text};
 pub(crate) enum Kind {
     /// The full name of a class.
     Class,
+    /// The same where only a type is written: no method of it runs there.
+    Type,
+    /// `receiver>method`: a call of an object whose class is known.
+    Call,
     /// A function: the first of the names that PHP tries.
     Function,
     /// `$this->name` or `self::name`, in lowercase.
@@ -42,11 +47,19 @@ pub(crate) struct Inside {
     /// The properties that hold an object of a class: `$this->orders` with
     /// the class of its type or of its value, the property in lowercase.
     pub holds: Vec<(String, String)>,
+    /// The methods with one class as the type of their result.
+    pub returns: Vec<(String, String)>,
+    /// The interfaces of the class.
+    pub implements: Vec<String>,
+    /// The traits of the class: their methods are methods of the class.
+    pub traits: Vec<String>,
     #[serde(skip)]
     seen: HashSet<(usize, Kind, String)>,
     /// The parameters of the constructor with their class.
     #[serde(skip)]
     given: Vec<(String, String)>,
+    #[serde(skip)]
+    pub(super) vars: Vars,
 }
 
 impl Inside {
@@ -58,7 +71,7 @@ impl Inside {
             .or(self.members.first())
     }
 
-    fn add(&mut self, member: usize, kind: Kind, name: String) {
+    pub(super) fn add(&mut self, member: usize, kind: Kind, name: String) {
         if self.seen.len() < REFERENCES && self.seen.insert((member, kind, name.clone())) {
             self.members[member].names.push((kind, name));
         }
@@ -76,7 +89,7 @@ const CONDITIONS: [&str; 7] = [
     "arrow_function",
 ];
 
-fn property(name: &str) -> String {
+pub(super) fn property(name: &str) -> String {
     name.trim_start_matches('$').to_ascii_lowercase()
 }
 
@@ -96,6 +109,10 @@ pub(super) fn take(kind: &str, node: Node<'_>, seen: &Seen<'_, '_>, inside: &mut
             last,
             names: Vec::new(),
         });
+        inside.vars.clear();
+        if let Some(class) = field("return_type").and_then(|node| type_of(node, seen)) {
+            inside.returns.push((name.to_ascii_lowercase(), class));
+        }
         return;
     }
     let mut above = seen.above.iter();
@@ -105,10 +122,11 @@ pub(super) fn take(kind: &str, node: Node<'_>, seen: &Seen<'_, '_>, inside: &mut
     } else {
         0
     };
+    calls::take(kind, node, seen, member, inside);
     match kind {
         "name" | "qualified_name" | "relative_name" => {
-            if let Some(class) = class(node, seen) {
-                inside.add(member, Kind::Class, class);
+            if let Some((kind, class)) = class(node, seen) {
+                inside.add(member, kind, class);
             }
         }
         "member_access_expression"
@@ -133,6 +151,17 @@ pub(super) fn take(kind: &str, node: Node<'_>, seen: &Seen<'_, '_>, inside: &mut
                 && let Some(name) = seen.names.function(text(function, source)).first()
             {
                 inside.add(member, Kind::Function, name.clone());
+            }
+        }
+        "class_interface_clause" | "use_declaration" => {
+            let mut cursor = node.walk();
+            let names = node.named_children(&mut cursor);
+            let names = names.filter(|name| name.kind().ends_with("name"));
+            let names = names.map(|name| seen.names.class(text(name, source)));
+            if kind == "use_declaration" {
+                inside.traits.extend(names);
+            } else {
+                inside.implements.extend(names);
             }
         }
         "property_declaration" => {
@@ -167,7 +196,7 @@ pub(super) fn take(kind: &str, node: Node<'_>, seen: &Seen<'_, '_>, inside: &mut
 
 /// The class that a name node names by its place: the grammar gives the same
 /// node for a class, a function, a method and a constant.
-fn class(node: Node<'_>, seen: &Seen<'_, '_>) -> Option<String> {
+fn class(node: Node<'_>, seen: &Seen<'_, '_>) -> Option<(Kind, String)> {
     let parent = seen.above.last()?;
     let first = node.start_byte() == parent.start_byte();
     let names = match parent.kind() {
@@ -185,12 +214,18 @@ fn class(node: Node<'_>, seen: &Seen<'_, '_>) -> Option<String> {
     };
     let written = text(node, seen.source);
     let own = ["self", "static", "parent"];
-    (names && !own.iter().any(|word| written.eq_ignore_ascii_case(word)))
-        .then(|| seen.names.class(written))
+    (names && !own.iter().any(|word| written.eq_ignore_ascii_case(word))).then(|| {
+        let typed = matches!(
+            parent.kind(),
+            "named_type" | "attribute" | "binary_expression" | "use_declaration"
+        );
+        let kind = if typed { Kind::Type } else { Kind::Class };
+        (kind, seen.names.class(written))
+    })
 }
 
 /// The class of a type with one class: `Orders` or `?Orders`.
-fn type_of(node: Node<'_>, seen: &Seen<'_, '_>) -> Option<String> {
+pub(super) fn type_of(node: Node<'_>, seen: &Seen<'_, '_>) -> Option<String> {
     let named = match node.kind() {
         "named_type" => node,
         "optional_type" => node.named_child(0)?,
@@ -290,36 +325,4 @@ fn layout(value: Option<Node<'_>>, seen: &Seen<'_, '_>, member: usize, inside: &
 }
 
 #[cfg(test)]
-mod tests {
-    use super::Kind;
-    use crate::parse::PhpParser;
-
-    #[test]
-    fn each_method_has_its_own_names() {
-        let code = "<?php\nnamespace App;\nuse App\\Orders;\nuse App\\Old;\nclass A {\n private ?Orders $orders;\n use Pays;\n function __construct(private Mail $mail, Old $old) {\n  $this->old = $old;\n }\n function Show() {\n  $this->orders->all(); self::check(); new Old(); help();\n  if ($x) { $this->viewBuilder()->setLayout('print'); }\n }\n function raw() { $this->viewBuilder()->disableAutoLayout(); }\n}\n";
-        let file = PhpParser::new().expect("a parser").code(code);
-        let inside = &file.inside;
-        let has = |name: &str, kind: Kind, value: &str| {
-            let member = inside.members.iter().find(|m| m.name == name);
-            member.is_some_and(|m| m.names.contains(&(kind, value.to_owned())))
-        };
-        assert!(has("", Kind::Class, "App\\Pays"));
-        assert!(!has("", Kind::Class, "App\\Old"));
-        assert!(has("show", Kind::Class, "App\\Old"));
-        assert!(has("show", Kind::Member, "orders") && has("show", Kind::Member, "check"));
-        assert!(has("show", Kind::Function, "app\\help"));
-        assert!(has("show", Kind::MaybeLayout, "print"));
-        assert!(has("raw", Kind::Layout, ""));
-        let holds: Vec<String> = inside
-            .holds
-            .iter()
-            .map(|(name, class)| format!("{name} {class}"))
-            .collect();
-        assert_eq!(
-            holds,
-            ["orders App\\Orders", "mail App\\Mail", "old App\\Old"]
-        );
-        assert_eq!(inside.at(12).map(|m| m.name.as_str()), Some("show"));
-        assert_eq!(inside.at(6).map(|m| m.name.as_str()), Some(""));
-    }
-}
+mod tests;

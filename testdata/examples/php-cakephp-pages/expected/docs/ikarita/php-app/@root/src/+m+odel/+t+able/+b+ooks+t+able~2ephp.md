@@ -32,6 +32,10 @@ None.
 
 Indirect: 2 more parts, through the parts above.
 
+## Addresses to check
+
+- `/`, `/books`, `/books/{id}`, `/books/{id}/label`, `/books/{id}/lend`
+
 ## Neighbours
 
 ```mermaid

@@ -28,6 +28,10 @@ None.
 
 - [folder `plugins/Seeds/src`](../src.md) · exact · 1 relation of a part inside · [`plugins/Seeds/src/Controller/PacketsController.php:10`](../../../../../../../plugins/Seeds/src/Controller/PacketsController.php#L10)
 
+## Addresses to check
+
+- `index.php`: `/seeds/packets`
+
 ## Neighbours
 
 ```mermaid

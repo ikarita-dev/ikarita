@@ -30,6 +30,10 @@ Indirect: 1 more part, through the parts above.
 
 None.
 
+## Addresses to check
+
+- `/seeds/packets`
+
 ## Neighbours
 
 ```mermaid

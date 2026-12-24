@@ -30,6 +30,10 @@ Indirect: 1 more part, through the parts above.
 
 - [folder `src`](../src.md) · exact · 1 relation of a part inside · [`src/Controller/NotesController.php:10`](../../../../../src/Controller/NotesController.php#L10)
 
+## Addresses to check
+
+- `index.php`: `/notes`
+
 ## Neighbours
 
 ```mermaid

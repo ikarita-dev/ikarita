@@ -22,7 +22,7 @@ Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 57fb140.
 
 The doc comment:
 
-> The path of one request from its route to each file that it uses (33b, "The pages to check"): the steps that a reader gives, which the core follows back from a file to the routes.
+> The path of one request from its route to each file that it uses (33b, "Release C"): the steps that a reader gives, which the core follows back from a file to the routes.
 
 ## Entry points and pages
 

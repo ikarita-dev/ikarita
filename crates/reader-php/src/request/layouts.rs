@@ -11,14 +11,18 @@ use crate::parse::{HOLE, Inside, SiteKind};
 use crate::paths::{folder_of, in_folder};
 use crate::run::Run;
 
-/// The methods that the two frameworks run for each action.
-pub(super) const HOOKS: [&str; 6] = [
+/// The methods that the two frameworks run by themselves.
+pub(super) const HOOKS: [&str; 9] = [
     "__construct",
     "initialize",
     "beforefilter",
+    "startup",
     "beforerender",
     "afterfilter",
     "middleware",
+    // A form request of Laravel.
+    "authorize",
+    "rules",
 ];
 /// The most base classes above a class that count.
 const BASES: usize = 16;
@@ -34,14 +38,20 @@ pub(crate) struct Around {
     pub sure: bool,
 }
 
-/// The files of the base classes of a file, the nearest first.
+/// The files with the methods that a class gets from others, in the order
+/// of PHP: its traits, then its base class with the traits of that class.
 pub(super) fn bases(files: &PhpFiles, classes: &Classes<'_>, at: usize, path: &str) -> Vec<String> {
     let mut found: Vec<String> = Vec::new();
     let mut own = path.to_owned();
-    while found.len() < BASES {
-        let base = files
-            .code(&own)
-            .and_then(|file| file.decls.first()?.extends.first());
+    for _ in 0..BASES {
+        let Some(file) = files.code(&own) else {
+            break;
+        };
+        for name in &file.inside.traits {
+            let of = classes.file(at, name);
+            found.extend(of.filter(|of| of != path && !found.contains(of)));
+        }
+        let base = file.decls.first().and_then(|decl| decl.extends.first());
         let Some(up) = base.and_then(|class| classes.file(at, class)) else {
             break;
         };
@@ -54,17 +64,18 @@ pub(super) fn bases(files: &PhpFiles, classes: &Classes<'_>, at: usize, path: &s
     found
 }
 
-/// The layouts that some methods choose, and true when one of them always
-/// does.
-fn chosen(inside: &Inside, methods: &[&str]) -> (Vec<String>, bool) {
+/// The layouts that some methods choose, each with true when no condition is
+/// around it, and true when one of them always does.
+fn chosen(inside: &Inside, methods: &[&str]) -> (Vec<(String, bool)>, bool) {
     let mut names = Vec::new();
     let mut always = false;
     let own = |name: &String| methods.contains(&name.as_str());
     for member in inside.members.iter().filter(|member| own(&member.name)) {
         for (kind, name) in &member.names {
             if matches!(kind, SiteKind::Layout | SiteKind::MaybeLayout) {
-                always |= *kind == SiteKind::Layout;
-                names.push(name.clone());
+                let plain = *kind == SiteKind::Layout;
+                always |= plain;
+                names.push((name.clone(), plain));
             }
         }
     }
@@ -114,10 +125,12 @@ pub(crate) fn layouts(
             }
         }
         if !always {
-            names.push("default".to_owned());
+            names.push(("default".to_owned(), true));
         }
-        let sure = names.len() == 1;
-        for name in names {
+        // A condition, for example a request of a script, takes another one.
+        let one = names.iter().filter(|(_, plain)| *plain).count() == 1;
+        for (name, plain) in names {
+            let sure = plain && one;
             if name.is_empty() || name.contains(HOLE) {
                 continue;
             }

@@ -133,7 +133,7 @@ pub struct Facts {
     pub reads: Vec<ReadFact>,
     /// The pages in the folder of another reader (33b).
     pub shown: Vec<ShownFact>,
-    /// The path of each request, for the pages to check (33b).
+    /// The path of each request, for the addresses to check (33b).
     pub starts: Vec<RouteStart>,
     pub steps: Vec<StepFact>,
 }

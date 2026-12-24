@@ -109,7 +109,7 @@ pub fn map_of_tree_with(
     let (all, _) = EntryFiles::load(&tree.root, &tree.files)?;
     let mut made = code_map_of_tree(tree, path)?;
     all.put_into(&mut made, &tree.root)?;
-    let files = map_files(&made.map, version);
+    let files = map_files(&made.map, &made.reach, version);
     Ok((made, files))
 }
 

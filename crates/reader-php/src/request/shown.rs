@@ -1,4 +1,4 @@
-//! The steps from a method to the pages that it shows, and from a template to what it names (33b, "The pages to check").
+//! The steps from a method to the pages that it shows, and from a template to what it names (33b, "Release C").
 
 use ikarita_model::{ReaderError, Stop};
 

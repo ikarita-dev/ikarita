@@ -28,6 +28,10 @@ None.
 
 None.
 
+## Addresses to check
+
+- `/`, `/admin`, `/admin/log/{id}`, `/api/harvests`, `/api/harvests/{id}`, `/api/…/beds`, `/garden-beds`, `/garden-beds/edit/*`, `/garden-beds/view-all/*`, `/pages/*`, `/seeds/packets`
+
 ## Neighbours
 
 None.

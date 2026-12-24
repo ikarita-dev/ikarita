@@ -28,6 +28,10 @@ None.
 
 None.
 
+## Addresses to check
+
+- `/api/cakes`, `/cakes`
+
 ## Neighbours
 
 None.

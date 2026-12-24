@@ -28,6 +28,10 @@ None.
 
 None.
 
+## Addresses to check
+
+- `/`, `/admin/reports`, `/books`, `/books/{id}`, `/books/{id}/label`, `/books/{id}/lend`, `/members`, `/members/{id}`, `/notes`
+
 ## Neighbours
 
 None.

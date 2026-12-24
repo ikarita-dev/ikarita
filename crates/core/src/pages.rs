@@ -12,6 +12,7 @@ mod readme;
 mod relations;
 mod request;
 pub(crate) mod text;
+mod to_check;
 mod used_for;
 mod words;
 
@@ -21,6 +22,7 @@ use ikarita_model::{Map, NAME, Part, Relation, StableName};
 
 use crate::levels::{Level, levels};
 use crate::neighbours::{Neighbours, of_level};
+use crate::reach::{Reach, routes};
 use index::LevelIndex;
 use items::Items;
 use names::PagePaths;
@@ -46,11 +48,12 @@ pub fn map_folder() -> String {
 
 /// The map files (09a, "The folder"): the README, the page of each part
 /// and `.gitattributes`, sorted by path. `version` is the version of the
-/// tool, for `x-<name>-version` of the README (D154).
+/// tool, for `x-<name>-version` of the README (D154). `reach` has the
+/// routes of each file (33b), empty when no reader follows a request.
 #[must_use]
-pub fn map_files(map: &Map, version: &str) -> Vec<MapFile> {
+pub fn map_files(map: &Map, reach: &Reach, version: &str) -> Vec<MapFile> {
     let all = levels(map, None);
-    let pages = Pages::new(map, &all);
+    let pages = Pages::new(map, reach, &all);
     let mut files = Vec::with_capacity(map.parts.len() + 2);
     files.push(MapFile {
         path: ".gitattributes".to_owned(),
@@ -101,6 +104,9 @@ fn gitattributes() -> String {
 /// with no compared map and the neighbours of each part.
 pub(crate) struct Pages<'a> {
     pub map: &'a Map,
+    reach: &'a Reach,
+    /// The label of each route, by its number in `reach`.
+    routes: Vec<&'a str>,
     parts: HashMap<&'a StableName, &'a Part>,
     paths: PagePaths<'a>,
     /// The parts directly inside each part, by stable name.
@@ -123,7 +129,7 @@ pub(crate) struct Pages<'a> {
 }
 
 impl<'a> Pages<'a> {
-    fn new(map: &'a Map, levels: &'a [Level]) -> Self {
+    fn new(map: &'a Map, reach: &'a Reach, levels: &'a [Level]) -> Self {
         let parts: HashMap<&StableName, &Part> = map.parts.iter().map(|p| (&p.name, p)).collect();
         let paths = PagePaths::new(&parts);
         let mut children: HashMap<&StableName, Vec<&Part>> = HashMap::new();
@@ -173,6 +179,8 @@ impl<'a> Pages<'a> {
         }
         Pages {
             map,
+            reach,
+            routes: routes(map).map(|(_, label)| label).collect(),
             parts,
             paths,
             children,
@@ -190,6 +198,11 @@ impl<'a> Pages<'a> {
     /// The part of a stable name.
     pub(crate) fn part(&self, name: &StableName) -> Option<&'a Part> {
         self.parts.get(name).copied()
+    }
+
+    /// The label of a route.
+    pub fn route(&self, number: u32) -> Option<&'a str> {
+        self.routes.get(usize::try_from(number).ok()?).copied()
     }
 
     /// The path of the page of a part, from the folder of the map.

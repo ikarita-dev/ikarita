@@ -81,7 +81,7 @@ pub fn keep(
     warn_orphans(&all, &made, run.output);
     all.put_into(&mut made, &tree.root)?;
     Ok(Kept {
-        files: map_files(&made.map, &stamp.version),
+        files: map_files(&made.map, &made.reach, &stamp.version),
         changes: all.changes(&old),
         made,
         moved,
@@ -117,7 +117,7 @@ pub fn keep_commit(
     );
     all.put_into(&mut made, &tree.root)?;
     Ok(Kept {
-        files: map_files(&made.map, &stamp.version),
+        files: map_files(&made.map, &made.reach, &stamp.version),
         changes: all.changes(&old),
         made,
         moved: Vec::new(),

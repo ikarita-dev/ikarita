@@ -1,5 +1,12 @@
 # The descriptions of the parts of ikarita-core. Write them with: ikarita describe
 
+["module:ikarita-core::pages::to_check"]
+text = "Writes in the committed map which addresses to check after a change of a template, a controller or a model. A list with more than 16 addresses is one sentence, so a new route does not change many pages."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T02:06:47+09:00
+commit = "31f88ba0fe86e71f8558744d698e63ec4b23538f"
+code = "sha256:e15f877d111eb15f"
+
 ["module:ikarita-core::reach"]
 text = "Finds the routes that reach each file of an app, thus the pages that a person must check after a change. It follows the steps of the readers from each route, first the sure steps and then all."
 by = "claude-code/claude-opus-5-6"

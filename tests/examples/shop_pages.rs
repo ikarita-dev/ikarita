@@ -61,7 +61,7 @@ fn map(name: &str) -> ikarita_core::CoreMap {
 #[test]
 fn the_four_pages_of_example_shop_are_the_pages_of_the_spec() {
     let shop = map("example-shop");
-    let files = map_files(&shop.map, VERSION);
+    let files = map_files(&shop.map, &shop.reach, VERSION);
     let mut pages = spec_pages("09d-committed-map-examples.md");
     pages.extend(spec_pages("09e-committed-map-tests.md"));
     let names: Vec<&str> = pages.iter().map(|(path, _)| path.as_str()).collect();
@@ -106,7 +106,7 @@ const LIMIT: Duration = Duration::from_secs(2);
 fn the_pages_of_example_fleet_are_fast() {
     let fleet = map("example-fleet");
     let started = Instant::now();
-    let files = map_files(&fleet.map, VERSION);
+    let files = map_files(&fleet.map, &fleet.reach, VERSION);
     let took = started.elapsed();
     eprintln!("example-fleet: {} map files took {took:?}", files.len());
     assert!(took < LIMIT, "it took {took:?}");

@@ -11,6 +11,7 @@ use crate::paths::at_or_below;
 mod folders;
 mod layouts;
 mod lines;
+mod objects;
 mod settings;
 mod shown;
 mod stations;

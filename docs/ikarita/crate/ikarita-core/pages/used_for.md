@@ -34,7 +34,7 @@ Indirect: 2 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-core::pages::part_page`](part_page.md) · approximate · `use` line · [`crates/core/src/pages/part_page.rs:13`](../../../../../crates/core/src/pages/part_page.rs#L13)
+- [module `ikarita-core::pages::part_page`](part_page.md) · approximate · `use` line · [`crates/core/src/pages/part_page.rs:14`](../../../../../crates/core/src/pages/part_page.rs#L14)
 
 ## Neighbours
 

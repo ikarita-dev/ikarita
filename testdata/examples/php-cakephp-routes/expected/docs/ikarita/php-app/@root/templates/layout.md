@@ -32,6 +32,10 @@ None.
 
 Indirect: 1 more part, through the parts above.
 
+## Addresses to check
+
+- `default.php`: `/admin`, `/admin/log/{id}`, `/garden-beds`, `/garden-beds/edit/*`, `/garden-beds/view-all/*`, `/seeds/packets`
+
 ## Neighbours
 
 ```mermaid

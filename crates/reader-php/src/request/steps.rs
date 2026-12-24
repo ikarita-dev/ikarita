@@ -1,6 +1,6 @@
-//! The steps of each request of a CakePHP app and of a Laravel app, from its route to the methods, the data, the settings and the pages that it uses (33b, "The pages to check").
+//! The steps of each request of a CakePHP app and of a Laravel app, from its route to the methods, the data, the settings and the pages that it uses (33b, "Release C").
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 use ikarita_model::{ReaderError, RouteStart, StepFact, Stop};
 
@@ -10,7 +10,6 @@ use super::shown::{of_pages, of_templates};
 use super::stations::is_model;
 use super::{Folders, Passes};
 use crate::apps::Source;
-use crate::cake;
 use crate::child::PhpFiles;
 use crate::classes::Classes;
 use crate::parse::{Member, Named as Word, PhpFile, SiteKind};
@@ -35,16 +34,19 @@ impl Context<'_> {
 }
 
 /// The file of one App whose methods are followed.
-struct Code<'c> {
-    context: &'c Context<'c>,
-    at: usize,
-    path: &'c str,
-    file: &'c PhpFile,
-    /// The base classes, the nearest first.
-    bases: Vec<String>,
-    /// True for a class of the data.
-    model: bool,
-    settings: &'c Settings,
+pub(super) struct Code<'c> {
+    pub context: &'c Context<'c>,
+    pub at: usize,
+    pub path: &'c str,
+    pub file: &'c PhpFile,
+    /// The files with the other methods of the class.
+    pub bases: Vec<String>,
+    /// True for a class of the data, and for a trait or a scope beside one.
+    pub model: bool,
+    pub settings: &'c Settings,
+    /// The class of each object of the class: `$name` of a property, and
+    /// `()name` of the result of a method; of the base classes too.
+    pub objects: BTreeMap<String, String>,
 }
 
 pub(super) struct Steps(BTreeSet<StepFact>);
@@ -85,18 +87,22 @@ pub(crate) fn steps(
             };
             // The functions of a file do not say which one runs.
             if !file.decls.is_empty() {
-                let code = Code {
+                let mut code = Code {
                     context,
                     at,
                     path,
                     file,
                     bases: bases(context.files, context.classes, at, path),
-                    model: is_model(context.files, context.classes, at, path),
+                    model: is_model(context.files, context.classes, at, path)
+                        || path.contains("/Models/"),
                     settings: &settings,
+                    objects: BTreeMap::new(),
                 };
+                code.objects = code.objects();
                 code.steps(&mut steps);
             }
         }
+        of_interfaces(context, at, &mut steps);
         of_templates(context, at, &mut steps)?;
     }
     of_pages(context, passes, &mut steps);
@@ -111,6 +117,35 @@ pub(crate) fn steps(
         })
         .collect();
     Ok((steps.0.into_iter().collect(), routes))
+}
+
+/// A call of an interface runs the class that has it; with more than one
+/// class the code does not say which.
+fn of_interfaces(context: &Context<'_>, at: usize, steps: &mut Steps) {
+    let mut classes: BTreeMap<String, Vec<&str>> = BTreeMap::new();
+    for path in &context.kept[at] {
+        let own = context.files.code(path).into_iter();
+        for name in own.flat_map(|file| &file.inside.implements) {
+            if let Some(to) = context.classes.file(at, name) {
+                classes.entry(to).or_default().push(path);
+            }
+        }
+    }
+    let members = |path: &str| {
+        let file = context.files.code(path).into_iter();
+        file.flat_map(|file| file.inside.members.iter().skip(1))
+    };
+    for (interface, paths) in classes {
+        for method in members(&interface) {
+            for path in &paths {
+                if members(path).any(|own| own.name == method.name) {
+                    let from = Stop::member(&interface, &method.name);
+                    let to = Stop::member(path, &method.name);
+                    steps.add(from, to, paths.len() == 1);
+                }
+            }
+        }
+    }
 }
 
 /// The class that has the method of a route: a base class can have it.
@@ -148,7 +183,7 @@ impl Code<'_> {
             }
             self.named(member, steps);
         }
-        if let Some(base) = self.bases.first() {
+        for base in &self.bases {
             steps.add(here(""), Stop::member(base, ""), true);
         }
         // A route can name a method that only a base class has.
@@ -171,7 +206,7 @@ impl Code<'_> {
     }
 
     /// The methods that use a property, with the ones of this class only.
-    fn users(&self, property: &str) -> Vec<&str> {
+    pub(super) fn users(&self, property: &str) -> Vec<&str> {
         let name = property.to_ascii_lowercase();
         let uses = |member: &&Member| {
             let hook = HOOKS.contains(&member.name.as_str());
@@ -187,23 +222,28 @@ impl Code<'_> {
         let hook = HOOKS.contains(&member.name.as_str());
         for (kind, name) in &member.names {
             match kind {
-                SiteKind::Class => {
-                    let holds = self.file.inside.holds.iter();
-                    let of: BTreeSet<&str> = holds
-                        .filter(|(_, class)| class == name)
-                        .map(|(property, _)| property.as_str())
-                        .collect();
-                    self.held(&from, hook || member.name.is_empty(), &of, name, steps);
+                SiteKind::Class | SiteKind::Type => {
+                    let whole = *kind == SiteKind::Class;
+                    let hook = hook || member.name.is_empty();
+                    let objects = self.objects.iter().filter(|(_, class)| *class == name);
+                    let of = objects.filter_map(|(object, _)| object.strip_prefix('$'));
+                    self.held((&from, hook), &of.collect(), (name, whole), steps);
+                }
+                SiteKind::Call => {
+                    if let Some((class, method)) = self.call(name)
+                        && let Some(to) = self.file_of(class)
+                    {
+                        steps.add(from.clone(), Stop::member(&to, method), true);
+                        steps.add(from.clone(), Stop::member(&to, ""), true);
+                    }
                 }
                 SiteKind::Member => {
                     // A property of a base class: its object is of its class.
-                    for base in &self.bases {
-                        let Some(file) = self.context.files.code(base) else {
-                            continue;
-                        };
-                        for (_, class) in file.inside.holds.iter().filter(|(own, _)| own == name) {
-                            self.class(&from, class, steps);
-                        }
+                    let object = self.objects.get(&format!("${name}"));
+                    if let Some(class) = object
+                        && !hook
+                    {
+                        self.to(&from, (class, false), true, steps);
                     }
                     if self.has(name) && *name != member.name {
                         steps.add(from.clone(), Stop::member(self.path, name), true);
@@ -230,21 +270,23 @@ impl Code<'_> {
             let at = self.file.inside.at(*line);
             at.is_some_and(|at| at.name == member.name)
         };
-        let words = self.file.conventions.iter();
-        for word in words.filter(|word| inside(&word.line)) {
-            let apps = &self.context.run.apps;
-            let Some(class) = cake::class_of(apps, self.at, self.file, word) else {
-                continue;
-            };
+        let words = self.conventions().filter(|(word, _)| inside(&word.line));
+        for (word, class) in words {
             // `loadModel('Orders')` gives `$this->Orders`; a component runs
             // for each action.
             let last = word.word.rsplit('.').next().unwrap_or_default();
             let last = last.to_ascii_lowercase();
-            let of = match word.named {
-                Word::Table => BTreeSet::from([last.as_str()]),
-                _ => BTreeSet::new(),
+            let (of, whole) = match word.named {
+                // `fetchTable` gives the table to the line that asks for it.
+                Word::Table
+                    if !word.written.starts_with("loadModel") && self.users(&last).is_empty() =>
+                {
+                    (BTreeSet::new(), true)
+                }
+                Word::Table => (BTreeSet::from([last.as_str()]), true),
+                _ => (BTreeSet::new(), false),
             };
-            self.held(&from, hook, &of, &class, steps);
+            self.held((&from, hook), &of, (&class, whole), steps);
         }
         let settings: Vec<(String, u32)> = self.of_lines(&self.file.uses_settings, inside);
         let constants: Vec<(String, u32)> = self.of_lines(&self.file.constants, inside);
@@ -258,48 +300,5 @@ impl Code<'_> {
             .filter(|(_, line)| inside(line))
             .cloned()
             .collect()
-    }
-
-    /// A class whose object a property holds: the methods that use the
-    /// property reach it, and with none each method does.
-    fn held(
-        &self,
-        from: &Stop,
-        for_all: bool,
-        properties: &BTreeSet<&str>,
-        class: &str,
-        steps: &mut Steps,
-    ) {
-        let users: BTreeSet<&str> = properties
-            .iter()
-            .filter(|_| for_all)
-            .flat_map(|property| self.users(property))
-            .collect();
-        if users.is_empty() {
-            // A method of a class below can use the property.
-            let sure = properties.is_empty() || !for_all;
-            self.to(from, class, sure, steps);
-        }
-        for member in users {
-            self.class(&Stop::member(self.path, member), class, steps);
-        }
-    }
-
-    fn class(&self, from: &Stop, class: &str, steps: &mut Steps) {
-        self.to(from, class, true, steps);
-    }
-
-    fn to(&self, from: &Stop, class: &str, sure: bool, steps: &mut Steps) {
-        let context = self.context;
-        let Some(to) = context.classes.file(self.at, class) else {
-            return;
-        };
-        // The relations between the tables would join each page with each
-        // table (D788); only the row of a table goes with it.
-        let model = self.model && is_model(context.files, context.classes, self.at, &to);
-        if model && !to.contains("/Entity/") {
-            return;
-        }
-        steps.add(from.clone(), Stop::file(&to), sure);
     }
 }

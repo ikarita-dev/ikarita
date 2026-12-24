@@ -30,12 +30,13 @@ None.
 - [module `ikarita-reader-php::parse::setting_names`](setting_names.md) · approximate · path in the code · [`crates/reader-php/src/parse/members.rs:104`](../../../../../crates/reader-php/src/parse/members.rs#L104)
 - [module `ikarita-reader-php::parse::value`](value.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parse/members.rs:6`](../../../../../crates/reader-php/src/parse/members.rs#L6)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-php::parse::annotation`](annotation.md) · approximate · `use` line · [`crates/reader-php/src/parse/annotation.rs:1`](../../../../../crates/reader-php/src/parse/annotation.rs#L1)
-- [module `ikarita-reader-php::parse::inside`](inside.md) · approximate · `use` line · [`crates/reader-php/src/parse/inside.rs:8`](../../../../../crates/reader-php/src/parse/inside.rs#L8)
+- [module `ikarita-reader-php::parse::calls`](calls.md) · approximate · `use` line · [`crates/reader-php/src/parse/calls.rs:8`](../../../../../crates/reader-php/src/parse/calls.rs#L8)
+- [module `ikarita-reader-php::parse::inside`](inside.md) · approximate · `use` line · [`crates/reader-php/src/parse/inside.rs:9`](../../../../../crates/reader-php/src/parse/inside.rs#L9)
 - [module `ikarita-reader-php::parse::walk`](walk.md) · approximate · `use` line · [`crates/reader-php/src/parse/walk.rs:11`](../../../../../crates/reader-php/src/parse/walk.rs#L11)
 
 ## Neighbours
@@ -43,6 +44,7 @@ Indirect: 3 more parts, through the parts above.
 ```mermaid
 flowchart TB
   crate__ikarita_reader_php__parse__annotation["module annotation"]
+  crate__ikarita_reader_php__parse__calls["module calls"]
   crate__ikarita_reader_php__parse__eval["module eval"]
   crate__ikarita_reader_php__parse__inside["module inside"]
   crate__ikarita_reader_php__parse__members["module members"]:::this
@@ -51,6 +53,7 @@ flowchart TB
   crate__ikarita_reader_php__parse__value["module value"]
   crate__ikarita_reader_php__parse__walk["module walk"]
   crate__ikarita_reader_php__parse__annotation -.-> crate__ikarita_reader_php__parse__members
+  crate__ikarita_reader_php__parse__calls -.-> crate__ikarita_reader_php__parse__members
   crate__ikarita_reader_php__parse__inside -.-> crate__ikarita_reader_php__parse__members
   crate__ikarita_reader_php__parse__members -.-> crate__ikarita_reader_php__parse__eval
   crate__ikarita_reader_php__parse__members -.-> crate__ikarita_reader_php__parse__inside

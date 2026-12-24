@@ -154,6 +154,13 @@ at = 2026-12-24T07:56:46+09:00
 commit = "4319349043245c32d509200b435e2e7aa61683ce"
 code = "sha256:a6b22a1f01961c25"
 
+["module:ikarita-reader-php::parse::calls"]
+text = "Finds for each call in a PHP method the class of its object, so that a request goes on to one method and not to a complete class."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T02:06:48+09:00
+commit = "31f88ba0fe86e71f8558744d698e63ec4b23538f"
+code = "sha256:af575e7496f35dfc"
+
 ["module:ikarita-reader-php::parse::collect"]
 text = "Walks a PHP file a second time, only when it can hold an address or a read of a file, and keeps its texts, its calls and the values of its names."
 by = "claude-code/claude-opus-5-6"
@@ -211,11 +218,11 @@ commit = "5cf977140fc683184f58d3266e8aea2eb9d126bd"
 code = "sha256:d1b3aa1799a44153"
 
 ["module:ikarita-reader-php::parse::inside"]
-text = "Reads which classes, functions, properties and layouts each method of a PHP file names. The path of a request needs this to follow one method and not the whole file."
+text = "Reads what each method of a PHP class names: other methods, classes, tables, templates and settings. The path of a request needs it to go from one method to the next one."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-25T01:13:44+09:00
-commit = "57fb140ffabb306a09c959f9f217bcd95a00aa56"
-code = "sha256:edfec7c44d76a6f6"
+at = 2026-12-25T02:06:49+09:00
+commit = "31f88ba0fe86e71f8558744d698e63ec4b23538f"
+code = "sha256:081f3a50a4bfc4ac"
 
 ["module:ikarita-reader-php::parse::members"]
 text = "Takes from a PHP class its methods, its attributes, the views that it names and the texts that name a command."
@@ -337,11 +344,11 @@ commit = "f5d29a10829f1ad4db6a2924994b30c41cd22b0d"
 code = "sha256:dfc322f695bce227"
 
 ["module:ikarita-reader-php::request::layouts"]
-text = "Finds the layout around each page of a CakePHP app, also when the code names none."
+text = "Finds the layout around each page of a CakePHP or Laravel app, also when the code of CakePHP does not name it."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-25T01:13:45+09:00
-commit = "57fb140ffabb306a09c959f9f217bcd95a00aa56"
-code = "sha256:68c223aeb2175df5"
+at = 2026-12-25T02:06:53+09:00
+commit = "31f88ba0fe86e71f8558744d698e63ec4b23538f"
+code = "sha256:94ad586889e39213"
 
 ["module:ikarita-reader-php::request::lines"]
 text = "Makes the lines on the path of a request: a route runs code, code shows a page or sends an e-mail, a template includes another one or loads a script, and code uses a setting."
@@ -349,6 +356,13 @@ by = "claude-code/claude-opus-5-6"
 at = 2026-12-24T20:09:11+09:00
 commit = "f5d29a10829f1ad4db6a2924994b30c41cd22b0d"
 code = "sha256:86244f921a8a6cbd"
+
+["module:ikarita-reader-php::request::objects"]
+text = "Knows the class behind each property, table and component of a CakePHP or Laravel class, and which method a call of it runs."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T02:06:50+09:00
+commit = "31f88ba0fe86e71f8558744d698e63ec4b23538f"
+code = "sha256:cf88798e51436357"
 
 ["module:ikarita-reader-php::request::settings"]
 text = "Finds the file that gives each setting and each constant of a CakePHP app or a Laravel app. It never keeps a value."
@@ -372,11 +386,11 @@ commit = "f5d29a10829f1ad4db6a2924994b30c41cd22b0d"
 code = "sha256:043c4d723695908f"
 
 ["module:ikarita-reader-php::request::steps"]
-text = "Follows the methods of a CakePHP or Laravel app: from a route to the controller, the data and the settings that the method uses."
+text = "Joins the methods of a CakePHP or Laravel app to the methods, templates and settings that they use, each step exact or approximate. The list of the addresses to check comes from these steps."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-25T01:13:45+09:00
-commit = "57fb140ffabb306a09c959f9f217bcd95a00aa56"
-code = "sha256:e3d9c0a007c4b6f1"
+at = 2026-12-25T02:06:51+09:00
+commit = "31f88ba0fe86e71f8558744d698e63ec4b23538f"
+code = "sha256:49dd6b444aedb7e6"
 
 ["module:ikarita-reader-php::request::templates"]
 text = "Reads which templates and which files for the browser one template of CakePHP or Blade names."

@@ -22,7 +22,7 @@ Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 57fb140.
 
 The doc comment:
 
-> The routes that reach each file, from the steps of the readers (33b, "The pages to check"): it answers which addresses a person must check after a change of a file.
+> The routes that reach each file, from the steps of the readers (33b, "Release C"): it answers which addresses a person must check after a change of a file.
 
 ## Entry points and pages
 
@@ -38,8 +38,9 @@ Indirect: 26 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita-core::build`](build.md) · approximate · `use` line, path in the code · [`crates/core/src/build.rs:23`](../../../../crates/core/src/build.rs#L23)
+- [module `ikarita-core::pages`](pages.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/pages.rs:25`](../../../../crates/core/src/pages.rs#L25)
 
-Indirect: 22 more parts, through the parts above.
+Indirect: 21 more parts, through the parts above.
 
 ## Neighbours
 
@@ -47,9 +48,11 @@ Indirect: 22 more parts, through the parts above.
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_core__build["module build"]
+  crate__ikarita_core__pages["module pages"]
   crate__ikarita_core__reach["module reach"]:::this
   crate__ikarita_core__run["module run"]
   crate__ikarita_core__build -.-> crate__ikarita_core__reach
+  crate__ikarita_core__pages -.-> crate__ikarita_core__reach
   crate__ikarita_core__reach -.-> crate__ikarita_model
   crate__ikarita_core__reach -.-> crate__ikarita_core__run
   classDef this stroke-width:3px

@@ -31,6 +31,11 @@ None.
 
 Indirect: 1 more part, through the parts above.
 
+## Addresses to check
+
+- `book_row.php`: `/`, `/books`, `/books/{id}`, `/books/{id}/lend`
+- `loans.php`: `/books/{id}`, `/books/{id}/lend`, `/members/{id}`
+
 ## Neighbours
 
 ```mermaid

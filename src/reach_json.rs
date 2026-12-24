@@ -1,4 +1,4 @@
-//! The routes that reach each file, in a snapshot (14a, "The pages to check"; 33b): the JSON form of the core data.
+//! The routes that reach each file, in a snapshot (14a, "The top level"; 33b): the JSON form of the core data.
 
 use ikarita_core::Reach;
 

@@ -1,4 +1,4 @@
-//! The path of one request from its route to each file that it uses (33b, "The pages to check"): the steps that a reader gives, which the core follows back from a file to the routes.
+//! The path of one request from its route to each file that it uses (33b, "Release C"): the steps that a reader gives, which the core follows back from a file to the routes.
 
 use crate::map::Place;
 use crate::stable_name::StableName;

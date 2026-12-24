@@ -31,6 +31,10 @@ None.
 
 Indirect: 1 more part, through the parts above.
 
+## Addresses to check
+
+- `home.blade.php`: `/`
+
 ## Neighbours
 
 ```mermaid

@@ -162,7 +162,7 @@ fn with(entries: &[(&str, Entry)]) -> CoreMap {
 }
 
 fn page(made: &CoreMap, path: &str) -> String {
-    let files = map_files(&made.map, "1.2.3");
+    let files = map_files(&made.map, &made.reach, "1.2.3");
     let file = files.iter().find(|file| file.path == path).expect(path);
     String::from_utf8(file.bytes.clone()).expect("text")
 }

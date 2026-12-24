@@ -32,6 +32,10 @@ None.
 - [CakePHP controllers `src/Controller`](../../+c+ontroller.md) · approximate · 3 relations of parts inside · [`src/Controller/Admin/ReportsController.php:14`](../../../../../../../src/Controller/Admin/ReportsController.php#L14)
 - [folder `src/Service`](../../+s+ervice.md) · approximate · 1 relation of a part inside · [`src/Service/Lender.php:14`](../../../../../../../src/Service/Lender.php#L14)
 
+## Addresses to check
+
+- `/admin/reports`, `/books/{id}`, `/books/{id}/lend`, `/members/{id}`
+
 ## Neighbours
 
 ```mermaid

@@ -28,6 +28,10 @@ None.
 
 - [folder `src`](../../src.md) · exact · 2 relations of parts inside · [`src/Controller/Admin/DashboardController.php:10`](../../../../../../src/Controller/Admin/DashboardController.php#L10)
 
+## Addresses to check
+
+- `index.php`: `/admin`, `/admin/log/{id}`
+
 ## Neighbours
 
 ```mermaid

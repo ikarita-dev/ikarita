@@ -29,6 +29,10 @@ None.
 
 - [CakePHP controllers `src/Controller`](../+c+ontroller.md) · exact · 1 relation of a part inside · [`src/Controller/BooksController.php:5`](../../../../../../src/Controller/BooksController.php#L5)
 
+## Addresses to check
+
+- `/books/{id}/lend`
+
 ## Neighbours
 
 ```mermaid

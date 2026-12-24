@@ -3,6 +3,7 @@ use tree_sitter::{Node, Parser, Tree};
 
 mod address;
 mod annotation;
+mod calls;
 mod collect;
 mod convention;
 mod doc;

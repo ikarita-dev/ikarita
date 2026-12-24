@@ -31,6 +31,10 @@ Indirect: 1 more part, through the parts above.
 
 - [CakePHP controllers `src/Controller`](../../+c+ontroller.md) · approximate · 1 relation of a part inside · [`src/Controller/MembersController.php:12`](../../../../../../../src/Controller/MembersController.php#L12)
 
+## Addresses to check
+
+- `/members`, `/members/{id}`
+
 ## Neighbours
 
 ```mermaid

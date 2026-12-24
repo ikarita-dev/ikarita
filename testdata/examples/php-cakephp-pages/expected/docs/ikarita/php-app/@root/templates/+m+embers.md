@@ -31,6 +31,11 @@ Indirect: 1 more part, through the parts above.
 
 - [folder `src`](../src.md) · exact · 1 relation of a part inside · [`src/Controller/MembersController.php:10`](../../../../../src/Controller/MembersController.php#L10)
 
+## Addresses to check
+
+- `index.php`: `/members`
+- `view.php`: `/members/{id}`
+
 ## Neighbours
 
 ```mermaid

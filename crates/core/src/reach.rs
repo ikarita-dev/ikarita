@@ -1,4 +1,4 @@
-//! The routes that reach each file, from the steps of the readers (33b, "The pages to check"): it answers which addresses a person must check after a change of a file.
+//! The routes that reach each file, from the steps of the readers (33b, "Release C"): it answers which addresses a person must check after a change of a file.
 
 use std::collections::{BTreeMap, HashMap};
 

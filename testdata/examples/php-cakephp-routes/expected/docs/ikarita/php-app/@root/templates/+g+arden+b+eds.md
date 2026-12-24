@@ -28,6 +28,13 @@ None.
 
 - [folder `src`](../src.md) · exact · 1 relation of a part inside · [`src/Controller/GardenBedsController.php:15`](../../../../../src/Controller/GardenBedsController.php#L15)
 
+## Addresses to check
+
+- `edit.php`: approximate: `/garden-beds/edit/*`
+- `form.php`: `/garden-beds/edit/*`
+- `index.php`: `/garden-beds`
+- `view_all.php`: `/garden-beds/view-all/*`
+
 ## Neighbours
 
 ```mermaid
