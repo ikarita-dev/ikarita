@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-24"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T03:56:29+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T07:38:49+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -147,7 +147,7 @@ The plan of the owner of 2026-12-23 (PHP, then Python) is built. Next:
   repositories), #20 (polish the grid of dots; it waits for the end of the
   holidays).
 - **Sizes:** the data and the HTML of the page `example-fleet` are 283 928 of
-  285 000 bytes. The page script and style in mode `local` are 169 503 of
+  285 000 bytes. The page script and style in mode `local` are 169 626 of
   192 000 bytes, with no comments (D785). The page of one very large app is 11.8 MB.
 - **An idea, not built:** a speed test that compares 500 and 1 000 files on one
   machine, so that it finds a slower tool and not a slower machine.
