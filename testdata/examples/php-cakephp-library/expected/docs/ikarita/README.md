@@ -41,6 +41,7 @@ In [CakePHP app `.`](php-app/@root.md):
 - the database engine that the environment chooses: the map shows the default of the configuration
   - [`config/app.php:8`](../../config/app.php#L8)
 - the difference between a read and a write
+- the path of a request in an app of a framework other than CakePHP and Laravel
 
 ## Descriptions
 

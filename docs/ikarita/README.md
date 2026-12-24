@@ -79,6 +79,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - static folders of Rust code in a library other than tower-http, Actix, Rocket, Warp, rust-embed and include_dir
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
+- the path of a request in an app of a framework other than CakePHP and Laravel
 - variables and secrets of a Worker
   - [`share-service/wrangler.toml:60`](../../share-service/wrangler.toml#L60)
   - [`share-service/wrangler.toml:69`](../../share-service/wrangler.toml#L69)
