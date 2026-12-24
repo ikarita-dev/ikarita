@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T03:56:29+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T06:58:56+09:00" }
 ---
 
 ## Question
@@ -811,6 +811,14 @@ and the snapshot has version 13 (D786):
     changed: tested by `map` and by the hook, with a text for each part of ten
     examples (seven with PHP, one each with Rust and Python, and
     `example-shop`). A real change of the code gives the mark.
+- **A fault that the new speed test found (D800).** The walk from each route
+  went two times through each stop of the map, so a large PHP app needed more
+  time with each route: the growth of PHP was 6.26 (at most 4) in the debug
+  build. A route now costs only its own way. In the page, a box counts the
+  addresses of the app no more: the view Change of a folder with 250 controllers
+  and 2 000 routes needs 100 ms in place of 175 ms. The map, the page data and
+  the committed pages of ten public PHP apps and of each example are the same
+  before and after.
 - **The packages.** `cargo package` makes the fifteen crates and builds each one.
   `cargo install` of the unpacked packages, in an empty folder and with the
   versions of the lock file, gives a command that makes, checks and opens a map.
