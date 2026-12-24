@@ -36,9 +36,11 @@ fn the_script_has_the_words_of_the_marks_the_summary_and_the_compared_point() {
         "'Select a part to see what can break if you change it.'",
         // 12c, "The sentence of the impact view".
         "' If you change '",
-        "'part that uses it', 'parts that use it')} may break.`",
+        "'part that uses it', 'parts that use it')} may break${",
+        "`, and ${users.more} more through them`",
+        "'Select a part to see its lines.'",
         "'Nothing on the map uses '",
-        "' It needs no other part on the map.'",
+        "' It uses no other part on the map.'",
         // 12e, "Not looked for here".
         "'Not looked for here'",
         // 13a, "The words".
@@ -68,9 +70,9 @@ fn the_script_has_the_words_of_the_marks_the_summary_and_the_compared_point() {
         "'The part changed, and its description did not.'",
         "'a new relation: a \"+\" sign on the line'",
         "'a removed relation: a \"−\" sign, and the line is dashed'",
-        "'a relation that did not change: quieter in this view'",
+        "'a relation that did not change: quieter, or hidden in a picture with many lines'",
         "'▲ used by, direct: it uses the selected part'",
-        "'▲ used by, indirect: through other parts'",
+        "'▲ used by, indirect: through other parts. Point at it to see the way.'",
         "'▼ uses, direct: the selected part uses it'",
         "'▼ uses, indirect: through other parts'",
     ] {

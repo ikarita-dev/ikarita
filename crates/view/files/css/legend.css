@@ -71,8 +71,9 @@
 .sample { display: inline-block; margin-top: 2px; }
 .sample.box { width: 26px; height: 16px; border: 2px solid var(--mk, var(--box-line)); background: var(--mk-wash, var(--box)); }
 .sample.box.m-removed { border-style: dashed; }
-.sample.box.m-affected { border-style: dotted; }
-.sample.box.indirect { border-width: 1px; background: var(--box); }
+.sample.box.m-affected { border-style: dotted; background: var(--box); }
+.sample.box.indirect, .sample.box.i-uses { border-width: 1px; background: var(--box); }
+.sample.box.i-uses.indirect { opacity: 0.5; }
 .sample.box.outside { border: 1px solid var(--line-bright); background: var(--box-out); }
 .sample.line { position: relative; width: 26px; height: 0; margin-top: 9px; border-top: 2px solid var(--accent); opacity: var(--rest); }
 .sample.line.dashed { border-top-style: dashed; }

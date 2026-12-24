@@ -133,10 +133,10 @@ test('the impact view says what can break if you change the selected part', asyn
   await expect(page.locator('#note .help')).toHaveText('Select a part to see what can break if you change it.');
   await expect(line).toHaveCount(0);
   for (const [part, words] of [
-    ['crate:shop-core', '▲ If you change shop-core, 5 parts that use it may break. It needs no other part on the map.'],
-    ['crate:shop-notify', '▲ If you change shop-notify, 1 part that uses it may break. ▼ It needs 1 part.'],
-    ['crate:shop-admin', 'Nothing on the map uses shop-admin. ▼ It needs 4 parts.'],
-    ['go-module:tools/sync', 'Nothing on the map uses tools/sync. It needs no other part on the map.'],
+    ['crate:shop-core', '▲ If you change shop-core, 5 parts that use it may break. It uses no other part on the map.'],
+    ['crate:shop-notify', '▲ If you change shop-notify, 1 part that uses it may break. ▼ It uses 1 part.'],
+    ['crate:shop-admin', 'Nothing on the map uses shop-admin. ▼ It uses 2 parts.'],
+    ['go-module:tools/sync', 'Nothing on the map uses tools/sync. It uses no other part on the map.'],
   ]) {
     await goTo(page, `view=impact&sel=${part}`);
     await expect(line).toHaveText(words);

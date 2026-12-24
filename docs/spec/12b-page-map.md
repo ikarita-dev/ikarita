@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the map of a level"
 description: "Specifies how the page draws one level from its places: the SVG structure, the box of a part line by line, the shape of each role, the box of the open part and the frame, the outside box, the line and its arrow head, the pointer and the click, and the fit, the size and the move of the picture."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T20:54:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T03:31:43+09:00" }
 ---
 
 This file specifies how the interactive page draws one level. The page
@@ -268,6 +268,7 @@ fill); the arrow head.
   `--accent`, 2 points wide, strength 1 (D93, D115).
 - The lines of the selected part, in the structure view and in the change
   view: `--accent`, 2.8 points wide, strength 1 (D93, D115).
+- A picture with many lines has faint lines at rest (below).
 - A line with one of these looks is drawn after the other lines, so it is
   above them. The boxes are always above the lines.
 - The arrow head is a filled triangle in the colour of the line, with its
@@ -281,6 +282,30 @@ fill); the arrow head.
   [The card](/spec/12e-page-card.md)).
 - The pointer on a line shows its title, as the browser shows a tooltip.
   A click on a line does nothing. A line takes no focus.
+
+## A picture with many lines
+
+Above **40 lines** in the view, a picture is a net: a person cannot follow
+one line in it. Such a picture has many lines (D840, D842):
+
+- At rest, in the structure view and in the impact view with no selected
+  part, each line has the strength 0.13. The lines then show where the
+  relations are, and no more.
+- A part under the pointer (on the map or in the tree), with the focus of
+  the keyboard, or selected shows its lines with the looks above, and the
+  lines of the other parts do not show. When the pointer leaves, the box
+  with the focus of the keyboard shows its lines again.
+- The note under the bar says `Select a part to see its lines.` in the
+  structure view and in the change view ([The interactive page](/spec/12a-interactive-page.md)).
+  The words name no pointer: a tap on a touch screen selects a part too.
+- The change view and the impact view show the lines of their answer
+  ([The views](/spec/12c-page-views.md)).
+
+The boxes, their contrast and the places do not change, and a picture with
+40 lines or fewer keeps its lines. The picture of a request
+([33a](/spec/33a-request-map.md)) keeps its own rule for quiet lines. The
+rule is only a rule of the drawing: the snapshot and the committed map have
+the same relations as before.
 
 ## Where a line meets a box
 
