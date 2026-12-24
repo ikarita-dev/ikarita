@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: modules, descriptions and files"
 description: "How the Rust reader of ikarita v0 finds the module tree of each crate, makes the module parts, reads the descriptions of crates and modules, and gives the files of each part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:17:09+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T02:33:06+09:00" }
 ---
 
 This file is the second of four files on the Rust reader. It specifies the
@@ -348,10 +348,12 @@ D156, D163), one request for each file, in the order in which the walk
 and the patterns need the files:
 
 - **The request** is `{"path": <the path of the file>, "patterns":
-  [<identifier>, …], "file": <bool>}`: the patterns of the crate whose
+  [<identifier>, …], "file": <bool>, "outline": <bool>}`: the patterns of the crate whose
   summaries the reply holds (in the order of 04d), and `file` true when
   the walk needs the facts of the file (false for a file that the walk of
-  another crate parsed before, for its summaries only).
+  another crate parsed before, for its summaries only). `outline` is true
+  in a crate that the reader follows for the path of a request
+  ([33d](/spec/33d-request-map-rust-work.md)).
 - **The child** reads the file from the root of the tree (a file larger
   than 8 MiB is refused with no read), parses it as the sections above
   say, takes the summary of each pattern of the request from the tree
@@ -361,7 +363,8 @@ and the patterns need the files:
   asks for them: its flags, its inner doc attributes, its `mod` items
   with the bodies of the modules written inside it, and the code of each
   scope of 04c) and the summaries (`summaries`, or null when the request
-  has no pattern or `syn` did not parse the file).
+  has no pattern or `syn` did not parse the file), and the outline of the
+  functions of the file (`outline`, or null).
 - **When the child stops** on a file, the file is a file that a limit
   refuses (above), with no module and no summary, and the walk goes on.
   The run of the reader stops with `Internal` only when a child fails

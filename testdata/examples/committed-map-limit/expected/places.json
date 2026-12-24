@@ -2,15 +2,15 @@
   "now": [
     {
       "open": null,
-      "width": 989,
-      "height": 478,
+      "width": 672,
+      "height": 502,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 929,
-        "height": 342,
-        "heightNow": 342
+        "width": 567,
+        "height": 366,
+        "heightNow": 366
       },
       "head": {
         "x": 44,
@@ -23,22 +23,35 @@
         {
           "name": null,
           "text": "committed-map-limit",
-          "x": 323.9,
+          "x": 249.9,
           "y": 30,
           "width": 172.2,
           "height": 34
         }
       ],
-      "contains": "M410 64C410 95 158.4 95 158.4 126L158.4 142L158.4 148",
+      "contains": "M336 64C336 95 158.4 95 158.4 126L158.4 142L158.4 148",
       "boxes": [
+        {
+          "part": "dir:crates",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 50,
+          "y": 188,
+          "width": 527,
+          "height": 300,
+          "look": "frame",
+          "name": "crates/"
+        },
         {
           "part": "crate:limit-boxes",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 70,
-          "y": 202,
+          "x": 115,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -48,8 +61,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 308,
-          "y": 202,
+          "x": 353,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -58,9 +71,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 546,
-          "y": 202,
+          "row": 3,
+          "x": 115,
+          "y": 376,
           "width": 204,
           "height": 96
         },
@@ -70,36 +83,25 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 308,
-          "y": 352,
+          "x": 353,
+          "y": 376,
           "width": 204,
           "height": 96
         }
       ],
-      "lines": [],
-      "quiet": {
-        "width": 145,
-        "boxes": [
-          [
-            "crates",
-            790,
-            182,
-            "42 parts inside"
-          ]
-        ]
-      }
+      "lines": []
     },
     {
       "open": "crate:limit-boxes",
-      "width": 1227,
-      "height": 628,
+      "width": 1094,
+      "height": 652,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 1167,
-        "height": 492,
-        "heightNow": 492
+        "width": 1016,
+        "height": 516,
+        "heightNow": 516
       },
       "head": {
         "x": 44,
@@ -112,7 +114,7 @@
         {
           "name": null,
           "text": "committed-map-limit",
-          "x": 362,
+          "x": 380,
           "y": 30,
           "width": 172.2,
           "height": 34
@@ -120,22 +122,35 @@
         {
           "name": "crate:limit-boxes",
           "text": "limit-boxes",
-          "x": 568.2,
+          "x": 586.2,
           "y": 30,
           "width": 127.8,
           "height": 34
         }
       ],
-      "contains": "M632.1 64C632.1 95 158.4 95 158.4 126L158.4 142L158.4 148",
+      "contains": "M650.1 64C650.1 95 158.4 95 158.4 126L158.4 142L158.4 148",
       "boxes": [
+        {
+          "part": "dir:crates/limit-boxes/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 50,
+          "y": 188,
+          "width": 976,
+          "height": 450,
+          "look": "frame",
+          "name": "src/"
+        },
         {
           "part": "module:limit-boxes::a1",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 70,
-          "y": 202,
+          "x": 88,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -145,8 +160,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 308,
-          "y": 202,
+          "x": 326,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -156,8 +171,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 546,
-          "y": 202,
+          "x": 564,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -167,8 +182,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 784,
-          "y": 202,
+          "x": 802,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -178,8 +193,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 70,
-          "y": 352,
+          "x": 88,
+          "y": 376,
           "width": 204,
           "height": 96
         },
@@ -189,8 +204,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 308,
-          "y": 352,
+          "x": 326,
+          "y": 376,
           "width": 204,
           "height": 96
         },
@@ -200,8 +215,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 546,
-          "y": 352,
+          "x": 564,
+          "y": 376,
           "width": 204,
           "height": 96
         },
@@ -211,8 +226,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 784,
-          "y": 352,
+          "x": 802,
+          "y": 376,
           "width": 204,
           "height": 96
         },
@@ -222,8 +237,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 189,
-          "y": 502,
+          "x": 207,
+          "y": 526,
           "width": 204,
           "height": 96
         },
@@ -233,8 +248,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 427,
-          "y": 502,
+          "x": 445,
+          "y": 526,
           "width": 204,
           "height": 96
         },
@@ -244,8 +259,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 665,
-          "y": 502,
+          "x": 683,
+          "y": 526,
           "width": 204,
           "height": 96
         }
@@ -255,10 +270,10 @@
           "from": "module:limit-boxes::a1",
           "to": "module:limit-boxes::m1",
           "removed": false,
-          "path": "M172 298L172 345",
+          "path": "M190 322L190 369",
           "arrow": {
-            "x": 172,
-            "y": 352,
+            "x": 190,
+            "y": 376,
             "direction": "down"
           }
         },
@@ -266,10 +281,10 @@
           "from": "module:limit-boxes::a2",
           "to": "module:limit-boxes::m2",
           "removed": false,
-          "path": "M410 298L410 345",
+          "path": "M428 322L428 369",
           "arrow": {
-            "x": 410,
-            "y": 352,
+            "x": 428,
+            "y": 376,
             "direction": "down"
           }
         },
@@ -277,10 +292,10 @@
           "from": "module:limit-boxes::a3",
           "to": "module:limit-boxes::m3",
           "removed": false,
-          "path": "M886 298L886 345",
+          "path": "M904 322L904 369",
           "arrow": {
-            "x": 886,
-            "y": 352,
+            "x": 904,
+            "y": 376,
             "direction": "down"
           }
         },
@@ -288,10 +303,10 @@
           "from": "module:limit-boxes::a4",
           "to": "module:limit-boxes::m4",
           "removed": false,
-          "path": "M648 298L648 345",
+          "path": "M666 322L666 369",
           "arrow": {
-            "x": 648,
-            "y": 352,
+            "x": 666,
+            "y": 376,
             "direction": "down"
           }
         },
@@ -299,10 +314,10 @@
           "from": "module:limit-boxes::m1",
           "to": "module:limit-boxes::z1",
           "removed": false,
-          "path": "M172 448C172 471.5 252.2 471.5 252.2 495",
+          "path": "M190 472C190 495.5 270.2 495.5 270.2 519",
           "arrow": {
-            "x": 252.2,
-            "y": 502,
+            "x": 270.2,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -310,10 +325,10 @@
           "from": "module:limit-boxes::m2",
           "to": "module:limit-boxes::z2",
           "removed": false,
-          "path": "M410 448C410 471.5 529 471.5 529 495",
+          "path": "M428 472C428 495.5 547 495.5 547 519",
           "arrow": {
-            "x": 529,
-            "y": 502,
+            "x": 547,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -321,10 +336,10 @@
           "from": "module:limit-boxes::m3",
           "to": "module:limit-boxes::z3",
           "removed": false,
-          "path": "M886 448C886 471.5 767 471.5 767 495",
+          "path": "M904 472C904 495.5 785 495.5 785 519",
           "arrow": {
-            "x": 767,
-            "y": 502,
+            "x": 785,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -332,37 +347,26 @@
           "from": "module:limit-boxes::m4",
           "to": "module:limit-boxes::z1",
           "removed": false,
-          "path": "M648 448C648 471.5 329.8 471.5 329.8 495",
+          "path": "M666 472C666 495.5 347.8 495.5 347.8 519",
           "arrow": {
-            "x": 329.8,
-            "y": 502,
+            "x": 347.8,
+            "y": 526,
             "direction": "down"
           }
         }
-      ],
-      "quiet": {
-        "width": 145,
-        "boxes": [
-          [
-            "crates/limit-boxes/src",
-            1028,
-            182,
-            "11 parts inside"
-          ]
-        ]
-      }
+      ]
     },
     {
       "open": "crate:limit-drawn",
-      "width": 1227,
-      "height": 778,
+      "width": 1094,
+      "height": 802,
       "rowCount": 6,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 1167,
-        "height": 642,
-        "heightNow": 642
+        "width": 1016,
+        "height": 666,
+        "heightNow": 666
       },
       "head": {
         "x": 44,
@@ -375,7 +379,7 @@
         {
           "name": null,
           "text": "committed-map-limit",
-          "x": 362,
+          "x": 380,
           "y": 30,
           "width": 172.2,
           "height": 34
@@ -383,22 +387,35 @@
         {
           "name": "crate:limit-drawn",
           "text": "limit-drawn",
-          "x": 568.2,
+          "x": 586.2,
           "y": 30,
           "width": 127.8,
           "height": 34
         }
       ],
-      "contains": "M632.1 64C632.1 95 158.4 95 158.4 126L158.4 142L158.4 148",
+      "contains": "M650.1 64C650.1 95 158.4 95 158.4 126L158.4 142L158.4 148",
       "boxes": [
+        {
+          "part": "dir:crates/limit-drawn/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 50,
+          "y": 188,
+          "width": 976,
+          "height": 600,
+          "look": "frame",
+          "name": "src/"
+        },
         {
           "part": "module:limit-drawn::t3",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 70,
-          "y": 202,
+          "x": 88,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -408,8 +425,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 308,
-          "y": 202,
+          "x": 326,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -419,8 +436,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 546,
-          "y": 202,
+          "x": 564,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -430,8 +447,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 784,
-          "y": 202,
+          "x": 802,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -441,8 +458,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 427,
-          "y": 352,
+          "x": 445,
+          "y": 376,
           "width": 204,
           "height": 96
         },
@@ -452,8 +469,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 70,
-          "y": 502,
+          "x": 88,
+          "y": 526,
           "width": 204,
           "height": 96
         },
@@ -463,8 +480,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 308,
-          "y": 502,
+          "x": 326,
+          "y": 526,
           "width": 204,
           "height": 96
         },
@@ -474,8 +491,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 546,
-          "y": 502,
+          "x": 564,
+          "y": 526,
           "width": 204,
           "height": 96
         },
@@ -485,8 +502,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 784,
-          "y": 502,
+          "x": 802,
+          "y": 526,
           "width": 204,
           "height": 96
         },
@@ -496,8 +513,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 5,
-          "x": 427,
-          "y": 652,
+          "x": 445,
+          "y": 676,
           "width": 204,
           "height": 96
         }
@@ -507,10 +524,10 @@
           "from": "module:limit-drawn::t1",
           "to": "module:limit-drawn::b1",
           "removed": false,
-          "path": "M827.9 298C827.9 321 648 321 648 344L648 456C648 475.5 472 475.5 472 495",
+          "path": "M845.9 322C845.9 345 666 345 666 368L666 480C666 499.5 490 499.5 490 519",
           "arrow": {
-            "x": 472,
-            "y": 502,
+            "x": 490,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -518,10 +535,10 @@
           "from": "module:limit-drawn::t1",
           "to": "module:limit-drawn::b3",
           "removed": false,
-          "path": "M866.6 298C866.6 321 767 321 767 344L767 456C767 475.5 706.1 475.5 706.1 495",
+          "path": "M884.6 322C884.6 345 785 345 785 368L785 480C785 499.5 724.1 499.5 724.1 519",
           "arrow": {
-            "x": 706.1,
-            "y": 502,
+            "x": 724.1,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -529,10 +546,10 @@
           "from": "module:limit-drawn::t1",
           "to": "module:limit-drawn::b4",
           "removed": false,
-          "path": "M944.1 298C944.1 321 886 321 886 344L886 456C886 475.5 944.1 475.5 944.1 495",
+          "path": "M962.1 322C962.1 345 904 345 904 368L904 480C904 499.5 962.1 499.5 962.1 519",
           "arrow": {
-            "x": 944.1,
-            "y": 502,
+            "x": 962.1,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -540,10 +557,10 @@
           "from": "module:limit-drawn::t1",
           "to": "module:limit-drawn::b5",
           "removed": false,
-          "path": "M905.4 298C905.4 321 783.1 321 783.1 344L783.1 456C783.1 475 533.8 475 533.8 494L533.8 606C533.8 625.5 587.1 625.5 587.1 645",
+          "path": "M923.4 322C923.4 345 801.1 345 801.1 368L801.1 480C801.1 499 551.8 499 551.8 518L551.8 630C551.8 649.5 605.1 649.5 605.1 669",
           "arrow": {
-            "x": 587.1,
-            "y": 652,
+            "x": 605.1,
+            "y": 676,
             "direction": "down"
           }
         },
@@ -551,10 +568,10 @@
           "from": "module:limit-drawn::t2",
           "to": "module:limit-drawn::b1",
           "removed": false,
-          "path": "M429.4 298C429.4 321 410 321 410 344L410 456C410 475.5 379 475.5 379 495",
+          "path": "M447.4 322C447.4 345 428 345 428 368L428 480C428 499.5 397 499.5 397 519",
           "arrow": {
-            "x": 379,
-            "y": 502,
+            "x": 397,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -562,10 +579,10 @@
           "from": "module:limit-drawn::t2",
           "to": "module:limit-drawn::b2",
           "removed": false,
-          "path": "M351.9 298C351.9 321 291 321 291 344L291 456C291 475.5 172 475.5 172 495",
+          "path": "M369.9 322C369.9 345 309 345 309 368L309 480C309 499.5 190 499.5 190 519",
           "arrow": {
-            "x": 172,
-            "y": 502,
+            "x": 190,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -573,10 +590,10 @@
           "from": "module:limit-drawn::t2",
           "to": "module:limit-drawn::b4",
           "removed": false,
-          "path": "M468.1 298C468.1 321 648 321 648 344L648 456C648 475.5 866.6 475.5 866.6 495",
+          "path": "M486.1 322C486.1 345 666 345 666 368L666 480C666 499.5 884.6 499.5 884.6 519",
           "arrow": {
-            "x": 866.6,
-            "y": 502,
+            "x": 884.6,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -584,10 +601,10 @@
           "from": "module:limit-drawn::t2",
           "to": "module:limit-drawn::b5",
           "removed": false,
-          "path": "M390.6 298C390.6 321 408.4 321 408.4 344L408.4 456C408.4 475 527.4 475 527.4 494L527.4 606C527.4 625.5 509.6 625.5 509.6 645",
+          "path": "M408.6 322C408.6 345 426.4 345 426.4 368L426.4 480C426.4 499 545.4 499 545.4 518L545.4 630C545.4 649.5 527.6 649.5 527.6 669",
           "arrow": {
-            "x": 509.6,
-            "y": 652,
+            "x": 527.6,
+            "y": 676,
             "direction": "down"
           }
         },
@@ -595,10 +612,10 @@
           "from": "module:limit-drawn::t3",
           "to": "module:limit-drawn::b1",
           "removed": false,
-          "path": "M191.4 298C191.4 321 291 321 291 344L291 456C291 475.5 348 475.5 348 495",
+          "path": "M209.4 322C209.4 345 309 345 309 368L309 480C309 499.5 366 499.5 366 519",
           "arrow": {
-            "x": 348,
-            "y": 502,
+            "x": 366,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -606,10 +623,10 @@
           "from": "module:limit-drawn::t3",
           "to": "module:limit-drawn::b2",
           "removed": false,
-          "path": "M113.9 298C113.9 321 172 321 172 344L172 456C172 475.5 120.3 475.5 120.3 495",
+          "path": "M131.9 322C131.9 345 190 345 190 368L190 480C190 499.5 138.3 499.5 138.3 519",
           "arrow": {
-            "x": 120.3,
-            "y": 502,
+            "x": 138.3,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -617,10 +634,10 @@
           "from": "module:limit-drawn::t3",
           "to": "module:limit-drawn::b3",
           "removed": false,
-          "path": "M230.1 298C230.1 321 410 321 410 344L410 456C410 475.5 589.9 475.5 589.9 495",
+          "path": "M248.1 322C248.1 345 428 345 428 368L428 480C428 499.5 607.9 499.5 607.9 519",
           "arrow": {
-            "x": 589.9,
-            "y": 502,
+            "x": 607.9,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -628,10 +645,10 @@
           "from": "module:limit-drawn::t3",
           "to": "module:limit-drawn::b5",
           "removed": false,
-          "path": "M152.6 298C152.6 321 274.9 321 274.9 344L274.9 456C274.9 475 524.2 475 524.2 494L524.2 606C524.2 625.5 470.9 625.5 470.9 645",
+          "path": "M170.6 322C170.6 345 292.9 345 292.9 368L292.9 480C292.9 499 542.2 499 542.2 518L542.2 630C542.2 649.5 488.9 649.5 488.9 669",
           "arrow": {
-            "x": 470.9,
-            "y": 652,
+            "x": 488.9,
+            "y": 676,
             "direction": "down"
           }
         },
@@ -639,10 +656,10 @@
           "from": "module:limit-drawn::t4",
           "to": "module:limit-drawn::b1",
           "removed": false,
-          "path": "M628.6 298C628.6 321 411.6 321 411.6 344L411.6 456C411.6 475.5 410 475.5 410 495",
+          "path": "M646.6 322C646.6 345 429.6 345 429.6 368L429.6 480C429.6 499.5 428 499.5 428 519",
           "arrow": {
-            "x": 410,
-            "y": 502,
+            "x": 428,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -650,10 +667,10 @@
           "from": "module:limit-drawn::t4",
           "to": "module:limit-drawn::b2",
           "removed": false,
-          "path": "M589.9 298C589.9 321 410 321 410 344L410 456C410 475.5 223.7 475.5 223.7 495",
+          "path": "M607.9 322C607.9 345 428 345 428 368L428 480C428 499.5 241.7 499.5 241.7 519",
           "arrow": {
-            "x": 223.7,
-            "y": 502,
+            "x": 241.7,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -661,10 +678,10 @@
           "from": "module:limit-drawn::t4",
           "to": "module:limit-drawn::b3",
           "removed": false,
-          "path": "M667.4 298C667.4 321 648 321 648 344L648 456C648 475.5 667.4 475.5 667.4 495",
+          "path": "M685.4 322C685.4 345 666 345 666 368L666 480C666 499.5 685.4 499.5 685.4 519",
           "arrow": {
-            "x": 667.4,
-            "y": 502,
+            "x": 685.4,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -672,10 +689,10 @@
           "from": "module:limit-drawn::t4",
           "to": "module:limit-drawn::b4",
           "removed": false,
-          "path": "M706.1 298C706.1 321 767 321 767 344L767 456C767 475.5 905.4 475.5 905.4 495",
+          "path": "M724.1 322C724.1 345 785 345 785 368L785 480C785 499.5 923.4 499.5 923.4 519",
           "arrow": {
-            "x": 905.4,
-            "y": 502,
+            "x": 923.4,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -683,10 +700,10 @@
           "from": "module:limit-drawn::t5",
           "to": "module:limit-drawn::b1",
           "removed": false,
-          "path": "M470.9 448C470.9 471.5 441 471.5 441 495",
+          "path": "M488.9 472C488.9 495.5 459 495.5 459 519",
           "arrow": {
-            "x": 441,
-            "y": 502,
+            "x": 459,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -694,10 +711,10 @@
           "from": "module:limit-drawn::t5",
           "to": "module:limit-drawn::b3",
           "removed": false,
-          "path": "M548.4 448C548.4 471.5 628.6 471.5 628.6 495",
+          "path": "M566.4 472C566.4 495.5 646.6 495.5 646.6 519",
           "arrow": {
-            "x": 628.6,
-            "y": 502,
+            "x": 646.6,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -705,10 +722,10 @@
           "from": "module:limit-drawn::t5",
           "to": "module:limit-drawn::b4",
           "removed": false,
-          "path": "M587.1 448C587.1 471.5 827.9 471.5 827.9 495",
+          "path": "M605.1 472C605.1 495.5 845.9 495.5 845.9 519",
           "arrow": {
-            "x": 827.9,
-            "y": 502,
+            "x": 845.9,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -716,37 +733,26 @@
           "from": "module:limit-drawn::t5",
           "to": "module:limit-drawn::b5",
           "removed": false,
-          "path": "M509.6 448C509.6 471 530.6 471 530.6 494L530.6 606C530.6 625.5 548.4 625.5 548.4 645",
+          "path": "M527.6 472C527.6 495 548.6 495 548.6 518L548.6 630C548.6 649.5 566.4 649.5 566.4 669",
           "arrow": {
-            "x": 548.4,
-            "y": 652,
+            "x": 566.4,
+            "y": 676,
             "direction": "down"
           }
         }
-      ],
-      "quiet": {
-        "width": 145,
-        "boxes": [
-          [
-            "crates/limit-drawn/src",
-            1028,
-            182,
-            "10 parts inside"
-          ]
-        ]
-      }
+      ]
     },
     {
       "open": "crate:limit-lines",
-      "width": 1227,
-      "height": 778,
+      "width": 1094,
+      "height": 802,
       "rowCount": 6,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 1167,
-        "height": 642,
-        "heightNow": 642
+        "width": 1016,
+        "height": 666,
+        "heightNow": 666
       },
       "head": {
         "x": 44,
@@ -759,7 +765,7 @@
         {
           "name": null,
           "text": "committed-map-limit",
-          "x": 362,
+          "x": 380,
           "y": 30,
           "width": 172.2,
           "height": 34
@@ -767,22 +773,35 @@
         {
           "name": "crate:limit-lines",
           "text": "limit-lines",
-          "x": 568.2,
+          "x": 586.2,
           "y": 30,
           "width": 127.8,
           "height": 34
         }
       ],
-      "contains": "M632.1 64C632.1 95 158.4 95 158.4 126L158.4 142L158.4 148",
+      "contains": "M650.1 64C650.1 95 158.4 95 158.4 126L158.4 142L158.4 148",
       "boxes": [
+        {
+          "part": "dir:crates/limit-lines/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 50,
+          "y": 188,
+          "width": 976,
+          "height": 600,
+          "look": "frame",
+          "name": "src/"
+        },
         {
           "part": "module:limit-lines::t3",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 70,
-          "y": 202,
+          "x": 88,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -792,8 +811,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 308,
-          "y": 202,
+          "x": 326,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -803,8 +822,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 546,
-          "y": 202,
+          "x": 564,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -814,8 +833,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 784,
-          "y": 202,
+          "x": 802,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -825,8 +844,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 427,
-          "y": 352,
+          "x": 445,
+          "y": 376,
           "width": 204,
           "height": 96
         },
@@ -836,8 +855,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 70,
-          "y": 502,
+          "x": 88,
+          "y": 526,
           "width": 204,
           "height": 96
         },
@@ -847,8 +866,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 308,
-          "y": 502,
+          "x": 326,
+          "y": 526,
           "width": 204,
           "height": 96
         },
@@ -858,8 +877,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 546,
-          "y": 502,
+          "x": 564,
+          "y": 526,
           "width": 204,
           "height": 96
         },
@@ -869,8 +888,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 784,
-          "y": 502,
+          "x": 802,
+          "y": 526,
           "width": 204,
           "height": 96
         },
@@ -880,8 +899,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 5,
-          "x": 427,
-          "y": 652,
+          "x": 445,
+          "y": 676,
           "width": 204,
           "height": 96
         }
@@ -891,10 +910,10 @@
           "from": "module:limit-lines::t1",
           "to": "module:limit-lines::b1",
           "removed": false,
-          "path": "M827.9 298C827.9 321 648 321 648 344L648 456C648 475.5 472 475.5 472 495",
+          "path": "M845.9 322C845.9 345 666 345 666 368L666 480C666 499.5 490 499.5 490 519",
           "arrow": {
-            "x": 472,
-            "y": 502,
+            "x": 490,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -902,10 +921,10 @@
           "from": "module:limit-lines::t1",
           "to": "module:limit-lines::b3",
           "removed": false,
-          "path": "M866.6 298C866.6 321 767 321 767 344L767 456C767 475.5 706.1 475.5 706.1 495",
+          "path": "M884.6 322C884.6 345 785 345 785 368L785 480C785 499.5 724.1 499.5 724.1 519",
           "arrow": {
-            "x": 706.1,
-            "y": 502,
+            "x": 724.1,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -913,10 +932,10 @@
           "from": "module:limit-lines::t1",
           "to": "module:limit-lines::b4",
           "removed": false,
-          "path": "M944.1 298C944.1 321 886 321 886 344L886 456C886 475.5 944.1 475.5 944.1 495",
+          "path": "M962.1 322C962.1 345 904 345 904 368L904 480C904 499.5 962.1 499.5 962.1 519",
           "arrow": {
-            "x": 944.1,
-            "y": 502,
+            "x": 962.1,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -924,10 +943,10 @@
           "from": "module:limit-lines::t1",
           "to": "module:limit-lines::b5",
           "removed": false,
-          "path": "M905.4 298C905.4 321 783.1 321 783.1 344L783.1 456C783.1 475 533.8 475 533.8 494L533.8 606C533.8 625.5 587.1 625.5 587.1 645",
+          "path": "M923.4 322C923.4 345 801.1 345 801.1 368L801.1 480C801.1 499 551.8 499 551.8 518L551.8 630C551.8 649.5 605.1 649.5 605.1 669",
           "arrow": {
-            "x": 587.1,
-            "y": 652,
+            "x": 605.1,
+            "y": 676,
             "direction": "down"
           }
         },
@@ -935,10 +954,10 @@
           "from": "module:limit-lines::t2",
           "to": "module:limit-lines::b1",
           "removed": false,
-          "path": "M429.4 298C429.4 321 410 321 410 344L410 456C410 475.5 379 475.5 379 495",
+          "path": "M447.4 322C447.4 345 428 345 428 368L428 480C428 499.5 397 499.5 397 519",
           "arrow": {
-            "x": 379,
-            "y": 502,
+            "x": 397,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -946,10 +965,10 @@
           "from": "module:limit-lines::t2",
           "to": "module:limit-lines::b2",
           "removed": false,
-          "path": "M351.9 298C351.9 321 291 321 291 344L291 456C291 475.5 152.6 475.5 152.6 495",
+          "path": "M369.9 322C369.9 345 309 345 309 368L309 480C309 499.5 170.6 499.5 170.6 519",
           "arrow": {
-            "x": 152.6,
-            "y": 502,
+            "x": 170.6,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -957,10 +976,10 @@
           "from": "module:limit-lines::t2",
           "to": "module:limit-lines::b4",
           "removed": false,
-          "path": "M468.1 298C468.1 321 648 321 648 344L648 456C648 475.5 866.6 475.5 866.6 495",
+          "path": "M486.1 322C486.1 345 666 345 666 368L666 480C666 499.5 884.6 499.5 884.6 519",
           "arrow": {
-            "x": 866.6,
-            "y": 502,
+            "x": 884.6,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -968,10 +987,10 @@
           "from": "module:limit-lines::t2",
           "to": "module:limit-lines::b5",
           "removed": false,
-          "path": "M390.6 298C390.6 321 408.4 321 408.4 344L408.4 456C408.4 475 527.4 475 527.4 494L527.4 606C527.4 625.5 509.6 625.5 509.6 645",
+          "path": "M408.6 322C408.6 345 426.4 345 426.4 368L426.4 480C426.4 499 545.4 499 545.4 518L545.4 630C545.4 649.5 527.6 649.5 527.6 669",
           "arrow": {
-            "x": 509.6,
-            "y": 652,
+            "x": 527.6,
+            "y": 676,
             "direction": "down"
           }
         },
@@ -979,10 +998,10 @@
           "from": "module:limit-lines::t3",
           "to": "module:limit-lines::b1",
           "removed": false,
-          "path": "M191.4 298C191.4 321 291 321 291 344L291 456C291 475.5 348 475.5 348 495",
+          "path": "M209.4 322C209.4 345 309 345 309 368L309 480C309 499.5 366 499.5 366 519",
           "arrow": {
-            "x": 348,
-            "y": 502,
+            "x": 366,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -990,10 +1009,10 @@
           "from": "module:limit-lines::t3",
           "to": "module:limit-lines::b2",
           "removed": false,
-          "path": "M113.9 298C113.9 321 172 321 172 344L172 456C172 475.5 113.9 475.5 113.9 495",
+          "path": "M131.9 322C131.9 345 190 345 190 368L190 480C190 499.5 131.9 499.5 131.9 519",
           "arrow": {
-            "x": 113.9,
-            "y": 502,
+            "x": 131.9,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -1001,10 +1020,10 @@
           "from": "module:limit-lines::t3",
           "to": "module:limit-lines::b3",
           "removed": false,
-          "path": "M230.1 298C230.1 321 410 321 410 344L410 456C410 475.5 589.9 475.5 589.9 495",
+          "path": "M248.1 322C248.1 345 428 345 428 368L428 480C428 499.5 607.9 499.5 607.9 519",
           "arrow": {
-            "x": 589.9,
-            "y": 502,
+            "x": 607.9,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -1012,10 +1031,10 @@
           "from": "module:limit-lines::t3",
           "to": "module:limit-lines::b5",
           "removed": false,
-          "path": "M152.6 298C152.6 321 274.9 321 274.9 344L274.9 456C274.9 475 524.2 475 524.2 494L524.2 606C524.2 625.5 470.9 625.5 470.9 645",
+          "path": "M170.6 322C170.6 345 292.9 345 292.9 368L292.9 480C292.9 499 542.2 499 542.2 518L542.2 630C542.2 649.5 488.9 649.5 488.9 669",
           "arrow": {
-            "x": 470.9,
-            "y": 652,
+            "x": 488.9,
+            "y": 676,
             "direction": "down"
           }
         },
@@ -1023,10 +1042,10 @@
           "from": "module:limit-lines::t4",
           "to": "module:limit-lines::b1",
           "removed": false,
-          "path": "M628.6 298C628.6 321 411.6 321 411.6 344L411.6 456C411.6 475.5 410 475.5 410 495",
+          "path": "M646.6 322C646.6 345 429.6 345 429.6 368L429.6 480C429.6 499.5 428 499.5 428 519",
           "arrow": {
-            "x": 410,
-            "y": 502,
+            "x": 428,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -1034,10 +1053,10 @@
           "from": "module:limit-lines::t4",
           "to": "module:limit-lines::b2",
           "removed": false,
-          "path": "M589.9 298C589.9 321 410 321 410 344L410 456C410 475.5 191.4 475.5 191.4 495",
+          "path": "M607.9 322C607.9 345 428 345 428 368L428 480C428 499.5 209.4 499.5 209.4 519",
           "arrow": {
-            "x": 191.4,
-            "y": 502,
+            "x": 209.4,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -1045,10 +1064,10 @@
           "from": "module:limit-lines::t4",
           "to": "module:limit-lines::b3",
           "removed": false,
-          "path": "M667.4 298C667.4 321 648 321 648 344L648 456C648 475.5 667.4 475.5 667.4 495",
+          "path": "M685.4 322C685.4 345 666 345 666 368L666 480C666 499.5 685.4 499.5 685.4 519",
           "arrow": {
-            "x": 667.4,
-            "y": 502,
+            "x": 685.4,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -1056,10 +1075,10 @@
           "from": "module:limit-lines::t4",
           "to": "module:limit-lines::b4",
           "removed": false,
-          "path": "M706.1 298C706.1 321 767 321 767 344L767 456C767 475.5 905.4 475.5 905.4 495",
+          "path": "M724.1 322C724.1 345 785 345 785 368L785 480C785 499.5 923.4 499.5 923.4 519",
           "arrow": {
-            "x": 905.4,
-            "y": 502,
+            "x": 923.4,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -1067,10 +1086,10 @@
           "from": "module:limit-lines::t5",
           "to": "module:limit-lines::b1",
           "removed": false,
-          "path": "M498 448C498 471.5 441 471.5 441 495",
+          "path": "M516 472C516 495.5 459 495.5 459 519",
           "arrow": {
-            "x": 441,
-            "y": 502,
+            "x": 459,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -1078,10 +1097,10 @@
           "from": "module:limit-lines::t5",
           "to": "module:limit-lines::b2",
           "removed": false,
-          "path": "M467 448C467 471.5 230.1 471.5 230.1 495",
+          "path": "M485 472C485 495.5 248.1 495.5 248.1 519",
           "arrow": {
-            "x": 230.1,
-            "y": 502,
+            "x": 248.1,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -1089,10 +1108,10 @@
           "from": "module:limit-lines::t5",
           "to": "module:limit-lines::b3",
           "removed": false,
-          "path": "M560 448C560 471.5 628.6 471.5 628.6 495",
+          "path": "M578 472C578 495.5 646.6 495.5 646.6 519",
           "arrow": {
-            "x": 628.6,
-            "y": 502,
+            "x": 646.6,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -1100,10 +1119,10 @@
           "from": "module:limit-lines::t5",
           "to": "module:limit-lines::b4",
           "removed": false,
-          "path": "M591 448C591 471.5 827.9 471.5 827.9 495",
+          "path": "M609 472C609 495.5 845.9 495.5 845.9 519",
           "arrow": {
-            "x": 827.9,
-            "y": 502,
+            "x": 845.9,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -1111,37 +1130,26 @@
           "from": "module:limit-lines::t5",
           "to": "module:limit-lines::b5",
           "removed": false,
-          "path": "M529 448C529 471 530.6 471 530.6 494L530.6 606C530.6 625.5 548.4 625.5 548.4 645",
+          "path": "M547 472C547 495 548.6 495 548.6 518L548.6 630C548.6 649.5 566.4 649.5 566.4 669",
           "arrow": {
-            "x": 548.4,
-            "y": 652,
+            "x": 566.4,
+            "y": 676,
             "direction": "down"
           }
         }
-      ],
-      "quiet": {
-        "width": 145,
-        "boxes": [
-          [
-            "crates/limit-lines/src",
-            1028,
-            182,
-            "10 parts inside"
-          ]
-        ]
-      }
+      ]
     },
     {
       "open": "crate:limit-rank",
-      "width": 983,
-      "height": 628,
+      "width": 856,
+      "height": 652,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 923,
-        "height": 492,
-        "heightNow": 492
+        "width": 778,
+        "height": 516,
+        "heightNow": 516
       },
       "head": {
         "x": 44,
@@ -1154,7 +1162,7 @@
         {
           "name": null,
           "text": "committed-map-limit",
-          "x": 246.9,
+          "x": 264.9,
           "y": 30,
           "width": 172.2,
           "height": 34
@@ -1162,22 +1170,35 @@
         {
           "name": "crate:limit-rank",
           "text": "limit-rank",
-          "x": 453.1,
+          "x": 471.1,
           "y": 30,
           "width": 120,
           "height": 34
         }
       ],
-      "contains": "M513.1 64C513.1 95 151.2 95 151.2 126L151.2 142L151.2 148",
+      "contains": "M531.1 64C531.1 95 151.2 95 151.2 126L151.2 142L151.2 148",
       "boxes": [
+        {
+          "part": "dir:crates/limit-rank/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 50,
+          "y": 188,
+          "width": 738,
+          "height": 450,
+          "look": "frame",
+          "name": "src/"
+        },
         {
           "part": "module:limit-rank::u1",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 70,
-          "y": 202,
+          "x": 88,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -1187,8 +1208,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 308,
-          "y": 202,
+          "x": 326,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -1198,8 +1219,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 546,
-          "y": 202,
+          "x": 564,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -1209,8 +1230,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 70,
-          "y": 352,
+          "x": 88,
+          "y": 376,
           "width": 204,
           "height": 96
         },
@@ -1220,8 +1241,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 308,
-          "y": 352,
+          "x": 326,
+          "y": 376,
           "width": 204,
           "height": 96
         },
@@ -1231,8 +1252,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 546,
-          "y": 352,
+          "x": 564,
+          "y": 376,
           "width": 204,
           "height": 96
         },
@@ -1242,8 +1263,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 308,
-          "y": 502,
+          "x": 326,
+          "y": 526,
           "width": 204,
           "height": 96
         }
@@ -1253,10 +1274,10 @@
           "from": "module:limit-rank::u1",
           "to": "module:limit-rank::z",
           "removed": false,
-          "path": "M172 298C172 321 289.4 321 289.4 344L289.4 456C289.4 475.5 371.2 475.5 371.2 495",
+          "path": "M190 322C190 345 307.4 345 307.4 368L307.4 480C307.4 499.5 389.2 499.5 389.2 519",
           "arrow": {
-            "x": 371.2,
-            "y": 502,
+            "x": 389.2,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -1264,10 +1285,10 @@
           "from": "module:limit-rank::u2",
           "to": "module:limit-rank::z",
           "removed": false,
-          "path": "M410 298C410 321 292.6 321 292.6 344L292.6 456C292.6 475.5 397.1 475.5 397.1 495",
+          "path": "M428 322C428 345 310.6 345 310.6 368L310.6 480C310.6 499.5 415.1 499.5 415.1 519",
           "arrow": {
-            "x": 397.1,
-            "y": 502,
+            "x": 415.1,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -1275,10 +1296,10 @@
           "from": "module:limit-rank::u3",
           "to": "module:limit-rank::z",
           "removed": false,
-          "path": "M648 298C648 321 529 321 529 344L529 456C529 475.5 448.8 475.5 448.8 495",
+          "path": "M666 322C666 345 547 345 547 368L547 480C547 499.5 466.8 499.5 466.8 519",
           "arrow": {
-            "x": 448.8,
-            "y": 502,
+            "x": 466.8,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -1286,10 +1307,10 @@
           "from": "module:limit-rank::u4",
           "to": "module:limit-rank::z",
           "removed": false,
-          "path": "M172 448C172 471.5 345.4 471.5 345.4 495",
+          "path": "M190 472C190 495.5 363.4 495.5 363.4 519",
           "arrow": {
-            "x": 345.4,
-            "y": 502,
+            "x": 363.4,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -1297,10 +1318,10 @@
           "from": "module:limit-rank::u5",
           "to": "module:limit-rank::z",
           "removed": false,
-          "path": "M410 448C410 471.5 422.9 471.5 422.9 495",
+          "path": "M428 472C428 495.5 440.9 495.5 440.9 519",
           "arrow": {
-            "x": 422.9,
-            "y": 502,
+            "x": 440.9,
+            "y": 526,
             "direction": "down"
           }
         },
@@ -1308,25 +1329,14 @@
           "from": "module:limit-rank::u6",
           "to": "module:limit-rank::z",
           "removed": false,
-          "path": "M648 448C648 471.5 474.6 471.5 474.6 495",
+          "path": "M666 472C666 495.5 492.6 495.5 492.6 519",
           "arrow": {
-            "x": 474.6,
-            "y": 502,
+            "x": 492.6,
+            "y": 526,
             "direction": "down"
           }
         }
-      ],
-      "quiet": {
-        "width": 139,
-        "boxes": [
-          [
-            "crates/limit-rank/src",
-            790,
-            182,
-            "7 parts inside"
-          ]
-        ]
-      }
+      ]
     }
   ],
   "compared": null

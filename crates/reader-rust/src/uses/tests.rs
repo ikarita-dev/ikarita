@@ -7,7 +7,7 @@ use crate::crates::{CrateTarget, PathDependency};
 use crate::parts::{TreeFiles, add_crate};
 use crate::source::Sources;
 
-pub(super) fn target(name: &str, root: &str, library: bool) -> CrateTarget {
+pub(crate) fn target(name: &str, root: &str, library: bool) -> CrateTarget {
     CrateTarget {
         name: name.to_owned(),
         root: root.to_owned(),
@@ -17,7 +17,7 @@ pub(super) fn target(name: &str, root: &str, library: bool) -> CrateTarget {
     }
 }
 
-pub(super) fn a_crate(
+pub(crate) fn a_crate(
     package: &str,
     targets: Vec<CrateTarget>,
     normal: &[&str],

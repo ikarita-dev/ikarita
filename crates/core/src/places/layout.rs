@@ -4,8 +4,8 @@
 use super::items::Level;
 use super::rows::{Row, RowKind};
 use super::{
-    FRAME_BOTTOM, FRAME_INSET, FRAME_PAD, GAP_X, GAP_Y, GATE, HEAD_GAP, MARGIN, SWEEPS, growth,
-    open_row_need,
+    FRAME_BOTTOM, FRAME_INSET, FRAME_PAD, GAP_X, GAP_Y, GATE, HEAD_GAP, HOLDER_ROOM, HOLDER_SIDE,
+    MARGIN, SWEEPS, growth, open_row_need,
 };
 use crate::levels::Band;
 
@@ -31,6 +31,7 @@ pub(super) fn place(level: &Level, rows: &[Row], all_lines: bool) -> Placement {
     for row in rows {
         highest = highest.max(need(level, row));
     }
+    let highest = highest + 2.0 * holder_more(level, rows);
     place_in(level, rows, all_lines, highest + 2.0 * MARGIN)
 }
 
@@ -163,6 +164,9 @@ fn extra_space(level: &Level, rows: &[Row], all_lines: bool) -> Vec<f64> {
     if level.open.is_none() {
         return extra;
     }
+    if let Some(first) = held_rows(level, rows).first() {
+        extra[*first] = HOLDER_ROOM;
+    }
     let lines = level.edges.iter().filter(|edge| all_lines || !edge.removed);
     // The line "contains" crosses the top of the frame too (20b).
     let (mut u, mut d) = (usize::from(!level.path.is_empty()), 0);
@@ -176,7 +180,7 @@ fn extra_space(level: &Level, rows: &[Row], all_lines: bool) -> Vec<f64> {
             extra[open_row] = FRAME_INSET + 2.0 * GATE + growth(u);
         }
         if u > 0 && open_row + 1 < rows.len() {
-            extra[open_row + 1] = growth(u);
+            extra[open_row + 1] += growth(u);
         }
     }
     let first_used_by = rows.iter().position(|row| row.kind == RowKind::UsedByLevel);
@@ -184,6 +188,28 @@ fn extra_space(level: &Level, rows: &[Row], all_lines: bool) -> Vec<f64> {
         extra[first] = FRAME_BOTTOM + 2.0 * GATE + growth(d);
     }
     extra
+}
+
+/// The rows of the open folder at the top (33c, D839).
+pub(super) fn held_rows(level: &Level, rows: &[Row]) -> Vec<usize> {
+    let is_held = |row: &Row| row.boxes.iter().any(|&at| level.items[at].held);
+    (0..rows.len()).filter(|&at| is_held(&rows[at])).collect()
+}
+
+/// What the open folder needs more at its left (33c, D839): a line into its
+/// first box from above does not meet its name.
+pub(super) fn holder_more(level: &Level, rows: &[Row]) -> f64 {
+    let held = held_rows(level, rows);
+    let (Some((_, name)), Some(first)) = (&level.holder, held.first()) else {
+        return 0.0;
+    };
+    let width = |row: usize| {
+        let row = &rows[row];
+        width_of(level, &row.boxes[..centred(level, row)])
+    };
+    let widest = held.iter().map(|&row| width(row)).fold(0.0, f64::max);
+    let name = super::text_width(name, 2.0, 9.0, 40);
+    (name - (widest - width(*first)) / 2.0 - HOLDER_SIDE).max(0.0)
 }
 
 /// The sweeps of 08a on the rows `which`: the order in each of these rows,

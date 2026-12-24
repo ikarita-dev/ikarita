@@ -44,7 +44,8 @@ function lineGroup(place, line, parts, relations) {
   ]);
 }
 
-const insideBoxes = (level) => level.places.boxes.filter((place) => !place.band.endsWith('level'));
+// Not the open folder around the parts (D839).
+const insideBoxes = (level) => level.places.boxes.filter((place) => !place.band.endsWith('level') && !(place.look && place.part.startsWith('dir:')));
 
 // `<n> inside ›`: the parts of now of its level, or the inside boxes that
 // the change view shows (12b).
@@ -177,7 +178,7 @@ function drawLevel(svg, view, entering) {
     if (!part) continue;
     const look = {
       outside: place.band.endsWith('level'),
-      insideCount: insideOf(levels.get(place.part), all),
+      insideCount: place.part === data.open ? 0 : insideOf(levels.get(place.part), all),
       open: () => view.open(place.part),
       readers: readers.get(place.part),
     };

@@ -47,18 +47,18 @@
     },
     {
       "open": "crate:loops",
-      "width": 536,
-      "height": 478,
+      "width": 409,
+      "height": 502,
       "rowCount": 4,
       "frame": {
-        "x": 30,
+        "x": 39,
         "y": 134,
-        "width": 475.4,
-        "height": 342,
-        "heightNow": 342
+        "width": 312.4,
+        "height": 366,
+        "heightNow": 366
       },
       "head": {
-        "x": 44,
+        "x": 53,
         "y": 148,
         "width": 178.4,
         "height": 28,
@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "places-cycle",
-          "x": 69.9,
+          "x": 87.9,
           "y": 30,
           "width": 117.6,
           "height": 34
@@ -76,22 +76,35 @@
         {
           "name": "crate:loops",
           "text": "loops",
-          "x": 221.5,
+          "x": 239.5,
           "y": 30,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M262 64C262 95 133.2 95 133.2 126L133.2 142L133.2 148",
+      "contains": "M280 64C280 95 142.2 95 142.2 126L142.2 142L142.2 148",
       "boxes": [
+        {
+          "part": "dir:crates/loops/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 64.2,
+          "y": 188,
+          "width": 262,
+          "height": 300,
+          "look": "frame",
+          "name": "src/"
+        },
         {
           "part": "module:loops::alpha",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 84.2,
-          "y": 202,
+          "x": 102.2,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -101,8 +114,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 84.2,
-          "y": 352,
+          "x": 102.2,
+          "y": 376,
           "width": 204,
           "height": 96
         }
@@ -112,10 +125,10 @@
           "from": "module:loops::alpha",
           "to": "module:loops::beta",
           "removed": false,
-          "path": "M147.4 298L147.4 345",
+          "path": "M165.4 322L165.4 369",
           "arrow": {
-            "x": 147.4,
-            "y": 352,
+            "x": 165.4,
+            "y": 376,
             "direction": "down"
           }
         },
@@ -123,25 +136,14 @@
           "from": "module:loops::beta",
           "to": "module:loops::alpha",
           "removed": false,
-          "path": "M225 305L225 352",
+          "path": "M243 329L243 376",
           "arrow": {
-            "x": 225,
-            "y": 298,
+            "x": 243,
+            "y": 322,
             "direction": "up"
           }
         }
-      ],
-      "quiet": {
-        "width": 139,
-        "boxes": [
-          [
-            "crates/loops/src",
-            342.4,
-            182,
-            "2 parts inside"
-          ]
-        ]
-      }
+      ]
     }
   ],
   "compared": null

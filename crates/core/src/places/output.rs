@@ -2,6 +2,7 @@
 //! number rounded to one decimal, the size of the picture rounded up.
 
 use super::frame::Frame;
+use super::holder::holder;
 use super::items::Level;
 use super::layout::Placement;
 use super::number::round_up;
@@ -31,9 +32,10 @@ pub(super) fn output(
             .then(placement.x[*a].total_cmp(&placement.x[*b]))
             .then(a.cmp(b))
     });
-    let boxes = placed
+    let holder = holder(level, rows, placement);
+    let boxes = holder
         .into_iter()
-        .map(|(row, at)| {
+        .chain(placed.into_iter().map(|(row, at)| {
             let item = &level.items[at];
             BoxPlace {
                 part: item.part.clone(),
@@ -49,7 +51,7 @@ pub(super) fn output(
                 name: None,
                 text: None,
             }
-        })
+        }))
         .collect();
     let lines = level
         .edges

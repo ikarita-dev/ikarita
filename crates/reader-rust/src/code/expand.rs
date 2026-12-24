@@ -29,12 +29,12 @@ pub(crate) fn expand(
     };
     match tree {
         UseTree::Path(inner) => {
-            prefix.push(unraw(&inner.ident.to_string()));
+            prefix.push(unraw(&inner.ident));
             expand(&inner.tree, leading_colon, prefix, out);
             prefix.pop();
         }
         UseTree::Name(name) => {
-            let text = unraw(&name.ident.to_string());
+            let text = unraw(&name.ident);
             let at = name.ident.span().start().line;
             if text == "self" {
                 push(prefix.clone(), prefix.last().cloned(), at);
@@ -45,8 +45,8 @@ pub(crate) fn expand(
             }
         }
         UseTree::Rename(rename) => {
-            let text = unraw(&rename.ident.to_string());
-            let alias = unraw(&rename.rename.to_string());
+            let text = unraw(&rename.ident);
+            let alias = unraw(&rename.rename);
             let at = rename.ident.span().start().line;
             let mut segments = prefix.clone();
             if text != "self" {

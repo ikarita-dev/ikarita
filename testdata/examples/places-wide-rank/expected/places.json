@@ -2,15 +2,15 @@
   "now": [
     {
       "open": null,
-      "width": 983,
-      "height": 628,
+      "width": 910,
+      "height": 652,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 923,
-        "height": 492,
-        "heightNow": 492
+        "width": 805,
+        "height": 516,
+        "heightNow": 516
       },
       "head": {
         "x": 44,
@@ -23,22 +23,35 @@
         {
           "name": null,
           "text": "places-wide-rank",
-          "x": 335.6,
+          "x": 380.6,
           "y": 30,
           "width": 148.8,
           "height": 34
         }
       ],
-      "contains": "M410 64C410 95 147.6 95 147.6 126L147.6 142L147.6 148",
+      "contains": "M455 64C455 95 147.6 95 147.6 126L147.6 142L147.6 148",
       "boxes": [
+        {
+          "part": "dir:crates",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 50,
+          "y": 188,
+          "width": 765,
+          "height": 450,
+          "look": "frame",
+          "name": "crates/"
+        },
         {
           "part": "crate:sheet-a",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 70,
-          "y": 202,
+          "x": 115,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -48,8 +61,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 308,
-          "y": 202,
+          "x": 353,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -59,8 +72,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 546,
-          "y": 202,
+          "x": 591,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -70,8 +83,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 70,
-          "y": 352,
+          "x": 115,
+          "y": 376,
           "width": 204,
           "height": 96
         },
@@ -81,8 +94,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 308,
-          "y": 352,
+          "x": 353,
+          "y": 376,
           "width": 204,
           "height": 96
         },
@@ -92,8 +105,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 546,
-          "y": 352,
+          "x": 591,
+          "y": 376,
           "width": 204,
           "height": 96
         },
@@ -103,8 +116,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 189,
-          "y": 502,
+          "x": 234,
+          "y": 526,
           "width": 204,
           "height": 96
         },
@@ -114,24 +127,13 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 427,
-          "y": 502,
+          "x": 472,
+          "y": 526,
           "width": 204,
           "height": 96
         }
       ],
-      "lines": [],
-      "quiet": {
-        "width": 139,
-        "boxes": [
-          [
-            "crates",
-            790,
-            182,
-            "8 parts inside"
-          ]
-        ]
-      }
+      "lines": []
     }
   ],
   "compared": null

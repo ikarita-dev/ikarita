@@ -1,8 +1,9 @@
 //! The parse of the Rust reader in its parse child (04b, "The parse
 //! child"; 03e; D156, D163). One request is one file: its path, the
 //! patterns of the crate, and whether the walk needs its facts. The reply
-//! holds the facts of the file and the summaries of the patterns from its
-//! tree. The reader sends the requests to the parse child of the runner,
+//! holds the facts of the file, the summaries of the patterns from its
+//! tree and, for the path of a request, the outline of its functions (33d).
+//! The reader sends the requests to the parse child of the runner,
 //! or with no child serves them itself, with the same code.
 
 use std::path::{Path, PathBuf};
@@ -11,6 +12,7 @@ use ikarita_model::{ParseChannel, ParseServer, ParseStop, Served, time_limit};
 use serde::{Deserialize, Serialize};
 
 use crate::patterns::{PATTERNS, RustPattern, Summary, without_tests};
+use crate::request::{Outline, outline};
 use crate::source::{LIMIT, SourceFile, forget_spans, parse_counted, refused};
 use crate::stack::STACK;
 
@@ -23,6 +25,8 @@ pub(crate) struct Request {
     pub patterns: Vec<String>,
     /// True when the reply holds the facts of the file for the walk.
     pub file: bool,
+    /// True when the reply holds the outline of the file (33d).
+    pub outline: bool,
 }
 
 /// The reply to one request.
@@ -33,6 +37,9 @@ pub(crate) struct Reply {
     /// The summary of each pattern of the request, in its order; `None`
     /// when the request has no pattern or `syn` did not parse the file.
     pub summaries: Option<Vec<Summary>>,
+    /// The outline, when the request asks for it and `syn` parsed the
+    /// file.
+    pub outline: Option<Outline>,
 }
 
 /// The parse of the files of one run of the reader.
@@ -60,15 +67,22 @@ impl Parser {
 
     /// The reply for one file. A file whose child stops, or whose reply
     /// is not valid, is a file that a limit refuses (D163).
-    pub(crate) fn parse(&mut self, path: &str, used: &[&dyn RustPattern], file: bool) -> Reply {
+    pub(crate) fn parse(
+        &mut self,
+        path: &str,
+        used: &[&dyn RustPattern],
+        file: bool,
+        outline: bool,
+    ) -> Reply {
         let request = Request {
             path: path.to_owned(),
             patterns: used.iter().map(|pattern| pattern.id().to_owned()).collect(),
             file,
+            outline,
         };
         let stopped = Reply {
             file: file.then(refused),
-            summaries: None,
+            ..Reply::default()
         };
         let Ok(bytes) = serde_json::to_vec(&request) else {
             return stopped;
@@ -149,12 +163,12 @@ fn serve_request(root: &Path, request: &[u8]) -> Served {
     let (reply, work) = if too_large {
         let reply = Reply {
             file: request.file.then(refused),
-            summaries: None,
+            ..Reply::default()
         };
         (reply, 0)
     } else {
         let bytes = std::fs::read(&full).unwrap_or_default();
-        reply_of(&request.path, &bytes, &used, request.file)
+        reply_of(&request.path, &bytes, &used, request.file, request.outline)
     };
     answer(Ok(reply), work)
 }
@@ -166,24 +180,27 @@ pub(crate) fn reply_of(
     bytes: &[u8],
     used: &[&dyn RustPattern],
     file: bool,
+    with_outline: bool,
 ) -> (Reply, usize) {
     let parsed = parse_counted(bytes);
-    let summaries = match parsed.syntax {
-        Some(mut syntax) if !used.is_empty() => {
-            without_tests(&mut syntax);
-            let summaries = used
-                .iter()
-                .map(|pattern| pattern.summary(path, &syntax))
-                .collect();
-            Some(summaries)
+    let mut summaries = None;
+    let mut outlined = None;
+    if let Some(mut syntax) = parsed.syntax
+        && (with_outline || !used.is_empty())
+    {
+        without_tests(&mut syntax);
+        if !used.is_empty() {
+            let all = used.iter().map(|pattern| pattern.summary(path, &syntax));
+            summaries = Some(all.collect());
         }
-        _ => None,
-    };
+        outlined = with_outline.then(|| outline(&syntax));
+    }
     // No syntax tree is alive now.
     forget_spans();
     let reply = Reply {
         file: file.then_some(parsed.file),
         summaries,
+        outline: outlined,
     };
     (reply, parsed.tokens)
 }

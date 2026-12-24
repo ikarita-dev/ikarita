@@ -136,15 +136,15 @@
     },
     {
       "open": "crate:files-worker",
-      "width": 983,
-      "height": 630,
+      "width": 856,
+      "height": 654,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 923,
-        "height": 342,
-        "heightNow": 342
+        "width": 778,
+        "height": 366,
+        "heightNow": 366
       },
       "head": {
         "x": 44,
@@ -157,7 +157,7 @@
         {
           "name": null,
           "text": "rust-binding-constants",
-          "x": 227.4,
+          "x": 245.4,
           "y": 30,
           "width": 195.6,
           "height": 34
@@ -165,22 +165,35 @@
         {
           "name": "crate:files-worker",
           "text": "files-worker",
-          "x": 457,
+          "x": 475,
           "y": 30,
           "width": 135.6,
           "height": 34
         }
       ],
-      "contains": "M524.8 64C524.8 95 158.4 95 158.4 126L158.4 142L158.4 148",
+      "contains": "M542.8 64C542.8 95 158.4 95 158.4 126L158.4 142L158.4 148",
       "boxes": [
+        {
+          "part": "dir:src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 50,
+          "y": 188,
+          "width": 738,
+          "height": 300,
+          "look": "frame",
+          "name": "src/"
+        },
         {
           "part": "module:files-worker::bad",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 70,
-          "y": 202,
+          "x": 88,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -190,8 +203,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 308,
-          "y": 202,
+          "x": 326,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -201,8 +214,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 546,
-          "y": 202,
+          "x": 564,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -212,8 +225,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 308,
-          "y": 352,
+          "x": 326,
+          "y": 376,
           "width": 204,
           "height": 96
         },
@@ -223,8 +236,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 221,
-          "y": 546,
+          "x": 239,
+          "y": 570,
           "width": 172,
           "height": 54
         },
@@ -234,8 +247,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 427,
-          "y": 546,
+          "x": 445,
+          "y": 570,
           "width": 172,
           "height": 54
         }
@@ -245,10 +258,10 @@
           "from": "module:files-worker::cache",
           "to": "kv:CACHE",
           "removed": false,
-          "path": "M371.2 298C371.2 321 291 321 291 344L291 456L291 468L291 484C291 511.5 307 511.5 307 539",
+          "path": "M389.2 322C389.2 345 309 345 309 368L309 480L309 492L309 508C309 535.5 325 535.5 325 563",
           "arrow": {
-            "x": 307,
-            "y": 546,
+            "x": 325,
+            "y": 570,
             "direction": "down"
           }
         },
@@ -256,10 +269,10 @@
           "from": "module:files-worker::cache",
           "to": "module:files-worker::config",
           "removed": false,
-          "path": "M448.8 298C448.8 321.5 371.2 321.5 371.2 345",
+          "path": "M466.8 322C466.8 345.5 389.2 345.5 389.2 369",
           "arrow": {
-            "x": 371.2,
-            "y": 352,
+            "x": 389.2,
+            "y": 376,
             "direction": "down"
           }
         },
@@ -267,10 +280,10 @@
           "from": "module:files-worker::files",
           "to": "module:files-worker::config",
           "removed": false,
-          "path": "M609.2 298C609.2 321.5 448.8 321.5 448.8 345",
+          "path": "M627.2 322C627.2 345.5 466.8 345.5 466.8 369",
           "arrow": {
-            "x": 448.8,
-            "y": 352,
+            "x": 466.8,
+            "y": 376,
             "direction": "down"
           }
         },
@@ -278,25 +291,14 @@
           "from": "module:files-worker::files",
           "to": "r2:files",
           "removed": false,
-          "path": "M686.8 298C686.8 321 592.5 321 592.5 344L592.5 456L592.5 468L592.5 484C592.5 511.5 513 511.5 513 539",
+          "path": "M704.8 322C704.8 345 610.5 345 610.5 368L610.5 480L610.5 492L610.5 508C610.5 535.5 531 535.5 531 563",
           "arrow": {
-            "x": 513,
-            "y": 546,
+            "x": 531,
+            "y": 570,
             "direction": "down"
           }
         }
-      ],
-      "quiet": {
-        "width": 139,
-        "boxes": [
-          [
-            "src",
-            790,
-            182,
-            "4 parts inside"
-          ]
-        ]
-      }
+      ]
     }
   ],
   "compared": null

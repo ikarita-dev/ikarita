@@ -27,6 +27,7 @@ mod route;
 mod runner;
 mod stable_name;
 mod stack;
+mod table_use;
 pub mod tokens;
 mod values;
 
@@ -71,6 +72,7 @@ pub use route::{HOLE, route_match};
 pub use runner::{CommandRunner, ReaderError, RunError, RunOutput};
 pub use stable_name::{CrateKey, Folder, NameError, Qualifier, StableName};
 pub use stack::on_large_stack;
+pub use table_use::{TableAccess, TableFact};
 pub use values::{
     Ecosystem, FactKind, FactName, Form, Interface, LeftOutReason, Output, Program, ReaderId, Role,
     SharedNameType, Station, StoreKind,

@@ -44,7 +44,7 @@ fn word(place: &WordPlace) -> Rect {
     }
 }
 
-fn inside(rect: Rect, frame: Rect) -> bool {
+pub(super) fn inside(rect: Rect, frame: Rect) -> bool {
     rect.x >= frame.x
         && rect.right() <= frame.right()
         && rect.y >= frame.y

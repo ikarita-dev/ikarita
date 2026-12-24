@@ -47,18 +47,18 @@
     },
     {
       "open": "crate:orders-desk",
-      "width": 589,
-      "height": 328,
+      "width": 485,
+      "height": 352,
       "rowCount": 3,
       "frame": {
-        "x": 46.5,
+        "x": 55.5,
         "y": 134,
-        "width": 511.6,
-        "height": 192,
-        "heightNow": 192
+        "width": 355.6,
+        "height": 216,
+        "heightNow": 216
       },
       "head": {
-        "x": 60.5,
+        "x": 69.5,
         "y": 148,
         "width": 221.6,
         "height": 28,
@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "rust-pattern-tauri-command",
-          "x": 30,
+          "x": 48,
           "y": 30,
           "width": 226.8,
           "height": 34
@@ -76,38 +76,40 @@
         {
           "name": "crate:orders-desk",
           "text": "orders-desk",
-          "x": 290.8,
+          "x": 308.8,
           "y": 30,
           "width": 127.8,
           "height": 34
         }
       ],
-      "contains": "M354.7 64C354.7 95 171.3 95 171.3 126L171.3 142L171.3 148",
+      "contains": "M372.7 64C372.7 95 180.3 95 180.3 126L180.3 142L180.3 148",
       "boxes": [
+        {
+          "part": "dir:src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 102.3,
+          "y": 188,
+          "width": 262,
+          "height": 150,
+          "look": "frame",
+          "name": "src/"
+        },
         {
           "part": "module:orders-desk::commands",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 122.3,
-          "y": 202,
+          "x": 140.3,
+          "y": 226,
           "width": 204,
           "height": 96
         }
       ],
-      "lines": [],
-      "quiet": {
-        "width": 132,
-        "boxes": [
-          [
-            "src",
-            402.1,
-            182,
-            "1 part inside"
-          ]
-        ]
-      }
+      "lines": []
     }
   ],
   "compared": null

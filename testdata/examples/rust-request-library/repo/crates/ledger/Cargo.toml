@@ -1,0 +1,9 @@
+[package]
+name = "ledger"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "The loans and the fines of the library."
+
+[dependencies]
+sqlx = { version = "0.8", features = ["postgres"] }

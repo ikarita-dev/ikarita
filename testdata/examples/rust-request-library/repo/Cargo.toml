@@ -1,0 +1,17 @@
+[workspace]
+members = ["crates/ledger"]
+
+[package]
+name = "library-desk"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "The desk of a small lending library."
+
+[dependencies]
+askama = "0.14"
+axum = "0.8"
+ledger = { path = "crates/ledger" }
+sqlx = { version = "0.8", features = ["postgres"] }
+tower-http = { version = "0.6", features = ["fs"] }
+tracing = "0.1"

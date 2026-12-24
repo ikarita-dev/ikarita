@@ -28,7 +28,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-core::places::output`](output.md) · approximate · `use` line · [`crates/core/src/places/output.rs:7`](../../../../../crates/core/src/places/output.rs#L7)
+- [module `ikarita-core::places::output`](output.md) · approximate · `use` line · [`crates/core/src/places/output.rs:8`](../../../../../crates/core/src/places/output.rs#L8)
 - [module `ikarita-core::places::quiet`](quiet.md) · approximate · path in the code · [`crates/core/src/places/quiet.rs:197`](../../../../../crates/core/src/places/quiet.rs#L197)
 
 Indirect: 1 more part, through the parts above.

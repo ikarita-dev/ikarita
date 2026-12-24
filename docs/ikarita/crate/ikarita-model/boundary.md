@@ -41,7 +41,8 @@ None.
 - [module `ikarita-model::request_path`](request_path.md) · approximate · `use` line · [`crates/model/src/boundary.rs:24`](../../../../crates/model/src/boundary.rs#L24)
 - [module `ikarita-model::runner`](runner.md) · approximate · `use` line, path in the code · [`crates/model/src/boundary.rs:25`](../../../../crates/model/src/boundary.rs#L25)
 - [module `ikarita-model::stable_name`](stable_name.md) · approximate · `use` line · [`crates/model/src/boundary.rs:26`](../../../../crates/model/src/boundary.rs#L26)
-- [module `ikarita-model::values`](values.md) · approximate · `use` line · [`crates/model/src/boundary.rs:28`](../../../../crates/model/src/boundary.rs#L28)
+- [module `ikarita-model::table_use`](table_use.md) · approximate · `use` line · [`crates/model/src/boundary.rs:27`](../../../../crates/model/src/boundary.rs#L27)
+- [module `ikarita-model::values`](values.md) · approximate · `use` line · [`crates/model/src/boundary.rs:29`](../../../../crates/model/src/boundary.rs#L29)
 
 Indirect: 1 more part, through the parts above.
 

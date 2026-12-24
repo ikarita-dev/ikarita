@@ -5,7 +5,6 @@
 //! part that contains its place.
 
 mod askama;
-pub(crate) mod axum;
 pub(crate) mod clap;
 pub(crate) mod handler;
 mod owner;
@@ -27,9 +26,12 @@ use crate::crates::Crate;
 use crate::parts::CrateCode;
 use crate::source::Sources;
 
+pub(crate) use askama::template_of;
 pub(crate) use handler::{RouteHandler, move_routes};
+pub(crate) use owner::Owners;
 pub(crate) use strip::without_tests;
 pub(crate) use summary::{Handlers, Step, Summary, replay};
+pub(crate) use syntax::line_of;
 pub(crate) use unit::{Origin, RustUnit, UnitFile};
 
 /// One pattern of the Rust reader (03c).
@@ -82,9 +84,9 @@ pub(crate) trait RustPattern: Sync {
 }
 
 /// The patterns of the Rust reader, in the order of 04d. A new pattern
-/// adds one line here (03c).
-pub(crate) const PATTERNS: [&dyn RustPattern; 7] = [
-    &axum::AxumRoute,
+/// adds one line here (03c). The routes of axum are not in it: they need
+/// all the files (33d).
+pub(crate) const PATTERNS: [&dyn RustPattern; 6] = [
     &worker::WorkerEvent,
     &worker_router::WorkerRouter,
     &rmcp::RmcpTool,

@@ -2,15 +2,15 @@
   "now": [
     {
       "open": null,
-      "width": 745,
-      "height": 478,
+      "width": 582,
+      "height": 502,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 685,
-        "height": 342,
-        "heightNow": 342
+        "width": 522,
+        "height": 366,
+        "heightNow": 366
       },
       "head": {
         "x": 44,
@@ -32,13 +32,26 @@
       "contains": "M291 64C291 95 183.6 95 183.6 126L183.6 142L183.6 148",
       "boxes": [
         {
+          "part": "dir:crates",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 50,
+          "y": 188,
+          "width": 482,
+          "height": 300,
+          "look": "frame",
+          "name": "crates/"
+        },
+        {
           "part": "crate:checkout",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
           "x": 189,
-          "y": 202,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -49,7 +62,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 70,
-          "y": 352,
+          "y": 376,
           "width": 204,
           "height": 96
         },
@@ -60,7 +73,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 308,
-          "y": 352,
+          "y": 376,
           "width": 204,
           "height": 96
         }
@@ -70,10 +83,10 @@
           "from": "crate:catalog",
           "to": "crate:pricing",
           "removed": false,
-          "path": "M274 400L301 400",
+          "path": "M274 424L301 424",
           "arrow": {
             "x": 308,
-            "y": 400,
+            "y": 424,
             "direction": "right"
           }
         },
@@ -81,10 +94,10 @@
           "from": "crate:checkout",
           "to": "crate:catalog",
           "removed": false,
-          "path": "M252.2 298C252.2 321.5 172 321.5 172 345",
+          "path": "M252.2 322C252.2 345.5 172 345.5 172 369",
           "arrow": {
             "x": 172,
-            "y": 352,
+            "y": 376,
             "direction": "down"
           }
         },
@@ -92,25 +105,14 @@
           "from": "crate:checkout",
           "to": "crate:pricing",
           "removed": false,
-          "path": "M329.8 298C329.8 321.5 410 321.5 410 345",
+          "path": "M329.8 322C329.8 345.5 410 345.5 410 369",
           "arrow": {
             "x": 410,
-            "y": 352,
+            "y": 376,
             "direction": "down"
           }
         }
-      ],
-      "quiet": {
-        "width": 139,
-        "boxes": [
-          [
-            "crates",
-            552,
-            182,
-            "3 parts inside"
-          ]
-        ]
-      }
+      ]
     }
   ],
   "compared": null

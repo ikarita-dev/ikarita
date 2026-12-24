@@ -26,7 +26,7 @@ None.
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · 1 relation of a part inside · [`crates/core/src/places/checks/request.rs:226`](../../../../../crates/core/src/places/checks/request.rs#L226)
 - [module `ikarita-core::levels`](../levels.md) · approximate · 1 relation of a part inside · [`crates/core/src/places/checks/words.rs:9`](../../../../../crates/core/src/places/checks/words.rs#L9)
-- [module `ikarita-core::request`](../request.md) · approximate · 1 relation of a part inside · [`crates/core/src/places/checks/request.rs:7`](../../../../../crates/core/src/places/checks/request.rs#L7)
+- [module `ikarita-core::request`](../request.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/core/src/places/checks.rs:14`](../../../../../crates/core/src/places/checks.rs#L14)
 
 ## Used by
 

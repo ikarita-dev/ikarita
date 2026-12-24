@@ -58,18 +58,18 @@
     },
     {
       "open": "crate:shop-tasks",
-      "width": 565,
-      "height": 328,
+      "width": 517,
+      "height": 352,
       "rowCount": 3,
       "frame": {
-        "x": 30,
+        "x": 57,
         "y": 134,
-        "width": 504.4,
-        "height": 192,
-        "heightNow": 192
+        "width": 348.4,
+        "height": 216,
+        "heightNow": 216
       },
       "head": {
-        "x": 44,
+        "x": 71,
         "y": 148,
         "width": 214.4,
         "height": 28,
@@ -79,7 +79,7 @@
         {
           "name": null,
           "text": "rust-bin-only",
-          "x": 64.5,
+          "x": 118.5,
           "y": 30,
           "width": 125.4,
           "height": 34
@@ -87,53 +87,55 @@
         {
           "name": "crate:shop-tasks",
           "text": "shop-tasks",
-          "x": 223.9,
+          "x": 277.9,
           "y": 30,
           "width": 120,
           "height": 34
         }
       ],
-      "contains": "M283.9 64C283.9 95 151.2 95 151.2 126L151.2 142L151.2 148",
+      "contains": "M337.9 64C337.9 95 178.2 95 178.2 126L178.2 142L178.2 148",
       "boxes": [
+        {
+          "part": "dir:shop-tasks/src/bin",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 82.2,
+          "y": 188,
+          "width": 298,
+          "height": 150,
+          "look": "frame",
+          "name": "src/bin/"
+        },
         {
           "part": "module:shop-tasks::schedule",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 102.2,
-          "y": 202,
+          "x": 156.2,
+          "y": 226,
           "width": 204,
           "height": 96
         }
       ],
-      "lines": [],
-      "quiet": {
-        "width": 132,
-        "boxes": [
-          [
-            "shop-tasks/src/bin",
-            378.4,
-            182,
-            "1 part inside"
-          ]
-        ]
-      }
+      "lines": []
     },
     {
       "open": "crate:shop-worker",
-      "width": 572,
-      "height": 328,
+      "width": 452,
+      "height": 352,
       "rowCount": 3,
       "frame": {
-        "x": 30,
+        "x": 39,
         "y": 134,
-        "width": 511.6,
-        "height": 192,
-        "heightNow": 192
+        "width": 355.6,
+        "height": 216,
+        "heightNow": 216
       },
       "head": {
-        "x": 44,
+        "x": 53,
         "y": 148,
         "width": 221.6,
         "height": 28,
@@ -143,7 +145,7 @@
         {
           "name": null,
           "text": "rust-bin-only",
-          "x": 64.2,
+          "x": 82.2,
           "y": 30,
           "width": 125.4,
           "height": 34
@@ -151,38 +153,40 @@
         {
           "name": "crate:shop-worker",
           "text": "shop-worker",
-          "x": 223.6,
+          "x": 241.6,
           "y": 30,
           "width": 127.8,
           "height": 34
         }
       ],
-      "contains": "M287.5 64C287.5 95 154.8 95 154.8 126L154.8 142L154.8 148",
+      "contains": "M305.5 64C305.5 95 163.8 95 163.8 126L163.8 142L163.8 148",
       "boxes": [
+        {
+          "part": "dir:shop-worker/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 85.8,
+          "y": 188,
+          "width": 262,
+          "height": 150,
+          "look": "frame",
+          "name": "src/"
+        },
         {
           "part": "module:shop-worker::queue",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 105.8,
-          "y": 202,
+          "x": 123.8,
+          "y": 226,
           "width": 204,
           "height": 96
         }
       ],
-      "lines": [],
-      "quiet": {
-        "width": 132,
-        "boxes": [
-          [
-            "shop-worker/src",
-            385.6,
-            182,
-            "1 part inside"
-          ]
-        ]
-      }
+      "lines": []
     }
   ],
   "compared": null

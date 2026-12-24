@@ -30,7 +30,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line · [`crates/model/src/boundary.rs:28`](../../../../crates/model/src/boundary.rs#L28)
+- [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line · [`crates/model/src/boundary.rs:29`](../../../../crates/model/src/boundary.rs#L29)
 - [module `ikarita-model::catalog`](catalog.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/model/src/catalog.rs:11`](../../../../crates/model/src/catalog.rs#L11)
 - [module `ikarita-model::check`](check.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/model/src/check.rs:13`](../../../../crates/model/src/check.rs#L13)
 - [module `ikarita-model::folder_part`](folder_part.md) · approximate · `use` line, path in the code · [`crates/model/src/folder_part.rs:6`](../../../../crates/model/src/folder_part.rs#L6)
@@ -41,7 +41,7 @@ None.
 - [module `ikarita-model::runner`](runner.md) · approximate · `use` line · [`crates/model/src/runner.rs:8`](../../../../crates/model/src/runner.rs#L8)
 - [module `ikarita-model::stable_name`](stable_name.md) · approximate · `use` line, path in the code · [`crates/model/src/stable_name.rs:10`](../../../../crates/model/src/stable_name.rs#L10)
 
-Indirect: 14 more parts, through the parts above.
+Indirect: 15 more parts, through the parts above.
 
 ## Neighbours
 

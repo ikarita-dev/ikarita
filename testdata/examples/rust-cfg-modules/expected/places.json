@@ -47,18 +47,18 @@
     },
     {
       "open": "crate:shop-os",
-      "width": 550,
-      "height": 328,
+      "width": 423,
+      "height": 352,
       "rowCount": 3,
       "frame": {
-        "x": 30,
+        "x": 39,
         "y": 134,
-        "width": 489.8,
-        "height": 192,
-        "heightNow": 192
+        "width": 326.8,
+        "height": 216,
+        "heightNow": 216
       },
       "head": {
-        "x": 44,
+        "x": 53,
         "y": 148,
         "width": 192.8,
         "height": 28,
@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "rust-cfg-modules",
-          "x": 53.7,
+          "x": 71.7,
           "y": 30,
           "width": 148.8,
           "height": 34
@@ -76,38 +76,40 @@
         {
           "name": "crate:shop-os",
           "text": "shop-os",
-          "x": 236.5,
+          "x": 254.5,
           "y": 30,
           "width": 96.6,
           "height": 34
         }
       ],
-      "contains": "M284.8 64C284.8 95 140.4 95 140.4 126L140.4 142L140.4 148",
+      "contains": "M302.8 64C302.8 95 149.4 95 149.4 126L149.4 142L149.4 148",
       "boxes": [
+        {
+          "part": "dir:src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 71.4,
+          "y": 188,
+          "width": 262,
+          "height": 150,
+          "look": "frame",
+          "name": "src/"
+        },
         {
           "part": "module:shop-os::imp",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 91.4,
-          "y": 202,
+          "x": 109.4,
+          "y": 226,
           "width": 204,
           "height": 96
         }
       ],
-      "lines": [],
-      "quiet": {
-        "width": 139,
-        "boxes": [
-          [
-            "src",
-            356.8,
-            182,
-            "2 parts inside"
-          ]
-        ]
-      }
+      "lines": []
     },
     {
       "open": "module:shop-os::imp",

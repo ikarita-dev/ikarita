@@ -19,7 +19,7 @@ x-ikarita-format: "1"
 ## What it does
 
 - Files: `1 .md`
-- Shown at (approximate): `GET /plants/{name}, GET /tips`
+- Shown at (approximate): `GET /tips`
 
 ## Uses
 

@@ -2,15 +2,15 @@
   "now": [
     {
       "open": null,
-      "width": 989,
-      "height": 478,
+      "width": 820,
+      "height": 502,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 929,
-        "height": 342,
-        "heightNow": 342
+        "width": 760,
+        "height": 366,
+        "heightNow": 366
       },
       "head": {
         "x": 44,
@@ -32,13 +32,26 @@
       "contains": "M410 64C410 95 122.4 95 122.4 126L122.4 142L122.4 148",
       "boxes": [
         {
+          "part": "dir:crates",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 50,
+          "y": 188,
+          "width": 720,
+          "height": 300,
+          "look": "frame",
+          "name": "crates/"
+        },
+        {
           "part": "crate:uses-old",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
           "x": 189,
-          "y": 202,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -49,7 +62,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 427,
-          "y": 202,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -60,7 +73,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 70,
-          "y": 352,
+          "y": 376,
           "width": 204,
           "height": 96
         },
@@ -71,7 +84,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 308,
-          "y": 352,
+          "y": 376,
           "width": 204,
           "height": 96
         },
@@ -82,7 +95,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 546,
-          "y": 352,
+          "y": 376,
           "width": 204,
           "height": 96
         }
@@ -92,10 +105,10 @@
           "from": "crate:uses-app",
           "to": "crate:uses-core",
           "removed": false,
-          "path": "M477.3 298C477.3 321.5 210.8 321.5 210.8 345",
+          "path": "M477.3 322C477.3 345.5 210.8 345.5 210.8 369",
           "arrow": {
             "x": 210.8,
-            "y": 352,
+            "y": 376,
             "direction": "down"
           }
         },
@@ -103,10 +116,10 @@
           "from": "crate:uses-app",
           "to": "crate:uses-store",
           "removed": false,
-          "path": "M529 298C529 321.5 410 321.5 410 345",
+          "path": "M529 322C529 345.5 410 345.5 410 369",
           "arrow": {
             "x": 410,
-            "y": 352,
+            "y": 376,
             "direction": "down"
           }
         },
@@ -114,10 +127,10 @@
           "from": "crate:uses-app",
           "to": "crate:uses_util",
           "removed": false,
-          "path": "M580.7 298C580.7 321.5 648 321.5 648 345",
+          "path": "M580.7 322C580.7 345.5 648 345.5 648 369",
           "arrow": {
             "x": 648,
-            "y": 352,
+            "y": 376,
             "direction": "down"
           }
         },
@@ -125,37 +138,26 @@
           "from": "crate:uses-old",
           "to": "crate:uses-core",
           "removed": false,
-          "path": "M291 298C291 321.5 133.2 321.5 133.2 345",
+          "path": "M291 322C291 345.5 133.2 345.5 133.2 369",
           "arrow": {
             "x": 133.2,
-            "y": 352,
+            "y": 376,
             "direction": "down"
           }
         }
-      ],
-      "quiet": {
-        "width": 145,
-        "boxes": [
-          [
-            "crates",
-            790,
-            182,
-            "17 parts inside"
-          ]
-        ]
-      }
+      ]
     },
     {
       "open": "crate:uses-app",
-      "width": 983,
-      "height": 630,
+      "width": 820,
+      "height": 654,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 923,
-        "height": 342,
-        "heightNow": 342
+        "width": 760,
+        "height": 366,
+        "heightNow": 366
       },
       "head": {
         "x": 44,
@@ -185,13 +187,26 @@
       "contains": "M474.1 64C474.1 95 144 95 144 126L144 142L144 148",
       "boxes": [
         {
+          "part": "dir:crates/uses-app/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 50,
+          "y": 188,
+          "width": 720,
+          "height": 300,
+          "look": "frame",
+          "name": "src/"
+        },
+        {
           "part": "binary:crates/uses-app/src/main.rs",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
           "x": 189,
-          "y": 202,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -202,7 +217,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 427,
-          "y": 202,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -213,7 +228,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 70,
-          "y": 352,
+          "y": 376,
           "width": 204,
           "height": 96
         },
@@ -224,7 +239,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 308,
-          "y": 352,
+          "y": 376,
           "width": 204,
           "height": 96
         },
@@ -235,7 +250,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 546,
-          "y": 352,
+          "y": 376,
           "width": 204,
           "height": 96
         },
@@ -246,7 +261,7 @@
           "changeOnly": false,
           "row": 4,
           "x": 101.8,
-          "y": 546,
+          "y": 570,
           "width": 180.2,
           "height": 54
         },
@@ -257,7 +272,7 @@
           "changeOnly": false,
           "row": 4,
           "x": 316,
-          "y": 546,
+          "y": 570,
           "width": 180.2,
           "height": 54
         },
@@ -268,7 +283,7 @@
           "changeOnly": false,
           "row": 4,
           "x": 530.2,
-          "y": 546,
+          "y": 570,
           "width": 188,
           "height": 54
         }
@@ -278,10 +293,10 @@
           "from": "binary:crates/uses-app/src/main.rs",
           "to": "module:uses-app::cli",
           "removed": false,
-          "path": "M291 298C291 321.5 133.2 321.5 133.2 345",
+          "path": "M291 322C291 345.5 133.2 345.5 133.2 369",
           "arrow": {
             "x": 133.2,
-            "y": 352,
+            "y": 376,
             "direction": "down"
           }
         },
@@ -289,10 +304,10 @@
           "from": "module:uses-app::api",
           "to": "crate:uses-core",
           "removed": false,
-          "path": "M467 298C467 321 291 321 291 344L291 456L291 468L291 484C291 511.5 157.7 511.5 157.7 539",
+          "path": "M467 322C467 345 291 345 291 368L291 480L291 492L291 508C291 535.5 157.7 535.5 157.7 563",
           "arrow": {
             "x": 157.7,
-            "y": 546,
+            "y": 570,
             "direction": "down"
           }
         },
@@ -300,10 +315,10 @@
           "from": "module:uses-app::api",
           "to": "crate:uses-store",
           "removed": false,
-          "path": "M560 298C560 321 530.6 321 530.6 344L530.6 456L530.6 468L530.6 484C530.6 511.5 624.2 511.5 624.2 539",
+          "path": "M560 322C560 345 530.6 345 530.6 368L530.6 480L530.6 492L530.6 508C530.6 535.5 624.2 535.5 624.2 563",
           "arrow": {
             "x": 624.2,
-            "y": 546,
+            "y": 570,
             "direction": "down"
           }
         },
@@ -311,10 +326,10 @@
           "from": "module:uses-app::api",
           "to": "crate:uses_util",
           "removed": false,
-          "path": "M529 298C529 321 527.4 321 527.4 344L527.4 456L527.4 468L527.4 484C527.4 511.5 440.3 511.5 440.3 539",
+          "path": "M529 322C529 345 527.4 345 527.4 368L527.4 480L527.4 492L527.4 508C527.4 535.5 440.3 535.5 440.3 563",
           "arrow": {
             "x": 440.3,
-            "y": 546,
+            "y": 570,
             "direction": "down"
           }
         },
@@ -322,10 +337,10 @@
           "from": "module:uses-app::api",
           "to": "module:uses-app::jobs",
           "removed": false,
-          "path": "M498 298C498 321.5 410 321.5 410 345",
+          "path": "M498 322C498 345.5 410 345.5 410 369",
           "arrow": {
             "x": 410,
-            "y": 352,
+            "y": 376,
             "direction": "down"
           }
         },
@@ -333,10 +348,10 @@
           "from": "module:uses-app::api",
           "to": "module:uses-app::model",
           "removed": false,
-          "path": "M591 298C591 321.5 686.8 321.5 686.8 345",
+          "path": "M591 322C591 345.5 686.8 345.5 686.8 369",
           "arrow": {
             "x": 686.8,
-            "y": 352,
+            "y": 376,
             "direction": "down"
           }
         },
@@ -344,10 +359,10 @@
           "from": "module:uses-app::cli",
           "to": "module:uses-app::model",
           "removed": false,
-          "path": "M210.8 352C210.8 326 609.2 319 609.2 345",
+          "path": "M210.8 376C210.8 350 609.2 343 609.2 369",
           "arrow": {
             "x": 609.2,
-            "y": 352,
+            "y": 376,
             "direction": "down"
           }
         },
@@ -355,10 +370,10 @@
           "from": "module:uses-app::jobs",
           "to": "crate:uses-core",
           "removed": false,
-          "path": "M371.2 448L371.2 468L371.2 484C371.2 511.5 226.1 511.5 226.1 539",
+          "path": "M371.2 472L371.2 492L371.2 508C371.2 535.5 226.1 535.5 226.1 563",
           "arrow": {
             "x": 226.1,
-            "y": 546,
+            "y": 570,
             "direction": "down"
           }
         },
@@ -366,10 +381,10 @@
           "from": "module:uses-app::jobs",
           "to": "crate:uses_util",
           "removed": false,
-          "path": "M448.8 448L448.8 468L448.8 484C448.8 511.5 371.9 511.5 371.9 539",
+          "path": "M448.8 472L448.8 492L448.8 508C448.8 535.5 371.9 535.5 371.9 563",
           "arrow": {
             "x": 371.9,
-            "y": 546,
+            "y": 570,
             "direction": "down"
           }
         },
@@ -377,37 +392,26 @@
           "from": "module:uses-app::jobs",
           "to": "module:uses-app::model",
           "removed": false,
-          "path": "M512 400L539 400",
+          "path": "M512 424L539 424",
           "arrow": {
             "x": 546,
-            "y": 400,
+            "y": 424,
             "direction": "right"
           }
         }
-      ],
-      "quiet": {
-        "width": 139,
-        "boxes": [
-          [
-            "crates/uses-app/src",
-            790,
-            182,
-            "6 parts inside"
-          ]
-        ]
-      }
+      ]
     },
     {
       "open": "crate:uses-core",
-      "width": 745,
-      "height": 436,
+      "width": 618,
+      "height": 460,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 242,
-        "width": 685,
-        "height": 192,
-        "heightNow": 192
+        "width": 540,
+        "height": 216,
+        "heightNow": 216
       },
       "head": {
         "x": 44,
@@ -420,7 +424,7 @@
         {
           "name": null,
           "text": "rust-uses",
-          "x": 170.8,
+          "x": 188.8,
           "y": 30,
           "width": 94.2,
           "height": 34
@@ -428,21 +432,34 @@
         {
           "name": "crate:uses-core",
           "text": "uses-core",
-          "x": 299,
+          "x": 317,
           "y": 30,
           "width": 112.2,
           "height": 34
         }
       ],
-      "contains": "M355.1 64C355.1 87 291 87 291 110L291 180C291 207 147.6 207 147.6 234L147.6 250L147.6 256",
+      "contains": "M373.1 64C373.1 87 309 87 309 110L309 180C309 207 147.6 207 147.6 234L147.6 250L147.6 256",
       "boxes": [
+        {
+          "part": "dir:crates/uses-core/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 50,
+          "y": 296,
+          "width": 500,
+          "height": 150,
+          "look": "frame",
+          "name": "src/"
+        },
         {
           "part": "crate:uses-app",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 101.6,
+          "x": 119.6,
           "y": 118,
           "width": 172.4,
           "height": 54
@@ -453,7 +470,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 308,
+          "x": 326,
           "y": 118,
           "width": 172.4,
           "height": 54
@@ -464,8 +481,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 70,
-          "y": 310,
+          "x": 88,
+          "y": 334,
           "width": 204,
           "height": 96
         },
@@ -475,8 +492,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 308,
-          "y": 310,
+          "x": 326,
+          "y": 334,
           "width": 204,
           "height": 96
         }
@@ -486,10 +503,10 @@
           "from": "crate:uses-app",
           "to": "module:uses-core::money",
           "removed": false,
-          "path": "M155 172C155 203 268.2 203 268.2 234L268.2 250L268.2 248L268.2 292C268.2 297.5 172 297.5 172 303",
+          "path": "M173 172C173 203 268.2 203 268.2 234L268.2 250L268.2 248L268.2 292C268.2 309.5 190 309.5 190 327",
           "arrow": {
-            "x": 172,
-            "y": 310,
+            "x": 190,
+            "y": 334,
             "direction": "down"
           }
         },
@@ -497,10 +514,10 @@
           "from": "crate:uses-app",
           "to": "module:uses-core::order",
           "removed": false,
-          "path": "M220.6 172C220.6 203 345.6 203 345.6 234L345.6 250L345.6 248L345.6 292C345.6 297.5 371.2 297.5 371.2 303",
+          "path": "M238.6 172C238.6 203 340.2 203 340.2 234L340.2 250L340.2 248L340.2 292C340.2 309.5 389.2 309.5 389.2 327",
           "arrow": {
-            "x": 371.2,
-            "y": 310,
+            "x": 389.2,
+            "y": 334,
             "direction": "down"
           }
         },
@@ -508,40 +525,29 @@
           "from": "crate:uses-old",
           "to": "module:uses-core::order",
           "removed": false,
-          "path": "M394.2 172C394.2 203 405.4 203 405.4 234L405.4 250L405.4 248L405.4 292C405.4 297.5 448.8 297.5 448.8 303",
+          "path": "M412.2 172C412.2 203 421.8 203 421.8 234L421.8 250L421.8 248L421.8 292C421.8 309.5 466.8 309.5 466.8 327",
           "arrow": {
-            "x": 448.8,
-            "y": 310,
+            "x": 466.8,
+            "y": 334,
             "direction": "down"
           }
         }
-      ],
-      "quiet": {
-        "width": 139,
-        "boxes": [
-          [
-            "crates/uses-core/src",
-            552,
-            290,
-            "3 parts inside"
-          ]
-        ]
-      }
+      ]
     },
     {
       "open": "crate:uses-old",
-      "width": 557,
-      "height": 630,
+      "width": 430,
+      "height": 654,
       "rowCount": 5,
       "frame": {
-        "x": 30,
+        "x": 39,
         "y": 134,
-        "width": 497,
-        "height": 342,
-        "heightNow": 342
+        "width": 334,
+        "height": 366,
+        "heightNow": 366
       },
       "head": {
-        "x": 44,
+        "x": 53,
         "y": 148,
         "width": 200,
         "height": 28,
@@ -551,7 +557,7 @@
         {
           "name": null,
           "text": "rust-uses",
-          "x": 80.7,
+          "x": 98.7,
           "y": 30,
           "width": 94.2,
           "height": 34
@@ -559,22 +565,35 @@
         {
           "name": "crate:uses-old",
           "text": "uses-old",
-          "x": 208.9,
+          "x": 226.9,
           "y": 30,
           "width": 104.4,
           "height": 34
         }
       ],
-      "contains": "M261.1 64C261.1 95 144 95 144 126L144 142L144 148",
+      "contains": "M279.1 64C279.1 95 153 95 153 126L153 142L153 148",
       "boxes": [
+        {
+          "part": "dir:crates/uses-old/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 75,
+          "y": 188,
+          "width": 262,
+          "height": 300,
+          "look": "frame",
+          "name": "src/"
+        },
         {
           "part": "module:uses-old::report",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 95,
-          "y": 202,
+          "x": 113,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -584,8 +603,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 95,
-          "y": 352,
+          "x": 113,
+          "y": 376,
           "width": 204,
           "height": 96
         },
@@ -595,8 +614,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 106.9,
-          "y": 546,
+          "x": 124.9,
+          "y": 570,
           "width": 180.2,
           "height": 54
         }
@@ -606,10 +625,10 @@
           "from": "module:uses-old::report",
           "to": "crate:uses-core",
           "removed": false,
-          "path": "M158.2 298C158.2 321 78 321 78 344L78 456L78 468L78 484C78 511.5 197 511.5 197 539",
+          "path": "M176.2 322C176.2 345 96 345 96 368L96 480L96 492L96 508C96 535.5 215 535.5 215 563",
           "arrow": {
-            "x": 197,
-            "y": 546,
+            "x": 215,
+            "y": 570,
             "direction": "down"
           }
         },
@@ -617,40 +636,29 @@
           "from": "module:uses-old::report",
           "to": "module:uses-old::summary",
           "removed": false,
-          "path": "M235.8 298C235.8 321.5 197 321.5 197 345",
+          "path": "M253.8 322C253.8 345.5 215 345.5 215 369",
           "arrow": {
-            "x": 197,
-            "y": 352,
+            "x": 215,
+            "y": 376,
             "direction": "down"
           }
         }
-      ],
-      "quiet": {
-        "width": 139,
-        "boxes": [
-          [
-            "crates/uses-old/src",
-            364,
-            182,
-            "2 parts inside"
-          ]
-        ]
-      }
+      ]
     },
     {
       "open": "crate:uses_util",
-      "width": 558,
-      "height": 436,
+      "width": 438,
+      "height": 460,
       "rowCount": 4,
       "frame": {
-        "x": 30,
+        "x": 39,
         "y": 242,
-        "width": 497.2,
-        "height": 192,
-        "heightNow": 192
+        "width": 341.2,
+        "height": 216,
+        "heightNow": 216
       },
       "head": {
-        "x": 44,
+        "x": 53,
         "y": 256,
         "width": 207.2,
         "height": 28,
@@ -660,7 +668,7 @@
         {
           "name": null,
           "text": "rust-uses",
-          "x": 80.4,
+          "x": 98.4,
           "y": 30,
           "width": 94.2,
           "height": 34
@@ -668,21 +676,34 @@
         {
           "name": "crate:uses_util",
           "text": "uses_util",
-          "x": 208.6,
+          "x": 226.6,
           "y": 30,
           "width": 112.2,
           "height": 34
         }
       ],
-      "contains": "M264.7 64C264.7 87 303.8 87 303.8 110L303.8 180C303.8 207 147.6 207 147.6 234L147.6 250L147.6 256",
+      "contains": "M282.7 64C282.7 87 321.8 87 321.8 110L321.8 180C321.8 207 156.6 207 156.6 234L156.6 250L156.6 256",
       "boxes": [
+        {
+          "part": "dir:crates/uses_util/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 78.6,
+          "y": 296,
+          "width": 262,
+          "height": 150,
+          "look": "frame",
+          "name": "src/"
+        },
         {
           "part": "crate:uses-app",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 114.4,
+          "x": 132.4,
           "y": 118,
           "width": 172.4,
           "height": 54
@@ -693,8 +714,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 98.6,
-          "y": 310,
+          "x": 116.6,
+          "y": 334,
           "width": 204,
           "height": 96
         }
@@ -704,25 +725,14 @@
           "from": "crate:uses-app",
           "to": "module:uses_util::text",
           "removed": false,
-          "path": "M200.6 172C200.6 203 268.2 203 268.2 234L268.2 250L268.2 248L268.2 292C268.2 297.5 200.6 297.5 200.6 303",
+          "path": "M218.6 172C218.6 203 277.2 203 277.2 234L277.2 250L277.2 248L277.2 292C277.2 309.5 218.6 309.5 218.6 327",
           "arrow": {
-            "x": 200.6,
-            "y": 310,
+            "x": 218.6,
+            "y": 334,
             "direction": "down"
           }
         }
-      ],
-      "quiet": {
-        "width": 132,
-        "boxes": [
-          [
-            "crates/uses_util/src",
-            371.2,
-            290,
-            "1 part inside"
-          ]
-        ]
-      }
+      ]
     },
     {
       "open": "module:uses-app::api",

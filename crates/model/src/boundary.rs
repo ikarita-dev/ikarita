@@ -24,6 +24,7 @@ use crate::parse::ParseServer;
 use crate::request_path::{NotFollowed, RouteStart, StepFact};
 use crate::runner::{CommandRunner, ReaderError};
 use crate::stable_name::{Folder, StableName};
+use crate::table_use::TableFact;
 use crate::values::{
     FactKind, Form, LeftOutReason, Output, ReaderId, Role, SharedNameType, Station,
 };
@@ -98,6 +99,8 @@ pub struct Facts {
     pub packages: Vec<PackageFact>,
     /// The environment variables that the parts read (21a).
     pub variables: Vec<VariableFact>,
+    /// The tables that the code of a request can read or write (33d).
+    pub tables: Vec<TableFact>,
     /// The code that each job runs (21c).
     pub runs: Vec<RunsFact>,
     /// The `main` of each scope of each Wrangler file (07e, D361).
@@ -138,6 +141,9 @@ pub struct Facts {
     pub steps: Vec<StepFact>,
     /// The ways of a request that the steps leave out (33b).
     pub not_followed: Vec<NotFollowed>,
+    /// True when the steps say what the code can reach, and not what each
+    /// request does (33c, D835).
+    pub can_reach: bool,
 }
 
 /// The word of a known folder of an App of `hosts` (27b, D431), for

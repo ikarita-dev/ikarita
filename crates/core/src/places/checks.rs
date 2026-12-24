@@ -11,6 +11,7 @@ pub use words::problems as word_problems;
 use route::{enters, points, segments};
 
 use super::{BoxPlace, Direction, LevelPlaces, LinePlace};
+use crate::request::Look;
 
 /// A rectangle of the picture.
 #[derive(Clone, Copy, Debug)]
@@ -61,7 +62,10 @@ fn near(a: f64, b: f64) -> bool {
 /// places keep them.
 #[must_use]
 pub fn problems(placed: &LevelPlaces) -> Vec<String> {
-    if placed.boxes.iter().any(|item| item.look.is_some()) {
+    // The open folder of a picture of 08a is a frame too (33c, D839).
+    let is_frame = |item: &&BoxPlace| item.look == Some(Look::Frame);
+    let looks = placed.boxes.iter().filter(|item| item.look.is_some());
+    if !looks.clone().all(|item| is_frame(&item)) {
         let now = placed.now.iter().flat_map(|now| request::problems(now));
         return request::problems(placed).into_iter().chain(now).collect();
     }
@@ -69,6 +73,7 @@ pub fn problems(placed: &LevelPlaces) -> Vec<String> {
     let mut all: Vec<(String, Rect)> = placed
         .boxes
         .iter()
+        .filter(|item| !is_frame(item))
         .map(|item| (item.part.to_string(), Rect::of(item)))
         .collect();
     if let Some(open) = &placed.open_part {
@@ -102,6 +107,14 @@ pub fn problems(placed: &LevelPlaces) -> Vec<String> {
     let quiet = request::quiet(placed);
     let parts = all.len();
     all.extend(quiet);
+    for holder in looks {
+        let frame = Rect::of(holder);
+        for (name, rect) in &all {
+            if rect.overlaps(frame) && !request::inside(*rect, frame) {
+                problems.push(format!("the box {name} is on the frame of {}", holder.part));
+            }
+        }
+    }
     // 2. No box overlaps another box, the box of the open part or the
     // frame border.
     for (at, (name, rect)) in all.iter().enumerate() {
@@ -137,7 +150,9 @@ pub fn problems(placed: &LevelPlaces) -> Vec<String> {
             let inside = rect.x >= fx
                 && rect.right() <= fx + fw
                 && rect.y >= fy
-                && rect.bottom() <= bottoms[0];
+                // The open folder is higher with its removed parts: the
+                // places of now have its own height.
+                && rect.bottom() <= bottoms[usize::from(is_frame(&item))];
             if !item.band.is_outside() && !inside {
                 problems.push(format!("the box {} is outside the frame of now", item.part));
             }

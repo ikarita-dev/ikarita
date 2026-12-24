@@ -160,7 +160,7 @@ fn mod_item(item: &ItemMod, test: bool, budget: &PathBudget) -> ModItem {
         attrs,
         outer_docs: doc_values(&item.attrs, false),
         inner_docs: doc_values(&item.attrs, true),
-        name: unraw(&item.ident.to_string()),
+        name: unraw(&item.ident),
         mod_line,
         first_line,
         body,
