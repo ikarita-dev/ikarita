@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Makes one job for each schedule that Celery, APScheduler or Airflow declares, with the line to its code.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 6437d7a.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 6437d7a. The code changed after this text.
 
 ## Entry points and pages
 

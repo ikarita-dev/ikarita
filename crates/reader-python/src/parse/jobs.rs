@@ -240,8 +240,9 @@ impl Walk<'_> {
                 let Some(when) = given.of(&["schedule", "schedule_interval", "timetable"]) else {
                     return;
                 };
-                // No time: a person or the data starts it.
-                if matches!(bare(when).kind(), "none" | "list") {
+                // No time: a person or the data starts it, or it runs once.
+                let once = fixed_text(when, source).is_some_and(|text| text == "@once");
+                if once || matches!(bare(when).kind(), "none" | "list") {
                     return;
                 }
                 let id = given.at(0, &["dag_id"]);

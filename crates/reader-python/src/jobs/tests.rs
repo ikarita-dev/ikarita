@@ -92,12 +92,12 @@ fn the_schedules_of_apscheduler_and_airflow() {
     let found = jobs(&[
         (
             "run.py",
-            "from apscheduler.schedulers.blocking import BlockingScheduler\nfrom apscheduler.triggers.cron import CronTrigger\nfrom work import clean, count\ns = BlockingScheduler()\ns.add_job(clean, 'cron', hour=3, minute='*/5', id='night')\ns.add_job(count, CronTrigger.from_crontab('0 2 * * *', timezone='UTC'))\ns.add_job('work:clean', trigger='interval', minutes=5, replace_existing=True)\ns.add_job(count, 'date', run_date=x)\ns.add_job(count)\ns.add_job(count, 'interval', hours=N)\n@s.scheduled_job('interval', minutes=10)\ndef tick(): pass\n",
+            "from apscheduler.schedulers.blocking import BlockingScheduler\nfrom apscheduler.triggers.cron import CronTrigger\nfrom work import clean, count\ns = BlockingScheduler()\ns.add_job(clean, 'cron', hour=3, minute='*/5', id='night')\ns.add_job(count, CronTrigger.from_crontab('0 2 * * *', timezone='UTC'))\ns.add_job('work:clean', trigger='interval', minutes=5, replace_existing=True)\ns.add_job(count, 'date', run_date=x)\ns.add_job(count)\nclass C:\n    def go(self): s.add_job(self.run, 'interval', hours=1)\ns.add_job(count, 'interval', hours=N)\n@s.scheduled_job('interval', minutes=10)\ndef tick(): pass\n",
         ),
         ("work.py", "def clean(): pass\ndef count(): pass\n"),
         (
             "dags/sales.py",
-            "from airflow import DAG\nfrom airflow.decorators import dag\nwith DAG('daily_sales', schedule='@daily', catchup=False) as d: pass\nold = DAG(dag_id='old', schedule_interval='0 5 * * 1')\nDAG('hand', schedule=None)\nDAG('data', schedule=[asset])\nDAG('open', schedule=WHEN)\n@dag(schedule='@hourly')\ndef report(): pass\n",
+            "from airflow import DAG\nfrom airflow.decorators import dag\nwith DAG('daily_sales', schedule='@daily', catchup=False) as d: pass\nold = DAG(dag_id='old', schedule_interval='0 5 * * 1')\nDAG('hand', schedule=None)\nDAG('data', schedule=[asset])\nDAG('one', schedule='@once')\nDAG('open', schedule=WHEN)\n@dag(schedule='@hourly')\ndef report(): pass\n",
         ),
         ("other.py", "queue.add_job(f, 'cron', hour=3)\n"),
     ]);
@@ -106,13 +106,14 @@ fn the_schedules_of_apscheduler_and_airflow() {
         [
             "airflow-dag:daily_sales | @daily |  -> dags/sales.py:3",
             "airflow-dag:old | 0 5 * * 1 |  -> dags/sales.py:4",
-            "airflow-dag:report | @hourly |  -> dags/sales.py:8",
+            "airflow-dag:report | @hourly |  -> dags/sales.py:9",
             "apscheduler-job:clean | interval(minutes=5) | work:clean -> work.py:7",
             "apscheduler-job:count | CronTrigger.from_crontab('0 2 * * *', timezone='UTC') | count -> work.py:6",
             "apscheduler-job:night | cron(hour=3, minute='*/5') | clean -> work.py:5",
-            "apscheduler-job:tick | interval(minutes=10) | tick -> run.py:11",
-            "? job schedules in code dags/sales.py:7",
-            "? job schedules in code run.py:10",
+            "apscheduler-job:run | interval(hours=1) | run -> run.py:11",
+            "apscheduler-job:tick | interval(minutes=10) | tick -> run.py:13",
+            "? job schedules in code dags/sales.py:8",
+            "? job schedules in code run.py:12",
         ]
     );
 }

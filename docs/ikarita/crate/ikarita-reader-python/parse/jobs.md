@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Finds the schedules in the code of a file, with the time as the code writes it.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 6437d7a.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 6437d7a. The code changed after this text.
 
 ## Entry points and pages
 

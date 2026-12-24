@@ -73,8 +73,10 @@ fn code(
             // `close.name` is the text of the name of the task.
             let name = name.strip_suffix(".name").unwrap_or(name);
             let found = look.code(path, name).map(|place| place.path);
-            // A function inside another one is in the file itself.
-            let own = || (!name.contains('.')).then(|| path.to_owned());
+            // A function inside another one, and a method, are in the file
+            // itself.
+            let here = !name.contains('.') || name.starts_with("self.");
+            let own = || here.then(|| path.to_owned());
             (Some(last(name)), found.or_else(own))
         }
         // `close.s()`, `close.signature(…)`.
