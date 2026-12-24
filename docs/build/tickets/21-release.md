@@ -812,8 +812,9 @@ and the snapshot has version 13 (D786):
     examples (seven with PHP, one each with Rust and Python, and
     `example-shop`). A real change of the code gives the mark.
 - **The packages.** `cargo package` makes the fifteen crates and builds each one.
-  `cargo install --locked` from these packages alone, in an empty folder, gives
-  a command that makes, checks and opens a map.
+  `cargo install` of the unpacked packages, in an empty folder and with the
+  versions of the lock file, gives a command that makes, checks and opens a map.
+  The install from crates.io can be tested only after the publication.
 
 **What is built.** `.github/workflows/release.yml`, as
 [16b](/spec/16b-tests-release.md) says ("The release" and "The workflow
