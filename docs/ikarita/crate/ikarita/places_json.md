@@ -31,7 +31,7 @@ None.
 
 ## Used by
 
-- [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:18`](../../../../src/snapshot.rs#L18)
+- [module `ikarita::snapshot`](snapshot.md) · approximate · 1 relation of a part inside · [`src/snapshot/levels.rs:10`](../../../../src/snapshot/levels.rs#L10)
 
 Indirect: 18 more parts, through the parts above.
 

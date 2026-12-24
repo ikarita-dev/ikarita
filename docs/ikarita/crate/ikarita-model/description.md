@@ -28,7 +28,7 @@ Indirect: 4 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line · [`crates/model/src/boundary.rs:17`](../../../../crates/model/src/boundary.rs#L17)
+- [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line · [`crates/model/src/boundary.rs:18`](../../../../crates/model/src/boundary.rs#L18)
 - [module `ikarita-model::check`](check.md) · approximate · 1 relation of a part inside · [`crates/model/src/check/part.rs:7`](../../../../crates/model/src/check/part.rs#L7)
 - [module `ikarita-model::map`](map.md) · approximate · `use` line · [`crates/model/src/map.rs:10`](../../../../crates/model/src/map.rs#L10)
 

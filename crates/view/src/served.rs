@@ -1,17 +1,21 @@
-//! The edit of a description (29c; D526): its script and its style, which
-//! only the local server sends, next to the page. No delivery of the page
+//! The parts of the page that need the local server: the edit of a
+//! description (29c; D526) and the text of a file (34a). Only the server
+//! sends their scripts and styles, next to the page. No delivery of the page
 //! holds them, so the limit of 192 000 bytes of each delivery stays (D336);
-//! the two files together have at most 24 000 bytes, with no minification.
+//! each part has its own limit, with no minification.
 
-/// The most bytes of the script and the style together.
-pub const LIMIT: usize = 24_000;
+/// The most bytes of the style and the script of each part, in the order of
+/// `FILES`: the edit, the text of a file.
+pub const LIMITS: [usize; 2] = [24_000, 16_000];
 
 const JS: &str = "text/javascript; charset=utf-8";
 const CSS: &str = "text/css; charset=utf-8";
 
-const FILES: [(&str, &str, &str); 2] = [
+const FILES: [(&str, &str, &str); 4] = [
     ("/edit.css", CSS, include_str!("../files/served/edit.css")),
     ("/edit.js", JS, include_str!("../files/served/edit.js")),
+    ("/read.css", CSS, include_str!("../files/served/read.css")),
+    ("/read.js", JS, include_str!("../files/served/read.js")),
 ];
 
 /// One file that only the local server sends.
@@ -31,7 +35,12 @@ pub fn files(version: &str) -> Vec<ServedFile> {
     FILES
         .iter()
         .map(|(path, kind, text)| {
-            let text = super::named(text, version);
+            let text = if *kind == JS {
+                super::comments::script(text)
+            } else {
+                super::comments::style(text)
+            };
+            let text = super::named(&text, version);
             ServedFile {
                 path,
                 kind,
@@ -62,16 +71,17 @@ pub(crate) fn tags() -> (String, String) {
 
 #[cfg(test)]
 mod tests {
-    use super::{LIMIT, files};
+    use super::{LIMITS, files};
     use crate::{Mode, local_page, served_page, service};
 
     #[test]
-    fn the_edit_is_in_no_delivery_and_has_at_most_24_000_bytes() {
+    fn the_served_parts_are_in_no_delivery_and_have_their_limits() {
         let files = files("0.1.0");
-        for pair in files.chunks(2) {
+        assert_eq!(files.len(), 2 * LIMITS.len());
+        for (pair, limit) in files.chunks(2).zip(LIMITS) {
             let bytes: usize = pair.iter().map(|file| file.text.len()).sum();
             println!("{} and {}: {bytes} bytes", pair[0].path, pair[1].path);
-            assert!(bytes <= LIMIT, "{} has {bytes} bytes", pair[1].path);
+            assert!(bytes <= limit, "{} has {bytes} bytes", pair[1].path);
         }
         let pages = [
             local_page("0.1.0", "{}", Some("https://share.example"), None),
@@ -89,6 +99,8 @@ mod tests {
         for text in pages.iter().chain([&shared]) {
             assert!(!text.contains("function makeEditor"));
             assert!(!text.contains(".edit-field"));
+            assert!(!text.contains("function makeReader"));
+            assert!(!text.contains(".read-body"));
         }
         for mode in Mode::ALL {
             assert!(!crate::script("0.1.0", mode).contains("editRule"));
@@ -104,14 +116,18 @@ mod tests {
             &"0".repeat(64),
             None,
         );
-        assert!(page.contains("<link rel=\"stylesheet\" href=\"/edit.css\">"));
-        assert!(page.contains("<script src=\"/edit.js\"></script>\n<script>"));
+        assert!(page.contains("<link rel=\"stylesheet\" href=\"/edit.css\"><link rel=\"stylesheet\" href=\"/read.css\">"));
+        assert!(page.contains(
+            "<script src=\"/edit.js\"></script>\n<script src=\"/read.js\"></script>\n<script>"
+        ));
         assert!(policy.contains("script-src 'self' 'sha256-"));
         assert!(policy.contains("style-src 'self' 'sha256-"));
         assert!(policy.contains("connect-src 'self';"));
         assert!(policy.starts_with("default-src 'none'; img-src data:;"));
         assert!(page.contains("<link rel=\"icon\" href=\"data:,\">"));
         let local = local_page("0.1.0", "{}", Some("https://share.example"), None);
-        assert!(!local.contains("/edit.js") && !local.contains("'self'"));
+        assert!(
+            !local.contains("/edit.js") && !local.contains("/read.js") && !local.contains("'self'")
+        );
     }
 }

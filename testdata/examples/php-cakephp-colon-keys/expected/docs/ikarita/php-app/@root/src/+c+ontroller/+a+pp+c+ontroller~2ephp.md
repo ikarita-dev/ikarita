@@ -28,6 +28,10 @@ None.
 
 None.
 
+## Addresses to check
+
+- `/`, `/admins/stalls`, `/admins/stalls/close-all/*`, `/admins/stalls/open/*`, `/admins/traders`, `/admins/traders/view/*`, `/baskets/add/*`, `/baskets/index/*`, `/baskets/remove-item/*`, `/fruits/index/*`, `/fruits/ripe/*`, `/health`, `/pages/*`, `/partners/prices`
+
 ## Neighbours
 
 None.

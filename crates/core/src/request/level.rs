@@ -6,7 +6,8 @@ use std::collections::{BTreeMap, BTreeSet, HashSet};
 
 use ikarita_model::{Map, Role, StableName};
 
-use super::items::{Builder, cut_top};
+use super::changed::{Changed, More};
+use super::items::{Builder, Cut};
 use super::layout::Layout;
 use super::lines::Boxes;
 use super::outside;
@@ -22,7 +23,16 @@ const HEIGHT: i32 = 930;
 
 /// The level as the picture of a request, when its open part is an App with
 /// a way in and an answer; else the level as it is.
-pub(crate) fn with_request(now: &MapLevels, before: Option<&MapLevels>, level: Level) -> Level {
+///
+/// With `changed`, the level also has its picture of the view Change when a
+/// full frame hides something that changed (33a): the same boxes, and the
+/// changed ones in the place of the last ones with no change.
+pub(crate) fn with_request(
+    now: &MapLevels,
+    before: Option<&MapLevels>,
+    changed: Option<&Changed>,
+    level: Level,
+) -> Level {
     let Some(app) = level.open.clone() else {
         return level;
     };
@@ -43,10 +53,16 @@ pub(crate) fn with_request(now: &MapLevels, before: Option<&MapLevels>, level: L
     }
     let all = builder.items(at);
     let old = before.map(|before| &before.index);
-    let mut best = level.clone();
-    for most in MOST {
+    let cut = |most, changed| {
         let mut items = all.clone();
-        let more = cut_top(&mut items, most);
+        let more = Cut { most, changed }.top(&mut items);
+        (items, more)
+    };
+    let mut best = level.clone();
+    let mut chosen = MOST[0];
+    for most in MOST {
+        chosen = most;
+        let (items, more) = cut(most, None);
         best = make(index, old, level.clone(), items, more);
         let Some(request) = &best.request else {
             break;
@@ -56,6 +72,13 @@ pub(crate) fn with_request(now: &MapLevels, before: Option<&MapLevels>, level: L
         if frame.width + outside::SIDES <= WIDTH && frame.height + below + outside::ABOVE <= HEIGHT
         {
             break;
+        }
+    }
+    if changed.is_some() {
+        let (items, more) = cut(chosen, changed);
+        let shown = best.request.as_ref();
+        if shown.is_some_and(|shown| shown.items != items || shown.more != more) {
+            best.in_change = Some(Box::new(make(index, old, level, items, more)));
         }
     }
     best
@@ -80,7 +103,7 @@ fn make(
     before: Option<&Index>,
     level: Level,
     items: Vec<Item>,
-    more: usize,
+    more: More,
 ) -> Level {
     let app = level
         .open

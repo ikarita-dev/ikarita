@@ -29,7 +29,7 @@ None.
 - [module `ikarita-core::pages::readme`](readme.md) · approximate · `use` line · [`crates/core/src/pages/request.rs:10`](../../../../../crates/core/src/pages/request.rs#L10)
 - [module `ikarita-core::request`](../request.md) · approximate · `use` line · [`crates/core/src/pages/request.rs:12`](../../../../../crates/core/src/pages/request.rs#L12)
 
-Indirect: 8 more parts, through the parts above.
+Indirect: 10 more parts, through the parts above.
 
 ## Used by
 

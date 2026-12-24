@@ -28,6 +28,13 @@ None.
 
 - [folder `app`](../../app.md) · exact · 1 relation of a part inside · [`app/Http/Controllers/CakeController.php:20`](../../../../../../app/Http/Controllers/CakeController.php#L20)
 
+## Addresses to check
+
+- `form.blade.php`: `/cakes/create`, `/cakes/{cake}/edit`
+- `gone.blade.php`: `/cakes/{cake}`
+- `old.blade.php`: `/api/cakes/{cake}`, `/cakes/{cake}`
+- `show.blade.php`: `/api/cakes/{cake}`, `/cakes/{cake}`
+
 ## Neighbours
 
 ```mermaid

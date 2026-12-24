@@ -36,6 +36,7 @@ fn core(map: Map, folders: &[(&str, &str)], reasons: &[(&str, Reason)]) -> CoreM
                 .map(|(path, reason)| ((*path).to_owned(), reason.clone()))
                 .collect::<BTreeMap<_, _>>(),
         },
+        reach: Default::default(),
     }
 }
 

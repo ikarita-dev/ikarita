@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-model::request_path"
-description: "The path of one request from its route to each file that it uses (33b, \"Release C\"): the steps that a reader gives, which the core follows back from a file to the routes."
+description: "The facts of the path of a request: a stop is a file or one method of it, a step goes from one stop to the next, and a start is a route."
 x-ikarita-format: "1"
 ---
 
@@ -13,6 +13,14 @@ x-ikarita-format: "1"
 - Code: [`crates/model/src/request_path.rs`](../../../../crates/model/src/request_path.rs)
 
 ## What it does
+
+The description file:
+
+> The facts of the path of a request: a stop is a file or one method of it, a step goes from one stop to the next, and a start is a route.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 57fb140. The code changed after this text.
+
+The doc comment:
 
 > The path of one request from its route to each file that it uses (33b, "Release C"): the steps that a reader gives, which the core follows back from a file to the routes.
 
@@ -29,7 +37,7 @@ Indirect: 4 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line · [`crates/model/src/boundary.rs:23`](../../../../crates/model/src/boundary.rs#L23)
+- [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line · [`crates/model/src/boundary.rs:24`](../../../../crates/model/src/boundary.rs#L24)
 - [module `ikarita-model::table_use`](table_use.md) · approximate · `use` line · [`crates/model/src/table_use.rs:5`](../../../../crates/model/src/table_use.rs#L5)
 
 ## Neighbours

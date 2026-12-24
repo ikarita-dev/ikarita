@@ -31,10 +31,8 @@ impl Settings {
                     add(file_name(path).trim_end_matches(".php"));
                 }
             } else {
-                for setting in &file.settings {
-                    if let Some(word) = setting.keys.first() {
-                        add(word);
-                    }
+                for word in &file.setting_words {
+                    add(word);
                 }
             }
             for name in &file.defines {

@@ -28,6 +28,10 @@ None.
 
 - [routes `routes`](../../routes.md) · exact · shows `pages/about.blade.php` · [`routes/web.php:12`](../../../../../../routes/web.php#L12)
 
+## Addresses to check
+
+- `about.blade.php`: `/about`
+
 ## Neighbours
 
 ```mermaid

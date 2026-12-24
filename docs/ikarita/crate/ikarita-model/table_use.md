@@ -30,7 +30,7 @@ Indirect: 5 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line · [`crates/model/src/boundary.rs:26`](../../../../crates/model/src/boundary.rs#L26)
+- [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line · [`crates/model/src/boundary.rs:27`](../../../../crates/model/src/boundary.rs#L27)
 
 ## Neighbours
 

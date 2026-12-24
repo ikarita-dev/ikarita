@@ -32,7 +32,7 @@ None.
 - [module `ikarita-core::pages::text`](text.md) · approximate · `use` line · [`crates/core/src/pages/relations.rs:11`](../../../../../crates/core/src/pages/relations.rs#L11)
 - [module `ikarita-core::pages::words`](words.md) · approximate · `use` line · [`crates/core/src/pages/relations.rs:12`](../../../../../crates/core/src/pages/relations.rs#L12)
 
-Indirect: 6 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Used by
 

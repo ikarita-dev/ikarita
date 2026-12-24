@@ -28,8 +28,9 @@ None.
 - [module `ikarita-core::pages::levels`](levels.md) · approximate · `use` line · [`crates/core/src/pages/readme.rs:7`](../../../../../crates/core/src/pages/readme.rs#L7)
 - [module `ikarita-core::pages::request`](request.md) · approximate · `use` line · [`crates/core/src/pages/readme.rs:8`](../../../../../crates/core/src/pages/readme.rs#L8)
 - [module `ikarita-core::pages::text`](text.md) · approximate · `use` line · [`crates/core/src/pages/readme.rs:9`](../../../../../crates/core/src/pages/readme.rs#L9)
+- [module `ikarita-core::pages::to_check`](to_check.md) · approximate · `use` line · [`crates/core/src/pages/readme.rs:10`](../../../../../crates/core/src/pages/readme.rs#L10)
 
-Indirect: 7 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Used by
 
@@ -48,11 +49,13 @@ flowchart TB
   crate__ikarita_core__pages__relations["module relations"]
   crate__ikarita_core__pages__request["module request"]
   crate__ikarita_core__pages__text["module text"]
+  crate__ikarita_core__pages__to_Ucheck["module to_check"]
   crate__ikarita_core__pages__part_Upage -.-> crate__ikarita_core__pages__readme
   crate__ikarita_core__pages__readme -.-> crate__ikarita_model
   crate__ikarita_core__pages__readme -.-> crate__ikarita_core__pages__levels
   crate__ikarita_core__pages__readme -.-> crate__ikarita_core__pages__request
   crate__ikarita_core__pages__readme -.-> crate__ikarita_core__pages__text
+  crate__ikarita_core__pages__readme -.-> crate__ikarita_core__pages__to_Ucheck
   crate__ikarita_core__pages__relations -.-> crate__ikarita_core__pages__readme
   crate__ikarita_core__pages__request -.-> crate__ikarita_core__pages__readme
   classDef this stroke-width:3px

@@ -29,6 +29,10 @@ None.
 
 - [folder `app/Http`](../+h+ttp.md) · exact · 1 relation of a part inside · [`app/Http/Controllers/RecipeController.php:5`](../../../../../../app/Http/Controllers/RecipeController.php#L5)
 
+## Addresses to check
+
+- `/recipes`, `/recipes/{name}`
+
 ## Neighbours
 
 ```mermaid

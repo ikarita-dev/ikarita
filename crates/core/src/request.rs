@@ -3,6 +3,7 @@
 //! lines, and the places of all of them. An App with no way in keeps the
 //! picture of 08a.
 
+mod changed;
 mod deeper;
 mod drawing;
 mod head;
@@ -24,6 +25,8 @@ use std::collections::BTreeSet;
 
 use ikarita_model::{StableName, Station};
 
+pub(crate) use changed::Changed;
+pub use changed::More;
 pub(crate) use deeper::app_of;
 pub(crate) use join::{nest, shown};
 pub(crate) use level::with_request;
@@ -37,7 +40,7 @@ pub struct Request {
     /// The items directly in the frame of the App, in the order of the tree.
     pub items: Vec<Item>,
     /// How many of them the picture does not draw.
-    pub more: usize,
+    pub more: More,
     /// The look of each line of the level, at the same position.
     pub lines: Vec<LineLook>,
     /// The lines of the compared map between the boxes of this picture.
@@ -80,7 +83,7 @@ pub struct Item {
     /// The files and folders of a frame with no box of their own.
     pub rows: Vec<Row>,
     /// How many items of a frame the picture does not draw.
-    pub more: usize,
+    pub more: More,
     pub removed: bool,
     /// True when it holds code that calls an outside service: its box stays
     /// before the box of another folder (D776).

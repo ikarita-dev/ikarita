@@ -4,19 +4,27 @@
 
 use std::collections::BTreeMap;
 
-use ikarita_model::{PartFact, Place, StableName};
+use ikarita_model::{PartFact, Place, RouteStart, StableName, Stop};
 
 use crate::paths::at_or_below;
 
 mod folders;
+mod layouts;
 mod lines;
+mod not_followed;
+mod objects;
 mod settings;
+mod shown;
 mod stations;
+mod steps;
 mod templates;
 
 pub(crate) use folders::add as add_folders;
+pub(crate) use layouts::layouts;
 pub(crate) use lines::{shown, uses};
+pub(crate) use not_followed::not_followed;
 pub(crate) use stations::{add as add_stations, is_mailer};
+pub(crate) use steps::{Context, steps};
 
 /// True for a file in a folder of templates that is a part of the map.
 pub(crate) fn is_template(run: &crate::run::Run, path: &str) -> bool {
@@ -56,6 +64,25 @@ impl Folders {
 pub(crate) struct Passes {
     pub answers: Vec<Answer>,
     pub shows: Vec<Shows>,
+    pub routes: Vec<RouteTo>,
+}
+
+impl Passes {
+    /// The page that the file of the routes shows itself at a place.
+    pub(crate) fn page_at(&self, app: usize, place: &Place) -> Option<Stop> {
+        let mut shown = self.shows.iter();
+        shown
+            .find(|shows| shows.app == app && shows.place == *place)
+            .map(|shows| Stop::file(&shows.page))
+    }
+}
+
+/// One route that is an entry point, with the method that answers it, or
+/// its page.
+pub(crate) struct RouteTo {
+    pub app: usize,
+    pub start: RouteStart,
+    pub to: Option<Stop>,
 }
 
 /// One route with the file that answers it.

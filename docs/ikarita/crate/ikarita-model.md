@@ -32,12 +32,12 @@ None.
 
 ## Used by
 
-- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 86 relations of parts inside · [`Cargo.toml:79`](../../../Cargo.toml#L79)
-- [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, `use` line, and 74 relations of parts inside · [`crates/core/Cargo.toml:11`](../../../crates/core/Cargo.toml#L11)
+- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 88 relations of parts inside · [`Cargo.toml:79`](../../../Cargo.toml#L79)
+- [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, `use` line, and 77 relations of parts inside · [`crates/core/Cargo.toml:11`](../../../crates/core/Cargo.toml#L11)
 - [crate `ikarita-exec`](ikarita-exec.md) · exact · Cargo dependency, and 4 relations of parts inside · [`crates/exec/Cargo.toml:11`](../../../crates/exec/Cargo.toml#L11)
 - [crate `ikarita-reader-go`](ikarita-reader-go.md) · exact · Cargo dependency, `use` line, path in the code, and 20 relations of parts inside · [`crates/reader-go/Cargo.toml:11`](../../../crates/reader-go/Cargo.toml#L11)
 - [crate `ikarita-reader-js`](ikarita-reader-js.md) · exact · Cargo dependency, `use` line, path in the code, and 24 relations of parts inside · [`crates/reader-js/Cargo.toml:12`](../../../crates/reader-js/Cargo.toml#L12)
-- [crate `ikarita-reader-php`](ikarita-reader-php.md) · exact · Cargo dependency, `use` line, path in the code, and 42 relations of parts inside · [`crates/reader-php/Cargo.toml:12`](../../../crates/reader-php/Cargo.toml#L12)
+- [crate `ikarita-reader-php`](ikarita-reader-php.md) · exact · Cargo dependency, `use` line, path in the code, and 47 relations of parts inside · [`crates/reader-php/Cargo.toml:12`](../../../crates/reader-php/Cargo.toml#L12)
 - [crate `ikarita-reader-python`](ikarita-reader-python.md) · exact · Cargo dependency, `use` line, path in the code, and 38 relations of parts inside · [`crates/reader-python/Cargo.toml:11`](../../../crates/reader-python/Cargo.toml#L11)
 - [crate `ikarita-reader-ruby`](ikarita-reader-ruby.md) · exact · Cargo dependency, `use` line, path in the code, and 29 relations of parts inside · [`crates/reader-ruby/Cargo.toml:12`](../../../crates/reader-ruby/Cargo.toml#L12)
 - [crate `ikarita-reader-rust`](ikarita-reader-rust.md) · exact · Cargo dependency, `use` line, path in the code, and 48 relations of parts inside · [`crates/reader-rust/Cargo.toml:11`](../../../crates/reader-rust/Cargo.toml#L11)
@@ -85,7 +85,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-model::check`](ikarita-model/check.md) · The rules of the map data that a program can check on the data alone (02a, 02b, 02c): the order of each list, the fields that are never null or empty, the tree of parts, the relations and the form of each path and line. · uses 5, used by 1
 - [module `ikarita-model::folder_part`](ikarita-model/folder_part.md) · The folders that the running app needs and that are not code (28a): a content folder that the code reads and a static folder that a website serves, with the read of a path that gives them. · uses 4, used by 2
 - [module `ikarita-model::package`](ikarita-model/package.md) · The facts of the readers that the core joins after the parts (21a, 21c): a package of the catalog that a part declares or uses, an environment variable that a part reads, and the code that a job runs. · uses 3, used by 1
-- [module `ikarita-model::request_path`](ikarita-model/request_path.md) · The path of one request from its route to each file that it uses (33b, "Release C"): the steps that a reader gives, which the core follows back from a file to the routes. · uses 2, used by 2
+- [module `ikarita-model::request_path`](ikarita-model/request_path.md) · The facts of the path of a request: a stop is a file or one method of it, a step goes from one stop to the next, and a start is a route. · uses 2, used by 2
 - [module `ikarita-model::runner`](ikarita-model/runner.md) · The outside commands of a reader and the errors of a reader (03a): the `CommandRunner`, its output and its errors, and `ReaderError`. · uses 4, used by 3
 
 ### Row 5

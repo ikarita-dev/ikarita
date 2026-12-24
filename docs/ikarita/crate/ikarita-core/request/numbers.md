@@ -27,7 +27,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-core::request::items`](items.md) · approximate · `use` line · [`crates/core/src/request/items.rs:9`](../../../../../crates/core/src/request/items.rs#L9)
+- [module `ikarita-core::request::items`](items.md) · approximate · `use` line · [`crates/core/src/request/items.rs:10`](../../../../../crates/core/src/request/items.rs#L10)
 
 Indirect: 1 more part, through the parts above.
 

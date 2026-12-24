@@ -95,6 +95,7 @@ impl<'a> Now<'a> {
                     map: old.map,
                     contents: old.contents,
                     tree: old.tree,
+                    reach: Default::default(),
                 }),
                 None,
             ),

@@ -1,8 +1,8 @@
 //! The page of a part (09c, "The page of a part", D110, D113): the
 //! header, the path, the heading and the facts, what it is used for (a
 //! service, a web address or a data store), what it does, what is not
-//! known from the code, the entry points and pages, Uses, Used by,
-//! Neighbours and Inside.
+//! known from the code, the entry points and pages, Uses, Used by, the
+//! addresses to check, Neighbours and Inside.
 
 use ikarita_model::{FactName, LeftOut, Part, Role};
 
@@ -10,6 +10,7 @@ use super::levels::level_blocks;
 use super::readme::{README, count};
 use super::relations::{entry_points, neighbours, uses_and_used_by};
 use super::text::{code_link, code_span, one_line, page_link, quote};
+use super::to_check::to_check;
 use super::used_for::used_for;
 use super::words::{
     NO_DESCRIPTION, NOT_KNOWN_HOST, left_out_line, not_known, outputs, role_word, summary, title,
@@ -58,6 +59,7 @@ pub(crate) fn page(pages: &Pages, part: &Part) -> String {
         blocks.lines(&entry_points(pages, part, &path));
     }
     uses_and_used_by(pages, part, &path, &mut blocks);
+    to_check(pages, part, &mut blocks);
     blocks.push("## Neighbours");
     blocks.push(neighbours(pages, part));
     if let Some(level) = pages.inside(&part.name) {

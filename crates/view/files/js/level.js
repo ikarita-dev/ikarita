@@ -192,7 +192,7 @@ function drawLevel(svg, view, entering) {
   const words = svgElement('g', { class: 'words' }, [
     places.request && requestNode(places.request),
     places.lines.filter((line) => line.word && !line.quiet && (all || !line.removed)).map((line) => wordNode(line.word)),
-    (places.rows || []).map((row) => rowNode(row, view.open)),
+    (places.rows || []).map((row) => rowNode(row, view.open, parts.get(row.part))),
   ]);
   const path = pathGroup(places, all, data.open, view.go, view.texts);
   if (entering) {

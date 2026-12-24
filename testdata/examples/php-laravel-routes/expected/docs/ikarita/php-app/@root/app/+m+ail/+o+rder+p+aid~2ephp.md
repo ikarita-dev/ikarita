@@ -30,6 +30,10 @@ x-ikarita-format: "1"
 
 - [folder `app/Http`](../+h+ttp.md) · exact · 1 relation of a part inside · [`app/Http/Controllers/PayController.php:5`](../../../../../../app/Http/Controllers/PayController.php#L5)
 
+## Addresses to check
+
+- `/pay/{order}/{step?}`
+
 ## Neighbours
 
 ```mermaid

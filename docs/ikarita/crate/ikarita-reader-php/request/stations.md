@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Gives the parts of a CakePHP app and of a Laravel app their stations of a request, each one from a route, a base class or a folder that the framework reads.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit f5d29a1.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit f5d29a1. The code changed after this text.
 
 ## Entry points and pages
 
@@ -35,7 +35,11 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-php::request::lines`](lines.md) · approximate · `use` line · [`crates/reader-php/src/request/lines.rs:10`](../../../../../crates/reader-php/src/request/lines.rs#L10)
+- [module `ikarita-reader-php::request::lines`](lines.md) · approximate · `use` line · [`crates/reader-php/src/request/lines.rs:11`](../../../../../crates/reader-php/src/request/lines.rs#L11)
+- [module `ikarita-reader-php::request::objects`](objects.md) · approximate · `use` line · [`crates/reader-php/src/request/objects.rs:7`](../../../../../crates/reader-php/src/request/objects.rs#L7)
+- [module `ikarita-reader-php::request::steps`](steps.md) · approximate · `use` line · [`crates/reader-php/src/request/steps.rs:10`](../../../../../crates/reader-php/src/request/steps.rs#L10)
+
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

@@ -1,0 +1,69 @@
+/* The text of a file over the map (34a). Only the local server sends this
+   file, next to the page. */
+.main.reading .aside { grid-area: 1 / 1; }
+.main.reading .stage, .read { grid-row: 1; grid-column: -2 / -1; }
+.read { z-index: 8; display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--bg); }
+.read-head { display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 32px; border-bottom: 1px solid var(--line); background: var(--chrome); }
+.read-title { flex: 1; min-width: 0; margin: 0; font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
+.read-body { flex: 1; min-height: 0; overflow: auto; padding: 24px 32px 64px; }
+.read-body.code { padding: 0; }
+.read-body:focus-visible { outline-offset: -2px; }
+.read-say { max-width: 70ch; margin: 0; color: var(--soft); }
+.read-body.code .read-say { padding: 14px 32px; }
+/* One mark for the row of the file that shows; the selected part waits. */
+.main.reading .row.selected:not(.shown, .open) { background: none; }
+.main.reading .row.shown { outline: 1px solid var(--soft); outline-offset: -1px; background: color-mix(in srgb, var(--text) 15%, transparent); color: var(--text); }
+.main.reading .row.shown .name { color: var(--text); }
+
+/* A document: a line of 80 characters; a table can be wider. */
+.read-document > * { max-width: 80ch; }
+.read-document > .read-table { max-width: 120ch; }
+.read-document { font-size: 14px; line-height: 1.6; color: var(--soft); overflow-wrap: break-word; }
+.read-document > :first-child { margin-top: 0; }
+.read-document > hr:first-child { display: none; }
+.read-document :is(p, ul, ol, blockquote) { margin: 0 0 14px; }
+.read-document :is(h1, h2, h3, h4, h5, h6) { margin: 28px 0 10px; font-size: 14px; line-height: 1.3; color: var(--text); }
+.read-document h1 { font-size: 22px; letter-spacing: -0.02em; }
+.read-document h2 { padding-bottom: 5px; border-bottom: 1px solid var(--line); font-size: 18px; }
+.read-document h3 { font-size: 15.5px; }
+.read-document strong { color: var(--text); }
+.read-document :is(ul, ol) { padding-left: 26px; }
+.read-document li { margin: 3px 0; }
+.read-document li > :is(ul, ol) { margin: 3px 0; }
+.read-document li:has(> input), .read-document li:has(> p > input) { list-style: none; }
+.read-document li > input, .read-document li > p > input { margin: 0 8px 0 -22px; vertical-align: -1px; accent-color: var(--accent); }
+.read-document blockquote { padding-left: 14px; border-left: 3px solid var(--line-bright); color: var(--quiet); }
+.read-document hr { margin: 24px 0; border: 0; border-top: 1px solid var(--line-bright); }
+.read-link { color: var(--accent-strong); text-underline-offset: 3px; }
+.read-lost { text-decoration: underline dotted; text-underline-offset: 3px; }
+.read-image { color: var(--quiet); }
+.read-address { font-size: 12px; overflow-wrap: anywhere; }
+.read-note { margin: 0 0 8px; font-size: 12.5px; }
+.read-note > p { display: inline; margin-left: 6px; }
+.read-front { margin: 0 0 20px; font-size: 12px; color: var(--quiet); }
+.read-front summary { width: fit-content; cursor: pointer; }
+.read-front summary:hover { color: var(--text); }
+.read-front pre { margin: 8px 0 0; padding: 4px 12px; border-left: 3px solid var(--line-bright); font: 12px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.read-document > .read-front + * { margin-top: 0; }
+.read-block, .read-table { margin: 0 0 16px; overflow-x: auto; }
+.read-block { padding: 10px 14px; background: var(--code-bg); }
+.read-block pre { width: max-content; margin: 0; font: 13px/1.5 var(--mono); }
+.read-table table { border-collapse: collapse; font-size: 13px; line-height: 1.5; }
+.read-table :is(th, td) { padding: 6px 10px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+.read-table th { background: var(--panel-3); color: var(--text); }
+.read-table .center { text-align: center; }
+.read-table .right { text-align: right; }
+
+/* Another text file: the numbers stay at the left. */
+.read-lines { display: flex; width: max-content; min-width: 100%; font: 13px/1.5 var(--mono); }
+.read-lines pre { margin: 0; font: inherit; }
+.read-lines .read-numbers { position: sticky; left: 0; flex-shrink: 0; min-width: 56px; padding: 14px 12px 64px; background: var(--bg); border-right: 1px solid var(--line); text-align: right; color: var(--quiet); user-select: none; -webkit-user-select: none; }
+.read-numbers b { color: var(--accent-strong); }
+.read-lines .read-text { padding: 14px 32px 64px 14px; color: var(--soft); tab-size: 4; }
+
+/* A narrow window: the text has the complete window. */
+@media (max-width: 800px) {
+  .read { position: fixed; inset: 0; z-index: 20; }
+  .read-head { padding-left: 16px; }
+  .read-body:not(.code) { padding: 16px 16px 48px; }
+}

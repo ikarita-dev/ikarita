@@ -21,8 +21,8 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - UTCP entry points
 - a static folder that a configuration of the framework moves
 - addresses whose host is not a fixed text
-  - [`src/commands/open/served.rs:62`](../../src/commands/open/served.rs#L62)
-  - [`src/serve/routes.rs:123`](../../src/serve/routes.rs#L123)
+  - [`src/commands/open/served.rs:63`](../../src/commands/open/served.rs#L63)
+  - [`src/serve/routes.rs:127`](../../src/serve/routes.rs#L127)
   - [`src/sharing/address.rs:16`](../../src/sharing/address.rs#L16)
 - calls over the network with no fixed address or path in the code
 - calls through a trait
@@ -92,7 +92,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-0 of 697 parts have no description.
+0 of 714 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
@@ -143,6 +143,6 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 7
 
 - [content folder `crates/model/catalog`](data-store/content-folder-crates~2fmodel~2fcatalog.md) · Content folder: files `3 .txt`. · uses 0, used by 1
-- [content folder `crates/view/files`](data-store/content-folder-crates~2fview~2ffiles.md) · Content folder: files `36 .js, 11 .css, 1 .html`. · uses 0, used by 1
+- [content folder `crates/view/files`](data-store/content-folder-crates~2fview~2ffiles.md) · Content folder: files `38 .js, 12 .css, 1 .html`. · uses 0, used by 1
 - [content folder `skill`](data-store/content-folder-skill.md) · Content folder: files `1 .md`. · uses 0, used by 1
 - [R2 bucket `ikarita-shares`](data-store/r2-ikarita-shares.md) · R2 bucket: binding `SHARES`, bucket name `ikarita-shares`. · uses 0, used by 1

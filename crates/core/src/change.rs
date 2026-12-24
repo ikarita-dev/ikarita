@@ -12,7 +12,8 @@ use std::collections::HashMap;
 use ikarita_model::{EntryPoint, Page, Part, StableName};
 
 use crate::build::CoreMap;
-use crate::levels::{Folders, folders, levels_with};
+use crate::levels::{Folders, Level, folders, levels_with};
+use crate::request::Changed;
 
 pub use folders::FolderChange;
 
@@ -175,6 +176,18 @@ pub fn page_change(now: &CoreMap, before: &CoreMap) -> Change {
     change_with(now, before, Some(&folders))
 }
 
+/// The levels of the page (20a) for all its views: a level whose full
+/// frame hides something that changed has its own picture for the view
+/// Change (33a).
+#[must_use]
+pub fn view_levels(now: &CoreMap, before: Option<&CoreMap>) -> Vec<Level> {
+    let folders = folders(&now.map);
+    let changes = before.map(|before| parts::part_changes(now, before).0);
+    let changed = changes.as_deref().map(Changed::of);
+    let before = before.map(|before| &before.map);
+    levels_with(&now.map, before, Some(&folders), changed.as_ref())
+}
+
 fn change_with(now: &CoreMap, before: &CoreMap, folders: Option<&Folders>) -> Change {
     let (parts, removed_parts) = parts::part_changes(now, before);
     let mut marks: HashMap<&StableName, Mark> = parts
@@ -188,9 +201,11 @@ fn change_with(now: &CoreMap, before: &CoreMap, folders: Option<&Folders>) -> Ch
         marks.insert(&counts.folder, *mark);
     }
     let stores = level::Stores::new(&now.map, &before.map);
-    let before_lines = level::lines_by_open(&levels_with(&before.map, None, folders));
-    let levels = levels_with(&now.map, Some(&before.map), folders)
+    let before_lines = level::lines_by_open(&levels_with(&before.map, None, folders, None));
+    let changed = Changed::of(&parts);
+    let levels = levels_with(&now.map, Some(&before.map), folders, Some(&changed))
         .iter()
+        .map(|item| item.in_change.as_deref().unwrap_or(item))
         .map(|item| level::level_change(item, &marks, &stores, &before_lines))
         .collect();
     Change {

@@ -27,6 +27,7 @@ mod not_looked_for;
 mod not_read;
 mod pages;
 mod places;
+mod reach;
 mod request;
 mod run;
 mod runs;
@@ -42,7 +43,7 @@ use ikarita_model::{CommandRunner, Reader, Tree};
 pub use build::{CoreMap, build_map};
 pub use change::{
     BoxMark, Change, Counts, FolderChange, ItemChange, LevelChange, LineChange, Mark, NewOrRemoved,
-    PartChange, PartChangeKind, change, page_change,
+    PartChange, PartChangeKind, change, page_change, view_levels,
 };
 pub use code_text::{CommentReader, NoComments};
 pub use content::{FileHash, PartContent};
@@ -67,7 +68,8 @@ pub use places::{
     Arrow, BoxPlace, Decimal, Direction, FramePlace, HeadPlace, LevelPlaces, LinePlace, OpenPlace,
     PathPlace, QuietPlace, QuietPlaces, RequestPlace, RowPlace, WordPlace, places,
 };
-pub use request::{Item, LineLook, Look, Request, Row as FrameRow};
+pub use reach::{Reach, Reached};
+pub use request::{Item, LineLook, Look, More, Request, Row as FrameRow};
 pub use run::{ReaderFacts, run_readers};
 pub use source::{DiskFiles, FileBytes};
 pub use tree::{

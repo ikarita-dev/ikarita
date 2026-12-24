@@ -4,7 +4,7 @@ title: "ikarita spec — the local server of open, its safety, the size and the 
 description: "How ikarita open serves the page from 127.0.0.1 in a terminal, so that a person can edit and commit a description: the port, the key, the requests, what stays one file, the Share button through the server, what the page does when the server stops, the size within 180 000 bytes, and the tests. The second of two files on 0.1.0-alpha.10."
 tags: [ikarita, spec, alpha-10]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:53:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T01:40:25+09:00" }
 ---
 
 This file is the second of two files on `0.1.0-alpha.10`.
@@ -39,7 +39,9 @@ removed with its route (D350, D397).
   src="/edit.js"></script>`. The map, the card and the views are in the
   page as before. The page loads the two files with the page: the content
   policy has `require-trusted-types-for 'script'`, so the page cannot add
-  a script tag at the first click.
+  a script tag at the first click. The files `/read.css` and `/read.js`, which
+  show the text of a file, have the same rules ([34a](/spec/34a-read-files.md),
+  D812).
 - A page with no server has no `Edit`.
 - `open` in a terminal still records the look (D138), prints its lines
   ([10c](/spec/10c-commands-open-skill.md)) and then waits.
@@ -76,6 +78,8 @@ removed with its route (D350, D397).
 | `GET /` | the page (`text/html; charset=utf-8`, `Cache-Control: no-store`) |
 | `GET /edit.js` | the script of the edit part (`text/javascript; charset=utf-8`), public |
 | `GET /edit.css` | the style of the edit part (`text/css; charset=utf-8`), public |
+| `GET /read.js`, `GET /read.css` | the script and the style of the text of a file (34a), public |
+| `POST /read` | the text of one file of the list of the map (34a) |
 | `POST /description` | writes one entry of a description file (29c, "Save") |
 | `POST /commit` | commits one description file (29c, "Commit") |
 | `POST /share` | the Share button through the server (below) |
@@ -89,8 +93,8 @@ removed with its route (D350, D397).
    This stops a site that points its own name at `127.0.0.1` (DNS
    rebinding).
 2. **Key**: the server makes a random key of 32 bytes (OS random) at its
-   start and writes it in the page. Each request but `GET /` and the two
-   files of the edit part (they hold no data) must send it
+   start and writes it in the page. Each request but `GET /` and the
+   files of the edit part and of the text of a file (they hold no data) must send it
    in the header `X-Ikarita-Key`, else 403. A page of another origin
    cannot read our page, and a custom header from another origin needs a
    preflight, which the server refuses (`OPTIONS` gives 405, with no
@@ -98,12 +102,14 @@ removed with its route (D350, D397).
 3. **Origin**: a `POST` or `DELETE` with an `Origin` header must have
    `http://127.0.0.1:<port>`, else 403.
 4. **Limits**: a request head of at most 8 KiB, a body of at most 16 KiB
-   (Save and Commit) or 2 MiB (Share, D142), 10 seconds to read a request; else the
+   (Save, Commit and the text of a file) or 2 MiB (Share, D142), 10 seconds to read a request; else the
    connection closes.
 5. **No path from the request**: `POST /description` and `POST /commit`
    give the stable name of a part; the server finds the file from the map
-   of this server. A name that it does not have gives 404. The server
-   never opens a path that the request gives.
+   of this server. A name that it does not have gives 404. `POST /read`
+   names a file, and the server looks for that exact name in the list of files
+   of this map; it opens the name of its list, with no symbolic link followed
+   (34a, D813). The server never opens a path that the request gives.
 6. **The write**: the description file is written to a temporary file in
    its folder and renamed over the old file. The server checks the text
    with the same rules as `ikarita describe` (a bad text gives 400 with
@@ -111,7 +117,7 @@ removed with its route (D350, D397).
 7. The answers have `X-Content-Type-Options: nosniff`, `Referrer-Policy:
    no-referrer` and a `Content-Security-Policy`. The policy of the page
    allows its inline style and script by hash, `'self'` for the style
-   and the script of the edit part, `img-src data:` for its empty
+   and the script of the edit part and of the text of a file, `img-src data:` for its empty
    icon (so a browser asks no icon of the server), and `connect-src
    'self'`.
 
@@ -155,11 +161,13 @@ HTML of `example-fleet` stay at most 285 000 bytes (D338).
 - **Rust, server**: each rule of "Safety" (Host, key, origin, `OPTIONS`,
   the limits, an unknown stable name, the write by rename), the port
   steps when 4317 is busy, the stop.
+- **The text of a file**: the tests of [34a](/spec/34a-read-files.md).
 - **The edit part and the commit**: the tests of
   [29c](/spec/29c-description-file-page.md).
 
 # Related
 
+- [Read a file in the map](/spec/34a-read-files.md)
 - [Description templates](/spec/23a-description-templates.md)
 - [The commands: open and the skill](/spec/10c-commands-open-skill.md)
 - [Sharing: the commands](/spec/14c-share-commands.md)

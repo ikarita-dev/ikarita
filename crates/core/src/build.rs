@@ -20,6 +20,7 @@ use crate::join::joined_uses;
 use crate::merge::merge;
 use crate::not_looked_for::not_looked_for;
 use crate::not_read::{left_out, not_read};
+use crate::reach::{self, Reach};
 use crate::request::{add_urls, nest, shown};
 use crate::run::ReaderFacts;
 use crate::runs::runs_uses;
@@ -38,6 +39,8 @@ pub struct CoreMap {
     pub contents: Vec<PartContent>,
     /// What the list "Parts" needs (33a).
     pub tree: TreeFacts,
+    /// The routes that reach each file (33b); never in the map data.
+    pub reach: Reach,
 }
 
 /// Makes the map data from the facts of the readers that ran. `files`
@@ -132,10 +135,12 @@ pub fn build_map(
     map.check().map_err(|problem| CoreError::Internal {
         message: format!("the map data breaks a rule of the model: {problem}"),
     })?;
+    let reach = reach::reach(&map, &all);
     Ok(CoreMap {
         map,
         contents,
         tree: listed,
+        reach,
     })
 }
 

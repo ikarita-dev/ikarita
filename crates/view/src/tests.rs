@@ -206,14 +206,14 @@ fn no_text_of_the_data_ends_its_block_or_becomes_a_token() {
 #[test]
 fn the_script_knows_the_versions_of_the_documents() {
     let code = script("0.1.0", Mode::File);
-    assert!(code.contains("const SNAPSHOT_VERSION = 12;"));
+    assert!(code.contains("const SNAPSHOT_VERSION = 13;"));
     assert!(code.contains(&format!("const MAP_FORMAT = {FORMAT};")));
 }
 
 #[test]
 fn each_colour_is_a_token_of_the_grounds() {
     // 12g: no colour value outside the tokens of the two grounds.
-    let grounds = read("css/grounds.css");
+    let grounds = super::comments::style(&read("css/grounds.css"));
     let mut rest = style("0.1.0").replacen(&grounds, "", 1);
     rest.push_str(&all_scripts("0.1.0"));
     rest.push_str(&served_files());

@@ -1,0 +1,52 @@
+---
+type: Part
+title: "module ikarita::reach_json"
+description: "Writes, in the data of the page, the routes that reach each file."
+x-ikarita-format: "1"
+---
+
+[Map](../../README.md) › [crate `ikarita`](../ikarita.md) › module `ikarita::reach_json`
+
+# module `ikarita::reach_json`
+
+- Kind: module
+- Code: [`src/reach_json.rs`](../../../../src/reach_json.rs)
+
+## What it does
+
+The description file:
+
+> Writes, in the data of the page, the routes that reach each file. The page reads it for the list Addresses to check. Each file has the exact routes first, then the approximate ones, as runs of numbers.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 4a21546. The code changed after this text.
+
+The doc comment:
+
+> The routes that reach each file, in a snapshot (14a, "The top level"; 33b): the JSON form of the core data.
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line · [`src/reach_json.rs:3`](../../../../src/reach_json.rs#L3)
+
+## Used by
+
+- [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line · [`src/snapshot.rs:21`](../../../../src/snapshot.rs#L21)
+
+Indirect: 18 more parts, through the parts above.
+
+## Neighbours
+
+```mermaid
+flowchart TB
+  crate__ikarita_core("crate ikarita-core · library"):::outside
+  crate__ikarita__reach_Ujson["module reach_json"]:::this
+  crate__ikarita__snapshot["module snapshot"]
+  crate__ikarita__reach_Ujson -.-> crate__ikarita_core
+  crate__ikarita__snapshot -.-> crate__ikarita__reach_Ujson
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

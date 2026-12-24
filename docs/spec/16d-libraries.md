@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the libraries"
 description: "Specifies the libraries of the tool and of the share service, the licences that deny.toml allows, the content of deny.toml, and the rule for a new library."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T08:03:02+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T01:40:25+09:00" }
 ---
 
 This file is the fourth of four files on the repository of ikarita. It
@@ -88,6 +88,7 @@ licence of the version in `Cargo.lock` counts.
 | `rustix` (features `process`, `event`, `fs`) | exec | the process group of a run and its kill (`03e`); `poll` on the pipes, so that no thread waits after a run; the read of a small regular file with no follow and no wait (a toolchain file, a `SKILL.md` of `15`); the memory limit of the parse child on Linux (`setrlimit`, `03e`) | `Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT` |
 | `signal-hook` | ikarita | the cleanup on `SIGINT`, `SIGTERM` and `SIGHUP` | `MIT OR Apache-2.0` |
 | `yaml-rust2` | ikarita | the header of a `SKILL.md` that is there (`15`), with its event parser | `MIT OR Apache-2.0` |
+| `pulldown-cmark` 0.13 (no default features: no writer of HTML, no command line) | ikarita | the events of a Markdown file for the text of a file (`34a`, D812). It brings `unicase` (`MIT OR Apache-2.0`); `bitflags` and `memchr` were there before. The rules of CommonMark do not fit in a small file | `MIT` |
 | `worker` 0.9.0, `worker-build` 0.9.0 | service | the Worker (`worker-build` is a tool that CI installs with `cargo install worker-build --version 0.9.0 --locked`; it is not in `Cargo.lock`). `worker` always brings `chrono` (D164) | `Apache-2.0` |
 
 - The Wrangler reader parses JSON and JSONC with its own code (comments

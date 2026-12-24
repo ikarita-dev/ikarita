@@ -26,6 +26,8 @@ No description yet.
 
 - [templates `plugins/Seeds/templates`](templates.md) · exact · 1 relation of a part inside · [`plugins/Seeds/src/Controller/PacketsController.php:10`](../../../../../../plugins/Seeds/src/Controller/PacketsController.php#L10)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
 None.

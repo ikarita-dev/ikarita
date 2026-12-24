@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "content folder crates/view/files"
-description: "Content folder: files `36 .js, 11 .css, 1 .html`."
+description: "Content folder: files `38 .js, 12 .css, 1 .html`."
 x-ikarita-format: "1"
 ---
 
@@ -16,11 +16,11 @@ x-ikarita-format: "1"
 
 `ikarita-view ›`
 
-- [module `ikarita-view::served`](../crate/ikarita-view/served.md): The edit of a description (29c; D526): its script and its style, which only the local server sends, next to the page. Reads `crates/view/files`.
+- [module `ikarita-view::served`](../crate/ikarita-view/served.md): The parts of the page that need the local server: the edit of a description (29c; D526) and the text of a file (34a). Reads `crates/view/files`.
 
 ## What it does
 
-- Files: `36 .js, 11 .css, 1 .html`
+- Files: `38 .js, 12 .css, 1 .html`
 - Folders: `css, js, served`
 
 ## Uses
@@ -29,7 +29,7 @@ None.
 
 ## Used by
 
-- [crate `ikarita-view`](../crate/ikarita-view.md) · approximate · reads `crates/view/files`, and reads `crates/view/files`, 1 relation of a part inside · [`crates/view/src/lib.rs:134`](../../../crates/view/src/lib.rs#L134)
+- [crate `ikarita-view`](../crate/ikarita-view.md) · approximate · reads `crates/view/files`, and reads `crates/view/files`, 1 relation of a part inside · [`crates/view/src/lib.rs:136`](../../../crates/view/src/lib.rs#L136)
 
 Indirect: 2 more parts, through the parts above.
 

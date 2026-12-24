@@ -1,0 +1,14 @@
+{
+    "name": "example/reading-room",
+    "description": "A reading room: its books, its members and its loans.",
+    "type": "project",
+    "require": {
+        "php": ">=8.1",
+        "cakephp/cakephp": "^5.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    }
+}

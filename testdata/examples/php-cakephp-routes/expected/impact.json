@@ -141,6 +141,10 @@
           {
             "part": "template-folder:templates/GardenBeds",
             "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:templates/layout",
+            "mark": "uses-indirect"
           }
         ],
         "lines": [
@@ -162,6 +166,16 @@
           {
             "from": "php-folder:src/Controller",
             "to": "template-folder:templates/GardenBeds",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "template-folder:templates/Admin",
+            "to": "template-folder:templates/layout",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "template-folder:templates/GardenBeds",
+            "to": "template-folder:templates/layout",
             "mark": "uses-indirect"
           }
         ]
@@ -188,12 +202,21 @@
           {
             "part": "template-folder:templates/GardenBeds",
             "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:templates/layout",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "js-folder:assets",
             "to": "php-folder:src/Controller",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:plugins",
+            "to": "template-folder:templates/layout",
             "mark": "uses-direct"
           },
           {
@@ -220,6 +243,16 @@
             "from": "route-file:config/routes.php",
             "to": "php-folder:src/Controller",
             "mark": "used-by-indirect"
+          },
+          {
+            "from": "template-folder:templates/Admin",
+            "to": "template-folder:templates/layout",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "template-folder:templates/GardenBeds",
+            "to": "template-folder:templates/layout",
+            "mark": "uses-indirect"
           }
         ]
       },
@@ -241,8 +274,28 @@
       },
       {
         "part": "php-folder:plugins",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "template-folder:templates",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:templates/layout",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins",
+            "to": "template-folder:templates",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:plugins",
+            "to": "template-folder:templates/layout",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:src",
@@ -287,6 +340,10 @@
           {
             "part": "template-folder:templates/GardenBeds",
             "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:templates/layout",
+            "mark": "uses-indirect"
           }
         ],
         "lines": [
@@ -314,6 +371,16 @@
             "from": "route-file:config/routes.php",
             "to": "php-folder:src/Controller",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "template-folder:templates/Admin",
+            "to": "template-folder:templates/layout",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "template-folder:templates/GardenBeds",
+            "to": "template-folder:templates/layout",
+            "mark": "uses-indirect"
           }
         ]
       },
@@ -360,6 +427,10 @@
           {
             "part": "template-folder:templates/GardenBeds",
             "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:templates/layout",
+            "mark": "uses-indirect"
           }
         ],
         "lines": [
@@ -382,6 +453,16 @@
             "from": "route-file:config/routes.php",
             "to": "php-folder:src/Controller",
             "mark": "uses-direct"
+          },
+          {
+            "from": "template-folder:templates/Admin",
+            "to": "template-folder:templates/layout",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "template-folder:templates/GardenBeds",
+            "to": "template-folder:templates/layout",
+            "mark": "uses-indirect"
           }
         ]
       },
@@ -391,6 +472,10 @@
           {
             "part": "js-folder:assets",
             "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:plugins",
+            "mark": "used-by-direct"
           },
           {
             "part": "php-folder:src/Controller",
@@ -410,6 +495,11 @@
             "from": "js-folder:assets",
             "to": "php-folder:src/Controller",
             "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:plugins",
+            "to": "template-folder:templates",
+            "mark": "used-by-direct"
           },
           {
             "from": "php-folder:src/Controller",
@@ -442,6 +532,10 @@
           {
             "part": "route-file:config/routes.php",
             "mark": "used-by-indirect"
+          },
+          {
+            "part": "template-folder:templates/layout",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -459,6 +553,11 @@
             "from": "route-file:config/routes.php",
             "to": "php-folder:src/Controller",
             "mark": "used-by-indirect"
+          },
+          {
+            "from": "template-folder:templates/Admin",
+            "to": "template-folder:templates/layout",
+            "mark": "uses-direct"
           }
         ]
       },
@@ -476,6 +575,10 @@
           {
             "part": "route-file:config/routes.php",
             "mark": "used-by-indirect"
+          },
+          {
+            "part": "template-folder:templates/layout",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -493,6 +596,11 @@
             "from": "route-file:config/routes.php",
             "to": "php-folder:src/Controller",
             "mark": "used-by-indirect"
+          },
+          {
+            "from": "template-folder:templates/GardenBeds",
+            "to": "template-folder:templates/layout",
+            "mark": "uses-direct"
           }
         ]
       },
@@ -524,8 +632,69 @@
       },
       {
         "part": "template-folder:templates/layout",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-folder:assets",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:plugins",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:src/Controller",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "template-folder:templates/Admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:templates/GardenBeds",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:assets",
+            "to": "php-folder:src/Controller",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:plugins",
+            "to": "template-folder:templates/layout",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/Controller",
+            "to": "template-folder:templates/Admin",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:src/Controller",
+            "to": "template-folder:templates/GardenBeds",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-folder:src/Controller",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "template-folder:templates/Admin",
+            "to": "template-folder:templates/layout",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "template-folder:templates/GardenBeds",
+            "to": "template-folder:templates/layout",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   },
@@ -534,13 +703,51 @@
     "selected": [
       {
         "part": "php-folder:plugins",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "template-folder:templates",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins/Seeds",
+            "to": "template-folder:templates",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:plugins/Seeds",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "template-folder:templates",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins/Seeds",
+            "to": "template-folder:templates",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:templates",
+        "boxes": [
+          {
+            "part": "php-folder:plugins/Seeds",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins/Seeds",
+            "to": "template-folder:templates",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   },
@@ -549,8 +756,19 @@
     "selected": [
       {
         "part": "php-folder:plugins/Seeds",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "template-folder:templates",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "template-folder:plugins/Seeds/templates",
+            "to": "template-folder:templates",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:plugins/Seeds/src",
@@ -558,6 +776,10 @@
           {
             "part": "template-folder:plugins/Seeds/templates",
             "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:templates",
+            "mark": "uses-indirect"
           }
         ],
         "lines": [
@@ -565,6 +787,11 @@
             "from": "php-folder:plugins/Seeds/src",
             "to": "template-folder:plugins/Seeds/templates",
             "mark": "uses-direct"
+          },
+          {
+            "from": "template-folder:plugins/Seeds/templates",
+            "to": "template-folder:templates",
+            "mark": "uses-indirect"
           }
         ]
       },
@@ -574,12 +801,46 @@
           {
             "part": "php-folder:plugins/Seeds/src",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:templates",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "php-folder:plugins/Seeds/src",
             "to": "template-folder:plugins/Seeds/templates",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "template-folder:plugins/Seeds/templates",
+            "to": "template-folder:templates",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:templates",
+        "boxes": [
+          {
+            "part": "php-folder:plugins/Seeds/src",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "template-folder:plugins/Seeds/templates",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins/Seeds/src",
+            "to": "template-folder:plugins/Seeds/templates",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "template-folder:plugins/Seeds/templates",
+            "to": "template-folder:templates",
             "mark": "used-by-direct"
           }
         ]
@@ -1824,6 +2085,10 @@
           {
             "part": "template-folder:plugins/Seeds/templates/Packets",
             "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:templates",
+            "mark": "uses-indirect"
           }
         ],
         "lines": [
@@ -1831,6 +2096,11 @@
             "from": "php-folder:plugins/Seeds/src",
             "to": "template-folder:plugins/Seeds/templates/Packets",
             "mark": "uses-direct"
+          },
+          {
+            "from": "template-folder:plugins/Seeds/templates/Packets",
+            "to": "template-folder:templates",
+            "mark": "uses-indirect"
           }
         ]
       },
@@ -1840,6 +2110,10 @@
           {
             "part": "php-folder:plugins/Seeds/src",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:templates",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -1847,6 +2121,11 @@
             "from": "php-folder:plugins/Seeds/src",
             "to": "template-folder:plugins/Seeds/templates/Packets",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "template-folder:plugins/Seeds/templates/Packets",
+            "to": "template-folder:templates",
+            "mark": "uses-direct"
           }
         ]
       },
@@ -1856,12 +2135,46 @@
           {
             "part": "php-folder:plugins/Seeds/src",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:templates",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "php-folder:plugins/Seeds/src",
             "to": "template-folder:plugins/Seeds/templates/Packets",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "template-folder:plugins/Seeds/templates/Packets",
+            "to": "template-folder:templates",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:templates",
+        "boxes": [
+          {
+            "part": "php-folder:plugins/Seeds/src",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "template-folder:plugins/Seeds/templates/Packets",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins/Seeds/src",
+            "to": "template-folder:plugins/Seeds/templates/Packets",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "template-folder:plugins/Seeds/templates/Packets",
+            "to": "template-folder:templates",
             "mark": "used-by-direct"
           }
         ]
@@ -1871,6 +2184,22 @@
   {
     "open": "template-folder:templates",
     "selected": [
+      {
+        "part": "php-folder:plugins",
+        "boxes": [
+          {
+            "part": "template-folder:templates/layout",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins",
+            "to": "template-folder:templates/layout",
+            "mark": "uses-direct"
+          }
+        ]
+      },
       {
         "part": "php-folder:src",
         "boxes": [
@@ -1885,6 +2214,10 @@
           {
             "part": "template-folder:templates/email",
             "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:templates/layout",
+            "mark": "uses-indirect"
           }
         ],
         "lines": [
@@ -1902,6 +2235,16 @@
             "from": "php-folder:src",
             "to": "template-folder:templates/email",
             "mark": "uses-direct"
+          },
+          {
+            "from": "template-folder:templates/Admin",
+            "to": "template-folder:templates/layout",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "template-folder:templates/GardenBeds",
+            "to": "template-folder:templates/layout",
+            "mark": "uses-indirect"
           }
         ]
       },
@@ -1909,11 +2252,20 @@
         "part": "template-folder:templates",
         "boxes": [
           {
+            "part": "php-folder:plugins",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "php-folder:src",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "php-folder:plugins",
+            "to": "template-folder:templates/layout",
+            "mark": "used-by-direct"
+          },
           {
             "from": "php-folder:src",
             "to": "template-folder:templates/Admin",
@@ -1937,6 +2289,10 @@
           {
             "part": "php-folder:src",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:templates/layout",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -1944,6 +2300,11 @@
             "from": "php-folder:src",
             "to": "template-folder:templates/Admin",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "template-folder:templates/Admin",
+            "to": "template-folder:templates/layout",
+            "mark": "uses-direct"
           }
         ]
       },
@@ -1953,6 +2314,10 @@
           {
             "part": "php-folder:src",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:templates/layout",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -1960,6 +2325,11 @@
             "from": "php-folder:src",
             "to": "template-folder:templates/GardenBeds",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "template-folder:templates/GardenBeds",
+            "to": "template-folder:templates/layout",
+            "mark": "uses-direct"
           }
         ]
       },
@@ -1991,8 +2361,51 @@
       },
       {
         "part": "template-folder:templates/layout",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "php-folder:plugins",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:src",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "template-folder:templates/Admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:templates/GardenBeds",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins",
+            "to": "template-folder:templates/layout",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "template-folder:templates/Admin",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "template-folder:templates/GardenBeds",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "template-folder:templates/Admin",
+            "to": "template-folder:templates/layout",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "template-folder:templates/GardenBeds",
+            "to": "template-folder:templates/layout",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   },
@@ -2005,6 +2418,10 @@
           {
             "part": "template-folder:templates/Admin/Dashboard",
             "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:templates/layout",
+            "mark": "uses-indirect"
           }
         ],
         "lines": [
@@ -2012,6 +2429,11 @@
             "from": "php-folder:src",
             "to": "template-folder:templates/Admin/Dashboard",
             "mark": "uses-direct"
+          },
+          {
+            "from": "template-folder:templates/Admin/Dashboard",
+            "to": "template-folder:templates/layout",
+            "mark": "uses-indirect"
           }
         ]
       },
@@ -2021,6 +2443,10 @@
           {
             "part": "php-folder:src",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:templates/layout",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -2028,6 +2454,11 @@
             "from": "php-folder:src",
             "to": "template-folder:templates/Admin/Dashboard",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "template-folder:templates/Admin/Dashboard",
+            "to": "template-folder:templates/layout",
+            "mark": "uses-direct"
           }
         ]
       },
@@ -2037,12 +2468,46 @@
           {
             "part": "php-folder:src",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:templates/layout",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "php-folder:src",
             "to": "template-folder:templates/Admin/Dashboard",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "template-folder:templates/Admin/Dashboard",
+            "to": "template-folder:templates/layout",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:templates/layout",
+        "boxes": [
+          {
+            "part": "php-folder:src",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "template-folder:templates/Admin/Dashboard",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:src",
+            "to": "template-folder:templates/Admin/Dashboard",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "template-folder:templates/Admin/Dashboard",
+            "to": "template-folder:templates/layout",
             "mark": "used-by-direct"
           }
         ]

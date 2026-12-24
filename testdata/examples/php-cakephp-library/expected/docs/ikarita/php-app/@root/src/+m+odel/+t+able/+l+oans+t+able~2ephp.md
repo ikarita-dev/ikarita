@@ -33,6 +33,10 @@ Indirect: 2 more parts, through the parts above.
 - [CakePHP plugins `plugins`](../../../plugins.md) · approximate · 1 relation of a part inside · [`plugins/Fines/src/Controller/FinesController.php:14`](../../../../../../../plugins/Fines/src/Controller/FinesController.php#L14)
 - [CakePHP controllers `src/Controller`](../../+c+ontroller.md) · approximate · 1 relation of a part inside · [`src/Controller/BooksController.php:15`](../../../../../../../src/Controller/BooksController.php#L15)
 
+## Addresses to check
+
+- `/Books`
+
 ## Neighbours
 
 ```mermaid
