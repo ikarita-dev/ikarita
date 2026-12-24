@@ -30,7 +30,7 @@ None.
 - [module `ikarita-reader-rust::merge`](merge.md) · approximate · `use` line · [`crates/reader-rust/src/workspaces.rs:15`](../../../../crates/reader-rust/src/workspaces.rs#L15)
 - [module `ikarita-reader-rust::resolve`](resolve.md) · approximate · `use` line · [`crates/reader-rust/src/workspaces.rs:16`](../../../../crates/reader-rust/src/workspaces.rs#L16)
 
-Indirect: 15 more parts, through the parts above.
+Indirect: 14 more parts, through the parts above.
 
 ## Used by
 

@@ -3,9 +3,10 @@
 
 use std::collections::{BTreeSet, HashMap};
 
-use ikarita_model::{CrateKey, Facts, NameError, NotLookedFor, PartFact, Place, StableName};
+use ikarita_model::{
+    CrateKey, Facts, LeftOutReason, NameError, NotLookedFor, PartFact, Place, StableName,
+};
 
-use crate::candidates::NOT_PARTS;
 use crate::code::OVER_PATHS;
 use crate::crates::Crate;
 use crate::docs::inner_description;
@@ -24,7 +25,13 @@ pub(crate) const SYNTAX_ERROR: &str = "files with a syntax error";
 pub(crate) const OVER_A_LIMIT: &str = "files too large or too deeply nested to read";
 
 /// The folders directly in a crate folder whose files no part owns (04b).
-const NOT_OWNED_FOLDERS: [&str; 2] = ["target", "vendor"];
+const NOT_OWNED_FOLDERS: [(&str, LeftOutReason); 5] = [
+    ("tests", LeftOutReason::Tests),
+    ("examples", LeftOutReason::Examples),
+    ("benches", LeftOutReason::Benchmarks),
+    ("target", LeftOutReason::Built),
+    ("vendor", LeftOutReason::ThirdParty),
+];
 
 /// The files of the tree, and the reader of their text.
 pub(crate) struct TreeFiles<'a> {
@@ -107,16 +114,21 @@ pub(crate) fn add_crate(
     facts.parts.extend(binaries);
     let modules = module_parts(key, &name, &ids, &targets)?;
     facts.parts.extend(modules.parts);
-    facts.not_owned.extend(test_files);
-    facts.not_owned.extend(
-        item.other_files
-            .iter()
-            .filter(|path| files.set.contains(*path))
-            .cloned(),
-    );
+    let left: Vec<(String, LeftOutReason)> = test_files
+        .into_iter()
+        .map(|path| (path, LeftOutReason::Tests))
+        .chain(folder_files(&item.folder, files.set))
+        .collect();
     facts
         .not_owned
-        .extend(folder_files(&item.folder, files.set));
+        .extend(left.iter().map(|(path, _)| path.clone()));
+    facts.left.extend(left);
+    for path in item.other_files.iter().filter(|p| files.set.contains(*p)) {
+        facts.not_owned.push(path.clone());
+        if path == &item.build_script() {
+            facts.left.push((path.clone(), LeftOutReason::Scripts));
+        }
+    }
     facts.not_looked_for.extend(entries);
     facts
         .not_looked_for
@@ -218,9 +230,9 @@ fn binary_parts(
 /// The files in the folders `tests`, `examples`, `benches`, `target` and
 /// `vendor` directly in the crate folder (04b): a range of the sorted set
 /// for each folder.
-fn folder_files(folder: &str, files: &BTreeSet<String>) -> Vec<String> {
+fn folder_files(folder: &str, files: &BTreeSet<String>) -> Vec<(String, LeftOutReason)> {
     let mut found = Vec::new();
-    for name in NOT_PARTS.iter().chain(NOT_OWNED_FOLDERS.iter()) {
+    for (name, reason) in NOT_OWNED_FOLDERS {
         let prefix = if folder.is_empty() {
             format!("{name}/")
         } else {
@@ -230,7 +242,7 @@ fn folder_files(folder: &str, files: &BTreeSet<String>) -> Vec<String> {
             files
                 .range(prefix.clone()..)
                 .take_while(|path| path.starts_with(prefix.as_str()))
-                .cloned(),
+                .map(|path| (path.clone(), reason)),
         );
     }
     found

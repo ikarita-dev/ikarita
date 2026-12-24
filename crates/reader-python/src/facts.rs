@@ -1,6 +1,6 @@
 use std::collections::BTreeSet;
 
-use ikarita_model::{FOLDER_NOT_FIXED, Facts, Place, ReaderError};
+use ikarita_model::{FOLDER_NOT_FIXED, Facts, LeftOutReason, Place, ReaderError};
 
 use crate::apps::{PyFiles, Source};
 use crate::entries::{self, FOREIGN, OVER_FILES, SERVER_CRON, STRINGS, UNREADABLE, entry};
@@ -96,9 +96,15 @@ pub(crate) fn facts(repo: &Repo<'_>, run: &Run, files: &PyFiles) -> Result<Facts
         .filter(|path| !own_files.contains(path) && is_not_owned(repo, run, path))
         .cloned()
         .collect();
+    let left = repo
+        .files
+        .iter()
+        .filter_map(|path| Some((path.clone(), left_out(repo, run, path)?)))
+        .collect();
     let mut facts = Facts {
         parts,
         hosts,
+        left,
         uses: lines.uses.into_iter().chain(jobs.uses).collect(),
         packages: services.packages,
         variables: services.variables,
@@ -118,12 +124,22 @@ pub(crate) fn facts(repo: &Repo<'_>, run: &Run, files: &PyFiles) -> Result<Facts
 /// True for a file of an App that the map leaves out: a change of it does
 /// not mark a part as changed (D126).
 fn is_not_owned(repo: &Repo<'_>, run: &Run, path: &str) -> bool {
-    if let Some(code) = run.plan.get(path) {
-        return code.plan != Plan::Kept;
+    match run.plan.get(path) {
+        Some(code) => code.plan != Plan::Kept,
+        None => left_out(repo, run, path).is_some(),
     }
-    let Some(at) = run.apps.owner(path) else {
-        return false;
-    };
-    let folder = &run.apps.list[at].folder;
-    !is_code(path) && by_folder(repo, folder, path).is_some()
+}
+
+/// Why the map leaves out a file of an App (33a, D750).
+fn left_out(repo: &Repo<'_>, run: &Run, path: &str) -> Option<LeftOutReason> {
+    if let Some(code) = run.plan.get(path) {
+        return match code.plan {
+            Plan::Left(reason) => Some(reason),
+            Plan::Kept | Plan::Outside => None,
+        };
+    }
+    let folder = &run.apps.list[run.apps.owner(path)?].folder;
+    (!is_code(path))
+        .then(|| by_folder(repo, folder, path))
+        .flatten()
 }

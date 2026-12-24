@@ -1,6 +1,6 @@
 use std::collections::BTreeSet;
 
-use ikarita_model::{FOLDER_NOT_FIXED, Fact, FactName, Facts, Place, ReaderError};
+use ikarita_model::{FOLDER_NOT_FIXED, Fact, FactName, Facts, LeftOutReason, Place, ReaderError};
 
 use crate::child::PhpFiles;
 use crate::entries::{
@@ -108,9 +108,14 @@ pub(crate) fn facts(
         .filter(|path| !own_files.contains(path) && is_not_owned(run, path))
         .cloned()
         .collect();
+    let left = repo
+        .iter()
+        .filter_map(|path| Some((path.clone(), left_out(run, path)?)))
+        .collect();
     let mut facts = Facts {
         parts,
         hosts,
+        left,
         uses: lines.uses.into_iter().chain(jobs.uses).collect(),
         packages: services.packages,
         variables: services.variables,
@@ -129,12 +134,25 @@ pub(crate) fn facts(
 /// True for a file of an App that the map leaves out: a change of it does
 /// not mark a part as changed (D126).
 fn is_not_owned(run: &Run, path: &str) -> bool {
-    if let Some(code) = run.plan.get(path) {
-        return code.plan != Plan::Kept;
+    match run.plan.get(path) {
+        Some(code) => code.plan != Plan::Kept,
+        None => left_out(run, path).is_some(),
     }
-    let Some(at) = run.apps.owner(path) else {
-        return false;
-    };
-    let app = &run.apps.list[at];
-    is_built(app, path) || (!is_php(path) && by_folder(&folders_below(&app.folder, path)).is_some())
+}
+
+/// Why the map leaves out a file of an App (33a, D750).
+fn left_out(run: &Run, path: &str) -> Option<LeftOutReason> {
+    if let Some(code) = run.plan.get(path) {
+        return match code.plan {
+            Plan::Left(reason) => Some(reason),
+            Plan::Kept | Plan::Outside => None,
+        };
+    }
+    let app = &run.apps.list[run.apps.owner(path)?];
+    if is_built(app, path) {
+        return Some(LeftOutReason::Built);
+    }
+    (!is_php(path))
+        .then(|| by_folder(&folders_below(&app.folder, path)))
+        .flatten()
 }

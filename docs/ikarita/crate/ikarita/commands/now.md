@@ -35,6 +35,7 @@ None.
 - [module `ikarita::position`](../position.md) · approximate · `use` line · [`src/commands/now.rs:16`](../../../../../src/commands/now.rs#L16)
 - [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/commands/now.rs:17`](../../../../../src/commands/now.rs#L17)
 - [module `ikarita::snapshot`](../snapshot.md) · approximate · `use` line, path in the code · [`src/commands/now.rs:18`](../../../../../src/commands/now.rs#L18)
+- [module `ikarita::tree_json`](../tree_json.md) · approximate · `use` line · [`src/commands/now.rs:19`](../../../../../src/commands/now.rs#L19)
 
 ## Used by
 

@@ -1,10 +1,15 @@
-// The tree of parts in the aside (12d): its rows, clicks and keys.
+// The list "Parts" in the aside (12d): its rows, clicks and keys.
 
-// A folder outline, not filled, so that it is not a part (12d, D167).
-function folderIcon() {
-  return svgElement('svg', { class: 'icon folder-icon', width: 14, height: 11, 'aria-hidden': 'true' },
-    [svgElement('path', { d: 'M0.5 0.5H5L6.5 2.5H13.5V10.5H0.5Z' }), svgElement('path', { d: 'M0.5 4H13.5' })]);
+// The outline of a folder or of a file; a part that is neither has the
+// shape of its box (12d).
+function rowIcon(node) {
+  if (node.alone) return partIcon(node.part);
+  const paths = node.folder ? ['M0.5 0.5H5L6.5 2.5H13.5V10.5H0.5Z', 'M0.5 4H13.5'] : ['M2.5 0.5H8L11.5 4V10.5H2.5Z'];
+  return svgElement('svg', { class: 'icon folder-icon', width: 14, height: 11, 'aria-hidden': 'true' }, paths.map((d) => svgElement('path', { d })));
 }
+
+// The marks of a file and a folder with no box in the change view.
+const SIGN_MARKS = { '+': 'new', '?': 'new', '~': 'changed', '-': 'removed' };
 
 // The quiet mark of a closed folder row with a marked part inside (12c).
 function folderMark(view, marks) {
@@ -24,13 +29,9 @@ function folderMark(view, marks) {
 function makeTree(aside, world) {
   const tree = element('div', 'tree', null, { role: 'tree', 'aria-label': 'Parts of the repository' });
   aside.replaceChildren(element('div', 'aside-label', 'Parts'), tree);
-  // Only the change view has rows of removed parts (12d).
-  const now = [...world.parts.values()];
-  const models = {
-    plain: treeModel(world.repository, now),
-    change: treeModel(world.repository, [...now, ...world.removed.values()]),
-  };
-  const expanded = new Set(['', ...models.plain.opened, ...models.change.opened]);
+  // Only the change view has removed rows (12d).
+  const { models } = world;
+  const expanded = new Set([...models.plain.opened, ...models.change.opened]);
   let state = { view: 'structure', open: null, sel: null };
   let focusKey = null;
   let lit = null;
@@ -38,8 +39,8 @@ function makeTree(aside, world) {
   const model = () => (state.view === 'change' ? models.change : models.plain);
   const nodeOf = (key) => model().nodes.get(key);
   // The row of the repository holds the part of the root folder that has
-  // no row.
-  const keyOf = (name) => (nodeOf(name) ? name : (nodeOf('').carries === name ? '' : null));
+  // no row; one row can have more than one key.
+  const keyOf = (name) => (nodeOf(name) || (nodeOf('').carries === name ? nodeOf('') : { key: null })).key;
   const rowOf = (key) => (key === null ? null : tree.querySelector(`[data-key="${CSS.escape(key)}"]`));
   const rows = () => [...tree.querySelectorAll('.row')];
   // From the repository down.
@@ -51,42 +52,51 @@ function makeTree(aside, world) {
     }
     return keys;
   };
-  const marksBelow = (key) => nodeOf(key).children.flatMap((child) => {
-    const mark = nodeOf(child).part ? world.markOf(child) : null;
-    return [...(mark ? [mark] : []), ...marksBelow(child)];
-  });
-  const isOpen = (node) => node.key === state.open || (node.key === '' && (state.open === null || state.open === node.carries));
-  const isFolder = (node) => node.type === 'folder' || node.source;
+  // The part or the folder box of a row, or null (20b): of the name under
+  // the pointer in a row with more than one part (D753).
+  const target = (node, event) => {
+    const name = event && event.target.closest('[data-step]');
+    if (name) return name.dataset.step;
+    return node.part ? node.part.name : node.keys.findLast(world.isBox) || null;
+  };
+  const ownMark = (node) => {
+    if (node.part || node.carries) return node.keys.map((key) => world.markOf(key || node.carries)).findLast(Boolean);
+    const mark = state.view === 'change' && CHANGE_MARKS[SIGN_MARKS[node.sign]];
+    return mark ? { ...mark, sign: mark.word[0] } : null;
+  };
+  const marksBelow = (node) => node.children.map(nodeOf).flatMap((child) => [ownMark(child) || [], marksBelow(child)].flat());
+  const isOpen = (node) => node.keys.includes(state.open) || (node.key === '' && (state.open === null || state.open === node.carries));
 
   const markNode = (mark) => mark && element('span', `tmark ${mark.cls}${mark.light ? ' light' : ''}`, mark.sign, { title: mark.word });
 
-  function name(node) {
-    if (!isFolder(node)) return element('span', 'name', node.label, { title: node.title });
-    return element('span', 'name', [node.label.slice(0, -1), element('span', 'slash', '/')], { title: node.title });
-  }
-
   function row(node, depth) {
-    const key = node.key;
-    const attributes = { 'data-key': key, role: 'treeitem', 'aria-level': depth + 1, tabindex: -1 };
+    const { key } = node;
     const has = node.children.length > 0;
-    if (has) attributes['aria-expanded'] = String(expanded.has(key));
-    const item = element('div', ['row', isFolder(node) && 'folder', node.source && 'source'].filter(Boolean).join(' '), null, attributes);
+    const open = expanded.has(key);
+    const selected = state.sel !== null && node.keys.includes(state.sel);
+    const top = key === '' || key === OUTSIDE;
+    const item = element('div', 'row', null, {
+      'data-key': key, role: 'treeitem', 'aria-level': depth + 1, tabindex: -1, 'aria-selected': selected, ...(has && { 'aria-expanded': open }),
+    });
     item.style.paddingLeft = `${8 + 13 * depth}px`;
-    item.classList.toggle('open', isOpen(node));
-    if (node.type === 'repository') {
-      item.classList.add('repository');
-      const mark = node.carries === null ? null : world.markOf(node.carries);
-      append(item, [element('span', 'repo-icon', null, { 'aria-hidden': 'true' }), element('span', 'name', node.label), markNode(mark)]);
-      return item;
-    }
-    const chevron = element('span', `chev${has ? '' : ' none'}${expanded.has(key) ? ' turned' : ''}`, has ? '›' : null, { 'aria-hidden': 'true' });
-    const closedFolder = node.type === 'folder' && !expanded.has(key) && state.view !== 'structure';
-    const mark = node.part ? world.markOf(key) : (closedFolder ? folderMark(state.view, marksBelow(key)) : null);
-    append(item, [chevron, isFolder(node) ? folderIcon() : partIcon(node.part), name(node), markNode(mark)]);
-    item.classList.toggle('removed', world.removed.has(key));
-    item.classList.toggle('selected', key === state.sel);
-    item.setAttribute('aria-selected', String(key === state.sel));
-    if (key === state.open) item.setAttribute('aria-current', 'location');
+    for (const [name, on] of Object.entries({
+      open: isOpen(node), selected, repository: key === '', outside: key === OUTSIDE, bare: node.bare && !top,
+      file: !node.folder && !node.part, removed: node.sign === '-' || (node.part && world.removed.has(node.part.name)),
+    })) item.classList.toggle(name, Boolean(on));
+    if (node.keys.includes(state.open)) item.setAttribute('aria-current', 'location');
+    const names = node.steps.map((step) => {
+      const [, name, slash] = /^(.*?)(\/?)$/s.exec(step.name);
+      const part = node.steps.length > 1 && step.part;
+      return element('span', null, [name, slash && element('span', 'slash', slash)], part && { 'data-step': part.name, title: step.title });
+    });
+    append(item, [
+      key === '' ? element('span', 'repo-icon', null, { 'aria-hidden': 'true' })
+        : element('span', `chev${has ? '' : ' none'}${open ? ' turned' : ''}`, has ? '›' : null, { 'aria-hidden': 'true' }),
+      !top && rowIcon(node),
+      element('span', 'name', names, { title: node.title }),
+      node.why && element('span', 'why', node.why),
+      markNode(ownMark(node) || (has && !open && state.view !== 'structure' && folderMark(state.view, marksBelow(node)))),
+    ]);
     return item;
   }
 
@@ -98,6 +108,7 @@ function makeTree(aside, world) {
       if (expanded.has(node.key)) for (const child of node.children) walk(nodeOf(child), depth + 1);
     };
     walk(nodeOf(''), 0);
+    if (nodeOf(OUTSIDE)) walk(nodeOf(OUTSIDE), 0);
     tree.replaceChildren(...items);
     focusKey = [focusKey, keyOf(state.sel), keyOf(state.open), ''].find((key) => key !== null && rowOf(key));
     rowOf(focusKey).tabIndex = 0;
@@ -145,14 +156,18 @@ function makeTree(aside, world) {
     focusKey = key;
     render();
   }
-  // A click on a row (12d); a folder box acts as a part (20b).
-  const isPart = (key) => Boolean(nodeOf(key).part) || world.isBox(key);
-  const act = (key) => {
+  // A click on a row (12d): its part, else its rows; a file with no part
+  // only gets the focus, which shows its reason (D755).
+  const act = (key, event) => {
+    const node = nodeOf(key);
+    const name = target(node, event);
     focusKey = key;
-    if (nodeOf(key).type === 'folder' && !world.isBox(key)) toggle(key);
-    else world.show(key === '' ? null : key);
+    if (key === '') world.show(null);
+    else if (name !== null) world.show(name);
+    else if (node.children.length > 0) toggle(key);
+    else focusRow(rowOf(key));
   };
-  const canOpen = (key) => isPart(key) && world.canOpen(key);
+  const canOpen = (key) => target(nodeOf(key)) !== null && world.canOpen(target(nodeOf(key)));
   const focusRow = (item) => {
     if (!item) return;
     for (const other of rows()) other.tabIndex = -1;
@@ -168,13 +183,10 @@ function makeTree(aside, world) {
     if (!item) return;
     const key = item.dataset.key;
     const chevron = event.target.closest('.chev:not(.none)');
-    if (event.detail === 2 && !event.target.closest('.chev')) {
-      if (canOpen(key)) world.open(key, false);
-      if (canOpen(key) || nodeOf(key).type === 'folder') return;
-    }
-    if (event.detail > 1 && nodeOf(key).type === 'folder') return;
+    if (event.detail === 2 && !chevron && canOpen(key)) world.open(target(nodeOf(key), event), false);
+    if (event.detail > 1 && !chevron && (canOpen(key) || target(nodeOf(key)) === null)) return;
     if (chevron) toggle(key);
-    else act(key);
+    else act(key, event);
   });
   tree.addEventListener('keydown', (event) => {
     const item = event.target.closest('.row');
@@ -192,7 +204,7 @@ function makeTree(aside, world) {
       End: () => focusRow(all[all.length - 1]),
       ArrowRight: () => (open ? focusRow(all[at + 1]) : has && toggle(key)),
       ArrowLeft: () => (open && key !== '' ? toggle(key) : parent !== null && focusRow(rowOf(parent))),
-      Enter: () => (canOpen(key) ? world.open(key, true) : act(key)),
+      Enter: () => (canOpen(key) ? world.open(target(nodeOf(key)), true) : act(key)),
     }[event.key];
     if (!action) return;
     event.preventDefault();
@@ -200,9 +212,8 @@ function makeTree(aside, world) {
   });
   const pointer = (on) => (event) => {
     const item = event.target.closest('.row');
-    if (item && item.dataset.key && isPart(item.dataset.key) && !(event.relatedTarget && item.contains(event.relatedTarget))) {
-      world.light(item.dataset.key, on);
-    }
+    const name = item && !item.contains(event.relatedTarget) ? target(nodeOf(item.dataset.key)) : null;
+    if (name !== null) world.light(name, on);
   };
   onHover(tree, pointer);
   return { show, markFromMap };

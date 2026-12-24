@@ -246,7 +246,7 @@ fn the_text_output_and_the_list() {
     );
     assert_eq!(
         lines[4],
-        "Each person who has the complete link can open the map."
+        "Each person who has the complete link can open the map and read the names of the files."
     );
     // `share --list`: no network, the record, the delete token never.
     let made = &entry["created"].as_str().expect("created")[..10];

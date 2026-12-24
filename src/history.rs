@@ -132,6 +132,14 @@ impl<'a> History<'a> {
             .map_err(|error| of_git(&error))
     }
 
+    /// The files that changed since the compared commit, with the letter of
+    /// git (12d, "The signs of the rows"). A failure gives none: the list
+    /// then has no sign.
+    #[must_use]
+    pub fn changed_files(&self, commit: &str) -> Vec<(char, String)> {
+        self.git.changed_files(self.top, commit).unwrap_or_default()
+    }
+
     /// The compared point: `--since <revision>`, else the default rule
     /// (13a).
     ///

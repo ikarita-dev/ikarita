@@ -26,6 +26,7 @@ mod commands {
     pub mod open_map_older;
     pub mod open_service;
     pub mod open_snapshot;
+    pub mod open_tree;
     pub mod other_repository;
     pub mod other_repository_case;
     pub mod parse_child;

@@ -31,7 +31,7 @@ None.
 - [module `ikarita-reader-ruby::deps`](deps.md) · approximate · `use` line · [`crates/reader-ruby/src/deps.rs:8`](../../../../crates/reader-ruby/src/deps.rs#L8)
 - [module `ikarita-reader-ruby::describe`](describe.md) · approximate · `use` line · [`crates/reader-ruby/src/describe.rs:13`](../../../../crates/reader-ruby/src/describe.rs#L13)
 - [module `ikarita-reader-ruby::entry_points`](entry_points.md) · approximate · `use` line · [`crates/reader-ruby/src/entry_points.rs:20`](../../../../crates/reader-ruby/src/entry_points.rs#L20)
-- [module `ikarita-reader-ruby::facts`](facts.md) · approximate · `use` line · [`crates/reader-ruby/src/facts.rs:21`](../../../../crates/reader-ruby/src/facts.rs#L21)
+- [module `ikarita-reader-ruby::facts`](facts.md) · approximate · `use` line · [`crates/reader-ruby/src/facts.rs:22`](../../../../crates/reader-ruby/src/facts.rs#L22)
 - [module `ikarita-reader-ruby::folders`](folders.md) · approximate · `use` line · [`crates/reader-ruby/src/folders.rs:13`](../../../../crates/reader-ruby/src/folders.rs#L13)
 - [module `ikarita-reader-ruby::index`](~69ndex.md) · approximate · `use` line · [`crates/reader-ruby/src/index.rs:8`](../../../../crates/reader-ruby/src/index.rs#L8)
 - [module `ikarita-reader-ruby::jobs`](jobs.md) · approximate · `use` line · [`crates/reader-ruby/src/jobs.rs:20`](../../../../crates/reader-ruby/src/jobs.rs#L20)

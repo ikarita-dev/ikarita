@@ -51,8 +51,8 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`src/history/ages/cache.rs:72`](../../src/history/ages/cache.rs#L72)
   - [`src/history/ages/calls.rs:41`](../../src/history/ages/calls.rs#L41)
   - [`src/history/looks.rs:95`](../../src/history/looks.rs#L95)
-  - [`src/history/map_cache.rs:60`](../../src/history/map_cache.rs#L60)
-  - [`src/history/old_map.rs:114`](../../src/history/old_map.rs#L114)
+  - [`src/history/map_cache.rs:66`](../../src/history/map_cache.rs#L66)
+  - [`src/history/old_map.rs:118`](../../src/history/old_map.rs#L118)
   - [`src/hook/events.rs:144`](../../src/hook/events.rs#L144)
   - [`src/hook/replace.rs:36`](../../src/hook/replace.rs#L36)
   - [`src/merge_driver.rs:33`](../../src/merge_driver.rs#L33)
@@ -91,7 +91,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-0 of 631 parts have no description.
+0 of 639 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 

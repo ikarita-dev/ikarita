@@ -72,7 +72,14 @@
 }
 /* `display: block`, not the flex box of `.name` in the bar: the name is
    one line of text, cut with `…`. */
-.row .name { display: block; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.row .name { display: block; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* The reason of a row with no box, or the name of its part. A file shows
+   it under the pointer or with the focus. */
+.row .why { flex: 1 1 0; min-width: 0; overflow: hidden; font-size: 11px; text-overflow: ellipsis; color: var(--quiet); }
+.row.bare:not(:hover, .lit) .name { color: var(--quiet); }
+.row.file:not(:hover, :focus) .why { display: none; }
+.row.outside { margin-top: 8px; border-top: 1px solid var(--line); }
+.row.outside .name { font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--quiet); }
 .row.repository .name { font-weight: 600; }
 .repo-icon { flex-shrink: 0; width: 14px; height: 14px; border: 2px solid var(--text); }
 .chev {
@@ -106,13 +113,14 @@
   background: var(--text);
 }
 .row.selected { background: color-mix(in srgb, var(--text) 15%, transparent); color: var(--text); }
-.row.selected .slash { color: inherit; }
+.row.selected .slash, .row.selected .why { color: inherit; }
 .row.hint { outline: 1px dashed var(--line-bright); outline-offset: -1px; }
 .row:hover, .row.lit { outline: 1px solid var(--soft); outline-offset: -1px; color: var(--text); }
 .row:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
 
 /* A mark in a row (12c, "The marks in the tree"). */
 .tmark {
+  margin-left: auto;
   flex-shrink: 0;
   min-width: 17px;
   height: 16px;

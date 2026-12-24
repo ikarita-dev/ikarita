@@ -34,6 +34,7 @@ pub mod shown;
 pub mod skill;
 pub mod snapshot;
 pub mod snapshot_map;
+pub mod tree_json;
 pub mod version;
 pub mod write;
 

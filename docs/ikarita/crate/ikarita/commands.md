@@ -51,6 +51,7 @@ None.
 - [module `ikarita::shown`](shown.md) · approximate · 7 relations of parts inside · [`src/commands/describe.rs:21`](../../../../src/commands/describe.rs#L21)
 - [module `ikarita::skill`](skill.md) · approximate · 8 relations of parts inside · [`src/commands/first_map.rs:20`](../../../../src/commands/first_map.rs#L20)
 - [module `ikarita::snapshot`](snapshot.md) · approximate · 6 relations of parts inside · [`src/commands/now.rs:18`](../../../../src/commands/now.rs#L18)
+- [module `ikarita::tree_json`](tree_json.md) · approximate · 1 relation of a part inside · [`src/commands/now.rs:19`](../../../../src/commands/now.rs#L19)
 - [module `ikarita::version`](version.md) · approximate · `use` line, and 4 relations of parts inside · [`src/commands.rs:33`](../../../../src/commands.rs#L33)
 - [module `ikarita::write`](write.md) · approximate · 2 relations of parts inside · [`src/commands/map.rs:30`](../../../../src/commands/map.rs#L30)
 
@@ -72,7 +73,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 11 parts inside, 28 related parts outside and 127 relations.
+This part has 11 parts inside, 29 related parts outside and 128 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -96,4 +97,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita::commands::check_descriptions`](commands/check_descriptions.md) · The rule of the descriptions in `check` (10b, D342, D343, D594): with a base commit, each part that the change since that commit touches and that has no description is a warning. · uses 8, used by 1
 - [module `ikarita::commands::first_map`](commands/first_map.md) · The parts of `map` that come with freshness (10b, steps 2, 8 and 9; 11b, 11c, 11d): the setup of the first map, the note `version-raised` with the change of the CI job file, and the repair of a conflict in the map folder. · uses 9, used by 2
-- [module `ikarita::commands::now`](commands/now.md) · The snapshot of now, made by one code for `open` and `share` (14a, "The snapshot"; D84, D89): the map of now, the compared point and its map, the change, the ages, the check of the position after the map, and the values of the top level. · uses 9, used by 2
+- [module `ikarita::commands::now`](commands/now.md) · The snapshot of now, made by one code for `open` and `share` (14a, "The snapshot"; D84, D89): the map of now, the compared point and its map, the change, the ages, the check of the position after the map, and the values of the top level. · uses 10, used by 2

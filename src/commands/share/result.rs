@@ -83,7 +83,7 @@ pub fn print(run: &mut Run, shared: &Shared, json: bool) {
         format!("The link stops on {date} (UTC).")
     };
     let text = format!(
-        "{first}\n{}\nSent {} bytes of locked data to {}.\n{stops}\nEach person who has the complete link can open the map.\n",
+        "{first}\n{}\nSent {} bytes of locked data to {}.\n{stops}\nEach person who has the complete link can open the map and read the names of the files.\n",
         shared.link, shared.bytes, shared.service
     );
     run.output.result(&text);

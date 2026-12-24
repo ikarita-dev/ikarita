@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the reader boundary"
 description: "Specifies what a reader is, what it receives and gives back, its errors, the rules that each reader obeys, the outside commands, and the patterns."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T16:53:32+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T18:26:34+09:00" }
 ---
 
 This file specifies the boundary between the readers and the core: what a
@@ -117,7 +117,8 @@ Reader
 Tree           { root: AbsoluteFolder, files: [Path] }
 PartKind       { value: string, role: Role, form: Form, word: string }
 Facts          { parts: [PartFact], uses: [UsesFact],
-                 notOwned: [Path], notLookedFor: [NotLookedFor],
+                 notOwned: [Path], left: [(Path, reason)],            // left: why the reader leaves a file out, for the list "Parts" (12d, D751)
+                 notLookedFor: [NotLookedFor],
                  served: [ServedFact],
                  packages: [PackageFact], variables: [VariableFact],  // 0.1.0-alpha.7 (21a)
                  runs: [RunsFact],                                    // 0.1.0-alpha.7 (21c)

@@ -27,13 +27,13 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, and 52 relations of parts inside · [`crates/core/Cargo.toml:11`](../../../crates/core/Cargo.toml#L11)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, and 58 relations of parts inside · [`crates/core/Cargo.toml:11`](../../../crates/core/Cargo.toml#L11)
 
 Indirect: 1 more part, through the parts above.
 
 ## Used by
 
-- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 32 relations of parts inside · [`Cargo.toml:87`](../../../Cargo.toml#L87)
+- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 33 relations of parts inside · [`Cargo.toml:87`](../../../Cargo.toml#L87)
 
 ## Neighbours
 
@@ -49,7 +49,7 @@ flowchart TB
 
 ## Inside
 
-This part has 31 parts inside, 2 related parts outside and 113 relations.
+This part has 32 parts inside, 2 related parts outside and 118 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -63,7 +63,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [module `ikarita-core::build`](ikarita-core/build.md) · The map data of one tree from the facts of the readers (07a): the check, the join of the hosted Apps (D423), the join (07e), the join of the jobs (21c), the address join (22a), the path join (22c), the catalog join (21a), the folders that the code reads (28a), the merge, the descriptions, the files and their hashes, what the map did not look for, and the final sort. · uses 21, used by 2
+- [module `ikarita-core::build`](ikarita-core/build.md) · The map data of one tree from the facts of the readers (07a): the check, the join of the hosted Apps (D423), the join (07e), the join of the jobs (21c), the address join (22a), the path join (22c), the catalog join (21a), the folders that the code reads (28a), the merge, the descriptions, the files and their hashes, what the map did not look for, and the final sort. · uses 22, used by 3
 - [module `ikarita-core::not_looked_for`](ikarita-core/not_looked_for.md) · What the map did not look for (07a; 02b, D46): the general entries, the entries of each reader that ran and the entries of the core. · uses 6, used by 1
 - [module `ikarita-core::pages`](ikarita-core/pages.md) · The committed map (09a–09e, D71, D101, D110, D113): the bytes of each file of the folder `docs/<name>/`, made in memory from the map data. · uses 7, used by 1
 
@@ -74,11 +74,12 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-core::join`](ikarita-core/join.md) · The join by a shared name (07e, D78): each binding fact of the code becomes zero, one or more facts with `to`, by the candidates of its name, the top parts that run its code (D136), the Wrangler files whose Worker they are (D361), and else their Wrangler folders. · uses 4, used by 2
 - [module `ikarita-core::local`](ikarita-core/local.md) · The line from a local address to a program of the repository (27c, "Local addresses", D441): a string `http://127.0.0.1:<port>` or `http://localhost:<port>` of the code reaches the one program whose start script listens on that port. · uses 2, used by 1
 - [module `ikarita-core::runs`](ikarita-core/runs.md) · The join of a job (21c, "The relations of a job"; D281): each `RunsFact` names the `main` of a Worker and a handler, and the core finds the part that runs the job, as the join of a served folder finds the Worker (19d). · uses 4, used by 2
+- [module `ikarita-core::tree`](ikarita-core/tree.md) · Makes the list "Parts": the folders and files of the repository as GitHub lists them, with the row of each part and the reason of each folder with no box. · uses 4, used by 1
 
 ### Row 4
 
 - [module `ikarita-core::files`](ikarita-core/files.md) · The files of each part (07a, "The files"; 02b, "The files of a part"; D126): the files that are never owned, the own files, the other files by the deepest folder, and the order. · uses 2, used by 1
-- [module `ikarita-core::run`](ikarita-core/run.md) · The run of the readers (07a, "The run"): which readers recognise the files, their run at the same time, and their errors. · uses 6, used by 12
+- [module `ikarita-core::run`](ikarita-core/run.md) · The run of the readers (07a, "The run"): which readers recognise the files, their run at the same time, and their errors. · uses 6, used by 13
 
 ### Row 5
 
@@ -105,7 +106,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 8
 
-- [module `ikarita-core::not_read`](ikarita-core/not_read.md) · The languages that no reader reads (D209, D230): the core counts the files of the tree by their extension, with a fixed table, and leaves out the files in a skipped path (03a). · uses 1, used by 1
+- [module `ikarita-core::not_read`](ikarita-core/not_read.md) · The languages that no reader reads (D209, D230): the core counts the files of the tree by their extension, with a fixed table, and leaves out the files in a skipped path (03a). · uses 1, used by 2
 - [module `ikarita-core::sentence`](ikarita-core/sentence.md) · The first sentence of the text of a doc comment (02b, "The first sentence"). · uses 0, used by 2
 - [module `ikarita-core::shown_at`](ikarita-core/shown_at.md) · Where the website shows a content folder (28a, "Where the content is shown"; D508): the pages and the REST routes that the relations of the map reach from the parts that read the folder. · uses 1, used by 1
 - [module `ikarita-core::source`](ikarita-core/source.md) · The bytes of the files of a tree. · uses 0, used by 3

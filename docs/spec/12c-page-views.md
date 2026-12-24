@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the views and the marks"
 description: "Specifies the three views of the interactive page, each mark with its colour on ink and on paper, its sign, its word and its border, the marks on boxes, on lines and in the tree, the summary of the change view, the impact view and its sentence, the legend panel and the legend of each view, and the rule of contrast."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-20T10:03:16+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T17:52:43+09:00" }
 ---
 
 This file specifies what each view of the interactive page shows, and how
@@ -202,8 +202,9 @@ v0):
 | change | new, changed, removed | `+`, `~`, `−`, filled |
 | change | changed inside | `~`, light |
 | impact | a box of the level with a mark | `▲` (used by) or `▼` (uses); filled when direct, light when indirect |
-| change | a closed folder row with a part inside that has a mark | `~`, light; tooltip `~ changed inside this folder` (D167) |
-| impact | a closed folder row with a part inside that has a mark | `▲`, `▼` or `▲▼` (the marks inside), light; tooltip for example `▲ used by, ▼ uses · inside this folder` (D167) |
+| change | a file or a folder with no part (D756) | `+`, `~` or `−`: a new, changed or removed file; a folder when all its files are new or removed |
+| change | a closed row with no mark and with a row inside that has a mark | `~`, light; tooltip `~ changed inside this folder` (D167) |
+| impact | a closed row with no mark and with a part inside that has a mark | `▲`, `▼` or `▲▼` (the marks inside), light; tooltip for example `▲ used by, ▼ uses · inside this folder` (D167) |
 
 A folder row has no mark when it is expanded (its rows show their marks)
 and in the structure view. The source folder row of the root crate and

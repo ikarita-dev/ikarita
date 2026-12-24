@@ -9,7 +9,7 @@ use std::os::unix::fs::MetadataExt;
 use std::path::Path;
 use std::time::{Duration, SystemTime};
 
-use ikarita_core::PartContent;
+use ikarita_core::{PartContent, TreeFacts};
 use ikarita_git::{Git, Source};
 use ikarita_model::{FORMAT, Map, NAME, Tree};
 
@@ -26,6 +26,8 @@ const LEFT: Duration = Duration::from_secs(24 * 3600);
 pub struct OldMap {
     pub map: Map,
     pub contents: Vec<PartContent>,
+    /// The folders of its parts, for the removed rows of the list (12d).
+    pub tree: TreeFacts,
 }
 
 /// The map of a commit with no part: a commit with nothing to map.
@@ -40,6 +42,7 @@ fn empty() -> OldMap {
             not_read: Vec::new(),
         },
         contents: Vec::new(),
+        tree: TreeFacts::default(),
     }
 }
 
@@ -77,6 +80,7 @@ pub(super) fn old_map(
             let old = OldMap {
                 map: made.map,
                 contents: made.contents,
+                tree: made.tree,
             };
             map_cache::write(common, version, commit, &old);
             Ok(old)

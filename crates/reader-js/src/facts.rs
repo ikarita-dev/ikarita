@@ -212,6 +212,7 @@ pub(crate) fn facts(
         parts,
         uses,
         not_owned: crate::loose::not_owned(repo, run),
+        left: crate::loose::left(repo, run),
         not_looked_for: entries,
         served: Vec::new(),
         packages: found.packages,

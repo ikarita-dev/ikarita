@@ -33,3 +33,23 @@ pub struct ReadFact {
     pub open: bool,
     pub place: Place,
 }
+
+/// One fact `served-folder` (19d): a "uses" with two paths in place of
+/// stable names, because the reader does not know the parts of the other
+/// readers. The core finds the parts (07e).
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct ServedFact {
+    /// The `main` of the Worker: a file of the repository, in the tree or
+    /// not (a file that a build writes). For Go and Rust code, the file
+    /// with the call.
+    pub from_path: String,
+    /// The served folder.
+    pub to_path: String,
+    /// The key of the folder in the Wrangler file, or the call.
+    pub place: Place,
+    /// The folder as the file writes it.
+    pub name: String,
+    /// The path where the website serves the folder, when the code says it
+    /// by a fixed text (28a).
+    pub served_at: Option<String>,
+}
