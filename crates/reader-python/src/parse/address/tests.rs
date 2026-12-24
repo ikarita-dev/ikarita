@@ -92,3 +92,19 @@ fn a_local_address_an_open_host_and_a_name_of_another_file() {
         ]
     );
 }
+
+#[test]
+fn a_default_before_an_if_and_a_property() {
+    let code = "class C:\n    @property\n    def url(self):\n        return 'https://one.dev/x'\n    def a(self):\n        post(self.url)\n        u = 'https://two.dev/x'\n        if self.eu:\n            u = 'https://eu.two.dev/x'\n        u += '/close'\n        post(u)\n        if x:\n            v = 'https://three.dev'\n        else:\n            v = 'https://four.dev'\n        post(v)\n        if y:\n            w = 'https://five.dev'\n        post(w)\n";
+    assert_eq!(
+        hosts(code),
+        [
+            "eu.two.dev:9",
+            "!five.dev:18",
+            "four.dev:15",
+            "!one.dev:4",
+            "three.dev:13",
+            "!two.dev:7",
+        ]
+    );
+}

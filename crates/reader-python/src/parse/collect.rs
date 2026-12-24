@@ -14,14 +14,18 @@ struct Scope<'s> {
     class: &'s str,
 }
 
+/// The value of a name: the place where its code stands, the value, and true
+/// for one in an `if`.
+type Value<'t> = (usize, Node<'t>, bool);
+
 /// What one more walk keeps for the addresses and the paths of a file
 /// (32g): its calls, its strings, and the value of each name.
 pub(super) struct Collector<'t, 's> {
     pub source: &'s str,
     scopes: Vec<Scope<'s>>,
-    /// The value of each name, with the place where its code stands; `None`
+    /// The value of each name; `None`
     /// for a name with two values in one place: no value is sure.
-    values: HashMap<(usize, String), Option<(usize, Node<'t>)>>,
+    values: HashMap<(usize, String), Option<Value<'t>>>,
     /// Each call with its place.
     pub calls: Vec<(Node<'t>, usize)>,
     /// Each string that is no docstring; true when more text follows it.
@@ -33,6 +37,14 @@ pub(super) fn is_alone(string: Node<'_>) -> bool {
     string
         .parent()
         .is_some_and(|parent| parent.kind() == "expression_statement")
+}
+
+/// True for a statement inside an `if` or a `try` of its function.
+fn is_choice(node: Node<'_>) -> bool {
+    let above = std::iter::successors(node.parent(), Node::parent);
+    above
+        .take_while(|node| !matches!(node.kind(), "function_definition" | "class_definition"))
+        .any(|node| matches!(node.kind(), "if_statement" | "try_statement"))
 }
 
 impl<'t, 's> Collector<'t, 's> {
@@ -113,6 +125,7 @@ impl<'t, 's> Collector<'t, 's> {
                 });
                 open.push((self.scopes.len() - 1, depth));
             }
+            "decorated_definition" => self.property(node, scope),
             "assignment" | "named_expression" | "default_parameter" | "typed_default_parameter" => {
                 self.assignment(node, scope)
             }
@@ -142,10 +155,37 @@ impl<'t, 's> Collector<'t, 's> {
             "identifier" => (scope, name.to_owned()),
             _ => return,
         };
+        // A value in an `if` after one outside it: the first is the default.
+        let choice = is_choice(node);
         self.values
             .entry((scope, name))
-            .and_modify(|value| *value = None)
-            .or_insert(Some((here, right)));
+            .and_modify(|value| {
+                let default = value.is_some_and(|(.., first)| !first);
+                if !(default && choice) {
+                    *value = None;
+                }
+            })
+            .or_insert(Some((here, right, choice)));
+    }
+
+    /// `@property def url(self): return "https://…"` is a value of the class.
+    fn property(&mut self, node: Node<'t>, scope: usize) {
+        let is_property = children(node).iter().any(|child| {
+            child.kind() == "decorator" && text(*child, self.source).ends_with("property")
+        });
+        let value = || {
+            let function = node.child_by_field_name("definition")?;
+            let name = text(function.child_by_field_name("name")?, self.source);
+            let body = children(function.child_by_field_name("body")?);
+            let last = body.last().filter(|_| body.len() <= 2)?;
+            let returns = last.kind() == "return_statement";
+            let value = returns.then(|| children(*last).first().copied())??;
+            Some((format!("self.{name}"), value))
+        };
+        if let Some((name, value)) = is_property.then(value).flatten() {
+            let value = Some((scope, value, false));
+            self.values.entry((scope, name)).or_insert(value);
+        }
     }
 
     fn class_of(&self, mut scope: usize) -> Option<usize> {
@@ -168,12 +208,13 @@ impl<'t, 's> Collector<'t, 's> {
                 let found = self.scopes.iter().position(|scope| scope.class == object);
                 found.filter(|_| !object.is_empty())?
             };
-            return *self.values.get(&(class, format!("self.{last}")))?;
+            let value = self.values.get(&(class, format!("self.{last}")))?;
+            return value.map(|(at, value, _)| (at, value));
         }
         let mut at = scope;
         loop {
             if let Some(value) = self.values.get(&(at, name.to_owned())) {
-                return *value;
+                return value.map(|(at, value, _)| (at, value));
             }
             if at == 0 {
                 return None;
