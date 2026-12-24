@@ -29,15 +29,19 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/places.rs:23`](../../../../crates/core/src/places.rs#L23)
-- [module `ikarita-core::levels`](levels.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/places.rs:25`](../../../../crates/core/src/places.rs#L25)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 3 relations of parts inside · [`crates/core/src/places.rs:24`](../../../../crates/core/src/places.rs#L24)
+- [module `ikarita-core::levels`](levels.md) · approximate · `use` line, and 5 relations of parts inside · [`crates/core/src/places.rs:26`](../../../../crates/core/src/places.rs#L26)
+- [module `ikarita-core::request`](request.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/core/src/places.rs:27`](../../../../crates/core/src/places.rs#L27)
+
+Indirect: 24 more parts, through the parts above.
 
 ## Used by
 
 - [crate `ikarita`](../ikarita.md) · approximate · 1 relation of a part inside · [`src/snapshot.rs:9`](../../../../src/snapshot.rs#L9)
 - [module `ikarita-core::pages`](pages.md) · approximate · 1 relation of a part inside · [`crates/core/src/pages/levels.rs:15`](../../../../crates/core/src/pages/levels.rs#L15)
+- [module `ikarita-core::request`](request.md) · approximate · 2 relations of parts inside · [`crates/core/src/request/outside.rs:11`](../../../../crates/core/src/request/outside.rs#L11)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 20 more parts, through the parts above.
 
 ## Neighbours
 
@@ -48,17 +52,20 @@ flowchart TB
   crate__ikarita_core__levels["module levels"]
   crate__ikarita_core__pages["module pages"]
   crate__ikarita_core__places["module places"]:::this
+  crate__ikarita_core__request["module request"]
   crate__ikarita -.-> crate__ikarita_core__places
   crate__ikarita_core__pages -.-> crate__ikarita_core__places
   crate__ikarita_core__places -.-> crate__ikarita_model
   crate__ikarita_core__places -.-> crate__ikarita_core__levels
+  crate__ikarita_core__places -.-> crate__ikarita_core__request
+  crate__ikarita_core__request -.-> crate__ikarita_core__places
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```
 
 ## Inside
 
-This part has 11 parts inside, 2 related parts outside and 34 relations.
+This part has 12 parts inside, 3 related parts outside and 38 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -67,8 +74,9 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-core::places::aspect`](places/aspect.md) · The width of the rows of a picture of the page (20b, "The fit in the window"; D265). · uses 3, used by 0
-- [module `ikarita-core::places::checks`](places/checks.md) · The rules that the tests check on the places of a level (08b, "Tests", checks 2 to 5, and the rule of the words of a mark of 12b). · uses 1, used by 0
+- [module `ikarita-core::places::checks`](places/checks.md) · The rules that the tests check on the places of a level (08b, "Tests", checks 2 to 5, and the rule of the words of a mark of 12b). · uses 3, used by 0
 - [module `ikarita-core::places::now`](places/now.md) · The places of now (08a, "The places of now"; D271): the places that the structure view and the impact view draw. · uses 6, used by 0
+- [module `ikarita-core::places::of_request`](places/of_request.md) · The places that only the picture of a request has (33a): the rows of the frames, the words, the line of the request and the quiet text. · uses 2, used by 0
 
 ### Row 2
 

@@ -94,6 +94,7 @@ fn crates(removed: bool) -> LevelPicture {
                 "R2 bucket".to_owned(),
             ),
         ],
+        request: None,
     }
 }
 

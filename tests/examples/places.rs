@@ -25,13 +25,17 @@ pub const PLACES: &str = "places.json";
 ///
 /// A text with each rule that the places break.
 pub fn all_places(
-    now: &Map,
+    made: &CoreMap,
     compared: Option<&Map>,
     repository: &str,
 ) -> Result<Vec<LevelPlaces>, String> {
+    let now = &made.map;
     let all: Vec<LevelPlaces> = page_levels(now, compared)
         .iter()
-        .map(|level| places(&level.page_picture(now, repository)))
+        .map(|level| {
+            let picture = level.page_picture(now, repository);
+            places(&picture.with_folders(&made.tree))
+        })
         .collect();
     let broken: Vec<String> = all
         .iter()
@@ -72,9 +76,9 @@ pub fn check_places(
         .file_name()
         .map(|name| name.to_string_lossy().into_owned())
         .unwrap_or_default();
-    let now = all_places(&made.map, None, &name)?;
+    let now = all_places(made, None, &name)?;
     let with = compared
-        .map(|compared| all_places(&made.map, Some(compared), &name))
+        .map(|compared| all_places(made, Some(compared), &name))
         .transpose()?;
     if let Some(with) = &with {
         same_rows_of_now(&now, with)?;
@@ -82,9 +86,9 @@ pub fn check_places(
     let text = places_json(&now, with.as_deref());
     // 6. A second run gives the same bytes.
     let again = places_json(
-        &all_places(&made.map, None, &name)?,
+        &all_places(made, None, &name)?,
         compared
-            .map(|compared| all_places(&made.map, Some(compared), &name))
+            .map(|compared| all_places(made, Some(compared), &name))
             .transpose()?
             .as_deref(),
     );

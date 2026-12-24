@@ -30,14 +30,14 @@ None.
 - [module `ikarita-core::run`](run.md) · approximate · `use` line · [`crates/core/src/runs.rs:11`](../../../../crates/core/src/runs.rs#L11)
 - [module `ikarita-core::served`](served.md) · approximate · `use` line, path in the code · [`crates/core/src/runs.rs:12`](../../../../crates/core/src/runs.rs#L12)
 
-Indirect: 7 more parts, through the parts above.
+Indirect: 23 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-core::build`](build.md) · approximate · `use` line · [`crates/core/src/build.rs:24`](../../../../crates/core/src/build.rs#L24)
+- [module `ikarita-core::build`](build.md) · approximate · `use` line · [`crates/core/src/build.rs:25`](../../../../crates/core/src/build.rs#L25)
 - [module `ikarita-core::not_looked_for`](not_looked_for.md) · approximate · path in the code · [`crates/core/src/not_looked_for.rs:55`](../../../../crates/core/src/not_looked_for.rs#L55)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 21 more parts, through the parts above.
 
 ## Neighbours
 

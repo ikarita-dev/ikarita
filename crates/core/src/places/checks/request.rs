@@ -1,0 +1,184 @@
+//! The rules of the picture of a request that the tests check (33b, "The
+//! tests"): each part is in the frame of its folder and in no other, no
+//! line crosses a box or a row, and no word is on a line, a box or a word.
+
+use super::super::{BoxPlace, LevelPlaces, LinePlace, WordPlace};
+use super::{Rect, near};
+use crate::request::Look;
+
+/// Points of a path with its corners as they were before they got round.
+fn corners(path: &str) -> Vec<(f64, f64)> {
+    let mut points = Vec::new();
+    let mut rest = path;
+    while let Some(sign) = rest.chars().next() {
+        let end = rest[1..].find(['L', 'Q']).map_or(rest.len(), |at| at + 1);
+        let numbers: Vec<f64> = rest[1..end]
+            .split(' ')
+            .filter_map(|number| number.parse().ok())
+            .collect();
+        match (sign, numbers.as_slice()) {
+            ('M' | 'L', [x, y]) | ('Q', [x, y, _, _]) => points.push((*x, *y)),
+            _ => return Vec::new(),
+        }
+        rest = &rest[end..];
+    }
+    points
+}
+
+/// The area that a straight line has, a little inside its ends.
+fn crosses(a: (f64, f64), b: (f64, f64), rect: Rect) -> bool {
+    let (x0, x1) = (a.0.min(b.0), a.0.max(b.0));
+    let (y0, y1) = (a.1.min(b.1), a.1.max(b.1));
+    x0 < rect.right() && x1 > rect.x && y0 < rect.bottom() && y1 > rect.y
+}
+
+fn word(place: &WordPlace) -> Rect {
+    // At most 200 characters: exact as a floating-point number.
+    #[allow(clippy::cast_precision_loss)]
+    let count = place.text.chars().count().min(200) as f64;
+    Rect {
+        x: place.x.value(),
+        y: place.y.value() - 10.0,
+        width: count * 7.0,
+        height: 12.0,
+    }
+}
+
+fn inside(rect: Rect, frame: Rect) -> bool {
+    rect.x >= frame.x
+        && rect.right() <= frame.right()
+        && rect.y >= frame.y
+        && rect.bottom() <= frame.bottom()
+}
+
+/// Each break of the rules, as a text.
+pub(super) fn problems(placed: &LevelPlaces) -> Vec<String> {
+    let mut problems = folders(placed);
+    let mut solid: Vec<(String, Rect)> = placed
+        .boxes
+        .iter()
+        .filter(|item| item.look != Some(Look::Frame))
+        .map(|item| (item.part.to_string(), Rect::of(item)))
+        .collect();
+    solid.extend(placed.rows.iter().map(|row| {
+        let rect = Rect {
+            x: row.x.value(),
+            y: row.y.value(),
+            width: row.width.value(),
+            height: 24.0,
+        };
+        (format!("(row {})", row.text), rect)
+    }));
+    for (at, (name, rect)) in solid.iter().enumerate() {
+        for (other, other_rect) in &solid[at + 1..] {
+            if rect.overlaps(*other_rect) {
+                problems.push(format!("the box {name} overlaps the box {other}"));
+            }
+        }
+    }
+    let mut routes: Vec<(String, Vec<(f64, f64)>)> = Vec::new();
+    // The places of now keep a removed line only for its position.
+    let lines = || {
+        let gone = |part| !placed.boxes.iter().any(|item| &item.part == part);
+        let lines = placed.lines.iter();
+        lines.filter(move |line| !(line.removed && (gone(&line.from) || gone(&line.to))))
+    };
+    for line in lines() {
+        let name = format!("the line {} -> {}", line.from, line.to);
+        let mut points = corners(&line.path);
+        if points.len() < 2 {
+            problems.push(format!("{name} has no route"));
+            continue;
+        }
+        points.pop();
+        points.push((line.arrow.x.value(), line.arrow.y.value()));
+        problems.extend(ends(placed, line, &points, &name));
+        for pair in points.windows(2) {
+            if let Some((other, _)) = solid.iter().find(|(_, r)| crosses(pair[0], pair[1], *r)) {
+                problems.push(format!("{name} goes through the box {other}"));
+            }
+        }
+        routes.push((name, points));
+    }
+    if let Some(request) = &placed.request {
+        routes.push(("the line of the request".to_owned(), corners(&request.path)));
+    }
+    let mut words: Vec<(&str, Rect)> = Vec::new();
+    let places = lines().filter_map(|line| line.word.as_ref());
+    for place in places.chain(placed.request.as_ref().map(|request| &request.word)) {
+        let rect = word(place);
+        let text = place.text.as_str();
+        for (name, points) in &routes {
+            if points.windows(2).any(|p| crosses(p[0], p[1], rect)) {
+                problems.push(format!("the word {text} is on {name}"));
+            }
+        }
+        for (name, other) in &solid {
+            if rect.overlaps(*other) {
+                problems.push(format!("the word {text} is on the box {name}"));
+            }
+        }
+        for (other, other_rect) in &words {
+            if rect.overlaps(*other_rect) {
+                problems.push(format!("the word {text} is on the word {other}"));
+            }
+        }
+        words.push((text, rect));
+    }
+    problems
+}
+
+/// Rule 1 of 33a: a part with a path is in the frame of its folder, and in
+/// each frame above it, and in no other frame.
+fn folders(placed: &LevelPlaces) -> Vec<String> {
+    let mut problems = Vec::new();
+    let items: Vec<&BoxPlace> = placed.boxes.iter().collect();
+    let app = placed.frame.map(|frame| Rect {
+        x: frame.x.value(),
+        y: frame.y.value(),
+        width: frame.width.value(),
+        height: frame.height.value(),
+    });
+    for item in &items {
+        let rect = Rect::of(item);
+        if let Some(app) = app
+            && inside(rect, app) != item.look.is_some()
+        {
+            problems.push(format!("the box {} is not in its App", item.part));
+        }
+        for frame in items.iter().filter(|other| other.look == Some(Look::Frame)) {
+            if frame.part == item.part || item.look.is_none() {
+                continue;
+            }
+            let below = format!("{}/", frame.part.key());
+            let belongs = item.part.key().starts_with(&below);
+            if belongs != inside(rect, Rect::of(frame)) {
+                problems.push(format!(
+                    "the box {} is not in the frame of its folder: {}",
+                    item.part, frame.part
+                ));
+            }
+            if !belongs && rect.overlaps(Rect::of(frame)) && !inside(Rect::of(frame), rect) {
+                problems.push(format!("the box {} is on {}", item.part, frame.part));
+            }
+        }
+    }
+    problems
+}
+
+fn ends(placed: &LevelPlaces, line: &LinePlace, points: &[(f64, f64)], name: &str) -> Vec<String> {
+    let on_side = |part: &ikarita_model::StableName, (x, y): (f64, f64)| {
+        placed.boxes.iter().filter(|b| &b.part == part).any(|item| {
+            let rect = Rect::of(item);
+            let x_side = near(x, rect.x) || near(x, rect.right());
+            let y_side = near(y, rect.y) || near(y, rect.bottom());
+            (x_side && y > rect.y && y < rect.bottom())
+                || (y_side && x > rect.x && x < rect.right())
+        })
+    };
+    let mut problems = Vec::new();
+    if !on_side(&line.from, points[0]) || !on_side(&line.to, points[points.len() - 1]) {
+        problems.push(format!("{name} does not start and end on its boxes"));
+    }
+    problems
+}

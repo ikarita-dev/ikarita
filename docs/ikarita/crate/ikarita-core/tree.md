@@ -39,13 +39,14 @@ None.
 - [module `ikarita-core::not_read`](not_read.md) · approximate · 1 relation of a part inside · [`crates/core/src/tree/reasons.rs:12`](../../../../crates/core/src/tree/reasons.rs#L12)
 - [module `ikarita-core::run`](run.md) · approximate · 1 relation of a part inside · [`crates/core/src/tree/reasons.rs:13`](../../../../crates/core/src/tree/reasons.rs#L13)
 
-Indirect: 21 more parts, through the parts above.
+Indirect: 23 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-core::build`](build.md) · approximate · `use` line, path in the code · [`crates/core/src/build.rs:29`](../../../../crates/core/src/build.rs#L29)
+- [module `ikarita-core::build`](build.md) · approximate · `use` line, path in the code · [`crates/core/src/build.rs:30`](../../../../crates/core/src/build.rs#L30)
+- [module `ikarita-core::request`](request.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/head.rs:9`](../../../../crates/core/src/request/head.rs#L9)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 21 more parts, through the parts above.
 
 ## Neighbours
 
@@ -54,9 +55,11 @@ flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_core__build["module build"]
   crate__ikarita_core__not_Uread["module not_read"]
+  crate__ikarita_core__request["module request"]
   crate__ikarita_core__run["module run"]
   crate__ikarita_core__tree["module tree"]:::this
   crate__ikarita_core__build -.-> crate__ikarita_core__tree
+  crate__ikarita_core__request -.-> crate__ikarita_core__tree
   crate__ikarita_core__tree -.-> crate__ikarita_model
   crate__ikarita_core__tree -.-> crate__ikarita_core__build
   crate__ikarita_core__tree -.-> crate__ikarita_core__not_Uread

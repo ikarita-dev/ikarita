@@ -194,6 +194,9 @@ pub struct EntryData<'a> {
     interface: &'a Interface,
     label: &'a str,
     place: &'a Place,
+    /// The page that a route shows (33a): only the routes with one.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    page: Option<&'a str>,
 }
 
 impl<'a> EntryData<'a> {
@@ -204,6 +207,7 @@ impl<'a> EntryData<'a> {
             interface: &entry.interface,
             label: &entry.label,
             place: &entry.place,
+            page: entry.page.as_deref(),
         }
     }
 }

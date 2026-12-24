@@ -18,9 +18,9 @@ use crate::places_json::SnapshotPlaces;
 use crate::snapshot_map::{MapData, People};
 use crate::tree_json::TreeData;
 
-/// The version of the snapshot document (14a): 11 since the list "Parts" is
-/// the tree of the repository (33a, D751).
-pub const SNAPSHOT: u32 = 11;
+/// The version of the snapshot document (14a): 12 since the picture of an App
+/// shows the path of a request (33b, D770).
+pub const SNAPSHOT: u32 = 12;
 
 /// The mode of a page (12a, "The three modes").
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -92,7 +92,10 @@ impl Views {
         all.sort_by(|a, b| a.open.cmp(&b.open));
         let placed = all
             .iter()
-            .map(|level| places(&level.page_picture(&now.map, repository)))
+            .map(|level| {
+                let picture = level.page_picture(&now.map, repository);
+                places(&picture.with_folders(&now.tree))
+            })
             .collect();
         Views {
             change: before.map(|before| page_change(now, before)),

@@ -95,7 +95,7 @@ fn open_in_a_terminal_serves_the_page_and_saves_a_description() {
         &page[..200.min(page.len())]
     );
     assert!(page.contains("connect-src 'self'"));
-    assert!(page.contains("\"snapshot\":11"));
+    assert!(page.contains("\"snapshot\":12"));
     assert!(page.contains("\"served\":true"));
     assert!(page.contains(
         "\"descriptionFiles\":{\"js-app:.\":[\"docs/ikarita/descriptions/js-app/@root.toml\",\"none\",false]}"

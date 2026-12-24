@@ -18,6 +18,11 @@ impl FactKind {
                 | FactKind::Package
                 | FactKind::Consumes
                 | FactKind::Runs
+                | FactKind::RunsRoute
+                | FactKind::ShowsPage
+                | FactKind::IncludesTemplate
+                | FactKind::LoadsScript
+                | FactKind::SendsMail
         )
     }
 
@@ -38,6 +43,21 @@ impl FactKind {
                 | FactKind::Constant
                 | FactKind::ClassName
                 | FactKind::ReadsFolder
+        ) || self.is_of_request()
+    }
+
+    /// True for a fact of the path of a request (33b): its name is the
+    /// route, the template, the script or the file of the settings.
+    #[must_use]
+    pub const fn is_of_request(self) -> bool {
+        matches!(
+            self,
+            FactKind::RunsRoute
+                | FactKind::ShowsPage
+                | FactKind::IncludesTemplate
+                | FactKind::LoadsScript
+                | FactKind::UsesSetting
+                | FactKind::SendsMail
         )
     }
 

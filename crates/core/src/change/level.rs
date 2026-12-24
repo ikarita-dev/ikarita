@@ -1,7 +1,7 @@
 //! The marks of the boxes and the lines of one level, "may be affected"
 //! and the counts (07c, D50, D51, D99).
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeSet, HashMap, HashSet};
 
 use ikarita_model::{Map, Role, StableName};
 
@@ -10,7 +10,7 @@ use crate::levels::{Level, LevelLine};
 
 /// The pairs (from, to) of the lines of each level of one map, by the
 /// open part.
-pub(crate) type LinesByOpen = HashMap<Option<StableName>, HashSet<(StableName, StableName)>>;
+pub(crate) type LinesByOpen = HashMap<Option<StableName>, BTreeSet<(StableName, StableName)>>;
 
 /// The lines of each level of the compared map, by open part.
 pub(crate) fn lines_by_open(levels: &[Level]) -> LinesByOpen {
@@ -92,7 +92,11 @@ pub(crate) fn level_change(
             })
         })
         .collect();
-    let before = before_lines.get(&level.open);
+    let before = match &level.request {
+        // The lines between the boxes of this picture (33b).
+        Some(request) => Some(&request.before),
+        None => before_lines.get(&level.open),
+    };
     let lines = level
         .lines
         .iter()
@@ -114,7 +118,15 @@ pub(crate) fn level_change(
         })
         .collect();
     let mut counts = Counts::default();
-    for item in &boxes {
+    // An open folder is a frame: only the boxes in it count.
+    let is_frame = |part: &StableName| {
+        level.request.as_ref().is_some_and(|request| {
+            crate::request::all_items(&request.items)
+                .iter()
+                .any(|item| &item.part == part && item.look == crate::request::Look::Frame)
+        })
+    };
+    for item in boxes.iter().filter(|item| !is_frame(&item.part)) {
         match item.mark {
             Mark::New => counts.new += 1,
             Mark::Changed => counts.changed += 1,

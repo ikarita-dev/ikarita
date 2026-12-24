@@ -28,6 +28,8 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`crates/core/src/neighbours.rs:8`](../../../../crates/core/src/neighbours.rs#L8)
 - [module `ikarita-core::levels`](levels.md) · approximate · `use` line · [`crates/core/src/neighbours.rs:10`](../../../../crates/core/src/neighbours.rs#L10)
 
+Indirect: 26 more parts, through the parts above.
+
 ## Used by
 
 - [module `ikarita-core::impact`](impact.md) · approximate · `use` line, path in the code · [`crates/core/src/impact.rs:11`](../../../../crates/core/src/impact.rs#L11)

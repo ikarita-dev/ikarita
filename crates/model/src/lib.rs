@@ -47,7 +47,10 @@ pub use folder_call::{
     FolderCall, FolderFacts, FolderUse, SERVED_NOT_FIXED, SERVED_NOT_HERE, SERVED_WITH_CODE,
     TWO_FOLDERS, folder_facts, not_fixed, whole_folder,
 };
-pub use folder_part::{CONTENT_FOLDER, FOLDER_NOT_FIXED, ReadFact, STATIC_FOLDER, ServedFact};
+pub use folder_part::{
+    CONFIG_FOLDER, CONTENT_FOLDER, FOLDER_NOT_FIXED, NO_WAY_IN, ROUTE_FILE, ReadFact,
+    STATIC_FOLDER, ServedFact, ShownFact, TEMPLATE_FOLDER,
+};
 pub use json::ReadError;
 pub use kind::{Kind, PartKind};
 pub use map::{
@@ -68,7 +71,7 @@ pub use stable_name::{CrateKey, Folder, NameError, Qualifier, StableName};
 pub use stack::on_large_stack;
 pub use values::{
     Ecosystem, FactKind, FactName, Form, Interface, LeftOutReason, Output, Program, ReaderId, Role,
-    SharedNameType, StoreKind,
+    SharedNameType, Station, StoreKind,
 };
 
 #[cfg(test)]

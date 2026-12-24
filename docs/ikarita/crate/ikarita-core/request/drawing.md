@@ -1,0 +1,44 @@
+---
+type: Part
+title: "module ikarita-core::request::drawing"
+description: "One picture of a request in the work: the boxes with their places, the routes of the lines around them, and the places of the words."
+x-ikarita-format: "1"
+---
+
+[Map](../../../README.md) › [crate `ikarita-core`](../../ikarita-core.md) › [module `ikarita-core::request`](../request.md) › module `ikarita-core::request::drawing`
+
+# module `ikarita-core::request::drawing`
+
+- Kind: module
+- Code: [`crates/core/src/request/drawing.rs`](../../../../../crates/core/src/request/drawing.rs)
+
+## What it does
+
+> One picture of a request in the work: the boxes with their places, the
+> routes of the lines around them, and the places of the words.
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:6`](../../../../../crates/core/src/request/drawing.rs#L6)
+- [module `ikarita-core::levels`](../levels.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:14`](../../../../../crates/core/src/request/drawing.rs#L14)
+- [module `ikarita-core::request::layout`](layout.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:8`](../../../../../crates/core/src/request/drawing.rs#L8)
+- [module `ikarita-core::request::outside`](outside.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:9`](../../../../../crates/core/src/request/drawing.rs#L9)
+- [module `ikarita-core::request::router`](router.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:10`](../../../../../crates/core/src/request/drawing.rs#L10)
+- [module `ikarita-core::request::shapes`](shapes.md) · approximate · `use` line · [`crates/core/src/request/drawing.rs:11`](../../../../../crates/core/src/request/drawing.rs#L11)
+- [module `ikarita-core::request::words`](words.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:12`](../../../../../crates/core/src/request/drawing.rs#L12)
+
+Indirect: 2 more parts, through the parts above.
+
+## Used by
+
+- [module `ikarita-core::request::places`](places.md) · approximate · `use` line, path in the code · [`crates/core/src/request/places.rs:4`](../../../../../crates/core/src/request/places.rs#L4)
+
+Indirect: 3 more parts, through the parts above.
+
+## Neighbours
+
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

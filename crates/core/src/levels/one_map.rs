@@ -192,5 +192,6 @@ pub(crate) fn level(
         lines: all_lines.into_values().collect(),
         facts,
         path,
+        request: None,
     }
 }

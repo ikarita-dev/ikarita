@@ -70,6 +70,7 @@ fn facts_sort_by_name_in_the_table_of_02a_then_by_value() {
 #[test]
 fn entry_points_sort_by_interface_then_label_then_place() {
     let entry = |interface, label: &str, line| EntryPoint {
+        page: None,
         interface,
         label: label.to_owned(),
         pattern: "p".to_owned(),

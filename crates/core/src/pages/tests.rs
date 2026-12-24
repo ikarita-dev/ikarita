@@ -215,6 +215,7 @@ fn the_entry_point_of_a_deep_part_is_on_the_page_of_each_part_above() {
     let map = maker
         .with(&parent, |part| {
             part.entry_points.push(ikarita_model::EntryPoint {
+                page: None,
                 interface: ikarita_model::Interface::Rest,
                 label: "GET /deep".to_owned(),
                 pattern: "axum-route".to_owned(),

@@ -1,0 +1,236 @@
+//! One picture of a request in the work: the boxes with their places, the
+//! routes of the lines around them, and the places of the words.
+
+use std::collections::BTreeMap;
+
+use ikarita_model::{StableName, Station};
+
+use super::layout::Layout;
+use super::outside::{self, LEFT, MARGIN, TOP};
+use super::router::{End, Router};
+use super::shapes::{GRID, Rect, text_width};
+use super::words::{self, Taken};
+use super::{Item, Look, Request};
+use crate::levels::{Band, LevelPicture, PictureBox};
+
+/// The height of the head of a frame that no line passes.
+const HEAD: i32 = 36;
+
+/// One drawing in the work: the boxes with their places, and what each
+/// line must not touch.
+pub(super) struct Drawing<'a> {
+    pub picture: &'a LevelPicture,
+    pub request: &'a Request,
+    pub layout: Layout<'a>,
+    pub outside: Vec<(&'a PictureBox, Rect)>,
+    all: bool,
+}
+
+/// The routes of a drawing and the places of its words.
+pub(super) struct Routed {
+    /// For each line of the drawing: its position in the picture, and the
+    /// points of its route.
+    pub routes: Vec<(usize, Vec<(i32, i32)>)>,
+    pub words: BTreeMap<usize, Rect>,
+    /// The line of the request with its word.
+    pub request: Option<(Vec<(i32, i32)>, Rect)>,
+}
+
+impl<'a> Drawing<'a> {
+    pub(super) fn new(
+        picture: &'a LevelPicture,
+        request: &'a Request,
+        items: &'a [Item],
+        all: bool,
+    ) -> Self {
+        let empty = picture.open.as_ref();
+        let layout = match empty {
+            Some(app) => Layout::new(app, items, request.more, LEFT, TOP),
+            None => Layout::default(),
+        };
+        let mut drawing = Drawing {
+            picture,
+            request,
+            layout,
+            outside: Vec::new(),
+            all,
+        };
+        let known = |name: &StableName| {
+            let mut boxes = drawing.layout.boxes.iter();
+            boxes.find(|placed| &placed.item.part == name)
+        };
+        let mut middles: BTreeMap<&StableName, Vec<i32>> = BTreeMap::new();
+        for (line, look) in picture.lines.iter().zip(&request.lines) {
+            if look.quiet || (line.removed && !all) {
+                continue;
+            }
+            for (end, other) in [(&line.from, &line.to), (&line.to, &line.from)] {
+                if let (None, Some(other)) = (known(end), known(other)) {
+                    let middle = other.rect.x + other.rect.width / 2;
+                    middles.entry(end).or_default().push(middle);
+                }
+            }
+        }
+        let boxes: Vec<&PictureBox> = picture
+            .boxes
+            .iter()
+            .filter(|item| (all || !item.removed) && known(&item.part).is_none())
+            .filter(|item| item.band != Band::Code)
+            .collect();
+        drawing.outside = outside::place(picture, &boxes, &middles, &drawing.layout.frame);
+        drawing
+    }
+
+    /// Each box that a line can start or end at.
+    fn ends(&self) -> BTreeMap<&StableName, End> {
+        let inside = self.layout.boxes.iter().map(|placed| {
+            (
+                &placed.item.part,
+                placed.rect,
+                placed.item.look == Look::Frame,
+            )
+        });
+        let outside = self
+            .outside
+            .iter()
+            .map(|(item, rect)| (&item.part, *rect, false));
+        inside
+            .chain(outside)
+            .enumerate()
+            .map(|(number, (name, rect, frame))| {
+                (
+                    name,
+                    End {
+                        rect,
+                        number,
+                        frame,
+                    },
+                )
+            })
+            .collect()
+    }
+
+    pub(super) fn frames(&self) -> Vec<Rect> {
+        let frames = self.layout.boxes.iter();
+        frames
+            .filter(|placed| placed.item.look == Look::Frame)
+            .map(|placed| placed.rect)
+            .chain([self.layout.frame])
+            .collect()
+    }
+
+    /// The boxes, the rows and the heads: no line and no word is there.
+    pub(super) fn taken(&self) -> Vec<Rect> {
+        let boxes = self.layout.boxes.iter();
+        boxes
+            .filter(|placed| placed.item.look != Look::Frame)
+            .map(|placed| placed.rect)
+            .chain(self.outside.iter().map(|(_, rect)| *rect))
+            .chain(self.layout.rows.iter().map(|row| row.rect))
+            .chain(self.frames().iter().map(|frame| Rect {
+                x: frame.x + GRID + 1,
+                y: frame.y + 1,
+                width: frame.width - 2 * GRID - 2,
+                height: HEAD - 2,
+            }))
+            .collect()
+    }
+
+    pub(super) fn size(&self) -> (i32, i32) {
+        let frame = self.layout.frame;
+        let bottom = self.outside.iter().map(|(_, rect)| rect.bottom()).max();
+        (
+            frame.right() + MARGIN,
+            bottom.unwrap_or(0).max(frame.bottom()) + MARGIN,
+        )
+    }
+
+    /// The routes of all lines: the ones that show first, then their words,
+    /// then the quiet ones, which pass around the words.
+    pub(super) fn routes(&self) -> Routed {
+        let (width, height) = self.size();
+        let mut router = Router::new(width, height);
+        let mut taken = self.taken();
+        for rect in &taken {
+            router.block(rect);
+        }
+        let frames = self.frames();
+        for frame in &frames {
+            router.frame(frame);
+        }
+        let mut found = Routed {
+            routes: Vec::new(),
+            words: BTreeMap::new(),
+            request: self.request_line(),
+        };
+        let mut lines: Vec<Vec<(i32, i32)>> = Vec::new();
+        if let Some((route, word)) = &found.request {
+            router.take(route);
+            router.block(word);
+            taken.push(*word);
+            lines.push(route.clone());
+        }
+        let ends = self.ends();
+        let look = |at: usize| self.request.lines.get(at);
+        for quiet in [false, true] {
+            // The line to the answer first, then by the order of the path.
+            let mut order: Vec<(usize, usize)> = Vec::new();
+            for (at, line) in self.picture.lines.iter().enumerate() {
+                let shows = self.all || !line.removed;
+                if shows && look(at).is_some_and(|look| look.quiet == quiet) {
+                    let rank = ends.get(&line.from).map_or(usize::MAX, |end| end.number);
+                    order.push((rank, at));
+                }
+            }
+            order.sort_unstable();
+            let first = lines.len();
+            for &(_, at) in &order {
+                let line = &self.picture.lines[at];
+                let route = ends
+                    .get(&line.from)
+                    .zip(ends.get(&line.to))
+                    .and_then(|(from, to)| router.route(from, to))
+                    .unwrap_or_default();
+                lines.push(route.clone());
+                found.routes.push((at, route));
+            }
+            for (position, &(_, at)) in order.iter().enumerate() {
+                let Some(word) = look(at).and_then(|look| look.word.as_deref()) else {
+                    continue;
+                };
+                let place = words::place(
+                    word,
+                    &lines[first + position],
+                    &Taken {
+                        rects: &taken,
+                        routes: &lines,
+                        frames: &frames,
+                    },
+                );
+                if let Some(rect) = place {
+                    router.block(&rect);
+                    taken.push(rect);
+                    found.words.insert(at, rect);
+                }
+            }
+        }
+        found.routes.sort_by_key(|(at, _)| *at);
+        found
+    }
+
+    /// The line from the left into the way in, with its word outside the
+    /// frame of the App.
+    fn request_line(&self) -> Option<(Vec<(i32, i32)>, Rect)> {
+        let way_in = self.layout.boxes.iter().find(|placed| {
+            placed.item.look == Look::Large && placed.item.stations.contains(&Station::WayIn)
+        })?;
+        let y = way_in.rect.y + way_in.rect.height / 2;
+        let word = Rect {
+            x: GRID,
+            y: y - words::HEIGHT - 5,
+            width: text_width("request", 74),
+            height: words::HEIGHT,
+        };
+        Some((vec![(GRID, y), (way_in.rect.x, y)], word))
+    }
+}

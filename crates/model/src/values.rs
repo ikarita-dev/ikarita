@@ -212,6 +212,9 @@ machine_values! {
         ShownAt = "shown-at",
         /// The path where the website serves a static folder (28a).
         ServedAt = "served-at",
+        /// How many URLs the file or the folder of the routes gives (33b):
+        /// a part with this fact needs no description.
+        Urls = "urls",
     }
 }
 
@@ -252,6 +255,21 @@ machine_values! {
         /// A file reads a content folder or a static folder (28a, D505):
         /// approximate.
         ReadsFolder = "reads-folder",
+        /// The way in names the code that answers a route (33b): exact.
+        RunsRoute = "runs-route",
+        /// The code shows a template of the folder (33b): exact.
+        ShowsPage = "shows-page",
+        /// A template of the folder includes a template of another folder
+        /// (33b): exact.
+        IncludesTemplate = "includes-template",
+        /// A template loads a file of the static folder (33b): exact.
+        LoadsScript = "loads-script",
+        /// The code uses a setting or a constant of a file of the settings
+        /// (33b): approximate, by the name of the setting.
+        UsesSetting = "uses-setting",
+        /// The code sends an e-mail with a template of the folder (33b):
+        /// exact.
+        SendsMail = "sends-mail",
     }
 }
 
@@ -318,6 +336,9 @@ impl Role {
 }
 
 mod fact_kind;
+mod station;
+
+pub use station::Station;
 
 #[cfg(test)]
 mod tests;

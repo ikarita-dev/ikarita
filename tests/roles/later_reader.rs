@@ -80,6 +80,7 @@ impl Reader for LaterReader {
         shop.tags = vec!["rails".to_owned()];
         shop.folder = folder("shop");
         shop.entry_points = vec![EntryPoint {
+            page: None,
             interface: Interface::Rest,
             label: "POST /orders".to_owned(),
             pattern: "rails-routes".to_owned(),

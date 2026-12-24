@@ -9,6 +9,7 @@ use crate::tests::maps::MapMaker;
 
 fn point(interface: Interface, label: &str, place: Place) -> EntryPoint {
     EntryPoint {
+        page: None,
         interface,
         label: label.to_owned(),
         pattern: "rails-route".to_owned(),

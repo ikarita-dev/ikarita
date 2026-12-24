@@ -20,6 +20,7 @@ use crate::join::joined_uses;
 use crate::merge::merge;
 use crate::not_looked_for::not_looked_for;
 use crate::not_read::{left_out, not_read};
+use crate::request::{add_urls, nest, shown};
 use crate::run::ReaderFacts;
 use crate::runs::runs_uses;
 use crate::served::served_uses;
@@ -63,8 +64,12 @@ pub fn build_map(
     crate::local::join_local(&mut all);
     folder_parts::add_served(&mut all, &tree.files);
     folder_parts::join_static(&mut all);
+    nest(&mut all);
+    // The pages of an App in the folder of another reader (33b).
+    let pages = shown(&mut all);
     let (mut uses, mut joined) = joined_uses(&all, &tree.files);
     let (served, entries, servers) = served_uses(&all, &tree.files);
+    uses.extend(pages);
     uses.extend(served);
     joined.extend(entries);
     // The line from a website to its API (22c).
@@ -120,6 +125,7 @@ pub fn build_map(
         left_out: left_out(&parts),
         not_read: not_read(&tree.files),
     };
+    add_urls(&mut map);
     add_shown_at(&mut map);
     map.sort();
     map.check().map_err(|problem| CoreError::Internal {
@@ -143,6 +149,7 @@ pub(crate) fn map_part(part: &PartFact, owned: &BTreeMap<StableName, Vec<String>
         form: part.form,
         word: part.word.clone(),
         label: part.label.clone(),
+        stations: part.stations.clone(),
         parent: part.parent.clone(),
         outputs: part.outputs.clone(),
         description: description(part),

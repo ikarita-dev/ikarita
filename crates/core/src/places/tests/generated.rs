@@ -109,6 +109,7 @@ fn picture(random: &mut Random) -> LevelPicture {
         path,
         head: Some(head),
         outside,
+        request: None,
     }
 }
 

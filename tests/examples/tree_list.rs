@@ -155,7 +155,7 @@ fn the_readers_say_why_a_file_has_no_box() {
         ),
         (
             "php-laravel-shop",
-            "config/database.php",
+            "public/index.php",
             LeftOutReason::Configuration,
         ),
         (

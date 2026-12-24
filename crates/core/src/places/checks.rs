@@ -2,6 +2,7 @@
 //! checks 2 to 5, and the rule of the words of a mark of 12b). Only the
 //! tests use this module.
 
+mod request;
 mod route;
 mod words;
 
@@ -60,6 +61,10 @@ fn near(a: f64, b: f64) -> bool {
 /// places keep them.
 #[must_use]
 pub fn problems(placed: &LevelPlaces) -> Vec<String> {
+    if placed.boxes.iter().any(|item| item.look.is_some()) {
+        let now = placed.now.iter().flat_map(|now| request::problems(now));
+        return request::problems(placed).into_iter().chain(now).collect();
+    }
     let mut problems = Vec::new();
     let mut all: Vec<(String, Rect)> = placed
         .boxes
@@ -189,6 +194,8 @@ fn line_problems(placed: &LevelPlaces, line: &LinePlace, all: &[(String, Rect)])
                 && near(first.1, arrow.1 + 7.0)
                 && on_top(from, last)
         }
+        // Only the picture of a request has it.
+        Direction::Left => false,
     };
     if !ends {
         problems.push(format!(

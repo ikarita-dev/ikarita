@@ -98,6 +98,26 @@ pub(crate) fn relation_fact_word(fact: FactKind, name: Option<&str>) -> String {
             Some(name) => format!("serves {}", code_span(name)),
             None => "serves".to_owned(),
         },
+        // 33b: "runs `GET /orders`", "shows `Orders/index.php`".
+        FactKind::RunsRoute
+        | FactKind::ShowsPage
+        | FactKind::IncludesTemplate
+        | FactKind::LoadsScript
+        | FactKind::UsesSetting
+        | FactKind::SendsMail => {
+            let word = match fact {
+                FactKind::RunsRoute => "runs",
+                FactKind::ShowsPage => "shows",
+                FactKind::IncludesTemplate => "includes",
+                FactKind::LoadsScript => "loads",
+                FactKind::UsesSetting => "uses",
+                _ => "sends",
+            };
+            name.map_or_else(
+                || word.to_owned(),
+                |name| format!("{word} {}", code_span(name)),
+            )
+        }
         // 28a: "reads `public`".
         FactKind::ReadsFolder => match name {
             Some(name) => format!("reads {}", code_span(name)),
@@ -170,6 +190,7 @@ pub(crate) const fn store_fact_word(name: FactName) -> &'static str {
         FactName::Folders => "Folders",
         FactName::ShownAt => "Shown at (approximate)",
         FactName::ServedAt => "Served at",
+        FactName::Urls => "URLs",
     }
 }
 

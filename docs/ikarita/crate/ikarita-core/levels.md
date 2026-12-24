@@ -25,6 +25,9 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 5 relations of parts inside · [`crates/core/src/levels.rs:13`](../../../../crates/core/src/levels.rs#L13)
+- [module `ikarita-core::request`](request.md) · approximate · `use` line · [`crates/core/src/levels.rs:15`](../../../../crates/core/src/levels.rs#L15)
+
+Indirect: 25 more parts, through the parts above.
 
 ## Used by
 
@@ -32,7 +35,8 @@ None.
 - [module `ikarita-core::impact`](impact.md) · approximate · `use` line · [`crates/core/src/impact.rs:10`](../../../../crates/core/src/impact.rs#L10)
 - [module `ikarita-core::neighbours`](neighbours.md) · approximate · `use` line · [`crates/core/src/neighbours.rs:10`](../../../../crates/core/src/neighbours.rs#L10)
 - [module `ikarita-core::pages`](pages.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/pages.rs:21`](../../../../crates/core/src/pages.rs#L21)
-- [module `ikarita-core::places`](places.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/places.rs:25`](../../../../crates/core/src/places.rs#L25)
+- [module `ikarita-core::places`](places.md) · approximate · `use` line, and 5 relations of parts inside · [`crates/core/src/places.rs:26`](../../../../crates/core/src/places.rs#L26)
+- [module `ikarita-core::request`](request.md) · approximate · 7 relations of parts inside · [`crates/core/src/request/drawing.rs:14`](../../../../crates/core/src/request/drawing.rs#L14)
 - [module `ikarita-core::run`](run.md) · approximate · path in the code · [`crates/core/src/run.rs:92`](../../../../crates/core/src/run.rs#L92)
 
 Indirect: 16 more parts, through the parts above.

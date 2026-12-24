@@ -1,0 +1,78 @@
+---
+type: Part
+title: "module ikarita-core::request"
+description: "The picture of a request (33a, 33b): the stations of an App, the frames and the boxes of its picture, the numbers on its boxes, the words on its lines, and the places of all of them."
+x-ikarita-format: "1"
+---
+
+[Map](../../README.md) › [crate `ikarita-core`](../ikarita-core.md) › module `ikarita-core::request`
+
+# module `ikarita-core::request`
+
+- Kind: module
+- Code: [`crates/core/src/request.rs`](../../../../crates/core/src/request.rs)
+
+## What it does
+
+> The picture of a request (33a, 33b): the stations of an App, the frames
+> and the boxes of its picture, the numbers on its boxes, the words on its
+> lines, and the places of all of them. An App with no way in keeps the
+> picture of 08a.
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 9 relations of parts inside · [`crates/core/src/request.rs:24`](../../../../crates/core/src/request.rs#L24)
+- [module `ikarita-core::levels`](levels.md) · approximate · 7 relations of parts inside · [`crates/core/src/request/drawing.rs:14`](../../../../crates/core/src/request/drawing.rs#L14)
+- [module `ikarita-core::merge`](merge.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/join.rs:11`](../../../../crates/core/src/request/join.rs#L11)
+- [module `ikarita-core::places`](places.md) · approximate · 2 relations of parts inside · [`crates/core/src/request/outside.rs:11`](../../../../crates/core/src/request/outside.rs#L11)
+- [module `ikarita-core::run`](run.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/join.rs:12`](../../../../crates/core/src/request/join.rs#L12)
+- [module `ikarita-core::tree`](tree.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/head.rs:9`](../../../../crates/core/src/request/head.rs#L9)
+
+Indirect: 21 more parts, through the parts above.
+
+## Used by
+
+- [module `ikarita-core::build`](build.md) · approximate · `use` line · [`crates/core/src/build.rs:23`](../../../../crates/core/src/build.rs#L23)
+- [module `ikarita-core::change`](change.md) · approximate · 1 relation of a part inside · [`crates/core/src/change/level.rs:124`](../../../../crates/core/src/change/level.rs#L124)
+- [module `ikarita-core::levels`](levels.md) · approximate · `use` line · [`crates/core/src/levels.rs:15`](../../../../crates/core/src/levels.rs#L15)
+- [module `ikarita-core::places`](places.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/core/src/places.rs:27`](../../../../crates/core/src/places.rs#L27)
+
+Indirect: 19 more parts, through the parts above.
+
+## Neighbours
+
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.
+
+## Inside
+
+This part has 13 parts inside, 6 related parts outside and 38 relations.
+
+The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita-core::request::head`](request/head.md) · The head of the frame of an App with a request (33a, "The head of the frame"): how many folders are drawn, and the names of the others, so that a person knows that no folder is forgotten. · uses 2, used by 0
+- [module `ikarita-core::request::join`](request/join.md) · The parts of a request that two readers know together (33b): the folder of the templates goes into the folder that another reader made, and a page of another reader gets its line and its station. · uses 3, used by 0
+- [module `ikarita-core::request::level`](request/level.md) · The level of an App with a request (33b, "The core"): the boxes of the open folders in place of the parts directly in the App, and the lines between them. · uses 6, used by 0
+- [module `ikarita-core::request::places`](request/places.md) · The places of the picture of a request (33b, "The core"): the page only draws them. · uses 5, used by 1
+
+### Row 2
+
+- [module `ikarita-core::request::drawing`](request/drawing.md) · One picture of a request in the work: the boxes with their places, the routes of the lines around them, and the places of the words. · uses 7, used by 1
+- [module `ikarita-core::request::items`](request/items.md) · The frames and the boxes of the picture of an App (33a, "Which folders are open"): the folder of each station is open, and each part stays in its folder. · uses 3, used by 1
+- [module `ikarita-core::request::layout`](request/layout.md) · The places of the frames and the boxes of an App (33b, "The core"): the columns from the way in to the pages, the rows of each column, and what is inside each frame. · uses 2, used by 3
+- [module `ikarita-core::request::outside`](request/outside.md) · The boxes outside the App in the picture of a request: the databases, the services, the jobs and the other Apps, below the frame of the App (33a, "The order"). · uses 4, used by 2
+- [module `ikarita-core::request::router`](request/router.md) · The route of each line of the picture of a request (33b, "The lines"): on the grid, from the side of one box to the side of another, never through a box, a head or a row. · uses 1, used by 1
+- [module `ikarita-core::request::words`](request/words.md) · The place of the word of each line (33b, "The lines"): beside its line, on no box, no other line and no other word. · uses 1, used by 1
+
+### Row 3
+
+- [module `ikarita-core::request::lines`](request/lines.md) · The lines of the picture of a request: each relation shows between the two boxes that hold its ends, and the look of each line (33a, "The words on the lines"). · uses 2, used by 1
+- [module `ikarita-core::request::numbers`](request/numbers.md) · The numbers on the boxes of a request (33a, "The three sizes of an item"): each one comes from the map data. · uses 1, used by 1
+- [module `ikarita-core::request::shapes`](request/shapes.md) · The shapes of the picture of a request in whole numbers: a grid of 12 points, so that the same map gives the same picture on each computer. · uses 0, used by 6

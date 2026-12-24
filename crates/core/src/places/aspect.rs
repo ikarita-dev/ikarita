@@ -100,6 +100,7 @@ mod tests {
                 .iter()
                 .map(|name| (StableName::from_text(name), name.to_string(), String::new()))
                 .collect(),
+            request: None,
         }
     }
 

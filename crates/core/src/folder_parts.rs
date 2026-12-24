@@ -6,8 +6,8 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 use ikarita_model::{
-    CONTENT_FOLDER, FOLDER_NOT_FIXED, Fact, FactKind, FactName, Folder, NotLookedFor, Page, Part,
-    PartFact, Place, STATIC_FOLDER, StableName,
+    CONFIG_FOLDER, CONTENT_FOLDER, FOLDER_NOT_FIXED, Fact, FactKind, FactName, Folder,
+    NotLookedFor, Page, Part, PartFact, Place, STATIC_FOLDER, StableName, TEMPLATE_FOLDER,
 };
 
 use crate::merge::Use;
@@ -216,14 +216,19 @@ pub(crate) fn empty(
 /// Gives a folder part its facts and its first file (28a, "The facts of a
 /// folder"), from the files that it owns.
 pub(crate) fn describe(part: &mut Part, fact: &PartFact) {
-    if !is_content(fact) && !is_static(fact) {
+    let of_request = [TEMPLATE_FOLDER.value, CONFIG_FOLDER.value].contains(&fact.kind.as_str());
+    if !is_content(fact) && !is_static(fact) && !of_request {
         return;
     }
     let path = folder(fact);
-    part.facts.push(Fact {
-        name: FactName::Files,
-        value: files_value(&part.files),
-    });
+    // A folder of templates with no file directly in it says it by its
+    // folders.
+    if !(of_request && part.files.is_empty()) {
+        part.facts.push(Fact {
+            name: FactName::Files,
+            value: files_value(&part.files),
+        });
+    }
     let below = |file: &str| -> Option<String> {
         let rest = file.strip_prefix(path)?.strip_prefix('/')?;
         rest.split_once('/').map(|(name, _)| name.to_owned())

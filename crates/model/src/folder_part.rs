@@ -14,6 +14,21 @@ pub const CONTENT_FOLDER: PartKind = PartKind::new("content-folder", Role::Data,
 /// App. The reader of the App gives it.
 pub const STATIC_FOLDER: PartKind = PartKind::new("static-folder", Role::Inside, "static folder");
 
+/// The file or the folder that gives the routes of an App (33b): the way
+/// in. It has the fact `urls`.
+pub const ROUTE_FILE: PartKind = PartKind::new("route-file", Role::Inside, "routes");
+
+/// A folder of templates (33b): the core gives it the facts of its files.
+pub const TEMPLATE_FOLDER: PartKind = PartKind::new("template-folder", Role::Inside, "templates");
+
+/// The folder of the settings of an App (33b). Its values never leave the
+/// reader.
+pub const CONFIG_FOLDER: PartKind = PartKind::new("config-folder", Role::Inside, "settings");
+
+/// The entry of an App whose way in no reader finds (33a, "What the map did
+/// not look for").
+pub const NO_WAY_IN: &str = "the way in of this app: no pattern of this tool knows its routes";
+
 /// The entry of a read whose path is not a fixed text (28a, D509).
 pub const FOLDER_NOT_FIXED: &str =
     "content folders that the code names by a path that is not a fixed text";
@@ -31,6 +46,21 @@ pub struct ReadFact {
     /// True when the code adds names to the fixed start: then the folder
     /// can be below it.
     pub open: bool,
+    pub place: Place,
+}
+
+/// One page that code shows, whose file can be a part of another reader
+/// (33b, need 3): the page of Vue that a controller of Laravel shows. The
+/// core finds its folder.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct ShownFact {
+    /// The part that holds the call.
+    pub from: StableName,
+    /// The file of the page, and the folder that holds all such pages.
+    pub path: String,
+    pub root: String,
+    /// The name of the page, as the card shows it.
+    pub name: String,
     pub place: Place,
 }
 

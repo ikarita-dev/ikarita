@@ -33,6 +33,7 @@ fn the_jobs_are_first_and_the_band_store_has_the_data_then_the_outside_services(
         path: Vec::new(),
         head: None,
         outside: Vec::new(),
+        request: None,
     };
     let mut found = rows_of_now(&places(&picture));
     for row in &mut found {

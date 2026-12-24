@@ -12,6 +12,8 @@ use std::collections::HashSet;
 
 use ikarita_model::{Map, Relation, StableName};
 
+use crate::request::{Request, with_request};
+
 pub use folders::{FOLDER_PREFIX, Folder, Folders, folder_name, folders, is_folder, part_folder};
 pub(crate) use index::Index;
 pub(crate) use one_map::MapLevels;
@@ -64,6 +66,8 @@ pub struct LevelPicture {
     /// its kind word with the chip `outside`. Empty for a picture with no
     /// path row.
     pub outside: Vec<(StableName, String, String)>,
+    /// The frames and the words of an App with a request (33a).
+    pub request: Option<Request>,
 }
 
 /// One box of the path row: the name of a folder or a part, `None` for the
@@ -142,6 +146,9 @@ pub struct Level {
     /// The folders and the parts that contain the open part, from the
     /// highest, then the open part: the path of the picture (20b).
     pub path: Vec<StableName>,
+    /// The frames and the words of an App with a request (33a); `None` for
+    /// each other level, which keeps the picture of 08a.
+    pub request: Option<Request>,
 }
 
 impl Level {
@@ -165,6 +172,7 @@ impl Level {
             path: Vec::new(),
             head: None,
             outside: Vec::new(),
+            request: self.request.clone(),
         }
     }
 
@@ -230,7 +238,15 @@ pub(crate) fn levels_with(
     let before = compared.map(|compared| MapLevels::new(compared, folders));
     now.opens(before.as_ref())
         .into_iter()
-        .map(|open| one_map::level(&now, before.as_ref(), open))
+        .map(|open| {
+            let level = one_map::level(&now, before.as_ref(), open);
+            // The committed map keeps one picture for each part (33b).
+            if folders.is_some() {
+                with_request(&now, before.as_ref(), level)
+            } else {
+                level
+            }
+        })
         .collect()
 }
 

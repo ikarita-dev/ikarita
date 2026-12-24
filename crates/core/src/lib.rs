@@ -27,6 +27,7 @@ mod not_looked_for;
 mod not_read;
 mod pages;
 mod places;
+mod request;
 mod run;
 mod runs;
 mod sentence;
@@ -62,9 +63,10 @@ pub use pages::{MapFile, PAGE_FORMAT, map_files, map_folder, page_paths, part_su
 #[cfg(any(test, feature = "reference"))]
 pub use places::checks as places_checks;
 pub use places::{
-    Arrow, BoxPlace, Decimal, Direction, FramePlace, HeadPlace, LevelPlaces, LinePlace, OpenPlace,
-    PathPlace, places,
+    Arrow, AsidePlace, BoxPlace, Decimal, Direction, FramePlace, HeadPlace, LevelPlaces, LinePlace,
+    OpenPlace, PathPlace, RequestPlace, RowPlace, WordPlace, places,
 };
+pub use request::{Item, LineLook, Look, Request, Row as FrameRow};
 pub use run::{ReaderFacts, run_readers};
 pub use source::{DiskFiles, FileBytes};
 pub use tree::{
