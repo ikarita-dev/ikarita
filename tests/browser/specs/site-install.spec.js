@@ -13,18 +13,23 @@ test.use({ offline: false });
 const at = (path) => `${service().origin}${path}`;
 
 // The ways to install, in their order (D530): the install script, then
-// cargo binstall, then cargo install, which names its needs.
+// cargo install, which names its needs, then cargo binstall, which is an
+// extra tool of cargo and so is not on the home page (D711).
 test('the install commands come in their order and name the version of the site', async ({ page }) => {
   await page.goto(at('/'));
   const home = await page.locator('#install .options .copy').evaluateAll((all) => all.map((b) => b.dataset.copy));
   expect(home[0]).toMatch(/^curl -fsSL https:\/\/[a-z]+\.dev\/install\.sh \| sh$/);
-  expect(home[1]).toMatch(/^cargo binstall [a-z]+@\d+\.\d+\.\d+/);
+  expect(home).toHaveLength(2);
+  expect(home[1]).toMatch(/^cargo install [a-z]+ --locked --version \d+\.\d+\.\d+/);
+  await expect(page.locator('#install')).toContainText('needs Rust 1.89 or later and a C compiler');
+  await expect(page.locator('body')).not.toContainText('binstall');
   await page.goto(at('/guide/'));
   const start = await page.locator('section[aria-labelledby="install"] .copy').evaluateAll((all) => all.map((b) => b.dataset.copy));
   expect(start).toHaveLength(3);
   expect(start[0]).toBe(home[0]);
   expect(start[1]).toBe(home[1]);
-  expect(start[2]).toMatch(/^cargo install [a-z]+ --locked --version \d+\.\d+\.\d+/);
+  expect(start[2]).toMatch(/^cargo binstall [a-z]+@\d+\.\d+\.\d+/);
+  await expect(page.locator('section[aria-labelledby="install"]')).toContainText('an extra tool of cargo');
   await expect(page.locator('section[aria-labelledby="install"]')).toContainText('needs Rust 1.89 or later and a C compiler');
 });
 
@@ -47,6 +52,26 @@ test('/install.sh and /llms.txt are text, with the version of the site', async (
   const llms = await (await request.get(at('/llms.txt'))).text();
   expect(llms).toContain('/install.sh | sh');
   expect(llms).toContain('share --days 7 --json');
+});
+
+// A long command breaks only between its parts, and the sign $ is never
+// alone on its line.
+test('a command to copy breaks only between its parts', async ({ page }) => {
+  for (const width of [360, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of ['/', '/guide/']) {
+      await page.goto(at(path));
+      const bad = await page.locator('.command:not(.ask) code:has(.nw)').evaluateAll((all) => all.filter((code) => {
+        const box = code.getBoundingClientRect();
+        const parts = [...code.querySelectorAll('.nw')].map((part) => part.getClientRects());
+        const first = parts[0][0];
+        return parts.some((lines) => lines.length > 1 || lines[0].right > box.right)
+          || first.left < box.left + Number.parseFloat(getComputedStyle(code).paddingLeft) + 5
+          || first.top > box.top + 30;
+      }).map((code) => code.textContent));
+      expect(bad, `${path} at ${width}`).toEqual([]);
+    }
+  }
 });
 
 // A command that breaks over two lines is hard to read and to copy.

@@ -119,3 +119,7 @@
   .g-text .command:not(.ask) code { font-size: 14px; }
   .g-out { padding: 14px; font-size: 12.5px; }
 }
+/* The first part of the command cargo install keeps one line at 360 px. */
+@media (max-width: 389px) {
+  .command:not(.ask) code { padding-inline: 10px; }
+}

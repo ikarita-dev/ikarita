@@ -4,7 +4,7 @@ title: "ikarita spec 30a — the smooth start: the install script, cargo binstal
 description: "How a person or a coding agent goes from nothing to a map with no Rust toolchain and no guess: the order of the ways to install, the install script at https://ikarita.dev/install.sh (its choices, its checks, its messages and its variables), the metadata of cargo binstall, the page https://ikarita.dev/llms.txt for agents, the section of the skill that says how to show the map to a person, the way with an agent (30b), the platforms covered and not covered, and the tests."
 tags: [ikarita, spec, install, site, skill]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T10:27:37+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T13:02:26+09:00" }
 ---
 
 This file specifies the smooth start: a person, or a coding agent for a
@@ -26,11 +26,16 @@ README (section `Install`) then show the ways by hand in this order:
 
 1. **The install script**, for macOS and Linux:
    `curl -fsSL https://ikarita.dev/install.sh | sh`. It needs no Rust.
-2. **`cargo binstall ikarita@<version>`**, for a person who has Rust and
-   `cargo-binstall`: it downloads the same binary, with no build.
-3. **`cargo install ikarita --locked --version <version>`**, last, with
-   the sentence "needs Rust 1.89 or later and a C compiler". It builds
-   from source.
+2. **`cargo install ikarita --locked --version <version>`**, under `With
+   Rust`: each person with Rust has this command. The text says that it
+   builds ikarita in one to two minutes, and that it "needs Rust 1.89 or
+   later and a C compiler".
+3. **`cargo binstall ikarita@<version>`**, last: the same binary, with no
+   build. The text says before the command that cargo-binstall is an extra
+   tool of cargo, with a link to its installation. The home page does not
+   have this command; it links to the guide.
+
+A command on a page works for each person that its heading names (D711).
 
 Homebrew comes later; it is not in this release. No page of the site
 names it, and the README says that there is no formula yet.
@@ -332,7 +337,7 @@ in the data folder of the user (14c). In a repository that already has
 
 | Decision | Where in this file |
 | --- | --- |
-| D530 | The ways to install, in their order; The platforms |
+| D530, D711 | The ways to install, in their order; The platforms |
 | D531 | The install script: The version; The gap of a release |
 | D532 | The install script: The steps (5) |
 | D533, D699 | The install script: The steps (3, 8); What it does not do |

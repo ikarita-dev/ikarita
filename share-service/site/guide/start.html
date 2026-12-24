@@ -72,10 +72,10 @@ Say yes to start, or say what to leave out.</code></pre>
 <p class="g-see">You see: <code>Installed {{NAME}} {{VERSION}}</code> with its folder, the folders of the skill, and a first question for your agent. In a new terminal, <code>{{NAME}} --version</code> prints <code>{{NAME}} {{VERSION}}</code>.</p>
 <p><code>{{NAME_UPPER}}_VERSION=&lt;version&gt;</code> installs another version, <code>{{NAME_UPPER}}_INSTALL_DIR=&lt;folder&gt;</code> another folder, and <code>{{NAME_UPPER}}_NO_SKILL=1</code> no skill. Put the variable before <code>sh</code>, for example <code>| {{NAME_UPPER}}_NO_SKILL=1 sh</code>.</p>
 <h4>With Rust</h4>
-<p>With <a href="https://github.com/cargo-bins/cargo-binstall">cargo-binstall</a>, cargo downloads the same binary, with no build:</p>
+<p><code>cargo install</code> builds {{NAME}} in one to two minutes. It needs Rust 1.89 or later and a C compiler:</p>
+<div class="command"><code><span class="nw">cargo install {{NAME}}</span> <span class="nw">--locked</span> <span class="nw">--version {{VERSION}}</span></code><button type="button" class="copy" data-copy="cargo install {{NAME}} --locked --version {{VERSION}}" hidden>Copy</button></div>
+<p>With <a href="https://github.com/cargo-bins/cargo-binstall#installation">cargo-binstall</a>, an extra tool of cargo, there is no build:</p>
 <div class="command"><code><span class="nw">cargo binstall</span> <span class="nw">{{NAME}}@{{VERSION}}</span></code><button type="button" class="copy" data-copy="cargo binstall {{NAME}}@{{VERSION}}" hidden>Copy</button></div>
-<p>Or build it from source. <code>cargo install</code> needs Rust 1.89 or later and a C compiler:</p>
-<div class="command"><code><span class="nw">cargo install {{NAME}} --locked</span> <span class="nw">--version {{VERSION}}</span></code><button type="button" class="copy" data-copy="cargo install {{NAME}} --locked --version {{VERSION}}" hidden>Copy</button></div>
 <h4>Check the download yourself</h4>
 <p>The <a href="https://github.com/{{NAME}}-dev/{{NAME}}/releases/tag/v{{VERSION}}">release v{{VERSION}}</a> has an archive for each system, <code>SHA256SUMS</code>, and a signed record of the build. With the <a href="https://cli.github.com/">GitHub CLI</a>, check that GitHub Actions built an archive from the source of {{NAME}}:</p>
 <div class="command"><code><span class="nw">gh attestation verify</span> <span class="nw">{{NAME}}-{{VERSION}}-&lt;target&gt;.tar.gz</span> <span class="nw">--repo {{NAME}}-dev/{{NAME}}</span></code></div>
