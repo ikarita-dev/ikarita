@@ -2340,6 +2340,7 @@ function readReach(data, parts) {
   return {
     routes,
     apps: new Map(),
+    totals: new Map(),
     files: data.reach || [],
     notFollowed: data.notFollowed || [],
     changed: new Set(changed.flatMap((item) => item.files || (parts.has(item.part) ? [parts.get(item.part).code.path] : []))),
@@ -2359,12 +2360,16 @@ function appRoutes(part, world) {
   return apps.get(app).includes(true) ? apps.get(app) : null;
 }
 
-const holdsPath = (part, path) => path === part.code.path || path.startsWith(`${pathOf(part)}/`);
+function holdsPath(part) {
+  const folder = `${pathOf(part)}/`;
+  return (path) => path === part.code.path || path.startsWith(folder);
+}
 
 function routeNumbers(part, world, changed) {
   const found = new Map();
+  const holds = part && holdsPath(part);
   for (const [path, runs] of world.reach.files) {
-    if ((part && !holdsPath(part, path)) || (changed && !world.reach.changed.has(path))) continue;
+    if ((part && !holds(path)) || (changed && !world.reach.changed.has(path))) continue;
     runs.forEach((list, unsure) => {
       for (let at = 0; at < list.length; at += 2) {
         for (let number = list[at]; number <= list[at + 1]; number += 1) found.set(number, found.get(number) || !unsure);
@@ -2374,20 +2379,20 @@ function routeNumbers(part, world, changed) {
   return found;
 }
 
-function checkList(numbers, mine, { routes }) {
+function checkList(numbers, mine, { routes, totals }) {
   const [sure, unsure] = [true, false].map((own) => [...numbers.keys()].filter((number) => mine[number] && numbers.get(number) === own)
     .sort((a, b) => a - b).map((number) => ({ ...routes[number], sure: own })));
-  const total = pathsOf(routes.filter((route, number) => mine[number])).size;
+  if (!totals.has(mine)) totals.set(mine, pathsOf(routes.filter((route, number) => mine[number])).size);
   const many = unsure.length > mine.filter(Boolean).length / 2;
   const { size } = pathsOf(many ? sure : sure.concat(unsure));
-  return { sure, unsure, many, words: size > 0 ? `${size} of ${plural(total, 'route', 'routes')}` : null };
+  return { sure, unsure, many, words: size > 0 ? `${size} of ${plural(totals.get(mine), 'route', 'routes')}` : null };
 }
 
 const isFollowed = (mine, { files }) => files.some(([, runs]) => runs.some((list) => mine[list[0]]));
 
 function usedWords(part, world, changed) {
   if (!changed) return pathOf(part) === part.code.path ? 'it' : 'a file of this folder';
-  const files = [...world.reach.changed].filter((path) => holdsPath(part, path));
+  const files = [...world.reach.changed].filter(holdsPath(part));
   if (files.length !== 1) return `one of the ${files.length} changed files`;
   return files[0].split('/').pop();
 }
@@ -2396,7 +2401,7 @@ function missingWords(part, world) {
   const app = nearestApp(part, world.parts);
   const { files, notFollowed } = world.reach;
   const own = app && !hasFiles(part) && !answers(part, world) && notFollowed.find(([name]) => name === app.name);
-  if (!own || ![[part.code.path], ...files].some(([path]) => path.endsWith(own[1]) && holdsPath(part, path))) return null;
+  if (!own || ![[part.code.path], ...files].some(([path]) => path.endsWith(own[1]) && holdsPath(part)(path))) return null;
   return element('p', 'not-in-list', own[2]);
 }
 
