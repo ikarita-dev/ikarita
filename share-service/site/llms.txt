@@ -35,8 +35,11 @@
   schedules and content folders of PHP.
 - For Python: Django projects, FastAPI and Flask apps, packages and scripts,
   with their imports, services, database engine and static folders, their
-  routes, templates and commands, and the tools of an MCP server. Not yet:
-  the schedules, content folders and notebooks.
+  routes, templates and commands, the tools of an MCP server, the schedules
+  of Celery beat, APScheduler and Airflow, the services by address, the
+  content folders and the notebooks (never an output).
+- For a website and an API in one repository: a dashed line from a call by
+  path to the file that answers.
 - Not covered yet: content and static folders of Go and Rust, and the
   source folder of a Wrangler file.
 

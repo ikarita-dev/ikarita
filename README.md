@@ -477,15 +477,15 @@ not show yet:
 The jobs come only from declared schedules: the crons and the queue
 consumers of a Wrangler file, the crons of `vercel.json`, and the
 schedule files of Solid Queue, sidekiq-cron, sidekiq-scheduler and
-whenever. A cron of a server, a timer in code, another scheduler package
+whenever, and the schedules of Celery beat, APScheduler and Airflow. A cron of a server, a timer in code, another scheduler package
 and the jobs of other hosts are not on the map. A schedule of GitHub Actions is CI, not a job of the app. The first page
 of the map lists what the map did not look for.
 
-The map shows the content folders that TypeScript, JavaScript and Ruby
+The map shows the content folders that TypeScript, JavaScript, Ruby and Python
 code reads, and the static folders of their websites and of PHP and Python apps. It
 does not show yet:
 
-- the content folders of PHP and Python, the content and static folders of Go and
+- the content folders of PHP, the content and static folders of Go and
   Rust code, and the source folder of a Wrangler file;
 - a content folder whose path is not a fixed text in the code. The first
   page of the map names the call;
@@ -560,10 +560,16 @@ that it answers in Django, Django REST framework, FastAPI and Flask, with
 the prefix of each router, the templates that it shows, the pages of
 Streamlit, the commands of the manifest, Django, Click, Typer and Flask, and
 the tools of an MCP server. A part of a route that the code gives only when
-it runs shows as `…`. It does not find yet:
+it runs shows as `…`. The schedules of Celery beat, APScheduler and Airflow
+are job boxes, with a line to their code. A request to a fixed address gives
+a line to the service of its host. A folder that the code reads (data,
+prompts, a trained model) is a box that says where it is shown. Each
+notebook is a box with its title and its imports; ikarita never reads an
+output. A call such as `fetch("/api/items")` of a website beside the app
+gives a dashed line to the route that answers. It does not find yet:
 
-- the schedules, the services by address, the content folders and the
-  notebooks of Python: a later release;
+- a schedule whose time comes from a name or the environment, or that a
+  database holds;
 - the routes that a package or a function adds, for example Flask-RESTful
   and `include("allauth.urls")`: the map shows the address or names the
   place;

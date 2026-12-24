@@ -4,12 +4,15 @@ title: "ikarita spec 32g — the Python reader, release C: jobs, addresses, cont
 description: "What release C of the Python reader adds: the declared schedules of Celery beat, APScheduler and Airflow as jobs, why a queue is no job, the services that Python code reaches by an address, the content folders and model files that it reads with the fact shown at, each notebook as a part with its title, and the dashed line from the JavaScript of an app to its Python route, also when the frontend is another App of the same repository. The seventh of eight files on the Python reader. A draft."
 tags: [ikarita, spec, python, issue-10]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T10:18:45+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T11:14:34+09:00" }
 ---
 
 This file is the seventh of eight files on the Python reader (release C).
-It needs releases A and B. It is less detailed than 32a to 32e: the build
-worker completes the tables with tests, as in 27e.
+It needs releases A and B. **Built** on the branch `feat/python-c`
+(2026-12-24), as this file says. The code is in
+`crates/reader-python/src/` (`jobs.rs`, `reads.rs`, `notebook.rs`,
+`parse/jobs.rs`, `parse/collect.rs`, `parse/address.rs`, `parse/reads.rs`)
+and in `calls.rs` of the core.
 
 # Jobs from declared schedules (D635, D206)
 
@@ -33,7 +36,9 @@ variable, do not count.
   a task by its module and function (`orders.tasks.close`), or by the fixed
   `name=` of its decorator. A task that is not on the map gives `jobs whose
   code is not on the map`.
-- **An Airflow DAG runs the file that makes it.** Its tasks and their order
+- The schedules with one label are one job, with each time (D679).
+- **An Airflow DAG runs the file that makes it.** `@once`, `None` and a list
+  of assets are no time (D710). Its tasks and their order
   are in that file, and are no boxes.
 - A schedule that code makes (`parse_beat_schedule()` in paperless-ngx,
   `add_job` in a loop) gives the entry `job schedules in code` (27e).
@@ -42,9 +47,9 @@ variable, do not count.
   them. They stay functions of a file, with the word `Celery tasks`, and
   the import of the task shows who sends it. A schedule of GitHub Actions
   stays out (21c).
-- `django-celery-beat` keeps its schedules in the database: the general
-  entry `schedules that a database or the server holds`. The crontab of a
-  server is the same.
+- `django-celery-beat` keeps its schedules in the database, and a crontab is
+  on the server. The map has the general entry of 31f: `cron jobs of the
+  server: no file of the repository declares them`.
 
 # Services by address (D636)
 
@@ -66,8 +71,12 @@ The address rule of 22a gets the Python forms:
   only when its argument is an address.
 - A docstring and a comment give no address (22a). The walk runs only for a
   file with `://`.
-- The hosts of the new targets of 32d (`api.pinecone.io`, `api.wandb.ai`, …)
-  become rows of the catalog, each checked on the page of its owner (22b).
+- Six hosts of the new targets of 32d are rows of the catalog, each checked on
+  a page of its owner (22b, D702).
+- A property that returns a text is a value, and the value before an `if` is
+  the default (D700). A sample (`/your-key`) is no address (D659).
+- **The local addresses** of 27c (D441) also come from Python, and so do the
+  ports of its programs, when the code has the number (D701).
 - `openai.OpenAI(base_url="https://api.acme.dev/v1")` gives the box
   OpenAI by its package and the web address by its option. Both are true:
   the app uses the package to reach another service.
@@ -92,7 +101,8 @@ facts and `shown at` (D541).
   this call. `MEDIA_ROOT`, `STATIC_ROOT`, `logs/`, `tmp/` and `checkpoints/`
   hold data that the app writes.
 - `templates/`, `locale/` and `fixtures/` are no content folder: the
-  framework reads them.
+  framework reads them (D703).
+- A plain path counts only when the repository holds it (D703).
 - `shown at` needs the routes of release B.
 
 # Notebooks (D638)
@@ -104,7 +114,7 @@ give nothing. In release C, each `.ipynb` of a kept folder is a part:
 | --- | --- |
 | kind, role, word | `python-notebook`, `inside`, `notebook` |
 | stable name, label | `python-notebook:<path>`; the name of the file |
-| description | its first Markdown heading; then the first paragraph after it. All 44 notebooks of the book, and 45 of 51 of a course, have a heading |
+| description | its first heading of level 1 and the first paragraph after it; else the first heading or paragraph before its code (D704). All 44 notebooks of the book have a title |
 | relations | the imports of its code cells, as a file of its folder (32c): lines to the modules of the App, to services and to content folders |
 
 - **Only `cell_type` and `source` are read**, and the language of
@@ -114,12 +124,13 @@ give nothing. In release C, each `.ipynb` of a kept folder is a part:
 - A line that starts with `%`, `!` or `?` is a command of IPython. The
   reader replaces it with an empty line. Each code cell is parsed alone, so
   one bad cell costs only that cell.
-- **The place** of a relation is the line of the cell in the JSON file.
+- **The place** of a relation is its line in the JSON file (D705).
+- A notebook gives no route and no job (D706).
 - **The hash of the code** (29a) comes from the `source` of the cells only,
   with the rules of 32b for each code cell. So a new run of the notebook
   does not say that the text is old.
 - The limit for a notebook is 16 MiB, because outputs hold pictures; the
-  sources have the limits of 32e.
+  sources have the limits of 32e. The hash reads at most 4 MiB (D707).
 - Step 5 of the Apps (32a) then also counts a notebook as a code file, with
   the word `Python notebooks` when the App holds more notebooks than
   modules. `.ipynb_checkpoints` starts with a `.` and is left out.
@@ -134,9 +145,10 @@ give nothing. In release C, each `.ipynb` of a kept folder is a part:
 2. **Two boxes, one repository.** `frontend/` calls `/api/v1/items`, and
    `backend/` answers. Neither names the other, so 22c has no server. A new
    case 4 of 22c: a website App with no server of the cases 1 to 3, in a
-   repository with **exactly one** App that has REST routes and is no
-   website of its own in JavaScript. The line is there only when a route
-   matches the path with one owner. It is dashed (`calls`), as each line
+   repository where **exactly one** other App can answer the path. An App of
+   Next.js, Astro or SvelteKit is no such App: its routes are for its own
+   pages. The line is there only when a route
+   matches the path with one owner (D708). It is dashed (`calls`), as each line
    of 22c.
 
 Case 4 is the most useful line of this release: a repository with React and
@@ -144,6 +156,10 @@ FastAPI is common, and without the line the map shows two apps that do not
 know each other. The rule is the same for each language of the server, so it
 also helps Go, Rust, Rails and Laravel.
 
+- Two Apps that can answer one path give no line, and the entry `calls of a
+  website that two or more apps can answer`.
+- A route whose first word is no fixed text (`/{path:path}`, `/…/items`) is no
+  proof.
 - The match of 22c learns the forms `<x>`, `<int:x>` (one segment),
   `<path:x>` and `{x:path}` (the rest), and `*`. A prefix `…` matches
   nothing.
@@ -166,6 +182,17 @@ Each slice ends with its own commit and with passing tests.
 | 7 | **The end:** the speed test, the real apps, the pictures, the README, the guide, `llms.txt`, 32h and the rows of the other specs | All tests, also the browser suite in three engines |
 
 # Examples and tests
+
+**The proof on real apps** (2026-12-24, read only as text):
+
+| App | What | Result |
+| --- | --- | --- |
+| saleor | 21 schedules of Celery beat | 11 jobs, each with its line; 10 take their time from a name: the entry |
+| telemetry-airflow | 49 DAGs with a fixed time | 45 jobs; the code makes the id of the other 4: the entry |
+| healthchecks, redash | 57 texts with an address | 34 lines, each from a text of the code; no false line |
+| fastbook | 44 notebooks | 44 parts, each with its title |
+| khoj | the calls of its website by a fixed path | 44 lines to the routes of FastAPI, each right; 11 calls have no line, because `useSWR` is no request name of 22a |
+| redash | 24 routes behind a function | each with its fixed end (D709) |
 
 `python-celery-beat`, `python-apscheduler`, `python-airflow`,
 `python-addresses`, `content-python` (with prompts, a CSV file and a model

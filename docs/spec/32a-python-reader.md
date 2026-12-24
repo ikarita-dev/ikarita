@@ -4,7 +4,7 @@ title: "ikarita spec 32a — the Python reader: releases, files, Apps, words"
 description: "How the Python reader of issue 10 finds its files and its Apps (a project with a pyproject.toml, a setup.py or a requirements.txt, a Django project, a folder of scripts with no manifest), what happens in a repository of another language, the label, the word, the outputs and the tags of an App, and the split into three small releases with the measures behind it. The first of eight files on the Python reader. Release A is built."
 tags: [ikarita, spec, python, issue-10]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T07:58:24+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T11:14:34+09:00" }
 ---
 
 This file is the first of eight files on the Python reader (issue 10).
@@ -69,10 +69,10 @@ their own tests.
   only the name of the database engine (32d, as D573). It never reads a
   lock file (`uv.lock`, `poetry.lock`, `Pipfile.lock`, `pylock.toml`).
 - **The code files** are the files with the extension `py`, in lowercase,
-  and `pyw`. A `.pyi` file holds only types and is no code file. A
-  notebook (`.ipynb`) is no code file before release C.
+  and `pyw`. A `.pyi` file holds only types and is no code file. From
+  release C a notebook (`.ipynb`) is a code file too (32g).
 - The core removes `Python` from its table of languages that no reader
-  reads, and adds `Jupyter notebook` (`ipynb`) until release C.
+  reads, and from release C also `Jupyter notebook`.
 - The reader is a new crate, `ikarita-reader-python`. It needs a first
   publish by hand (16b, "A new crate").
 

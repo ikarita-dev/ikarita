@@ -4,7 +4,7 @@ title: "ikarita spec 28a — content folders and static folders: the rule, the p
 description: "How the map shows the pieces of an app that are not code: a folder of content that the code reads (lessons, articles, data files) as a data part on level 1, and the static folder that a website serves (fonts, pictures, text files) as a part inside its App. One box for each folder, with facts in place of a description, a line from the parts that read it, and the fact `shown at`: the pages and routes that show the content. The stacks of the first release and of the second release. The owner accepted the design on 2026-12-23; release A (JavaScript and Ruby) is built."
 tags: [ikarita, spec, content, static, map-every-piece]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T08:03:02+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T11:14:34+09:00" }
 ---
 
 This file is the first of two files on the pieces of an app that are not
@@ -269,6 +269,7 @@ reads files. It resolves the path to a file or a folder of the tree.
 | --- | --- | --- |
 | JavaScript | `readFile`, `readFileSync`, `readdir`, `readdirSync`, `opendir`, `createReadStream`, `stat`, `existsSync` of `fs`, `node:fs`, `fs/promises`, `node:fs/promises`; `import.meta.glob(…)`; `glob(…)` of `astro/loaders` (key `base`) | a string; `path.join` or `path.resolve` of `process.cwd()`, `__dirname` or `import.meta.dirname` and strings |
 | Ruby | `File.read`, `File.readlines`, `File.open`, `File.foreach`, `Dir.glob`, `Dir[…]`, `Dir.children`, `Dir.each_child`, `YAML.load_file`, `JSON.load_file` | a string; `Rails.root.join(…)` or `File.join(…)` of `Rails.root`, `__dir__` or `File.dirname(__FILE__)` and strings |
+| Python | `open`, `os.listdir`, `os.walk`, `glob.glob`; `read_text`, `iterdir` and `glob` of a path; the readers of pandas and polars; `joblib.load`, `torch.load` ([32g](/spec/32g-python-jobs-addresses.md), D637) | a string; a path from `Path(__file__)`, `os.path.join(…)`, `settings.BASE_DIR` |
 
 - A path from `process.cwd()` or `Rails.root` starts at the App folder.
   A path from `__dirname`, `import.meta.dirname` or `__dir__` starts at
