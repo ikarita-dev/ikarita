@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T08:42:37+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T09:35:56+09:00" }
 ---
 
 ## Question
@@ -458,8 +458,12 @@ do not change. The map data has format 7 and the snapshot is version 9
     exit 2. The README tells the user.
 
 The release `0.1.0-alpha.20` (release A of the PHP reader, `31a` to `31d`,
-D552 to D575 and D597 to D608) is prepared, and nothing is published. The
-branch starts from the merge of `feat/php-a` into `development`
+D552 to D575 and D597 to D608) was followed on 2026-12-24 (run 51458292181),
+with the tag on 03254066 (run 51454615097 of `ci`); each job passed. After
+step 7 the lead published the three crates of the script with the token of
+the owner, on a checkout of the tag, and added the trusted publisher of
+`ikarita-reader-php` on crates.io. The public install script installed
+`0.1.0-alpha.20` on macOS arm64. The branch starts from the merge of `feat/php-a` into `development`
 (c026a578). It is a release with a new crate, `ikarita-reader-php`, the
 fourteenth, so it uses the steps of "A new crate" of
 [16b](/spec/16b-tests-release.md):
@@ -506,8 +510,11 @@ fourteenth, so it uses the steps of "A new crate" of
     the warning `description-orphan`, and `describe --prune` removes it.
 
 The release `0.1.0-alpha.21` (release B of the PHP reader, `31e`, D576 to
-D579 and D650 to D655: the routes, the views and the commands) is prepared,
-and nothing is published. The branch starts from the merge of `feat/php-b`
+D579 and D650 to D655: the routes, the views and the commands) was followed
+on 2026-12-24 (run 51471196311), with the tag on b2738dca (run 51467732904
+of `ci`); each job passed, and the job `crates` published
+`ikarita-reader-php` with Trusted Publishing. The public install script
+installed `0.1.0-alpha.21` on macOS arm64. The branch starts from the merge of `feat/php-b`
 into `development` (cc23c098). It adds no crate: the list of
 `.github/release/publish-new-crates.sh` is empty (its dry run says "nothing
 to publish"), and the fourteen crates are the fourteen of
