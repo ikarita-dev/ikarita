@@ -29,7 +29,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 34 relations of parts inside · [`crates/reader-python/Cargo.toml:11`](../../../crates/reader-python/Cargo.toml#L11)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 35 relations of parts inside · [`crates/reader-python/Cargo.toml:11`](../../../crates/reader-python/Cargo.toml#L11)
 
 ## Used by
 
@@ -49,7 +49,7 @@ flowchart TB
 
 ## Inside
 
-This part has 26 parts inside, 1 related part outside and 143 relations.
+This part has 26 parts inside, 1 related part outside and 142 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -70,7 +70,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita-reader-python::commands`](ikarita-reader-python/commands.md) · Finds the commands that a person can type: the scripts of the manifest, the commands of Django and the groups of a library. · uses 7, used by 1
 - [module `ikarita-reader-python::jobs`](ikarita-reader-python/jobs.md) · Makes one job for each schedule that Celery, APScheduler or Airflow declares, with the line to its code. · uses 7, used by 1
-- [module `ikarita-reader-python::services`](ikarita-reader-python/services.md) · Finds the outside services and the databases that Python code declares and uses, and the variables that it reads. · uses 11, used by 1
+- [module `ikarita-reader-python::services`](ikarita-reader-python/services.md) · Finds the outside services and the databases that Python code declares and uses, and the variables that it reads. · uses 10, used by 1
 - [module `ikarita-reader-python::statics`](ikarita-reader-python/statics.md) · Finds the static folders of Django, Flask and FastAPI. · uses 7, used by 2
 - [module `ikarita-reader-python::strings`](ikarita-reader-python/strings.md) · Finds the files of the models, modules and classes that a framework takes as a name in a string. · uses 6, used by 1
 
@@ -83,13 +83,13 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 5
 
 - [module `ikarita-reader-python::databases`](ikarita-reader-python/databases.md) · Finds the one database engine of a Python App: from the settings of Django, a fixed address, a driver, .env.example or a default. · uses 6, used by 1
-- [module `ikarita-reader-python::look`](ikarita-reader-python/look.md) · Follows a name of the code to its value, its object, its function or its class, also in another file. · uses 5, used by 7
-- [module `ikarita-reader-python::run`](ikarita-reader-python/run.md) · Runs the reader: it finds the Apps, parses the kept files, and brings back a left-out file that kept code imports. · uses 6, used by 9
+- [module `ikarita-reader-python::look`](ikarita-reader-python/look.md) · Follows a name of the code to its value, its object, its function or its class, also in another file. · uses 5, used by 8
+- [module `ikarita-reader-python::run`](ikarita-reader-python/run.md) · Runs the reader: it finds the Apps, parses the kept files, and brings back a left-out file that kept code imports. · uses 6, used by 8
 - [module `ikarita-reader-python::words`](ikarita-reader-python/words.md) · Gives each App and part its word, for example FastAPI app, Django models or Flask blueprint, and the App its tags. · uses 6, used by 3
 
 ### Row 6
 
-- [module `ikarita-reader-python::apps`](ikarita-reader-python/apps.md) · Finds the Python Apps of a repository from their manifests, manage.py and code with no manifest, and says which App owns a file. · uses 5, used by 11
+- [module `ikarita-reader-python::apps`](ikarita-reader-python/apps.md) · Finds the Python Apps of a repository from their manifests, manage.py and code with no manifest, and says which App owns a file. · uses 5, used by 10
 - [module `ikarita-reader-python::describe`](ikarita-reader-python/describe.md) · Takes the description of a Python part from its docstring or its manifest, and drops a text that only repeats a name. · uses 4, used by 1
 - [module `ikarita-reader-python::resolve`](ikarita-reader-python/resolve.md) · Finds the files that an import reaches, and follows a name through the __init__.py files to the file that defines it. · uses 4, used by 9
 

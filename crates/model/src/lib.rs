@@ -30,7 +30,7 @@ mod values;
 
 pub use address::{
     Address, AddressFact, HOST_NOT_FIXED, ListenFact, LocalCallFact, PathCallFact, RouteFact,
-    VarAddressFact, address_of, is_reserved,
+    VarAddressFact, address_of, is_reserved, local_port,
 };
 pub use boundary::{
     Facts, FolderWord, PartFact, PartSharedName, Reader, ServedFact, SharedName, Tree, UsesFact,

@@ -40,12 +40,11 @@ Indirect: 1 more part, through the parts above.
 - [module `ikarita-reader-python::lines`](lines.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/lines.rs:11`](../../../../crates/reader-python/src/lines.rs#L11)
 - [module `ikarita-reader-python::look`](look.md) · approximate · `use` line · [`crates/reader-python/src/look.rs:6`](../../../../crates/reader-python/src/look.rs#L6)
 - [module `ikarita-reader-python::parts`](parts.md) · approximate · `use` line · [`crates/reader-python/src/parts.rs:15`](../../../../crates/reader-python/src/parts.rs#L15)
-- [module `ikarita-reader-python::services`](services.md) · approximate · `use` line · [`crates/reader-python/src/services.rs:16`](../../../../crates/reader-python/src/services.rs#L16)
 - [module `ikarita-reader-python::statics`](statics.md) · approximate · `use` line · [`crates/reader-python/src/statics.rs:9`](../../../../crates/reader-python/src/statics.rs#L9)
 - [module `ikarita-reader-python::strings`](strings.md) · approximate · `use` line · [`crates/reader-python/src/strings.rs:7`](../../../../crates/reader-python/src/strings.rs#L7)
 - [module `ikarita-reader-python::words`](words.md) · approximate · `use` line · [`crates/reader-python/src/words.rs:9`](../../../../crates/reader-python/src/words.rs#L9)
 
-Indirect: 6 more parts, through the parts above.
+Indirect: 7 more parts, through the parts above.
 
 ## Neighbours
 

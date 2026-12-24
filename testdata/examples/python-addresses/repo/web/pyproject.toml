@@ -1,0 +1,4 @@
+[project]
+name = "postcards"
+description = "Prints and sends postcards."
+dependencies = ["fastapi>=0.140", "httpx>=0.28", "openai>=2.1", "uvicorn>=0.40"]

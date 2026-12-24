@@ -12,7 +12,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## What the map did not look for
 
-- Python addresses, content folders and notebooks
+- Python content folders and notebooks
 - Python files that the map reads only in part
   - [`parts/broken.py`](../../parts/broken.py)
 - SQL tables

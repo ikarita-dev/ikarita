@@ -83,6 +83,12 @@ impl Walk<'_> {
             {
                 self.dynamic_import(node);
             }
+            // `uvicorn.run(app, port=8000)`, `app.run(port=5000)` of Flask.
+            "run" if full == "uvicorn.run" || self.file.made.contains(&Made::Flask) => {
+                let port = arguments(node, self.source).of(&["port"]);
+                let port = port.and_then(|port| text(port, self.source).parse::<u16>().ok());
+                self.file.ports.extend(port);
+            }
             "mount" => self.mount(node),
             "client" | "resource" if self.aws => {
                 let service = arguments(node, self.source)

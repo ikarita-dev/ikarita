@@ -12,7 +12,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## What the map did not look for
 
-- Python addresses, content folders and notebooks
+- Python content folders and notebooks
 - Python files outside a Python project
   - [`crates/quick/cases/one/main.py`](../../crates/quick/cases/one/main.py)
   - [`generate/tables.py`](../../generate/tables.py)

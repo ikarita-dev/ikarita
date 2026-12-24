@@ -161,6 +161,13 @@ at = 2026-12-24T07:57:33+09:00
 commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
 code = "sha256:1976952c171e81d8"
 
+["module:ikarita-reader-python::parse::address"]
+text = "Finds the addresses of other services in the code of a file, and which of them a request reaches."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T10:27:46+09:00
+commit = "bb55c5b7606ae0ad0bdf34f6070033767ee60cd0"
+code = "sha256:aeab7358d76aa45d"
+
 ["module:ikarita-reader-python::parse::calls"]
 text = "Takes from each call what it makes or names: a web app, a served folder, a dynamic import, a service of AWS, a model of Hugging Face."
 by = "claude-code/claude-opus-5-6"
@@ -174,6 +181,13 @@ by = "claude-code/claude-opus-5-6"
 at = 2026-12-24T07:57:35+09:00
 commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
 code = "sha256:f9cb8739de1f2c3f"
+
+["module:ikarita-reader-python::parse::collect"]
+text = "Keeps the calls, the strings and the value of each name of a file, for the addresses and the paths."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T10:27:49+09:00
+commit = "bb55c5b7606ae0ad0bdf34f6070033767ee60cd0"
+code = "sha256:83bae377490085ff"
 
 ["module:ikarita-reader-python::parse::databases"]
 text = "Finds the word for a database engine in the settings of Django, in an address and in a type. No other text of an address leaves it."

@@ -24,7 +24,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`crates/reader-python/src/parse.rs:3`](../../../../crates/reader-python/src/parse.rs#L3)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-python/src/parse.rs:3`](../../../../crates/reader-python/src/parse.rs#L3)
 
 ## Used by
 
@@ -40,7 +40,7 @@ None.
 - [module `ikarita-reader-python::pages`](pages.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-python/src/pages.rs:7`](../../../../crates/reader-python/src/pages.rs#L7)
 - [module `ikarita-reader-python::resolve`](resolve.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-python/src/resolve.rs:5`](../../../../crates/reader-python/src/resolve.rs#L5)
 - [module `ikarita-reader-python::routes`](routes.md) · approximate · `use` line, path in the code, and 6 relations of parts inside · [`crates/reader-python/src/routes.rs:7`](../../../../crates/reader-python/src/routes.rs#L7)
-- [module `ikarita-reader-python::services`](services.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/services.rs:12`](../../../../crates/reader-python/src/services.rs#L12)
+- [module `ikarita-reader-python::services`](services.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/services.rs:13`](../../../../crates/reader-python/src/services.rs#L13)
 - [module `ikarita-reader-python::statics`](statics.md) · approximate · `use` line · [`crates/reader-python/src/statics.rs:6`](../../../../crates/reader-python/src/statics.rs#L6)
 - [module `ikarita-reader-python::strings`](strings.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/strings.rs:3`](../../../../crates/reader-python/src/strings.rs#L3)
 - [module `ikarita-reader-python::tools`](tools.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/tools.rs:7`](../../../../crates/reader-python/src/tools.rs#L7)
@@ -54,7 +54,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 18 parts inside, 1 related part outside and 44 relations.
+This part has 20 parts inside, 2 related parts outside and 49 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -69,7 +69,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 2
 
 - [module `ikarita-reader-python::parse::top`](parse/top.md) · Finds the names that a file gives at its top level, and says if an __init__.py only repeats names of other files. · uses 6, used by 1
-- [module `ikarita-reader-python::parse::walk`](parse/walk.md) · Visits each node of a parsed file one time and collects its facts. · uses 12, used by 4
+- [module `ikarita-reader-python::parse::walk`](parse/walk.md) · Visits each node of a parsed file one time and collects its facts. · uses 14, used by 4
 
 ### Row 3
 
@@ -79,6 +79,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 4
 
+- [module `ikarita-reader-python::parse::address`](parse/address.md) · Finds the addresses of other services in the code of a file, and which of them a request reaches. · uses 3, used by 1
 - [module `ikarita-reader-python::parse::databases`](parse/databases.md) · Finds the word for a database engine in the settings of Django, in an address and in a type. · uses 1, used by 3
 - [module `ikarita-reader-python::parse::env`](parse/env.md) · Finds the environment variables that a file reads, by name. · uses 1, used by 2
 - [module `ikarita-reader-python::parse::expr`](parse/expr.md) · Reads an expression of the code as a small tree: a text, a name, a join, a list or a call. · uses 1, used by 5
@@ -87,8 +88,9 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 5
 
+- [module `ikarita-reader-python::parse::collect`](parse/collect.md) · Keeps the calls, the strings and the value of each name of a file, for the addresses and the paths. · uses 0, used by 2
 - [module `ikarita-reader-python::parse::doc`](parse/doc.md) · Turns a docstring into a description: it cleans the spaces and drops a title, the sections of arguments and a licence. · uses 0, used by 2
 - [module `ikarita-reader-python::parse::errors`](parse/errors.md) · Finds the errors of a parsed file and the part that still counts, and knows the two gaps of the grammar. · uses 0, used by 1
-- [module `ikarita-reader-python::parse::names`](parse/names.md) · Reads the imports of a file and says what each local name stands for. · uses 0, used by 9
+- [module `ikarita-reader-python::parse::names`](parse/names.md) · Reads the imports of a file and says what each local name stands for. · uses 0, used by 10
 - [module `ikarita-reader-python::parse::script`](parse/script.md) · Reads the packages in the inline metadata of a script. · uses 0, used by 2
 - [module `ikarita-reader-python::parse::setup`](parse/setup.md) · Reads the fixed texts of the call in a setup.py. · uses 0, used by 3

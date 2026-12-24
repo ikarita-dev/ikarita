@@ -2,6 +2,8 @@ use std::collections::HashMap;
 
 use tree_sitter::{Node, Tree};
 
+use super::address::{addresses, is_client};
+use super::collect::{Collector, is_alone};
 use super::errors::errors;
 use super::names::{Names, imports};
 use super::path::{Paths, path};
@@ -26,6 +28,8 @@ pub(super) struct Walk<'s> {
     statements: Statements,
     /// The expressions that can still be read.
     pub(super) left: usize,
+    /// The signs of an address in the comments and the docstrings.
+    quoted: usize,
 }
 
 /// Visits each node of a tree with a cursor, not by recursion, and gives
@@ -56,6 +60,11 @@ fn each<'t>(
     }
 }
 
+/// The number of signs of an address in a text.
+fn signs(text: &str) -> usize {
+    text.matches("://").count()
+}
+
 /// The facts of a tree.
 pub(super) fn facts_of(tree: &Tree, source: &str) -> PyFile {
     let (partial, limit) = errors(tree, source);
@@ -74,6 +83,7 @@ pub(super) fn facts_of(tree: &Tree, source: &str) -> PyFile {
         launch: false,
         statements: Statements::new(),
         left: super::web::EXPRESSIONS,
+        quoted: 0,
     };
     // The imports first: a name means what an import of any place gives it.
     each(tree, limit, |node, _| walk.import(node));
@@ -82,6 +92,13 @@ pub(super) fn facts_of(tree: &Tree, source: &str) -> PyFile {
         walk.file.made.insert(Made::Gradio);
     }
     walk.file.script = script::dependencies(source);
+    // A file is walked again only when its code can hold an address: many
+    // files have one only in the comment of their licence.
+    let client = walk.file.imports.iter().any(|i| is_client(&i.module));
+    if client || signs(source) > walk.quoted {
+        let collector = Collector::new(tree, source, limit);
+        addresses(&collector, &walk.names, &mut walk.file);
+    }
     let statements = std::mem::take(&mut walk.statements);
     let root = tree.root_node();
     top(
@@ -129,7 +146,15 @@ impl Walk<'_> {
             self.file.env.push(read);
         }
         match node.kind() {
-            "import_statement" | "import_from_statement" | "comment" => return false,
+            "import_statement" | "import_from_statement" => return false,
+            "comment" => {
+                self.quoted += signs(text(node, self.source));
+                return false;
+            }
+            "string" if is_alone(node) => {
+                self.quoted += signs(text(node, self.source));
+                return false;
+            }
             "call" => self.call(node, above),
             "decorated_definition" => {
                 self.decorated(node);

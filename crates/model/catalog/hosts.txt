@@ -29,8 +29,10 @@ api.anthropic.com                  | anthropic
 *.*.auth0.com                      | auth0
 *.auth0.com                        | auth0
 *.blob.core.windows.net            | azure-blob-storage
+bigquery.googleapis.com            | bigquery
 notify.bugsnag.com                 | bugsnag
 sessions.bugsnag.com               | bugsnag
+api.trychroma.com                  | chroma
 api.clerk.com                      | clerk
 challenges.cloudflare.com          | cloudflare-turnstile
 api.cloudinary.com                 | cloudinary
@@ -68,11 +70,14 @@ api.paddle.com                     | paddle
 sandbox-api.paddle.com             | paddle
 api-m.paypal.com                   | paypal
 api-m.sandbox.paypal.com           | paypal
+*.svc.*.pinecone.io                | pinecone
+api.pinecone.io                    | pinecone
 app.posthog.com                    | posthog
 eu.i.posthog.com                   | posthog
 us.i.posthog.com                   | posthog
 api.postmarkapp.com                | postmark
 *.pusher.com                       | pusher
+*.*.*.cloud.qdrant.io              | qdrant
 qstash.upstash.io                  | qstash
 *.upstash.io                       | redis
 api.replicate.com                  | replicate
@@ -90,6 +95,7 @@ api.sendgrid.com                   | sendgrid
 *.ingest.sentry.io                 | sentry
 *.ingest.us.sentry.io              | sentry
 hooks.slack.com                    | slack
+*.snowflakecomputing.com           | snowflake
 api.stripe.com                     | stripe
 files.stripe.com                   | stripe
 js.stripe.com                      | stripe

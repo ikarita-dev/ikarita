@@ -4,8 +4,10 @@ use ikarita_model::CodeParser;
 use serde::{Deserialize, Serialize};
 use tree_sitter::{Node, Parser, Tree};
 
+mod address;
 mod calls;
 mod classes;
+mod collect;
 mod databases;
 mod doc;
 mod env;
@@ -23,6 +25,7 @@ mod top;
 mod walk;
 mod web;
 
+pub(crate) use address::Addresses;
 pub(crate) use classes::Class;
 pub(crate) use databases::{EngineWord, How, engine_word};
 pub(crate) use doc::{Doc, docstring};
@@ -129,6 +132,9 @@ pub(crate) struct PyFile {
     pub dynamic: Option<u32>,
     /// What it says about routes, commands, tools and templates (32f).
     pub web: Web,
+    pub addresses: Addresses,
+    /// The ports that a program of the file listens on.
+    pub ports: Vec<u16>,
     /// The schedules that it declares (32g).
     pub jobs: Vec<Planned>,
     pub partial: bool,

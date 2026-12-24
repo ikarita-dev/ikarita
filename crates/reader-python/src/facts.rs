@@ -67,7 +67,7 @@ pub(crate) fn facts(repo: &Repo<'_>, run: &Run, files: &PyFiles) -> Result<Facts
         .filter(|app| app.source != Source::Scripts)
         .map(|app| name(&PYTHON_APP, &app.folder))
         .collect::<Result<Vec<_>, _>>()?;
-    let services = services(repo, run, &kept, files, &parts)?;
+    let services = services(repo, &look, &kept, &parts)?;
     list.extend(services.entries);
     let mut parts = parts.list;
     parts.extend(jobs.parts);
@@ -84,6 +84,9 @@ pub(crate) fn facts(repo: &Repo<'_>, run: &Run, files: &PyFiles) -> Result<Facts
         uses: lines.uses.into_iter().chain(jobs.uses).collect(),
         packages: services.packages,
         variables: services.variables,
+        addresses: services.addresses,
+        local_calls: services.locals,
+        listens: services.listens,
         not_owned,
         not_looked_for: list,
         ..Facts::default()
