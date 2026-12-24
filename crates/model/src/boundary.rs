@@ -8,7 +8,6 @@
 //! puts them in that order. The core sorts each list
 //! again.
 
-use std::collections::HashMap;
 use std::path::PathBuf;
 
 use crate::address::{
@@ -21,8 +20,10 @@ use crate::kind::{Kind, PartKind};
 use crate::map::{EntryPoint, Fact, NotLookedFor, Page, Place, Span};
 use crate::package::{PackageFact, RunsFact, VariableFact, WorkerMainFact};
 use crate::parse::ParseServer;
+use crate::request_path::{RouteStart, StepFact};
 use crate::runner::{CommandRunner, ReaderError};
 use crate::stable_name::{Folder, StableName};
+use crate::table_use::TableFact;
 use crate::values::{
     FactKind, Form, LeftOutReason, Output, ReaderId, Role, SharedNameType, Station,
 };
@@ -97,6 +98,8 @@ pub struct Facts {
     pub packages: Vec<PackageFact>,
     /// The environment variables that the parts read (21a).
     pub variables: Vec<VariableFact>,
+    /// The tables that the code of a request can read or write (33d).
+    pub tables: Vec<TableFact>,
     /// The code that each job runs (21c).
     pub runs: Vec<RunsFact>,
     /// The `main` of each scope of each Wrangler file (07e, D361).
@@ -132,6 +135,9 @@ pub struct Facts {
     pub reads: Vec<ReadFact>,
     /// The pages in the folder of another reader (33b).
     pub shown: Vec<ShownFact>,
+    /// The path of each request, for the addresses to check (33b).
+    pub starts: Vec<RouteStart>,
+    pub steps: Vec<StepFact>,
 }
 
 /// The word of a known folder of an App of `hosts` (27b, D431), for
@@ -290,6 +296,7 @@ impl Facts {
         sort_unique(&mut self.served);
         sort_unique(&mut self.packages);
         sort_unique(&mut self.variables);
+        sort_unique(&mut self.tables);
         sort_unique(&mut self.runs);
         sort_unique(&mut self.mains);
         sort_unique(&mut self.addresses);
@@ -304,40 +311,13 @@ impl Facts {
         sort_unique(&mut self.listens);
         sort_unique(&mut self.reads);
         sort_unique(&mut self.shown);
-    }
-
-    /// Checks that each stable name is unique (02d).
-    ///
-    /// # Errors
-    ///
-    /// `SameStableName` for the first name in byte order that two parts
-    /// have, with the places of the parts in the code, in order.
-    pub fn check_unique_names(&self) -> Result<(), ReaderError> {
-        let mut places: HashMap<&StableName, Vec<Place>> = HashMap::new();
-        for part in &self.parts {
-            places
-                .entry(&part.name)
-                .or_default()
-                .push(part.code.clone());
-        }
-        let first = places
-            .into_iter()
-            .filter(|(_, places)| places.len() > 1)
-            .min_by(|a, b| a.0.cmp(b.0));
-        match first {
-            None => Ok(()),
-            Some((name, mut places)) => {
-                places.sort();
-                Err(ReaderError::SameStableName {
-                    name: name.clone(),
-                    places,
-                })
-            }
-        }
+        sort_unique(&mut self.starts);
+        sort_unique(&mut self.steps);
     }
 }
 
 mod order;
+mod unique;
 
 #[cfg(test)]
 mod tests;

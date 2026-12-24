@@ -18,7 +18,7 @@ x-ikarita-format: "1"
 
 ## Entry points and pages
 
-None.
+- REST `GET /plants/{name}` · [`crates/api/src/main.rs:12`](../../../../crates/api/src/main.rs#L12)
 
 ## Uses
 

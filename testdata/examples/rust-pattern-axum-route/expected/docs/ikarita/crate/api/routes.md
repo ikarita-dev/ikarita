@@ -18,13 +18,14 @@ x-ikarita-format: "1"
 
 ## Entry points and pages
 
-- REST `DELETE /users` · [module `api::routes::admin`](routes/admin.md) · [`crates/api/src/routes/admin.rs:15`](../../../../crates/api/src/routes/admin.rs#L15)
-- REST `DELETE /users/:id` · [module `api::routes::admin`](routes/admin.md) · [`crates/api/src/routes/admin.rs:16`](../../../../crates/api/src/routes/admin.rs#L16)
-- REST `GET /orders/{id}` · [`crates/api/src/routes/mod.rs:10`](../../../../crates/api/src/routes/mod.rs#L10)
-- REST `GET /products` · [`crates/api/src/routes/mod.rs:9`](../../../../crates/api/src/routes/mod.rs#L9)
-- REST `GET /users` · [module `api::routes::admin`](routes/admin.md) · [`crates/api/src/routes/admin.rs:15`](../../../../crates/api/src/routes/admin.rs#L15)
-- REST `PATCH /users/:id` · [module `api::routes::admin`](routes/admin.md) · [`crates/api/src/routes/admin.rs:16`](../../../../crates/api/src/routes/admin.rs#L16)
-- REST `POST /products` · [`crates/api/src/routes/mod.rs:9`](../../../../crates/api/src/routes/mod.rs#L9)
+- REST `DELETE /admin/users` · [module `api::routes::admin`](routes/admin.md) · [`crates/api/src/routes/admin.rs:15`](../../../../crates/api/src/routes/admin.rs#L15)
+- REST `DELETE /admin/users/:id` · [module `api::routes::admin`](routes/admin.md) · [`crates/api/src/routes/admin.rs:16`](../../../../crates/api/src/routes/admin.rs#L16)
+- REST `GET /admin/health` · [module `api::routes::admin`](routes/admin.md) · [`crates/api/src/routes/admin.rs:17`](../../../../crates/api/src/routes/admin.rs#L17)
+- REST `GET /admin/users` · [module `api::routes::admin`](routes/admin.md) · [`crates/api/src/routes/admin.rs:15`](../../../../crates/api/src/routes/admin.rs#L15)
+- REST `GET /orders/{id}` · [module `api::routes::orders`](routes/orders.md) · [`crates/api/src/routes/mod.rs:10`](../../../../crates/api/src/routes/mod.rs#L10)
+- REST `GET /products` · [module `api::routes::products`](routes/products.md) · [`crates/api/src/routes/mod.rs:9`](../../../../crates/api/src/routes/mod.rs#L9)
+- REST `PATCH /admin/users/:id` · [module `api::routes::admin`](routes/admin.md) · [`crates/api/src/routes/admin.rs:16`](../../../../crates/api/src/routes/admin.rs#L16)
+- REST `POST /products` · [module `api::routes::products`](routes/products.md) · [`crates/api/src/routes/mod.rs:9`](../../../../crates/api/src/routes/mod.rs#L9)
 
 ## Uses
 

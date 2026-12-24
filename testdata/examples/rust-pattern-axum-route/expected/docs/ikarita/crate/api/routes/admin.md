@@ -18,10 +18,11 @@ x-ikarita-format: "1"
 
 ## Entry points and pages
 
-- REST `DELETE /users` · [`crates/api/src/routes/admin.rs:15`](../../../../../crates/api/src/routes/admin.rs#L15)
-- REST `DELETE /users/:id` · [`crates/api/src/routes/admin.rs:16`](../../../../../crates/api/src/routes/admin.rs#L16)
-- REST `GET /users` · [`crates/api/src/routes/admin.rs:15`](../../../../../crates/api/src/routes/admin.rs#L15)
-- REST `PATCH /users/:id` · [`crates/api/src/routes/admin.rs:16`](../../../../../crates/api/src/routes/admin.rs#L16)
+- REST `DELETE /admin/users` · [`crates/api/src/routes/admin.rs:15`](../../../../../crates/api/src/routes/admin.rs#L15)
+- REST `DELETE /admin/users/:id` · [`crates/api/src/routes/admin.rs:16`](../../../../../crates/api/src/routes/admin.rs#L16)
+- REST `GET /admin/health` · [`crates/api/src/routes/admin.rs:17`](../../../../../crates/api/src/routes/admin.rs#L17)
+- REST `GET /admin/users` · [`crates/api/src/routes/admin.rs:15`](../../../../../crates/api/src/routes/admin.rs#L15)
+- REST `PATCH /admin/users/:id` · [`crates/api/src/routes/admin.rs:16`](../../../../../crates/api/src/routes/admin.rs#L16)
 
 ## Uses
 

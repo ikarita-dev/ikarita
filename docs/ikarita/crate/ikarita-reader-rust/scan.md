@@ -29,13 +29,13 @@ None.
 - [module `ikarita-reader-rust::guard`](guard.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/scan.rs:14`](../../../../crates/reader-rust/src/scan.rs#L14)
 - [module `ikarita-reader-rust::source`](source.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/scan.rs:15`](../../../../crates/reader-rust/src/scan.rs#L15)
 
-Indirect: 15 more parts, through the parts above.
+Indirect: 20 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-rust::source`](source.md) · approximate · 1 relation of a part inside · [`crates/reader-rust/src/source/parse.rs:14`](../../../../crates/reader-rust/src/source/parse.rs#L14)
 
-Indirect: 14 more parts, through the parts above.
+Indirect: 15 more parts, through the parts above.
 
 ## Neighbours
 

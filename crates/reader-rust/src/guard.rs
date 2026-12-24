@@ -120,28 +120,96 @@ fn measure_all<'a>(
 }
 
 /// The words that add a form: `syn` can recurse after each of them.
-const ADDS: [&str; 11] = [
-    "if", "match", "while", "in", "let", "return", "break", "yield", "box", "become", "as",
-];
+fn adds(word: &str) -> bool {
+    matches!(
+        word,
+        "if" | "match"
+            | "while"
+            | "in"
+            | "let"
+            | "return"
+            | "break"
+            | "yield"
+            | "box"
+            | "become"
+            | "as"
+    )
+}
 
 /// The keywords of Rust, strict and reserved: a `!` after them is no macro.
-const KEYWORDS: [&str; 52] = [
-    "as", "async", "await", "break", "const", "continue", "crate", "dyn", "else", "enum", "extern",
-    "false", "fn", "for", "if", "impl", "in", "let", "loop", "match", "mod", "move", "mut", "pub",
-    "ref", "return", "self", "Self", "static", "struct", "super", "trait", "true", "type",
-    "unsafe", "use", "where", "while", "abstract", "become", "box", "do", "final", "macro",
-    "override", "priv", "typeof", "unsized", "virtual", "yield", "try", "gen",
-];
+fn is_keyword(word: &str) -> bool {
+    matches!(
+        word,
+        "as" | "async"
+            | "await"
+            | "break"
+            | "const"
+            | "continue"
+            | "crate"
+            | "dyn"
+            | "else"
+            | "enum"
+            | "extern"
+            | "false"
+            | "fn"
+            | "for"
+            | "if"
+            | "impl"
+            | "in"
+            | "let"
+            | "loop"
+            | "match"
+            | "mod"
+            | "move"
+            | "mut"
+            | "pub"
+            | "ref"
+            | "return"
+            | "self"
+            | "Self"
+            | "static"
+            | "struct"
+            | "super"
+            | "trait"
+            | "true"
+            | "type"
+            | "unsafe"
+            | "use"
+            | "where"
+            | "while"
+            | "abstract"
+            | "become"
+            | "box"
+            | "do"
+            | "final"
+            | "macro"
+            | "override"
+            | "priv"
+            | "typeof"
+            | "unsized"
+            | "virtual"
+            | "yield"
+            | "try"
+            | "gen"
+    )
+}
 
 /// The keywords that are an operand.
-const OPERANDS: [&str; 7] = ["self", "Self", "super", "crate", "true", "false", "await"];
+fn is_operand(word: &str) -> bool {
+    matches!(
+        word,
+        "self" | "Self" | "super" | "crate" | "true" | "false" | "await"
+    )
+}
 
-/// The words after which an operand starts, with the words of `ADDS`:
+/// The words after which an operand starts, with the words of `adds`:
 /// `move |x| x`, `async |x| x`.
-const PREFIXES: [&str; 2] = ["move", "async"];
+fn is_prefix(word: &str) -> bool {
+    matches!(word, "move" | "async")
+}
 
 fn word(guard: &mut Guard, word: &str) {
-    if ADDS.contains(&word) {
+    if adds(word) {
         guard.add(1);
     }
     if word == "use" {
@@ -152,11 +220,11 @@ fn word(guard: &mut Guard, word: &str) {
         // A match guard or the `in` of `for`: no closure parameter.
         guard.end_leading_vert(false);
     }
-    let last = if !KEYWORDS.contains(&word) {
+    let last = if !is_keyword(word) {
         Last::Ident
-    } else if OPERANDS.contains(&word) {
+    } else if is_operand(word) {
         Last::Operand
-    } else if ADDS.contains(&word) || PREFIXES.contains(&word) {
+    } else if adds(word) || is_prefix(word) {
         Last::Prefix
     } else {
         Last::Other

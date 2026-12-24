@@ -11,7 +11,7 @@ use crate::parts::CrateCode;
 
 /// The module trees and the crate names of each target (04c, "The names
 /// of the crates in the code").
-pub(super) fn lookup<'a>(crates: &[Crate], codes: &'a [CrateCode]) -> Lookup<'a> {
+pub(crate) fn lookup<'a>(crates: &[Crate], codes: &'a [CrateCode]) -> Lookup<'a> {
     let by_folder = crate_folders(crates);
     let library = |item: &Crate| item.targets.iter().position(|target| target.library);
     let library_name = |index: usize| {

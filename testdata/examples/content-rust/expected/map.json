@@ -19,6 +19,10 @@
         {
           "name": "folders",
           "value": "plants"
+        },
+        {
+          "name": "shown-at",
+          "value": "GET /plants/{name}"
         }
       ],
       "tags": [],
@@ -48,6 +52,10 @@
         {
           "name": "files",
           "value": "1 .json"
+        },
+        {
+          "name": "shown-at",
+          "value": "GET /plants/{name}"
         }
       ],
       "tags": [],
@@ -79,7 +87,7 @@
         },
         {
           "name": "shown-at",
-          "value": "GET /plants/{name}, GET /tips"
+          "value": "GET /tips"
         }
       ],
       "tags": [],
@@ -123,15 +131,6 @@
         "axum"
       ],
       "entryPoints": [
-        {
-          "interface": "rest",
-          "label": "GET /plants/{name}",
-          "pattern": "axum-route",
-          "place": {
-            "path": "crates/api/src/main.rs",
-            "line": 12
-          }
-        },
         {
           "interface": "rest",
           "label": "GET /tips",
@@ -215,7 +214,17 @@
       },
       "facts": [],
       "tags": [],
-      "entryPoints": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /plants/{name}",
+          "pattern": "axum-route",
+          "place": {
+            "path": "crates/api/src/main.rs",
+            "line": 12
+          }
+        }
+      ],
       "pages": [],
       "code": {
         "path": "crates/api/src/plants.rs",
@@ -391,7 +400,7 @@
   ],
   "notLookedFor": [
     {
-      "text": "Axum routes from .merge, .route_service, .nest_service and .fallback, and .nest prefixes across functions",
+      "text": "Axum routes from .route_service and .nest_service",
       "place": null
     },
     {
@@ -420,6 +429,10 @@
     },
     {
       "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "checks that a layer does before an Axum handler",
       "place": null
     },
     {

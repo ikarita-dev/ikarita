@@ -2,6 +2,7 @@
 
 ## 2026-12-25
 
+- The Rust reader gives the facts of the path of a request (I6 of the [initiatives](/initiatives.md)), on the branch `feat/rust-request`; the version is not raised and nothing is published. The spec is [33c](/spec/33c-request-map-rust.md) and [33d](/spec/33d-request-map-rust-work.md) (D830 to D839, proposed by the lead). For axum the reader joins the routers of different functions, and follows each handler to its code, its askama template, its scripts and the tables that its SQL can read or write. The new example `rust-request-library` has its facts written by hand, and a test compares them. The picture is not built: it comes after `0.1.0-alpha.28`.
 - The owner asked to read the Markdown files of the list in the browser. It is I7 of the [initiatives](/initiatives.md): a click on a file opens its text through the local server; a shared map never holds the text of a file.
 - The path of a request for Rust and Go moves up (I6 of the [initiatives](/initiatives.md)): the owner saw that a CakePHP app shows how a request moves and a Rust app does not. A picture of a real Rust app comes first, then the spec.
 - The owner asked the lead to keep improving ikarita and to document each initiative. The new page [initiatives](/initiatives.md) has the list, with the reason of each one and how to take it back. Planned for `0.1.0-alpha.28`: the pages to check after a change (33a), a page with no comments of its source, and speed tests that compare two sizes on one machine.

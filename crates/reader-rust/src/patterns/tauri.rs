@@ -84,7 +84,7 @@ impl Commands<'_> {
         else {
             return;
         };
-        let name = unraw(&ident.to_string());
+        let name = unraw(ident);
         if self.budget.item(name.len() + 8) {
             self.found.items.push(PatternItem {
                 label: format!("command {name}"),

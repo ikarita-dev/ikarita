@@ -29,7 +29,6 @@ None.
 ## Used by
 
 - [module `ikarita-reader-rust::patterns::askama`](askama.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/patterns/askama.rs:10`](../../../../../crates/reader-rust/src/patterns/askama.rs#L10)
-- [module `ikarita-reader-rust::patterns::axum`](axum.md) · approximate · `use` line · [`crates/reader-rust/src/patterns/axum.rs:10`](../../../../../crates/reader-rust/src/patterns/axum.rs#L10)
 - [module `ikarita-reader-rust::patterns::clap`](clap.md) · approximate · 2 relations of parts inside · [`crates/reader-rust/src/patterns/clap/collect.rs:14`](../../../../../crates/reader-rust/src/patterns/clap/collect.rs#L14)
 - [module `ikarita-reader-rust::patterns::rmcp`](rmcp.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/patterns/rmcp.rs:10`](../../../../../crates/reader-rust/src/patterns/rmcp.rs#L10)
 - [module `ikarita-reader-rust::patterns::tauri`](tauri.md) · approximate · `use` line · [`crates/reader-rust/src/patterns/tauri.rs:10`](../../../../../crates/reader-rust/src/patterns/tauri.rs#L10)

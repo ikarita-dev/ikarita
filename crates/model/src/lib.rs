@@ -22,10 +22,12 @@ mod parse_bound;
 mod path;
 mod pattern;
 pub mod repo_path;
+mod request_path;
 mod route;
 mod runner;
 mod stable_name;
 mod stack;
+mod table_use;
 pub mod tokens;
 mod values;
 
@@ -65,10 +67,12 @@ pub use parse::{
 pub use parse_bound::ParseBound;
 pub use path::is_relative_path;
 pub use pattern::{Budget, Gives, Listed, PatternFound, PatternItem, over_the_limit};
+pub use request_path::{RouteStart, StepFact, Stop};
 pub use route::{HOLE, route_match};
 pub use runner::{CommandRunner, ReaderError, RunError, RunOutput};
 pub use stable_name::{CrateKey, Folder, NameError, Qualifier, StableName};
 pub use stack::on_large_stack;
+pub use table_use::{TableAccess, TableFact};
 pub use values::{
     Ecosystem, FactKind, FactName, Form, Interface, LeftOutReason, Output, Program, ReaderId, Role,
     SharedNameType, Station, StoreKind,

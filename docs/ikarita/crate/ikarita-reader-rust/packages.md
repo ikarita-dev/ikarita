@@ -29,12 +29,14 @@ None.
 - [module `ikarita-reader-rust::crates`](crates.md) · approximate · `use` line · [`crates/reader-rust/src/packages.rs:14`](../../../../crates/reader-rust/src/packages.rs#L14)
 - [module `ikarita-reader-rust::dependencies`](dependencies.md) · approximate · `use` line · [`crates/reader-rust/src/packages.rs:15`](../../../../crates/reader-rust/src/packages.rs#L15)
 
-Indirect: 16 more parts, through the parts above.
+Indirect: 19 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-rust::entries`](entries.md) · approximate · path in the code · [`crates/reader-rust/src/entries.rs:57`](../../../../crates/reader-rust/src/entries.rs#L57)
+- [module `ikarita-reader-rust::entries`](entries.md) · approximate · path in the code · [`crates/reader-rust/src/entries.rs:76`](../../../../crates/reader-rust/src/entries.rs#L76)
 - [module `ikarita-reader-rust::uses`](uses.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/uses.rs:17`](../../../../crates/reader-rust/src/uses.rs#L17)
+
+Indirect: 14 more parts, through the parts above.
 
 ## Neighbours
 

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: examples"
 description: "Gives two files of the committed map of example-shop byte for byte, the README and the page of the crate shop-api, written exactly by the rules of the committed map; the tests are in 09e."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T22:26:12+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T02:14:15+09:00" }
 ---
 
 This file is the fourth of five files on the committed map. It gives two
@@ -44,7 +44,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## What the map did not look for
 
-- Axum routes from .merge, .route_service, .nest_service and .fallback, and .nest prefixes across functions
+- Axum routes from .route_service and .nest_service
 - Go code that build constraints exclude for linux/amd64
 - Go imports that a replace directive sends to a different module
 - Rust code inside macro calls
@@ -54,6 +54,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - a static folder that a configuration of the framework moves
 - calls over the network with no fixed address or path in the code
 - calls through a trait
+- checks that a layer does before an Axum handler
 - clap commands made with the builder API
 - cobra command trees across Go packages
 - entry points of frameworks with no pattern

@@ -38,6 +38,20 @@ impl RustPattern for AskamaTemplate {
     }
 }
 
+/// The path of the template file of a type, and the line of its attribute.
+pub(crate) fn template_of(attrs: &[Attribute]) -> Option<(String, u32)> {
+    if !derives(attrs, "Template") {
+        return None;
+    }
+    attrs
+        .iter()
+        .filter(|attr| attr_is(attr, &[&["template"]]))
+        .find_map(|attr| match key_value(&arguments(attr), "path") {
+            KeyValue::Text(path) => Some((path, attr_line(attr))),
+            KeyValue::Missing | KeyValue::Other => None,
+        })
+}
+
 struct Templates<'a> {
     path: &'a str,
     found: PatternFound,
@@ -46,17 +60,7 @@ struct Templates<'a> {
 
 impl Templates<'_> {
     fn item(&mut self, attrs: &[Attribute]) {
-        if !derives(attrs, "Template") {
-            return;
-        }
-        let page = attrs
-            .iter()
-            .filter(|attr| attr_is(attr, &[&["template"]]))
-            .find_map(|attr| match key_value(&arguments(attr), "path") {
-                KeyValue::Text(path) => Some((path, attr_line(attr))),
-                KeyValue::Missing | KeyValue::Other => None,
-            });
-        if let Some((label, line)) = page
+        if let Some((label, line)) = template_of(attrs)
             && self.budget.item(label.len())
         {
             self.found.items.push(PatternItem {

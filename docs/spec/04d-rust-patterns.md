@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: entry-point patterns"
 description: "The six entry-point patterns of the Rust reader of ikarita v0 (Axum, Worker, rmcp, clap, Tauri, Askama) and the entries of what the Rust reader did not look for."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T16:53:32+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T01:50:03+09:00" }
 ---
 
 This file is the fourth of four files on the Rust reader. It specifies the
@@ -56,11 +56,17 @@ Each pattern is a separate small unit in the reader, with its own example
 
 ## Axum routes
 
-**Matches:** each method call `.route(<path>, <method router>)` with two
-arguments, in any expression and in any function.
+The reader follows the routers between functions, for the picture of
+[33c](/spec/33c-request-map-rust.md). The rules, with a table of the calls,
+are in [33d](/spec/33d-request-map-rust-work.md) (D836).
 
-- `<path>` is a string literal.
-- `<method router>` is a chain: a call `f(...)` whose function path ends
+**Matches:** each method call `.route(<path>, <method router>)` with two
+arguments, in any expression and in any function, and each `.fallback(f)`.
+
+- `<path>` is a string literal, a constant with a text, or `concat!` or
+  `format!` of them.
+- `<method router>` is a chain, also one that a function of the repository
+  gives, or `on(MethodFilter::GET, f)`. The chain is: a call `f(...)` whose function path ends
   with a method name, then zero or more method calls. Each call in the
   chain whose name is a method name gives one entry point. A call with a
   different name in the chain (for example `.layer(...)`) is skipped.
@@ -69,29 +75,29 @@ arguments, in any expression and in any function.
   TRACE, `connect` CONNECT, `any` ANY.
 
 **Prefixes of `.nest`:** the prefix of a route is the first argument of
-each `.nest(<prefix>, <router>)` call whose second argument contains the
-`.route` call in the same expression, from the outside in. Remove one `/`
+each `.nest(<prefix>, <router>)` around it, from the outside in, also when
+the router comes from a variable or from another function. Remove one `/`
 at the end of each prefix, join the prefixes, and add the path. A path `/`
 under a prefix gives only the prefix, or `/` when the joined prefix is
-empty. A prefix that is not a string
-literal is left out, and the reader adds the entry `Axum routes or
-prefixes that are not a string literal`, with the place of the call.
+empty. A prefix that is not a fixed text is `/…` in the label, and the
+reader adds the entry `Axum routes or prefixes that are not a string
+literal or a string constant`, with the place of the call.
 
 **Label:** `<METHOD> <full path>`, with the path exactly as written (also
-`{id}` or `:id`). **Place:** the line of the path literal.
+`{id}` or `:id`). A fallback is `ANY /*`, with its prefixes. **Place:** the
+line of the path; for a fallback, the line of the call.
+
+**Owner:** the module of the handler, also through a re-export.
 
 **Does not match:**
 
-- a path that is not a string literal: the entry `Axum routes or prefixes
-  that are not a string literal`, with the place of the call;
-- a method router that is not written in the call (a variable, `on(...)`,
+- a path that is not a fixed text: the same entry, with the place of the
+  call;
+- a method router that the reader cannot follow (a parameter,
   `get_service(...)`): the entry `Axum routes with a method router that
   the map cannot read`, with the place of the call;
-- `.merge`, `.route_service`, `.nest_service` and `.fallback`, and a
-  prefix of a `.nest` whose router comes from a function call or a
-  variable (the routes of that function have no prefix): the entry
-  `Axum routes from .merge, .route_service, .nest_service and .fallback,
-  and .nest prefixes across functions` says so.
+- `.route_service` and `.nest_service`: the entry `Axum routes from
+  .route_service and .nest_service` says so.
 
 ```rust
 // the example rust-pattern-axum-route: crates/api/src/routes/mod.rs
@@ -103,9 +109,9 @@ pub fn router() -> Router<AppState> {
 }
 ```
 
-Gives, owned by `module:api::routes`: `REST GET /products`,
-`REST POST /products`, `REST GET /orders/{id}`. The routes inside
-`admin::router()` are found in their own module, with no prefix `/admin`.
+Gives `REST GET /products`, `REST POST /products` and `REST GET
+/orders/{id}`. The routes inside `admin::router()` have the prefix
+`/admin`.
 
 ## Worker handlers
 
@@ -334,7 +340,12 @@ case" is given one time for each place.
 | a crate exists | `which Rust code a cfg condition or a feature turns off` | null |
 | a crate exists | `Rust code inside macro calls` | null |
 | a crate exists | `static folders of Rust code in a library other than tower-http, Actix, Rocket, Warp, rust-embed and include_dir` | null |
-| a crate uses `axum` | `Axum routes from .merge, .route_service, .nest_service and .fallback, and .nest prefixes across functions` | null |
+| a crate uses `axum` | `Axum routes from .route_service and .nest_service` | null |
+| a crate uses `axum` | `checks that a layer does before an Axum handler` | null |
+| a crate uses `utoipa-axum` or `axum-extra` | `Axum routes of utoipa-axum, and of TypedPath in axum-extra` | null |
+| a crate uses `actix-web`, `rocket`, `warp` or `poem` | `Rust routes of actix-web, Rocket, Warp and Poem` | null |
+| a crate uses `diesel` or `sea-orm` | `tables of Diesel and SeaORM` | null |
+| a crate uses `minijinja`, `tera`, `maud`, `handlebars`, `leptos` or `rinja` | `Rust templates of a library other than askama` | null |
 | a crate uses `worker` | `worker::Router routes that are not in one chain from Router::new` | null |
 | a crate uses `clap` | `clap commands made with the builder API` | null |
 | a crate uses `tauri` | `whether a Tauri command is registered` | null |
@@ -347,7 +358,9 @@ case" is given one time for each place.
 | each case | `copies of published crates` | the `Cargo.toml` of the copy |
 | each case | `Cargo targets whose root file is not in the tree` | the `Cargo.toml` |
 | each case | `binding names that are not a string literal or a string constant` | the call |
-| each case | `Axum routes or prefixes that are not a string literal` | the call |
+| each case | `Axum routes or prefixes that are not a string literal or a string constant` | the call |
+| each case | `SQL with a table name that is not a fixed text` | the text |
+| each case | `Rust files with functions over the limit of the map` | the file |
 | each case | `worker::Router routes that are not a string literal` | the call |
 | each case | `Axum routes with a method router that the map cannot read` | the call |
 | each case | `clap subcommands that the map does not find` | the field |

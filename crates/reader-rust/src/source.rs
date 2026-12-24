@@ -13,6 +13,7 @@ use crate::attrs::{DocValue, is_cfg_test, is_test_item, path_value};
 use crate::child::{Parser, Reply};
 use crate::code::ScopeCode;
 use crate::patterns::{Origin, RustPattern, Summary};
+use crate::request::Outline;
 
 mod parse;
 
@@ -108,6 +109,10 @@ pub(crate) struct Sources {
     used: Vec<&'static dyn RustPattern>,
     /// The summaries of the files of the crate, one for each pattern.
     summaries: HashMap<String, Vec<Summary>>,
+    /// True while the reader walks a crate whose functions it follows.
+    follow: bool,
+    /// The outlines of the files of the followed crates (33d).
+    outlines: HashMap<String, Outline>,
 }
 
 impl Sources {
@@ -123,6 +128,8 @@ impl Sources {
             files: HashMap::new(),
             used: Vec::new(),
             summaries: HashMap::new(),
+            follow: false,
+            outlines: HashMap::new(),
         }
     }
 
@@ -137,6 +144,16 @@ impl Sources {
     pub(crate) fn summarize(&mut self, used: Vec<&'static dyn RustPattern>) {
         self.used = used;
         self.summaries = HashMap::new();
+    }
+
+    /// Takes the outline of each file parsed from now on, or not.
+    pub(crate) fn follow(&mut self, follow: bool) {
+        self.follow = follow;
+    }
+
+    /// The outlines of the files of the followed crates.
+    pub(crate) fn outlines(&mut self) -> HashMap<String, Outline> {
+        std::mem::take(&mut self.outlines)
     }
 
     /// How many files have summaries, for the tests.
@@ -156,7 +173,7 @@ impl Sources {
         if self.get(path).syntax_error {
             return None;
         }
-        let reply = self.parser.parse(path, &self.used, false);
+        let reply = self.parser.parse(path, &self.used, false, false);
         Some(Origin::Summed(reply.summaries.unwrap_or_default()))
     }
 
@@ -176,16 +193,23 @@ impl Sources {
     /// cannot be read gives no module, as a file that is not UTF-8.
     pub(crate) fn get(&mut self, path: &str) -> Rc<SourceFile> {
         if let Some(file) = self.files.get(path) {
-            return Rc::clone(file);
+            let file = Rc::clone(file);
+            // A crate that the reader does not follow has the file too.
+            if self.follow && !file.syntax_error && !self.outlines.contains_key(path) {
+                let reply = self.parser.parse(path, &[], false, true);
+                self.outlines
+                    .insert(path.to_owned(), reply.outline.unwrap_or_default());
+            }
+            return file;
         }
-        let reply = self.parser.parse(path, &self.used, true);
+        let reply = self.parser.parse(path, &self.used, true, self.follow);
         self.insert(path, reply)
     }
 
     /// Parses a text as the file at the path, as `get` does, for the tests.
     #[cfg(test)]
     pub(crate) fn insert_text(&mut self, path: &str, text: &str) -> Rc<SourceFile> {
-        let reply = crate::child::reply_of(path, text.as_bytes(), &self.used, true).0;
+        let reply = crate::child::reply_of(path, text.as_bytes(), &self.used, true, self.follow).0;
         self.insert(path, reply)
     }
 
@@ -193,6 +217,9 @@ impl Sources {
     fn insert(&mut self, path: &str, reply: Reply) -> Rc<SourceFile> {
         if let (false, Some(summaries)) = (self.used.is_empty(), reply.summaries) {
             self.summaries.insert(path.to_owned(), summaries);
+        }
+        if let Some(outline) = reply.outline {
+            self.outlines.insert(path.to_owned(), outline);
         }
         let file = Rc::new(reply.file.unwrap_or_else(refused));
         self.files.insert(path.to_owned(), Rc::clone(&file));
@@ -218,8 +245,12 @@ pub(crate) fn forget_spans() {
 }
 
 /// The name without a leading `r#`.
-pub(crate) fn unraw(name: &str) -> String {
-    name.strip_prefix("r#").unwrap_or(name).to_owned()
+pub(crate) fn unraw(name: impl ToString) -> String {
+    let mut name = name.to_string();
+    if name.starts_with("r#") {
+        name.drain(..2);
+    }
+    name
 }
 
 #[cfg(test)]

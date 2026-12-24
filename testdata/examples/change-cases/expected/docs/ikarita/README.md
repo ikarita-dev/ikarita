@@ -12,7 +12,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## What the map did not look for
 
-- Axum routes from .merge, .route_service, .nest_service and .fallback, and .nest prefixes across functions
+- Axum routes from .route_service and .nest_service
 - Go code that build constraints exclude for linux/amd64
 - Go imports that a replace directive sends to a different module
 - Rust code inside macro calls
@@ -24,6 +24,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`crates/data/src/cache.rs:16`](../../crates/data/src/cache.rs#L16)
 - calls over the network with no fixed address or path in the code
 - calls through a trait
+- checks that a layer does before an Axum handler
 - entry points of frameworks with no pattern
 - net/http routes on a mux that the map does not know by its type or its constructor
 - outside services and databases that no package of the catalog names

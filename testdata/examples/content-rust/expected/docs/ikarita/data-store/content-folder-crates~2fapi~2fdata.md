@@ -21,6 +21,7 @@ x-ikarita-format: "1"
 ## What it does
 
 - Files: `1 .json`
+- Shown at (approximate): `GET /plants/{name}`
 
 ## Uses
 

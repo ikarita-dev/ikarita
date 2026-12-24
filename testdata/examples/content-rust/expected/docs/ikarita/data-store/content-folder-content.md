@@ -22,6 +22,7 @@ x-ikarita-format: "1"
 
 - Files: `2 .md`
 - Folders: `plants`
+- Shown at (approximate): `GET /plants/{name}`
 
 ## Uses
 

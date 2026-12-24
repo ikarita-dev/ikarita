@@ -1,0 +1,102 @@
+# The path of each request, written by hand from the code in repo/.
+# "~" is approximate: the code has more than one way.
+# After the handler: each file of a function that the request can reach.
+
+ANY /*
+  answer src/routes.rs not_found
+  page templates/not_found.html
+
+DELETE /loans/{id}
+  answer src/loans/mod.rs give_back
+  code crates/ledger/src/change.rs change
+  read members
+  write fines
+  write loans
+
+GET /
+  answer src/routes.rs closure at line 18
+
+GET /admin/export/{table}
+  answer src/admin.rs export
+
+GET /admin/late
+  answer src/admin.rs late
+  code crates/ledger/src/late.rs late
+  read loans
+  read members
+
+GET /admin/visits
+  answer src/admin.rs visits
+  read visits
+
+GET /books
+  answer src/books/pages.rs list
+  code src/clock.rs today
+  code src/shelf.rs Shelf::all
+  page templates/books/list.html
+  page templates/layout.html
+  page templates/parts/book_row.html
+  browser static/app.js
+  browser static/site.css
+  read books
+
+GET /books/{id}
+  answer src/books/pages.rs show
+  code src/shelf.rs Loan::is_late
+  code src/shelf.rs Shelf::with_loans
+  page templates/books/show.html
+  page templates/layout.html
+  page templates/parts/book_row.html
+  browser static/app.js
+  browser static/site.css
+  read books
+  read fines
+  read loans
+
+GET /members
+  answer src/members/mod.rs list
+  code src/clock.rs hour
+  code src/members/store.rs Postgres::all
+  page templates/layout.html
+  page templates/members/list.html
+  browser static/app.js
+  browser static/members.js
+  browser static/site.css
+  read members
+
+POST /books
+  answer src/books/pages.rs add
+  code src/members/store.rs Postgres::find
+  code src/session.rs Librarian::from_request_parts
+  code src/shelf.rs Shelf::add
+  read members
+  write books
+
+POST /books/search
+  answer src/books/search.rs search
+  code src/shelf.rs Shelf::all
+  read books
+
+POST /loans
+  answer src/loans/mod.rs lend
+  code crates/ledger/src/change.rs change
+  code src/members/store.rs Postgres::find
+  code src/session.rs Librarian::from_request_parts
+  read members
+  write fines
+  write loans
+
+POST /members/{id}/remind
+  answer src/members/mod.rs remind
+  code src/members/store.rs Postgres::find
+  code src/notify.rs ~InLog::send
+  code src/notify.rs ~OnPaper::send
+  read members
+  write ~notices
+
+helpers
+  src/clock.rs
+  src/session.rs
+
+not looked for
+  SQL with a table name that is not a fixed text src/admin.rs:45

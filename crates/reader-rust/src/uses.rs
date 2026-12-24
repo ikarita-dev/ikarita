@@ -18,6 +18,7 @@ use crate::packages::Extra;
 use crate::parts::CrateCode;
 use crate::walk::Scope;
 
+pub(crate) use crate_names::lookup;
 pub(crate) use handlers::handler_owners;
 
 /// The entry for a binding method whose argument is not a string literal
@@ -273,4 +274,4 @@ mod crate_names;
 mod handlers;
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

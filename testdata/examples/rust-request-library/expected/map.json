@@ -1,0 +1,1833 @@
+{
+  "format": 9,
+  "parts": [
+    {
+      "name": "crate:ledger",
+      "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
+      "label": "ledger",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "The loans and the fines of the library.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The loans and the fines of the library.",
+          "place": {
+            "path": "crates/ledger/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": {
+          "text": "The loans and the fines of the library.",
+          "place": {
+            "path": "crates/ledger/Cargo.toml",
+            "line": 6
+          },
+          "lastLine": 6
+        }
+      },
+      "facts": [],
+      "tags": [
+        "sqlx"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/ledger/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/ledger/Cargo.toml",
+        "crates/ledger/src/late.sql",
+        "crates/ledger/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:library-desk",
+      "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
+      "label": "library-desk",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "The desk of a small lending library.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The server of the desk, and its report.",
+          "place": {
+            "path": "src/main.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": {
+          "text": "The desk of a small lending library.",
+          "place": {
+            "path": "Cargo.toml",
+            "line": 9
+          },
+          "lastLine": 9
+        }
+      },
+      "facts": [],
+      "tags": [
+        "askama",
+        "axum",
+        "sqlx"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/main.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "Cargo.toml",
+        "migrations/0001_books.down.sql",
+        "migrations/0001_books.sql",
+        "migrations/0002_fines.sql",
+        "queries/count_visits.sql",
+        "src/main.rs",
+        "templates/books/list.html",
+        "templates/books/show.html",
+        "templates/layout.html",
+        "templates/members/list.html",
+        "templates/not_found.html",
+        "templates/parts/book_row.html"
+      ]
+    },
+    {
+      "name": "database:postgresql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "PostgreSQL database",
+      "label": "PostgreSQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "sqlx ^0.8 (feature postgres) in Cargo.toml"
+        },
+        {
+          "name": "package",
+          "value": "sqlx ^0.8 (feature postgres) in crates/ledger/Cargo.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/ledger/Cargo.toml",
+        "line": 9
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "module:ledger::change",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "change",
+      "parent": "crate:ledger",
+      "outputs": [],
+      "description": {
+        "summary": "One function for each change of a loan.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "One function for each change of a loan.",
+          "place": {
+            "path": "crates/ledger/src/change.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/ledger/src/change.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/ledger/src/change.rs"
+      ]
+    },
+    {
+      "name": "module:ledger::late",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "late",
+      "parent": "crate:ledger",
+      "outputs": [],
+      "description": {
+        "summary": "The loans that are late.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The loans that are late.",
+          "place": {
+            "path": "crates/ledger/src/late.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/ledger/src/late.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/ledger/src/late.rs"
+      ]
+    },
+    {
+      "name": "module:library-desk::admin",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "admin",
+      "parent": "crate:library-desk",
+      "outputs": [],
+      "description": {
+        "summary": "The pages for the people who run the library.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The pages for the people who run the library.",
+          "place": {
+            "path": "src/admin.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /admin/export/{table}",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/admin.rs",
+            "line": 16
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /admin/late",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/admin.rs",
+            "line": 26
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /admin/visits",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/admin.rs",
+            "line": 15
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/admin.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/admin.rs"
+      ]
+    },
+    {
+      "name": "module:library-desk::books",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "books",
+      "parent": "crate:library-desk",
+      "outputs": [],
+      "description": {
+        "summary": "The pages of the books.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The pages of the books.",
+          "place": {
+            "path": "src/books/mod.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/books/mod.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/books/mod.rs"
+      ]
+    },
+    {
+      "name": "module:library-desk::books::pages",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "pages",
+      "parent": "module:library-desk::books",
+      "outputs": [],
+      "description": {
+        "summary": "The list of the books, one book and a new book.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The list of the books, one book and a new book.",
+          "place": {
+            "path": "src/books/pages.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /books",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/books/mod.rs",
+            "line": 16
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /books/{id}",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/books/mod.rs",
+            "line": 17
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /books",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/books/mod.rs",
+            "line": 16
+          }
+        }
+      ],
+      "pages": [
+        {
+          "label": "books/list.html",
+          "pattern": "askama-template",
+          "place": {
+            "path": "src/books/pages.rs",
+            "line": 14
+          }
+        },
+        {
+          "label": "books/show.html",
+          "pattern": "askama-template",
+          "place": {
+            "path": "src/books/pages.rs",
+            "line": 21
+          }
+        }
+      ],
+      "code": {
+        "path": "src/books/pages.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/books/pages.rs"
+      ]
+    },
+    {
+      "name": "module:library-desk::books::search",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "search",
+      "parent": "module:library-desk::books",
+      "outputs": [],
+      "description": {
+        "summary": "The search in the titles.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The search in the titles. The function has the name of its module.",
+          "place": {
+            "path": "src/books/search.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "POST /books/search",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/books/mod.rs",
+            "line": 18
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/books/search.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/books/search.rs"
+      ]
+    },
+    {
+      "name": "module:library-desk::clock",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "clock",
+      "parent": "crate:library-desk",
+      "outputs": [],
+      "description": {
+        "summary": "The time as the desk shows it.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The time as the desk shows it.",
+          "place": {
+            "path": "src/clock.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/clock.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/clock.rs"
+      ]
+    },
+    {
+      "name": "module:library-desk::error",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "error",
+      "parent": "crate:library-desk",
+      "outputs": [],
+      "description": {
+        "summary": "The error of the desk.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The error of the desk.",
+          "place": {
+            "path": "src/error.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/error.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/error.rs"
+      ]
+    },
+    {
+      "name": "module:library-desk::loans",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "loans",
+      "parent": "crate:library-desk",
+      "outputs": [],
+      "description": {
+        "summary": "The loans: a book goes out and comes back.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The loans: a book goes out and comes back.",
+          "place": {
+            "path": "src/loans/mod.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "DELETE /loans/{id}",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/loans/mod.rs",
+            "line": 15
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /loans",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/loans/mod.rs",
+            "line": 14
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/loans/mod.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/loans/mod.rs"
+      ]
+    },
+    {
+      "name": "module:library-desk::members",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "members",
+      "parent": "crate:library-desk",
+      "outputs": [],
+      "description": {
+        "summary": "The pages of the members.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The pages of the members.",
+          "place": {
+            "path": "src/members/mod.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /members",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/members/mod.rs",
+            "line": 26
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /members/{id}/remind",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/members/mod.rs",
+            "line": 27
+          }
+        }
+      ],
+      "pages": [
+        {
+          "label": "members/list.html",
+          "pattern": "askama-template",
+          "place": {
+            "path": "src/members/mod.rs",
+            "line": 18
+          }
+        }
+      ],
+      "code": {
+        "path": "src/members/mod.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/members/mod.rs"
+      ]
+    },
+    {
+      "name": "module:library-desk::members::store",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "store",
+      "parent": "module:library-desk::members",
+      "outputs": [],
+      "description": {
+        "summary": "Where the members are.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Where the members are.",
+          "place": {
+            "path": "src/members/store.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/members/store.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/members/store.rs"
+      ]
+    },
+    {
+      "name": "module:library-desk::notify",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "notify",
+      "parent": "crate:library-desk",
+      "outputs": [],
+      "description": {
+        "summary": "Two ways to tell a member something.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Two ways to tell a member something.",
+          "place": {
+            "path": "src/notify.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/notify.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/notify.rs"
+      ]
+    },
+    {
+      "name": "module:library-desk::paths",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "paths",
+      "parent": "crate:library-desk",
+      "outputs": [],
+      "description": {
+        "summary": "The paths that more than one file uses.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The paths that more than one file uses.",
+          "place": {
+            "path": "src/paths.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/paths.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/paths.rs"
+      ]
+    },
+    {
+      "name": "module:library-desk::report",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "report",
+      "parent": "crate:library-desk",
+      "outputs": [],
+      "description": {
+        "summary": "The report of the day.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The report of the day. No request reaches it.",
+          "place": {
+            "path": "src/report.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/report.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/report.rs"
+      ]
+    },
+    {
+      "name": "module:library-desk::routes",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "routes",
+      "parent": "crate:library-desk",
+      "outputs": [],
+      "description": {
+        "summary": "All the routes of the desk.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "All the routes of the desk.",
+          "place": {
+            "path": "src/routes.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /*",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/routes.rs",
+            "line": 26
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/routes.rs",
+            "line": 18
+          }
+        }
+      ],
+      "pages": [
+        {
+          "label": "not_found.html",
+          "pattern": "askama-template",
+          "place": {
+            "path": "src/routes.rs",
+            "line": 13
+          }
+        }
+      ],
+      "code": {
+        "path": "src/routes.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/routes.rs"
+      ]
+    },
+    {
+      "name": "module:library-desk::session",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "session",
+      "parent": "crate:library-desk",
+      "outputs": [],
+      "description": {
+        "summary": "Who works at the desk.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Who works at the desk.",
+          "place": {
+            "path": "src/session.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/session.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/session.rs"
+      ]
+    },
+    {
+      "name": "module:library-desk::shelf",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "shelf",
+      "parent": "crate:library-desk",
+      "outputs": [],
+      "description": {
+        "summary": "The books on the shelf.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The books on the shelf.",
+          "place": {
+            "path": "src/shelf.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/shelf.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/shelf.rs"
+      ]
+    },
+    {
+      "name": "module:library-desk::state",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "state",
+      "parent": "crate:library-desk",
+      "outputs": [],
+      "description": {
+        "summary": "What each handler gets.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "What each handler gets.",
+          "place": {
+            "path": "src/state.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/state.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/state.rs"
+      ]
+    },
+    {
+      "name": "static-folder:static",
+      "kind": "static-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "static folder",
+      "label": "static",
+      "parent": "crate:library-desk",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .js, 1 .css"
+        },
+        {
+          "name": "served-at",
+          "value": "/static"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "static/app.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "static/app.js",
+        "static/members.js",
+        "static/site.css"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "crate:ledger",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "crates/ledger/Cargo.toml",
+            "line": 9
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "crate:library-desk",
+      "to": "crate:ledger",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "Cargo.toml",
+            "line": 14
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:library-desk",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "Cargo.toml",
+            "line": 15
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:ledger::change",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "crates/ledger/src/change.rs",
+            "line": 3
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:ledger::late",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "crates/ledger/src/late.rs",
+            "line": 3
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::admin",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/admin.rs",
+            "line": 35
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::admin",
+      "to": "module:ledger::late",
+      "exact": false,
+      "found": [
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/admin.rs",
+            "line": 30
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::admin",
+      "to": "module:library-desk::error",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/admin.rs",
+            "line": 7
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::admin",
+      "to": "module:library-desk::session",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/admin.rs",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::admin",
+      "to": "module:library-desk::state",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/admin.rs",
+            "line": 9
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::books",
+      "to": "module:library-desk::paths",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/books/mod.rs",
+            "line": 6
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/books/mod.rs",
+            "line": 16
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::books",
+      "to": "module:library-desk::state",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/books/mod.rs",
+            "line": 7
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::books::pages",
+      "to": "module:library-desk::clock",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/books/pages.rs",
+            "line": 7
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/books/pages.rs",
+            "line": 30
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::books::pages",
+      "to": "module:library-desk::error",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/books/pages.rs",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::books::pages",
+      "to": "module:library-desk::session",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/books/pages.rs",
+            "line": 9
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::books::pages",
+      "to": "module:library-desk::shelf",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/books/pages.rs",
+            "line": 10
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::books::pages",
+      "to": "module:library-desk::state",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/books/pages.rs",
+            "line": 11
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::books::search",
+      "to": "module:library-desk::state",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/books/search.rs",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::error",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/error.rs",
+            "line": 7
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::loans",
+      "to": "crate:ledger",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/loans/mod.rs",
+            "line": 6
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/loans/mod.rs",
+            "line": 20
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::loans",
+      "to": "module:ledger::change",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/loans/mod.rs",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::loans",
+      "to": "module:library-desk::error",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/loans/mod.rs",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::loans",
+      "to": "module:library-desk::session",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/loans/mod.rs",
+            "line": 9
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::loans",
+      "to": "module:library-desk::state",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/loans/mod.rs",
+            "line": 10
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::members",
+      "to": "module:library-desk::clock",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/members/mod.rs",
+            "line": 9
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/members/mod.rs",
+            "line": 32
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::members",
+      "to": "module:library-desk::error",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/members/mod.rs",
+            "line": 10
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::members",
+      "to": "module:library-desk::state",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/members/mod.rs",
+            "line": 11
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::members::store",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/members/store.rs",
+            "line": 3
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::notify",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/notify.rs",
+            "line": 3
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::notify",
+      "to": "module:library-desk::members",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/notify.rs",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::report",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/report.rs",
+            "line": 7
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::report",
+      "to": "module:library-desk::clock",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/report.rs",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::report",
+      "to": "module:library-desk::state",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/report.rs",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::routes",
+      "to": "module:library-desk::admin",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/routes.rs",
+            "line": 10
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/routes.rs",
+            "line": 21
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::routes",
+      "to": "module:library-desk::books",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/routes.rs",
+            "line": 10
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/routes.rs",
+            "line": 19
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::routes",
+      "to": "module:library-desk::loans",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/routes.rs",
+            "line": 10
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/routes.rs",
+            "line": 23
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::routes",
+      "to": "module:library-desk::members",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/routes.rs",
+            "line": 10
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/routes.rs",
+            "line": 20
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::routes",
+      "to": "module:library-desk::paths",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/routes.rs",
+            "line": 10
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/routes.rs",
+            "line": 18
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::routes",
+      "to": "module:library-desk::state",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/routes.rs",
+            "line": 9
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::routes",
+      "to": "static-folder:static",
+      "exact": true,
+      "found": [
+        {
+          "fact": "served-folder",
+          "place": {
+            "path": "src/routes.rs",
+            "line": 25
+          },
+          "name": "static"
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::session",
+      "to": "module:library-desk::error",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/session.rs",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::session",
+      "to": "module:library-desk::state",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/session.rs",
+            "line": 7
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::shelf",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/shelf.rs",
+            "line": 3
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::state",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/state.rs",
+            "line": 5
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::state",
+      "to": "module:library-desk::members",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/state.rs",
+            "line": 7
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::state",
+      "to": "module:library-desk::notify",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/state.rs",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:library-desk::state",
+      "to": "module:library-desk::shelf",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/state.rs",
+            "line": 9
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Axum routes from .route_service and .nest_service",
+      "place": null
+    },
+    {
+      "text": "JavaScript and TypeScript files outside a package and a website",
+      "place": {
+        "path": "static/app.js",
+        "line": null
+      }
+    },
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "SQL with a table name that is not a fixed text",
+      "place": {
+        "path": "src/admin.rs",
+        "line": 45
+      }
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "checks that a layer does before an Axum handler",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static folders of Rust code in a library other than tower-http, Actix, Rocket, Warp, rust-embed and include_dir",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "the path of a request in an app of a framework other than CakePHP and Laravel",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

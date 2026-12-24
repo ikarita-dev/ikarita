@@ -577,7 +577,7 @@
   ],
   "notLookedFor": [
     {
-      "text": "Axum routes from .merge, .route_service, .nest_service and .fallback, and .nest prefixes across functions",
+      "text": "Axum routes from .route_service and .nest_service",
       "place": null
     },
     {
@@ -621,6 +621,10 @@
     },
     {
       "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "checks that a layer does before an Axum handler",
       "place": null
     },
     {

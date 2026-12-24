@@ -34,7 +34,7 @@ Indirect: 1 more part, through the parts above.
 ## Used by
 
 - [module `ikarita-model::address`](address.md) · approximate · `use` line · [`crates/model/src/address.rs:6`](../../../../crates/model/src/address.rs#L6)
-- [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line · [`crates/model/src/boundary.rs:21`](../../../../crates/model/src/boundary.rs#L21)
+- [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/model/src/boundary.rs:20`](../../../../crates/model/src/boundary.rs#L20)
 - [module `ikarita-model::check`](check.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/model/src/check.rs:10`](../../../../crates/model/src/check.rs#L10)
 - [module `ikarita-model::description`](description.md) · approximate · `use` line · [`crates/model/src/description.rs:5`](../../../../crates/model/src/description.rs#L5)
 - [module `ikarita-model::folder_call`](folder_call.md) · approximate · `use` line, path in the code · [`crates/model/src/folder_call.rs:11`](../../../../crates/model/src/folder_call.rs#L11)
@@ -42,7 +42,9 @@ Indirect: 1 more part, through the parts above.
 - [module `ikarita-model::json`](json.md) · approximate · `use` line · [`crates/model/src/json.rs:17`](../../../../crates/model/src/json.rs#L17)
 - [module `ikarita-model::package`](package.md) · approximate · `use` line · [`crates/model/src/package.rs:6`](../../../../crates/model/src/package.rs#L6)
 - [module `ikarita-model::pattern`](pattern.md) · approximate · `use` line · [`crates/model/src/pattern.rs:7`](../../../../crates/model/src/pattern.rs#L7)
+- [module `ikarita-model::request_path`](request_path.md) · approximate · `use` line · [`crates/model/src/request_path.rs:3`](../../../../crates/model/src/request_path.rs#L3)
 - [module `ikarita-model::runner`](runner.md) · approximate · `use` line · [`crates/model/src/runner.rs:5`](../../../../crates/model/src/runner.rs#L5)
+- [module `ikarita-model::table_use`](table_use.md) · approximate · `use` line · [`crates/model/src/table_use.rs:4`](../../../../crates/model/src/table_use.rs#L4)
 
 Indirect: 2 more parts, through the parts above.
 

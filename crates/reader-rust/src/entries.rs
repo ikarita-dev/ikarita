@@ -14,12 +14,31 @@ const CRATE_EXISTS: [&str; 4] = [
     "static folders of Rust code in a library other than tower-http, Actix, Rocket, Warp, rust-embed and include_dir",
 ];
 
+/// The libraries of the path of a request that the reader does not read
+/// yet (33c).
+const OTHER_AXUM: &str = "Axum routes of utoipa-axum, and of TypedPath in axum-extra";
+const OTHER_ROUTES: &str = "Rust routes of actix-web, Rocket, Warp and Poem";
+const OTHER_TABLES: &str = "tables of Diesel and SeaORM";
+const OTHER_TEMPLATES: &str = "Rust templates of a library other than askama";
+
 /// The entries when a crate has a normal dependency on the library.
-const CRATE_USES: [(&str, &str); 4] = [
-    (
-        "axum",
-        "Axum routes from .merge, .route_service, .nest_service and .fallback, and .nest prefixes across functions",
-    ),
+const CRATE_USES: [(&str, &str); 19] = [
+    ("axum", "Axum routes from .route_service and .nest_service"),
+    ("axum", "checks that a layer does before an Axum handler"),
+    ("utoipa-axum", OTHER_AXUM),
+    ("axum-extra", OTHER_AXUM),
+    ("actix-web", OTHER_ROUTES),
+    ("rocket", OTHER_ROUTES),
+    ("warp", OTHER_ROUTES),
+    ("poem", OTHER_ROUTES),
+    ("diesel", OTHER_TABLES),
+    ("sea-orm", OTHER_TABLES),
+    ("minijinja", OTHER_TEMPLATES),
+    ("tera", OTHER_TEMPLATES),
+    ("maud", OTHER_TEMPLATES),
+    ("handlebars", OTHER_TEMPLATES),
+    ("leptos", OTHER_TEMPLATES),
+    ("rinja", OTHER_TEMPLATES),
     (
         "worker",
         "worker::Router routes that are not in one chain from Router::new",
@@ -69,8 +88,10 @@ pub fn not_looked_for_texts() -> Vec<String> {
         crate::parts::SYNTAX_ERROR,
         crate::parts::OVER_A_LIMIT,
         crate::code::OVER_PATHS,
-        crate::patterns::axum::NOT_LITERAL,
-        crate::patterns::axum::UNREADABLE,
+        crate::request::NOT_LITERAL,
+        crate::request::UNREADABLE,
+        crate::request::OVER_STEPS,
+        crate::request::OPEN_TABLE,
         crate::patterns::worker_router::NOT_LITERAL,
         crate::patterns::clap::walk::NOT_FOUND,
     ];
@@ -83,7 +104,9 @@ pub fn not_looked_for_texts() -> Vec<String> {
         .chain(
             crate::patterns::PATTERNS
                 .iter()
-                .map(|pattern| ikarita_model::over_the_limit(pattern.id())),
+                .map(|pattern| pattern.id())
+                .chain([crate::request::PATTERN])
+                .map(ikarita_model::over_the_limit),
         )
         .collect()
 }

@@ -21,6 +21,7 @@ mod module_ids;
 mod packages;
 mod parts;
 mod patterns;
+mod request;
 mod resolve;
 mod scan;
 mod source;
@@ -128,7 +129,9 @@ impl ikarita_model::Reader for RustReader {
             let mut facts = Facts::default();
             let mut codes = Vec::new();
             let mut handlers = Vec::new();
-            for item in &found {
+            let follow = request::followed(&found);
+            let mut places = Vec::new();
+            for (item, follow) in found.iter().zip(follow) {
                 let key = keys
                     .get(&item.manifest)
                     .ok_or_else(|| ReaderError::Internal {
@@ -138,6 +141,7 @@ impl ikarita_model::Reader for RustReader {
                 // The summaries of the patterns are taken only for the
                 // patterns of this crate, and dropped after them.
                 sources.summarize(patterns::used(item));
+                sources.follow(follow);
                 let code =
                     add_crate(item, key, &files, &mut sources, &mut facts).map_err(internal)?;
                 let parts = facts.parts.get_mut(first..).unwrap_or_default();
@@ -146,7 +150,9 @@ impl ikarita_model::Reader for RustReader {
                 facts.not_looked_for.extend(entries);
                 handlers.extend(routes.into_iter().map(|route| (codes.len(), route)));
                 codes.push(code);
+                places.push((first, facts.parts.len()));
             }
+            sources.follow(false);
             let owners = handler_owners(&found, &codes, &handlers);
             move_routes(&mut facts.parts, handlers, owners);
             let names: Vec<_> = codes.iter().map(|code| code.name.clone()).collect();
@@ -161,6 +167,21 @@ impl ikarita_model::Reader for RustReader {
             let folders = extra.folder_facts(&tree.files);
             facts.reads = folders.reads;
             facts.served = folders.served;
+            let tree = request::Files {
+                set: &set,
+                read: &read,
+            };
+            let parts = request::Parts {
+                all: &mut facts.parts,
+                crates: &places,
+            };
+            let outlines = sources.outlines();
+            let request =
+                request::request_facts(&found, &codes, &outlines, &tree, &facts.served, parts);
+            facts.starts = request.starts;
+            facts.steps = request.steps;
+            facts.tables = request.tables;
+            facts.not_looked_for.extend(request.entries);
             facts.not_looked_for.extend(folders.entries);
             let (used, variables, more) = extra.finish(&found);
             facts.packages = declared;
@@ -182,6 +203,9 @@ impl ikarita_model::Reader for RustReader {
         facts.addresses = parts.addresses;
         facts.reads = parts.reads;
         facts.served = parts.served;
+        facts.starts = parts.starts;
+        facts.steps = parts.steps;
+        facts.tables = parts.tables;
         facts.not_owned = parts.not_owned;
         facts.left = parts.left;
         facts.left.extend(split.left());
