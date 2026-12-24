@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T15:57:51+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T18:29:45+09:00" }
 ---
 
 ## Question
@@ -693,6 +693,41 @@ keeps format 8 and the snapshot version 10:
   compares with a fixed reference page on the same machine (D712, 12g). Read
   the line `first picture on the normal machine` in the log of the job
   `browser`: it should be near 250 ms.
+
+The release `0.1.0-alpha.26` (release B of the content folders and the static
+folders, `28a`, D713 to D719: Go, Rust and the assets folder of a Wrangler
+file; the routes of CakePHP with `:controller` and `:action`, `31e`, D730 to
+D736) is prepared, and nothing is published. The branch starts from the merge
+of `feat/folders-go-rust` into `development` (aa2b1c74). It adds no crate: the
+list of `.github/release/publish-new-crates.sh` is empty (its dry run says
+"nothing to publish"), and the job `crates` publishes the fifteen crates with
+Trusted Publishing. `cargo xtask view --check 0.1.0-alpha.26` passes; the
+views of `0.1.0-alpha.2` to `0.1.0-alpha.25` do not change. The map data
+keeps format 8 and the snapshot version 10:
+
+- **An older share.** The live map that `0.1.0-alpha.26` made for its site
+  differs from the one of `0.1.0-alpha.25` only in `made`, so the test of the
+  older shares gives a share of `0.1.0-alpha.25` the file
+  `snapshot-10.json`. A real share that a release build of `0.1.0-alpha.25`
+  (c86dfbd9) sent to a local service with this branch also opened with its
+  view.
+- **A repository on `0.1.0-alpha.25`.** A release build of `0.1.0-alpha.25`
+  (c86dfbd9) made the map of each example of `testdata/examples/` that it can
+  read (176), then a release build of this branch ran on each.
+  - In 168 examples only the version and the list "What the map did not look
+    for" change: the general entry of Go and Rust folders is gone, and a
+    repository with Go or Rust gets the entries with the names of the
+    libraries.
+  - The 8 other examples have folders of Go, Rust or a Wrangler file, or
+    CakePHP routes. New pages come in 4 of them. No page goes.
+  - In 4 of these examples, `open` on the old map gives exit 0, `check` on it
+    gives exit 1, and `check` of `0.1.0-alpha.25` on the new map gives exit 2.
+  - A text that `0.1.0-alpha.25` wrote stays in its file, with two effects. A
+    folder of code that becomes a static folder needs no description: `map`
+    names its old text and `ikarita describe --prune`. An App whose files
+    move into a new folder part has another hash, so its card says "The code
+    changed after this text", also when no code changed (29a, "The hash of
+    the code").
 
 **What is built.** `.github/workflows/release.yml`, as
 [16b](/spec/16b-tests-release.md) says ("The release" and "The workflow
