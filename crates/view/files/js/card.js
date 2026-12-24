@@ -20,7 +20,7 @@ function cardHead(part, removed, box, world) {
     ? [...box.querySelectorAll('.mark-word, .stale-word')].filter((word) => !word.hidden) : [];
   if (words.length > 0) {
     const marks = [...box.classList].filter((cls) => /^(m|i)-/.test(cls)).join(' ');
-    append(head, element('div', `card-marks ${marks}`, words.map((word) => element('span', word.className, word.textContent))));
+    append(head, element('div', `card-marks ${marks}`, words.map((word) => element('span', word.className, word.dataset.word || word.textContent))));
   }
   const buttons = [];
   const outside = box && box.classList.contains('outside');

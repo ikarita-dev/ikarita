@@ -1,5 +1,5 @@
-// The pages to check (33a, "What a change means"): the routes that reach a
-// file, from the tool, which follows each route through the code.
+// The addresses to check (33a, "What a change means"): the routes that
+// reach a file, from the tool, which follows each route through the code.
 
 // Few enough for the small card.
 const REACH_ROWS = 16;
@@ -12,6 +12,7 @@ function readReach(data, parts) {
   const changed = (data.change ? data.change.parts : []).filter((item) => item.change === 'changed' || item.change === 'new');
   return {
     routes,
+    apps: new Map(),
     files: data.reach || [],
     changed: new Set(changed.flatMap((item) => item.files || (parts.has(item.part) ? [parts.get(item.part).code.path] : []))),
   };
@@ -19,34 +20,58 @@ function readReach(data, parts) {
 
 const pathsOf = (routes) => new Set(routes.map(({ item }) => item.label.replace(/^\S+ /, '')));
 
-// The routes that reach a part: null for an app whose requests the map
-// does not follow, else { routes, sure, total }. `changed` counts only the
-// changed files of the part. The way in and the app have each route.
-function reachOf(part, world, changed) {
-  const { routes, files, changed: own } = world.reach;
-  const app = isCode(part) && nearestApp(part, world.parts);
+// The routes of the app of a part, as true for each number. Null for the
+// app itself, for the way in, which has each route, and with no route.
+function appRoutes(part, world) {
+  const app = (isCode(part) || part.folder) && nearestApp(part, world.parts);
   if (!app || app === part || part.facts.some((fact) => fact.name === 'urls')) return null;
-  const all = new Set(insideParts(app.name, world.parts).concat(app));
-  const mine = routes.map((route) => all.has(route.owner));
-  if (!files.some(([, runs]) => runs.some((list) => mine[list[0]]))) return null;
-  const folder = `${pathOf(part)}/`;
+  const { apps, routes } = world.reach;
+  if (!apps.has(app)) {
+    const all = new Set(insideParts(app.name, world.parts).concat(app));
+    apps.set(app, routes.map(({ owner }) => all.has(owner)));
+  }
+  return apps.get(app).includes(true) ? apps.get(app) : null;
+}
+
+const holdsPath = (part, path) => path === part.code.path || path.startsWith(`${pathOf(part)}/`);
+
+// The numbers of the routes that reach the files of a part, or of all with
+// no part, each with true when the code says it. `changed` takes only the
+// changed files.
+function routeNumbers(part, world, changed) {
   const found = new Map();
-  for (const [path, runs] of files) {
-    if ((path !== part.code.path && !path.startsWith(folder)) || (changed && !own.has(path))) continue;
+  for (const [path, runs] of world.reach.files) {
+    if ((part && !holdsPath(part, path)) || (changed && !world.reach.changed.has(path))) continue;
     runs.forEach((list, unsure) => {
       for (let at = 0; at < list.length; at += 2) {
         for (let number = list[at]; number <= list[at + 1]; number += 1) found.set(number, found.get(number) || !unsure);
       }
     });
   }
-  const numbers = [...found.keys()].sort((a, b) => a - b);
-  return {
-    routes: numbers.map((number) => ({ ...routes[number], sure: found.get(number) })),
-    total: pathsOf(routes.filter((route, number) => mine[number])).size,
-  };
+  return found;
 }
 
-const reachWords = ({ routes, total }) => `${pathsOf(routes).size} of ${plural(total, 'route', 'routes')}`;
+// { sure, unsure, many, words }: `many` when more than half of the routes
+// are only approximate; the words then count the other ones (D790).
+function checkList(numbers, mine, { routes }) {
+  const [sure, unsure] = [true, false].map((own) => [...numbers.keys()].filter((number) => mine[number] && numbers.get(number) === own)
+    .sort((a, b) => a - b).map((number) => ({ ...routes[number], sure: own })));
+  const total = pathsOf(routes.filter((route, number) => mine[number])).size;
+  const many = unsure.length > mine.filter(Boolean).length / 2;
+  const { size } = pathsOf(many ? sure : sure.concat(unsure));
+  return { sure, unsure, many, words: size > 0 ? `${size} of ${plural(total, 'route', 'routes')}` : null };
+}
+
+// Null for an app whose requests the map does not follow.
+const isFollowed = (mine, { files }) => files.some(([, runs]) => runs.some((list) => mine[list[0]]));
+
+// What each address uses, in the words of the card.
+function usedWords(part, world, changed) {
+  if (!changed) return pathOf(part) === part.code.path ? 'it' : 'a file of this folder';
+  const files = [...world.reach.changed].filter((path) => holdsPath(part, path));
+  if (files.length !== 1) return `one of the ${files.length} changed files`;
+  return files[0].split('/').pop();
+}
 
 // The routes by the code that answers them, as on the card of the way in.
 function reachSection(part, world) {
@@ -54,22 +79,58 @@ function reachSection(part, world) {
   if (!changed && world.view !== 'impact') return null;
   const mark = changed && world.change && world.change.part(part.name);
   if (changed && !(mark && (mark.change === 'changed' || mark.change === 'new' || mark.changedInside))) return null;
-  const reach = reachOf(part, world, changed);
-  if (!reach) return null;
-  const { routes } = reach;
-  if (routes.length === 0) return section('pages-to-check', 'Pages to check', null, element('p', 'none-here', 'The map found no route that uses it.'));
-  const unsure = routes.filter((route) => !route.sure).length;
-  const all = unsure === routes.length;
-  const rows = routeGroups(routes);
+  const mine = appRoutes(part, world);
+  if (!mine) return null;
+  const quiet = (text) => section('to-check', 'Addresses to check', null, element('p', 'none-here', text));
+  if (!isFollowed(mine, world.reach)) {
+    // Not for a library; the card has the routes of the part itself.
+    return changed || nearestApp(part, world.parts).outputs.includes('library') || answers(part, world) ? null
+      : quiet('The map does not know the addresses for this framework yet.');
+  }
+  const numbers = routeNumbers(part, world, changed);
+  const used = usedWords(part, world, changed);
+  if (numbers.size === 0) return quiet(`The map found no route that uses ${used}.`);
+  const { sure, unsure, many, words } = checkList(numbers, mine, world.reach);
+  const rows = routeGroups(sure.concat(unsure)).sort((a, b) => Boolean(b.sure) - Boolean(a.sure));
+  const mixed = sure.length > 0;
   const draw = (shown) => {
     const owners = [...new Set(shown.map((row) => row.owner))];
-    return owners.map((owner) => routeGroup(owner, shown.filter((row) => row.owner === owner), world, all));
+    return owners.map((owner) => routeGroup(owner, shown.filter((row) => row.owner === owner), world, !mixed));
   };
-  const rest = rows.slice(REACH_ROWS);
-  return section('pages-to-check', 'Pages to check', reachWords(reach), [
-    element('p', 'route-hint', all ? 'Approximate: the code does not say that each of these routes uses it.'
-      : `Each of these routes uses it${unsure > 0 ? '; with the word approximate, the code does not say it for sure' : ''}.`),
-    draw(rows.slice(0, REACH_ROWS)),
-    rest.length > 0 && element('details', 'more-items', [element('summary', null, `+${rest.length} more`), draw(rest)]),
+  const first = Math.min(REACH_ROWS, many ? rows.filter((row) => row.sure).length : rows.length);
+  const hints = [
+    mixed && `Each of these routes uses ${used}${unsure.length > 0 && !many ? '; with the word approximate, the code does not say it for sure' : ''}.`,
+    many && `Many ${mixed ? 'other ' : ''}routes can use ${used}; the code does not say which.`,
+    !mixed && !many && `Approximate: the code does not say that each of these routes uses ${used}.`,
+  ];
+  return section('to-check', 'Addresses to check', words, [
+    element('p', 'route-hint', hints.filter(Boolean).join(' ')),
+    draw(rows.slice(0, first)),
+    rows.length > first && element('details', 'more-items', [element('summary', null, `+${rows.length - first} more`), draw(rows.slice(first))]),
   ]);
+}
+
+const answers = (part, world) => insideParts(part.name, world.parts).concat(part)
+  .some(({ entryPoints }) => entryPoints.some((item) => item.interface === 'rest'));
+
+// The numbers on the boxes of the path: the changed or the selected part,
+// and the code and the pages that its routes go through (33a, D790).
+function paintReach(svg, world, chosen) {
+  const changed = world.view === 'change';
+  if (!changed && !chosen) return;
+  let focus = null;
+  for (const box of svg.querySelectorAll('.box:not(.path-box, .open-folder, .quiet-box, .dim)')) {
+    const part = world.parts.get(box.dataset.part);
+    const mine = part && appRoutes(part, world);
+    if (!mine || !isFollowed(mine, world.reach)) continue;
+    const own = changed ? box.matches('.m-changed, .m-new') : part === chosen;
+    let numbers = routeNumbers(part, world, changed && own);
+    if (!own) {
+      if (!box.classList.contains('marked') || !(part.word === 'templates' || answers(part, world))) continue;
+      focus ||= routeNumbers(changed ? null : chosen, world, changed);
+      numbers = new Map([...numbers].filter(([number]) => focus.has(number)).map(([number, sure]) => [number, sure && focus.get(number)]));
+    }
+    const { words } = checkList(numbers, mine, world.reach);
+    if (words) countBox(box, words);
+  }
 }

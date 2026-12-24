@@ -3,6 +3,8 @@
 //
 // - `orders`: the Laravel app of the examples with the other folders of a
 //   real app.
+// - `reading`: the CakePHP app of the pages to check, with a folder of a long
+//   name and a class that each request can use, and changes of some files.
 // - `nested`: a repository whose only App is in the folder `site/`.
 
 const fs = require('node:fs');
@@ -22,6 +24,15 @@ const ORDERS = {
 
 const NESTED = { 'docs/guide.md': '# Guide\n', 'infra/server.yml': 'port: 80\n' };
 
+const LONG = 'templates/ReadingRoomMembershipRequests/index.php';
+const READING = {
+  [LONG]: '<h1>Requests</h1>\n',
+  'src/Controller/AppController.php': "<?php\n\nnamespace App\\Controller;\n\nuse App\\Service\\Words;\nuse Cake\\Controller\\Controller;\n\nclass AppController extends Controller\n{\n    public function initialize(): void\n    {\n        $this->set('words', new Words());\n    }\n}\n",
+  'src/Service/Words.php': '<?php\n\nnamespace App\\Service;\n\nclass Words\n{\n    public function price(int $cents): string\n    {\n        return (new Money())->text($cents);\n    }\n}\n',
+  'src/Service/Money.php': '<?php\n\nnamespace App\\Service;\n\nclass Money\n{\n    public function text(int $cents): string\n    {\n        return (string) $cents;\n    }\n}\n',
+};
+const CHANGED = ['templates/element/loans.php', 'templates/layout/default.php', 'src/Model/Table/LoansTable.php', LONG];
+
 function requestPages(scratch, out) {
   const orders = ScratchRepo.ofExample(scratch, 'orders', 'php-laravel-shop', 'orders');
   write(orders.root, ORDERS);
@@ -32,7 +43,13 @@ function requestPages(scratch, out) {
   nested.git(['mv', 'bin', 'composer.json', 'config', 'plugins', 'src', 'templates', 'webroot', 'site/']);
   write(nested.root, NESTED);
   nested.commitAll();
-  const pages = { orders: out(scratch, 'orders.html'), nested: out(scratch, 'nested.html') };
+  const reading = ScratchRepo.ofExample(scratch, 'reading', 'php-cakephp-pages', 'reading');
+  write(reading.root, READING);
+  reading.commitAll();
+  for (const file of CHANGED) fs.appendFileSync(path.join(reading.root, file), '\n');
+  reading.commitAll();
+  const pages = { reading: out(scratch, 'reading.html'), orders: out(scratch, 'orders.html'), nested: out(scratch, 'nested.html') };
+  reading.run(['open', '--out', pages.reading, '--since', 'HEAD~1']);
   orders.run(['open', '--out', pages.orders]);
   nested.run(['open', '--out', pages.nested]);
   return pages;

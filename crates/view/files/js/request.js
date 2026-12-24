@@ -14,7 +14,8 @@ function pathIcon(folder) {
 // A name with a quiet final `/`, after its icon.
 function pathName(name, cls) {
   const folder = name.endsWith('/');
-  return [pathIcon(folder), element('span', cls, folder ? [name.slice(0, -1), element('span', 'slash', '/')] : name, { title: name })];
+  // The title of a box is its own tooltip.
+  return [pathIcon(folder), element('span', cls, folder ? [name.slice(0, -1), element('span', 'slash', '/')] : name, cls === 'label' ? null : { title: name })];
 }
 
 // An open folder, or a small item. `look` is the one of `boxGroup`.
@@ -22,12 +23,14 @@ function itemGroup(place, part, look) {
   const frame = place.look === 'frame';
   const quiet = place.height === QUIET_HEIGHT;
   const label = partName(part);
-  const words = [markWord('mark-word'), markWord('stale-word')];
+  const head = [pathName(place.name, 'label'), markWord('mark-word'), markWord('stale-word')];
   const end = frame ? look.insideCount > 0 && insideButton(look.insideCount, look.open)
     : place.text && element('span', 'item-text', withCode(place.text));
   return svgElement('g', boxAttributes(place, `box item ${frame ? 'open-folder' : 'small'}${quiet ? ' quiet-box' : ''}`, label, part.name), [
     svgElement('path', { class: 'shape', d: roundedRectangle(place.width, place.height, frame ? 8 : 2.5) }),
-    placedText({ width: place.width, height: frame ? 40 : place.height }, '', [pathName(place.name, 'label'), words, end]),
+    placedText({ width: place.width, height: frame ? 40 : place.height }, '',
+      // What does not fit goes to a line that is not seen: the name is never cut for it (D789).
+      frame || quiet ? [head, end] : element('div', 'item-line', [element('span', 'item-head', head), end])),
     svgElement('title', {}, label),
   ]);
 }

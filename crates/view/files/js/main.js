@@ -182,6 +182,7 @@ function startMap(data) {
       for (const { part } of quietPlaces(level.places, models.plain)) marks.boxes.set(part, quietMark(models.plain.nodes.get(part), models.plain.nodes));
       paintChange(svg, marks, frameOf(level.places, true));
     }
+    paintReach(svg, world, null);
     drawFacts();
     showLegendFor();
     const picture = pictureOf(placesOf(level, inChange()), inChange());
@@ -223,7 +224,10 @@ function startMap(data) {
     if (level || view) drawMap(level && !how.first);
     showTabs(state.view);
     impact = state.view === 'impact' && state.sel !== null ? impactMarks(levelOf(state.open), state.sel) : null;
-    if (state.view === 'impact') paintImpact(svg, impact);
+    if (state.view === 'impact') {
+      paintImpact(svg, impact);
+      paintReach(svg, world, drawn.get(state.sel));
+    }
     showSelection(svg, state.sel, state.view !== 'impact');
     showNote(note, data, change, state, how.notices || [], impact, state.sel === null ? '' : drawn.get(state.sel).label);
     tree.show({ ...state });
