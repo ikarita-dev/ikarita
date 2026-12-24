@@ -4,13 +4,13 @@
 //! time of the tests of D318. The goal of D387 (at most 1 second for the
 //! release build) is measured on the computer of the measures of 19a.
 
+use crate::count;
 use crate::harness::TestRepo;
-use crate::{alone, map_in_time};
 
 /// The extension, the template and the script of the file `n`, which
 /// imports the next file.
-fn component(n: usize) -> (String, String) {
-    let to = (n + 1) % 1_000;
+fn component(n: usize, all: usize) -> (String, String) {
+    let to = (n + 1) % all;
     let extension = ["vue", "svelte", "astro"][n % 3];
     let next = ["vue", "svelte", "astro"][to % 3];
     let template: String = (0..60)
@@ -34,21 +34,21 @@ fn component(n: usize) -> (String, String) {
     (format!("src/d{}/c{n}.{extension}", n % 20), text)
 }
 
-#[test]
-fn a_thousand_component_files_have_their_map_in_time() {
-    let _alone = alone();
-    let repo = TestRepo::new();
+pub fn write(repo: &TestRepo, all: usize) {
     repo.write(
         "package.json",
         r#"{ "name": "large", "dependencies": { "vue": "3", "svelte": "5", "astro": "5" } }"#,
     );
-    for n in 0..1_000 {
-        let (path, text) = component(n);
+    for n in 0..all {
+        let (path, text) = component(n, all);
         repo.write(&path, &text);
     }
-    repo.commit_all();
-    let ran = map_in_time(&repo, "components");
-    let parts = ran.stdout.matches("\"kind\": \"js-file\"").count()
-        + ran.stdout.matches("\"kind\":\"js-file\"").count();
-    assert_eq!(parts, 1_000, "each component file is a part");
+}
+
+pub fn check(map: &str, all: usize) {
+    assert_eq!(
+        count(map, "\"kind\":\"js-file\""),
+        all,
+        "each component file"
+    );
 }
