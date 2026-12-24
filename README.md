@@ -104,6 +104,23 @@ What ikarita does not find yet is in "Known limits".
 ikarita runs on macOS and Linux, on arm64 and x86-64. Windows is not
 supported yet.
 
+### Let your agent do it
+
+Paste this line into Claude Code, Codex or another coding agent, in your
+repository:
+
+```text
+Read https://ikarita.dev/setup.md and follow it.
+```
+
+The agent looks at what is there, shows you a list and stops. It installs
+after your yes, opens the map, and reports. Nothing is installed or changed
+until you say yes: no `sudo`, no password, and no change in your code. The
+[guide](https://ikarita.dev/guide/#agent) shows an example of the list, and
+you can read [setup.md](https://ikarita.dev/setup.md) before you paste it.
+
+### Or do it yourself
+
 On macOS and Linux, with no Rust:
 
 ```sh
@@ -140,9 +157,8 @@ ikarita needs git 2.31 or later. To read Rust code it also needs `cargo`,
 and to read Go code it needs `go`. TypeScript, JavaScript, Ruby and
 PHP need nothing more, not even Node.js, Ruby, PHP or Composer.
 
-To let a coding agent install ikarita and open the map for you, give it
-the [prompt for your agent](https://ikarita.dev/guide/use-it-with-your-agent#prompt).
-The page for agents is [llms.txt](https://ikarita.dev/llms.txt).
+The reference of the commands for an agent is
+[llms.txt](https://ikarita.dev/llms.txt).
 
 ### Binaries
 
