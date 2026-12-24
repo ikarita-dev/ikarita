@@ -1,20 +1,26 @@
 use ikarita_jsonc::inflect::Inflections;
 use ikarita_model::{Place, ReaderError};
 
-use super::{Drawn, Target, methods};
+use super::{Drawn, methods};
 use crate::cake::{is_cake, namespace};
 use crate::child::PhpFiles;
-use crate::entries::{PARTIAL, REFUSED, entry};
-use crate::parse::{Base, Chain, HOLE, Link, Script, Value};
+use crate::entries::{DYNAMIC, NOT_HELD, PARTIAL, REFUSED, entry};
+use crate::parse::{Base, Chain, HOLE, Link, Root, Script, Value};
 use crate::paths::{at_or_below, below, file_name, in_folder, is_skipped};
 use crate::run::Run;
 
+mod connect;
 mod controllers;
+mod expand;
+mod limits;
 mod resources;
 mod scope;
+mod template;
 
+use connect::{Call, Connected};
 use controllers::Controller;
 pub(crate) use controllers::{actions, controller};
+use limits::Limits;
 use scope::{Class, Goal, Scope};
 
 /// The pattern of a route of CakePHP (03c).
@@ -23,6 +29,7 @@ const VERBS: [&str; 7] = ["get", "post", "put", "patch", "delete", "options", "h
 
 /// The work on one App.
 struct Cake<'a> {
+    repo: &'a [String],
     files: &'a mut PhpFiles,
     /// The namespace of `src/`.
     space: String,
@@ -31,7 +38,16 @@ struct Cake<'a> {
     rules: Inflections,
     /// True before CakePHP 4: other words for the paths.
     old: bool,
+    /// True before CakePHP 5: `:id` is a key as `{id}`.
+    colons: bool,
     class: Class,
+    list: Vec<Connected>,
+    /// The files that are open now, for a file that includes itself.
+    open: Vec<String>,
+    /// The branches of the open file.
+    branches: Vec<(u32, u32)>,
+    main: bool,
+    maybe: bool,
     out: Drawn,
 }
 
@@ -57,12 +73,19 @@ pub(crate) fn draw(
         cake.version.as_deref()?.chars().find(char::is_ascii_digit)
     });
     let mut work = Cake {
+        repo,
         space: namespace(&run.apps, at, app).unwrap_or_else(|| "App".to_owned()),
         controllers: controllers::find(mine, files),
         files,
         rules: Inflections::default(),
         old: matches!(version, Some('2' | '3')),
+        colons: !version.is_some_and(|version| version >= '5'),
         class: Class::Plain,
+        list: Vec::new(),
+        open: Vec::new(),
+        branches: Vec::new(),
+        main: true,
+        maybe: false,
         out: Drawn::default(),
     };
     // The routes of the app, then those of each plugin inside it.
@@ -83,14 +106,16 @@ pub(crate) fn draw(
     }));
     for path in list {
         if repo.binary_search(&path).is_ok() {
-            work.file(&path)?;
+            let mut scope = Scope::new(work.class);
+            work.file(&path, &mut scope)?;
         }
+        work.main = false;
     }
-    Ok(work.out)
+    Ok(work.finish())
 }
 
 impl Cake<'_> {
-    fn file(&mut self, path: &String) -> Result<(), ReaderError> {
+    fn file(&mut self, path: &String, scope: &mut Scope) -> Result<(), ReaderError> {
         let Some(script) = self.files.script(path)?.cloned() else {
             let refused = entry(REFUSED, Some(Place::file(path)));
             self.out.entries.push(refused);
@@ -99,56 +124,73 @@ impl Cake<'_> {
         let Script {
             body,
             methods,
+            branches,
             partial,
         } = script;
         if partial && methods.is_empty() {
             let part = entry(PARTIAL, Some(Place::file(path)));
             self.out.entries.push(part);
         }
-        let mut scope = Scope::new(self.class);
-        self.body(path, &body, &mut scope);
+        let around = std::mem::replace(&mut self.branches, branches);
+        self.open.push(path.clone());
+        self.body(path, &body, scope)?;
         for (name, body) in &methods {
             if name == "routes" {
-                self.body(path, body, &mut Scope::new(self.class));
+                self.body(path, body, &mut Scope::new(self.class))?;
+            }
+        }
+        self.open.pop();
+        self.branches = around;
+        Ok(())
+    }
+
+    fn body(&mut self, file: &str, body: &[Value], scope: &mut Scope) -> Result<(), ReaderError> {
+        for value in body {
+            if !self.out.budget.steps(1) {
+                return Ok(());
+            }
+            match value {
+                Value::Chain(chain) => self.chain(file, chain, scope)?,
+                Value::Closure(inner) => self.body(file, inner, scope)?,
+                _ => {}
             }
         }
         Ok(())
     }
 
-    fn body(&mut self, file: &str, body: &[Value], scope: &mut Scope) {
-        for value in body {
-            if !self.out.budget.steps(1) {
-                return;
-            }
-            match value {
-                Value::Chain(chain) => self.chain(file, chain, scope),
-                Value::Closure(inner) => self.body(file, inner, scope),
-                _ => {}
-            }
+    fn chain(&mut self, file: &str, chain: &Chain, scope: &mut Scope) -> Result<(), ReaderError> {
+        if let (Base::Free, [link]) = (&chain.base, chain.links.as_slice())
+            && link.name == "require"
+        {
+            return self.include(file, link, scope);
         }
-    }
-
-    fn chain(&mut self, file: &str, chain: &Chain, scope: &mut Scope) {
         let builder = match &chain.base {
             Base::Var(_) => true,
             Base::Class(name) => name.rsplit('\\').next() == Some("Router"),
             _ => false,
         };
         for (at, link) in chain.links.iter().enumerate() {
-            if builder && self.link(file, link, &chain.links[at + 1..], scope) {
+            if builder && self.link(file, link, &chain.links[at + 1..], scope)? {
                 continue;
             }
             for arg in &link.args {
                 if let Value::Closure(body) = &arg.value {
-                    self.body(file, body, &mut scope.clone());
+                    self.body(file, body, &mut scope.clone())?;
                 }
             }
         }
+        Ok(())
     }
 
     /// One call of the route builder; false for a call that it does not
     /// know.
-    fn link(&mut self, file: &str, link: &Link, after: &[Link], scope: &mut Scope) -> bool {
+    fn link(
+        &mut self,
+        file: &str,
+        link: &Link,
+        after: &[Link],
+        scope: &mut Scope,
+    ) -> Result<bool, ReaderError> {
         let place = Place::line(file, link.line);
         let first = || link.arg(0, "name").map_or(HOLE.to_string(), Value::open);
         let options = link.args.get(1).map(|arg| &arg.value);
@@ -161,25 +203,30 @@ impl Cake<'_> {
             "setRouteClass" => scope.class = Class::of(link.args.first().map(|arg| &arg.value)),
             "scope" | "plugin" | "prefix" => {
                 let mut inner = scope.enter(&link.name, &first(), options, self.old);
-                self.body(file, body.unwrap_or_default(), &mut inner);
+                self.body(file, body.unwrap_or_default(), &mut inner)?;
             }
             "resources" => {
                 let mut inner = self.resources(&first(), options, &place, scope);
-                self.body(file, body.unwrap_or_default(), &mut inner);
+                self.body(file, body.unwrap_or_default(), &mut inner)?;
             }
             "fallbacks" => {
                 let mut inner = scope.clone();
                 if let Some(class) = link.args.first() {
                     inner.class = Class::of(Some(&class.value));
                 }
-                let any = methods(None);
+                let call = || Call {
+                    place: &place,
+                    scope: &inner,
+                    limits: Limits::default(),
+                    class: None,
+                };
                 let index = Goal {
                     action: Some("index".to_owned()),
                     ..inner.goal(None)
                 };
-                self.connect("/{controller}", &index, &any, &place, &inner);
+                self.connect("/{controller}", index, methods(None), call());
                 let each = inner.goal(None);
-                self.connect("/{controller}/{action}/*", &each, &any, &place, &inner);
+                self.connect("/{controller}/{action}/*", each, methods(None), call());
             }
             "redirect" => {}
             verb if verb == "connect" || VERBS.contains(&verb) => {
@@ -195,78 +242,63 @@ impl Cake<'_> {
                 } else {
                     vec![verb.to_ascii_uppercase()]
                 };
-                self.connect(&first(), &goal, &list, &place, scope);
+                // The third argument of `get` is a name.
+                let more = (verb == "connect")
+                    .then(|| link.arg(2, "options"))
+                    .flatten();
+                let class = more.and_then(|more| more.key("routeClass"));
+                let call = Call {
+                    place: &place,
+                    scope,
+                    limits: Limits::of(more, after),
+                    class: class.map(|class| Class::of(Some(class))),
+                };
+                self.connect(&first(), goal, list, call);
             }
-            _ => return false,
+            _ => return Ok(false),
         }
-        true
+        Ok(true)
     }
 
-    /// One route; a route with `{controller}` or `{action}` is one for each
-    /// controller and each action of its scope.
-    fn connect(&mut self, path: &str, goal: &Goal, list: &[String], place: &Place, scope: &Scope) {
-        let whole = scope.join(path);
-        let space = match &goal.plugin {
-            Some(plugin) => plugin.replace('/', "\\"),
-            None => self.space.clone(),
-        };
-        let mut folder = format!("{space}\\Controller\\");
-        if let Some(prefix) = &goal.prefix {
-            folder.push_str(&prefix.replace('/', "\\"));
-            folder.push('\\');
-        }
-        let holes = |name: &str| {
-            [format!("{{{name}}}"), format!(":{name}")]
-                .into_iter()
-                .find(|hole| whole.contains(hole.as_str()))
-        };
-        let (controller, action) = (holes("controller"), holes("action"));
-        if controller.is_none() && action.is_none() {
-            let target = match &goal.controller {
-                Some(name) => {
-                    let action = goal.action.clone().unwrap_or_else(|| "index".to_owned());
-                    Target::Class(format!("{folder}{name}Controller"), Some(action))
+    /// `require __DIR__ . '/routes/api.php'` in a file of routes: its code
+    /// runs in the same scope.
+    fn include(&mut self, file: &str, link: &Link, scope: &mut Scope) -> Result<(), ReaderError> {
+        let place = Place::line(file, link.line);
+        let path = match link.args.first().map(|arg| &arg.value) {
+            Some(Value::Path(Root::Dir(up), rest)) => {
+                let mut folder = file;
+                for _ in 0..=*up {
+                    folder = folder.rsplit_once('/').map_or("", |(before, _)| before);
                 }
-                None => Target::Unknown,
-            };
-            self.out.route(list, &whole, &target, place);
-            return;
-        }
-        let found: Vec<Controller> = self
-            .controllers
-            .iter()
-            .filter(|known| known.folder == folder)
-            .filter(|known| {
-                goal.controller
-                    .as_ref()
-                    .is_none_or(|name| *name == known.name)
-            })
-            .cloned()
-            .collect();
-        for known in found {
-            let mut path = whole.clone();
-            if let Some(hole) = &controller {
-                path = path.replace(hole.as_str(), &scope.class.controller(&known.name));
+                Some(in_folder(folder, rest.trim_start_matches('/')))
             }
-            let class = format!("{folder}{}Controller", known.name);
-            let Some(hole) = &action else {
-                let name = goal.action.clone().unwrap_or_else(|| "index".to_owned());
-                if known.actions.contains(&name) {
-                    let target = Target::Class(class, Some(name));
-                    self.out.route(list, &path, &target, place);
-                }
-                continue;
-            };
-            for name in &known.actions {
-                // `/orders/index` is `/orders` too.
-                if name == "index" && controller.is_some() {
-                    continue;
-                }
-                let path = path.replace(hole.as_str(), &scope.class.action(name));
-                let target = Target::Class(class.clone(), Some(name.clone()));
-                self.out.route(list, &path, &target, place);
-            }
+            // `CONFIG . 'routes/api.php'`: the folder of `config/routes.php`.
+            Some(Value::Text(text)) => text
+                .strip_prefix(HOLE)
+                .filter(|rest| !rest.contains(HOLE) && !rest.is_empty())
+                .and_then(|rest| {
+                    let folder = file.rfind("config/").map(|at| &file[..at + 6])?;
+                    Some(in_folder(folder, rest.trim_start_matches('/')))
+                }),
+            _ => None,
+        };
+        let Some(path) = path else {
+            self.out.entries.push(entry(DYNAMIC, Some(place)));
+            return Ok(());
+        };
+        if self.repo.binary_search(&path).is_err() {
+            self.out.entries.push(entry(NOT_HELD, Some(place)));
+            return Ok(());
         }
+        if self.open.contains(&path) {
+            return Ok(());
+        }
+        let around = |(first, last): &(u32, u32)| (*first..=*last).contains(&link.line);
+        let maybe = self.maybe;
+        self.maybe |= self.branches.iter().any(around);
+        let done = self.file(&path, scope);
+        self.maybe = maybe;
+        done
     }
 }
 

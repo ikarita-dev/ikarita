@@ -26,6 +26,37 @@ impl Class {
         }
     }
 
+    /// The name of a class from the name that a route gives: the route class
+    /// changes `order-items` into `OrderItems`.
+    pub(super) fn class_name(self, name: &str) -> String {
+        match self {
+            Class::Dashed => camel(name, &['-']),
+            Class::Inflected => camel(name, &['_']),
+            Class::Plain => name.to_owned(),
+        }
+    }
+
+    /// The name of a method from the name that a route gives.
+    pub(super) fn method_name(self, name: &str) -> String {
+        if self != Class::Dashed {
+            return name.to_owned();
+        }
+        let name = camel(name, &['-', '_']);
+        let mut chars = name.chars();
+        chars.next().map_or(String::new(), |first| {
+            first.to_lowercase().chain(chars).collect()
+        })
+    }
+
+    /// True when the address of an action comes back as its name:
+    /// `DashedRoute` reads `add-plant` and `add_plant` as `addPlant`, so no
+    /// address reaches a method `add_plant`. Before CakePHP 4 the capital
+    /// letters do not count.
+    pub(super) fn reaches(self, action: &str, old: bool) -> bool {
+        let name = self.method_name(action);
+        name == action || old && name.eq_ignore_ascii_case(action)
+    }
+
     pub(super) fn controller(self, name: &str) -> String {
         match self {
             Class::Dashed => delimited(name, '-'),
@@ -49,6 +80,8 @@ pub(super) struct Goal {
     pub prefix: Option<String>,
     pub controller: Option<String>,
     pub action: Option<String>,
+    /// True when the text of the code does not say the target.
+    pub open: bool,
 }
 
 /// What the scopes around a route give it.
@@ -59,22 +92,24 @@ pub(super) struct Scope {
     goal: Goal,
 }
 
+/// The words between the signs, each with a capital letter and no sign.
+fn camel(name: &str, signs: &[char]) -> String {
+    name.split(signs)
+        .map(|word| {
+            let mut chars = word.chars();
+            chars.next().map_or(String::new(), |first| {
+                first.to_uppercase().chain(chars).collect()
+            })
+        })
+        .collect()
+}
+
 /// A prefix as a folder of controllers: `admin/my_area` is `Admin/MyArea`.
 fn folder(prefix: &str) -> String {
     prefix
         .trim_matches('/')
         .split('/')
-        .map(|piece| {
-            piece
-                .split(['_', '-'])
-                .map(|word| {
-                    let mut chars = word.chars();
-                    chars.next().map_or(String::new(), |first| {
-                        first.to_uppercase().chain(chars).collect()
-                    })
-                })
-                .collect::<String>()
-        })
+        .map(|piece| camel(piece, &['_', '-']))
         .collect::<Vec<_>>()
         .join("/")
 }
@@ -98,16 +133,18 @@ impl Scope {
         }
     }
 
-    /// A path of the scope, as CakePHP joins them.
+    /// A path of the scope, as CakePHP joins them: it adds no `/`. A path
+    /// with no `/` at its start answers no request.
     pub(super) fn join(&self, path: &str) -> String {
         let start = if path.starts_with(HOLE) { "/" } else { "" };
         let mut whole = format!("{}{start}{path}", self.path);
         while whole.contains("//") {
             whole = whole.replace("//", "/");
         }
-        let short = whole.trim_end_matches('/');
-        let short = short.strip_prefix('/').unwrap_or(short);
-        format!("/{short}")
+        match whole.trim_end_matches('/') {
+            "" => "/".to_owned(),
+            short => short.to_owned(),
+        }
     }
 
     /// The scope of `scope('/p', …)`, `prefix('Admin', …)` and
@@ -144,7 +181,15 @@ impl Scope {
             "plugin" => inner.goal.plugin = Some(name.to_owned()),
             _ => {}
         }
-        inner.path = self.join(&format!("/{own}"));
+        let own = if own.starts_with(HOLE) {
+            format!("/{own}")
+        } else {
+            own
+        };
+        inner.path = match self.path.as_str() {
+            "/" => own,
+            outer => format!("{outer}{own}"),
+        };
         inner
     }
 
@@ -177,7 +222,8 @@ impl Scope {
                 goal.controller = named(list, "controller").flatten();
                 goal.action = named(list, "action").flatten();
             }
-            _ => {}
+            None | Some(Value::Closure(_)) => {}
+            Some(_) => goal.open = true,
         }
         goal
     }
