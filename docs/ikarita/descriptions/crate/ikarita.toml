@@ -1,5 +1,12 @@
 # The descriptions of the parts of ikarita. Write them with: ikarita describe
 
+["module:ikarita::description_file::renew"]
+text = "Keeps a description current when only the version of ikarita changed. A newer version can find more in a part, so the part gets another hash with no change of its code. This module gives such an entry its new hash, with the page and the code of HEAD as the proof (29a, D760)."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T18:59:44+09:00
+commit = "aa2b1c746b161f4fb5b37e1e1fb1bc8b807920e8"
+code = "sha256:a20707aa2b8dbc82"
+
 ["module:ikarita::tree_json"]
 text = "Gives the list \"Parts\" the paths and changes of git, and writes its rows into the snapshot of the page."
 by = "claude-code/claude-opus-5-6"

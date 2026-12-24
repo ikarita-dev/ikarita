@@ -31,10 +31,10 @@ None.
 ## Uses
 
 - [content folder `skill`](../data-store/content-folder-skill.md) · approximate · reads `skill`, 1 relation of a part inside · [`src/skill.rs:19`](../../../src/skill.rs#L19)
-- [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, and 32 relations of parts inside · [`Cargo.toml:87`](../../../Cargo.toml#L87)
+- [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, and 33 relations of parts inside · [`Cargo.toml:87`](../../../Cargo.toml#L87)
 - [crate `ikarita-exec`](ikarita-exec.md) · exact · Cargo dependency, path in the code, and 9 relations of parts inside · [`Cargo.toml:88`](../../../Cargo.toml#L88)
-- [crate `ikarita-git`](ikarita-git.md) · exact · Cargo dependency, and 22 relations of parts inside · [`Cargo.toml:89`](../../../Cargo.toml#L89)
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 83 relations of parts inside · [`Cargo.toml:79`](../../../Cargo.toml#L79)
+- [crate `ikarita-git`](ikarita-git.md) · exact · Cargo dependency, and 23 relations of parts inside · [`Cargo.toml:89`](../../../Cargo.toml#L89)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 84 relations of parts inside · [`Cargo.toml:79`](../../../Cargo.toml#L79)
 - [crate `ikarita-reader-go`](ikarita-reader-go.md) · exact · Cargo dependency, and 1 relation of a part inside · [`Cargo.toml:81`](../../../Cargo.toml#L81)
 - [crate `ikarita-reader-js`](ikarita-reader-js.md) · exact · Cargo dependency, and 1 relation of a part inside · [`Cargo.toml:83`](../../../Cargo.toml#L83)
 - [crate `ikarita-reader-php`](ikarita-reader-php.md) · exact · Cargo dependency · [`Cargo.toml:85`](../../../Cargo.toml#L85)
@@ -57,7 +57,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 33 parts inside, 9 related parts outside and 197 relations.
+This part has 33 parts inside, 9 related parts outside and 198 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -92,7 +92,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 6
 
-- [module `ikarita::description_file`](ikarita/description_file.md) · The description files of `docs/<name>/descriptions/` (29a, D513): descriptions of parts outside the code files, with who wrote each text, when, and for which code. · uses 13, used by 5
+- [module `ikarita::description_file`](ikarita/description_file.md) · The description files of `docs/<name>/descriptions/` (29a, D513): descriptions of parts outside the code files, with who wrote each text, when, and for which code. · uses 14, used by 5
 - [module `ikarita::descriptions`](ikarita/descriptions.md) · The rule of the descriptions (10b, 11a, D341 to D343, D594): the parts that a change touches and that have no description. · uses 9, used by 2
 - [module `ikarita::folder`](ikarita/folder.md) · The files of the map folder `docs/<name>/` (09a, which files are files of the tool): each file of the tree in the folder is a file of the tool, a foreign file, or a temporary file that a run left. · uses 3, used by 7
 
@@ -121,4 +121,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita::shown`](ikarita/shown.md) · The rule of the characters that cannot be printed (10a, "Standard output and standard error"): in a line of text, each control character and each other character that cannot be printed is its escape, so that a file name cannot add a line, move the cursor or change a colour. · uses 0, used by 7
 - [module `ikarita::snapshot_map`](ikarita/snapshot_map.md) · The map data in a snapshot (14a, "The map data in the snapshot"; D162): the map data of 02c, in its key order, without the keys that the page never reads: `kind`, `span` and `files` of a part, `place` and `lastLine` of a text of a description, and `pattern` of an entry point and of a page. · uses 1, used by 3
 - [module `ikarita::tree_json`](ikarita/tree_json.md) · Gives the list "Parts" the paths and changes of git, and writes its rows into the snapshot of the page. · uses 2, used by 2
-- [module `ikarita::version`](ikarita/version.md) · The versions of a map (11c, "The versions"): `x-<name>-version` of the README, compared with the version of the tool by the rules of SemVer 2.0 (D157). · uses 1, used by 5
+- [module `ikarita::version`](ikarita/version.md) · The versions of a map (11c, "The versions"): `x-<name>-version` of the README, compared with the version of the tool by the rules of SemVer 2.0 (D157). · uses 1, used by 6

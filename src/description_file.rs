@@ -5,6 +5,7 @@ mod format;
 mod keep;
 mod moves;
 mod part;
+mod renew;
 #[cfg(test)]
 mod tests;
 
@@ -24,7 +25,7 @@ use crate::setup::safe_write::{writable_place, write_file};
 
 pub use edit::{Moment, Working, person};
 pub use format::{DescriptionFile, FileEntry, HEADER, by_rule};
-pub use keep::{Kept, keep, warn_orphans};
+pub use keep::{Kept, keep, keep_commit, warn_orphans};
 pub use moves::{Gone, Head, Moved, settle};
 pub use part::{NotFound, argument_of, find, label_of};
 

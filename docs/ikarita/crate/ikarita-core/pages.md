@@ -36,7 +36,7 @@ Indirect: 7 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-core::entries`](entries.md) · approximate · `use` line · [`crates/core/src/entries.rs:12`](../../../../crates/core/src/entries.rs#L12)
+- [module `ikarita-core::entries`](entries.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/entries.rs:12`](../../../../crates/core/src/entries.rs#L12)
 
 ## Neighbours
 
@@ -44,7 +44,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 11 parts inside, 7 related parts outside and 42 relations.
+This part has 11 parts inside, 8 related parts outside and 43 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -70,5 +70,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 4
 
-- [module `ikarita-core::pages::text`](pages/text.md) · Text from the code in a page (09a, "A YAML string"; 09c, "Links", "Text from the code"): the code span, the YAML string, the summary on one line, the targets of the links and the quote of a doc comment. · uses 1, used by 6
+- [module `ikarita-core::pages::text`](pages/text.md) · Text from the code in a page (09a, "A YAML string"; 09c, "Links", "Text from the code"): the code span, the YAML string, the summary on one line, the targets of the links and the quote of a doc comment. · uses 1, used by 7
 - [module `ikarita-core::pages::words`](pages/words.md) · The words of a page (09b, "The words of a page"), the name and the title of a part, and its summary (09a, "The description in the header"). · uses 4, used by 6

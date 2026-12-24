@@ -12,7 +12,8 @@ use super::events::{Failure, State, merge_record, version_rule};
 use super::folder::map_into_folder;
 use super::job::{adopt_job, raise_in_index, repair_job_index};
 use crate::commands::first_map::raise;
-use crate::commands::{Run, add_map, map_of_tree};
+use crate::commands::{Run, add_map};
+use crate::description_file::keep_commit;
 use crate::errors::ErrorMessage;
 use crate::messages::{commit_replaced, of_git};
 use crate::repository::Repository;
@@ -102,8 +103,11 @@ pub fn post_commit(
         root: export.tree.clone(),
         files: export.files.clone(),
     };
-    let (files, actions, map) =
-        map_into_folder(run, repository, map_of_tree(&tree, run, &stamp.version)?)?;
+    // The older map of an update is the one of the commit before this one.
+    let kept = keep_commit(run, repository, &tree, &stamp, "HEAD^")?;
+    kept.put_in_index(repository, Some(&export.index))?;
+    let made = (kept.made.clone(), kept.files.clone());
+    let (files, actions, map) = map_into_folder(run, repository, made)?;
     state.files = actions;
     add_map(repository, Some(&export.index), &files)?;
     if let Some(old) = &raised {
@@ -117,7 +121,10 @@ pub fn post_commit(
         .write_tree(root, Some(&export.index))
         .map_err(git_error)?;
     replace(run, repository, &tree, state)?;
-    after_replace(run, repository, &files, raised.is_some()).map_err(|error| {
+    let after = kept
+        .write_index(repository)
+        .and_then(|()| after_replace(run, repository, &files, raised.is_some()));
+    after.map_err(|error| {
         let mut paths = vec![map_folder()];
         if raised.is_some() {
             paths.push(job_path());

@@ -45,7 +45,8 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`src/commands/open/page_file.rs:97`](../../src/commands/open/page_file.rs#L97)
   - [`src/comment_reader.rs:100`](../../src/comment_reader.rs#L100)
   - [`src/compare.rs:83`](../../src/compare.rs#L83)
-  - [`src/description_file.rs:98`](../../src/description_file.rs#L98)
+  - [`src/description_file.rs:99`](../../src/description_file.rs#L99)
+  - [`src/description_file/renew.rs:138`](../../src/description_file/renew.rs#L138)
   - [`src/folder.rs:130`](../../src/folder.rs#L130)
   - [`src/history/ages/cache.rs:72`](../../src/history/ages/cache.rs#L72)
   - [`src/history/ages/calls.rs:41`](../../src/history/ages/calls.rs#L41)
@@ -53,7 +54,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`src/history/map_cache.rs:66`](../../src/history/map_cache.rs#L66)
   - [`src/history/old_map.rs:118`](../../src/history/old_map.rs#L118)
   - [`src/hook/events.rs:144`](../../src/hook/events.rs#L144)
-  - [`src/hook/replace.rs:35`](../../src/hook/replace.rs#L35)
+  - [`src/hook/replace.rs:36`](../../src/hook/replace.rs#L36)
   - [`src/merge_driver.rs:33`](../../src/merge_driver.rs#L33)
   - [`src/serve/describe.rs:46`](../../src/serve/describe.rs#L46)
   - [`src/settings.rs:39`](../../src/settings.rs#L39)
@@ -90,7 +91,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-0 of 637 parts have no description.
+0 of 638 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 

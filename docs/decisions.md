@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T18:26:34+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T19:57:50+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -673,6 +673,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D756 | 2026-12-24 | **In the change view, a file and a folder with no part have the sign of git** (new, changed, removed), and each closed row with a mark inside shows the light `~`. At the start, each folder above an App is open; the rule of at most five code parts of D167 goes. It extends D107 and D167. Proposed by the lead; the owner has not confirmed it. |
 | D757 | 2026-12-24 | **The name of a file that is in no commit never leaves the computer, when no part comes from it.** The local page shows it as new; `share`, `open --out` and the button `Share` leave it out. D749 says that a share holds the names of all files of the list: this row makes the exception, because a person does not expect that a file that they never committed is in a link. `share`, the message of the button and the privacy page say that a shared map holds the names of the files. It changes rule 7 of 14a. Proposed by the lead; the owner has not confirmed it. |
 | D758 | 2026-12-24 | **A reason in the list "Parts" never repeats the name of its row.** The row `templates/` said `templates`, which tells a person nothing. A template that gives HTML now says `HTML of the app`. When a reason is the name of the row, or its singular or plural, the row shows another word with the same meaning (`migrations/`: `changes of the database`), else no reason (12d). It extends D754. Proposed by the lead; the owner has not confirmed it. |
+| D760 | 2026-12-24 | **An update of the tool does not make a text old.** When `map` or the hook writes over the map of an older version, an entry gets the hash of now if the page at `HEAD` says that its text is current and this version gives the part the same hash at `HEAD` and now. Else it stays. Only `code` changes. The compare is of two hashes of this version and not of the changed files: so a file that goes counts, and a comment does not. `0.1.0-alpha.26` moves the files of a served folder out of the App, so without this rule each such App would say "The code changed after this text" (29a, "An update of the tool"). Proposed by the lead; the owner has not confirmed it. |
 
 # Notes
 

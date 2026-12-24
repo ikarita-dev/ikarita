@@ -4,7 +4,7 @@ title: "ikarita spec 28b — content folders and static folders: the needs, the 
 description: "What the model, the core and the page need for the content folders (data parts on level 1) and the static folders (parts inside their App) of 28a, and for the fact `shown at`; the example repositories and the tests that the worker adds; the size of the page; the order of work; the places of the decisions. The owner accepted the design on 2026-12-23; release A (JavaScript and Ruby) is built."
 tags: [ikarita, spec, content, static, map-every-piece]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T16:53:32+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T18:58:22+09:00" }
 ---
 
 This file is the second of two files on the pieces of an app that are
@@ -142,6 +142,18 @@ browser tests see both kinds in `content-next` and `content-cases`.
   Next.js app with a content folder, an Astro website, a Rails app. The
   worker reports the new boxes, each `shown-at`, and the time of
   `ikarita map` before and after.
+
+## Public repositories, compared by hand
+
+The worker that built release B compared the folder boxes of public
+repositories with their code by hand, on 2026-12-24:
+
+| Folders of | Right | Wrong | Missing |
+| --- | --- | --- | --- |
+| Go | 15 | 0 | 0 |
+| Rust | 11 | 0 | 2 (tabby: the `include_str!` is inside `lazy_static!`, and the reader does not look inside macro calls) |
+| Cloudflare Workers | 11 | 0 | 0 |
+| All | 37 | 0 | 2 |
 
 # The order of work
 
