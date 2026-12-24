@@ -33,7 +33,7 @@ type Read = CodeRead<String, usize>;
 
 fn content(bytes: &[u8]) -> Read {
     CodeServer::<FirstLine>::new(".".into())
-        .content(bytes, false)
+        .content("a.code", bytes, false)
         .0
         .expect("a reply")
 }

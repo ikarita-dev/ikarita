@@ -27,7 +27,7 @@ None.
 - [module `ikarita-reader-python::parse`](parse.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-python/src/manifest.rs:1`](../../../../crates/reader-python/src/manifest.rs#L1)
 - [module `ikarita-reader-python::paths`](paths.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/reader-python/src/manifest.rs:2`](../../../../crates/reader-python/src/manifest.rs#L2)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Used by
 

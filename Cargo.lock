@@ -695,6 +695,7 @@ version = "0.1.0-alpha.20"
 dependencies = [
  "ikarita-model",
  "serde",
+ "serde_json",
  "toml_edit",
  "tree-sitter",
  "tree-sitter-python",

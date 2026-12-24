@@ -24,7 +24,9 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-python/src/parse.rs:3`](../../../../crates/reader-python/src/parse.rs#L3)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-python/src/parse.rs:4`](../../../../crates/reader-python/src/parse.rs#L4)
+- [module `ikarita-reader-python::notebook`](notebook.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse.rs:8`](../../../../crates/reader-python/src/parse.rs#L8)
+- [module `ikarita-reader-python::paths`](paths.md) · approximate · `use` line · [`crates/reader-python/src/parse.rs:9`](../../../../crates/reader-python/src/parse.rs#L9)
 
 ## Used by
 
@@ -37,6 +39,7 @@ None.
 - [module `ikarita-reader-python::jobs`](jobs.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/jobs.rs:11`](../../../../crates/reader-python/src/jobs.rs#L11)
 - [module `ikarita-reader-python::look`](look.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/look.rs:4`](../../../../crates/reader-python/src/look.rs#L4)
 - [module `ikarita-reader-python::manifest`](manifest.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-python/src/manifest.rs:1`](../../../../crates/reader-python/src/manifest.rs#L1)
+- [module `ikarita-reader-python::notebook`](notebook.md) · approximate · `use` line · [`crates/reader-python/src/notebook.rs:5`](../../../../crates/reader-python/src/notebook.rs#L5)
 - [module `ikarita-reader-python::pages`](pages.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-python/src/pages.rs:7`](../../../../crates/reader-python/src/pages.rs#L7)
 - [module `ikarita-reader-python::reads`](reads.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/reads.rs:7`](../../../../crates/reader-python/src/reads.rs#L7)
 - [module `ikarita-reader-python::resolve`](resolve.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-python/src/resolve.rs:5`](../../../../crates/reader-python/src/resolve.rs#L5)

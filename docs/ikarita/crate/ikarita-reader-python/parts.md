@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Makes the parts of a Python App: its box, its folders and its files, with their words, labels and descriptions.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4d469bb.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4d469bb. The code changed after this text.
 
 ## Entry points and pages
 
@@ -34,7 +34,7 @@ None.
 - [module `ikarita-reader-python::statics`](statics.md) · approximate · `use` line · [`crates/reader-python/src/parts.rs:16`](../../../../crates/reader-python/src/parts.rs#L16)
 - [module `ikarita-reader-python::words`](words.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parts.rs:17`](../../../../crates/reader-python/src/parts.rs#L17)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Used by
 

@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Runs the reader: it finds the Apps, parses the kept files, and brings back a left-out file that kept code imports.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4d469bb.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4d469bb. The code changed after this text.
 
 ## Entry points and pages
 
@@ -31,7 +31,7 @@ None.
 - [module `ikarita-reader-python::paths`](paths.md) · approximate · `use` line · [`crates/reader-python/src/run.rs:8`](../../../../crates/reader-python/src/run.rs#L8)
 - [module `ikarita-reader-python::resolve`](resolve.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/run.rs:9`](../../../../crates/reader-python/src/run.rs#L9)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Used by
 

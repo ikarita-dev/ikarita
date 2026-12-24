@@ -29,7 +29,7 @@ None.
 - [module `ikarita-reader-python::parse`](parse.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-python/src/resolve.rs:5`](../../../../crates/reader-python/src/resolve.rs#L5)
 - [module `ikarita-reader-python::paths`](paths.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-python/src/resolve.rs:6`](../../../../crates/reader-python/src/resolve.rs#L6)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 

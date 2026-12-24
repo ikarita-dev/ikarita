@@ -3,7 +3,10 @@ use std::collections::{BTreeMap, BTreeSet};
 use ikarita_model::LeftOutReason;
 
 use crate::apps::{Apps, Source};
-use crate::paths::{Repo, at_or_below, file_name, folder_of, folders_below, in_folder, is_python};
+use crate::paths::{
+    Repo, at_or_below, file_name, folder_of, folders_below, in_folder, is_code, is_notebook,
+    is_python,
+};
 
 const THIRD_PARTY: [&str; 7] = [
     "site-packages",
@@ -60,7 +63,7 @@ pub(crate) struct Code {
 pub(crate) fn plan(repo: &Repo<'_>, apps: &Apps) -> (BTreeMap<String, Code>, BTreeSet<String>) {
     let mut plan = BTreeMap::new();
     let mut loose = BTreeSet::new();
-    for path in repo.files.iter().filter(|path| is_python(path)) {
+    for path in repo.files.iter().filter(|path| is_code(path)) {
         let Some(app) = apps.owner(path) else {
             if by_path(repo, ".", path).is_none() {
                 loose.insert(path.clone());
@@ -104,11 +107,40 @@ pub(crate) fn by_folder(repo: &Repo<'_>, base: &str, path: &str) -> Option<LeftO
         || (any(&["templates", "cookiecutter"]) && !is_python(path))
     {
         Some(LeftOutReason::Examples)
+    } else if is_notebook(path) && is_translated(repo, base, &names) {
+        Some(LeftOutReason::Built)
     } else if any(&["migrations"]) || is_alembic(repo, path) {
         Some(LeftOutReason::Scripts)
     } else {
         None
     }
+}
+
+/// True for a copy in another language: below `translations/`, in a folder
+/// whose name is the code of a language (`fr`, `pt-br`) and that has others
+/// beside it (32g).
+fn is_translated(repo: &Repo<'_>, base: &str, names: &[&str]) -> bool {
+    let code = |name: &str| {
+        let mut parts = name.split(['-', '_']);
+        parts.next().is_some_and(|first| first.len() == 2)
+            && parts.all(|part| (2..=4).contains(&part.len()))
+            && name.is_ascii()
+    };
+    let Some(at) = names.iter().position(|name| *name == "translations") else {
+        return false;
+    };
+    let above = names[..=at]
+        .iter()
+        .fold(base.to_owned(), |folder, name| in_folder(&folder, name));
+    let start = format!("{above}/");
+    let first = repo.files.partition_point(|file| *file < start);
+    let languages: BTreeSet<&str> = repo.files[first..]
+        .iter()
+        .map_while(|file| file.strip_prefix(&start)?.split_once('/'))
+        .map(|(language, _)| language)
+        .filter(|language| code(language))
+        .collect();
+    languages.len() > 1 && names.get(at + 1).is_some_and(|name| code(name))
 }
 
 /// True for the revisions of Alembic: `versions/` beside an `env.py`, and

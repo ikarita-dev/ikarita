@@ -31,7 +31,7 @@ None.
 - [module `ikarita-reader-python::paths`](paths.md) · approximate · 1 relation of a part inside · [`crates/reader-python/src/routes/starts.rs:5`](../../../../crates/reader-python/src/routes/starts.rs#L5)
 - [module `ikarita-reader-python::resolve`](resolve.md) · approximate · 2 relations of parts inside · [`crates/reader-python/src/routes/django.rs:13`](../../../../crates/reader-python/src/routes/django.rs#L13)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Used by
 

@@ -1,0 +1,300 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "content-folder:data",
+        "boxes": [
+          {
+            "part": "python-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:.",
+            "to": "content-folder:data",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:.",
+        "boxes": [
+          {
+            "part": "content-folder:data",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:bird-names.dev",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:.",
+            "to": "content-folder:data",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-app:.",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-app:.",
+            "to": "web-address:bird-names.dev",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:openai",
+        "boxes": [
+          {
+            "part": "python-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:.",
+            "to": "service:openai",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "web-address:bird-names.dev",
+        "boxes": [
+          {
+            "part": "python-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:.",
+            "to": "web-address:bird-names.dev",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-app:.",
+    "selected": [
+      {
+        "part": "content-folder:data",
+        "boxes": [
+          {
+            "part": "python-notebook:01_count_birds.ipynb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-notebook:01_count_birds.ipynb",
+            "to": "content-folder:data",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:.",
+        "boxes": [
+          {
+            "part": "content-folder:data",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:bird-names.dev",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-notebook:01_count_birds.ipynb",
+            "to": "content-folder:data",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-notebook:02_ask_a_model.ipynb",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-notebook:02_ask_a_model.ipynb",
+            "to": "web-address:bird-names.dev",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:lib",
+        "boxes": [
+          {
+            "part": "python-notebook:01_count_birds.ipynb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-notebook:01_count_birds.ipynb",
+            "to": "python-folder:lib",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-notebook:01_count_birds.ipynb",
+        "boxes": [
+          {
+            "part": "content-folder:data",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-notebook:01_count_birds.ipynb",
+            "to": "content-folder:data",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-notebook:01_count_birds.ipynb",
+            "to": "python-folder:lib",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-notebook:02_ask_a_model.ipynb",
+        "boxes": [
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:bird-names.dev",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-notebook:02_ask_a_model.ipynb",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-notebook:02_ask_a_model.ipynb",
+            "to": "web-address:bird-names.dev",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-notebook:03_only_text.ipynb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "service:openai",
+        "boxes": [
+          {
+            "part": "python-notebook:02_ask_a_model.ipynb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-notebook:02_ask_a_model.ipynb",
+            "to": "service:openai",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "web-address:bird-names.dev",
+        "boxes": [
+          {
+            "part": "python-notebook:02_ask_a_model.ipynb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-notebook:02_ask_a_model.ipynb",
+            "to": "web-address:bird-names.dev",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:lib",
+    "selected": [
+      {
+        "part": "python-file:lib/clean.py",
+        "boxes": [
+          {
+            "part": "python-notebook:01_count_birds.ipynb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-notebook:01_count_birds.ipynb",
+            "to": "python-file:lib/clean.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:lib",
+        "boxes": [
+          {
+            "part": "python-notebook:01_count_birds.ipynb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-notebook:01_count_birds.ipynb",
+            "to": "python-file:lib/clean.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-notebook:01_count_birds.ipynb",
+        "boxes": [
+          {
+            "part": "python-file:lib/clean.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-notebook:01_count_birds.ipynb",
+            "to": "python-file:lib/clean.py",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

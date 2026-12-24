@@ -2,7 +2,7 @@ use std::collections::HashMap;
 use std::io::Read as _;
 use std::path::PathBuf;
 
-use super::{CODE_LIMIT, CodeParser, CodeRead, CodeServer, Failure, ReadOf, Request};
+use super::{CodeParser, CodeRead, CodeServer, Failure, ReadOf, Request};
 use crate::parse::{ParseChannel, ParseServer as _, ParseStop, time_limit};
 use crate::parse_bound::ParseBound;
 use crate::runner::ReaderError;
@@ -140,7 +140,7 @@ impl<P: CodeParser> CodeFiles<P> {
             return 0;
         }
         std::fs::metadata(self.here.root.join(path))
-            .map_or(0, |meta| meta.len().min(CODE_LIMIT + 1))
+            .map_or(0, |meta| meta.len().min(P::limit(path) + 1))
     }
 
     /// Parses the files of one request. When the child stops, each file
@@ -181,7 +181,7 @@ impl<P: CodeParser> CodeFiles<P> {
             let mut reads = Vec::with_capacity(files.len());
             for path in files {
                 let bytes = memory.get(path).cloned().unwrap_or_default();
-                reads.push(self.here.content(&bytes, scripts).0?);
+                reads.push(self.here.content(path, &bytes, scripts).0?);
             }
             return Ok(Some(reads));
         }

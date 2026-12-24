@@ -32,7 +32,7 @@ None.
 - [module `ikarita-reader-python::parts`](parts.md) · approximate · `use` line · [`crates/reader-python/src/jobs.rs:12`](../../../../crates/reader-python/src/jobs.rs#L12)
 - [module `ikarita-reader-python::resolve`](resolve.md) · approximate · `use` line · [`crates/reader-python/src/jobs.rs:13`](../../../../crates/reader-python/src/jobs.rs#L13)
 
-Indirect: 8 more parts, through the parts above.
+Indirect: 9 more parts, through the parts above.
 
 ## Used by
 

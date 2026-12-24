@@ -32,7 +32,7 @@ None.
 - [module `ikarita-reader-python::routes`](routes.md) · approximate · 1 relation of a part inside · [`crates/reader-python/src/pages.rs:11`](../../../../crates/reader-python/src/pages.rs#L11)
 - [module `ikarita-reader-python::statics`](statics.md) · approximate · `use` line · [`crates/reader-python/src/pages.rs:12`](../../../../crates/reader-python/src/pages.rs#L12)
 
-Indirect: 9 more parts, through the parts above.
+Indirect: 10 more parts, through the parts above.
 
 ## Used by
 

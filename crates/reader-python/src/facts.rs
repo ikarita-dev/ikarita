@@ -3,7 +3,7 @@ use std::collections::BTreeSet;
 use ikarita_model::{FOLDER_NOT_FIXED, Facts, Place, ReaderError};
 
 use crate::apps::{PyFiles, Source};
-use crate::entries::{self, LATER, OVER_FILES, SERVER_CRON, STRINGS, UNREADABLE, entry};
+use crate::entries::{self, FOREIGN, OVER_FILES, SERVER_CRON, STRINGS, UNREADABLE, entry};
 use crate::entry_points;
 use crate::jobs::jobs;
 use crate::keep::{Plan, by_folder, by_path};
@@ -11,7 +11,7 @@ use crate::kinds::PYTHON_APP;
 use crate::lines::lines;
 use crate::look::Look;
 use crate::parts::{name, parts};
-use crate::paths::{Repo, is_python};
+use crate::paths::{Repo, is_code};
 use crate::reads;
 use crate::resolve::{Modules, Search};
 use crate::run::{Run, packages};
@@ -60,6 +60,13 @@ pub(crate) fn facts(repo: &Repo<'_>, run: &Run, files: &PyFiles) -> Result<Facts
         .iter()
         .filter(|(path, code)| code.plan == Plan::Outside && by_path(repo, ".", path).is_none())
         .map(|(path, _)| path);
+    let is_foreign = |path: &&String| files.code(path).is_some_and(|file| file.foreign);
+    let (foreign, beside): (Vec<_>, Vec<_>) = beside.partition(is_foreign);
+    list.extend(
+        foreign
+            .iter()
+            .map(|path| entry(FOREIGN, Some(Place::file(path)))),
+    );
     list.extend(entries::loose(run.loose.iter().chain(beside)));
     list.extend(
         run.apps
@@ -69,7 +76,6 @@ pub(crate) fn facts(repo: &Repo<'_>, run: &Run, files: &PyFiles) -> Result<Facts
     );
     if !run.apps.list.is_empty() {
         list.extend([STRINGS, SERVER_CRON].map(|text| entry(text, None)));
-        list.extend(LATER.map(|text| entry(text, None)));
     }
     // The Apps whose box takes the JavaScript of their folder (32a, D423).
     let hosts = run
@@ -119,5 +125,5 @@ fn is_not_owned(repo: &Repo<'_>, run: &Run, path: &str) -> bool {
         return false;
     };
     let folder = &run.apps.list[at].folder;
-    !is_python(path) && by_folder(repo, folder, path).is_some()
+    !is_code(path) && by_folder(repo, folder, path).is_some()
 }

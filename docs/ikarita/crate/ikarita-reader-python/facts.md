@@ -40,7 +40,7 @@ None.
 - [module `ikarita-reader-python::run`](run.md) · approximate · `use` line · [`crates/reader-python/src/facts.rs:17`](../../../../crates/reader-python/src/facts.rs#L17)
 - [module `ikarita-reader-python::services`](services.md) · approximate · `use` line · [`crates/reader-python/src/facts.rs:18`](../../../../crates/reader-python/src/facts.rs#L18)
 
-Indirect: 11 more parts, through the parts above.
+Indirect: 12 more parts, through the parts above.
 
 ## Used by
 

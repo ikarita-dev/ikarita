@@ -14,7 +14,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 - Python files that the map reads only in part
   - [`parts/broken.py`](../../parts/broken.py)
-- Python notebooks
 - SQL tables
 - UTCP entry points
 - a static folder that a configuration of the framework moves

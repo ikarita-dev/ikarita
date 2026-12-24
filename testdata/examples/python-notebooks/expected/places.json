@@ -1,0 +1,365 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 582,
+      "height": 628,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 492,
+        "heightNow": 492
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 207.2,
+        "height": 28,
+        "text": "python-notebooks · 4 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-notebooks",
+          "x": 216.6,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        }
+      ],
+      "contains": "M291 64C291 95 147.6 95 147.6 126L147.6 142L147.6 148",
+      "boxes": [
+        {
+          "part": "python-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 189,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "content-folder:data",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 189,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:openai",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 70,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "web-address:bird-names.dev",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 308,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-app:.",
+          "to": "content-folder:data",
+          "removed": false,
+          "path": "M291 298L291 345",
+          "arrow": {
+            "x": 291,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-app:.",
+          "to": "service:openai",
+          "removed": false,
+          "path": "M239.3 298C239.3 321 172 321 172 344L172 456L172 495",
+          "arrow": {
+            "x": 172,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-app:.",
+          "to": "web-address:bird-names.dev",
+          "removed": false,
+          "path": "M342.7 298C342.7 321 410 321 410 344L410 456L410 495",
+          "arrow": {
+            "x": 410,
+            "y": 502,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-app:.",
+      "width": 820,
+      "height": 630,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 228.8,
+        "height": 28,
+        "text": "Python notebooks . · 4 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-notebooks",
+          "x": 282.6,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "python-app:.",
+          "text": ".",
+          "x": 465.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M501.4 64C501.4 95 158.4 95 158.4 126L158.4 142L158.4 148",
+      "boxes": [
+        {
+          "part": "python-notebook:01_count_birds.ipynb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-notebook:02_ask_a_model.ipynb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-notebook:03_only_text.ipynb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-folder:lib",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "content-folder:data",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 78.8,
+          "y": 546,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "service:openai",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 284.8,
+          "y": 546,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "web-address:bird-names.dev",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 490.8,
+          "y": 546,
+          "width": 250.4,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-notebook:01_count_birds.ipynb",
+          "to": "content-folder:data",
+          "removed": false,
+          "path": "M133.2 298C133.2 321 169 321 169 344L169 456L169 468L169 484C169 511.5 164.8 511.5 164.8 539",
+          "arrow": {
+            "x": 164.8,
+            "y": 546,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-notebook:01_count_birds.ipynb",
+          "to": "python-folder:lib",
+          "removed": false,
+          "path": "M210.8 298C210.8 321.5 410 321.5 410 345",
+          "arrow": {
+            "x": 410,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-notebook:02_ask_a_model.ipynb",
+          "to": "service:openai",
+          "removed": false,
+          "path": "M371.2 298C371.2 321 291 321 291 344L291 456L291 468L291 484C291 511.5 370.8 511.5 370.8 539",
+          "arrow": {
+            "x": 370.8,
+            "y": 546,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-notebook:02_ask_a_model.ipynb",
+          "to": "web-address:bird-names.dev",
+          "removed": false,
+          "path": "M448.8 298C448.8 321 529 321 529 344L529 456L529 468L529 484C529 511.5 616 511.5 616 539",
+          "arrow": {
+            "x": 616,
+            "y": 546,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-folder:lib",
+      "width": 421,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 57.8,
+        "y": 242,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 71.8,
+        "y": 256,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder lib · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-notebooks",
+          "x": 30,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "python-app:.",
+          "text": ".",
+          "x": 212.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:lib",
+          "text": "lib",
+          "x": 318.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M354.8 64C354.8 87 360.4 87 360.4 110L360.4 180C360.4 207 157.4 207 157.4 234L157.4 250L157.4 256",
+      "boxes": [
+        {
+          "part": "python-notebook:01_count_birds.ipynb",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 77.4,
+          "y": 118,
+          "width": 266,
+          "height": 54
+        },
+        {
+          "part": "python-file:lib/clean.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 108.4,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-notebook:01_count_birds.ipynb",
+          "to": "python-file:lib/clean.py",
+          "removed": false,
+          "path": "M210.4 172C210.4 203 260 203 260 234L260 250L260 248L260 292C260 297.5 210.4 297.5 210.4 303",
+          "arrow": {
+            "x": 210.4,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

@@ -1,8 +1,12 @@
+use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
 
-use ikarita_model::CodeParser;
+use ikarita_model::{CODE_LIMIT, CodeParser};
 use serde::{Deserialize, Serialize};
 use tree_sitter::{Node, Parser, Tree};
+
+use crate::notebook;
+use crate::paths::is_notebook;
 
 mod address;
 mod calls;
@@ -146,6 +150,8 @@ pub(crate) struct PyFile {
     /// The schedules that it declares (32g).
     pub jobs: Vec<Planned>,
     pub partial: bool,
+    /// True for a notebook of another language.
+    pub foreign: bool,
     /// True when the file has more references than `REFERENCES`.
     pub over: bool,
 }
@@ -175,7 +181,42 @@ impl CodeParser for PyParser {
         Ok(PyParser { parser })
     }
 
+    fn limit(path: &str) -> u64 {
+        if is_notebook(path) {
+            notebook::LIMIT
+        } else {
+            CODE_LIMIT
+        }
+    }
+
+    fn source<'t>(&mut self, path: &str, text: &'t str) -> Option<Cow<'t, str>> {
+        if !is_notebook(path) {
+            return Some(Cow::Borrowed(text));
+        }
+        let is_good = |cell: &str| self.tree(cell).is_some_and(|tree| !has_error(&tree, cell));
+        notebook::text(text, is_good).map(Cow::Owned)
+    }
+
     fn code(&mut self, source: &str) -> PyFile {
+        if let Some((head, code)) = notebook::split(source) {
+            let file = self.code(&code);
+            // A notebook shows how something works: it serves no route and
+            // starts no job of the app (D638).
+            return PyFile {
+                doc: head.doc,
+                partial: file.partial || head.partial,
+                foreign: head.foreign,
+                quiet: false,
+                web: Web::default(),
+                jobs: Vec::new(),
+                made: BTreeSet::new(),
+                refs: Vec::new(),
+                settings: Vec::new(),
+                ports: Vec::new(),
+                setup: None,
+                ..file
+            };
+        }
         self.tree(source).map_or_else(
             || PyFile {
                 partial: true,
