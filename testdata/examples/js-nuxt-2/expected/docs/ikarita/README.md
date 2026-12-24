@@ -16,7 +16,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - UTCP entry points
 - a static folder that a configuration of the framework moves
 - calls over the network with no fixed address or path in the code
-- calls through a trait
 - components and functions that the framework imports with no import line
   - [`package.json`](../../package.json)
 - components that a template uses with no import line

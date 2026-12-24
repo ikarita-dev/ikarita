@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: entry-point patterns"
 description: "The six entry-point patterns of the Rust reader of ikarita v0 (Axum, Worker, rmcp, clap, Tauri, Askama) and the entries of what the Rust reader did not look for."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T16:53:32+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T06:59:26+09:00" }
 ---
 
 This file is the fourth of four files on the Rust reader. It specifies the
@@ -330,6 +330,7 @@ case" is given one time for each place.
 
 | When | `text` | `place` |
 | --- | --- | --- |
+| a crate exists | `calls through a trait` (D45, D851) | null |
 | a crate exists | `Rust relations through a re-export, a glob import or a method call` | null |
 | a crate exists | `which Rust code a cfg condition or a feature turns off` | null |
 | a crate exists | `Rust code inside macro calls` | null |

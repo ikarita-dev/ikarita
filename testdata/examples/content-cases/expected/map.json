@@ -2715,10 +2715,6 @@
       "place": null
     },
     {
-      "text": "calls through a trait",
-      "place": null
-    },
-    {
       "text": "content folders that the code names by a path that is not a fixed text",
       "place": {
         "path": "apps/paths/src/terms.ts",

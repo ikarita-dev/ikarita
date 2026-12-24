@@ -774,10 +774,6 @@
       "place": null
     },
     {
-      "text": "calls through a trait",
-      "place": null
-    },
-    {
       "text": "commands of argparse",
       "place": {
         "path": "parcel/report/__main__.py",

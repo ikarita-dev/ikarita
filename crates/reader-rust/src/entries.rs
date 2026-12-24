@@ -7,7 +7,8 @@ use ikarita_model::NotLookedFor;
 use crate::crates::Crate;
 
 /// The entries when the reader found at least one crate.
-const CRATE_EXISTS: [&str; 4] = [
+const CRATE_EXISTS: [&str; 5] = [
+    "calls through a trait",
     "Rust relations through a re-export, a glob import or a method call",
     "which Rust code a cfg condition or a feature turns off",
     "Rust code inside macro calls",
