@@ -39,10 +39,12 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-25 of 28 parts have no description.
+27 of 30 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
+- [JavaScript file `assets/beds.js`](php-app/@root/assets/beds~2ejs.md) · [`assets/beds.js`](../../assets/beds.js)
+- [browser code `assets`](php-app/@root/assets.md) · [`assets/beds.js`](../../assets/beds.js)
 - [PHP file `plugins/Seeds/src/Command/SortCommand.php`](php-app/@root/plugins/+s+eeds/src/+c+ommand/+s+ort+c+ommand~2ephp.md) · [`plugins/Seeds/src/Command/SortCommand.php`](../../plugins/Seeds/src/Command/SortCommand.php)
 - [PHP file `plugins/Seeds/src/Controller/PacketsController.php`](php-app/@root/plugins/+s+eeds/src/+c+ontroller/+p+ackets+c+ontroller~2ephp.md) · [`plugins/Seeds/src/Controller/PacketsController.php`](../../plugins/Seeds/src/Controller/PacketsController.php)
 - [PHP file `plugins/Seeds/src/SeedsPlugin.php`](php-app/@root/plugins/+s+eeds/src/+s+eeds+p+lugin~2ephp.md) · [`plugins/Seeds/src/SeedsPlugin.php`](../../plugins/Seeds/src/SeedsPlugin.php)

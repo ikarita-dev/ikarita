@@ -99,7 +99,7 @@ pub(crate) fn found(
     // The pins of `config/importmap.rb` that the catalog names: declared
     // by the App of its `app/javascript` (27e, D420).
     for (rails, map) in &repo.importmaps {
-        let javascript = in_folder(rails, "app/javascript");
+        let javascript = in_folder(rails, map.source.code());
         let Some(app) = run
             .apps
             .list
@@ -110,7 +110,7 @@ pub(crate) fn found(
             continue;
         };
         let from = StableName::of_path(&JS_APP, &app.folder).map_err(internal)?;
-        let manifest = in_folder(rails, "config/importmap.rb");
+        let manifest = in_folder(rails, map.source.file());
         for pin in &map.pins {
             if catalog.names(Ecosystem::Npm, &pin.name) {
                 keep(PackageFact {
@@ -157,7 +157,7 @@ pub(crate) fn found(
             let pinned = || {
                 let (rails, map) = importmap_of(repo, &run.apps.list[at].folder)?;
                 let pin = map.pin(package)?;
-                Some((in_folder(rails, "config/importmap.rb"), pin.version.clone()))
+                Some((in_folder(rails, map.source.file()), pin.version.clone()))
             };
             let Some((manifest, version)) = declaring.or_else(pinned) else {
                 continue;

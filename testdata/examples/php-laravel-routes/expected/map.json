@@ -102,6 +102,52 @@
       ]
     },
     {
+      "name": "js-file:resources/js/app.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "app.js",
+      "parent": "js-folder:resources/js",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "resources/js/app.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "resources/js/app.js"
+      ]
+    },
+    {
+      "name": "js-file:resources/js/cakes.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "cakes.js",
+      "parent": "js-folder:resources/js",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "resources/js/cakes.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "resources/js/cakes.js"
+      ]
+    },
+    {
       "name": "js-folder:resources",
       "kind": "js-folder",
       "role": "inside",
@@ -1255,6 +1301,66 @@
     }
   ],
   "relations": [
+    {
+      "from": "js-file:resources/js/app.js",
+      "to": "js-file:resources/js/cakes.js",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "resources/js/app.js",
+            "line": 1
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:resources/js/cakes.js",
+      "to": "php-file:app/Http/Controllers/Admin/OrderController.php",
+      "exact": false,
+      "found": [
+        {
+          "fact": "calls",
+          "place": {
+            "path": "resources/js/cakes.js",
+            "line": 7
+          },
+          "name": "/admin/orders/"
+        }
+      ]
+    },
+    {
+      "from": "js-file:resources/js/cakes.js",
+      "to": "php-file:app/Http/Controllers/CakeController.php",
+      "exact": false,
+      "found": [
+        {
+          "fact": "calls",
+          "place": {
+            "path": "resources/js/cakes.js",
+            "line": 3
+          },
+          "name": "/api/cakes"
+        }
+      ]
+    },
+    {
+      "from": "js-file:resources/js/cakes.js",
+      "to": "php-file:app/Http/Controllers/PayController.php",
+      "exact": false,
+      "found": [
+        {
+          "fact": "calls",
+          "place": {
+            "path": "resources/js/cakes.js",
+            "line": 11
+          },
+          "name": "/pay/"
+        }
+      ]
+    },
     {
       "from": "php-app:.",
       "to": "php-app:packages/loyalty",

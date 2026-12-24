@@ -35,29 +35,39 @@ None.
 
 ## Used by
 
-None.
+- [browser code `assets`](../assets.md) · approximate · 1 relation of a part inside · [`assets/loans/index.js:3`](../../../../../assets/loans/index.js#L3)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__assets["browser code assets"]:::outside
+  php_app___Aroot__src___Pc_Pontroller["Symfony controllers Controller"]:::this
+  php_app___Aroot__assets -.-> php_app___Aroot__src___Pc_Pontroller
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```
 
 ## Inside
 
-This part has 3 parts inside, 0 related parts outside and 0 relations.
+This part has 3 parts inside, 1 related part outside and 1 relation.
 
 ```mermaid
 flowchart TB
+  php_app___Aroot__assets["browser code assets"]:::outside
   subgraph php_app___Aroot__src___Pc_Pontroller ["Symfony controllers Controller"]
     php_app___Aroot__src___Pc_Pontroller___Pb_Pook_Pc_Pontroller_T2ephp["PHP file BookController.php"]
     php_app___Aroot__src___Pc_Pontroller___Ph_Pome_Pc_Pontroller_T2ephp["PHP file HomeController.php"]
     php_app___Aroot__src___Pc_Pontroller___Pl_Pegacy_Pc_Pontroller_T2ephp["PHP file LegacyController.php"]
   end
+  php_app___Aroot__assets -.-> php_app___Aroot__src___Pc_Pontroller___Pb_Pook_Pc_Pontroller_T2ephp
+  classDef outside stroke-dasharray:4 3
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 
 ### Row 1
 
-- [PHP file `src/Controller/BookController.php`](+c+ontroller/+b+ook+c+ontroller~2ephp.md) · Shows the books of the library and lends them. · uses 0, used by 0
+- [PHP file `src/Controller/BookController.php`](+c+ontroller/+b+ook+c+ontroller~2ephp.md) · Shows the books of the library and lends them. · uses 0, used by 1
 - [PHP file `src/Controller/HomeController.php`](+c+ontroller/+h+ome+c+ontroller~2ephp.md) · No description yet. · uses 0, used by 0
 - [PHP file `src/Controller/LegacyController.php`](+c+ontroller/+l+egacy+c+ontroller~2ephp.md) · No description yet. · uses 0, used by 0

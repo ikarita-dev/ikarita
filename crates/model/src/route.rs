@@ -48,15 +48,25 @@ fn walk(route: &[&str], path: &[&str], last: Option<&str>, open: bool) -> Option
         walk(rest, after, last, open).map(|_| false)
     } else if first == segment {
         walk(rest, after, last, open)
+    } else if starts(first, segment) {
+        walk(rest, after, last, open).map(|_| false)
     } else {
         None
     }
 }
 
-/// `Some(optional)` for a catch-all segment: `[...x]`, `{*x}`, `*x`, and
-/// `[[...x]]`, which also matches no segment.
+/// True for a segment with a fixed start before a parameter:
+/// `orders.{_format}` and `orders.json` (31f, D584).
+fn starts(segment: &str, value: &str) -> bool {
+    segment
+        .split_once('{')
+        .is_some_and(|(start, _)| !start.is_empty() && value.starts_with(start))
+}
+
+/// `Some(optional)` for a catch-all segment: `[...x]`, `{*x}`, `*x`; and
+/// `[[...x]]`, and `*` and `**` of CakePHP, which also match no segment.
 fn catch_all(segment: &str) -> Option<bool> {
-    if segment.starts_with("[[...") && segment.ends_with("]]") {
+    if (segment.starts_with("[[...") && segment.ends_with("]]")) || matches!(segment, "*" | "**") {
         Some(true)
     } else if (segment.starts_with("[...") && segment.ends_with(']'))
         || (segment.starts_with("{*") && segment.ends_with('}'))
@@ -75,9 +85,12 @@ fn dynamic(segment: &str) -> bool {
         || (segment.len() > 1 && (segment.starts_with(':') || segment.starts_with('$')))
 }
 
-/// True when the rest of the route is one optional catch-all.
+/// True when the rest of the route also matches no segment: an optional
+/// catch-all, or optional parameters (`{id?}` of Laravel and Symfony).
 fn rest_optional(route: &[&str]) -> bool {
-    matches!(route, [only] if catch_all(only) == Some(true))
+    route
+        .iter()
+        .all(|segment| catch_all(segment) == Some(true) || segment.ends_with("?}"))
 }
 
 #[cfg(test)]
@@ -125,6 +138,26 @@ mod tests {
         assert_eq!(route_match("/files/*rest", "/files/a", false), Some(false));
         assert_eq!(route_match("/", "/", false), Some(true));
         assert_eq!(route_match("/api", "/api/x", false), None);
+    }
+
+    #[test]
+    fn the_segments_of_the_php_frameworks() {
+        assert_eq!(route_match("/orders/{id?}", "/orders", false), Some(false));
+        assert_eq!(
+            route_match("/orders/{id?}", "/orders/7", false),
+            Some(false)
+        );
+        assert_eq!(route_match("/{a?}/{b?}", "/", false), Some(false));
+        assert_eq!(route_match("/orders/{id}", "/orders", false), None);
+        assert_eq!(route_match("/pages/*", "/pages/a/b", false), Some(false));
+        assert_eq!(route_match("/pages/*", "/pages", false), Some(false));
+        assert_eq!(
+            route_match("/orders.{_format}", "/orders.json", false),
+            Some(false)
+        );
+        assert_eq!(route_match("/orders.{_format}", "/order", false), None);
+        // A part that is not a fixed text matches no path.
+        assert_eq!(route_match("/…/map", "/shop/map", false), None);
     }
 
     #[test]

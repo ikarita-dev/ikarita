@@ -32,8 +32,15 @@ None.
 
 ## Used by
 
-None.
+- [browser code `assets`](../../assets.md) · approximate · 1 relation of a part inside · [`assets/loans/index.js:3`](../../../../../../assets/loans/index.js#L3)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__assets["browser code assets"]:::outside
+  php_app___Aroot__src___Pc_Pontroller___Pb_Pook_Pc_Pontroller_T2ephp["PHP file BookController.php"]:::this
+  php_app___Aroot__assets -.-> php_app___Aroot__src___Pc_Pontroller___Pb_Pook_Pc_Pontroller_T2ephp
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

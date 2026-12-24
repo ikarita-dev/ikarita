@@ -58,15 +58,17 @@ No description yet.
 
 ## Used by
 
-None.
+- [folder `resources`](../../resources.md) · approximate · 3 relations of parts inside · [`resources/js/cakes.js:7`](../../../../../../resources/js/cakes.js#L7)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  php_app___Aroot__resources["folder resources"]:::outside
   php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers["Laravel controllers Controllers"]:::this
   php_app___Aroot__app___Pm_Pail["Laravel mails Mail"]:::outside
   php_app___Aroot__app___Pm_Podels["Eloquent models Models"]:::outside
+  php_app___Aroot__resources -.-> php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers
   php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers --> php_app___Aroot__app___Pm_Pail
   php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers --> php_app___Aroot__app___Pm_Podels
   classDef this stroke-width:3px
@@ -75,10 +77,11 @@ flowchart TB
 
 ## Inside
 
-This part has 5 parts inside, 2 related parts outside and 5 relations.
+This part has 5 parts inside, 3 related parts outside and 8 relations.
 
 ```mermaid
 flowchart TB
+  php_app___Aroot__resources["folder resources"]:::outside
   php_app___Aroot__app___Pm_Pail["Laravel mails Mail"]:::outside
   php_app___Aroot__app___Pm_Podels["Eloquent models Models"]:::outside
   subgraph php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers ["Laravel controllers Controllers"]
@@ -88,6 +91,9 @@ flowchart TB
     php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pp_Pay_Pc_Pontroller_T2ephp["PHP file PayController.php"]
     php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pa_Pdmin["folder Admin"]
   end
+  php_app___Aroot__resources -.-> php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pc_Pake_Pc_Pontroller_T2ephp
+  php_app___Aroot__resources -.-> php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pp_Pay_Pc_Pontroller_T2ephp
+  php_app___Aroot__resources -.-> php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pa_Pdmin
   php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pc_Pake_Pc_Pontroller_T2ephp --> php_app___Aroot__app___Pm_Podels
   php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Po_Prder_Pc_Pontroller_T2ephp --> php_app___Aroot__app___Pm_Podels
   php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pp_Pay_Pc_Pontroller_T2ephp --> php_app___Aroot__app___Pm_Pail
@@ -100,8 +106,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [PHP file `app/Http/Controllers/CakeController.php`](+c+ontrollers/+c+ake+c+ontroller~2ephp.md) · Shows the cakes of the bakery and changes them. · uses 1, used by 0
+- [PHP file `app/Http/Controllers/CakeController.php`](+c+ontrollers/+c+ake+c+ontroller~2ephp.md) · Shows the cakes of the bakery and changes them. · uses 1, used by 1
 - [PHP file `app/Http/Controllers/Controller.php`](+c+ontrollers/+c+ontroller~2ephp.md) · No description yet. · uses 0, used by 0
 - [PHP file `app/Http/Controllers/OrderController.php`](+c+ontrollers/+o+rder+c+ontroller~2ephp.md) · No description yet. · uses 1, used by 0
-- [PHP file `app/Http/Controllers/PayController.php`](+c+ontrollers/+p+ay+c+ontroller~2ephp.md) · Takes the payment of one order and sends its receipt. · uses 2, used by 0
-- [folder `app/Http/Controllers/Admin`](+c+ontrollers/+a+dmin.md) · No description yet. · uses 1, used by 0
+- [PHP file `app/Http/Controllers/PayController.php`](+c+ontrollers/+p+ay+c+ontroller~2ephp.md) · Takes the payment of one order and sends its receipt. · uses 2, used by 1
+- [folder `app/Http/Controllers/Admin`](+c+ontrollers/+a+dmin.md) · No description yet. · uses 1, used by 1

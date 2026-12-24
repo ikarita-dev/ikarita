@@ -45,18 +45,25 @@ None.
 
 ## Used by
 
-None.
+- [browser code `assets`](assets.md) · approximate · 1 relation of a part inside · [`assets/loans/index.js:3`](../../../../assets/loans/index.js#L3)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__assets["browser code assets"]
+  php_app___Aroot__src["folder src"]:::this
+  php_app___Aroot__assets -.-> php_app___Aroot__src
+  classDef this stroke-width:3px
+```
 
 ## Inside
 
-This part has 6 parts inside, 0 related parts outside and 1 relation.
+This part has 6 parts inside, 1 related part outside and 2 relations.
 
 ```mermaid
 flowchart TB
+  php_app___Aroot__assets["browser code assets"]:::outside
   subgraph php_app___Aroot__src ["folder src"]
     php_app___Aroot__src___Pk_Pernel_T2ephp["PHP file Kernel.php"]
     php_app___Aroot__src___Pc_Pommand["Symfony commands Command"]
@@ -65,7 +72,9 @@ flowchart TB
     php_app___Aroot__src___Pi_Pnfo["folder Info"]
     php_app___Aroot__src___Pm_Pail["folder Mail"]
   end
+  php_app___Aroot__assets -.-> php_app___Aroot__src___Pc_Pontroller
   php_app___Aroot__src___Pc_Pommand --> php_app___Aroot__src___Pm_Pail
+  classDef outside stroke-dasharray:4 3
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
@@ -74,7 +83,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [PHP file `src/Kernel.php`](src/+k+ernel~2ephp.md) · No description yet. · uses 0, used by 0
 - [Symfony commands `src/Command`](src/+c+ommand.md) · No description yet. · uses 1, used by 0
-- [Symfony controllers `src/Controller`](src/+c+ontroller.md) · No description yet. · uses 0, used by 0
+- [Symfony controllers `src/Controller`](src/+c+ontroller.md) · No description yet. · uses 0, used by 1
 - [folder `src/Desk`](src/+d+esk.md) · No description yet. · uses 0, used by 0
 - [folder `src/Info`](src/+i+nfo.md) · No description yet. · uses 0, used by 0
 

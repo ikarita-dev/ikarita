@@ -44,10 +44,12 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-22 of 30 parts have no description.
+24 of 32 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
+- [JavaScript file `resources/js/app.js`](php-app/@root/resources/js/app~2ejs.md) · [`resources/js/app.js`](../../resources/js/app.js)
+- [JavaScript file `resources/js/cakes.js`](php-app/@root/resources/js/cakes~2ejs.md) · [`resources/js/cakes.js`](../../resources/js/cakes.js)
 - [folder `resources`](php-app/@root/resources.md) · [`resources/js/Pages/Cakes/Index.vue`](../../resources/js/Pages/Cakes/Index.vue)
 - [browser code `resources/js`](php-app/@root/resources/js.md) · [`resources/js/Pages/Cakes/Index.vue`](../../resources/js/Pages/Cakes/Index.vue)
 - [folder `resources/js/Pages`](php-app/@root/resources/js/+p+ages.md) · [`resources/js/Pages/Cakes/Index.vue`](../../resources/js/Pages/Cakes/Index.vue)

@@ -16,9 +16,17 @@ use crate::served::Parts;
 pub(crate) const NO_SERVER: &str = "calls of a website to a path that no part of the map serves";
 
 /// The words of the Apps of a framework that serve their own routes
-/// (22c, case 3); a Rails app serves the calls of its own browser code
-/// (27e, D421).
-const FRAMEWORKS: [&str; 4] = ["Next.js app", "Astro website", "SvelteKit app", "Rails app"];
+/// (22c, case 3); a Rails app and an app of a PHP framework serve the calls
+/// of their own browser code (27e, D421; 31f, D584).
+const FRAMEWORKS: [&str; 7] = [
+    "Next.js app",
+    "Astro website",
+    "SvelteKit app",
+    "Rails app",
+    "Laravel app",
+    "Symfony app",
+    "CakePHP app",
+];
 
 /// The servers of a website App: by the App, each part that serves it,
 /// and whether it is a Worker (cases 1 and 2) or the framework (case 3).

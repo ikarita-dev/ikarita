@@ -2,6 +2,50 @@
   "format": 8,
   "parts": [
     {
+      "name": "js-file:assets/beds.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "beds.js",
+      "parent": "js-folder:assets",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "assets/beds.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "assets/beds.js"
+      ]
+    },
+    {
+      "name": "js-folder:assets",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "browser code",
+      "label": "assets",
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "assets/beds.js",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
       "name": "php-app:.",
       "kind": "php-app",
       "role": "app",
@@ -27,7 +71,8 @@
       },
       "facts": [],
       "tags": [
-        "cakephp/cakephp"
+        "cakephp/cakephp",
+        "vite"
       ],
       "entryPoints": [],
       "pages": [],
@@ -40,6 +85,7 @@
         "bin/cake.php",
         "composer.json",
         "config/routes.php",
+        "package.json",
         "templates/Admin/Dashboard/index.php",
         "templates/GardenBeds/edit.php",
         "templates/GardenBeds/form.php",
@@ -81,9 +127,7 @@
         "line": null
       },
       "span": null,
-      "files": [
-        "plugins/Seeds/src/Command/SortCommand.php"
-      ]
+      "files": []
     },
     {
       "name": "php-file:plugins/Seeds/src/Controller/PacketsController.php",
@@ -128,9 +172,7 @@
         "line": null
       },
       "span": null,
-      "files": [
-        "plugins/Seeds/src/Controller/PacketsController.php"
-      ]
+      "files": []
     },
     {
       "name": "php-file:plugins/Seeds/src/SeedsPlugin.php",
@@ -151,9 +193,7 @@
         "line": null
       },
       "span": null,
-      "files": [
-        "plugins/Seeds/src/SeedsPlugin.php"
-      ]
+      "files": []
     },
     {
       "name": "php-file:src/Application.php",
@@ -750,9 +790,7 @@
         "line": null
       },
       "span": null,
-      "files": [
-        "plugins/Seeds/templates/Packets/index.php"
-      ]
+      "files": []
     },
     {
       "name": "php-folder:plugins/Seeds/src",
@@ -966,6 +1004,36 @@
     }
   ],
   "relations": [
+    {
+      "from": "js-file:assets/beds.js",
+      "to": "php-file:src/Controller/Api/HarvestsController.php",
+      "exact": false,
+      "found": [
+        {
+          "fact": "calls",
+          "place": {
+            "path": "assets/beds.js",
+            "line": 7
+          },
+          "name": "/api/harvests"
+        }
+      ]
+    },
+    {
+      "from": "js-file:assets/beds.js",
+      "to": "php-file:src/Controller/GardenBedsController.php",
+      "exact": false,
+      "found": [
+        {
+          "fact": "calls",
+          "place": {
+            "path": "assets/beds.js",
+            "line": 3
+          },
+          "name": "/garden-beds/view-all"
+        }
+      ]
+    },
     {
       "from": "php-file:src/Application.php",
       "to": "php-file:src/Command/WaterCommand.php",

@@ -37,10 +37,13 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-13 of 17 parts have no description.
+16 of 21 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
+- [JavaScript file `assets/loans/index.js`](php-app/@root/assets/loans/index~2ejs.md) · [`assets/loans/index.js`](../../assets/loans/index.js)
+- [browser code `assets`](php-app/@root/assets.md) · [`assets/app.js`](../../assets/app.js)
+- [folder `assets/loans`](php-app/@root/assets/loans.md) · [`assets/loans/index.js`](../../assets/loans/index.js)
 - [PHP file `src/Command/CountCommand.php`](php-app/@root/src/+c+ommand/+c+ount+c+ommand~2ephp.md) · [`src/Command/CountCommand.php`](../../src/Command/CountCommand.php)
 - [PHP file `src/Command/LoanCommands.php`](php-app/@root/src/+c+ommand/+l+oan+c+ommands~2ephp.md) · [`src/Command/LoanCommands.php`](../../src/Command/LoanCommands.php)
 - [PHP file `src/Command/RemindCommand.php`](php-app/@root/src/+c+ommand/+r+emind+c+ommand~2ephp.md) · [`src/Command/RemindCommand.php`](../../src/Command/RemindCommand.php)
@@ -57,15 +60,21 @@ The description of a part is its entry in `docs/ikarita/descriptions/`, else its
 
 ## The top of the repository
 
-The top of the repository has 1 part and 0 relations.
+The top of the repository has 2 parts and 1 relation.
 
 ```mermaid
 flowchart TB
   php_app___Aroot("Symfony app library · website")
+  outside_service__service_stripe[/"payment service Stripe"/]
+  php_app___Aroot --> outside_service__service_stripe
 ```
 
-The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores and the outside services are in the last rows.
 
 ### Row 1
 
-- [Symfony app `library`](php-app/@root.md) · website · The loans of a town library, for its readers and its desk. · uses 0, used by 0
+- [Symfony app `library`](php-app/@root.md) · website · The loans of a town library, for its readers and its desk. · uses 1, used by 0
+
+### Row 2
+
+- [payment service `Stripe`](outside-service/service-stripe.md) · Payment service. · uses 0, used by 1

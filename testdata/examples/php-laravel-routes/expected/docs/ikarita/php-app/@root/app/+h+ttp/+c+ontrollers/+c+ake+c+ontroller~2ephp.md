@@ -43,14 +43,16 @@ x-ikarita-format: "1"
 
 ## Used by
 
-None.
+- [folder `resources`](../../../resources.md) · approximate · 1 relation of a part inside · [`resources/js/cakes.js:3`](../../../../../../../resources/js/cakes.js#L3)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  php_app___Aroot__resources["folder resources"]:::outside
   php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pc_Pake_Pc_Pontroller_T2ephp["PHP file CakeController.php"]:::this
   php_app___Aroot__app___Pm_Podels["Eloquent models Models"]:::outside
+  php_app___Aroot__resources -.-> php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pc_Pake_Pc_Pontroller_T2ephp
   php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pc_Pake_Pc_Pontroller_T2ephp --> php_app___Aroot__app___Pm_Podels
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
