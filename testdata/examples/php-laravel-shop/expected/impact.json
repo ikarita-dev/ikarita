@@ -206,6 +206,10 @@
             "mark": "used-by-direct"
           },
           {
+            "part": "php-folder:app/Services",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "route-file:routes",
             "mark": "used-by-indirect"
           }
@@ -217,9 +221,19 @@
             "mark": "used-by-indirect"
           },
           {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Services",
+            "mark": "used-by-indirect"
+          },
+          {
             "from": "php-folder:app/Models",
             "to": "database:mysql",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-indirect"
           },
           {
             "from": "route-file:routes",
@@ -254,6 +268,14 @@
             "mark": "uses-indirect"
           },
           {
+            "part": "php-folder:app/Services",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "template-folder:resources/views",
             "mark": "uses-indirect"
           },
@@ -266,6 +288,11 @@
           {
             "from": "php-folder:app/Http/Controllers",
             "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Services",
             "mark": "uses-indirect"
           },
           {
@@ -284,6 +311,16 @@
             "mark": "uses-indirect"
           },
           {
+            "from": "php-folder:app/Services",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
             "from": "route-file:routes",
             "to": "php-folder:app/Http/Controllers",
             "mark": "uses-direct"
@@ -292,11 +329,6 @@
       },
       {
         "part": "php-folder:app",
-        "boxes": [],
-        "lines": []
-      },
-      {
-        "part": "php-folder:app/Contracts",
         "boxes": [],
         "lines": []
       },
@@ -317,8 +349,16 @@
             "mark": "uses-direct"
           },
           {
+            "part": "php-folder:app/Services",
+            "mark": "uses-direct"
+          },
+          {
             "part": "route-file:routes",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
           },
           {
             "part": "template-folder:resources/views",
@@ -337,6 +377,11 @@
           },
           {
             "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Services",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
             "to": "template-folder:resources/views",
             "mark": "uses-direct"
           },
@@ -351,9 +396,35 @@
             "mark": "uses-indirect"
           },
           {
+            "from": "php-folder:app/Services",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
             "from": "route-file:routes",
             "to": "php-folder:app/Http/Controllers",
             "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Jobs",
+        "boxes": [
+          {
+            "part": "service:s3",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Jobs",
+            "to": "service:s3",
+            "mark": "uses-direct"
           }
         ]
       },
@@ -369,6 +440,10 @@
             "mark": "used-by-direct"
           },
           {
+            "part": "php-folder:app/Services",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "route-file:routes",
             "mark": "used-by-indirect"
           }
@@ -380,8 +455,70 @@
             "mark": "used-by-direct"
           },
           {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Services",
+            "mark": "used-by-indirect"
+          },
+          {
             "from": "php-folder:app/Models",
             "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Services",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Services",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "service:stripe",
             "mark": "uses-direct"
           },
           {
@@ -407,6 +544,14 @@
             "mark": "uses-indirect"
           },
           {
+            "part": "php-folder:app/Services",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "template-folder:resources/views",
             "mark": "uses-indirect"
           },
@@ -419,6 +564,11 @@
           {
             "from": "php-folder:app/Http/Controllers",
             "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Services",
             "mark": "uses-indirect"
           },
           {
@@ -437,9 +587,69 @@
             "mark": "uses-indirect"
           },
           {
+            "from": "php-folder:app/Services",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
             "from": "route-file:routes",
             "to": "php-folder:app/Http/Controllers",
             "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:s3",
+        "boxes": [
+          {
+            "part": "php-folder:app/Jobs",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Jobs",
+            "to": "service:s3",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Services",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Services",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Services",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
           }
         ]
       },

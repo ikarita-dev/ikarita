@@ -48,19 +48,24 @@ pub fn tree_rows(input: &TreeInput) -> PartTree {
         in_files: Vec::new(),
     };
     let mut root = Folder::default();
+    let mut not_committed = BTreeSet::new();
     for entry in input.entries {
         let named = maker.now.files.contains_key(&entry.path);
         let mut entry = entry.clone();
         if entry.sign == Some(Sign::NotCommitted) {
             if named {
                 entry.sign = Some(Sign::New);
-            } else if input.leaves {
-                continue;
+            } else {
+                not_committed.insert(entry.path.clone());
+                if input.leaves {
+                    continue;
+                }
             }
         }
         root.insert(entry);
     }
     maker.sum(&mut root);
+    not_committed_folders(&root, &mut not_committed);
     maker.count_files(&root);
     let mut rows = maker.parts(".", None, false);
     rows.extend(maker.items(&root, &[]));
@@ -68,6 +73,17 @@ pub fn tree_rows(input: &TreeInput) -> PartTree {
         words: maker.words,
         rows,
         in_files: maker.in_files,
+        not_committed,
+    }
+}
+
+/// The folders whose files are in no commit.
+fn not_committed_folders(folder: &Folder, found: &mut BTreeSet<String>) {
+    for child in folder.folders.values() {
+        if child.sign == Some(Sign::NotCommitted) {
+            found.insert(format!("{}/", child.path));
+        }
+        not_committed_folders(child, found);
     }
 }
 

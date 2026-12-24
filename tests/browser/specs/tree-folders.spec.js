@@ -46,7 +46,7 @@ test('the root crate is on the row src/, the crates are under crates/, the files
   expect(await watched.all()).toEqual([]);
 });
 
-test('a row with no box is grey, says its reason and changes no picture; a file says it with the focus', async ({ page }) => {
+test('a row with no part is grey and says its reason: a folder selects its quiet box, a file gets the focus', async ({ page }) => {
   const file = pages().library;
   const watched = await watch(page, file);
   await open(page, file, '');
@@ -54,10 +54,13 @@ test('a row with no box is grey, says its reason and changes no picture; a file 
   const reason = (key) => row(page, key).locator('.why');
   await expect(reason('dir:tests')).toHaveText('test code');
   await expect(row(page, 'dir:tests')).toHaveClass(/bare/);
-  // A click opens the folder, another click closes it.
+  // A click opens the folder and selects its quiet box (D759), another
+  // click closes it.
   await row(page, 'dir:tests').locator('.name').click();
   await expect(row(page, 'dir:tests')).toHaveAttribute('aria-expanded', 'true');
   await expect(row(page, '/tests/bootstrap.php')).toHaveCount(1);
+  expect(await shown(page)).toMatchObject({ open: before.open, sel: 'dir:tests' });
+  await expect(page.locator('#map .box[data-part="dir:tests"]')).toHaveClass(/selected/);
   await expect(reason('/tests/bootstrap.php')).toBeHidden();
   await row(page, '/tests/bootstrap.php').click();
   await expect(reason('/tests/bootstrap.php')).toBeVisible();
@@ -69,16 +72,16 @@ test('a row with no box is grey, says its reason and changes no picture; a file 
   await expect(row(page, 'dir:vendor')).not.toHaveAttribute('aria-expanded', /.*/);
   await row(page, 'dir:vendor').click();
   expect(await focused(page)).toBe('dir:vendor');
-  expect(await shown(page)).toEqual(before);
+  expect(await shown(page)).toMatchObject({ open: before.open, sel: 'dir:vendor' });
   expect(await watched.all()).toEqual([]);
 });
 
-test('a person finds each folder of their repository, and sees why it has no box', async ({ page }) => {
+test('a person finds each folder of their repository, and sees why it has no part', async ({ page }) => {
   const file = pages().library;
   const watched = await watch(page, file);
   await open(page, file, '');
   const answers = {
-    '.github/workflows': 'CI', bin: 'command line', config: 'settings', 'resources/locales/fr': 'translations', 'templates/Books': 'HTML of the app',
+    '.github/workflows': 'CI', bin: 'command line', 'resources/locales/fr': 'translations',
     tests: 'test code', tmp: 'empty', vendor: 'third-party code',
   };
   for (const [folder, reason] of Object.entries(answers)) {
@@ -116,7 +119,7 @@ test('a box of a part in a closed folder marks the folder row with the dashed li
   await open(page, file, 'open=go-module:.');
   await page.locator('#map .box[data-part="go-package:internal/store"]').hover();
   await expect(row(page, 'dir:internal')).toHaveClass(/hint/);
-  await row(page, 'dir:internal').locator('.name').click();
+  await row(page, 'dir:internal').locator('.chev').click();
   await page.locator('#map .box[data-part="go-package:internal/store"]').hover();
   await expect(row(page, 'go-package:internal/store')).toHaveClass(/lit/);
   await expect(row(page, 'dir:internal')).not.toHaveClass(/hint/);
@@ -194,12 +197,12 @@ test('the keys work on the folder rows: one Tab stop, Left and Right, Enter', as
   expect(await focused(page)).toBe('dir:.github/workflows');
   await page.keyboard.press('ArrowLeft');
   await expect(row(page, 'dir:.github/workflows')).toHaveAttribute('aria-expanded', 'false');
-  // Enter on a folder row opens or closes it; no position changes.
+  // Enter on a folder row opens it and selects its quiet box, then closes it.
   await page.keyboard.press('Enter');
   await expect(row(page, 'dir:.github/workflows')).toHaveAttribute('aria-expanded', 'true');
   await page.keyboard.press('Enter');
   await expect(row(page, 'dir:.github/workflows')).toHaveAttribute('aria-expanded', 'false');
-  expect((await shown(page)).hash).toBe('');
+  expect((await shown(page)).sel).toBe('dir:.github/workflows');
   await expect(page.locator('#aside .row[tabindex="0"]')).toHaveCount(1);
   // The last row, and the first.
   await page.keyboard.press('End');
@@ -221,10 +224,10 @@ test('the packages of a Go module follow their folders; the package of a folder 
   await row(page, 'go-module:tools/sync').locator('.chev').click();
   await expect(row(page, 'go-package:tools/sync')).toHaveAttribute('aria-level', '3');
   await expect(row(page, 'go-package:tools/sync/internal/plan/steps').locator('.name')).toHaveText('internal/plan/steps/');
-  // A package of the root Go module shows its level; the row of the
-  // repository is the row of that Go module.
+  // A package at the top has a quiet box in the picture of the repository
+  // (D759), so its row stays there.
   await row(page, 'go-package:cmd/garden').locator('.name').click();
-  expect(await shown(page)).toMatchObject({ open: 'go-module:.', sel: 'go-package:cmd/garden' });
+  expect(await shown(page)).toMatchObject({ open: null, sel: 'go-package:cmd/garden' });
   await expect(row(page, '')).toHaveClass(/open/);
   expect(await watched.all()).toEqual([]);
 });

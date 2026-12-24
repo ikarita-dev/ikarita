@@ -2,7 +2,7 @@
 //! are open"): the folder of each station is open, and each part stays in
 //! its folder.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, HashSet};
 
 use ikarita_model::{FactName, Part, Role, StableName, Station, TEMPLATE_FOLDER};
 
@@ -15,6 +15,8 @@ use crate::levels::Index;
 pub(super) struct Builder<'a, 'm> {
     pub now: &'a Index<'m>,
     pub before: Option<&'a Index<'m>>,
+    /// The parts that call an outside service.
+    pub callers: HashSet<&'a StableName>,
 }
 
 /// True for a part of a folder: the key of its name is not its file.
@@ -103,6 +105,7 @@ impl<'m> Builder<'_, 'm> {
                 rows: Vec::new(),
                 more: 0,
                 removed: true,
+                calls: false,
             })
             .collect()
     }
@@ -137,6 +140,8 @@ impl<'m> Builder<'_, 'm> {
             rows: if opens { self.rows(part) } else { Vec::new() },
             more: 0,
             removed: false,
+            calls: self.callers.contains(&part.name)
+                || inside.iter().any(|part| self.callers.contains(&part.name)),
         }
     }
 
@@ -201,6 +206,10 @@ pub(super) fn cut_top(items: &mut Vec<Item>, most: usize) -> usize {
     })
 }
 
+/// The folders of a frame that call an outside service: this many stay, also
+/// in a full frame, so the picture shows the service (D776).
+const CALLERS: usize = 4;
+
 fn cut_but(
     items: &mut Vec<Item>,
     rows: &mut Vec<Row>,
@@ -217,13 +226,17 @@ fn cut_but(
     } else {
         room
     };
-    let mut kept = 0;
-    items.retain(|item| {
-        kept += usize::from(!stays(item));
-        let stays = stays(item) || kept <= room;
-        more += usize::from(!stays);
-        stays
-    });
+    let callers = items.iter().filter(|item| !stays(item) && item.calls);
+    let room = room.max(callers.count().min(CALLERS));
+    let mut order: Vec<&Item> = items.iter().filter(|item| !stays(item)).collect();
+    order.sort_by_key(|item| !item.calls);
+    let gone: HashSet<StableName> = order
+        .into_iter()
+        .skip(room)
+        .map(|item| item.part.clone())
+        .collect();
+    more += gone.len();
+    items.retain(|item| !gone.contains(&item.part));
     let left = room.saturating_sub(small);
     more += rows.len().saturating_sub(left);
     rows.truncate(left);

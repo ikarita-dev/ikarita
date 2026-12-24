@@ -1,8 +1,9 @@
 // The limits of the map on the card (12e, "Not looked for here"; D186).
 
-// The code part of the row of a file in the list, else of the nearest
+// The part of a file (12d), else the code part of its row, else of the nearest
 // folder above it (12d); or null.
 function ownerOf(path, { nodes, paths }, parts) {
+  for (const { name, role, code } of parts.values()) if (role !== 'data' && code.path === path && code.line === null) return name;
   for (let up = path; ; up = up.replace(/\/?[^/]*$/, '')) {
     const node = nodes.get(up && paths.get(up));
     const part = node && (node.part || parts.get(node.carries));

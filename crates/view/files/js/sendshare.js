@@ -40,9 +40,17 @@ function sharedSnapshot(position) {
     if (own && own.by && own.by !== 'unknown' && !/^(?!human).*\//.test(own.by)) own.by = 'a person';
   }
   // No file that is in no commit and that no part names (D757).
-  const committed = (rows) => rows.filter((row) => !/^\d*\?\//.test(Array.isArray(row) ? row[0] : row))
-    .map((row) => (Array.isArray(row) ? committed(row) : row));
-  data.tree.rows = committed(data.tree.rows);
+  const { words, rows: all, notCommitted = [] } = data.tree;
+  const kept = (path) => !notCommitted.includes(path);
+  const committed = (rows) => rows.filter((row) => !/^\d*\?\//.test([row].flat()[0])).map((row) => (Array.isArray(row) ? committed(row) : row));
+  data.tree = { words, rows: committed(all) };
+  for (const part of data.change ? data.change.parts : []) part.files = part.files && part.files.filter(kept);
+  for (const { places } of data.levels) {
+    for (const at of [places, places.now || {}]) {
+      at.rows = at.rows && at.rows.filter((row) => kept(`${pathOf({ name: row.part })}/${row.text}`));
+      if (at.quiet) at.quiet.boxes = at.quiet.boxes.filter(([path]) => kept(`${path}/`));
+    }
+  }
   return `${JSON.stringify({ ...data, mode: 'shared', start: position, descriptionFiles: null, served: false })}\n`;
 }
 

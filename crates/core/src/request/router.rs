@@ -15,7 +15,7 @@ const CORNER: u32 = 16;
 const ON_LINE: u32 = 160;
 const BESIDE_SAME: u32 = 1;
 const CROSSING: u32 = 14;
-const BORDER: u32 = 5;
+const BORDER: u32 = 30;
 /// A step in the lane beside a border: a line there looks like the border.
 const NEAR: u32 = 2;
 /// A port away from the middle of its side costs a little.

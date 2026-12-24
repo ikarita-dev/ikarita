@@ -3,6 +3,7 @@
 
 use ikarita_model::{Map, Part, Role, StableName};
 
+use super::Item;
 use crate::levels::{FOLDER_PREFIX, LevelPicture, home_open};
 use crate::tree::{PartTree, TopFolder, TreeFacts};
 
@@ -34,11 +35,14 @@ impl LevelPicture {
         let drawn: Vec<(&Part, &str)> = self
             .boxes
             .iter()
-            .filter(|item| !item.band.is_outside())
-            .filter_map(|item| find(&item.part))
-            .map(|part| {
-                let folder = facts.folders.get(&part.name);
-                (part, folder.map_or(part.code.path.as_str(), String::as_str))
+            .filter_map(|item| Some((find(&item.part)?, item.band.is_outside())))
+            .filter_map(|(part, outside)| {
+                let folder = facts.folders.get(&part.name).map(String::as_str);
+                // The path of another box outside the level is no folder of it.
+                Some((
+                    part,
+                    folder.or((!outside).then_some(part.code.path.as_str()))?,
+                ))
             })
             .collect();
         // A top folder with a part has the name of its row too.
@@ -53,6 +57,9 @@ impl LevelPicture {
                 }
             }
         }
+        if let Some(request) = &mut self.request {
+            only_listed(&mut request.items, facts, tree);
+        }
         self.quiet = top
             .folders
             .into_iter()
@@ -66,15 +73,34 @@ impl LevelPicture {
             })
             .collect();
         if self.request.is_some()
-            && top.files > 0
+            && !top.files.is_empty()
             && let Some(head) = &mut self.head
             && let Some(at) = head.rfind(" · ")
         {
-            let files = if top.files == 1 { "file" } else { "files" };
+            let count = top.files.len();
+            let files = if count == 1 { "file" } else { "files" };
             head.truncate(at);
-            head.push_str(&format!(" · {} {files} at the top", top.files));
+            head.push_str(&format!(" · {count} {files} at the top"));
         }
         self
+    }
+}
+
+/// A row of a frame that the list does not name goes away: a page that leaves
+/// the computer names no file that is in no commit (D757).
+fn only_listed(items: &mut [Item], facts: &TreeFacts, tree: &PartTree) {
+    for item in items {
+        if let Some(folder) = facts.folders.get(&item.part)
+            && !item.rows.is_empty()
+        {
+            let top = tree.top(folder);
+            let is_listed = |name: &str| match name.strip_suffix('/') {
+                Some(_) => top.folders.iter().any(|f| f.name.starts_with(name)),
+                None => top.files.iter().any(|file| file == name),
+            };
+            item.rows.retain(|row| is_listed(&row.name));
+        }
+        only_listed(&mut item.items, facts, tree);
     }
 }
 

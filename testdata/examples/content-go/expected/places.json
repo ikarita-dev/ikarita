@@ -92,13 +92,13 @@
     },
     {
       "open": "go-module:.",
-      "width": 1247,
+      "width": 1202,
       "height": 780,
       "rowCount": 6,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 1187,
+        "width": 1142,
         "height": 492,
         "heightNow": 492
       },
@@ -298,17 +298,12 @@
         }
       ],
       "quiet": {
-        "width": 165,
+        "width": 120,
         "boxes": [
-          [
-            "content/recipes",
-            1028,
-            182
-          ],
           [
             "samples",
             1028,
-            232
+            182
           ]
         ]
       }

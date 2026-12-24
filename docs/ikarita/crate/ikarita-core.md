@@ -49,7 +49,7 @@ flowchart TB
 
 ## Inside
 
-This part has 33 parts inside, 1 related part outside and 130 relations.
+This part has 33 parts inside, 1 related part outside and 131 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -63,7 +63,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [module `ikarita-core::addresses`](ikarita-core/addresses.md) · The address join (22a, D304 to D308): each `AddressFact` of a reader goes to the Worker of an own host, to a service of the catalog, or to a web address, by the steps of 22a; the core makes the web address parts. · uses 4, used by 4
+- [module `ikarita-core::addresses`](ikarita-core/addresses.md) · The address join (22a, D304 to D308): each `AddressFact` of a reader goes to the Worker of an own host, to a service of the catalog, or to a web address, by the steps of 22a; the core makes the web address parts. · uses 4, used by 5
 - [module `ikarita-core::pages`](ikarita-core/pages.md) · The committed map (09a–09e, D71, D101, D110, D113): the bytes of each file of the folder `docs/<name>/`, made in memory from the map data. · uses 8, used by 1
 
 ### Row 3
@@ -75,7 +75,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 4
 
 - [module `ikarita-core::places`](ikarita-core/places.md) · The places of one level (08a, 08b, D91, D92): the rows of the boxes and the order in each row, the place of each box, the frame of the open part, and the route of each line, with the text form of each number. · uses 4, used by 2
-- [module `ikarita-core::request`](ikarita-core/request.md) · The picture of a request (33a, 33b): the stations of an App, the frames and the boxes of its picture, the numbers on its boxes, the words on its lines, and the places of all of them. · uses 6, used by 5
+- [module `ikarita-core::request`](ikarita-core/request.md) · The picture of a request (33a, 33b): the stations of an App, the frames and the boxes of its picture, the numbers on its boxes, the words on its lines, and the places of all of them. · uses 7, used by 5
 
 ### Row 5
 

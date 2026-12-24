@@ -2,7 +2,7 @@
 //! open folders in place of the parts directly in the App, and the lines
 //! between them.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashSet};
 
 use ikarita_model::{Map, Role, StableName};
 
@@ -11,6 +11,7 @@ use super::layout::Layout;
 use super::lines::Boxes;
 use super::outside;
 use super::{Item, LineLook, Request, all_items};
+use crate::addresses;
 use crate::levels::{Band, Index, Level, LevelLine, MapLevels, PictureBox, RelationKey};
 
 /// The most items of a frame (33a), then fewer until the picture is
@@ -35,6 +36,7 @@ pub(crate) fn with_request(now: &MapLevels, before: Option<&MapLevels>, level: L
     let builder = Builder {
         now: index,
         before: before.map(|before| &before.index),
+        callers: callers(index.map),
     };
     if !builder.has_request(at) {
         return level;
@@ -57,6 +59,20 @@ pub(crate) fn with_request(now: &MapLevels, before: Option<&MapLevels>, level: L
         }
     }
     best
+}
+
+/// The parts that call an outside service with a name: a web address says
+/// less than a folder of the App.
+fn callers(map: &Map) -> HashSet<&StableName> {
+    let is_service = |name: &StableName| {
+        let found = map.parts.binary_search_by(|part| part.name.cmp(name));
+        found.is_ok_and(|at| {
+            let part = &map.parts[at];
+            part.role == Role::Outside && part.kind.as_str() != addresses::KIND
+        })
+    };
+    let calls = map.relations.iter().filter(|r| is_service(&r.to));
+    calls.map(|relation| &relation.from).collect()
 }
 
 fn make(

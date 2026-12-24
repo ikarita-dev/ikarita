@@ -18,7 +18,7 @@ The description file:
 
 > Gives the list "Parts" the paths and changes of git, and writes its rows into the snapshot of the page.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 94e2196.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 94e2196. The code changed after this text.
 
 The doc comment:
 
@@ -37,7 +37,7 @@ None.
 ## Used by
 
 - [module `ikarita::commands`](commands.md) · approximate · 1 relation of a part inside · [`src/commands/now.rs:19`](../../../../src/commands/now.rs#L19)
-- [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:19`](../../../../src/snapshot.rs#L19)
+- [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:21`](../../../../src/snapshot.rs#L21)
 
 Indirect: 15 more parts, through the parts above.
 

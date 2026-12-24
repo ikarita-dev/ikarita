@@ -1,5 +1,5 @@
-// The cards of a request (33a): all routes of an App on the card of its way
-// in, the files of a folder with their notes, and the card of a quiet box.
+// The cards of a request (33a): the routes, the files of a folder, and a
+// quiet box.
 
 // The rows of a folder in the list; `note` gives the words of a row.
 function folderRows(node, world, note) {
@@ -21,8 +21,7 @@ function quietSections(part, world) {
   ];
 }
 
-// The files of the settings and of the templates: which database a file
-// chooses, and how many files use its settings (33a). Never a value.
+// The files of the settings and of the templates (33a): never a value.
 function filesSection(part, world) {
   const node = /^(config|template)-folder:/.test(part.name) && world.nodes.get(part.name);
   if (!node) return null;

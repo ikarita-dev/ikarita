@@ -61,7 +61,7 @@ test('a page that leaves the computer has no name of a file that is in no commit
   expect(local).toContain(draft);
   // The button `Share` takes it out before the lock (14c, step 3).
   const text = local.replaceAll('\\u003c', '<');
-  const { sharedSnapshot } = vm.runInNewContext(`${files(['sendshare.js']).replaceAll('{{NAME}}', 'x')}\n({ sharedSnapshot });`, { dataText: () => text });
+  const { sharedSnapshot } = vm.runInNewContext(`${files(['words.js', 'sendshare.js']).replaceAll('{{NAME}}', 'x')}\n({ sharedSnapshot });`, { dataText: () => text });
   const shared = sharedSnapshot('');
   expect(shared).not.toContain(draft);
   // Else it is the snapshot of `open --out` and `share`.

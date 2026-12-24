@@ -7,11 +7,13 @@
 .has-request .inside { font-size: 11px; line-height: 17px; }
 .has-request .kind, .has-request .badge, .has-request .chip { font-size: 10.5px; }
 .item .icon { flex-shrink: 0; }
-.words .icon, .item .icon, .inside-list .icon { fill: none; stroke: var(--muted); }
+#map .icon, .inside-list .icon { fill: none; stroke: var(--muted); }
 .slash { color: var(--quiet); }
+.marked .slash { color: inherit; }
 .item-text { flex-shrink: 0; margin-left: auto; color: var(--quiet); }
 .item.marked .item-text { display: none; }
-.item .stale-word { overflow: hidden; }
+.item .mark-word, .item .stale-word { flex-shrink: 99; }
+.quiet-box .mark-word { grid-column: 2; justify-self: start; }
 .frame-row, .more-row { display: flex; align-items: center; gap: 7px; height: 24px; padding: 0 11px; font: 11.5px/1.3 var(--mono); white-space: nowrap; color: var(--soft); }
 .frame-row { pointer-events: none; }
 .frame-row .item-text { margin-left: 5px; font-size: 11px; }

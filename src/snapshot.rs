@@ -2,6 +2,8 @@
 //! interactive page draws. `open` makes it and puts it into the page;
 //! `share` makes it with the same code and locks it (D84, D89).
 
+use std::collections::BTreeSet;
+
 use serde::Serialize;
 
 use ikarita_core::{
@@ -241,12 +243,11 @@ struct SnapshotLevel<'a> {
 pub fn snapshot_json(header: &Header, now: &CoreMap, views: &Views, tree: &PartTree) -> String {
     let places = views.places(now, header.repository, tree);
     let now = &now.map;
+    let local = header.mode == Mode::Local;
+    let none = BTreeSet::new();
+    let hidden = if local { &none } else { &tree.not_committed };
     // A share and a page in a file leave the computer (D596).
-    let people = if header.mode == Mode::Local {
-        People::Shown
-    } else {
-        People::Hidden
-    };
+    let people = if local { People::Shown } else { People::Hidden };
     let document = Snapshot {
         snapshot: SNAPSHOT,
         made: utc_time(header.made),
@@ -262,13 +263,13 @@ pub fn snapshot_json(header: &Header, now: &CoreMap, views: &Views, tree: &PartT
             .iter()
             .map(|folder| FolderData::of(folder, now))
             .collect(),
-        tree: TreeData::of(tree),
+        tree: TreeData::of(tree, local),
         now: MapData::of(now, people, &tree.in_files),
         compared: &header.compared,
         change: views
             .change
             .as_ref()
-            .map(|change| ChangeData::snapshot(change, people)),
+            .map(|change| ChangeData::snapshot(change, people, hidden)),
         levels: views
             .levels
             .iter()

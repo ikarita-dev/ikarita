@@ -137,14 +137,14 @@
     {
       "open": "python-app:.",
       "width": 921,
-      "height": 502,
+      "height": 480,
       "rowCount": 4,
       "frame": {
         "x": 268.1,
         "y": 134,
         "width": 528.4,
-        "height": 214,
-        "heightNow": 214
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 282.1,
@@ -191,7 +191,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 30,
-          "y": 418,
+          "y": 396,
           "width": 172,
           "height": 54
         },
@@ -202,7 +202,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 236,
-          "y": 418,
+          "y": 396,
           "width": 242.6,
           "height": 54
         },
@@ -213,7 +213,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 512.6,
-          "y": 418,
+          "y": 396,
           "width": 172,
           "height": 54
         },
@@ -224,7 +224,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 718.6,
-          "y": 418,
+          "y": 396,
           "width": 172,
           "height": 54
         }
@@ -234,10 +234,10 @@
           "from": "python-folder:herbarium",
           "to": "content-folder:data",
           "removed": false,
-          "path": "M402.2 298L402.2 340L402.2 356C402.2 383.5 116 383.5 116 411",
+          "path": "M402.2 298L402.2 318L402.2 334C402.2 361.5 116 361.5 116 389",
           "arrow": {
             "x": 116,
-            "y": 418,
+            "y": 396,
             "direction": "down"
           }
         },
@@ -245,10 +245,10 @@
           "from": "python-folder:herbarium",
           "to": "content-folder:herbarium/prompts",
           "removed": false,
-          "path": "M440.9 298L440.9 340L440.9 356C440.9 383.5 357.3 383.5 357.3 411",
+          "path": "M440.9 298L440.9 318L440.9 334C440.9 361.5 357.3 361.5 357.3 389",
           "arrow": {
             "x": 357.3,
-            "y": 418,
+            "y": 396,
             "direction": "down"
           }
         },
@@ -256,10 +256,10 @@
           "from": "python-folder:herbarium",
           "to": "content-folder:models",
           "removed": false,
-          "path": "M479.7 298L479.7 340L479.7 356C479.7 383.5 598.6 383.5 598.6 411",
+          "path": "M479.7 298L479.7 318L479.7 334C479.7 361.5 598.6 361.5 598.6 389",
           "arrow": {
             "x": 598.6,
-            "y": 418,
+            "y": 396,
             "direction": "down"
           }
         },
@@ -267,10 +267,10 @@
           "from": "python-folder:herbarium",
           "to": "service:openai",
           "removed": false,
-          "path": "M518.4 298L518.4 340L518.4 356C518.4 383.5 804.6 383.5 804.6 411",
+          "path": "M518.4 298L518.4 318L518.4 334C518.4 361.5 804.6 361.5 804.6 389",
           "arrow": {
             "x": 804.6,
-            "y": 418,
+            "y": 396,
             "direction": "down"
           }
         }
@@ -279,21 +279,9 @@
         "width": 120,
         "boxes": [
           [
-            "data",
-            652.5,
-            182,
-            "1 file"
-          ],
-          [
             "exports",
             652.5,
-            232
-          ],
-          [
-            "models",
-            652.5,
-            282,
-            "1 file"
+            182
           ]
         ]
       }

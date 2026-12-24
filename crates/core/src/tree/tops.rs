@@ -23,8 +23,8 @@ pub struct TopFolder {
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Top {
     pub folders: Vec<TopFolder>,
-    /// The number of its files.
-    pub files: usize,
+    /// The names of its files.
+    pub files: Vec<String>,
 }
 
 /// The text of a row: the position of its reason, its sign and its name.
@@ -82,7 +82,16 @@ fn inside(items: &[Row]) -> String {
 }
 
 fn is_file(row: &Row) -> bool {
-    matches!(row, Row::File(text) if !read(text).removed)
+    file_name(row).is_some()
+}
+
+/// The name of a file that is not removed.
+fn file_name(row: &Row) -> Option<String> {
+    let Row::File(text) = row else {
+        return None;
+    };
+    let text = read(text);
+    (!text.removed).then(|| text.name.to_owned())
 }
 
 /// The only item of a folder, when it is a folder with no other part in the
@@ -118,7 +127,7 @@ impl PartTree {
                 .filter_map(folder)
                 .map(|(text, items)| self.folder(&above, &text, items))
                 .collect(),
-            files: rows.iter().filter(|row| is_file(row)).count(),
+            files: rows.iter().filter_map(file_name).collect(),
         }
     }
 
@@ -180,6 +189,7 @@ mod tests {
                 file("-/gone.md"),
             ],
             in_files: Vec::new(),
+            not_committed: std::collections::BTreeSet::new(),
         };
         let top = tree.top(".");
         let all: Vec<_> = top
@@ -195,9 +205,9 @@ mod tests {
                 ("src/api", "2 files")
             ]
         );
-        assert_eq!(top.files, 1);
+        assert_eq!(top.files, ["README.md"]);
         assert_eq!(tree.top("src").folders[0].path, "src/api");
-        assert_eq!(tree.top("src/api").files, 2);
+        assert_eq!(tree.top("src/api").files, ["a.rs", "b.rs"]);
         assert_eq!(tree.top("no/such"), super::Top::default());
     }
 }

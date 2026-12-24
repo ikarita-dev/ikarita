@@ -15,7 +15,7 @@ mod words;
 #[cfg(test)]
 mod tests;
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use ikarita_model::{LeftOutReason, StableName};
 
@@ -57,6 +57,10 @@ pub struct PartTree {
     /// The parts whose row is the file of their code: the page takes the
     /// path of the code from the row.
     pub in_files: Vec<StableName>,
+    /// The files that are in no commit and that no part names, and with a
+    /// final `/` the folders with only such files: a page that leaves the
+    /// computer names them nowhere (D757).
+    pub not_committed: BTreeSet<String>,
 }
 
 /// One item of a folder of the list.

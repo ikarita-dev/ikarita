@@ -174,3 +174,29 @@ pub(crate) fn used(
         .map(|((package, variant), line)| (package, line, variant))
         .collect()
 }
+
+#[cfg(test)]
+mod tests {
+    use super::is_only_a_type;
+
+    #[test]
+    fn an_error_and_the_type_of_a_query_do_not_use_the_database() {
+        for class in [
+            "Cake\\Datasource\\Exception\\RecordNotFoundException",
+            "Cake\\ORM\\Query",
+            "Cake\\ORM\\Query\\SelectQuery",
+            "Illuminate\\Database\\QueryException",
+            "Illuminate\\Database\\Eloquent\\Collection",
+        ] {
+            assert!(is_only_a_type(class), "{class}");
+        }
+        for class in [
+            "Cake\\ORM\\TableRegistry",
+            "Cake\\ORM\\QueryRunner",
+            "Illuminate\\Support\\Facades\\DB",
+            "Illuminate\\Database\\Eloquent\\Model",
+        ] {
+            assert!(!is_only_a_type(class), "{class}");
+        }
+    }
+}

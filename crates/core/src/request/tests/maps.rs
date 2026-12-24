@@ -39,7 +39,7 @@ fn files(mut part: Part, list: &[&str]) -> Part {
     part
 }
 
-fn uses(from: &str, to: &str, fact: FactKind, item: Option<&str>) -> Relation {
+pub(super) fn uses(from: &str, to: &str, fact: FactKind, item: Option<&str>) -> Relation {
     Relation {
         from: name(from),
         to: name(to),

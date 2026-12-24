@@ -116,6 +116,13 @@ pub(super) fn problems(placed: &LevelPlaces) -> Vec<String> {
                 problems.push(format!("{name} goes through the box {other}"));
             }
         }
+        for pair in points.windows(2) {
+            if let Some(frame) =
+                frames(placed).find(|(_, rect)| is_on_border(pair[0], pair[1], *rect))
+            {
+                problems.push(format!("{name} runs on the border of {}", frame.0));
+            }
+        }
         routes.push((name, points));
     }
     if let Some(request) = &placed.request {
@@ -144,6 +151,37 @@ pub(super) fn problems(placed: &LevelPlaces) -> Vec<String> {
         words.push((text, rect));
     }
     problems
+}
+
+/// The open folders and the frame of the App, with their names.
+fn frames(placed: &LevelPlaces) -> impl Iterator<Item = (&str, Rect)> {
+    let app = placed.frame.map(|frame| Rect {
+        x: frame.x.value(),
+        y: frame.y.value(),
+        width: frame.width.value(),
+        height: frame.height.value(),
+    });
+    placed
+        .boxes
+        .iter()
+        .filter(|item| item.look == Some(Look::Frame))
+        .map(|item| (item.part.as_str(), Rect::of(item)))
+        .chain(app.map(|rect| ("the App", rect)))
+}
+
+/// True when a part of the line is the border of the frame for the eye.
+fn is_on_border(a: (f64, f64), b: (f64, f64), frame: Rect) -> bool {
+    let long = |a: f64, b: f64, from: f64, to: f64| a.max(b).min(to) - a.min(b).max(from) > 12.0;
+    let x_side = near(a.0, b.0)
+        && [frame.x, frame.right()]
+            .iter()
+            .any(|x| (a.0 - x).abs() < 4.0);
+    let y_side = near(a.1, b.1)
+        && [frame.y, frame.bottom()]
+            .iter()
+            .any(|y| (a.1 - y).abs() < 4.0);
+    (x_side && long(a.1, b.1, frame.y, frame.bottom()))
+        || (y_side && long(a.0, b.0, frame.x, frame.right()))
 }
 
 /// Rule 1 of 33a: a part with a path is in the frame of its folder, and in

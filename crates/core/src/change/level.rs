@@ -118,15 +118,16 @@ pub(crate) fn level_change(
         })
         .collect();
     let mut counts = Counts::default();
-    // An open folder is a frame: only the boxes in it count.
-    let is_frame = |part: &StableName| {
+    // An open folder with a marked box in it does not count: the box does.
+    let marked: HashSet<&StableName> = boxes.iter().map(|item| &item.part).collect();
+    let is_counted_inside = |part: &StableName| {
         level.request.as_ref().is_some_and(|request| {
-            crate::request::all_items(&request.items)
-                .iter()
-                .any(|item| &item.part == part && item.look == crate::request::Look::Frame)
+            let items = crate::request::all_items(&request.items);
+            let own = items.into_iter().find(|item| &item.part == part);
+            own.is_some_and(|item| item.all()[1..].iter().any(|i| marked.contains(&i.part)))
         })
     };
-    for item in boxes.iter().filter(|item| !is_frame(&item.part)) {
+    for item in boxes.iter().filter(|item| !is_counted_inside(&item.part)) {
         match item.mark {
             Mark::New => counts.new += 1,
             Mark::Changed => counts.changed += 1,

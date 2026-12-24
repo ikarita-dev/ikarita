@@ -158,7 +158,7 @@ function makeTree(aside, world) {
     if (key === '') world.show(null);
     else if (name !== null) {
       // The row of a quiet box opens too (D759).
-      if (!node.part && node.children.length > 0) expanded.add(key);
+      if (!node.part && node.children.length > 0 && (canOpen(key) || state.sel !== name || !expanded.delete(key))) expanded.add(key);
       world.show(name);
     }
     else if (node.children.length > 0) toggle(key);
@@ -181,7 +181,7 @@ function makeTree(aside, world) {
     const key = item.dataset.key;
     const chevron = event.target.closest('.chev:not(.none)');
     if (event.detail === 2 && !chevron && canOpen(key)) world.open(target(nodeOf(key), event), false);
-    if (event.detail > 1 && !chevron && (canOpen(key) || target(nodeOf(key)) === null)) return;
+    if (event.detail > 1 && !chevron && (canOpen(key) || !nodeOf(key).part)) return;
     if (chevron) toggle(key);
     else act(key, event);
   });

@@ -11,6 +11,7 @@ use crate::tests::name;
 use super::Look;
 
 mod maps;
+mod tops;
 
 use maps::{cake, laravel};
 

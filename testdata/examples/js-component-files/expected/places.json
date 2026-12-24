@@ -81,13 +81,13 @@
     },
     {
       "open": "js-app:.",
-      "width": 579,
+      "width": 423,
       "height": 436,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 242,
-        "width": 518.8,
+        "width": 362.8,
         "height": 192,
         "heightNow": 192
       },
@@ -153,18 +153,7 @@
             "direction": "down"
           }
         }
-      ],
-      "quiet": {
-        "width": 132,
-        "boxes": [
-          [
-            "lib",
-            392.8,
-            290,
-            "1 part inside"
-          ]
-        ]
-      }
+      ]
     },
     {
       "open": "js-app:lib",

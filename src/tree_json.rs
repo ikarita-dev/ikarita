@@ -78,20 +78,25 @@ pub fn tree_entries(
     entries
 }
 
-/// `{ words, rows }` (14a, "The list Parts").
+/// `{ words, rows, notCommitted? }` (14a, "The list Parts").
 #[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct TreeData<'a> {
     words: &'a [String],
     rows: Rows<'a>,
+    /// Only in a local page: what its button `Share` takes out (D757).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    not_committed: Vec<&'a String>,
 }
 
 impl<'a> TreeData<'a> {
     /// The JSON form of the list.
     #[must_use]
-    pub fn of(tree: &'a PartTree) -> Self {
+    pub fn of(tree: &'a PartTree, local: bool) -> Self {
         TreeData {
             words: &tree.words,
             rows: Rows(&tree.rows),
+            not_committed: tree.not_committed.iter().filter(|_| local).collect(),
         }
     }
 }

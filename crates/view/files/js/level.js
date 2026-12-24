@@ -40,19 +40,21 @@ function lineGroup(place, line, parts, relations) {
   ]);
 }
 
+const insideBoxes = (level) => level.places.boxes.filter((place) => !place.band.endsWith('level'));
+
 // `<n> inside ›`: the parts of now of its level, or the inside boxes that
 // the change view shows (12b).
 function insideOf(inner, all) {
   if (!inner) return 0;
   if (!all || inner.places.request) return inner.data.facts.parts;
-  return inner.places.boxes.filter((place) => !place.band.endsWith('level')).length;
+  return insideBoxes(inner).length;
 }
 
 // The folder that is the only content of a part, or null (D243): a click
 // that opens the part goes through it.
 function onlyFolder(name, levels, parts, all) {
   const inner = levels.get(name);
-  const inside = inner ? inner.places.boxes.filter((place) => !place.band.endsWith('level') && (all || !place.changeOnly)) : [];
+  const inside = inner ? insideBoxes(inner).filter((place) => all || !place.changeOnly) : [];
   const part = inside.length === 1 ? parts.get(inside[0].part) : null;
   return part && part.word === 'folder' && levels.has(part.name) ? part.name : null;
 }

@@ -82,6 +82,9 @@ pub struct Item {
     /// How many items of a frame the picture does not draw.
     pub more: usize,
     pub removed: bool,
+    /// True when it holds code that calls an outside service: its box stays
+    /// before the box of another folder (D776).
+    pub calls: bool,
 }
 
 /// One file or folder of a frame that needs no box of its own.
