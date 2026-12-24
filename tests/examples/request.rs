@@ -147,6 +147,9 @@ fn each_request_of_the_example_reaches_what_a_person_found_in_the_code() {
     let files = snapshot(&example.join("repo")).expect("the example can be read");
     let copy = RepoCopy::of(&files).expect("the example can be copied");
     let facts = facts_of(&copy.tree).expect("the reader gives facts");
+    // Each request comes in where the routers are joined.
+    let mut starts = facts.starts.iter();
+    assert!(starts.all(|start| start.way_in == "src/routes.rs"));
     let expected = fs::read_to_string(example.join("expected/request.txt"));
     let expected = expected.expect("the file is there");
     let expected: Vec<&str> = expected.lines().filter(|line| !is_comment(line)).collect();
