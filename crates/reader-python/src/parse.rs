@@ -19,6 +19,7 @@ mod errors;
 mod expr;
 mod jobs;
 mod names;
+mod nodes;
 mod path;
 mod reads;
 mod refs;
@@ -39,6 +40,7 @@ pub(crate) use env::EnvRead;
 pub(crate) use errors::has_error;
 pub(crate) use expr::{Call, Expr, HOLE};
 pub(crate) use jobs::{Planned, Timer};
+use nodes::kind;
 pub(crate) use path::FilePath;
 pub(crate) use reads::{FoundRead, ReadFrom};
 pub(crate) use refs::{RefKind, StringRef};
@@ -244,13 +246,13 @@ pub(crate) fn text<'a>(node: Node<'_>, source: &'a str) -> &'a str {
 pub(crate) fn children(node: Node<'_>) -> Vec<Node<'_>> {
     let mut cursor = node.walk();
     node.named_children(&mut cursor)
-        .filter(|child| child.kind() != "comment")
+        .filter(|child| kind(*child) != "comment")
         .collect()
 }
 
 /// An expression without the brackets around it.
 pub(crate) fn bare(mut node: Node<'_>) -> Node<'_> {
-    while node.kind() == "parenthesized_expression" {
+    while kind(node) == "parenthesized_expression" {
         match children(node).first() {
             Some(inner) => node = *inner,
             None => break,
@@ -264,7 +266,7 @@ pub(crate) fn bare(mut node: Node<'_>) -> Node<'_> {
 pub(crate) fn fixed_text(node: Node<'_>, source: &str) -> Option<String> {
     let node = bare(node);
     let mut value = String::new();
-    let parts = match node.kind() {
+    let parts = match kind(node) {
         "string" => vec![node],
         "concatenated_string" => children(node),
         _ => return None,
@@ -272,7 +274,7 @@ pub(crate) fn fixed_text(node: Node<'_>, source: &str) -> Option<String> {
     for part in parts {
         let mut cursor = part.walk();
         for child in part.children(&mut cursor) {
-            match child.kind() {
+            match kind(child) {
                 "string_start" if text(child, source).to_ascii_lowercase().contains('b') => {
                     return None;
                 }
@@ -317,7 +319,7 @@ pub(crate) fn arguments<'t, 's>(call: Node<'t>, source: &'s str) -> Arguments<'t
         return found;
     };
     for argument in children(list) {
-        if argument.kind() != "keyword_argument" {
+        if kind(argument) != "keyword_argument" {
             found.plain.push(argument);
         } else if let (Some(name), Some(value)) = (
             argument.child_by_field_name("name"),

@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Finds the word for a database engine in the settings of Django, in an address and in a type. No other text of an address leaves it.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4d469bb.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4d469bb. The code changed after this text.
 
 ## Entry points and pages
 
@@ -24,13 +24,15 @@ None.
 
 ## Uses
 
-- [module `ikarita-reader-python::parse::names`](names.md) · approximate · `use` line · [`crates/reader-python/src/parse/databases.rs:4`](../../../../../crates/reader-python/src/parse/databases.rs#L4)
+- [module `ikarita-reader-python::parse::names`](names.md) · approximate · `use` line · [`crates/reader-python/src/parse/databases.rs:6`](../../../../../crates/reader-python/src/parse/databases.rs#L6)
+
+Indirect: 1 more part, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-python::parse::calls`](calls.md) · approximate · path in the code · [`crates/reader-python/src/parse/calls.rs:52`](../../../../../crates/reader-python/src/parse/calls.rs#L52)
 - [module `ikarita-reader-python::parse::classes`](classes.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/classes.rs:4`](../../../../../crates/reader-python/src/parse/classes.rs#L4)
-- [module `ikarita-reader-python::parse::walk`](walk.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/walk.rs:14`](../../../../../crates/reader-python/src/parse/walk.rs#L14)
+- [module `ikarita-reader-python::parse::walk`](walk.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/walk.rs:15`](../../../../../crates/reader-python/src/parse/walk.rs#L15)
 
 Indirect: 4 more parts, through the parts above.
 

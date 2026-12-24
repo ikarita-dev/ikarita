@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T13:18:35+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T20:28:44+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -172,6 +172,10 @@ The debug build, and so each test, optimizes `tree-sitter`,
 builds their C code with the same level). Unoptimized, a parse of a
 large Go file takes about four times longer, and on a slow runner a
 test can pass the time limit of the parse child (D163, D200).
+
+The debug build also optimizes `sha2`: the speed test of Python has 44 MB of
+notebooks, and their hash without optimization took longer than their
+parse. The test measured the build and not the tool.
 
 ## The speed tests
 

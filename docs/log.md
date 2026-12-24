@@ -2,6 +2,7 @@
 
 ## 2026-12-24
 
+- The Python reader is faster, on the branch `fix/python-speed`, for `0.1.0-alpha.27`; nothing is published. It walked the tree of each file up to four times, looked for a parent from the root each time and checked the name of each kind again; now it walks one time into a list (32e). MoviePilot needs 1.86 s of CPU in place of 2.61 s, and the maps of 27 public apps are the same, byte for byte. The debug build optimizes `sha2`, because the speed test measured the hash of its notebooks (16b).
 - The branch `feat/tree-list` takes `development` with the content folders of Go and Rust (D713 to D719) and the routes of CakePHP (D730 to D736); these folders stand on their own row in the list "Parts", and a reason never repeats the name of its row (D758).
 - Release A of the new map (33a) is built on the branch `feat/tree-list`; the version is not raised and nothing is published. The list "Parts" is the file list of the repository as GitHub shows it, also with the hidden files (D750, decided by the owner), and a folder with no box says why (D754). The parts that are no folder and no file are under their file, their folder or `Outside the folder` (D753). The snapshot is version 11, the map data stays format 8 (D751). The style and the script can have 192 000 bytes (D748). The rows D751 to D757 are proposals of the lead.
 - The owner accepted the plan of 33a and 33b: the page can have 192 000 bytes of style and script (D748), and the complete tree in the list "Parts" is the first release (D749). The build starts on the branch `feat/tree-list`.

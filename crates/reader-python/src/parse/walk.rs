@@ -3,9 +3,10 @@ use std::collections::HashMap;
 use tree_sitter::{Node, Tree};
 
 use super::address::{addresses, is_client};
-use super::collect::{Collector, is_alone};
+use super::collect::Collector;
 use super::errors::errors;
 use super::names::{Names, imports};
+use super::nodes::{Item, Nodes};
 use super::path::{FilePath, Paths, path};
 use super::reads::{has_read, reads};
 use super::refs::of_type;
@@ -31,34 +32,6 @@ pub(super) struct Walk<'s> {
     pub(super) left: usize,
     /// The signs of an address in the comments and the docstrings.
     quoted: usize,
-}
-
-/// Visits each node of a tree with a cursor, not by recursion, and gives
-/// the kinds of the nodes above it. It does not go into an error node below
-/// the root, and not into a node that `visit` refuses.
-fn each<'t>(
-    tree: &'t Tree,
-    limit: usize,
-    mut visit: impl FnMut(Node<'t>, &[&'static str]) -> bool,
-) {
-    let mut cursor = tree.walk();
-    let mut above: Vec<&'static str> = Vec::new();
-    loop {
-        let node = cursor.node();
-        let descend = node.start_byte() < limit
-            && (above.is_empty() || !node.is_error())
-            && visit(node, &above);
-        if descend && cursor.goto_first_child() {
-            above.push(node.kind());
-            continue;
-        }
-        while !cursor.goto_next_sibling() {
-            if !cursor.goto_parent() {
-                return;
-            }
-            above.pop();
-        }
-    }
 }
 
 /// The number of signs of an address in a text.
@@ -96,8 +69,13 @@ pub(super) fn facts_of(tree: &Tree, source: &str) -> PyFile {
         quoted: 0,
     };
     // The imports first: a name means what an import of any place gives it.
-    each(tree, limit, |node, _| walk.import(node));
-    each(tree, limit, |node, above| walk.node(node, above));
+    let nodes = Nodes::new(tree, limit);
+    for item in nodes.iter() {
+        if matches!(item.kind, "import_statement" | "import_from_statement") {
+            walk.import(item.node);
+        }
+    }
+    nodes.each(|item, above| walk.node(item, above));
     if walk.gradio && walk.launch {
         walk.file.made.insert(Made::Gradio);
     }
@@ -108,7 +86,7 @@ pub(super) fn facts_of(tree: &Tree, source: &str) -> PyFile {
     let address = client || signs(source) > walk.quoted;
     let read = has_read(source);
     if address || read {
-        let collector = Collector::new(tree, source, limit);
+        let collector = Collector::new(&nodes, source);
         if address {
             addresses(&collector, &walk.names, &mut walk.file);
         }
@@ -134,11 +112,8 @@ pub(super) fn facts_of(tree: &Tree, source: &str) -> PyFile {
 }
 
 impl Walk<'_> {
-    /// Takes the imports of one statement; false when it is one.
-    fn import(&mut self, node: Node<'_>) -> bool {
-        if !matches!(node.kind(), "import_statement" | "import_from_statement") {
-            return node.kind() != "future_import_statement";
-        }
+    /// Takes the imports of one statement.
+    fn import(&mut self, node: Node<'_>) {
         for (import, locals) in imports(node, self.source, &mut self.names) {
             if self.full() {
                 break;
@@ -153,24 +128,25 @@ impl Walk<'_> {
                 .push((self.file.imports.len(), locals));
             self.file.imports.push(import);
         }
-        false
     }
 
     /// Takes the facts of one node; false when its children give no more.
-    fn node(&mut self, node: Node<'_>, above: &[&'static str]) -> bool {
-        if matches!(node.kind(), "call" | "subscript")
+    fn node(&mut self, item: &Item<'_>, above: &[&'static str]) -> bool {
+        let node = item.node;
+        if matches!(item.kind, "call" | "subscript")
             && let Some(read) = env::read(node, self.source, &self.names)
             && !self.full()
         {
             self.file.env.push(read);
         }
-        match node.kind() {
+        match item.kind {
             "import_statement" | "import_from_statement" => return false,
             "comment" => {
                 self.quoted += signs(text(node, self.source));
                 return false;
             }
-            "string" if is_alone(node) => {
+            // A docstring, or a text that stands alone.
+            "string" if above.last() == Some(&"expression_statement") => {
                 self.quoted += signs(text(node, self.source));
                 return false;
             }

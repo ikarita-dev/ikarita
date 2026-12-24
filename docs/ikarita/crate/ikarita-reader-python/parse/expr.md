@@ -27,6 +27,8 @@ None.
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`crates/reader-python/src/parse/expr.rs:7`](../../../../../crates/reader-python/src/parse/expr.rs#L7)
 - [module `ikarita-reader-python::parse::names`](names.md) · approximate · `use` line · [`crates/reader-python/src/parse/expr.rs:4`](../../../../../crates/reader-python/src/parse/expr.rs#L4)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
 - [module `ikarita-reader-python::parse::classes`](classes.md) · approximate · `use` line · [`crates/reader-python/src/parse/classes.rs:7`](../../../../../crates/reader-python/src/parse/classes.rs#L7)

@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Goes over the JSON text of a notebook one time and keeps only what the reader asks for.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 60c62aa.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 60c62aa. The code changed after this text.
 
 ## Entry points and pages
 
