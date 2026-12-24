@@ -8,16 +8,16 @@
 //! second for the release build) is measured on the computer of the
 //! measures of 19a.
 
+use crate::count;
 use crate::harness::TestRepo;
-use crate::{alone, map_in_time};
 
 /// The path and the text of the file `n`: a class in `module Area<k>` that
 /// names the class of the next file. A model also has an association; a
 /// controller is `Item<n>Controller` in `item<n>_controller.rb`; a
 /// service calls a web address with `Net::HTTP`.
-fn ruby_file(n: usize) -> (String, String) {
+fn ruby_file(n: usize, all: usize) -> (String, String) {
     let folder = ["models", "services", "controllers"][n % 3];
-    let to = (n + 1) % 1_000;
+    let to = (n + 1) % all;
     let area = n % 20;
     let next = format!("Area{}::Item{to}", to % 20);
     let methods: String = (0..60)
@@ -34,8 +34,8 @@ fn ruby_file(n: usize) -> (String, String) {
             format!("item{n}"),
             format!(
                 "    belongs_to :item{n}, class_name: \"Area{}::Item{}\"\n",
-                (n + 3) % 20,
-                (n + 3) % 1_000
+                (n + 3) % all % 20,
+                (n + 3) % all
             ),
         ),
         _ => (
@@ -53,9 +53,9 @@ fn ruby_file(n: usize) -> (String, String) {
 }
 
 /// The recurring tasks of release C: one for each tenth service.
-fn recurring() -> String {
+fn recurring(all: usize) -> String {
     let mut text = String::from("production:\n");
-    for n in (0..1_000).filter(|n| n % 30 == 1) {
+    for n in (0..all).filter(|n| n % 30 == 1) {
         text.push_str(&format!(
             "  task_{n}:\n    class: Area{}::Item{n}\n    schedule: every day at 3am\n",
             n % 20
@@ -66,11 +66,11 @@ fn recurring() -> String {
 
 /// The routes of the controllers: one `resources` in the namespace of
 /// each area.
-fn routes() -> String {
+fn routes(all: usize) -> String {
     let mut text = String::from("Rails.application.routes.draw do\n");
     for area in 0..20 {
         text.push_str(&format!("  namespace :area{area} do\n"));
-        for n in (0..1_000).filter(|n| n % 3 == 2 && n % 20 == area) {
+        for n in (0..all).filter(|n| n % 3 == 2 && n % 20 == area) {
             text.push_str(&format!(
                 "    resources :item{n} do\n      get :step1, on: :member\n    end\n"
             ));
@@ -81,10 +81,7 @@ fn routes() -> String {
     text
 }
 
-#[test]
-fn a_thousand_ruby_files_have_their_map_in_time() {
-    let _alone = alone();
-    let repo = TestRepo::new();
+pub fn write(repo: &TestRepo, all: usize) {
     repo.write(
         "Gemfile",
         "source \"https://rubygems.org\"\ngem \"rails\"\n",
@@ -93,10 +90,10 @@ fn a_thousand_ruby_files_have_their_map_in_time() {
         "config/application.rb",
         "module Large\n  class Application < Rails::Application\n  end\nend\n",
     );
-    repo.write("config/routes.rb", &routes());
-    repo.write("config/recurring.yml", &recurring());
-    for n in 0..1_000 {
-        let (path, text) = ruby_file(n);
+    repo.write("config/routes.rb", &routes(all));
+    repo.write("config/recurring.yml", &recurring(all));
+    for n in 0..all {
+        let (path, text) = ruby_file(n, all);
         repo.write(&path, &text);
         if n % 3 == 2 {
             for view in ["index", "show"] {
@@ -107,24 +104,21 @@ fn a_thousand_ruby_files_have_their_map_in_time() {
             }
         }
     }
-    repo.commit_all();
-    let ran = map_in_time(&repo, "ruby");
-    let parts = ran.stdout.matches("\"kind\": \"ruby-file\"").count()
-        + ran.stdout.matches("\"kind\":\"ruby-file\"").count();
-    assert_eq!(parts, 1_000, "each Ruby file is a part");
-    // 333 controllers with 8 routes of `resources` and one `get` each.
-    let routes = ran.stdout.matches("\"rails-route\"").count();
-    assert_eq!(routes, 333 * 9, "each route is an entry point");
-    let views = ran.stdout.matches("\"rails-view\"").count();
-    assert_eq!(views, 333 * 2, "each view is a page");
-    let jobs = ran.stdout.matches("\"recurring-task\"").count();
-    assert_eq!(jobs, 34, "each task of config/recurring.yml is a job");
-    assert!(
-        ran.stdout.contains("web-address:area3.dev"),
-        "a service calls its web address"
-    );
-    // 334 models; the class of the last one names a controller file,
-    // whose constant is `Item2Controller`.
-    let associations = ran.stdout.matches("\"belongs_to :item").count();
-    assert_eq!(associations, 333, "each association is a line");
+}
+
+/// The map has each part and each fact.
+pub fn check(map: &str, all: usize) {
+    let controllers = (0..all).filter(|n| n % 3 == 2).count();
+    assert_eq!(count(map, "\"kind\":\"ruby-file\""), all, "each Ruby file");
+    // A controller has 8 routes of `resources` and one `get`.
+    assert_eq!(count(map, "\"rails-route\""), controllers * 9, "each route");
+    assert_eq!(count(map, "\"rails-view\""), controllers * 2, "each view");
+    let jobs = (0..all).filter(|n| n % 30 == 1).count();
+    assert_eq!(count(map, "\"recurring-task\""), jobs, "each task is a job");
+    assert!(map.contains("web-address:area3.dev"), "a service calls it");
+    // The model `n` names the model `n + 3`. The class that the last ones
+    // name can be a controller, whose constant is `Item2Controller`.
+    let models = (0..all).filter(|n| n % 3 == 0);
+    let named = models.filter(|n| (n + 3) % all % 3 != 2).count();
+    assert_eq!(count(map, "\"belongs_to :item"), named, "each association");
 }
