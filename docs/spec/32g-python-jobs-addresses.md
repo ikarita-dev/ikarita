@@ -4,7 +4,7 @@ title: "ikarita spec 32g — the Python reader, release C: jobs, addresses, cont
 description: "What release C of the Python reader adds: the declared schedules of Celery beat, APScheduler and Airflow as jobs, why a queue is no job, the services that Python code reaches by an address, the content folders and model files that it reads with the fact shown at, each notebook as a part with its title, and the dashed line from the JavaScript of an app to its Python route, also when the frontend is another App of the same repository. The seventh of eight files on the Python reader. A draft."
 tags: [ikarita, spec, python, issue-10]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T00:43:33+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T10:18:45+09:00" }
 ---
 
 This file is the seventh of eight files on the Python reader (release C).
@@ -150,6 +150,20 @@ also helps Go, Rust, Rails and Laravel.
 - A frontend that calls a client that a tool writes (`openapi-ts`) keeps
   the path in the written file. That file is mostly left out as
   `generated`, so there is no line: the entry of 22c.
+
+# The order of work
+
+Each slice ends with its own commit and with passing tests.
+
+| # | Slice | Its proof |
+| --- | --- | --- |
+| 1 | **The jobs** of Celery beat, APScheduler and Airflow | `python-celery-beat`, `python-apscheduler`, `python-airflow` |
+| 2 | **The services by address,** the local addresses and the ports | `python-addresses` |
+| 3 | **The content folders** and the model files, with `shown at` | `content-python` |
+| 4 | **The notebooks** | `python-notebooks` |
+| 5 | **The calls of the JavaScript** to an App beside it | `mixed-react-fastapi` |
+| 6 | **The routes with a path that no text says** (from release B) | redash |
+| 7 | **The end:** the speed test, the real apps, the pictures, the README, the guide, `llms.txt`, 32h and the rows of the other specs | All tests, also the browser suite in three engines |
 
 # Examples and tests
 
