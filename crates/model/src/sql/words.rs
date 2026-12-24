@@ -1,7 +1,7 @@
 //! The words of an SQL text: the names with no quotes and no schema, and
 //! the signs. The texts in quotes and the comments give nothing.
 
-use ikarita_model::HOLE;
+use crate::HOLE;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(super) enum Word {

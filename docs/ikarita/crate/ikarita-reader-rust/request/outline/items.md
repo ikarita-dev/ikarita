@@ -30,15 +30,13 @@ None.
 - [module `ikarita-reader-rust::request::outline::text`](text.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/items.rs:13`](../../../../../../crates/reader-rust/src/request/outline/items.rs#L13)
 - [module `ikarita-reader-rust::source`](../../source.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/items.rs:18`](../../../../../../crates/reader-rust/src/request/outline/items.rs#L18)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-rust::request::outline::body`](body.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/body.rs:10`](../../../../../../crates/reader-rust/src/request/outline/body.rs#L10)
 - [module `ikarita-reader-rust::request::outline::expr`](expr.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/expr.rs:7`](../../../../../../crates/reader-rust/src/request/outline/expr.rs#L7)
-- [module `ikarita-reader-rust::request::outline::text`](text.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/text.rs:11`](../../../../../../crates/reader-rust/src/request/outline/text.rs#L11)
-
-Indirect: 1 more part, through the parts above.
+- [module `ikarita-reader-rust::request::outline::text`](text.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/text.rs:12`](../../../../../../crates/reader-rust/src/request/outline/text.rs#L12)
 
 ## Neighbours
 

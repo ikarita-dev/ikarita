@@ -31,11 +31,13 @@ None.
 - [module `ikarita-reader-rust::request::words`](../words.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/expr.rs:12`](../../../../../../crates/reader-rust/src/request/outline/expr.rs#L12)
 - [module `ikarita-reader-rust::source`](../../source.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/expr.rs:13`](../../../../../../crates/reader-rust/src/request/outline/expr.rs#L13)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
 - [module `ikarita-reader-rust::request::outline::items`](items.md) · approximate · path in the code · [`crates/reader-rust/src/request/outline/items.rs:175`](../../../../../../crates/reader-rust/src/request/outline/items.rs#L175)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

@@ -5,7 +5,6 @@
 use std::cell::OnceCell;
 use std::collections::{BTreeSet, HashMap};
 
-use ikarita_model::repo_path::folders_below;
 use ikarita_model::{
     Budget, EntryPoint, Interface, NotLookedFor, PartFact, Place, RouteStart, ServedFact,
     StableName, StepFact, Stop, TableFact,
@@ -14,7 +13,6 @@ use ikarita_model::{
 mod follow;
 mod outline;
 mod reach;
-mod sql;
 mod templates;
 mod words;
 
@@ -27,9 +25,9 @@ use crate::parts::CrateCode;
 use crate::patterns::Owners;
 use crate::uses::lookup;
 use follow::{Answer, AxumRoute, Follower, Index, Routers};
+use ikarita_model::sql::{self, Schema};
 use outline::Step;
 use reach::reach;
-use sql::Schema;
 use templates::Templates;
 
 pub(crate) use follow::{NOT_LITERAL, UNREADABLE};
@@ -230,24 +228,14 @@ fn give(
     }
 }
 
-/// The folders whose SQL is not the one of the app.
-const NOT_SCHEMA: [&str; 6] = ["tests", "test", "fixtures", "examples", "target", "vendor"];
-
 /// The tables that the repository makes: first the `.sql` files in the
 /// order of their paths, then the texts of the code.
 fn schema(files: &Files<'_>, outlines: &HashMap<String, Outline>) -> Schema {
     let mut schema = Schema::default();
-    let sql = files.set.iter().filter(|path| {
-        path.ends_with(".sql")
-            && !path.ends_with(".down.sql")
-            && !path.ends_with("/down.sql")
-            && !folders_below(".", path)
-                .iter()
-                .any(|name| NOT_SCHEMA.contains(name))
-    });
+    let sql = files.set.iter().filter(|path| sql::is_schema_file(path));
     for path in sql {
         if let Some(text) = (files.read)(path).filter(|text| sql::makes_tables(text)) {
-            schema.read(&text);
+            schema.read(sql::without_down(&text));
         }
     }
     let mut paths: Vec<&String> = outlines.keys().collect();
@@ -275,14 +263,6 @@ fn entry(text: &str, place: Place) -> NotLookedFor {
         text: text.to_owned(),
         place: Some(place),
     }
-}
-
-/// The path from a folder of the tree, with `.` and `..` read; `None` for a
-/// path that leaves the tree or that starts at the root of the disk.
-pub(crate) fn joined(folder: &str, path: &str) -> Option<String> {
-    let folder = if folder.is_empty() { "." } else { folder };
-    let inside = !path.starts_with('/');
-    inside.then(|| ikarita_model::repo_path::join(folder, path))?
 }
 
 #[cfg(test)]

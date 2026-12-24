@@ -23,11 +23,10 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../../../ikarita-model.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-rust/src/request/follow/values/run.rs:4`](../../../../../../../crates/reader-rust/src/request/follow/values/run.rs#L4)
+- [crate `ikarita-model`](../../../../ikarita-model.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/reader-rust/src/request/follow/values/run.rs:4`](../../../../../../../crates/reader-rust/src/request/follow/values/run.rs#L4)
 - [module `ikarita-reader-rust::request::follow::names`](../names.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/request/follow/values/run.rs:7`](../../../../../../../crates/reader-rust/src/request/follow/values/run.rs#L7)
 - [module `ikarita-reader-rust::request::outline`](../../outline.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/request/follow/values/run.rs:8`](../../../../../../../crates/reader-rust/src/request/follow/values/run.rs#L8)
-- [module `ikarita-reader-rust::request::sql`](../../sql.md) · approximate · `use` line · [`crates/reader-rust/src/request/follow/values/run.rs:9`](../../../../../../../crates/reader-rust/src/request/follow/values/run.rs#L9)
-- [module `ikarita-reader-rust::request::words`](../../words.md) · approximate · `use` line · [`crates/reader-rust/src/request/follow/values/run.rs:10`](../../../../../../../crates/reader-rust/src/request/follow/values/run.rs#L10)
+- [module `ikarita-reader-rust::request::words`](../../words.md) · approximate · `use` line · [`crates/reader-rust/src/request/follow/values/run.rs:9`](../../../../../../../crates/reader-rust/src/request/follow/values/run.rs#L9)
 
 ## Used by
 
@@ -41,12 +40,10 @@ flowchart TB
   crate__ikarita_reader_rust__request__follow__names["module names"]:::outside
   crate__ikarita_reader_rust__request__follow__values__run["module run"]:::this
   crate__ikarita_reader_rust__request__outline["module outline"]:::outside
-  crate__ikarita_reader_rust__request__sql["module sql"]:::outside
   crate__ikarita_reader_rust__request__words["module words"]:::outside
   crate__ikarita_reader_rust__request__follow__values__run -.-> crate__ikarita_model
   crate__ikarita_reader_rust__request__follow__values__run -.-> crate__ikarita_reader_rust__request__follow__names
   crate__ikarita_reader_rust__request__follow__values__run -.-> crate__ikarita_reader_rust__request__outline
-  crate__ikarita_reader_rust__request__follow__values__run -.-> crate__ikarita_reader_rust__request__sql
   crate__ikarita_reader_rust__request__follow__values__run -.-> crate__ikarita_reader_rust__request__words
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

@@ -40,7 +40,7 @@ None.
 - [module `ikarita-model::request_path`](request_path.md) · approximate · `use` line · [`crates/model/src/request_path.rs:4`](../../../../crates/model/src/request_path.rs#L4)
 - [module `ikarita-model::runner`](runner.md) · approximate · `use` line · [`crates/model/src/runner.rs:7`](../../../../crates/model/src/runner.rs#L7)
 
-Indirect: 6 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Neighbours
 

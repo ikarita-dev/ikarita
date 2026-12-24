@@ -1,0 +1,70 @@
+---
+type: Part
+title: "module ikarita-model::sql"
+description: "The tables of an SQL text (33d, \"The tables\"): the names that a statement reads and writes, and the tables that `CREATE TABLE` makes."
+x-ikarita-format: "1"
+---
+
+[Map](../../README.md) › [crate `ikarita-model`](../ikarita-model.md) › module `ikarita-model::sql`
+
+# module `ikarita-model::sql`
+
+- Kind: module
+- Code: [`crates/model/src/sql.rs`](../../../../crates/model/src/sql.rs)
+
+## What it does
+
+> The tables of an SQL text (33d, "The tables"): the names that a
+> statement reads and writes, and the tables that `CREATE TABLE` makes.
+> The readers of each language that writes SQL as text use it.
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [module `ikarita-model::repo_path`](repo_path.md) · approximate · 1 relation of a part inside · [`crates/model/src/sql/schema.rs:9`](../../../../crates/model/src/sql/schema.rs#L9)
+
+## Used by
+
+- [crate `ikarita-reader-rust`](../ikarita-reader-rust.md) · approximate · 5 relations of parts inside · [`crates/reader-rust/src/request.rs:28`](../../../../crates/reader-rust/src/request.rs#L28)
+
+## Neighbours
+
+```mermaid
+flowchart TB
+  crate__ikarita_reader_rust("crate ikarita-reader-rust · library"):::outside
+  crate__ikarita_model__repo_Upath["module repo_path"]
+  crate__ikarita_model__sql["module sql"]:::this
+  crate__ikarita_reader_rust -.-> crate__ikarita_model__sql
+  crate__ikarita_model__sql -.-> crate__ikarita_model__repo_Upath
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```
+
+## Inside
+
+This part has 2 parts inside, 1 related part outside and 2 relations.
+
+```mermaid
+flowchart TB
+  crate__ikarita_model__repo_Upath["module repo_path"]:::outside
+  subgraph crate__ikarita_model__sql ["module sql"]
+    crate__ikarita_model__sql__schema["module schema"]
+    crate__ikarita_model__sql__words["module words"]
+  end
+  crate__ikarita_model__sql__schema -.-> crate__ikarita_model__repo_Upath
+  crate__ikarita_model__sql__schema -.-> crate__ikarita_model__sql__words
+  classDef outside stroke-dasharray:4 3
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita-model::sql::schema`](sql/schema.md) · The tables that a repository makes: its `.sql` files, and the texts with `CREATE TABLE`. · uses 2, used by 0
+
+### Row 2
+
+- [module `ikarita-model::sql::words`](sql/words.md) · The words of an SQL text: the names with no quotes and no schema, and the signs. · uses 0, used by 1

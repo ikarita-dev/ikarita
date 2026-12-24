@@ -75,3 +75,23 @@ fn the_tables_of_the_migrations() {
     assert_eq!(schema.table("loans_new"), None);
     assert_eq!(schema.table("by_title"), None);
 }
+
+#[test]
+fn the_part_that_undoes_a_migration_does_not_count() {
+    for down in ["-- +goose Down", "-- +migrate Down", "--migrate:down"] {
+        let text = format!("CREATE TABLE books (id INT);\n{down}\nDROP TABLE books;\n");
+        let mut schema = Schema::default();
+        schema.read(without_down(&text));
+        assert_eq!(schema.table("BOOKS"), Some("books"), "{down}");
+    }
+}
+
+#[test]
+fn a_known_table_ends_before_a_part_that_is_not_known() {
+    let mut schema = Schema::default();
+    schema.read("CREATE TABLE books (id INT)");
+    assert_eq!(
+        schema.with_ends("SELECT id FROM books…, old_books… WHERE …"),
+        "SELECT id FROM books …, old_books… WHERE …"
+    );
+}

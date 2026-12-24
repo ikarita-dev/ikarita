@@ -1,103 +1,31 @@
 //! The tables of an SQL text (33d, "The tables"): the names that a
 //! statement reads and writes, and the tables that `CREATE TABLE` makes.
+//! The readers of each language that writes SQL as text use it.
 
-use std::collections::BTreeMap;
+use crate::{HOLE, TableAccess};
 
-use ikarita_model::{HOLE, TableAccess};
-
+mod schema;
 mod words;
+
+pub use schema::{Schema, is_schema_file, makes_tables, without_down};
 
 use words::{Word, words};
 
-/// The tables of a repository: each name in small letters, with the name
-/// as the code writes it.
-#[derive(Debug, Default)]
-pub(crate) struct Schema {
-    tables: BTreeMap<String, String>,
-}
-
 /// One table that a text names.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
-pub(crate) struct Named {
+pub struct Named {
     pub table: String,
     pub access: TableAccess,
 }
 
 /// What a text says about tables.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
-pub(crate) struct Tables {
+pub struct Tables {
     pub named: Vec<Named>,
     /// True when a name is not a fixed text.
     pub open: bool,
     /// True when the text starts with a word that starts a statement.
     pub complete: bool,
-}
-
-/// True for a text with `CREATE TABLE`, before its words are read.
-pub(crate) fn makes_tables(text: &str) -> bool {
-    text.as_bytes()
-        .windows(5)
-        .any(|own| own.eq_ignore_ascii_case(b"table"))
-}
-
-impl Schema {
-    /// Reads the tables that a text makes, removes and renames.
-    pub(crate) fn read(&mut self, text: &str) {
-        let words = words(text);
-        let mut at = 0;
-        while at < words.len() {
-            let rest = &words[at..];
-            at += 1;
-            let start = if starts(rest, &["create"]) {
-                1
-            } else if starts(rest, &["drop", "table"]) {
-                self.remove(name(rest, skip(rest, 2, &["if", "exists"])));
-                continue;
-            } else if starts(rest, &["alter", "table"]) {
-                let own = skip(rest, 2, &["if", "exists", "only"]);
-                let to = rest.get(own + 1..).unwrap_or_default();
-                if starts(to, &["rename", "to"]) {
-                    self.remove(name(rest, own));
-                    self.add(name(to, 2));
-                }
-                continue;
-            } else {
-                continue;
-            };
-            let kind = skip(
-                rest,
-                start,
-                &["unlogged", "virtual", "foreign", "or", "replace"],
-            );
-            if starts(rest.get(kind..).unwrap_or_default(), &["table"]) {
-                self.add(name(rest, skip(rest, kind + 1, &["if", "not", "exists"])));
-            }
-        }
-    }
-
-    fn add(&mut self, name: Option<&str>) {
-        if let Some(name) = name {
-            self.tables
-                .insert(name.to_ascii_lowercase(), name.to_owned());
-        }
-    }
-
-    fn remove(&mut self, name: Option<&str>) {
-        if let Some(name) = name {
-            self.tables.remove(&name.to_ascii_lowercase());
-        }
-    }
-
-    pub(crate) fn is_empty(&self) -> bool {
-        self.tables.is_empty()
-    }
-
-    /// The name of a table as `CREATE TABLE` writes it.
-    pub(crate) fn table(&self, name: &str) -> Option<&str> {
-        self.tables
-            .get(&name.to_ascii_lowercase())
-            .map(String::as_str)
-    }
 }
 
 /// True when the words start with these ones.
@@ -149,7 +77,7 @@ const NOT_SHORT: [&str; 24] = [
 ];
 
 /// The tables of a text.
-pub(crate) fn tables(text: &str) -> Tables {
+pub fn tables(text: &str) -> Tables {
     let words = words(text);
     let mut found = Tables {
         complete: words.first().is_some_and(|first| {
@@ -253,6 +181,38 @@ fn with_names(words: &[Word]) -> Vec<&str> {
         names.extend(from.checked_sub(1).and_then(|at| words[at].name()));
     }
     names
+}
+
+/// The words that start a part of an SQL statement.
+const SQL: [&str; 21] = [
+    "select", "insert", "update", "delete", "with", "replace", "merge", "truncate", "create",
+    "alter", "drop", "from", "join", "left", "right", "inner", "outer", "full", "cross", "using",
+    "union",
+];
+
+/// True when the text can be SQL: it starts with a word of SQL.
+pub fn is_sql(text: &str) -> bool {
+    let start = without_comments(text).trim_start_matches(['(', ' ', '\n', '\t', '\r']);
+    let end = start
+        .find(|c: char| !c.is_ascii_alphabetic())
+        .unwrap_or(start.len());
+    let word = start.get(..end).unwrap_or_default();
+    SQL.iter().any(|own| own.eq_ignore_ascii_case(word))
+}
+
+/// The text after the comments at its start.
+fn without_comments(mut text: &str) -> &str {
+    loop {
+        text = text.trim_start();
+        let rest = if let Some(rest) = text.strip_prefix("--") {
+            rest.split_once('\n').map(|(_, rest)| rest)
+        } else if let Some(rest) = text.strip_prefix("/*") {
+            rest.split_once("*/").map(|(_, rest)| rest)
+        } else {
+            return text;
+        };
+        text = rest.unwrap_or_default();
+    }
 }
 
 #[cfg(test)]

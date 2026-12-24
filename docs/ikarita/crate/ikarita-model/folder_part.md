@@ -33,6 +33,9 @@ Indirect: 2 more parts, through the parts above.
 
 - [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line · [`crates/model/src/boundary.rs:19`](../../../../crates/model/src/boundary.rs#L19)
 - [module `ikarita-model::folder_call`](folder_call.md) · approximate · `use` line · [`crates/model/src/folder_call.rs:9`](../../../../crates/model/src/folder_call.rs#L9)
+- [module `ikarita-model::page_files`](page_files.md) · approximate · `use` line · [`crates/model/src/page_files.rs:5`](../../../../crates/model/src/page_files.rs#L5)
+
+Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 
@@ -43,6 +46,7 @@ flowchart TB
   crate__ikarita_model__folder_Upart["module folder_part"]:::this
   crate__ikarita_model__kind["module kind"]
   crate__ikarita_model__map["module map"]
+  crate__ikarita_model__page_Ufiles["module page_files"]
   crate__ikarita_model__stable_Uname["module stable_name"]
   crate__ikarita_model__values["module values"]
   crate__ikarita_model__boundary -.-> crate__ikarita_model__folder_Upart
@@ -51,5 +55,6 @@ flowchart TB
   crate__ikarita_model__folder_Upart -.-> crate__ikarita_model__map
   crate__ikarita_model__folder_Upart -.-> crate__ikarita_model__stable_Uname
   crate__ikarita_model__folder_Upart -.-> crate__ikarita_model__values
+  crate__ikarita_model__page_Ufiles -.-> crate__ikarita_model__folder_Upart
   classDef this stroke-width:3px
 ```

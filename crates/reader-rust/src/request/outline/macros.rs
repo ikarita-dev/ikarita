@@ -5,10 +5,10 @@
 use proc_macro2::{Delimiter, TokenStream, TokenTree};
 use syn::{ItemMacro, Lit};
 
-use super::text::is_sql;
 use super::{MacroItem, Names, TextPart};
 use crate::patterns::line_of;
 use crate::source::unraw;
+use ikarita_model::sql::is_sql;
 
 /// The macros whose texts a person reads: no text in them is SQL.
 const MESSAGES: [&str; 25] = [

@@ -11,8 +11,8 @@ use ikarita_model::{HOLE, Place, TableAccess};
 use super::index::Index;
 use super::names::{Def, Space};
 use crate::request::outline::{Names, Text, TextPart, TypeKind, TypeText};
-use crate::request::sql::Schema;
 use crate::request::words::is_holder;
+use ikarita_model::sql::Schema;
 
 mod run;
 
