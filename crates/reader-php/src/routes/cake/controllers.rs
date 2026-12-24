@@ -49,8 +49,8 @@ impl Controller {
 }
 
 /// The actions that a controller declares itself.
-pub(crate) fn actions(decl: &Decl) -> impl Iterator<Item = &str> {
-    action_methods(decl).map(|method| method.name.as_str())
+pub(crate) fn actions(decl: &Decl) -> impl Iterator<Item = (&str, u32)> {
+    action_methods(decl).map(|method| (method.name.as_str(), method.line))
 }
 
 fn action_methods(decl: &Decl) -> impl Iterator<Item = &Method> {

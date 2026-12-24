@@ -34,7 +34,7 @@ pub(crate) fn name(kind: &PartKind, path: &str) -> Result<StableName, ReaderErro
     })
 }
 
-fn folder(path: &str) -> Result<Folder, ReaderError> {
+pub(crate) fn folder(path: &str) -> Result<Folder, ReaderError> {
     Folder::new(path).map_err(|error| ReaderError::Internal {
         message: error.to_string(),
     })

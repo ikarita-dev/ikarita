@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 416,
+      "width": 579,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 355.6,
+        "width": 518.6,
         "height": 342,
         "heightNow": 342
       },
@@ -66,7 +66,18 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 139,
+        "boxes": [
+          [
+            "src",
+            385.6,
+            182,
+            "3 parts inside"
+          ]
+        ]
+      }
     },
     {
       "open": "js-app:.",

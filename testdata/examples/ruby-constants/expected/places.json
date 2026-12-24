@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 582,
+      "width": 751,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 522,
+        "width": 691,
         "height": 342,
         "heightNow": 342
       },
@@ -77,17 +77,33 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 145,
+        "boxes": [
+          [
+            "app",
+            552,
+            182,
+            "22 parts inside"
+          ],
+          [
+            "config",
+            552,
+            232
+          ]
+        ]
+      }
     },
     {
       "open": "ruby-app:.",
-      "width": 373,
+      "width": 536,
       "height": 480,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 312.4,
+        "width": 475.4,
         "height": 192,
         "heightNow": 192
       },
@@ -153,17 +169,33 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 139,
+        "boxes": [
+          [
+            "config",
+            342.4,
+            182
+          ],
+          [
+            "other",
+            342.4,
+            232,
+            "4 parts inside"
+          ]
+        ]
+      }
     },
     {
       "open": "ruby-app:other",
-      "width": 402,
+      "width": 546,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 341.2,
+        "width": 485.2,
         "height": 192,
         "heightNow": 192
       },
@@ -206,7 +238,17 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "other/config",
+            371.2,
+            182
+          ]
+        ]
+      }
     },
     {
       "open": "ruby-folder:app",

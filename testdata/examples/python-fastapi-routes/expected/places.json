@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 582,
+      "width": 751,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 522,
+        "width": 691,
         "height": 192,
         "heightNow": 192
       },
@@ -54,7 +54,24 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 145,
+        "boxes": [
+          [
+            "booking",
+            552,
+            182,
+            "13 parts inside"
+          ],
+          [
+            "report",
+            552,
+            232,
+            "3 parts inside"
+          ]
+        ]
+      }
     },
     {
       "open": "js-app:static",
@@ -111,13 +128,13 @@
     },
     {
       "open": "python-app:.",
-      "width": 582,
+      "width": 738,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 522,
+        "width": 678,
         "height": 192,
         "heightNow": 192
       },
@@ -171,7 +188,18 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 132,
+        "boxes": [
+          [
+            "static",
+            552,
+            182,
+            "1 part inside"
+          ]
+        ]
+      }
     },
     {
       "open": "python-folder:booking",

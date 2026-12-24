@@ -24,6 +24,8 @@ None.
 
 - [folder `src`](src.md) · approximate · 2 relations of parts inside · [`assets/beds.js:7`](../../../../assets/beds.js#L7)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
 None.

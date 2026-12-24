@@ -120,7 +120,7 @@
       "frame": {
         "x": 191.6,
         "y": 242,
-        "width": 355.6,
+        "width": 505.6,
         "height": 192,
         "heightNow": 192
       },
@@ -230,7 +230,17 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 126,
+        "boxes": [
+          [
+            "bin",
+            547.2,
+            290
+          ]
+        ]
+      }
     },
     {
       "open": "php-folder:src",

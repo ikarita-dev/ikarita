@@ -510,7 +510,7 @@
       "frame": {
         "x": 338.2,
         "y": 242,
-        "width": 312.4,
+        "width": 456.4,
         "height": 192,
         "heightNow": 192
       },
@@ -664,7 +664,17 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "config",
+            650.6,
+            290
+          ]
+        ]
+      }
     },
     {
       "open": "ruby-folder:app",

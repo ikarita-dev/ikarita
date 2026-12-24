@@ -36,7 +36,7 @@ Indirect: 2 more parts, through the parts above.
 
 ## Used by
 
-None.
+- [module `ikarita-core::places::quiet`](quiet.md) · approximate · `use` line · [`crates/core/src/places/quiet.rs:5`](../../../../../crates/core/src/places/quiet.rs#L5)
 
 ## Neighbours
 
@@ -45,9 +45,11 @@ flowchart TB
   crate__ikarita_core__places__aspect["module aspect"]:::this
   crate__ikarita_core__places__items["module items"]
   crate__ikarita_core__places__layout["module layout"]
+  crate__ikarita_core__places__quiet["module quiet"]
   crate__ikarita_core__places__rows["module rows"]
   crate__ikarita_core__places__aspect -.-> crate__ikarita_core__places__items
   crate__ikarita_core__places__aspect -.-> crate__ikarita_core__places__layout
   crate__ikarita_core__places__aspect -.-> crate__ikarita_core__places__rows
+  crate__ikarita_core__places__quiet -.-> crate__ikarita_core__places__aspect
   classDef this stroke-width:3px
 ```

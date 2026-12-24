@@ -224,6 +224,7 @@ fn tags_are_on_code_parts_only_and_are_sorted() {
 #[test]
 fn entry_points_and_pages_are_sorted() {
     let entry = |interface, label: &str| EntryPoint {
+        page: None,
         interface,
         label: label.to_owned(),
         pattern: "axum-routes".to_owned(),

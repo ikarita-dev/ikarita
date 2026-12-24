@@ -39,13 +39,13 @@ None.
 - [module `ikarita::snapshot`](snapshot.md) · approximate · 2 relations of parts inside · [`src/serve/describe.rs:20`](../../../../src/serve/describe.rs#L20)
 - [module `ikarita::snapshot_map`](snapshot_map.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:21`](../../../../src/serve/describe.rs#L21)
 
-Indirect: 27 more parts, through the parts above.
+Indirect: 29 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita::commands`](commands.md) · approximate · 3 relations of parts inside · [`src/commands/open/served.rs:17`](../../../../src/commands/open/served.rs#L17)
 
-Indirect: 15 more parts, through the parts above.
+Indirect: 17 more parts, through the parts above.
 
 ## Neighbours
 

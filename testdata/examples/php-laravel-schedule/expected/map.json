@@ -1,5 +1,5 @@
 {
-  "format": 8,
+  "format": 9,
   "parts": [
     {
       "name": "laravel-schedule:MeasureTowns",
@@ -249,17 +249,7 @@
       "tags": [
         "laravel/framework"
       ],
-      "entryPoints": [
-        {
-          "interface": "cli",
-          "label": "towns:count",
-          "pattern": "laravel-command",
-          "place": {
-            "path": "routes/console.php",
-            "line": 7
-          }
-        }
-      ],
+      "entryPoints": [],
       "pages": [],
       "code": {
         "path": "composer.json",
@@ -269,8 +259,7 @@
       "files": [
         "artisan",
         "bootstrap/app.php",
-        "composer.json",
-        "routes/console.php"
+        "composer.json"
       ]
     },
     {
@@ -436,6 +425,48 @@
       },
       "span": null,
       "files": []
+    },
+    {
+      "name": "route-file:routes",
+      "kind": "route-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "routes",
+      "label": "routes",
+      "stations": [
+        "way-in",
+        "answer"
+      ],
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "urls",
+          "value": "0"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "towns:count",
+          "pattern": "laravel-command",
+          "place": {
+            "path": "routes/console.php",
+            "line": 7
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "routes/console.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "routes/console.php"
+      ]
     }
   ],
   "relations": [
@@ -456,7 +487,7 @@
     },
     {
       "from": "laravel-schedule:closure at line 16",
-      "to": "php-app:.",
+      "to": "route-file:routes",
       "exact": true,
       "found": [
         {
@@ -471,7 +502,7 @@
     },
     {
       "from": "laravel-schedule:node",
-      "to": "php-app:.",
+      "to": "route-file:routes",
       "exact": true,
       "found": [
         {
@@ -486,7 +517,7 @@
     },
     {
       "from": "laravel-schedule:prune old measures",
-      "to": "php-app:.",
+      "to": "route-file:routes",
       "exact": true,
       "found": [
         {
@@ -516,7 +547,7 @@
     },
     {
       "from": "laravel-schedule:towns:count",
-      "to": "php-app:.",
+      "to": "route-file:routes",
       "exact": true,
       "found": [
         {
@@ -603,7 +634,7 @@
     {
       "app": "php-app:.",
       "reason": "configuration",
-      "files": 2
+      "files": 1
     }
   ],
   "notRead": []

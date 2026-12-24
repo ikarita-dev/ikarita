@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the map data"
 description: "Specifies the exact JSON format of the map data: each object and field, the order of keys and lists, the encoding, the version field, and one complete example."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T00:56:25+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T20:54:26+09:00" }
 ---
 
 This file is the third of five files on the model of ikarita v0. It
@@ -93,7 +93,11 @@ Part { name, kind, role, form, word, label, parent, outputs,
   `Text`, `Relation`, `Found` and `NotLookedFor` in
   [The content of a part](/spec/02b-part-content.md); `LeftOut` and
   `NotRead` in the listing above. Each key is always
-  present, also when its value is null or an empty list.
+  present, also when its value is null or an empty list. Two keys are the
+  exception (D770): `stations` of a part, a list of `way-in`, `answer`,
+  `data`, `page` and `browser` after `files`, and `page` of an entry point.
+  They are there only with a value, so the map of an app with no request
+  does not grow.
 - `parts` is sorted by `name`, `relations` by `from` then `to`, `leftOut`
   by `app` then by `reason` in the order of its values, `notRead` by
   `language` in byte order. The other
@@ -112,7 +116,7 @@ Part { name, kind, role, form, word, label, parent, outputs,
 
 ## The version field
 
-`format` is `2`; from the PHP reader (release A of issue 9) it is `8`, for the fact `class-name` of a relation and the fact `default-of` of a database engine ([31d](/spec/31d-php-examples.md), D575); from the content folders and the static folders it is `6`, for the fact `reads-folder` of a relation and the facts `files`, `folders`, `shown-at` and `served-at` of a part ([28a](/spec/28a-content-and-static-folders.md), D543); from the Ruby reader (release A of issue 8) it is `5`, for the fact `constant` of a relation ([27d](/spec/27d-ruby-examples.md), "The data", D412); from `0.1.0-alpha.8` it is `4`, for the facts `address`
+`format` is `2`; from the path of a request (33a) it is `9`, for the key `stations` of a part, the key `page` of an entry point, the fact `urls`, and the facts `runs-route`, `shows-page`, `includes-template`, `loads-script`, `uses-setting` and `sends-mail` of a relation ([33b](/spec/33b-request-map-work.md), D770); from the PHP reader (release A of issue 9) it is `8`, for the fact `class-name` of a relation and the fact `default-of` of a database engine ([31d](/spec/31d-php-examples.md), D575); from the content folders and the static folders it is `6`, for the fact `reads-folder` of a relation and the facts `files`, `folders`, `shown-at` and `served-at` of a part ([28a](/spec/28a-content-and-static-folders.md), D543); from the Ruby reader (release A of issue 8) it is `5`, for the fact `constant` of a relation ([27d](/spec/27d-ruby-examples.md), "The data", D412); from `0.1.0-alpha.8` it is `4`, for the facts `address`
 and `calls` of a relation and the fact `host` of a part
 ([22d](/spec/22d-addresses-view.md), "The data", D316); from `0.1.0-alpha.7` it is `3`, for the facts `package`,
 `consumes` and `runs` of a relation and the new names of facts

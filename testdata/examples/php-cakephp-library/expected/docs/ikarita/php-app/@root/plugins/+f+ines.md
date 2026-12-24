@@ -45,7 +45,7 @@ flowchart TB
 
 ## Inside
 
-This part has 1 part inside, 2 related parts outside and 3 relations.
+This part has 2 parts inside, 2 related parts outside and 4 relations.
 
 ```mermaid
 flowchart TB
@@ -53,9 +53,11 @@ flowchart TB
   php_app___Aroot__src["folder src"]:::outside
   subgraph php_app___Aroot__plugins___Pf_Pines ["folder Fines"]
     php_app___Aroot__plugins___Pf_Pines__src["folder src"]
+    php_app___Aroot__plugins___Pf_Pines__templates["templates templates"]
   end
   php_app___Aroot__plugins___Pf_Pines__src --> data_store__database_mysql
   php_app___Aroot__plugins___Pf_Pines__src -.-> php_app___Aroot__src
+  php_app___Aroot__plugins___Pf_Pines__src --> php_app___Aroot__plugins___Pf_Pines__templates
   php_app___Aroot__src -.-> php_app___Aroot__plugins___Pf_Pines__src
   classDef outside stroke-dasharray:4 3
 ```
@@ -64,4 +66,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [folder `plugins/Fines/src`](+f+ines/src.md) · No description yet. · uses 2, used by 1
+- [folder `plugins/Fines/src`](+f+ines/src.md) · No description yet. · uses 3, used by 1
+
+### Row 2
+
+- [templates `plugins/Fines/templates`](+f+ines/templates.md) · Templates: files `1 .php`. · uses 0, used by 1

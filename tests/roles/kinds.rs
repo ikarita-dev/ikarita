@@ -10,8 +10,9 @@ use ikarita_model::{PartKind, Role};
 
 /// The words of a kind that are also words of the page itself: the tree
 /// of the page shows the folders of the files (12d), and the word of the
-/// kind `js-folder` is the same English word.
-const PAGE_WORDS: [&str; 1] = ["folder"];
+/// kind `js-folder` is the same English word. The others are reasons of the
+/// list "Parts" for files of each language.
+const PAGE_WORDS: [&str; 4] = ["folder", "routes", "settings", "templates"];
 
 /// The folders that know only the roles.
 const FOLDERS: [&str; 3] = ["crates/core/src", "crates/view/src", "crates/view/files"];

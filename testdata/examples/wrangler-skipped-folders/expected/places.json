@@ -2,15 +2,15 @@
   "now": [
     {
       "open": null,
-      "width": 452,
-      "height": 328,
+      "width": 800,
+      "height": 378,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 391.6,
-        "height": 192,
-        "heightNow": 192
+        "width": 739.6,
+        "height": 214,
+        "heightNow": 214
       },
       "head": {
         "x": 44,
@@ -43,7 +43,37 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 156,
+        "boxes": [
+          [
+            ".wrangler/tmp",
+            421.6,
+            182
+          ],
+          [
+            "examples/demo",
+            421.6,
+            232
+          ],
+          [
+            "node_modules",
+            421.6,
+            282
+          ],
+          [
+            "tests/fixture",
+            589.6,
+            182
+          ],
+          [
+            "workers/main",
+            589.6,
+            232
+          ]
+        ]
+      }
     }
   ],
   "compared": null

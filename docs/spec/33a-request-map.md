@@ -4,7 +4,7 @@ title: "ikarita spec 33a — the map follows the folder tree and the path of a r
 description: "The new picture of an App: the same folders as on the disk, opened where a request passes (the way in, the code that answers, the data, the pages, the files for the browser), short words on the lines, the list Parts as the complete tree with a reason for each folder with no box, the card of the routes, the settings, and what a change of one file means for the pages."
 tags: [ikarita, spec, page, layout, tree]
 status: stable
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T17:52:43+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T20:53:21+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-24T17:16:40+09:00" }
 ---
 
@@ -63,6 +63,11 @@ knows the stations from facts that it reads today.
 | the browser files | the static folder (28a) | `loads scripts` |
 | the store | a database, outside the folder | `reads and writes` |
 
+**Built for CakePHP and Laravel** (release B, 33b). The other rows of the
+next table are the plan. An app of another framework keeps the picture of
+08a, with its top folders (below), and the map says that it did not look
+for its path of a request (D782).
+
 | App | The way in | The answer | The data | The page | The browser files |
 | --- | --- | --- | --- | --- | --- |
 | CakePHP | `config/routes.php` | `src/Controller/` | `src/Model/` | `templates/` | `webroot/` |
@@ -114,6 +119,7 @@ knows the stations from facts that it reads today.
 | --- | --- |
 | large box | a station: the kind word, the name, one line of facts, `N inside ›` |
 | small box | another folder or file with a box in an open frame: the icon and the name |
+| quiet box | a top folder with no station: the icon, the name, and its reason under it (below) |
 | row | a file or a folder that needs no box of its own: a file of the settings, a folder of templates |
 
 - **The names end with `/` for a folder**, with the folder icon of the tree.
@@ -121,7 +127,33 @@ knows the stations from facts that it reads today.
   them under /admins`, `25 files for /admins, 16 files for /`, `27 tables,
   26 entities`. Each number comes from the map data.
 - **At most 12 items in one frame**, the stations first. The last row is
-  then `+N more`, and a click opens the folder.
+  then `+N more`, and a click opens the folder. The folders that call an
+  outside service stay before the others, at most four (D776). The number of
+  items never hides a top folder.
+
+## The other top folders
+
+**Each folder at the top of the App has a box** (D759, decided by the owner).
+
+- The folders of a request have the frames and the large boxes. Each other
+  top folder is a quiet box: the folder icon, the name with `/`, and the
+  reason of its row in the list "Parts" (`settings`, `test code`,
+  `third-party code`, `CI`). With no reason, the box says how much is in it:
+  `12 parts inside` or `152 files` (D773).
+- This includes the hidden folders, the test code, the third-party code and
+  an empty folder. A chain of single folders is one box: `tests/Feature/`.
+- The quiet boxes stand together at the right side of the App, in the order
+  of the list. When the picture is then larger on the screen, they stand
+  below the first or the last column. No line passes there (D777).
+- A click on a quiet box does the same as a click on its row: it selects
+  the box, and the card has its reason and its files. A line of a quiet box
+  shows only then.
+- A quiet box is no part of the map data. The committed map, `check`,
+  `describe` and the counts of the footer do not know it (D778).
+- It counts for each stack. The picture of an App of another framework and
+  the first picture of a repository with several Apps have the quiet boxes
+  too. When the only App is not in the root folder, the page opens the App;
+  one click on the name of the repository shows the other folders (D774).
 
 ## The order
 
@@ -134,9 +166,8 @@ knows the stations from facts that it reads today.
 
 ## The head of the frame
 
-`CakePHP app shop · 4 of 9 folders drawn`, and at the right one quiet line:
-`not drawn: bin, plugins, resources, tests, vendor, and the files at the
-top`. So a person knows at once that a folder is not forgotten.
+`CakePHP app shop · 6 files at the top`. The files at the top are in the
+list. No folder is "not drawn" (D759).
 
 ## The words on the lines
 
@@ -148,6 +179,8 @@ none. The word is never a guess.
 **The lines to the settings are hidden** until the person selects the
 folder of the settings or one of its files. Almost each file uses a
 constant or a setting, so these lines would hide the path of the request.
+The same counts for the lines between a small box and a station (D779), and
+for the lines of more than three jobs to one box (D775).
 
 # The routes
 
@@ -178,7 +211,7 @@ The folder of the settings is a part with its files as rows.
   chooses MySQL`.
 - **The map never shows a value**, only the names of the settings and of
   the variables, and what they choose. It never opens a file `.env`.
-- The card of a file with constants says how many files use them.
+- The card of the folder says how many files use each one.
 
 # The browser files
 
@@ -197,11 +230,11 @@ the complete rules).
   ones (`.github/`, `.gitignore`); only `.git` is not there. Folders first,
   then files, by the bytes of the name, as on the page of GitHub. A chain
   of folders with one folder each is one row.
-- **A folder with no box is in the list, in grey, with its reason:**
+- **A folder with no part is in the list, in grey, with its reason:**
   `tests/ · test code`, `vendor/ · third-party code`, `plugins/ · empty`,
   `resources/ · translations`, `bin/ · command line`. The reasons are the
-  ones of `leftOut` (D232). A click on such a row opens it in the list and
-  does not change the picture.
+  ones of `leftOut` (D232). A click on such a row opens it in the list, and
+  selects its quiet box when it is a top folder (D778).
 - The content of a folder of third-party code is not in the list.
 - The databases, the services and the jobs are not on the disk. They stand
   below the tree, under `Outside the folder`.
@@ -227,13 +260,13 @@ approximate when one of its lines is (dashed), and the card says it.
 # One level deeper
 
 The picture of an open folder keeps the two rules. The parts outside it
-show their complete path (`templates/Admins/`), and the lines have their
-words. The size of the picture does not change when a card opens (D331).
+show their complete path (`templates/Admins/`). The words of the lines are on
+the card (D781). The size of the picture does not change when a card opens (D331).
 
 # What the map did not look for
 
-A reader with no station for an App says it: `the way in of this app: no
-pattern of ikarita knows its routes`. The entries of today stay.
+One general entry says that the map looks for the path of a request only in
+CakePHP and Laravel (D782). The entries of today stay.
 
 # Related
 

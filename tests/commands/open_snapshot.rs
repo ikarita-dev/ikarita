@@ -79,7 +79,7 @@ fn the_snapshot_follows_14a() {
             "served"
         ]
     );
-    assert_eq!(snapshot["snapshot"], 11);
+    assert_eq!(snapshot["snapshot"], 12);
     // 29c: only the page of the local server names the description files.
     assert_eq!(snapshot["descriptionFiles"], Value::Null);
     assert_eq!(snapshot["served"], false);
@@ -242,6 +242,11 @@ fn the_snapshot_holds_no_key_that_the_page_never_reads() {
                 keys(&places["now"]),
                 sorted(&["height", "frame", "head", "contains", "y", "lines"])
             );
+        }
+        // The boxes of the top folders with no part (33a, D759).
+        if let Some(quiet) = places.get("quiet") {
+            expected.push("quiet");
+            assert_eq!(keys(quiet), ["boxes", "width"]);
         }
         assert_eq!(keys(places), sorted(&expected));
         for item in places["boxes"].as_array().expect("the boxes") {

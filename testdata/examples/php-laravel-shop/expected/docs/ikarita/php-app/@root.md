@@ -18,7 +18,7 @@ x-ikarita-format: "1"
 
 The `description` in `composer.json`: Orders and receipts for small sellers.
 
-Not on the map: 1 test, 2 scripts, 6 configuration files.
+Not on the map: 1 test, 2 scripts, 3 configuration files.
 
 ## Entry points and pages
 
@@ -52,7 +52,7 @@ flowchart TB
 
 ## Inside
 
-This part has 3 parts inside, 3 related parts outside and 3 relations.
+This part has 5 parts inside, 3 related parts outside and 5 relations.
 
 ```mermaid
 flowchart TB
@@ -60,13 +60,17 @@ flowchart TB
   outside_service__service_s3[/"object storage S3 storage"/]:::outside
   outside_service__service_stripe[/"payment service Stripe"/]:::outside
   subgraph php_app___Aroot ["Laravel app shop · website"]
+    php_app___Aroot__config["settings config"]
     php_app___Aroot__resources["folder resources"]
     php_app___Aroot__app["folder app"]
+    php_app___Aroot__routes["routes routes"]
     php_app___Aroot__public["static folder public"]
   end
   php_app___Aroot__app --> data_store__database_mysql
+  php_app___Aroot__app --> php_app___Aroot__resources
   php_app___Aroot__app --> outside_service__service_s3
   php_app___Aroot__app --> outside_service__service_stripe
+  php_app___Aroot__routes --> php_app___Aroot__app
   classDef outside stroke-dasharray:4 3
 ```
 
@@ -74,6 +78,11 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [folder `resources`](@root/resources.md) · No description yet. · uses 0, used by 0
-- [folder `app`](@root/app.md) · No description yet. · uses 3, used by 0
+- [settings `config`](@root/config.md) · Settings: files `2 .php`. · uses 0, used by 0
+- [routes `routes`](@root/routes.md) · Routes. · uses 1, used by 0
 - [static folder `public`](@root/public.md) · Static folder: files `1 .ico`. · uses 0, used by 0
+
+### Row 2
+
+- [folder `resources`](@root/resources.md) · No description yet. · uses 0, used by 1
+- [folder `app`](@root/app.md) · No description yet. · uses 4, used by 1

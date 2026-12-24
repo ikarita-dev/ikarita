@@ -23,6 +23,13 @@ pub(crate) enum Kind {
     Cake,
 }
 
+/// One view that a file shows, with the line that shows it: the call, or
+/// the method whose name gives the view.
+pub(crate) struct Shown {
+    pub page: Page,
+    pub line: u32,
+}
+
 /// Finds the files of the views of one App.
 pub(crate) struct Views<'a> {
     pub repo: &'a [String],
@@ -69,8 +76,9 @@ impl Views<'_> {
 
     /// The views that one kept file shows, and the entry of the first name
     /// that is not a fixed text.
-    pub(crate) fn of_file(&self, path: &str, file: &PhpFile) -> (Vec<Page>, Option<NotLookedFor>) {
+    pub(crate) fn of_file(&self, path: &str, file: &PhpFile) -> (Vec<Shown>, Option<NotLookedFor>) {
         let mut pages = Vec::new();
+        let shown = |line: u32| move |page: Page| Shown { page, line };
         let mut open = None;
         let is_controller = file_name(path).ends_with("Controller.php");
         for call in &file.views {
@@ -98,12 +106,12 @@ impl Views<'_> {
                     }
                     Kind::Symfony => ViewName::Twig(name.clone()),
                     Kind::Cake if matches!(method, "render" | "setTemplate") => {
-                        pages.extend(self.cake(path, name));
+                        pages.extend(self.cake(path, name).into_iter().map(shown(call.line)));
                         continue;
                     }
                     Kind::Laravel | Kind::Cake => continue,
                 };
-                pages.extend(self.of_name(&view));
+                pages.extend(self.of_name(&view).map(shown(call.line)));
             }
         }
         for decl in &file.decls {
@@ -114,12 +122,14 @@ impl Views<'_> {
                     .filter(|a| a.name.ends_with("\\Template"));
                 pages.extend(templates.filter_map(|attribute| {
                     let name = argument(&attribute.args, 0, "template")?.text()?;
-                    self.of_name(&ViewName::Twig(name.to_owned()))
+                    let page = self.of_name(&ViewName::Twig(name.to_owned()))?;
+                    Some(shown(attribute.line)(page))
                 }));
             }
             if self.kind == Kind::Cake && controller(decl).is_some() {
-                for action in actions(decl) {
-                    pages.extend(self.cake(path, &delimited(action, '_')));
+                for (action, line) in actions(decl) {
+                    let found = self.cake(path, &delimited(action, '_'));
+                    pages.extend(found.into_iter().map(shown(line)));
                 }
             }
         }

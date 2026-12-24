@@ -32,7 +32,7 @@ None.
 - [module `ikarita::comment_reader`](comment_reader.md) · approximate · path in the code · [`src/comment_reader.rs:36`](../../../../src/comment_reader.rs#L36)
 - [module `ikarita::parse_child`](parse_child.md) · approximate · path in the code · [`src/parse_child.rs:49`](../../../../src/parse_child.rs#L49)
 
-Indirect: 16 more parts, through the parts above.
+Indirect: 18 more parts, through the parts above.
 
 ## Neighbours
 

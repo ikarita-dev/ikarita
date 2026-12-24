@@ -25,31 +25,36 @@ No description yet.
 ## Uses
 
 - [MySQL database `MySQL`](../../data-store/database-mysql.md) · exact · 2 relations of parts inside · [`app/Models/Customer.php:5`](../../../../app/Models/Customer.php#L5)
+- [folder `resources`](resources.md) · exact · 1 relation of a part inside · [`app/Http/Controllers/OrderController.php:16`](../../../../app/Http/Controllers/OrderController.php#L16)
 - [object storage `S3 storage`](../../outside-service/service-s3.md) · exact · 1 relation of a part inside · [`app/Jobs/StoreReceipt.php:5`](../../../../app/Jobs/StoreReceipt.php#L5)
 - [payment service `Stripe`](../../outside-service/service-stripe.md) · exact · 1 relation of a part inside · [`app/Services/Billing/StripeGateway.php:6`](../../../../app/Services/Billing/StripeGateway.php#L6)
 
 ## Used by
 
-None.
+- [routes `routes`](routes.md) · exact · 1 relation of a part inside · [`routes/web.php:6`](../../../../routes/web.php#L6)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
   data_store__database_mysql[("MySQL database MySQL")]:::outside
+  php_app___Aroot__resources["folder resources"]
   php_app___Aroot__app["folder app"]:::this
+  php_app___Aroot__routes["routes routes"]
   outside_service__service_s3[/"object storage S3 storage"/]:::outside
   outside_service__service_stripe[/"payment service Stripe"/]:::outside
   php_app___Aroot__app --> data_store__database_mysql
+  php_app___Aroot__app --> php_app___Aroot__resources
   php_app___Aroot__app --> outside_service__service_s3
   php_app___Aroot__app --> outside_service__service_stripe
+  php_app___Aroot__routes --> php_app___Aroot__app
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```
 
 ## Inside
 
-This part has 10 parts inside, 3 related parts outside and 16 relations.
+This part has 10 parts inside, 5 related parts outside and 18 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -57,7 +62,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [folder `app/Http`](app/+h+ttp.md) · No description yet. · uses 3, used by 0
+- [folder `app/Http`](app/+h+ttp.md) · No description yet. · uses 4, used by 1
 - [event listeners `app/Listeners`](app/+l+isteners.md) · No description yet. · uses 2, used by 0
 - [service providers `app/Providers`](app/+p+roviders.md) · No description yet. · uses 2, used by 0
 

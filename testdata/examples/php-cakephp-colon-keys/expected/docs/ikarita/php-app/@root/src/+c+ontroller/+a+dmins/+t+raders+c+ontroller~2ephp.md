@@ -28,8 +28,15 @@ None.
 
 ## Used by
 
-None.
+- [settings `config`](../../../config.md) · exact · 1 relation of a part inside · [`config/routes.php:14`](../../../../../../../config/routes.php#L14)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__config["settings config"]:::outside
+  php_app___Aroot__src___Pc_Pontroller___Pa_Pdmins___Pt_Praders_Pc_Pontroller_T2ephp["PHP file TradersController.php"]:::this
+  php_app___Aroot__config --> php_app___Aroot__src___Pc_Pontroller___Pa_Pdmins___Pt_Praders_Pc_Pontroller_T2ephp
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

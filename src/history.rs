@@ -15,7 +15,7 @@
 //! the hook never read it (D69).
 
 pub(crate) mod ages;
-mod links;
+pub(crate) mod links;
 pub mod looks;
 mod map_cache;
 mod old_map;

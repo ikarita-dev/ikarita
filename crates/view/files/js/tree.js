@@ -1,13 +1,5 @@
 // The list "Parts" in the aside (12d): its rows, clicks and keys.
 
-// The outline of a folder or of a file; a part that is neither has the
-// shape of its box (12d).
-function rowIcon(node) {
-  if (node.alone) return partIcon(node.part);
-  const paths = node.folder ? ['M0.5 0.5H5L6.5 2.5H13.5V10.5H0.5Z', 'M0.5 4H13.5'] : ['M2.5 0.5H8L11.5 4V10.5H2.5Z'];
-  return svgElement('svg', { class: 'icon folder-icon', width: 14, height: 11, 'aria-hidden': 'true' }, paths.map((d) => svgElement('path', { d })));
-}
-
 // The marks of a file and a folder with no box in the change view.
 const SIGN_MARKS = { '+': 'new', '?': 'new', '~': 'changed', '-': 'removed' };
 
@@ -92,7 +84,8 @@ function makeTree(aside, world) {
     append(item, [
       key === '' ? element('span', 'repo-icon', null, { 'aria-hidden': 'true' })
         : element('span', `chev${has ? '' : ' none'}${open ? ' turned' : ''}`, has ? '›' : null, { 'aria-hidden': 'true' }),
-      !top && rowIcon(node),
+      // A part that is no folder and no file has the shape of its box.
+      !top && (node.alone ? partIcon(node.part) : pathIcon(node.folder)),
       element('span', 'name', names, { title: node.title }),
       node.why && element('span', 'why', node.why),
       markNode(ownMark(node) || (has && !open && state.view !== 'structure' && folderMark(state.view, marksBelow(node)))),
@@ -163,7 +156,11 @@ function makeTree(aside, world) {
     const name = target(node, event);
     focusKey = key;
     if (key === '') world.show(null);
-    else if (name !== null) world.show(name);
+    else if (name !== null) {
+      // The row of a quiet box opens too (D759).
+      if (!node.part && node.children.length > 0 && (canOpen(key) || state.sel !== name || !expanded.delete(key))) expanded.add(key);
+      world.show(name);
+    }
     else if (node.children.length > 0) toggle(key);
     else focusRow(rowOf(key));
   };
@@ -184,7 +181,7 @@ function makeTree(aside, world) {
     const key = item.dataset.key;
     const chevron = event.target.closest('.chev:not(.none)');
     if (event.detail === 2 && !chevron && canOpen(key)) world.open(target(nodeOf(key), event), false);
-    if (event.detail > 1 && !chevron && (canOpen(key) || target(nodeOf(key)) === null)) return;
+    if (event.detail > 1 && !chevron && (canOpen(key) || !nodeOf(key).part)) return;
     if (chevron) toggle(key);
     else act(key, event);
   });

@@ -10,13 +10,13 @@ use serde::{Deserialize, Deserializer, Serialize};
 use crate::description::Description;
 use crate::kind::Kind;
 use crate::stable_name::StableName;
-use crate::values::{FactKind, FactName, Form, Interface, LeftOutReason, Output, Role};
+use crate::values::{FactKind, FactName, Form, Interface, LeftOutReason, Output, Role, Station};
 
 /// The value of `format` (02c). Format 2 has the role, the form and the
 /// word of each part (D204, D214); format 7 the text of the description
 /// file (29a, D548); format 8 the relation of a class name of PHP (31d,
-/// D575).
-pub const FORMAT: u32 = 8;
+/// D575); format 9 the stations of a request (33b, D770).
+pub const FORMAT: u32 = 9;
 
 /// Reads a value that can be null, but refuses a missing key: each key of
 /// the map data is always present (02c).
@@ -71,6 +71,10 @@ pub struct Part {
     pub form: Form,
     pub word: String,
     pub label: String,
+    /// What the part is on the path of a request (33a). The key is absent
+    /// for a part with no station: only a few parts have one (D770).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub stations: Vec<Station>,
     #[serde(deserialize_with = "required")]
     pub parent: Option<StableName>,
     pub outputs: Vec<Output>,
@@ -121,6 +125,10 @@ pub struct EntryPoint {
     pub label: String,
     pub pattern: String,
     pub place: Place,
+    /// The label of the page that the code of a route shows, when the
+    /// reader knows it (33a, "The routes"); the key is absent for none.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub page: Option<String>,
 }
 
 /// One page of a part: a template that it shows (02b).
@@ -174,6 +182,7 @@ impl Ord for EntryPoint {
             .then_with(|| self.label.cmp(&other.label))
             .then_with(|| self.place.cmp(&other.place))
             .then_with(|| self.pattern.cmp(&other.pattern))
+            .then_with(|| self.page.cmp(&other.page))
     }
 }
 
@@ -265,24 +274,33 @@ impl Map {
 }
 
 impl Part {
-    /// True for a content folder and a static folder (28a, D503): the
-    /// fact `files` says it, not the kind.
+    /// True for a content folder and a static folder (28a, D503), and for
+    /// a folder of templates or of settings (33b): the fact `files` says
+    /// it, not the kind.
     #[must_use]
     pub fn is_folder_part(&self) -> bool {
         self.facts.iter().any(|fact| fact.name == FactName::Files)
+    }
+
+    /// True for the file or the folder of the routes (33b): the fact
+    /// `urls` says it.
+    #[must_use]
+    pub fn is_route_part(&self) -> bool {
+        self.facts.iter().any(|fact| fact.name == FactName::Urls)
     }
 
     /// The one rule of the description (28a, D503): a code part needs
     /// one, unless its facts take its place.
     #[must_use]
     pub fn needs_description(&self) -> bool {
-        self.role.is_code() && !self.is_folder_part()
+        self.role.is_code() && !self.is_folder_part() && !self.is_route_part()
     }
 
     /// Puts each list of the part in the order of the spec, with no
     /// equal items.
     pub fn sort(&mut self) {
         sort_unique(&mut self.outputs);
+        sort_unique(&mut self.stations);
         sort_unique(&mut self.facts);
         sort_unique(&mut self.tags);
         sort_unique(&mut self.entry_points);

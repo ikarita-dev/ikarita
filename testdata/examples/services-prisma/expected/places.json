@@ -103,13 +103,13 @@
     },
     {
       "open": "js-app:a",
-      "width": 358,
+      "width": 538,
       "height": 480,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 298,
+        "width": 478,
         "height": 192,
         "heightNow": 192
       },
@@ -175,17 +175,27 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 156,
+        "boxes": [
+          [
+            "a/prisma",
+            328,
+            182
+          ]
+        ]
+      }
     },
     {
       "open": "js-app:b",
-      "width": 358,
+      "width": 538,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 298,
+        "width": 478,
         "height": 192,
         "heightNow": 192
       },
@@ -228,7 +238,17 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 156,
+        "boxes": [
+          [
+            "b/prisma/schema",
+            328,
+            182
+          ]
+        ]
+      }
     },
     {
       "open": "js-app:c",

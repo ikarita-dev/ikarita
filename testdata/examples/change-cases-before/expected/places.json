@@ -103,13 +103,13 @@
     },
     {
       "open": "crate:app",
-      "width": 582,
+      "width": 745,
       "height": 480,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 522,
+        "width": 685,
         "height": 192,
         "heightNow": 192
       },
@@ -194,17 +194,28 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 139,
+        "boxes": [
+          [
+            "crates/app/src",
+            552,
+            182,
+            "2 parts inside"
+          ]
+        ]
+      }
     },
     {
       "open": "crate:data",
-      "width": 582,
+      "width": 745,
       "height": 480,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 522,
+        "width": 685,
         "height": 192,
         "heightNow": 192
       },
@@ -289,17 +300,28 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 139,
+        "boxes": [
+          [
+            "crates/data/src",
+            552,
+            182,
+            "3 parts inside"
+          ]
+        ]
+      }
     },
     {
       "open": "crate:legacy",
-      "width": 468,
+      "width": 580,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 74,
         "y": 134,
-        "width": 319.6,
+        "width": 475.6,
         "height": 192,
         "heightNow": 192
       },
@@ -350,7 +372,18 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 132,
+        "boxes": [
+          [
+            "crates/legacy/src",
+            393.6,
+            182,
+            "1 part inside"
+          ]
+        ]
+      }
     },
     {
       "open": "dir:crates",

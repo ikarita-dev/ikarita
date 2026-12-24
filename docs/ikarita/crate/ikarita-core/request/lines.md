@@ -1,0 +1,47 @@
+---
+type: Part
+title: "module ikarita-core::request::lines"
+description: "The lines of the picture of a request: each relation shows between the two boxes that hold its ends, and the look of each line (33a, \"The words on the lines\")."
+x-ikarita-format: "1"
+---
+
+[Map](../../../README.md) › [crate `ikarita-core`](../../ikarita-core.md) › [module `ikarita-core::request`](../request.md) › module `ikarita-core::request::lines`
+
+# module `ikarita-core::request::lines`
+
+- Kind: module
+- Code: [`crates/core/src/request/lines.rs`](../../../../../crates/core/src/request/lines.rs)
+
+## What it does
+
+> The lines of the picture of a request: each relation shows between the
+> two boxes that hold its ends, and the look of each line (33a, "The words
+> on the lines").
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/request/lines.rs:7`](../../../../../crates/core/src/request/lines.rs#L7)
+- [module `ikarita-core::levels`](../levels.md) · approximate · `use` line · [`crates/core/src/request/lines.rs:10`](../../../../../crates/core/src/request/lines.rs#L10)
+
+## Used by
+
+- [module `ikarita-core::request::level`](level.md) · approximate · `use` line, path in the code · [`crates/core/src/request/level.rs:11`](../../../../../crates/core/src/request/level.rs#L11)
+
+## Neighbours
+
+```mermaid
+flowchart TB
+  crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita_core__levels["module levels"]:::outside
+  crate__ikarita_core__request__level["module level"]
+  crate__ikarita_core__request__lines["module lines"]:::this
+  crate__ikarita_core__request__level -.-> crate__ikarita_core__request__lines
+  crate__ikarita_core__request__lines -.-> crate__ikarita_model
+  crate__ikarita_core__request__lines -.-> crate__ikarita_core__levels
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

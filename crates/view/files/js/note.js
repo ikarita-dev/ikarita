@@ -26,10 +26,7 @@ function changeSummary(data, levelChange) {
   const title = comparedTitle(data.compared);
   if (title) words.title = title;
   if (!levelChange) return element('span', 'summary-line', words);
-  const counts = element('span', 'tallies', SUMMARY.map(([key, cls, sign, word]) => {
-    const n = levelChange.counts[key];
-    return element('span', n === 0 ? `tally ${cls} zero` : `tally ${cls}`, `${sign}${n} ${word}`);
-  }));
+  const counts = element('span', 'tallies', SUMMARY.map((key) => countNode(levelChange.counts, key, levelChange.counts[key] ? 'tally ' : 'tally zero ')));
   counts.title = 'The parts in this picture, by mark';
   return element('span', 'summary-line', [counts, words]);
 }
@@ -48,7 +45,7 @@ function impactLine(label, { usedBy, uses }) {
 // With the notices of a changed position (12f).
 function showNote(node, data, change, state, notices, impact, label) {
   node.replaceChildren();
-  if (data.mode === 'file' || data.mode === 'shared') append(node, snapshotLine(data));
+  if (data.mode !== 'local') append(node, snapshotLine(data));
   if (state.view === 'change') {
     append(node, changeSummary(data, change ? change.level(state.open) : null));
   }

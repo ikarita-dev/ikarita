@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 582,
+      "width": 786,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 522,
+        "width": 726,
         "height": 342,
         "heightNow": 342
       },
@@ -99,17 +99,39 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 180,
+        "boxes": [
+          [
+            "app",
+            552,
+            182,
+            "24 parts inside"
+          ],
+          [
+            "components",
+            552,
+            232,
+            "2 parts inside"
+          ],
+          [
+            "public/help/forms",
+            552,
+            282
+          ]
+        ]
+      }
     },
     {
       "open": "js-app:.",
-      "width": 582,
+      "width": 745,
       "height": 586,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 242,
-        "width": 522,
+        "width": 685,
         "height": 342,
         "heightNow": 342
       },
@@ -219,7 +241,18 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 139,
+        "boxes": [
+          [
+            "legacy",
+            552,
+            290,
+            "7 parts inside"
+          ]
+        ]
+      }
     },
     {
       "open": "js-app:legacy",

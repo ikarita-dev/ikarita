@@ -36,6 +36,7 @@ impl Gives {
     pub fn listed(self, pattern: &str, item: PatternItem) -> Listed {
         match self {
             Gives::Entry(interface) => Listed::Entry(EntryPoint {
+                page: None,
                 interface,
                 label: item.label,
                 pattern: pattern.to_owned(),
@@ -205,6 +206,7 @@ mod tests {
         assert_eq!(
             entry,
             Listed::Entry(EntryPoint {
+                page: None,
                 interface: Interface::Rest,
                 label: "GET /x".to_owned(),
                 pattern: "axum-route".to_owned(),

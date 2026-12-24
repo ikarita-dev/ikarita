@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Takes from a PHP class its methods, its attributes, the views that it names and the texts that name a command.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 41f3510.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 41f3510. The code changed after this text.
 
 ## Entry points and pages
 
@@ -26,6 +26,7 @@ None.
 
 - [module `ikarita-reader-php::parse::eval`](eval.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parse/members.rs:4`](../../../../../crates/reader-php/src/parse/members.rs#L4)
 - [module `ikarita-reader-php::parse::names`](names.md) · approximate · `use` line · [`crates/reader-php/src/parse/members.rs:5`](../../../../../crates/reader-php/src/parse/members.rs#L5)
+- [module `ikarita-reader-php::parse::setting_names`](setting_names.md) · approximate · path in the code · [`crates/reader-php/src/parse/members.rs:104`](../../../../../crates/reader-php/src/parse/members.rs#L104)
 - [module `ikarita-reader-php::parse::value`](value.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parse/members.rs:6`](../../../../../crates/reader-php/src/parse/members.rs#L6)
 
 Indirect: 3 more parts, through the parts above.
@@ -43,11 +44,13 @@ flowchart TB
   crate__ikarita_reader_php__parse__eval["module eval"]
   crate__ikarita_reader_php__parse__members["module members"]:::this
   crate__ikarita_reader_php__parse__names["module names"]
+  crate__ikarita_reader_php__parse__setting_Unames["module setting_names"]
   crate__ikarita_reader_php__parse__value["module value"]
   crate__ikarita_reader_php__parse__walk["module walk"]
   crate__ikarita_reader_php__parse__annotation -.-> crate__ikarita_reader_php__parse__members
   crate__ikarita_reader_php__parse__members -.-> crate__ikarita_reader_php__parse__eval
   crate__ikarita_reader_php__parse__members -.-> crate__ikarita_reader_php__parse__names
+  crate__ikarita_reader_php__parse__members -.-> crate__ikarita_reader_php__parse__setting_Unames
   crate__ikarita_reader_php__parse__members -.-> crate__ikarita_reader_php__parse__value
   crate__ikarita_reader_php__parse__walk -.-> crate__ikarita_reader_php__parse__members
   classDef this stroke-width:3px

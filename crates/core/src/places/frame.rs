@@ -78,7 +78,13 @@ pub(super) fn frame(level: &Level, placement: &mut Placement) -> Option<Frame> {
         x,
         y,
         width,
-        height: bottom - y,
-        height_now: bottom_now - y,
+        height: (bottom - y).max(level.least),
+        // With a removed row below the frame of now, the places of now have
+        // the least height by themselves.
+        height_now: if bottom > bottom_now {
+            bottom_now - y
+        } else {
+            (bottom_now - y).max(level.least)
+        },
     })
 }

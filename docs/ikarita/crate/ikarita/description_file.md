@@ -37,7 +37,7 @@ None.
 - [module `ikarita::shown`](shown.md) · approximate · path in the code · [`src/description_file.rs:68`](../../../../src/description_file.rs#L68)
 - [module `ikarita::version`](version.md) · approximate · 2 relations of parts inside · [`src/description_file/keep.rs:20`](../../../../src/description_file/keep.rs#L20)
 
-Indirect: 26 more parts, through the parts above.
+Indirect: 28 more parts, through the parts above.
 
 ## Used by
 
@@ -47,7 +47,7 @@ Indirect: 26 more parts, through the parts above.
 - [module `ikarita::hook`](hook.md) · approximate · 2 relations of parts inside · [`src/hook/events.rs:20`](../../../../src/hook/events.rs#L20)
 - [module `ikarita::serve`](serve.md) · approximate · 2 relations of parts inside · [`src/serve/describe.rs:15`](../../../../src/serve/describe.rs#L15)
 
-Indirect: 11 more parts, through the parts above.
+Indirect: 13 more parts, through the parts above.
 
 ## Neighbours
 

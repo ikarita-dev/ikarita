@@ -27,6 +27,7 @@ mod not_looked_for;
 mod not_read;
 mod pages;
 mod places;
+mod request;
 mod run;
 mod runs;
 mod sentence;
@@ -64,12 +65,14 @@ pub use pages::{MapFile, PAGE_FORMAT, map_files, map_folder, page_paths, part_su
 pub use places::checks as places_checks;
 pub use places::{
     Arrow, BoxPlace, Decimal, Direction, FramePlace, HeadPlace, LevelPlaces, LinePlace, OpenPlace,
-    PathPlace, places,
+    PathPlace, QuietPlace, QuietPlaces, RequestPlace, RowPlace, WordPlace, places,
 };
+pub use request::{Item, LineLook, Look, Request, Row as FrameRow};
 pub use run::{ReaderFacts, run_readers};
 pub use source::{DiskFiles, FileBytes};
 pub use tree::{
-    Entry as TreeEntry, EntryKind, PartTree, Reason, Row, Sign, TreeFacts, TreeInput, tree_rows,
+    Entry as TreeEntry, EntryKind, PartTree, Reason, Row, Sign, Top, TopFolder, TreeFacts,
+    TreeInput, tree_rows,
 };
 
 /// Makes the map data of a tree, as the command `map` does (07a): runs the
@@ -84,8 +87,21 @@ pub fn map_tree(
     readers: &[&dyn Reader],
     runner: &dyn CommandRunner,
 ) -> Result<CoreMap, CoreError> {
+    let tree = &without_map(tree);
     let facts = run_readers(tree, readers, runner)?;
     build_map(tree, facts, &DiskFiles::new(tree.root.clone()))
+}
+
+/// The tree without the committed map: its pages have the folders of the
+/// parts, for example `resources/views/`, so a reader could take them for
+/// the code (03a).
+fn without_map(tree: &Tree) -> Tree {
+    let folder = format!("{}/", map_folder());
+    let files = tree.files.iter().filter(|path| !path.starts_with(&folder));
+    Tree {
+        root: tree.root.clone(),
+        files: files.cloned().collect(),
+    }
 }
 
 #[cfg(test)]

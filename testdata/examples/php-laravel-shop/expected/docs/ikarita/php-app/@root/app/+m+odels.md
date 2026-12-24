@@ -32,7 +32,7 @@ None.
 - [folder `app/Observers`](+o+bservers.md) · exact · 1 relation of a part inside · [`app/Observers/OrderObserver.php:5`](../../../../../app/Observers/OrderObserver.php#L5)
 - [folder `app/Services`](+s+ervices.md) · exact · 2 relations of parts inside · [`app/Services/Billing/Receipt.php:5`](../../../../../app/Services/Billing/Receipt.php#L5)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 

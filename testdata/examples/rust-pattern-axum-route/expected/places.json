@@ -47,13 +47,13 @@
     },
     {
       "open": "crate:api",
-      "width": 370,
+      "width": 527,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 35.7,
         "y": 134,
-        "width": 298,
+        "width": 461,
         "height": 192,
         "heightNow": 192
       },
@@ -96,7 +96,18 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 139,
+        "boxes": [
+          [
+            "crates/api/src",
+            333.7,
+            182,
+            "4 parts inside"
+          ]
+        ]
+      }
     },
     {
       "open": "module:api::routes",

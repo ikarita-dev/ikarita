@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 582,
+      "width": 762,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 522,
+        "width": 702,
         "height": 192,
         "heightNow": 192
       },
@@ -54,17 +54,33 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 156,
+        "boxes": [
+          [
+            "scripts",
+            552,
+            182
+          ],
+          [
+            "src",
+            552,
+            232,
+            "1 part inside"
+          ]
+        ]
+      }
     },
     {
       "open": "crate:mixed-tools",
-      "width": 416,
+      "width": 596,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 355.6,
+        "width": 535.6,
         "height": 192,
         "heightNow": 192
       },
@@ -107,17 +123,33 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 156,
+        "boxes": [
+          [
+            "scripts",
+            385.6,
+            182
+          ],
+          [
+            "src",
+            385.6,
+            232,
+            "1 part inside"
+          ]
+        ]
+      }
     },
     {
       "open": "go-module:.",
-      "width": 488,
+      "width": 668,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 427.6,
+        "width": 607.6,
         "height": 192,
         "heightNow": 192
       },
@@ -160,7 +192,23 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 156,
+        "boxes": [
+          [
+            "scripts",
+            457.6,
+            182
+          ],
+          [
+            "src",
+            457.6,
+            232,
+            "1 part inside"
+          ]
+        ]
+      }
     }
   ],
   "compared": null

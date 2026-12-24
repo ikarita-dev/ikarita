@@ -58,13 +58,13 @@
     },
     {
       "open": "crate:jobs-admin",
-      "width": 433,
+      "width": 577,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 42.3,
         "y": 134,
-        "width": 348.4,
+        "width": 504.4,
         "height": 192,
         "heightNow": 192
       },
@@ -107,7 +107,18 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 132,
+        "boxes": [
+          [
+            "jobs-admin/src",
+            390.7,
+            182,
+            "1 part inside"
+          ]
+        ]
+      }
     }
   ],
   "compared": null

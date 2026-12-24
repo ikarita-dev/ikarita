@@ -1,6 +1,36 @@
 {
-  "format": 8,
+  "format": 9,
   "parts": [
+    {
+      "name": "config-folder:config",
+      "kind": "config-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "settings",
+      "label": "config",
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .php"
+        },
+        {
+          "name": "folders",
+          "value": "routes.php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/routes.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
     {
       "name": "js-file:assets/beds.js",
       "kind": "js-file",
@@ -84,18 +114,7 @@
       "files": [
         "bin/cake.php",
         "composer.json",
-        "config/routes.php",
-        "package.json",
-        "templates/Admin/Dashboard/index.php",
-        "templates/GardenBeds/edit.php",
-        "templates/GardenBeds/form.php",
-        "templates/GardenBeds/index.php",
-        "templates/GardenBeds/view_all.php",
-        "templates/Pages/home.php",
-        "templates/element/menu.php",
-        "templates/email/html/bed_free.php",
-        "templates/email/text/bed_free.php",
-        "templates/layout/default.php"
+        "package.json"
       ]
     },
     {
@@ -154,7 +173,8 @@
           "place": {
             "path": "plugins/Seeds/src/Controller/PacketsController.php",
             "line": 10
-          }
+          },
+          "page": "Packets/index.php"
         }
       ],
       "pages": [
@@ -387,7 +407,8 @@
           "place": {
             "path": "src/Controller/Admin/DashboardController.php",
             "line": 10
-          }
+          },
+          "page": "Admin/Dashboard/index.php"
         }
       ],
       "pages": [
@@ -434,7 +455,8 @@
           "place": {
             "path": "src/Controller/Admin/Logs/EntriesController.php",
             "line": 10
-          }
+          },
+          "page": "Admin/Dashboard/index.php"
         }
       ],
       "pages": [
@@ -590,7 +612,8 @@
           "place": {
             "path": "src/Controller/GardenBedsController.php",
             "line": 15
-          }
+          },
+          "page": "GardenBeds/index.php"
         },
         {
           "interface": "rest",
@@ -599,7 +622,8 @@
           "place": {
             "path": "src/Controller/GardenBedsController.php",
             "line": 23
-          }
+          },
+          "page": "GardenBeds/form.php"
         },
         {
           "interface": "rest",
@@ -608,7 +632,8 @@
           "place": {
             "path": "src/Controller/GardenBedsController.php",
             "line": 19
-          }
+          },
+          "page": "GardenBeds/view_all.php"
         }
       ],
       "pages": [
@@ -895,6 +920,9 @@
       "form": "plain",
       "word": "CakePHP controllers",
       "label": "Controller",
+      "stations": [
+        "answer"
+      ],
       "parent": "php-folder:src",
       "outputs": [],
       "description": null,
@@ -992,6 +1020,385 @@
       },
       "span": null,
       "files": []
+    },
+    {
+      "name": "route-file:config/routes.php",
+      "kind": "route-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "routes",
+      "label": "routes.php",
+      "stations": [
+        "way-in"
+      ],
+      "parent": "config-folder:config",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "urls",
+          "value": "11, 3 of them under /api"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/routes.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config/routes.php"
+      ]
+    },
+    {
+      "name": "template-folder:plugins/Seeds/templates",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "templates",
+      "parent": "php-folder:plugins/Seeds",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "0"
+        },
+        {
+          "name": "folders",
+          "value": "Packets"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "plugins/Seeds/templates/Packets/index.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "template-folder:plugins/Seeds/templates/Packets",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "Packets",
+      "parent": "template-folder:plugins/Seeds/templates",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "0"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "plugins/Seeds/templates/Packets/index.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "template-folder:templates",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "templates",
+      "stations": [
+        "page"
+      ],
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "10 .php"
+        },
+        {
+          "name": "folders",
+          "value": "Admin, GardenBeds, Pages, element, email, …"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "templates/Admin/Dashboard/index.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "template-folder:templates/Admin",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "Admin",
+      "parent": "template-folder:templates",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .php"
+        },
+        {
+          "name": "folders",
+          "value": "Dashboard"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "templates/Admin/Dashboard/index.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "template-folder:templates/Admin/Dashboard",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "Dashboard",
+      "parent": "template-folder:templates/Admin",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "templates/Admin/Dashboard/index.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "templates/Admin/Dashboard/index.php"
+      ]
+    },
+    {
+      "name": "template-folder:templates/GardenBeds",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "GardenBeds",
+      "parent": "template-folder:templates",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "4 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "templates/GardenBeds/edit.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "templates/GardenBeds/edit.php",
+        "templates/GardenBeds/form.php",
+        "templates/GardenBeds/index.php",
+        "templates/GardenBeds/view_all.php"
+      ]
+    },
+    {
+      "name": "template-folder:templates/Pages",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "Pages",
+      "parent": "template-folder:templates",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "templates/Pages/home.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "templates/Pages/home.php"
+      ]
+    },
+    {
+      "name": "template-folder:templates/element",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "element",
+      "parent": "template-folder:templates",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "templates/element/menu.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "templates/element/menu.php"
+      ]
+    },
+    {
+      "name": "template-folder:templates/email",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "email",
+      "parent": "template-folder:templates",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .php"
+        },
+        {
+          "name": "folders",
+          "value": "html, text"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "templates/email/html/bed_free.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "template-folder:templates/email/html",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "html",
+      "parent": "template-folder:templates/email",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "templates/email/html/bed_free.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "templates/email/html/bed_free.php"
+      ]
+    },
+    {
+      "name": "template-folder:templates/email/text",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "text",
+      "parent": "template-folder:templates/email",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "templates/email/text/bed_free.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "templates/email/text/bed_free.php"
+      ]
+    },
+    {
+      "name": "template-folder:templates/layout",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "layout",
+      "parent": "template-folder:templates",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "templates/layout/default.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "templates/layout/default.php"
+      ]
     }
   ],
   "relations": [
@@ -1026,6 +1433,36 @@
       ]
     },
     {
+      "from": "php-file:plugins/Seeds/src/Controller/PacketsController.php",
+      "to": "template-folder:plugins/Seeds/templates/Packets",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "plugins/Seeds/src/Controller/PacketsController.php",
+            "line": 10
+          },
+          "name": "Packets/index.php"
+        }
+      ]
+    },
+    {
+      "from": "php-file:plugins/Seeds/src/SeedsPlugin.php",
+      "to": "php-file:plugins/Seeds/src/Controller/PacketsController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "plugins/Seeds/src/SeedsPlugin.php",
+            "line": 14
+          },
+          "name": "ANY /seeds/packets"
+        }
+      ]
+    },
+    {
       "from": "php-file:src/Application.php",
       "to": "php-file:src/Command/WaterCommand.php",
       "exact": true,
@@ -1037,6 +1474,156 @@
             "line": 6
           },
           "name": "App\\Command\\WaterCommand"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Controller/Admin/DashboardController.php",
+      "to": "template-folder:templates/Admin/Dashboard",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "src/Controller/Admin/DashboardController.php",
+            "line": 10
+          },
+          "name": "Admin/Dashboard/index.php"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Controller/Admin/Logs/EntriesController.php",
+      "to": "template-folder:templates/Admin/Dashboard",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "src/Controller/Admin/Logs/EntriesController.php",
+            "line": 12
+          },
+          "name": "Admin/Dashboard/index.php"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Controller/GardenBedsController.php",
+      "to": "template-folder:templates/GardenBeds",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "src/Controller/GardenBedsController.php",
+            "line": 15
+          },
+          "name": "GardenBeds/index.php"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Mailer/BedMailer.php",
+      "to": "template-folder:templates/email/html",
+      "exact": true,
+      "found": [
+        {
+          "fact": "sends-mail",
+          "place": {
+            "path": "src/Mailer/BedMailer.php",
+            "line": 12
+          },
+          "name": "email/html/bed_free.php"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Mailer/BedMailer.php",
+      "to": "template-folder:templates/email/text",
+      "exact": true,
+      "found": [
+        {
+          "fact": "sends-mail",
+          "place": {
+            "path": "src/Mailer/BedMailer.php",
+            "line": 12
+          },
+          "name": "email/text/bed_free.php"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.php",
+      "to": "php-file:src/Controller/Admin/DashboardController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.php",
+            "line": 18
+          },
+          "name": "GET /admin"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.php",
+      "to": "php-file:src/Controller/Admin/Logs/EntriesController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.php",
+            "line": 21
+          },
+          "name": "GET /admin/log/{id}"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.php",
+      "to": "php-file:src/Controller/Api/HarvestsController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.php",
+            "line": 26
+          },
+          "name": "GET /api/harvests"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.php",
+      "to": "php-file:src/Controller/GardenBedsController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.php",
+            "line": 14
+          },
+          "name": "ANY /garden-beds"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.php",
+      "to": "php-file:src/Controller/PagesController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.php",
+            "line": 11
+          },
+          "name": "ANY /"
         }
       ]
     }
@@ -1140,7 +1727,7 @@
     {
       "app": "php-app:.",
       "reason": "configuration",
-      "files": 2
+      "files": 1
     }
   ],
   "notRead": []

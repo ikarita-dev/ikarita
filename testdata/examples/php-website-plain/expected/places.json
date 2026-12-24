@@ -2,15 +2,15 @@
   "now": [
     {
       "open": null,
-      "width": 582,
-      "height": 328,
+      "width": 751,
+      "height": 428,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 522,
-        "height": 192,
-        "heightNow": 192
+        "width": 691,
+        "height": 264,
+        "heightNow": 264
       },
       "head": {
         "x": 44,
@@ -54,19 +54,47 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 145,
+        "boxes": [
+          [
+            "lib",
+            552,
+            182,
+            "3 parts inside"
+          ],
+          [
+            "scripts",
+            552,
+            232
+          ],
+          [
+            "tools",
+            552,
+            282,
+            "1 part inside"
+          ],
+          [
+            "web",
+            552,
+            332,
+            "1 part inside"
+          ]
+        ]
+      }
     },
     {
       "open": "go-module:.",
-      "width": 495,
-      "height": 328,
+      "width": 664,
+      "height": 428,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 434.8,
-        "height": 192,
-        "heightNow": 192
+        "width": 603.8,
+        "height": 264,
+        "heightNow": 264
       },
       "head": {
         "x": 44,
@@ -107,17 +135,45 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 145,
+        "boxes": [
+          [
+            "lib",
+            464.8,
+            182,
+            "3 parts inside"
+          ],
+          [
+            "scripts",
+            464.8,
+            232
+          ],
+          [
+            "tools",
+            464.8,
+            282,
+            "1 part inside"
+          ],
+          [
+            "web",
+            464.8,
+            332,
+            "1 part inside"
+          ]
+        ]
+      }
     },
     {
       "open": "php-app:.",
-      "width": 582,
+      "width": 751,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 522,
+        "width": 691,
         "height": 342,
         "heightNow": 342
       },
@@ -194,7 +250,17 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 145,
+        "boxes": [
+          [
+            "scripts",
+            552,
+            182
+          ]
+        ]
+      }
     },
     {
       "open": "php-folder:lib",

@@ -1,4 +1,4 @@
-use ikarita_model::{PartKind, Role, STATIC_FOLDER};
+use ikarita_model::{CONFIG_FOLDER, PartKind, ROUTE_FILE, Role, STATIC_FOLDER, TEMPLATE_FOLDER};
 
 /// An App: a Laravel, Symfony or CakePHP app, a Composer package, a PHP
 /// website or a PHP program (31a). The reader gives each App a more exact
@@ -16,7 +16,8 @@ pub const LARAVEL_SCHEDULE: PartKind =
 pub const SYMFONY_SCHEDULE: PartKind =
     PartKind::new("symfony-schedule", Role::Job, "Symfony schedule");
 
-/// Each kind of the reader; the static folder is a kind of the model.
+/// Each kind of the reader; the static folder and the parts of a request
+/// (33b) are kinds of the model.
 pub(crate) const KINDS: &[PartKind] = &[
     PHP_APP,
     PHP_FOLDER,
@@ -24,4 +25,7 @@ pub(crate) const KINDS: &[PartKind] = &[
     LARAVEL_SCHEDULE,
     SYMFONY_SCHEDULE,
     STATIC_FOLDER,
+    ROUTE_FILE,
+    TEMPLATE_FOLDER,
+    CONFIG_FOLDER,
 ];

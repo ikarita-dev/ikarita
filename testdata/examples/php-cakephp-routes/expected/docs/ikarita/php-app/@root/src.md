@@ -45,37 +45,47 @@ No description yet.
 
 ## Uses
 
-None.
+- [templates `templates`](templates.md) · exact · 5 relations of parts inside · [`src/Controller/Admin/DashboardController.php:10`](../../../../src/Controller/Admin/DashboardController.php#L10)
 
 ## Used by
 
+- [settings `config`](config.md) · exact · 5 relations of parts inside · [`config/routes.php:18`](../../../../config/routes.php#L18)
 - [browser code `assets`](assets.md) · approximate · 2 relations of parts inside · [`assets/beds.js:7`](../../../../assets/beds.js#L7)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  php_app___Aroot__config["settings config"]
   php_app___Aroot__assets["browser code assets"]
   php_app___Aroot__src["folder src"]:::this
+  php_app___Aroot__templates["templates templates"]
+  php_app___Aroot__config --> php_app___Aroot__src
   php_app___Aroot__assets -.-> php_app___Aroot__src
+  php_app___Aroot__src --> php_app___Aroot__templates
   classDef this stroke-width:3px
 ```
 
 ## Inside
 
-This part has 4 parts inside, 1 related part outside and 2 relations.
+This part has 4 parts inside, 3 related parts outside and 5 relations.
 
 ```mermaid
 flowchart TB
+  php_app___Aroot__config["settings config"]:::outside
   php_app___Aroot__assets["browser code assets"]:::outside
+  php_app___Aroot__templates["templates templates"]:::outside
   subgraph php_app___Aroot__src ["folder src"]
     php_app___Aroot__src___Pa_Ppplication_T2ephp["PHP file Application.php"]
     php_app___Aroot__src___Pc_Pommand["CakePHP commands Command"]
     php_app___Aroot__src___Pc_Pontroller["CakePHP controllers Controller"]
     php_app___Aroot__src___Pm_Pailer["CakePHP mailers Mailer"]
   end
+  php_app___Aroot__config --> php_app___Aroot__src___Pc_Pontroller
   php_app___Aroot__assets -.-> php_app___Aroot__src___Pc_Pontroller
   php_app___Aroot__src___Pa_Ppplication_T2ephp --> php_app___Aroot__src___Pc_Pommand
+  php_app___Aroot__src___Pc_Pontroller --> php_app___Aroot__templates
+  php_app___Aroot__src___Pm_Pailer --> php_app___Aroot__templates
   classDef outside stroke-dasharray:4 3
 ```
 
@@ -84,8 +94,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [PHP file `src/Application.php`](src/+a+pplication~2ephp.md) · No description yet. · uses 1, used by 0
-- [CakePHP controllers `src/Controller`](src/+c+ontroller.md) · No description yet. · uses 0, used by 1
-- [CakePHP mailers `src/Mailer`](src/+m+ailer.md) · No description yet. · uses 0, used by 0
+- [CakePHP controllers `src/Controller`](src/+c+ontroller.md) · No description yet. · uses 1, used by 2
+- [CakePHP mailers `src/Mailer`](src/+m+ailer.md) · No description yet. · uses 1, used by 0
 
 ### Row 2
 

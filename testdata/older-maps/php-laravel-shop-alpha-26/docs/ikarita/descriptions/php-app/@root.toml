@@ -1,0 +1,218 @@
+# The descriptions of the parts of shop. Write them with: ikarita describe
+
+["js-file:resources/js/app.js"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:54+09:00
+commit = "84036feeeff61badeb28b5de88a9b223ef4be55b"
+code = "sha256:a95ccd5381bbbf44"
+
+["js-file:resources/js/cart.js"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:54+09:00
+commit = "84036feeeff61badeb28b5de88a9b223ef4be55b"
+code = "sha256:92b94ef74ea5b5bc"
+
+["js-folder:resources"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:54+09:00
+commit = "84036feeeff61badeb28b5de88a9b223ef4be55b"
+code = "sha256:edcc42deed067109"
+
+["js-folder:resources/js"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:54+09:00
+commit = "84036feeeff61badeb28b5de88a9b223ef4be55b"
+code = "sha256:72c524a8000a7b0f"
+
+["php-app:."]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:54+09:00
+commit = "84036feeeff61badeb28b5de88a9b223ef4be55b"
+code = "sha256:c220de7269ee0a69"
+
+["php-file:app/Contracts/Gateway.php"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:54+09:00
+commit = "84036feeeff61badeb28b5de88a9b223ef4be55b"
+code = "sha256:819f6427574ffeb0"
+
+["php-file:app/Events/OrderPaid.php"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:54+09:00
+commit = "84036feeeff61badeb28b5de88a9b223ef4be55b"
+code = "sha256:662052edcdc3efdf"
+
+["php-file:app/Http/Controllers/Controller.php"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:54+09:00
+commit = "84036feeeff61badeb28b5de88a9b223ef4be55b"
+code = "sha256:12bed7f534a66811"
+
+["php-file:app/Http/Controllers/OrderController.php"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:54+09:00
+commit = "84036feeeff61badeb28b5de88a9b223ef4be55b"
+code = "sha256:5170a948fe1de8b4"
+
+["php-file:app/Jobs/StoreReceipt.php"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:54+09:00
+commit = "84036feeeff61badeb28b5de88a9b223ef4be55b"
+code = "sha256:364374392d211ad7"
+
+["php-file:app/Listeners/SendReceipt.php"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:55+09:00
+commit = "84036feeeff61badeb28b5de88a9b223ef4be55b"
+code = "sha256:207e8abb64f0f5c0"
+
+["php-file:app/Models/Customer.php"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:55+09:00
+commit = "84036feeeff61badeb28b5de88a9b223ef4be55b"
+code = "sha256:f8322e3e9c119f20"
+
+["php-file:app/Models/Order.php"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:55+09:00
+commit = "84036feeeff61badeb28b5de88a9b223ef4be55b"
+code = "sha256:8c4e4802ecb17d8d"
+
+["php-file:app/Observers/OrderObserver.php"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:55+09:00
+commit = "84036feeeff61badeb28b5de88a9b223ef4be55b"
+code = "sha256:5bd3b8b667010013"
+
+["php-file:app/Providers/AppServiceProvider.php"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:55+09:00
+commit = "84036feeeff61badeb28b5de88a9b223ef4be55b"
+code = "sha256:2946fc7e869d5ec5"
+
+["php-file:app/Services/Billing/Receipt.php"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:55+09:00
+commit = "84036feeeff61badeb28b5de88a9b223ef4be55b"
+code = "sha256:d8af747def3e65e0"
+
+["php-file:app/Services/Billing/RefundOrder.php"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:55+09:00
+commit = "84036feeeff61badeb28b5de88a9b223ef4be55b"
+code = "sha256:bd0eea9344a11f16"
+
+["php-file:app/Services/Billing/StripeGateway.php"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:55+09:00
+commit = "84036feeeff61badeb28b5de88a9b223ef4be55b"
+code = "sha256:62c5058acdc0bef3"
+
+["php-file:app/helpers.php"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:55+09:00
+commit = "84036feeeff61badeb28b5de88a9b223ef4be55b"
+code = "sha256:a8fea50fbe8af360"
+
+["php-folder:app"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:55+09:00
+commit = "84036feeeff61badeb28b5de88a9b223ef4be55b"
+code = "sha256:d5242ad89def12e9"
+
+["php-folder:app/Contracts"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:55+09:00
+commit = "84036feeeff61badeb28b5de88a9b223ef4be55b"
+code = "sha256:6c9dfa785256b11c"
+
+["php-folder:app/Events"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:55+09:00
+commit = "84036feeeff61badeb28b5de88a9b223ef4be55b"
+code = "sha256:09c27cfeac19ee32"
+
+["php-folder:app/Http"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:55+09:00
+commit = "84036feeeff61badeb28b5de88a9b223ef4be55b"
+code = "sha256:3af0903fef1f113c"
+
+["php-folder:app/Http/Controllers"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:55+09:00
+commit = "84036feeeff61badeb28b5de88a9b223ef4be55b"
+code = "sha256:2f42ff12f3f661ec"
+
+["php-folder:app/Jobs"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:55+09:00
+commit = "84036feeeff61badeb28b5de88a9b223ef4be55b"
+code = "sha256:1108839ea6786a13"
+
+["php-folder:app/Listeners"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:55+09:00
+commit = "84036feeeff61badeb28b5de88a9b223ef4be55b"
+code = "sha256:c51e724177c63c2e"
+
+["php-folder:app/Models"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:55+09:00
+commit = "84036feeeff61badeb28b5de88a9b223ef4be55b"
+code = "sha256:6b71b1ea0fe88825"
+
+["php-folder:app/Observers"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:55+09:00
+commit = "84036feeeff61badeb28b5de88a9b223ef4be55b"
+code = "sha256:195f64a04ed86f1d"
+
+["php-folder:app/Providers"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:55+09:00
+commit = "84036feeeff61badeb28b5de88a9b223ef4be55b"
+code = "sha256:5a1a6ecb2834e4f9"
+
+["php-folder:app/Services"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:55+09:00
+commit = "84036feeeff61badeb28b5de88a9b223ef4be55b"
+code = "sha256:045ad3a41b74e3c6"
+
+["php-folder:app/Services/Billing"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:56+09:00
+commit = "84036feeeff61badeb28b5de88a9b223ef4be55b"
+code = "sha256:e3b93e007a23ed75"

@@ -201,6 +201,10 @@ fn each_picture_inside_an_app_of_each_example_is_the_same_with_folders() {
             .filter(|level| level.open.is_some())
         {
             let other = with.iter().find(|level| level.open == alone.open);
+            // The page has the frames of an App with a request (33b).
+            if other.is_some_and(|other| other.request.is_some()) {
+                continue;
+            }
             let same = other.is_some_and(|other| {
                 (&alone.boxes, &alone.lines, &alone.parts, alone.facts)
                     == (&other.boxes, &other.lines, &other.parts, other.facts)

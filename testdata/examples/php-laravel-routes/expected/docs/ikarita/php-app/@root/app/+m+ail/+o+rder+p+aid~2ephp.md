@@ -23,6 +23,7 @@ x-ikarita-format: "1"
 
 ## Uses
 
+- [folder `resources`](../../resources.md) · exact · 1 relation of a part inside · [`app/Mail/OrderPaid.php:20`](../../../../../../app/Mail/OrderPaid.php#L20)
 - [Eloquent models `app/Models`](../+m+odels.md) · exact · 1 relation of a part inside · [`app/Mail/OrderPaid.php:5`](../../../../../../app/Mail/OrderPaid.php#L5)
 
 ## Used by
@@ -33,9 +34,11 @@ x-ikarita-format: "1"
 
 ```mermaid
 flowchart TB
+  php_app___Aroot__resources["folder resources"]:::outside
   php_app___Aroot__app___Pm_Pail___Po_Prder_Pp_Paid_T2ephp["PHP file OrderPaid.php"]:::this
   php_app___Aroot__app___Ph_Pttp["folder Http"]:::outside
   php_app___Aroot__app___Pm_Podels["Eloquent models Models"]:::outside
+  php_app___Aroot__app___Pm_Pail___Po_Prder_Pp_Paid_T2ephp --> php_app___Aroot__resources
   php_app___Aroot__app___Pm_Pail___Po_Prder_Pp_Paid_T2ephp --> php_app___Aroot__app___Pm_Podels
   php_app___Aroot__app___Ph_Pttp --> php_app___Aroot__app___Pm_Pail___Po_Prder_Pp_Paid_T2ephp
   classDef this stroke-width:3px

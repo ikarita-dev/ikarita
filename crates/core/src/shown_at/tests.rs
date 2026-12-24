@@ -64,6 +64,7 @@ impl Web {
                     Interface::Rest
                 };
                 part.entry_points.push(EntryPoint {
+                    page: None,
                     interface,
                     label: (*label).to_owned(),
                     pattern: "p".to_owned(),

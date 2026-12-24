@@ -1,0 +1,43 @@
+---
+type: Part
+title: "module ikarita-core::request::level"
+description: "The level of an App with a request (33b, \"The core\"): the boxes of the open folders in place of the parts directly in the App, and the lines between them."
+x-ikarita-format: "1"
+---
+
+[Map](../../../README.md) › [crate `ikarita-core`](../../ikarita-core.md) › [module `ikarita-core::request`](../request.md) › module `ikarita-core::request::level`
+
+# module `ikarita-core::request::level`
+
+- Kind: module
+- Code: [`crates/core/src/request/level.rs`](../../../../../crates/core/src/request/level.rs)
+
+## What it does
+
+> The level of an App with a request (33b, "The core"): the boxes of the
+> open folders in place of the parts directly in the App, and the lines
+> between them.
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/request/level.rs:7`](../../../../../crates/core/src/request/level.rs#L7)
+- [module `ikarita-core::addresses`](../addresses.md) · approximate · `use` line, path in the code · [`crates/core/src/request/level.rs:14`](../../../../../crates/core/src/request/level.rs#L14)
+- [module `ikarita-core::levels`](../levels.md) · approximate · `use` line, path in the code · [`crates/core/src/request/level.rs:15`](../../../../../crates/core/src/request/level.rs#L15)
+- [module `ikarita-core::request::items`](items.md) · approximate · `use` line · [`crates/core/src/request/level.rs:9`](../../../../../crates/core/src/request/level.rs#L9)
+- [module `ikarita-core::request::layout`](layout.md) · approximate · `use` line, path in the code · [`crates/core/src/request/level.rs:10`](../../../../../crates/core/src/request/level.rs#L10)
+- [module `ikarita-core::request::lines`](lines.md) · approximate · `use` line, path in the code · [`crates/core/src/request/level.rs:11`](../../../../../crates/core/src/request/level.rs#L11)
+- [module `ikarita-core::request::outside`](outside.md) · approximate · `use` line, path in the code · [`crates/core/src/request/level.rs:12`](../../../../../crates/core/src/request/level.rs#L12)
+
+Indirect: 8 more parts, through the parts above.
+
+## Used by
+
+None.
+
+## Neighbours
+
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

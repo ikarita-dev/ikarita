@@ -10,6 +10,14 @@ x-ikarita-version: "0.0.0"
 
 ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows the parts at the top of the repository.
 
+## The path of a request
+
+In [Laravel app `recipes`](php-app/@root.md):
+
+- The way in: [routes `routes`](php-app/@root/routes.md) · URLs: 2
+- The code that answers: [Laravel controllers `app/Http/Controllers`](php-app/@root/app/+h+ttp/+c+ontrollers.md)
+- The pages: [templates `resources/views`](php-app/@root/resources-views.md)
+
 ## What the map did not look for
 
 - PHP code in configuration files

@@ -14,75 +14,84 @@ always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.25`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.26`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.24`: the map shows what a Python app does with no
-user, what it reaches outside, and which code answers a website beside it.
-This is the last of three releases for Python: Django, FastAPI, Flask,
-packages, scripts and notebooks are complete as planned.
+New since `0.1.0-alpha.25`: the map shows the folders that Go and Rust code
+reads and serves, and all the routes of more CakePHP apps.
 
-- **Schedules.** Each schedule of Celery beat, APScheduler and Airflow with a
-  fixed time is a job box. A line goes to the code that it runs, and the card
-  shows the time as the code writes it.
-- **Services by address.** A request to a fixed address, for example
-  `httpx.get("https://api.acme.dev")`, gives a line to the service of its
-  host.
-- **Content and models.** A folder of files that the Python code reads (data,
-  prompts, a trained model) is one box, and its card lists the routes that
-  show it (`shown at`).
-- **Notebooks.** Each Jupyter notebook is a box with its title and its
-  imports. ikarita never reads an output, because it can hold private data.
-- **From a website to the app beside it, for each language.** When a website
-  and its API are two apps of one repository, a call such as
-  `fetch("/api/v1/items")` gives a dashed line to the file that answers. When
-  two apps can answer, there is no line, and the map says it.
-- **The install with Rust** shows `cargo install` first, which each person
-  with Rust has. `cargo binstall` needs an extra tool.
+- **Content folders of Go and Rust.** A folder of files that the code reads
+  or embeds (texts, data, translations) is one box, with a dashed line from
+  the code that reads it: `os.ReadFile("content/faq.md")`, `//go:embed`,
+  `std::fs`, `include_str!` or `include_dir!`.
+- **Static folders of Go and Rust.** The folder that a program serves is a box
+  inside it, and its card says the address (`served at`). In Go this works
+  for net/http (also with chi and gorilla/mux), Gin, Echo and Fiber. In
+  Rust it works for tower-http (Axum), Actix, Rocket, Warp, rust-embed and
+  include_dir.
+- **The assets folder of a Cloudflare Worker**, from its Wrangler file, is a
+  box too.
+- **CakePHP routes with `:controller` and `:action`.** An app that writes its
+  routes in this form had almost no route on its map. The map now gives each
+  action its route, reads the route files that `config/routes.php` includes,
+  and follows the order in which CakePHP tries the routes.
+- **What no address reaches in CakePHP.** The first page of the map names each
+  controller that no route reaches, and each action that `DashedRoute` makes
+  unreachable, for example `add_agency`.
 
-We compared the map with public projects: in khoj, the 44 lines from
-the website to the API are all right, and 11 calls with `useSWR` have no line
-yet. All 44 notebooks of fastbook have their title.
+We compared the map with public projects. Of the folders of Go and Rust, 37
+boxes are right, none is wrong, and 2 are missing: their code is inside
+`lazy_static!`. In Tatoeba, a CakePHP app, all 190 public actions have their
+route (177 before).
 
-**What the map does not find in Python:**
+**What the map does not find in these folders and routes:**
 
-- a schedule whose time comes from a name or the environment, or that a
-  database holds;
-- the routes that a package or a function adds, for example Flask-RESTful or
-  `include("allauth.urls")`: the map shows the address or names the place;
-- the commands of `argparse`, and the resources and prompts of an MCP server;
-- a function that a signal, a plugin or a name in another string gives.
+- a static folder of another library, for example Beego in Go, or Poem,
+  Salvo and Tide in Rust;
+- a path that the code makes when it runs, or that fits two places of the
+  repository: the first page of the map names the call;
+- a CakePHP action that comes from a base class or a trait, and the routes
+  that a function of the project adds.
 
 "Known limits" has the complete list.
 
-**When you update from `0.1.0-alpha.24`,** the committed map changes one
+**When you update from `0.1.0-alpha.25`,** the committed map changes one
 time:
 
 - CI installs the version that the CI job file names. So CI stays on
-  `0.1.0-alpha.24` until you commit the new map.
-- With `0.1.0-alpha.25`, `ikarita check` fails until you run
+  `0.1.0-alpha.25` until you commit the new map.
+- With `0.1.0-alpha.26`, `ikarita check` fails until you run
   `ikarita map`, or commit, one time. Commit `docs/ikarita/`, `AGENTS.md`
   and the CI job file together.
-- **With Python code,** the map gets a page for each schedule, each new
-  service, each content folder and each notebook. The pages of the parts
-  around them change, and so does "What the map did not look for" on the
-  first page.
-- **With a website and its API in one repository,** also with no Python, the
-  new dashed lines come into the pages of both.
-- **With other code,** only the version changes.
-- Your descriptions stay as they are.
-- Then each person of the team needs `0.1.0-alpha.25`: an older ikarita
+- **In each repository,** the first page loses or changes a line in "What the
+  map did not look for", because ikarita now reads the folders of Go and
+  Rust.
+- **With Go or Rust code, or a Wrangler file,** the map gets a page for each
+  new folder, and the pages of the parts around it change.
+- **With CakePHP,** the routes change on the pages of the controllers. A route
+  that another one always answers first goes from the map.
+- **With other code,** nothing else changes but the version.
+- Your descriptions stay as they are, and none becomes old by the update
+  itself. When this version finds more in a part, for example a folder that
+  it serves, `ikarita map` and the hook write a new code hash into its
+  description, and one line says how many. Two kinds of text can say "The code
+  changed after this text" with no change of the code: a text in a folder
+  that git ignores, and a text that comes later from a branch of an older
+  version. Write such a text again.
+- When a folder of code becomes a static folder, it needs no description:
+  `ikarita describe --prune` removes its old text.
+- Then each person of the team needs `0.1.0-alpha.26`: an older ikarita
   never writes over the map of a newer one, and its `ikarita check` says
   which version to install.
 - A link that an older ikarita shared still opens, with the view of its
   own version. The map data keeps format 8 (`ikarita map --json`).
 
-An update from `0.1.0-alpha.22` or older changes more, because
-`0.1.0-alpha.23` was the first version that reads Python: see the
-[README of 0.1.0-alpha.23](https://github.com/ikarita-dev/ikarita/blob/v0.1.0-alpha.23/README.md#status).
+An update from `0.1.0-alpha.24` or older changes more, for example in a
+repository with Python, or with a website beside its API: see the
+[README of 0.1.0-alpha.25](https://github.com/ikarita-dev/ikarita/blob/v0.1.0-alpha.25/README.md#status).
 
 ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python, Wrangler
 files and `vercel.json`, on any host: the catalog has 82 services and
@@ -146,14 +155,14 @@ With Rust, `cargo install` builds ikarita in one to two minutes. It needs
 Rust 1.89 or later and a C compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.25
+cargo install ikarita --locked --version 0.1.0-alpha.26
 ```
 
 With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall#installation),
 an extra tool of cargo, there is no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.25
+cargo binstall ikarita@0.1.0-alpha.26
 ```
 
 Each version is a pre-release for now, so both cargo commands name it.
@@ -225,7 +234,10 @@ the page shows the command to run instead.
 your computer, and prints a link. In both ways the key is only in the
 part of the link after `#`, so the service cannot read the map. Each
 person who has the complete link can open the map until the link stops
-(30 days by default, at most 90). Only the computer that made a share
+(30 days by default, at most 90).
+A shared map holds the names of the files of your commits, also of the hidden
+files, and new code that has its own box. It names and counts no other file
+that is in no commit. Only the computer that made a share
 can delete it early: `ikarita share --list` shows the shares of the
 command, and the message of the page deletes a share of the page.
 `share` and `unshare` are the only commands that use the network.
@@ -503,7 +515,6 @@ other hosts are not on the map. A schedule of GitHub Actions is CI, not a
 job of the app. The first page of the map lists what the map did not look
 for.
 
-
 The map shows the content folders that TypeScript, JavaScript, Ruby, PHP,
 Python, Go and Rust code reads, and the static folders of their websites
 and programs, also the assets folder of a Cloudflare Worker. It does not
@@ -512,6 +523,10 @@ show yet:
 - in Go, a static folder of a library other than net/http, Gin, Echo and
   Fiber; in Rust, of a library other than tower-http, Actix, Rocket, Warp,
   rust-embed and include_dir;
+- in Rust, a folder that the code names inside another macro, for example
+  `lazy_static!`;
+- in Go and Rust, `shown at` for the routes of Gin, Echo, Fiber, Actix,
+  Rocket and Warp: the map does not have these routes yet;
 - a folder of Go or Rust code whose path fits two places of the
   repository. The first page of the map names the call;
 - a content folder whose path is not a fixed text in the code. The first
@@ -557,7 +572,9 @@ PHP programs with a `composer.json`, the Composer packages and the plain
 PHP websites. It shows their folders and `.php` files, a line for each
 class name that Composer can load, the names that CakePHP finds by its
 convention, `require` of a fixed path, the services of the packages, and
-the static folder. The JavaScript that the app builds is inside its box.
+the static folder. The first picture of a Laravel or a CakePHP app follows
+a request: the routes, the code that answers, the data, the templates and
+the files for the browser, each in its folder. The JavaScript that the app builds is inside its box.
 The card of a controller of Laravel, Symfony or CakePHP lists its routes
 and its views, and the card of a command its name. A part of a route that
 the code gives only when it runs shows as `…`. The declared schedules of
@@ -571,6 +588,9 @@ says that it is a default. It does not find yet:
 - the routes that a package adds (`Auth::routes()`, Filament, API
   Platform, a Symfony bundle) and the routes of another framework, for
   example Slim. The first page of the map names each place that it found;
+- in CakePHP, an action that comes from a base class or a trait, and the
+  routes that a function of the project adds. The first page of the map
+  names each controller that no route reaches;
 - a schedule whose time or command the code makes when it runs, and the
   schedules of CakePHP, which has none in its code;
 - the content of a Blade, Twig or CakePHP template;
@@ -630,7 +650,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.25+source`). The first release
+with `+source` (for example `0.1.0-alpha.26+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that

@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > What a route of PHP is: its method, its path and the code that answers it, for the three frameworks.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 41f3510.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 41f3510. The code changed after this text.
 
 ## Entry points and pages
 
@@ -35,11 +35,11 @@ None.
 - [module `ikarita-reader-php::paths`](paths.md) · approximate · 5 relations of parts inside · [`crates/reader-php/src/routes/cake.rs:9`](../../../../crates/reader-php/src/routes/cake.rs#L9)
 - [module `ikarita-reader-php::run`](run.md) · approximate · 1 relation of a part inside · [`crates/reader-php/src/routes/cake.rs:10`](../../../../crates/reader-php/src/routes/cake.rs#L10)
 
-Indirect: 14 more parts, through the parts above.
+Indirect: 15 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-php::entry_points`](entry_points.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/reader-php/src/entry_points.rs:17`](../../../../crates/reader-php/src/entry_points.rs#L17)
+- [module `ikarita-reader-php::entry_points`](entry_points.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/reader-php/src/entry_points.rs:18`](../../../../crates/reader-php/src/entry_points.rs#L18)
 - [module `ikarita-reader-php::views`](views.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-php/src/views.rs:8`](../../../../crates/reader-php/src/views.rs#L8)
 
 Indirect: 2 more parts, through the parts above.

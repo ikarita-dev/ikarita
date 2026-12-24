@@ -18,8 +18,6 @@ x-ikarita-format: "1"
 
 The `description` in `composer.json`: A Laravel app that fixes its engine.
 
-Not on the map: 1 configuration file.
-
 ## Entry points and pages
 
 None.
@@ -44,12 +42,13 @@ flowchart TB
 
 ## Inside
 
-This part has 1 part inside, 1 related part outside and 1 relation.
+This part has 2 parts inside, 1 related part outside and 1 relation.
 
 ```mermaid
 flowchart TB
   data_store__database_mysql[("MySQL database MySQL")]:::outside
   subgraph php_app__fixed ["Laravel app fixed · website"]
+    php_app__fixed__config["settings config"]
     php_app__fixed__app["folder app"]
   end
   php_app__fixed__app --> data_store__database_mysql
@@ -60,4 +59,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
+- [settings `fixed/config`](fixed/config.md) · Settings: files `1 .php`. · uses 0, used by 0
 - [folder `fixed/app`](fixed/app.md) · No description yet. · uses 1, used by 0

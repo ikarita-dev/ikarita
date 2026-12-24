@@ -86,7 +86,7 @@ fn head(line: &LinePlace) -> Rect {
             width: 2.0 * HEAD_HALF,
             height: HEAD_LENGTH,
         },
-        Direction::Right => Rect {
+        Direction::Right | Direction::Left => Rect {
             x: x - HEAD_LENGTH,
             y: y - HEAD_HALF,
             width: HEAD_LENGTH,

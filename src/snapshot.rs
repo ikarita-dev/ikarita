@@ -3,10 +3,11 @@
 //! `share` makes it with the same code and locks it (D84, D89).
 
 use serde::Serialize;
+use serde_json::Value;
 
 use ikarita_core::{
     Change, CoreMap, Folder, Folders, Level, LevelPlaces, PartTree, folders, home_open,
-    page_change, page_levels, part_folder, places,
+    page_change, page_levels, part_folder,
 };
 use ikarita_model::{Map, Part, Role, StableName};
 
@@ -18,9 +19,9 @@ use crate::places_json::SnapshotPlaces;
 use crate::snapshot_map::{MapData, People};
 use crate::tree_json::TreeData;
 
-/// The version of the snapshot document (14a): 11 since the list "Parts" is
-/// the tree of the repository (33a, D751).
-pub const SNAPSHOT: u32 = 11;
+/// The version of the snapshot document (14a): 12 since the picture of an App
+/// shows the path of a request (33b, D770).
+pub const SNAPSHOT: u32 = 12;
 
 /// The mode of a page (12a, "The three modes").
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -75,8 +76,6 @@ pub struct Views {
     pub change: Option<Change>,
     /// Sorted by `open`: null first, then byte order (14a).
     pub levels: Vec<Level>,
-    /// The places of each level, in the order of `levels`.
-    pub places: Vec<LevelPlaces>,
     pub home_open: Option<StableName>,
     /// The folders of the map of now (20a).
     pub folders: Folders,
@@ -84,23 +83,28 @@ pub struct Views {
 
 impl Views {
     /// The views of the map of now, with the map of the compared point
-    /// when there is one and it could be made. `repository` is the name of
-    /// the repository, the first box of the path row (20b).
+    /// when there is one and it could be made.
     #[must_use]
-    pub fn of(now: &CoreMap, before: Option<&CoreMap>, repository: &str) -> Views {
+    pub fn of(now: &CoreMap, before: Option<&CoreMap>) -> Views {
         let mut all = page_levels(&now.map, before.map(|before| &before.map));
         all.sort_by(|a, b| a.open.cmp(&b.open));
-        let placed = all
-            .iter()
-            .map(|level| places(&level.page_picture(&now.map, repository)))
-            .collect();
         Views {
             change: before.map(|before| page_change(now, before)),
             levels: all,
-            places: placed,
             home_open: home_open(&now.map),
             folders: folders(&now.map),
         }
+    }
+
+    /// The places of each level, in the order of `levels`. `repository` is
+    /// the name of the repository, the first box of the path row (20b).
+    /// `tree` are the rows of the list of the same page: the quiet boxes are
+    /// its top folders (33a), so a page that leaves the computer names no
+    /// folder that its list does not name.
+    #[must_use]
+    pub fn places(&self, now: &CoreMap, repository: &str, tree: &PartTree) -> Vec<LevelPlaces> {
+        let placed = |level: &Level| level.page_places(&now.map, &now.tree, repository, tree);
+        self.levels.iter().map(placed).collect()
     }
 
     /// True when the name is a part of the map of now, a folder of now
@@ -167,6 +171,10 @@ struct Snapshot<'a> {
     code_links: &'a CodeLinks,
     description_files: &'a Option<DescriptionFiles>,
     served: bool,
+    /// Only in a local page with a file that is in no commit: the edits that
+    /// make the map that its button `Share` sends (D780).
+    #[serde(skip_serializing_if = "<[Value]>::is_empty")]
+    leaving: &'a [Value],
 }
 
 /// `{ name, path, label, holder, items, relations }` (20a, "The data"):
@@ -235,12 +243,19 @@ struct SnapshotLevel<'a> {
 /// end between the tokens, the keys in the order of 14a, and one LF at the
 /// end.
 #[must_use]
-pub fn snapshot_json(header: &Header, now: &Map, views: &Views, tree: &PartTree) -> String {
+pub fn snapshot_json(
+    header: &Header,
+    now: &CoreMap,
+    views: &Views,
+    tree: &PartTree,
+    leaving: &[Value],
+) -> String {
+    let places = views.places(now, header.repository, tree);
+    let now = &now.map;
     // A share and a page in a file leave the computer (D596).
-    let people = if header.mode == Mode::Local {
-        People::Shown
-    } else {
-        People::Hidden
+    let people = match header.mode {
+        Mode::Local => People::Shown,
+        Mode::File | Mode::Shared => People::Hidden,
     };
     let document = Snapshot {
         snapshot: SNAPSHOT,
@@ -267,7 +282,7 @@ pub fn snapshot_json(header: &Header, now: &Map, views: &Views, tree: &PartTree)
         levels: views
             .levels
             .iter()
-            .zip(&views.places)
+            .zip(&places)
             .map(|(level, placed)| SnapshotLevel {
                 open: level.open.as_ref(),
                 places: SnapshotPlaces::of(placed),
@@ -278,6 +293,7 @@ pub fn snapshot_json(header: &Header, now: &Map, views: &Views, tree: &PartTree)
         code_links: &header.code_links,
         description_files: &header.description_files,
         served: header.served,
+        leaving,
     };
     // Only strings, numbers, booleans, lists and objects with fixed keys:
     // serde_json cannot fail on them, so an error is a defect.

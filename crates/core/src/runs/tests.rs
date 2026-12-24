@@ -27,6 +27,7 @@ fn app(name: &str, folder: &str) -> PartFact {
 
 fn handler(mut part: PartFact, label: &str) -> PartFact {
     part.entry_points.push(EntryPoint {
+        page: None,
         interface: Interface::Worker,
         label: label.to_owned(),
         pattern: "worker-event".to_owned(),

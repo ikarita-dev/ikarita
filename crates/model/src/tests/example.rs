@@ -41,6 +41,7 @@ fn part(stable_name: &str, kind: &PartKind, label: &str, code: Place) -> Part {
         form: kind.form,
         word: kind.word.to_owned(),
         label: label.to_owned(),
+        stations: Vec::new(),
         parent: None,
         outputs: Vec::new(),
         description: None,

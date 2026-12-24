@@ -3,7 +3,7 @@ type: Glossary
 title: ikarita glossary
 description: The words ikarita uses for the things on its map. Each term is added when the owner confirms it.
 tags: [ikarita, glossary]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T17:04:46+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T20:54:26+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -72,6 +72,20 @@ _Avoid_: Diff, history
 The structure view with a colour on the parts related to one part that the
 reader selected.
 _Avoid_: Blast radius, dependency view
+
+**Station**:
+A part that a request passes in an app: the way in, the code that answers, the
+data, the page, and the files for the browser.
+_Avoid_: Step, stage, node, layer
+
+**Way in**:
+The file or the folder that gives the routes of an app.
+_Avoid_: Router, entry point (an entry point is one route or one command)
+
+**Quiet box**:
+The small box of a top folder that no request passes. It says why the folder
+has no part on the map, or how much is in it.
+_Avoid_: Ghost, placeholder, left-out folder
 
 **Card**:
 The detail of one selected part: its name, kind, output, what it does, its

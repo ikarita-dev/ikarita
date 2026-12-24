@@ -70,6 +70,7 @@ pub(super) fn handlers(
     file.handlers
         .iter()
         .map(|handler| EntryPoint {
+            page: None,
             interface: Interface::Worker,
             label: handler.name.clone(),
             pattern: "js-worker-handler".to_owned(),

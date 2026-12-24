@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T17:52:43+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T20:54:26+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -316,6 +316,14 @@ and view. For each combination it checks:
   finds each folder of a PHP app and its reason with no click, the focus
   shows the reason of a file, and a file that is in no commit is in the
   local page and in no page that leaves the computer.
+- A person finds the parts (33b, `specs/find.spec.js`): for a CakePHP app and
+  a Laravel app a list of questions, each with one right answer in the first
+  picture or in the card after one click.
+- The picture of a request (`specs/request.spec.js`): each folder at the top
+  has a box, for CakePHP, Laravel, Rust and Go (D759); the click on a quiet box
+  and on its row; the quiet lines; the field of the routes; an App in a
+  subfolder. The automatic check also runs on the CakePHP app and the Laravel
+  app: a box can be in the frame of its folder.
 - The map in a frame (D169): the browser of the test serves a page with
   the map in a frame of the same origin, below the first screen; when the
   map starts, opens a level and goes home, the page around it stays at

@@ -56,6 +56,9 @@ pub(super) struct Level {
     pub path: Vec<(usize, Option<StableName>, String)>,
     /// The text of the head, when the picture has one.
     pub head: Option<String>,
+    /// The least height of the frame: the block of the quiet boxes needs it
+    /// (33a, D759).
+    pub least: f64,
 }
 
 impl Level {
@@ -77,7 +80,7 @@ impl Level {
         let mut items: Vec<Item> = boxes
             .iter()
             .map(|item| {
-                let (width, height) = size(picture, item);
+                let (width, height) = outside_size(picture, item);
                 Item {
                     part: item.part.clone(),
                     band: item.band,
@@ -146,20 +149,12 @@ impl Level {
             });
             items.len() - 1
         });
-        let last = picture.path.len().saturating_sub(1);
         let path = picture
             .path
             .iter()
             .enumerate()
             .map(|(at, item)| {
-                // The box of the open part has room for the sign of its mark.
-                let sign = if at == last && picture.open.is_some() {
-                    PATH_SIGN
-                } else {
-                    0.0
-                };
-                let width = (text_width(&item.text, PATH_PAD, PATH_CHAR, PATH_CHARS) + sign)
-                    .max(PATH_LEAST);
+                let width = path_width(picture, at);
                 items.push(Item {
                     part: item
                         .name
@@ -184,6 +179,7 @@ impl Level {
             open,
             path,
             head: picture.head.clone(),
+            least: 0.0,
         };
         level.set_ranks();
         level
@@ -217,10 +213,20 @@ impl Level {
     }
 }
 
-/// The size of a box of the band.
+/// The width of a box of the path row.
+pub(crate) fn path_width(picture: &LevelPicture, at: usize) -> f64 {
+    // The box of the open part has room for the sign of its mark.
+    let sign = if at + 1 == picture.path.len() && picture.open.is_some() {
+        PATH_SIGN
+    } else {
+        0.0
+    };
+    (text_width(&picture.path[at].text, PATH_PAD, PATH_CHAR, PATH_CHARS) + sign).max(PATH_LEAST)
+}
+
 /// The size of a box; an outside box is as wide as its label needs (20b,
 /// D266).
-fn size(picture: &LevelPicture, item: &PictureBox) -> (f64, f64) {
+pub(crate) fn outside_size(picture: &LevelPicture, item: &PictureBox) -> (f64, f64) {
     if item.band.is_outside() {
         let width = picture
             .outside

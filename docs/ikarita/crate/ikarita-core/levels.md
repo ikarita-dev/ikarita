@@ -25,17 +25,22 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 5 relations of parts inside · [`crates/core/src/levels.rs:13`](../../../../crates/core/src/levels.rs#L13)
+- [module `ikarita-core::request`](request.md) · approximate · `use` line · [`crates/core/src/levels.rs:15`](../../../../crates/core/src/levels.rs#L15)
+- [module `ikarita-core::tree`](tree.md) · approximate · `use` line · [`crates/core/src/levels.rs:16`](../../../../crates/core/src/levels.rs#L16)
+
+Indirect: 24 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-core::change`](change.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/change.rs:15`](../../../../crates/core/src/change.rs#L15)
 - [module `ikarita-core::impact`](impact.md) · approximate · `use` line · [`crates/core/src/impact.rs:10`](../../../../crates/core/src/impact.rs#L10)
 - [module `ikarita-core::neighbours`](neighbours.md) · approximate · `use` line · [`crates/core/src/neighbours.rs:10`](../../../../crates/core/src/neighbours.rs#L10)
-- [module `ikarita-core::pages`](pages.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/pages.rs:21`](../../../../crates/core/src/pages.rs#L21)
-- [module `ikarita-core::places`](places.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/places.rs:25`](../../../../crates/core/src/places.rs#L25)
+- [module `ikarita-core::pages`](pages.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/pages.rs:22`](../../../../crates/core/src/pages.rs#L22)
+- [module `ikarita-core::places`](places.md) · approximate · `use` line, and 6 relations of parts inside · [`crates/core/src/places.rs:28`](../../../../crates/core/src/places.rs#L28)
+- [module `ikarita-core::request`](request.md) · approximate · 8 relations of parts inside · [`crates/core/src/request/deeper.rs:9`](../../../../crates/core/src/request/deeper.rs#L9)
 - [module `ikarita-core::run`](run.md) · approximate · path in the code · [`crates/core/src/run.rs:92`](../../../../crates/core/src/run.rs#L92)
 
-Indirect: 16 more parts, through the parts above.
+Indirect: 15 more parts, through the parts above.
 
 ## Neighbours
 

@@ -31,6 +31,9 @@ x-ikarita-format: "1"
 ## Used by
 
 - [folder `resources`](../../../resources.md) · approximate · 1 relation of a part inside · [`resources/js/cakes.js:11`](../../../../../../../resources/js/cakes.js#L11)
+- [routes `routes`](../../../routes.md) · exact · runs `GET /pay/{order}/{step?}` · [`routes/web.php:20`](../../../../../../../routes/web.php#L20)
+
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 
@@ -40,9 +43,11 @@ flowchart TB
   php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pp_Pay_Pc_Pontroller_T2ephp["PHP file PayController.php"]:::this
   php_app___Aroot__app___Pm_Pail["Laravel mails Mail"]:::outside
   php_app___Aroot__app___Pm_Podels["Eloquent models Models"]:::outside
+  php_app___Aroot__routes["routes routes"]:::outside
   php_app___Aroot__resources -.-> php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pp_Pay_Pc_Pontroller_T2ephp
   php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pp_Pay_Pc_Pontroller_T2ephp --> php_app___Aroot__app___Pm_Pail
   php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pp_Pay_Pc_Pontroller_T2ephp --> php_app___Aroot__app___Pm_Podels
+  php_app___Aroot__routes --> php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pp_Pay_Pc_Pontroller_T2ephp
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

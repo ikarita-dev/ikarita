@@ -3,7 +3,7 @@ type: Spec
 title: "ikarita v0 spec — the interactive page: the card"
 description: "Specifies the card of the selected part: when it shows, where it lies, each section in order with its exact words, what the map did not look for in the code of the part, how a place in the code shows and when it is a link, and the large card."
 tags: [ikarita, spec]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:53:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T20:54:26+09:00" }
 ---
 
 This file specifies the card: the detail of the selected part (D43). It
@@ -141,6 +141,21 @@ paragraph; the other line ends become spaces; a line that starts with
 code style, with its line ends; a text between two backticks shows in the
 code style without the backticks. No other markdown is read: a `#`, a `*`
 or a link shows as written.
+
+## The cards of the picture of a request
+
+- **The way in** (a part with the fact `urls`) has the section `All routes`:
+  the field `Paste or type a URL`, then the routes of the App by the file that
+  answers them. A route has its path and its methods at the left, and the
+  page that it shows at the right (`—` for none). The field takes a complete
+  address, a path or a part of one, and `{x}` and `*` stand for any text. A
+  click on a route selects the file of its code (33a, "The routes").
+- **The folder of the settings and a folder of templates** have the section
+  `Inside`: their files, each with what it chooses (`chooses MySQL`) and how
+  many files use it. Never a value.
+- **A quiet box** has the section `Why it has no part on the map` with its
+  reason, then `Inside` with its files and their reasons (D759).
+- A list shows 30 rows, then `and N more` (D314).
 
 ## Facts (a part that is not code)
 

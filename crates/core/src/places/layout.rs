@@ -50,6 +50,10 @@ pub(super) fn place_in(level: &Level, rows: &[Row], all_lines: bool, width: f64)
     let mut y = MARGIN;
     for (number, row) in rows.iter().enumerate() {
         y += extra[number];
+        let is_below = row.kind == RowKind::UsedByLevel;
+        if let (true, Some(bottom)) = (is_below, least_bottom(level, rows, &placement)) {
+            y = y.max(bottom + GAP_Y + extra[number] - FRAME_BOTTOM);
+        }
         placement.row_y.push(y);
         for &at in &row.boxes {
             placement.y[at] = y;
@@ -64,7 +68,17 @@ pub(super) fn place_in(level: &Level, rows: &[Row], all_lines: bool, width: f64)
         .checked_sub(1)
         .map_or(GAP_Y, |last| gap_below(level, rows, last))
         + MARGIN;
+    if let Some(bottom) = least_bottom(level, rows, &placement) {
+        placement.height = placement.height.max(bottom + MARGIN);
+    }
     placement
+}
+
+/// The least y of the bottom of the frame, when it has a least height.
+fn least_bottom(level: &Level, rows: &[Row], placement: &Placement) -> Option<f64> {
+    let open = rows.iter().position(|row| row.kind == RowKind::Open)?;
+    let top = placement.row_y.get(open)? - FRAME_INSET;
+    (level.least > 0.0).then_some(top + level.least)
 }
 
 /// The space below a row: 54, or less between the head and a row of code

@@ -16,14 +16,16 @@ use crate::address::{
 };
 use crate::comments::Comments;
 use crate::description::Text;
-use crate::folder_part::{ReadFact, ServedFact};
+use crate::folder_part::{ReadFact, ServedFact, ShownFact};
 use crate::kind::{Kind, PartKind};
 use crate::map::{EntryPoint, Fact, NotLookedFor, Page, Place, Span};
 use crate::package::{PackageFact, RunsFact, VariableFact, WorkerMainFact};
 use crate::parse::ParseServer;
 use crate::runner::{CommandRunner, ReaderError};
 use crate::stable_name::{Folder, StableName};
-use crate::values::{FactKind, Form, LeftOutReason, Output, ReaderId, Role, SharedNameType};
+use crate::values::{
+    FactKind, Form, LeftOutReason, Output, ReaderId, Role, SharedNameType, Station,
+};
 
 /// A reader: the code that reads one type of thing in a repository and
 /// gives facts to the core (03a, D74, D76). The core runs the readers at
@@ -128,6 +130,8 @@ pub struct Facts {
     /// The paths of the files and folders that the code reads (28a,
     /// D541): the core finds the folder of each one.
     pub reads: Vec<ReadFact>,
+    /// The pages in the folder of another reader (33b).
+    pub shown: Vec<ShownFact>,
 }
 
 /// The word of a known folder of an App of `hosts` (27b, D431), for
@@ -149,6 +153,8 @@ pub struct PartFact {
     /// The word of the language (D32).
     pub word: String,
     pub label: String,
+    /// What the part is on the path of a request (33a).
+    pub stations: Vec<Station>,
     pub parent: Option<StableName>,
     pub outputs: Vec<Output>,
     /// The raw text, without the comment markers; the core makes it
@@ -227,6 +233,7 @@ impl PartFact {
             form: kind.form,
             word: kind.word.to_owned(),
             label: label.to_owned(),
+            stations: Vec::new(),
             parent: None,
             outputs: Vec::new(),
             doc_comment: None,
@@ -249,6 +256,7 @@ impl PartFact {
     /// items.
     pub fn sort(&mut self) {
         sort_unique(&mut self.outputs);
+        sort_unique(&mut self.stations);
         sort_unique(&mut self.facts);
         sort_unique(&mut self.tags);
         sort_unique(&mut self.entry_points);
@@ -295,6 +303,7 @@ impl Facts {
         sort_unique(&mut self.local_calls);
         sort_unique(&mut self.listens);
         sort_unique(&mut self.reads);
+        sort_unique(&mut self.shown);
     }
 
     /// Checks that each stable name is unique (02d).

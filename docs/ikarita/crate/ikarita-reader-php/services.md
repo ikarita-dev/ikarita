@@ -36,15 +36,15 @@ None.
 - [module `ikarita-reader-php::run`](run.md) · approximate · `use` line · [`crates/reader-php/src/services.rs:16`](../../../../crates/reader-php/src/services.rs#L16)
 - [module `ikarita-reader-php::used`](used.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/services.rs:17`](../../../../crates/reader-php/src/services.rs#L17)
 
-Indirect: 12 more parts, through the parts above.
+Indirect: 13 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-php::facts`](facts.md) · approximate · `use` line · [`crates/reader-php/src/facts.rs:17`](../../../../crates/reader-php/src/facts.rs#L17)
+- [module `ikarita-reader-php::facts`](facts.md) · approximate · `use` line · [`crates/reader-php/src/facts.rs:23`](../../../../crates/reader-php/src/facts.rs#L23)
 - [module `ikarita-reader-php::run`](run.md) · approximate · `use` line · [`crates/reader-php/src/run.rs:10`](../../../../crates/reader-php/src/run.rs#L10)
 - [module `ikarita-reader-php::used`](used.md) · approximate · `use` line · [`crates/reader-php/src/used.rs:8`](../../../../crates/reader-php/src/used.rs#L8)
 
-Indirect: 22 more parts, through the parts above.
+Indirect: 23 more parts, through the parts above.
 
 ## Neighbours
 

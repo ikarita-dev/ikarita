@@ -67,6 +67,7 @@ pub fn not_looked_for_texts() -> Vec<String> {
         SERVER_CRON,
         ikarita_model::HOST_NOT_FIXED,
         ikarita_model::FOLDER_NOT_FIXED,
+        ikarita_model::NO_WAY_IN,
     ]
     .into_iter()
     .map(str::to_owned)

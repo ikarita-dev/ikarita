@@ -282,13 +282,13 @@
     },
     {
       "open": "ruby-app:.",
-      "width": 689,
+      "width": 720,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 188,
         "y": 134,
-        "width": 312.4,
+        "width": 501.4,
         "height": 342,
         "heightNow": 342
       },
@@ -420,7 +420,37 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 165,
+        "boxes": [
+          [
+            "HomebrewFormula",
+            500.4,
+            182
+          ],
+          [
+            "bin",
+            500.4,
+            232
+          ],
+          [
+            "config",
+            500.4,
+            282
+          ],
+          [
+            "db",
+            500.4,
+            332
+          ],
+          [
+            "test/models",
+            500.4,
+            382
+          ]
+        ]
+      }
     },
     {
       "open": "ruby-folder:app",

@@ -2,15 +2,15 @@
   "now": [
     {
       "open": null,
-      "width": 582,
-      "height": 328,
+      "width": 749,
+      "height": 378,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 522,
-        "height": 192,
-        "heightNow": 192
+        "width": 689,
+        "height": 214,
+        "heightNow": 214
       },
       "head": {
         "x": 44,
@@ -54,7 +54,30 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 143,
+        "boxes": [
+          [
+            "app/Models",
+            552,
+            182,
+            "1 part inside"
+          ],
+          [
+            "public",
+            552,
+            232,
+            "5 parts inside"
+          ],
+          [
+            "resources/js",
+            552,
+            282,
+            "2 parts inside"
+          ]
+        ]
+      }
     },
     {
       "open": "js-app:chat",
@@ -479,13 +502,13 @@
     },
     {
       "open": "php-app:.",
-      "width": 820,
+      "width": 976,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 760,
+        "width": 916,
         "height": 192,
         "heightNow": 192
       },
@@ -550,7 +573,18 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 132,
+        "boxes": [
+          [
+            "chat",
+            790,
+            182,
+            "1 part inside"
+          ]
+        ]
+      }
     },
     {
       "open": "php-folder:app",

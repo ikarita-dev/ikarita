@@ -27,7 +27,7 @@ x-ikarita-format: "1"
 
 ## Uses
 
-- [Laravel app `weather`](../php-app/@root.md) · exact · runs `closure at line 16` · [`routes/console.php:16`](../../../routes/console.php#L16)
+- [Laravel app `weather`](../php-app/@root.md) · exact · 1 relation of a part inside · [`routes/console.php:16`](../../../routes/console.php#L16)
 
 ## Used by
 

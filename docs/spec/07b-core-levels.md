@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: levels"
 description: "Specifies the levels of the map, how a relation shows on a level, the boxes and the lines of each level, the picture that the places need, the data of a level for the views, where the page starts, and the neighbours of a part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:55:10+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T20:54:26+09:00" }
 ---
 
 This file specifies the levels of the map and what the core gives for each
@@ -201,6 +201,16 @@ never changes the band, the row or the order of a part of now.
 
 Each other rule of the places (the rows, the boxes that only the change
 view shows) is in [The places: boxes and rows](/spec/08a-places-rows.md).
+
+# The picture of an App with a request
+
+The level of an App with the stations `way-in` and `answer` shows the open
+folders of the request in place of the parts directly in the App (33a). Its
+boxes are the frames, the stations and the small boxes in them; its lines are
+the lines between these boxes. The other rules of this file do not change: a
+relation of a part that has no box shows on the nearest part above it. Each
+other level has only the parts directly in it. The names of the levels, the
+neighbours of the card and the committed map keep their levels.
 
 # The data of a level for the views
 

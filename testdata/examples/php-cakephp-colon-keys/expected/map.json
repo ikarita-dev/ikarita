@@ -1,6 +1,36 @@
 {
-  "format": 8,
+  "format": 9,
   "parts": [
+    {
+      "name": "config-folder:config",
+      "kind": "config-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "settings",
+      "label": "config",
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .php"
+        },
+        {
+          "name": "folders",
+          "value": "routes.php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/routes.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
     {
       "name": "php-app:.",
       "kind": "php-app",
@@ -37,9 +67,7 @@
       },
       "span": null,
       "files": [
-        "composer.json",
-        "config/routes.php",
-        "config/routes/partners.php"
+        "composer.json"
       ]
     },
     {
@@ -473,6 +501,9 @@
       "form": "plain",
       "word": "CakePHP controllers",
       "label": "Controller",
+      "stations": [
+        "answer"
+      ],
       "parent": "php-folder:src",
       "outputs": [],
       "description": null,
@@ -528,9 +559,147 @@
       },
       "span": null,
       "files": []
+    },
+    {
+      "name": "route-file:config/routes.php",
+      "kind": "route-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "routes",
+      "label": "routes.php",
+      "stations": [
+        "way-in"
+      ],
+      "parent": "config-folder:config",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "urls",
+          "value": "14, 5 of them under /admins"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/routes.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config/routes.php",
+        "config/routes/partners.php"
+      ]
     }
   ],
-  "relations": [],
+  "relations": [
+    {
+      "from": "route-file:config/routes.php",
+      "to": "php-file:src/Controller/Admins/StallsController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.php",
+            "line": 14
+          },
+          "name": "ANY /admins/stalls/open/*"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.php",
+      "to": "php-file:src/Controller/Admins/TradersController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.php",
+            "line": 14
+          },
+          "name": "ANY /admins/traders/view/*"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.php",
+      "to": "php-file:src/Controller/HealthController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.php",
+            "line": 18
+          },
+          "name": "ANY /health"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.php",
+      "to": "php-file:src/Controller/Market/BasketsController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.php",
+            "line": 16
+          },
+          "name": "ANY /baskets/index/*"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.php",
+      "to": "php-file:src/Controller/Market/FruitsController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.php",
+            "line": 16
+          },
+          "name": "ANY /fruits/index/*"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.php",
+      "to": "php-file:src/Controller/PagesController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.php",
+            "line": 11
+          },
+          "name": "ANY /"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.php",
+      "to": "php-file:src/Controller/PricesController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes/partners.php",
+            "line": 4
+          },
+          "name": "GET /partners/prices"
+        }
+      ]
+    }
+  ],
   "notLookedFor": [
     {
       "text": "PHP code in configuration files",
@@ -611,7 +780,7 @@
     {
       "app": "php-app:.",
       "reason": "configuration",
-      "files": 3
+      "files": 1
     }
   ],
   "notRead": []

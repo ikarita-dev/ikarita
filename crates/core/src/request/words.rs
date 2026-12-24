@@ -1,0 +1,89 @@
+//! The place of the word of each line (33b, "The lines"): beside its line,
+//! on no box, no other line and no other word.
+
+use super::shapes::{GRID, Rect, text_width};
+
+/// The size of a word: tenths of a point for each character, and its
+/// height.
+const CHAR: i32 = 74;
+pub(super) const HEIGHT: i32 = 16;
+const SPACE: i32 = 5;
+
+/// What a word must not touch: the boxes, the heads and the rows; the
+/// routes of the other lines; and, when it can, the borders of the frames.
+pub(super) struct Taken<'a> {
+    pub rects: &'a [Rect],
+    pub routes: &'a [Vec<(i32, i32)>],
+    pub frames: &'a [Rect],
+}
+
+impl Taken<'_> {
+    fn is_free(&self, rect: &Rect, borders: bool) -> bool {
+        let crossed = |route: &Vec<(i32, i32)>| {
+            route
+                .windows(2)
+                .any(|pair| rect.is_crossed(pair[0], pair[1]))
+        };
+        // Not close to a border either.
+        let wide = Rect {
+            x: rect.x - SPACE,
+            width: rect.width + 2 * SPACE,
+            ..*rect
+        };
+        let on_border = |frame: &Rect| {
+            let (x0, x1) = (frame.x, frame.right());
+            let (y0, y1) = (frame.y, frame.bottom());
+            [
+                ((x0, y0), (x1, y0)),
+                ((x0, y1), (x1, y1)),
+                ((x0, y0), (x0, y1)),
+                ((x1, y0), (x1, y1)),
+            ]
+            .iter()
+            .any(|(a, b)| wide.is_crossed(*a, *b))
+        };
+        !self.rects.iter().any(|other| rect.meets(other))
+            && !self.routes.iter().any(crossed)
+            && !(borders && self.frames.iter().any(on_border))
+    }
+}
+
+/// The rectangle of the word of a route; `None` when no place is free.
+pub(super) fn place(word: &str, route: &[(i32, i32)], taken: &Taken) -> Option<Rect> {
+    let width = text_width(word, CHAR);
+    let mut segments: Vec<((i32, i32), (i32, i32))> =
+        route.windows(2).map(|pair| (pair[0], pair[1])).collect();
+    // The longest segment first; a stable sort keeps the order of the route.
+    segments.sort_by_key(|(a, b)| std::cmp::Reverse((a.0 - b.0).abs() + (a.1 - b.1).abs()));
+    for borders in [true, false] {
+        for &(a, b) in &segments {
+            let middle = ((a.0 + b.0) / 2, (a.1 + b.1) / 2);
+            let half = ((a.0 - b.0).abs() + (a.1 - b.1).abs()) / 2;
+            let mut away = 0;
+            while away <= half {
+                for shift in [-away, away] {
+                    let sides = if a.1 == b.1 {
+                        let x = middle.0 + shift - width / 2;
+                        [(x, a.1 - HEIGHT - SPACE), (x, a.1 + SPACE)]
+                    } else {
+                        let y = middle.1 + shift - HEIGHT / 2;
+                        [(a.0 + SPACE + 3, y), (a.0 - SPACE - 3 - width, y)]
+                    };
+                    for (x, y) in sides {
+                        let rect = Rect {
+                            x,
+                            y,
+                            width,
+                            height: HEIGHT,
+                        };
+                        if taken.is_free(&rect, borders) {
+                            return Some(rect);
+                        }
+                    }
+                }
+                away += GRID / 2;
+            }
+        }
+    }
+    None
+}

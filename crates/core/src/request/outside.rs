@@ -1,0 +1,135 @@
+//! The boxes outside the App in the picture of a request: the databases,
+//! the services, the jobs and the other Apps, below the frame of the App
+//! (33a, "The order").
+
+use std::collections::BTreeMap;
+
+use ikarita_model::StableName;
+
+use super::shapes::{GRID, Rect, on_grid};
+use crate::levels::{Band, LevelPicture, PictureBox};
+use crate::places::outside_size;
+
+/// The space between the frame of the App and the boxes below it.
+const BELOW: i32 = 60;
+const GAP: i32 = 36;
+const ROW_GAP: i32 = 36;
+/// The room of the sides of the frame, and of the path above it with the
+/// last margin.
+pub(super) const SIDES: i32 = LEFT + MARGIN;
+pub(super) const ABOVE: i32 = TOP + MARGIN;
+/// The place of the frame: the line of the request is at its left.
+pub(super) const LEFT: i32 = 84;
+pub(super) const TOP: i32 = 84;
+pub(super) const MARGIN: i32 = 24;
+
+/// The boxes below the App in rows of this width: the stores, then the
+/// others. With more than two rows, the others start in the last row of the
+/// stores: fewer rows show the picture larger.
+fn in_rows<T>(items: Vec<T>, width: i32, size: impl Fn(&T) -> (bool, i32)) -> Vec<Vec<T>> {
+    let fill = |is_mixed: bool| {
+        let mut rows: Vec<(i32, bool, usize)> = Vec::new();
+        for item in &items {
+            let (small, wide) = size(item);
+            match rows.last_mut() {
+                Some((used, kind, count))
+                    if *used + wide <= width && (is_mixed || *kind == small) =>
+                {
+                    *used += wide + GAP;
+                    *count += 1;
+                }
+                _ => rows.push((wide + GAP, small, 1)),
+            }
+        }
+        rows
+    };
+    let apart = fill(false);
+    let rows = if apart.len() > 2 { fill(true) } else { apart };
+    let mut items = items.into_iter();
+    rows.iter()
+        .map(|(_, _, count)| items.by_ref().take(*count).collect())
+        .collect()
+}
+
+/// About the height of the boxes below a frame of this width.
+pub(super) fn height(boxes: &[PictureBox], width: i32) -> i32 {
+    let mut below: Vec<bool> = boxes
+        .iter()
+        .filter(|item| item.band != Band::Code)
+        .map(|item| item.band.is_outside())
+        .collect();
+    below.sort_unstable();
+    let rows = in_rows(below, width, |&small| {
+        (small, if small { 210 } else { 204 })
+    });
+    let all: i32 = rows
+        .iter()
+        .map(|row| if row[0] { 60 } else { 96 } + ROW_GAP)
+        .sum();
+    if all == 0 { 0 } else { BELOW + all - ROW_GAP }
+}
+
+fn mean(xs: &[i32]) -> Option<i32> {
+    let count = i32::try_from(xs.len()).ok().filter(|count| *count > 0)?;
+    Some(xs.iter().sum::<i32>() / count)
+}
+
+/// Places the boxes that are in no frame. `middles` are the x of the boxes
+/// that each one has a line with; the nearest row goes first.
+pub(super) fn place<'a>(
+    picture: &LevelPicture,
+    boxes: &[&'a PictureBox],
+    middles: &BTreeMap<&StableName, Vec<i32>>,
+    frame: &Rect,
+) -> Vec<(&'a PictureBox, Rect)> {
+    // A whole number: the sizes are far below the limit.
+    #[allow(clippy::cast_possible_truncation)]
+    let sized = |item: &PictureBox| {
+        let (width, height) = outside_size(picture, item);
+        (on_grid(width.ceil() as i32), height.ceil() as i32)
+    };
+    let mut list: Vec<(bool, i32, &PictureBox)> = boxes
+        .iter()
+        .map(|item| {
+            let xs = middles.get(&item.part).map_or(&[][..], Vec::as_slice);
+            // A box with no line is last: the others are near their users.
+            (item.band.is_outside(), mean(xs).unwrap_or(i32::MAX), *item)
+        })
+        .collect();
+    list.sort_by(|a, b| (a.0, a.1, &a.2.part).cmp(&(b.0, b.1, &b.2.part)));
+    let list = list.into_iter().map(|(small, middle, item)| {
+        let (width, height) = sized(item);
+        (small, middle, width, height, item)
+    });
+    let rows = in_rows(list.collect(), frame.width, |item| (item.0, item.2));
+    let mut placed = Vec::new();
+    let mut y = frame.bottom() + BELOW;
+    for row in rows {
+        let width: i32 = row.iter().map(|item| item.2 + GAP).sum::<i32>() - GAP;
+        let used: Vec<i32> = row
+            .iter()
+            .map(|item| item.1)
+            .filter(|x| *x < i32::MAX)
+            .collect();
+        let middle = mean(&used).unwrap_or(frame.x + frame.width / 2);
+        // Under the boxes that use them, and never outside the frame.
+        let left = (middle - width / 2).min(frame.right() - width).max(frame.x);
+        let mut x = left.div_euclid(GRID) * GRID;
+        let mut height = 0;
+        for (_, _, width, tall, item) in row {
+            placed.push((
+                item,
+                Rect {
+                    x,
+                    y,
+                    width,
+                    height: tall,
+                },
+            ));
+            x += width + GAP;
+            height = height.max(tall);
+        }
+        y = on_grid(y + height) + ROW_GAP;
+    }
+    placed
+}

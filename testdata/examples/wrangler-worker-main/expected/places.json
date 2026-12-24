@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 1058,
+      "width": 1225,
       "height": 628,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 998,
+        "width": 1165,
         "height": 492,
         "heightNow": 492
       },
@@ -165,17 +165,38 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 143,
+        "boxes": [
+          [
+            "crates",
+            1028,
+            182,
+            "5 parts inside"
+          ],
+          [
+            "deploy/admin",
+            1028,
+            232
+          ],
+          [
+            "tools",
+            1028,
+            282
+          ]
+        ]
+      }
     },
     {
       "open": "crate:app-worker",
-      "width": 409,
+      "width": 565,
       "height": 480,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 348.4,
+        "width": 504.4,
         "height": 192,
         "heightNow": 192
       },
@@ -241,7 +262,18 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 132,
+        "boxes": [
+          [
+            "crates/app-worker/src",
+            378.4,
+            182,
+            "1 part inside"
+          ]
+        ]
+      }
     }
   ],
   "compared": null

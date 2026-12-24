@@ -10,6 +10,14 @@ x-ikarita-version: "0.0.0"
 
 ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows the parts at the top of the repository.
 
+## The path of a request
+
+In [CakePHP app `garden`](php-app/@root.md):
+
+- The way in: [routes `config/routes.php`](php-app/@root/config/routes~2ephp.md) · URLs: 11, 3 of them under /api
+- The code that answers: [CakePHP controllers `src/Controller`](php-app/@root/src/+c+ontroller.md)
+- The pages: [templates `templates`](php-app/@root/templates.md)
+
 ## What the map did not look for
 
 - PHP code in configuration files

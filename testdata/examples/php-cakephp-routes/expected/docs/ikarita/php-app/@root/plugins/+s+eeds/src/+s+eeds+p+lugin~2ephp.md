@@ -22,7 +22,9 @@ None.
 
 ## Uses
 
-None.
+- [folder `plugins/Seeds/src/Controller`](+c+ontroller.md) · exact · 1 relation of a part inside · [`plugins/Seeds/src/SeedsPlugin.php:14`](../../../../../../../plugins/Seeds/src/SeedsPlugin.php#L14)
+
+Indirect: 1 more part, through the parts above.
 
 ## Used by
 
@@ -30,4 +32,10 @@ None.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__plugins___Ps_Peeds__src___Ps_Peeds_Pp_Plugin_T2ephp["PHP file SeedsPlugin.php"]:::this
+  php_app___Aroot__plugins___Ps_Peeds__src___Pc_Pontroller["folder Controller"]
+  php_app___Aroot__plugins___Ps_Peeds__src___Ps_Peeds_Pp_Plugin_T2ephp --> php_app___Aroot__plugins___Ps_Peeds__src___Pc_Pontroller
+  classDef this stroke-width:3px
+```

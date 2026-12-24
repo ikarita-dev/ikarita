@@ -39,15 +39,22 @@ None.
 
 ## Used by
 
-None.
+- [settings `config`](../config.md) · exact · 7 relations of parts inside · [`config/routes.php:14`](../../../../../config/routes.php#L14)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__config["settings config"]:::outside
+  php_app___Aroot__src___Pc_Pontroller["CakePHP controllers Controller"]:::this
+  php_app___Aroot__config --> php_app___Aroot__src___Pc_Pontroller
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```
 
 ## Inside
 
-This part has 7 parts inside, 0 related parts outside and 0 relations.
+This part has 7 parts inside, 1 related part outside and 5 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -56,12 +63,12 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [PHP file `src/Controller/AppController.php`](+c+ontroller/+a+pp+c+ontroller~2ephp.md) · No description yet. · uses 0, used by 0
-- [PHP file `src/Controller/HealthController.php`](+c+ontroller/+h+ealth+c+ontroller~2ephp.md) · No description yet. · uses 0, used by 0
+- [PHP file `src/Controller/HealthController.php`](+c+ontroller/+h+ealth+c+ontroller~2ephp.md) · No description yet. · uses 0, used by 1
 - [PHP file `src/Controller/OldExportsController.php`](+c+ontroller/+o+ld+e+xports+c+ontroller~2ephp.md) · No description yet. · uses 0, used by 0
-- [PHP file `src/Controller/PagesController.php`](+c+ontroller/+p+ages+c+ontroller~2ephp.md) · No description yet. · uses 0, used by 0
-- [PHP file `src/Controller/PricesController.php`](+c+ontroller/+p+rices+c+ontroller~2ephp.md) · No description yet. · uses 0, used by 0
-- [folder `src/Controller/Admins`](+c+ontroller/+a+dmins.md) · No description yet. · uses 0, used by 0
+- [PHP file `src/Controller/PagesController.php`](+c+ontroller/+p+ages+c+ontroller~2ephp.md) · No description yet. · uses 0, used by 1
+- [PHP file `src/Controller/PricesController.php`](+c+ontroller/+p+rices+c+ontroller~2ephp.md) · No description yet. · uses 0, used by 1
+- [folder `src/Controller/Admins`](+c+ontroller/+a+dmins.md) · No description yet. · uses 0, used by 1
 
 ### Row 2
 
-- [folder `src/Controller/Market`](+c+ontroller/+m+arket.md) · No description yet. · uses 0, used by 0
+- [folder `src/Controller/Market`](+c+ontroller/+m+arket.md) · No description yet. · uses 0, used by 1

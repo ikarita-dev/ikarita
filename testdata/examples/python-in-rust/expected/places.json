@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 582,
+      "width": 751,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 522,
+        "width": 691,
         "height": 192,
         "heightNow": 192
       },
@@ -54,17 +54,33 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 145,
+        "boxes": [
+          [
+            "generate",
+            552,
+            182
+          ],
+          [
+            "python/quick",
+            552,
+            232,
+            "1 part inside"
+          ]
+        ]
+      }
     },
     {
       "open": "python-app:.",
-      "width": 438,
+      "width": 607,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 377.2,
+        "width": 546.2,
         "height": 192,
         "heightNow": 192
       },
@@ -107,7 +123,23 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 145,
+        "boxes": [
+          [
+            "crates/quick",
+            407.2,
+            182,
+            "4 files"
+          ],
+          [
+            "generate",
+            407.2,
+            232
+          ]
+        ]
+      }
     },
     {
       "open": "python-folder:python",

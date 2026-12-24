@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the content of a part"
 description: "Specifies the entry points and pages, the descriptions and the first sentence, the relation \"uses\", what the map did not look for, and the files of a part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T16:53:32+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T20:54:26+09:00" }
 ---
 
 This file is the second of five files on the model of ikarita v0. It
@@ -59,6 +59,10 @@ own an item, and the crate owns an item in the root file of a target.
 EntryPoint { interface, label, pattern, place }
 Page       { label, pattern, place }
 ```
+
+- `page` of an entry point is the label of the page that a route shows, for
+  example `Orders/view.php` ([33a](/spec/33a-request-map.md), D770). The key
+  is there only when the reader knows it.
 
 - `interface` is the machine value of the interface type. The word is
   only in the views.
@@ -192,6 +196,12 @@ v0 has one relation: A uses B (D45). It comes only from these facts:
 | `constant` | a constant name in Ruby code that names a class or module of another file, by the naming rule of Rails; its item of `found` has the name as the code writes it ([27c](/spec/27c-ruby-relations.md), D403). Also a name that PHP code gives in place of a class name: a function (`function format_price`), a plain path (`require lib/db.php`) ([31c](/spec/31c-php-relations.md), D568, D569). Also a name in a string that Django, SQLAlchemy or Celery resolves (`ForeignKey customers.Customer`), and an import that works only from the folder of its script ([32c](/spec/32c-python-relations.md), D623) | Ruby file → Ruby file, PHP file → PHP file, Python file → Python file | no |
 | `class-name` | a class name in PHP code; the name rules of PHP and the autoload map of Composer give its one file; its item of `found` has the full name ([31c](/spec/31c-php-relations.md), D565) | PHP file → PHP file | yes |
 | `reads-folder` | a call that reads a file or a folder by a fixed path; its item of `found` has the label of the folder as its name ([28a](/spec/28a-content-and-static-folders.md), D505) | code part → content folder or static folder | no |
+| `runs-route` | a route names the code that answers it ([33a](/spec/33a-request-map.md)); its item of `found` has the method and the path | the way in → code part | yes |
+| `shows-page` | the code shows a template | code part → folder of templates | yes |
+| `includes-template` | a template includes a template of another folder, or uses it as its layout | folder of templates → folder of templates | yes |
+| `loads-script` | a template loads a file of the static folder | folder of templates → static folder | yes |
+| `uses-setting` | the code uses a constant or a setting of a file of the settings; the name of the setting finds the file | code part → folder of the settings | no |
+| `sends-mail` | the code sends an e-mail with a template | code part → folder of templates | yes |
 | `use-line` | a `use` line in Rust code | module or crate → module or crate | no |
 | `path` | a path in Rust code, outside a `use` line | module or crate → module or crate | no |
 

@@ -142,7 +142,7 @@
       "frame": {
         "x": 268.1,
         "y": 134,
-        "width": 384.4,
+        "width": 528.4,
         "height": 192,
         "heightNow": 192
       },
@@ -274,7 +274,17 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "exports",
+            652.5,
+            182
+          ]
+        ]
+      }
     },
     {
       "open": "python-folder:herbarium",

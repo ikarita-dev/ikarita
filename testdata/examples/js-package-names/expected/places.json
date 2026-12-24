@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 402,
+      "width": 565,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 341.2,
+        "width": 504.2,
         "height": 342,
         "heightNow": 342
       },
@@ -66,7 +66,18 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 139,
+        "boxes": [
+          [
+            "src",
+            371.2,
+            182,
+            "2 parts inside"
+          ]
+        ]
+      }
     },
     {
       "open": "dir:packages",
@@ -168,13 +179,13 @@
     },
     {
       "open": "js-app:.",
-      "width": 438,
+      "width": 601,
       "height": 480,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 377.2,
+        "width": 540.2,
         "height": 192,
         "heightNow": 192
       },
@@ -240,7 +251,18 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 139,
+        "boxes": [
+          [
+            "packages",
+            407.2,
+            182,
+            "8 parts inside"
+          ]
+        ]
+      }
     },
     {
       "open": "js-app:packages/a",

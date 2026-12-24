@@ -28,7 +28,7 @@ x-ikarita-format: "1"
 
 ## Uses
 
-- [Laravel app `weather`](../php-app/@root.md) · exact · runs `towns:count` · [`routes/console.php:7`](../../../routes/console.php#L7)
+- [Laravel app `weather`](../php-app/@root.md) · exact · 1 relation of a part inside · [`routes/console.php:7`](../../../routes/console.php#L7)
 
 ## Used by
 

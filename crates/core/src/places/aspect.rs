@@ -13,8 +13,8 @@ use super::{LARGEST_FIT, ROW_LIMIT};
 
 /// The stage of 20b for which the core chooses the rows: the stage of a
 /// window of 1440 × 900, 3 to 2.
-const STAGE_WIDTH: f64 = 1200.0;
-const STAGE_HEIGHT: f64 = 800.0;
+pub(super) const STAGE_WIDTH: f64 = 1200.0;
+pub(super) const STAGE_HEIGHT: f64 = 800.0;
 
 /// A narrower row wins only when it shows the picture at least 5 % larger:
 /// fewer rows keep the lines shorter.
@@ -100,6 +100,8 @@ mod tests {
                 .iter()
                 .map(|name| (StableName::from_text(name), name.to_string(), String::new()))
                 .collect(),
+            request: None,
+            quiet: Vec::new(),
         }
     }
 

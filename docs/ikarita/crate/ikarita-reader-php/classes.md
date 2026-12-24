@@ -30,14 +30,16 @@ None.
 - [module `ikarita-reader-php::parse`](parse.md) · approximate · `use` line · [`crates/reader-php/src/classes.rs:6`](../../../../crates/reader-php/src/classes.rs#L6)
 - [module `ikarita-reader-php::run`](run.md) · approximate · `use` line · [`crates/reader-php/src/classes.rs:7`](../../../../crates/reader-php/src/classes.rs#L7)
 
-Indirect: 18 more parts, through the parts above.
+Indirect: 19 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-php::entry_points`](entry_points.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/entry_points.rs:10`](../../../../crates/reader-php/src/entry_points.rs#L10)
+- [module `ikarita-reader-php::facts`](facts.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/facts.rs:10`](../../../../crates/reader-php/src/facts.rs#L10)
 - [module `ikarita-reader-php::jobs`](jobs.md) · approximate · `use` line · [`crates/reader-php/src/jobs.rs:8`](../../../../crates/reader-php/src/jobs.rs#L8)
+- [module `ikarita-reader-php::request`](request.md) · approximate · 1 relation of a part inside · [`crates/reader-php/src/request/stations.rs:8`](../../../../crates/reader-php/src/request/stations.rs#L8)
 
-Indirect: 23 more parts, through the parts above.
+Indirect: 22 more parts, through the parts above.
 
 ## Neighbours
 
@@ -46,10 +48,12 @@ flowchart TB
   crate__ikarita_reader_php__child["module child"]
   crate__ikarita_reader_php__classes["module classes"]:::this
   crate__ikarita_reader_php__entry_Upoints["module entry_points"]
+  crate__ikarita_reader_php__facts["module facts"]
   crate__ikarita_reader_php___T69ndex["module index"]
   crate__ikarita_reader_php__jobs["module jobs"]
   crate__ikarita_reader_php__lines["module lines"]
   crate__ikarita_reader_php__parse["module parse"]
+  crate__ikarita_reader_php__request["module request"]
   crate__ikarita_reader_php__run["module run"]
   crate__ikarita_reader_php__classes -.-> crate__ikarita_reader_php__child
   crate__ikarita_reader_php__classes -.-> crate__ikarita_reader_php___T69ndex
@@ -57,6 +61,8 @@ flowchart TB
   crate__ikarita_reader_php__classes -.-> crate__ikarita_reader_php__parse
   crate__ikarita_reader_php__classes -.-> crate__ikarita_reader_php__run
   crate__ikarita_reader_php__entry_Upoints -.-> crate__ikarita_reader_php__classes
+  crate__ikarita_reader_php__facts -.-> crate__ikarita_reader_php__classes
   crate__ikarita_reader_php__jobs -.-> crate__ikarita_reader_php__classes
+  crate__ikarita_reader_php__request -.-> crate__ikarita_reader_php__classes
   classDef this stroke-width:3px
 ```

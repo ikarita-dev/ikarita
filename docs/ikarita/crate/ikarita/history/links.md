@@ -38,7 +38,7 @@ Indirect: 1 more part, through the parts above.
 
 ## Used by
 
-None.
+- [module `ikarita::leaving`](../leaving.md) · approximate · `use` line · [`src/leaving.rs:14`](../../../../../src/leaving.rs#L14)
 
 ## Neighbours
 
@@ -47,10 +47,12 @@ flowchart TB
   crate__ikarita_git("crate ikarita-git · library"):::outside
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita__history__links["module links"]:::this
+  crate__ikarita__leaving["module leaving"]:::outside
   crate__ikarita__snapshot["module snapshot"]:::outside
   crate__ikarita__history__links -.-> crate__ikarita_git
   crate__ikarita__history__links -.-> crate__ikarita_model
   crate__ikarita__history__links -.-> crate__ikarita__snapshot
+  crate__ikarita__leaving -.-> crate__ikarita__history__links
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

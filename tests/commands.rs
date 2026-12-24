@@ -20,6 +20,7 @@ mod commands {
     pub mod map_folder_edges;
     pub mod messages;
     pub mod names;
+    pub mod no_commit;
     pub mod open;
     pub mod open_change;
     pub mod open_links;

@@ -22,7 +22,7 @@ const ALIASES: [(&str, &str); 7] = [
         "Doctrine\\ORM",
     ),
     ("Doctrine\\Persistence", "Doctrine\\ORM"),
-    ("Cake\\Datasource", "Cake\\ORM"),
+    ("Cake\\Datasource\\ConnectionManager", "Cake\\ORM"),
 ];
 
 /// The functions of PHP that open a database, with their extension.
@@ -62,6 +62,23 @@ impl Libs {
             start = start.rsplit_once('\\')?.0;
         }
     }
+}
+
+/// True for a class of a database library whose name in a file does not
+/// prove that the file reads or writes: the errors, and the types of a query
+/// that other code made (D771).
+fn is_only_a_type(class: &str) -> bool {
+    const TYPES: [&str; 8] = [
+        "Cake\\ORM\\Query",
+        "Cake\\ORM\\ResultSet",
+        "Illuminate\\Database\\Eloquent\\Builder",
+        "Illuminate\\Database\\Eloquent\\Collection",
+        "Illuminate\\Database\\Eloquent\\Relations",
+        "Illuminate\\Database\\Query\\Builder",
+        "Illuminate\\Contracts\\Database",
+        "Doctrine\\ORM\\QueryBuilder",
+    ];
+    class.ends_with("Exception") || TYPES.iter().any(|start| starts(class, start))
 }
 
 fn starts(class: &str, start: &str) -> bool {
@@ -130,6 +147,7 @@ pub(crate) fn used(
         };
         if let Some(package) = context.package(packages)
             && !own(name)
+            && !(DATABASE.contains(&package) && is_only_a_type(name))
         {
             let service = lib.strip_prefix("Aws\\").filter(|_| package == AWS);
             add(package, service.map(str::to_ascii_lowercase), *line);
@@ -155,4 +173,30 @@ pub(crate) fn used(
         .into_iter()
         .map(|((package, variant), line)| (package, line, variant))
         .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::is_only_a_type;
+
+    #[test]
+    fn an_error_and_the_type_of_a_query_do_not_use_the_database() {
+        for class in [
+            "Cake\\Datasource\\Exception\\RecordNotFoundException",
+            "Cake\\ORM\\Query",
+            "Cake\\ORM\\Query\\SelectQuery",
+            "Illuminate\\Database\\QueryException",
+            "Illuminate\\Database\\Eloquent\\Collection",
+        ] {
+            assert!(is_only_a_type(class), "{class}");
+        }
+        for class in [
+            "Cake\\ORM\\TableRegistry",
+            "Cake\\ORM\\QueryRunner",
+            "Illuminate\\Support\\Facades\\DB",
+            "Illuminate\\Database\\Eloquent\\Model",
+        ] {
+            assert!(!is_only_a_type(class), "{class}");
+        }
+    }
 }

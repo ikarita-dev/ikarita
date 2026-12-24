@@ -47,13 +47,13 @@
     },
     {
       "open": "js-app:.",
-      "width": 438,
+      "width": 614,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 377.2,
+        "width": 553.2,
         "height": 342,
         "heightNow": 342
       },
@@ -119,7 +119,37 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 152,
+        "boxes": [
+          [
+            "build",
+            407.2,
+            182
+          ],
+          [
+            "dist",
+            407.2,
+            232
+          ],
+          [
+            "e2e",
+            407.2,
+            282
+          ],
+          [
+            "test",
+            407.2,
+            332
+          ],
+          [
+            "vendor",
+            407.2,
+            382
+          ]
+        ]
+      }
     },
     {
       "open": "js-folder:scripts",

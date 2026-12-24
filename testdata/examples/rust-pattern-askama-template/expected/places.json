@@ -47,13 +47,13 @@
     },
     {
       "open": "crate:shop-pages",
-      "width": 457,
+      "width": 602,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 54,
         "y": 134,
-        "width": 348.4,
+        "width": 517.4,
         "height": 192,
         "heightNow": 192
       },
@@ -96,7 +96,23 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 145,
+        "boxes": [
+          [
+            "src",
+            402.4,
+            182,
+            "1 part inside"
+          ],
+          [
+            "templates",
+            402.4,
+            232
+          ]
+        ]
+      }
     }
   ],
   "compared": null

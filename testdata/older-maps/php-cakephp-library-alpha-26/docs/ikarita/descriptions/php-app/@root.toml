@@ -1,0 +1,148 @@
+# The descriptions of the parts of this repository. Write them with: ikarita describe
+
+["php-app:."]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:56+09:00
+commit = "ee6c9276cd779ae1d7f3b88e015a5b3274d9c170"
+code = "sha256:625b232f9fd38cbe"
+
+["php-file:plugins/Fines/src/Controller/FinesController.php"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:56+09:00
+commit = "ee6c9276cd779ae1d7f3b88e015a5b3274d9c170"
+code = "sha256:199c9963c761a358"
+
+["php-file:plugins/Fines/src/Model/Table/FinesTable.php"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:56+09:00
+commit = "ee6c9276cd779ae1d7f3b88e015a5b3274d9c170"
+code = "sha256:2225488452703bee"
+
+["php-file:src/Application.php"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:57+09:00
+commit = "ee6c9276cd779ae1d7f3b88e015a5b3274d9c170"
+code = "sha256:bf0c410a669639de"
+
+["php-file:src/Controller/AppController.php"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:57+09:00
+commit = "ee6c9276cd779ae1d7f3b88e015a5b3274d9c170"
+code = "sha256:e86ddb0868ba61ff"
+
+["php-file:src/Controller/BooksController.php"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:57+09:00
+commit = "ee6c9276cd779ae1d7f3b88e015a5b3274d9c170"
+code = "sha256:ca97cec9f9726776"
+
+["php-file:src/Model/Entity/Book.php"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:57+09:00
+commit = "ee6c9276cd779ae1d7f3b88e015a5b3274d9c170"
+code = "sha256:f6013819f9adc127"
+
+["php-file:src/Model/Table/AuthorsTable.php"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:57+09:00
+commit = "ee6c9276cd779ae1d7f3b88e015a5b3274d9c170"
+code = "sha256:21e1a132a84d3769"
+
+["php-file:src/Model/Table/BooksTable.php"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:57+09:00
+commit = "ee6c9276cd779ae1d7f3b88e015a5b3274d9c170"
+code = "sha256:8423b76dfe9a15b5"
+
+["php-file:src/Model/Table/LoansTable.php"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:57+09:00
+commit = "ee6c9276cd779ae1d7f3b88e015a5b3274d9c170"
+code = "sha256:83510d6202a7c9f2"
+
+["php-folder:plugins"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:57+09:00
+commit = "ee6c9276cd779ae1d7f3b88e015a5b3274d9c170"
+code = "sha256:303aa7339bec75bb"
+
+["php-folder:plugins/Fines"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:57+09:00
+commit = "ee6c9276cd779ae1d7f3b88e015a5b3274d9c170"
+code = "sha256:df79489ac2b01682"
+
+["php-folder:plugins/Fines/src"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:57+09:00
+commit = "ee6c9276cd779ae1d7f3b88e015a5b3274d9c170"
+code = "sha256:727bdbd01271c6a9"
+
+["php-folder:plugins/Fines/src/Controller"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:57+09:00
+commit = "ee6c9276cd779ae1d7f3b88e015a5b3274d9c170"
+code = "sha256:4d29c2345d3040ab"
+
+["php-folder:plugins/Fines/src/Model"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:57+09:00
+commit = "ee6c9276cd779ae1d7f3b88e015a5b3274d9c170"
+code = "sha256:7b5bd53e80d826ac"
+
+["php-folder:plugins/Fines/src/Model/Table"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:57+09:00
+commit = "ee6c9276cd779ae1d7f3b88e015a5b3274d9c170"
+code = "sha256:c2fbe02745430b2a"
+
+["php-folder:src"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:57+09:00
+commit = "ee6c9276cd779ae1d7f3b88e015a5b3274d9c170"
+code = "sha256:70fc91cd2aa734ed"
+
+["php-folder:src/Controller"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:57+09:00
+commit = "ee6c9276cd779ae1d7f3b88e015a5b3274d9c170"
+code = "sha256:81ea4ab4e97c33b4"
+
+["php-folder:src/Model"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:57+09:00
+commit = "ee6c9276cd779ae1d7f3b88e015a5b3274d9c170"
+code = "sha256:b7a4585f4db65ed4"
+
+["php-folder:src/Model/Entity"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:57+09:00
+commit = "ee6c9276cd779ae1d7f3b88e015a5b3274d9c170"
+code = "sha256:eeb1165f298050ef"
+
+["php-folder:src/Model/Table"]
+text = "Text of this part for the test."
+by = "t/m"
+at = 2026-12-24T21:40:57+09:00
+commit = "ee6c9276cd779ae1d7f3b88e015a5b3274d9c170"
+code = "sha256:1c8c48b3dc79b6c2"

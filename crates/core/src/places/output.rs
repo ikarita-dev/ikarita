@@ -45,6 +45,9 @@ pub(super) fn output(
                 y: Decimal::of(placement.y[at]),
                 width: Decimal::of(item.width),
                 height: Decimal::of(item.height),
+                look: None,
+                name: None,
+                text: None,
             }
         })
         .collect();
@@ -58,6 +61,8 @@ pub(super) fn output(
             removed: edge.removed,
             path,
             arrow,
+            word: None,
+            quiet: false,
         })
         .collect();
     let open_place = level.open.map(|at| {
@@ -117,6 +122,9 @@ pub(super) fn output(
         contains: contains.map(|shape| contains_path(level, placement, shape)),
         boxes,
         lines,
+        rows: Vec::new(),
+        request: None,
+        quiet: None,
         now: None,
     }
 }

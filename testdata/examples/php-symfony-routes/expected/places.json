@@ -312,13 +312,13 @@
     },
     {
       "open": "php-app:.",
-      "width": 430,
+      "width": 599,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 370,
+        "width": 539,
         "height": 342,
         "heightNow": 342
       },
@@ -406,7 +406,32 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 145,
+        "boxes": [
+          [
+            "bin",
+            400,
+            182
+          ],
+          [
+            "config",
+            400,
+            232
+          ],
+          [
+            "public",
+            400,
+            282
+          ],
+          [
+            "templates",
+            400,
+            332
+          ]
+        ]
+      }
     },
     {
       "open": "php-folder:src",

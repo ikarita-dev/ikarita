@@ -45,17 +45,18 @@ None.
 - [module `ikarita::repository`](repository.md) · approximate · `use` line · [`src/history.rs:36`](../../../../src/history.rs#L36)
 - [module `ikarita::snapshot`](snapshot.md) · approximate · 1 relation of a part inside · [`src/history/links.rs:17`](../../../../src/history/links.rs#L17)
 
-Indirect: 32 more parts, through the parts above.
+Indirect: 34 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita::commands`](commands.md) · approximate · 9 relations of parts inside · [`src/commands/describe.rs:14`](../../../../src/commands/describe.rs#L14)
 - [module `ikarita::description_file`](description_file.md) · approximate · 2 relations of parts inside · [`src/description_file/edit.rs:15`](../../../../src/description_file/edit.rs#L15)
 - [module `ikarita::descriptions`](descriptions.md) · approximate · 1 relation of a part inside · [`src/descriptions.rs:22`](../../../../src/descriptions.rs#L22)
+- [module `ikarita::leaving`](leaving.md) · approximate · 1 relation of a part inside · [`src/leaving.rs:14`](../../../../src/leaving.rs#L14)
 - [module `ikarita::sharing`](sharing.md) · approximate · 2 relations of parts inside · [`src/sharing/answer.rs:9`](../../../../src/sharing/answer.rs#L9)
-- [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line, and 1 relation of a part inside · [`src/snapshot.rs:15`](../../../../src/snapshot.rs#L15)
+- [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line, and 1 relation of a part inside · [`src/snapshot.rs:16`](../../../../src/snapshot.rs#L16)
 
-Indirect: 11 more parts, through the parts above.
+Indirect: 12 more parts, through the parts above.
 
 ## Neighbours
 
@@ -63,7 +64,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 7 parts inside, 10 related parts outside and 32 relations.
+This part has 7 parts inside, 11 related parts outside and 33 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -72,7 +73,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita::history::ages`](history/ages.md) · The age of each description (13b): when the description of a part last changed, and how many commits changed the part after that; the words of the card, and the data of a snapshot. · uses 5, used by 1
-- [module `ikarita::history::links`](history/links.md) · The links to the code (12e, "A place in the code"): the two checked names of the remote `origin`, the base addresses `now` and `before`, and the files of the map of now that are not committed. · uses 3, used by 0
+- [module `ikarita::history::links`](history/links.md) · The links to the code (12e, "A place in the code"): the two checked names of the remote `origin`, the base addresses `now` and `before`, and the files of the map of now that are not committed. · uses 3, used by 1
 - [module `ikarita::history::point`](history/point.md) · The compared point (13a, "The compared point"): the default rule, `--since`, the words that the page shows, and the value `Compared` of a snapshot (14a). · uses 5, used by 0
 
 ### Row 2

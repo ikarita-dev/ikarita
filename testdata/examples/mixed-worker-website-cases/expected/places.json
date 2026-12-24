@@ -235,13 +235,13 @@
     },
     {
       "open": "crate:css-worker",
-      "width": 441,
+      "width": 605,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 46.2,
         "y": 134,
-        "width": 348.4,
+        "width": 528.4,
         "height": 192,
         "heightNow": 192
       },
@@ -284,7 +284,17 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 156,
+        "boxes": [
+          [
+            "css/src",
+            394.6,
+            182
+          ]
+        ]
+      }
     },
     {
       "open": "dir:mono/apps",
@@ -364,13 +374,13 @@
     },
     {
       "open": "js-app:bundle",
-      "width": 430,
+      "width": 574,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 370,
+        "width": 514,
         "height": 192,
         "heightNow": 192
       },
@@ -413,7 +423,18 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "bundle/worker",
+            400,
+            182,
+            "2 files"
+          ]
+        ]
+      }
     },
     {
       "open": "js-app:mono/apps/web",
@@ -562,13 +583,13 @@
     },
     {
       "open": "js-app:one",
-      "width": 445,
+      "width": 597,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 384.4,
+        "width": 536.4,
         "height": 192,
         "heightNow": 192
       },
@@ -611,7 +632,18 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 128,
+        "boxes": [
+          [
+            "one/crates/api",
+            414.4,
+            182,
+            "2 files"
+          ]
+        ]
+      }
     },
     {
       "open": "js-app:own",
@@ -691,13 +723,13 @@
     },
     {
       "open": "js-app:two",
-      "width": 445,
+      "width": 608,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 384.4,
+        "width": 547.4,
         "height": 192,
         "heightNow": 192
       },
@@ -740,7 +772,24 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 139,
+        "boxes": [
+          [
+            "two/admin",
+            414.4,
+            182,
+            "2 parts inside"
+          ],
+          [
+            "two/crates/api",
+            414.4,
+            232,
+            "2 files"
+          ]
+        ]
+      }
     },
     {
       "open": "js-app:two/admin",

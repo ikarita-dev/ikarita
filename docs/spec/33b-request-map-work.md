@@ -4,7 +4,7 @@ title: "ikarita spec 33b — the map follows the folder tree and the path of a r
 description: "What the map data, the core, the readers, the page, the committed map and a share need for the picture of 33a, the layout of frames in the core, the size of the page, the releases, the test that a person finds the parts, the decisions that change and the answers of the owner."
 tags: [ikarita, spec, page, layout, tree, work]
 status: stable
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T17:52:43+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T21:12:24+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-24T17:16:40+09:00" }
 ---
 
@@ -16,13 +16,14 @@ what the reader sees.
 | # | Need |
 | --- | --- |
 | 1 | Three shared kinds with the role `inside`: `route-file` (the way in), `template-folder` and `config-folder`. Their stable names have the path from the root: `route-file:config/routes.php`, `template-folder:templates/Orders`, `config-folder:config`. |
-| 2 | A field `station` of a part: `way-in`, `answer`, `data`, `page`, `browser`, or nothing. The reader gives it from a fact, never from a name only. |
+| 2 | A field `stations` of a part: a list of `way-in`, `answer`, `data`, `page` and `browser`, not there when empty (D770). The reader gives it from a fact, never from a name only. |
 | 3 | New facts of a relation: `runs-route` (from the way in to the code that answers), `shows-page` (from the code to the folder of the template), `includes-template`, `loads-script`, `uses-setting`, `sends-mail`. Each has its place in the code. |
 | 4 | `tree`: the folders and files of the list, with the reason of each folder with no box. |
 | 5 | These parts need no description: a route file, a template folder, a settings folder and their files. They have facts (the rule of 28b, need 2). |
 
 The map data gets a new format and the snapshot a new version. A share of
-an older version opens with the view of its version (D84).
+an older version opens with the view of its version (D84). The numbers are
+format 9 and snapshot 12 (D770).
 
 # The core
 
@@ -45,6 +46,15 @@ work**, so they come with their own tests before a reader uses them.
    between the frames. The word of a line has a place of its own; the core
    gives this place.
 6. **An App with no station** keeps the places of 08a.
+7. **The quiet boxes** of the other top folders (33a, D759) come from the
+   rows of the list, so a page that leaves the computer names no folder that
+   its list does not name. They are one block with one size: 42 points high,
+   at the right of the frame of the App in one or more columns, or below the
+   first or the last column (D777). The core gives `path`, `x`, `y`, and the
+   words when the row has no reason. The page takes the name and the reason
+   from the row.
+8. **Below the App** the stores are first, then the boxes with a line, then
+   the others. With more than two rows, the others start beside the stores.
 
 The walk from a changed file to its routes is in the core too. It follows
 `includes-template`, `shows-page` and `runs-route` backwards, visits each
@@ -107,7 +117,8 @@ judges before the publication.
   repository and a list of questions with one right answer: "Where does a
   request come in?", "Where is the page of this address?", "Which database,
   and which file chooses it?", "Where is `config`?", "Which addresses must I
-  check after a change of this template?". The test finds each answer in
+  check after a change of this template?" (release C), and for the other top
+  folders "Where is `bin`?" and "Where is `resources`?" (D759). The test finds each answer in
   the first picture, or in the card after one click. A fact that needs more
   clicks fails.
 - **The tree test:** the list has exactly the folders and files that git
@@ -115,8 +126,9 @@ judges before the publication.
   test compares them for each example.
 - **The rule of the folders:** each box that has a code path is in the frame
   of its folder. A test fails when a part is outside its folder.
-- **The places:** no line crosses a box, no word is on a line, and the same
-  map gives the same picture, for 1, 12 and 200 items in a folder.
+- **The places:** no line crosses a box or runs on the border of a frame, no
+  word is on a line, and the same map gives the same picture, for 1, 12 and
+  200 items in a folder, and for 3, 12 and 40 other top folders (D759).
 - **Real apps:** for each framework two public apps, read only. The worker
   compares the routes, the pages and the settings with the code by hand.
 - The browser tests in the three engines, and the pictures at 1440 × 900
@@ -132,7 +144,17 @@ judges before the publication.
 | D578 | A view is an item on a card, with no box and no line | The folders of the templates are parts with lines; a view is still no box on the first picture |
 | D92, 08a | A part is above the parts that it uses | In an App with stations, the path goes from left to right |
 
-The new rows are D740 to D749 in [decisions](/decisions.md).
+The new rows are D740 to D749, D759 and D770 to D784 in
+[decisions](/decisions.md).
+
+# What release B leaves for later
+
+- The scripts of a static folder with no `package.json` (issue #11).
+- A Laravel app with its models directly in `app/` has no station `data`.
+- The layout that CakePHP uses with no name in the code has no line
+  (release C).
+- A plugin with its own routes is a quiet box. The way in counts the URLs of
+  the whole App, and the box of the controllers only its own.
 
 # Out of scope
 

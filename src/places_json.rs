@@ -4,14 +4,17 @@
 //! `expected/places.json` (03b); a snapshot holds it without the keys that
 //! the page never reads (14a, D162).
 
+mod frame;
 mod now;
+mod request;
 
 use serde::{Serialize, Serializer};
 
-use ikarita_core::{
-    Arrow, BoxPlace, Decimal, FramePlace, HeadPlace, LevelPlaces, LinePlace, PathPlace,
-};
+use ikarita_core::{Arrow, BoxPlace, Decimal, LevelPlaces, LinePlace, PathPlace};
 use ikarita_model::StableName;
+
+use frame::{FrameData, HeadData};
+use request::{ItemData, RequestData, WordData, is_false};
 
 /// The text of `expected/places.json` (03b): `{ "now": [...], "compared":
 /// [...] | null }`, each list in the order of the levels, with one LF at
@@ -49,6 +52,8 @@ pub struct LevelData<'a> {
     contains: Option<&'a str>,
     boxes: Vec<BoxData<'a>>,
     lines: Vec<LineData<'a>>,
+    #[serde(flatten)]
+    request: RequestData<'a>,
     /// The places of now of the structure view and the impact view, only
     /// when they are not these (08a, "The places of now"; D271).
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -70,6 +75,7 @@ impl<'a> LevelData<'a> {
             contains: placed.contains.as_deref(),
             boxes: placed.boxes.iter().map(BoxData::of).collect(),
             lines: placed.lines.iter().map(LineData::of).collect(),
+            request: RequestData::of(placed),
             now: placed
                 .now
                 .as_deref()
@@ -92,10 +98,12 @@ pub struct SnapshotPlaces<'a> {
     contains: Option<&'a str>,
     boxes: Vec<SnapshotBox<'a>>,
     lines: Vec<LineData<'a>>,
+    #[serde(flatten)]
+    request: RequestData<'a>,
     /// The places of now (D271) in their short form, only when they are
     /// not these.
     #[serde(skip_serializing_if = "Option::is_none")]
-    now: Option<now::SnapshotNow<'a>>,
+    now: Option<NowData<'a>>,
 }
 
 impl<'a> SnapshotPlaces<'a> {
@@ -111,12 +119,26 @@ impl<'a> SnapshotPlaces<'a> {
             contains: placed.contains.as_deref(),
             boxes: placed.boxes.iter().map(SnapshotBox::of).collect(),
             lines: placed.lines.iter().map(LineData::of).collect(),
-            now: placed
-                .now
-                .as_deref()
-                .map(|now| now::SnapshotNow::of(placed, now)),
+            request: RequestData::of(placed),
+            now: placed.now.as_deref().map(|now| {
+                // In the picture of a request, a removed box moves the
+                // others in both directions: all its places are here.
+                if now.boxes.iter().any(|item| item.look.is_some()) {
+                    NowData::Whole(Box::new(SnapshotPlaces::of(now)))
+                } else {
+                    NowData::Short(now::SnapshotNow::of(placed, now))
+                }
+            }),
         }
     }
+}
+
+/// The places of now in a snapshot.
+#[derive(Serialize)]
+#[serde(untagged)]
+enum NowData<'a> {
+    Short(now::SnapshotNow<'a>),
+    Whole(Box<SnapshotPlaces<'a>>),
 }
 
 /// A path box in a snapshot: `{ name, x, y, width }` (20b); the page
@@ -152,6 +174,8 @@ struct SnapshotBox<'a> {
     y: Number,
     width: Number,
     height: Number,
+    #[serde(flatten)]
+    item: ItemData<'a>,
 }
 
 impl<'a> SnapshotBox<'a> {
@@ -165,6 +189,7 @@ impl<'a> SnapshotBox<'a> {
             y: Number(item.y),
             width: Number(item.width),
             height: Number(item.height),
+            item: ItemData::of(item),
         }
     }
 }
@@ -182,50 +207,6 @@ impl Serialize for Number {
             serializer.serialize_i64(self.0.tenths() / 10)
         } else {
             serializer.serialize_f64(self.0.value())
-        }
-    }
-}
-
-#[derive(Serialize)]
-#[serde(rename_all = "camelCase")]
-struct FrameData {
-    x: Number,
-    y: Number,
-    width: Number,
-    height: Number,
-    height_now: Number,
-}
-
-impl FrameData {
-    fn of(frame: &FramePlace) -> Self {
-        FrameData {
-            x: Number(frame.x),
-            y: Number(frame.y),
-            width: Number(frame.width),
-            height: Number(frame.height),
-            height_now: Number(frame.height_now),
-        }
-    }
-}
-
-/// `head { x, y, width, height, text }` (20b).
-#[derive(Serialize)]
-struct HeadData<'a> {
-    x: Number,
-    y: Number,
-    width: Number,
-    height: Number,
-    text: &'a str,
-}
-
-impl<'a> HeadData<'a> {
-    fn of(head: &'a HeadPlace) -> Self {
-        HeadData {
-            x: Number(head.x),
-            y: Number(head.y),
-            width: Number(head.width),
-            height: Number(head.height),
-            text: &head.text,
         }
     }
 }
@@ -267,6 +248,8 @@ struct BoxData<'a> {
     y: Number,
     width: Number,
     height: Number,
+    #[serde(flatten)]
+    item: ItemData<'a>,
 }
 
 impl<'a> BoxData<'a> {
@@ -281,6 +264,7 @@ impl<'a> BoxData<'a> {
             y: Number(item.y),
             width: Number(item.width),
             height: Number(item.height),
+            item: ItemData::of(item),
         }
     }
 }
@@ -292,6 +276,10 @@ struct LineData<'a> {
     removed: bool,
     path: &'a str,
     arrow: ArrowData,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    word: Option<WordData<'a>>,
+    #[serde(skip_serializing_if = "is_false")]
+    quiet: bool,
 }
 
 #[derive(Serialize)]
@@ -309,6 +297,8 @@ impl<'a> LineData<'a> {
             removed: line.removed,
             path: &line.path,
             arrow: ArrowData::of(&line.arrow),
+            word: line.word.as_ref().map(WordData::of),
+            quiet: line.quiet,
         }
     }
 }

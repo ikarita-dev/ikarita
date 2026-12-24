@@ -5,6 +5,7 @@
 use ikarita_model::{NAME, NotLookedFor};
 
 use super::levels::level_blocks;
+use super::request::path_of_a_request;
 use super::text::code_link;
 use super::{Blocks, Pages, header};
 
@@ -24,6 +25,7 @@ pub(crate) fn readme(pages: &Pages, version: &str) -> String {
     blocks.push(format!(
         "{NAME} writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `{NAME} map`. Each part has a page. This page shows the parts at the top of the repository."
     ));
+    path_of_a_request(pages, &mut blocks);
     blocks.push("## What the map did not look for");
     blocks.lines(&not_looked_for(&pages.map.not_looked_for));
     // The languages that no reader reads (D209): only when there is one,

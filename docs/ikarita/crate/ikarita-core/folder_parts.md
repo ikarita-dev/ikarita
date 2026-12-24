@@ -25,13 +25,13 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`crates/core/src/folder_parts.rs:9`](../../../../crates/core/src/folder_parts.rs#L9)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/core/src/folder_parts.rs:9`](../../../../crates/core/src/folder_parts.rs#L9)
 - [module `ikarita-core::hosted`](hosted.md) · approximate · 1 relation of a part inside · [`crates/core/src/folder_parts/served.rs:14`](../../../../crates/core/src/folder_parts/served.rs#L14)
 - [module `ikarita-core::merge`](merge.md) · approximate · `use` line · [`crates/core/src/folder_parts.rs:13`](../../../../crates/core/src/folder_parts.rs#L13)
 - [module `ikarita-core::run`](run.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/folder_parts.rs:14`](../../../../crates/core/src/folder_parts.rs#L14)
 - [module `ikarita-core::served`](served.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/folder_parts.rs:15`](../../../../crates/core/src/folder_parts.rs#L15)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 22 more parts, through the parts above.
 
 ## Used by
 
@@ -41,7 +41,7 @@ Indirect: 5 more parts, through the parts above.
 - [module `ikarita-core::run`](run.md) · approximate · path in the code · [`crates/core/src/run.rs:106`](../../../../crates/core/src/run.rs#L106)
 - [module `ikarita-core::served`](served.md) · approximate · `use` line · [`crates/core/src/served.rs:15`](../../../../crates/core/src/served.rs#L15)
 
-Indirect: 12 more parts, through the parts above.
+Indirect: 17 more parts, through the parts above.
 
 ## Neighbours
 
@@ -72,7 +72,7 @@ flowchart TB
 
 ## Inside
 
-This part has 1 part inside, 4 related parts outside and 4 relations.
+This part has 2 parts inside, 4 related parts outside and 5 relations.
 
 ```mermaid
 flowchart TB
@@ -81,8 +81,10 @@ flowchart TB
   crate__ikarita_core__run["module run"]:::outside
   crate__ikarita_core__served["module served"]:::outside
   subgraph crate__ikarita_core__folder_Uparts ["module folder_parts"]
+    crate__ikarita_core__folder_Uparts__holders["module holders"]
     crate__ikarita_core__folder_Uparts__served["module served"]
   end
+  crate__ikarita_core__folder_Uparts__holders -.-> crate__ikarita_model
   crate__ikarita_core__folder_Uparts__served -.-> crate__ikarita_model
   crate__ikarita_core__folder_Uparts__served -.-> crate__ikarita_core__hosted
   crate__ikarita_core__folder_Uparts__served -.-> crate__ikarita_core__run
@@ -94,4 +96,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
+- [module `ikarita-core::folder_parts::holders`](folder_parts/holders.md) · The facts of a folder of templates or of settings that holds only other folders (33b, need 5): the files of the folders below it, so that it needs no description. · uses 1, used by 0
 - [module `ikarita-core::folder_parts::served`](folder_parts/served.md) · The static folder of a Go or Rust program and of a Worker (28a, "The second release"): one part inside the App that serves it, when the folder is in the repository, holds no code and is not a website of its own (D715). · uses 4, used by 0

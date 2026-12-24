@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Finds the templates and the Inertia pages that a PHP file shows, by the name in its code and the folders of the framework.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit e0f4249.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit e0f4249. The code changed after this text.
 
 ## Entry points and pages
 
@@ -32,12 +32,12 @@ None.
 - [module `ikarita-reader-php::paths`](paths.md) · approximate · `use` line · [`crates/reader-php/src/views.rs:7`](../../../../crates/reader-php/src/views.rs#L7)
 - [module `ikarita-reader-php::routes`](routes.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-php/src/views.rs:8`](../../../../crates/reader-php/src/views.rs#L8)
 
-Indirect: 18 more parts, through the parts above.
+Indirect: 19 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-php::commands`](commands.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/commands.rs:6`](../../../../crates/reader-php/src/commands.rs#L6)
-- [module `ikarita-reader-php::entry_points`](entry_points.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/entry_points.rs:19`](../../../../crates/reader-php/src/entry_points.rs#L19)
+- [module `ikarita-reader-php::entry_points`](entry_points.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/entry_points.rs:20`](../../../../crates/reader-php/src/entry_points.rs#L20)
 
 Indirect: 1 more part, through the parts above.
 

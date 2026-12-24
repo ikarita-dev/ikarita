@@ -169,13 +169,13 @@
     },
     {
       "open": "ruby-app:admin",
-      "width": 454,
+      "width": 572,
       "height": 480,
       "rowCount": 4,
       "frame": {
         "x": 56.4,
         "y": 134,
-        "width": 341.2,
+        "width": 485.2,
         "height": 192,
         "heightNow": 192
       },
@@ -263,17 +263,27 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "admin/config",
+            397.6,
+            182
+          ]
+        ]
+      }
     },
     {
       "open": "ruby-app:api",
-      "width": 673,
+      "width": 674,
       "height": 480,
       "rowCount": 4,
       "frame": {
         "x": 172.8,
         "y": 134,
-        "width": 326.8,
+        "width": 470.8,
         "height": 192,
         "heightNow": 192
       },
@@ -383,7 +393,17 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "api/config",
+            499.6,
+            182
+          ]
+        ]
+      }
     },
     {
       "open": "ruby-folder:admin/app",

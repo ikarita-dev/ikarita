@@ -64,6 +64,7 @@ const FACT_WORDS = {
   'base-class': 'base class',
   'shown-at': 'shown at (approximate)',
   'served-at': 'served at',
+  urls: 'URLs',
 };
 
 // What the code does not prove, for each role that is not code (21d,
@@ -99,6 +100,8 @@ const FOUND_WORDS = {
   'package-dependency': 'package dependency',
   'use-line': '`use` line',
   path: 'path in the code',
+  'runs-route': 'a route runs it',
+  'shows-page': 'shows a page',
 };
 
 // An app, or a part inside an app. The other roles show facts in place of
@@ -110,6 +113,14 @@ function isCode(part) {
 // A folder of files: its facts take the place of a description (D503).
 function hasFiles(part) {
   return part.facts.some((fact) => fact.name === 'files');
+}
+
+// The path in the name of a folder.
+const pathOf = (part) => part.name.replace(/.*?:/, '');
+
+// Folders of files and routes need no description: they have facts.
+function hasFacts(part) {
+  return hasFiles(part) || part.facts.some((fact) => fact.name === 'urls');
 }
 
 // The outputs that the word does not say: a `Vite website` is a website,
@@ -144,7 +155,7 @@ function foundWords(line, direct, reads = []) {
     // These name their item (19d: "serves `web/dist`"; 21d: "runs
     // `scheduled`"; 22d: "address `api.nasa.gov`"); an association
     // only its call, on one line (D444).
-    const named = { binding: 'binding', 'served-folder': 'serves', 'served-folder-above': 'serves', package: 'package', consumes: 'takes messages from', runs: 'runs', address: 'address', calls: 'calls', constant: 'constant', 'class-name': 'class', 'reads-folder': 'reads' }[item.fact];
+    const named = { binding: 'binding', 'served-folder': 'serves', 'served-folder-above': 'serves', package: 'package', consumes: 'takes messages from', runs: 'runs', address: 'address', calls: 'calls', constant: 'constant', 'class-name': 'class', 'reads-folder': 'reads', 'includes-template': 'includes', 'loads-script': 'loads', 'uses-setting': 'uses a setting of', 'sends-mail': 'sends the e-mail' }[item.fact];
     const word = named
       ? (item.name === null ? named : item.fact === 'constant' && item.name.includes(' ')
         ? `\`${item.name.replace(' ', '\u00a0')}\`` : `${named} \`${item.name}\``)

@@ -11,14 +11,13 @@ const CHANGE_MARKS = {
 const CHANGED_INSIDE = '~ changed inside';
 const NOT_UPDATED = 'description not updated';
 
-// The counts of the change view: the key of `counts`, the class, the sign
-// and the word (12c, "The change view").
-const SUMMARY = [
-  ['new', 'm-new', '+', 'new'],
-  ['changed', 'm-changed', '~', 'changed'],
-  ['removed', 'm-removed', '−', 'removed'],
-  ['mayBeAffected', 'm-affected', '!', 'may be affected'],
-];
+// The keys of `counts` of the change view, in the order of the marks (12c,
+// "The change view").
+const SUMMARY = ['new', 'changed', 'removed', 'mayBeAffected'];
+function countNode(counts, key, cls) {
+  const mark = CHANGE_MARKS[key] || CHANGE_MARKS['may-be-affected'];
+  return element('span', cls + mark.cls, mark.word.replace(' ', `${counts[key]} `));
+}
 
 // The impact marks (12c, "The impact view").
 const USED_BY = '▲ used by';
@@ -28,10 +27,10 @@ const USES = '▼ uses';
 function readChange(data) {
   if (!data.change) return null;
   const parts = new Map(data.change.parts.map((item) => [item.part, item]));
-  const levels = new Map(data.change.levels.map((item) => [item.open === null ? '' : item.open, item]));
+  const levels = new Map(data.change.levels.map((item) => [item.open ?? '', item]));
   return {
     part: (name) => parts.get(name) || null,
-    level: (open) => levels.get(open === null ? '' : open) || null,
+    level: (open) => levels.get(open ?? '') || null,
     removedParts: data.change.removedParts,
   };
 }
@@ -51,15 +50,12 @@ function changeMark(change, levelChange, name) {
 // The level where the open part is a box: of its parent, else up to
 // level 1 (12c).
 function levelAbove(name, parts, levels) {
-  const self = parts.get(name);
-  let parent = self ? self.parent : null;
-  for (;;) {
-    const level = levels.get(parent === null ? '' : parent);
+  for (let up = name; up !== null;) {
+    up = (parts.get(up) || { parent: null }).parent;
+    const level = levels.get(up ?? '');
     if (level && level.places.boxes.some((place) => place.part === name)) return level;
-    if (parent === null) return null;
-    const part = parts.get(parent);
-    parent = part ? part.parent : null;
   }
+  return null;
 }
 
 // The marks of the change view on one level, with the mark of the box of
@@ -111,8 +107,7 @@ function impactMarks(level, selected) {
   const now = places.boxes.filter((place) => !place.changeOnly);
   let seeds;
   if (selected !== null && selected === level.data.open) {
-    seeds = now.filter((place) => !place.band.endsWith('level'))
-      .map((place) => place.part);
+    seeds = insideBoxes(level).filter((place) => !place.changeOnly && (!places.request || place.band === 'code')).map((place) => place.part);
   } else if (now.some((place) => place.part === selected)) {
     seeds = [selected];
   } else {
@@ -132,13 +127,10 @@ function impactMarks(level, selected) {
   const own = new Set(seeds);
   const marks = new Map();
   for (const line of lines) {
-    let mark = null;
-    if (own.has(line.from) && own.has(line.to)) mark = null;
-    else if (own.has(line.from)) mark = { uses: true, direct: true };
-    else if (own.has(line.to)) mark = { uses: false, direct: true };
-    else if (usedBy.has(line.from) && usedBy.has(line.to)) mark = { uses: false, direct: false };
-    else if (uses.has(line.from) && uses.has(line.to)) mark = { uses: true, direct: false };
-    if (mark) marks.set(lineKey(line.from, line.to), mark);
+    const both = (names) => names.has(line.from) && names.has(line.to);
+    const from = own.has(line.from);
+    const direct = from || own.has(line.to);
+    if (!both(own) && (direct || both(usedBy) || both(uses))) marks.set(lineKey(line.from, line.to), { uses: direct ? from : !both(usedBy), direct });
   }
   return { seeds: own, boxes, lines: marks, usedBy: usedBy.size, uses: uses.size };
 }
@@ -153,11 +145,11 @@ function impactWord(mark) {
 function comparedWords(compared, uncommitted) {
   const short = compared.commit ? compared.commit.slice(0, 7) : '';
   const nothing = {
-    'first-commit': 'Nothing to compare: HEAD is the first commit.',
-    shallow: 'Nothing to compare: the parent of HEAD is not in this clone (a shallow clone).',
-    'no-commit': 'Nothing to compare: the repository has no commit yet.',
+    'first-commit': 'HEAD is the first commit.',
+    shallow: 'the parent of HEAD is not in this clone (a shallow clone).',
+    'no-commit': 'the repository has no commit yet.',
   }[compared.case];
-  if (nothing) return nothing;
+  if (nothing) return `Nothing to compare: ${nothing}`;
   const words = {
     look: `Compared with ${short}, your last look on ${(compared.time || '').slice(0, 10)}.`,
     parent: `Compared with ${short}, the parent of HEAD. No earlier look at an older commit of this branch.`,
@@ -169,6 +161,5 @@ function comparedWords(compared, uncommitted) {
 
 // The tooltip: the full commit and the time.
 function comparedTitle(compared) {
-  if (!compared.commit) return '';
-  return compared.time ? `${compared.commit} · ${compared.time}` : compared.commit;
+  return [compared.commit, compared.time].filter(Boolean).join(' · ');
 }

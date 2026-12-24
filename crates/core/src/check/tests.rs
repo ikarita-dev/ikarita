@@ -227,6 +227,7 @@ fn a_path_that_is_not_in_the_list_of_files() {
         last_line: 1,
     };
     let entry = EntryPoint {
+        page: None,
         interface: Interface::Rest,
         label: "GET /".to_owned(),
         pattern: "axum".to_owned(),

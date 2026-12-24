@@ -12,15 +12,8 @@
 //   the example alone, and one file is in no commit.
 
 const fs = require('node:fs');
-const path = require('node:path');
 const { ScratchRepo } = require('./repo');
-
-function write(root, files) {
-  for (const [name, text] of Object.entries(files)) {
-    fs.mkdirSync(path.dirname(path.join(root, name)), { recursive: true });
-    fs.writeFileSync(path.join(root, name), text);
-  }
-}
+const { write } = require('./write');
 
 const crateToml = (name, dependencies = '') => `[package]\nname = "${name}"\nversion = "0.1.0"\nedition = "2021"\n${dependencies}`;
 

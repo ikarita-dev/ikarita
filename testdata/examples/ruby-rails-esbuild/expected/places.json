@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 582,
+      "width": 771,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 522,
+        "width": 711,
         "height": 342,
         "heightNow": 342
       },
@@ -99,7 +99,34 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 165,
+        "boxes": [
+          [
+            "app",
+            552,
+            182,
+            "14 parts inside"
+          ],
+          [
+            "config",
+            552,
+            232
+          ],
+          [
+            "public",
+            552,
+            282,
+            "3 files"
+          ],
+          [
+            "test/javascript",
+            552,
+            332
+          ]
+        ]
+      }
     },
     {
       "open": "js-app:cli-site",
@@ -593,15 +620,15 @@
     },
     {
       "open": "ruby-app:.",
-      "width": 582,
-      "height": 480,
+      "width": 771,
+      "height": 502,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 522,
-        "height": 192,
-        "heightNow": 192
+        "width": 711,
+        "height": 214,
+        "heightNow": 214
       },
       "head": {
         "x": 44,
@@ -659,7 +686,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 97.9,
-          "y": 396,
+          "y": 418,
           "width": 180.2,
           "height": 54
         },
@@ -670,7 +697,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 312.1,
-          "y": 396,
+          "y": 418,
           "width": 172,
           "height": 54
         }
@@ -680,10 +707,10 @@
           "from": "ruby-folder:app",
           "to": "service:anthropic",
           "removed": false,
-          "path": "M133.2 298L133.2 318L133.2 334C133.2 361.5 188 361.5 188 389",
+          "path": "M133.2 298L133.2 340L133.2 356C133.2 383.5 188 383.5 188 411",
           "arrow": {
             "x": 188,
-            "y": 396,
+            "y": 418,
             "direction": "down"
           }
         },
@@ -691,14 +718,35 @@
           "from": "ruby-folder:app",
           "to": "service:twilio",
           "removed": false,
-          "path": "M210.8 298L210.8 318L210.8 334C210.8 361.5 398.1 361.5 398.1 389",
+          "path": "M210.8 298L210.8 340L210.8 356C210.8 383.5 398.1 383.5 398.1 411",
           "arrow": {
             "x": 398.1,
-            "y": 396,
+            "y": 418,
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 165,
+        "boxes": [
+          [
+            "cli-site",
+            552,
+            182,
+            "1 part inside"
+          ],
+          [
+            "config",
+            552,
+            232
+          ],
+          [
+            "test/javascript",
+            552,
+            282
+          ]
+        ]
+      }
     },
     {
       "open": "ruby-folder:app",

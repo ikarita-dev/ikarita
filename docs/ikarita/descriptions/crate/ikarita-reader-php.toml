@@ -71,11 +71,11 @@ commit = "f30c41becb7eddf96f54658f1e235e3ad79271db"
 code = "sha256:c0a8e0c197571e83"
 
 ["module:ikarita-reader-php::entry_points"]
-text = "Puts the routes of a PHP app on the files that answer them, at the line of the method."
+text = "Puts the routes of a PHP app on the files that answer them, at the line of the method, with the page that each route shows."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T08:52:43+09:00
-commit = "41f3510c06456b296c18760478434fb151e9f20c"
-code = "sha256:ad4f7ae6dd236723"
+at = 2026-12-24T20:54:52+09:00
+commit = "a90815d8efde1776d0b41c26c6e36afaaacf6bee"
+code = "sha256:92787dce0ad7cf51"
 
 ["module:ikarita-reader-php::facts"]
 text = "Puts together what the PHP reader gives to the map: the parts, the files that no part owns, and what the map did not look for."
@@ -120,11 +120,11 @@ commit = "f1bf27a492110c599ed6bf427e1c420b7b2d0c4b"
 code = "sha256:08196ec33c797a74"
 
 ["module:ikarita-reader-php::kinds"]
-text = "Names the kinds of part of the PHP reader: an App, a folder and a file."
+text = "Names the kinds of part of the PHP reader: an App, a folder and a file, with the word of each framework."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T00:29:59+09:00
-commit = "92004a06055310e6f76255b33d4013d5595b4b4e"
-code = "sha256:16e48477c11b10d6"
+at = 2026-12-24T20:54:51+09:00
+commit = "a90815d8efde1776d0b41c26c6e36afaaacf6bee"
+code = "sha256:29fb91c172e1b990"
 
 ["module:ikarita-reader-php::lines"]
 text = "Draws the lines between PHP files: class names, function calls, require lines and the packages of the repository."
@@ -252,6 +252,13 @@ at = 2026-12-24T07:41:57+09:00
 commit = "5cf977140fc683184f58d3266e8aea2eb9d126bd"
 code = "sha256:b59d3834ff43f3ca"
 
+["module:ikarita-reader-php::parse::setting_names"]
+text = "Finds the names of the settings that a PHP file reads, with Config, Configure or config(), and never their values."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T20:09:00+09:00
+commit = "f5d29a10829f1ad4db6a2924994b30c41cd22b0d"
+code = "sha256:d818c2007996039d"
+
 ["module:ikarita-reader-php::parse::settings"]
 text = "Reads the settings of a PHP configuration file that returns an array."
 by = "claude-code/claude-opus-5-6"
@@ -314,6 +321,41 @@ by = "claude-code/claude-opus-5-6"
 at = 2026-12-24T08:59:16+09:00
 commit = "86ad92986afe7bb9d5bd848a5dd694ac68284c87"
 code = "sha256:8ca8af021ff448cd"
+
+["module:ikarita-reader-php::request::folders"]
+text = "Makes the parts of the way in, of the settings and of the folders of templates of a CakePHP app and of a Laravel app."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T20:09:06+09:00
+commit = "f5d29a10829f1ad4db6a2924994b30c41cd22b0d"
+code = "sha256:dfc322f695bce227"
+
+["module:ikarita-reader-php::request::lines"]
+text = "Makes the lines on the path of a request: a route runs code, code shows a page or sends an e-mail, a template includes another one or loads a script, and code uses a setting."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T20:09:11+09:00
+commit = "f5d29a10829f1ad4db6a2924994b30c41cd22b0d"
+code = "sha256:86244f921a8a6cbd"
+
+["module:ikarita-reader-php::request::settings"]
+text = "Finds the file that gives each setting and each constant of a CakePHP app or a Laravel app. It never keeps a value."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T20:09:08+09:00
+commit = "f5d29a10829f1ad4db6a2924994b30c41cd22b0d"
+code = "sha256:784da4821e850af0"
+
+["module:ikarita-reader-php::request::stations"]
+text = "Gives the parts of a CakePHP app and of a Laravel app their stations of a request, each one from a route, a base class or a folder that the framework reads."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T20:09:02+09:00
+commit = "f5d29a10829f1ad4db6a2924994b30c41cd22b0d"
+code = "sha256:043c4d723695908f"
+
+["module:ikarita-reader-php::request::templates"]
+text = "Reads which templates and which files for the browser one template of CakePHP or Blade names."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T20:09:04+09:00
+commit = "f5d29a10829f1ad4db6a2924994b30c41cd22b0d"
+code = "sha256:1dce0fc27c5bd223"
 
 ["module:ikarita-reader-php::require"]
 text = "Finds the file that a require line of PHP reaches."
@@ -449,11 +491,11 @@ commit = "f30c41becb7eddf96f54658f1e235e3ad79271db"
 code = "sha256:620049421ce927f5"
 
 ["module:ikarita-reader-php::used"]
-text = "Finds the packages that one PHP file uses: by the namespace of a class, a function that opens a database, or a PDO address."
+text = "Finds the packages that one PHP file uses: by the namespace of a class, a function that opens a database, or a PDO address. An error or a type of a database library is no use of the database."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T01:22:33+09:00
-commit = "f30c41becb7eddf96f54658f1e235e3ad79271db"
-code = "sha256:f27afad9cf3891dc"
+at = 2026-12-24T20:54:52+09:00
+commit = "a90815d8efde1776d0b41c26c6e36afaaacf6bee"
+code = "sha256:4dcb80d022c51ffa"
 
 ["module:ikarita-reader-php::views"]
 text = "Finds the templates and the Inertia pages that a PHP file shows, by the name in its code and the folders of the framework."

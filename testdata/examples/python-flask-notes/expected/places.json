@@ -92,13 +92,13 @@
     },
     {
       "open": "python-app:.",
-      "width": 582,
+      "width": 762,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 522,
+        "width": 702,
         "height": 342,
         "heightNow": 342
       },
@@ -230,7 +230,17 @@
             "direction": "right"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 156,
+        "boxes": [
+          [
+            "migrations",
+            552,
+            182
+          ]
+        ]
+      }
     },
     {
       "open": "python-folder:app",

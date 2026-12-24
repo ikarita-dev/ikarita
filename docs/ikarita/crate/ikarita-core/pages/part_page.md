@@ -34,7 +34,7 @@ None.
 - [module `ikarita-core::pages::used_for`](used_for.md) · approximate · `use` line · [`crates/core/src/pages/part_page.rs:13`](../../../../../crates/core/src/pages/part_page.rs#L13)
 - [module `ikarita-core::pages::words`](words.md) · approximate · `use` line · [`crates/core/src/pages/part_page.rs:15`](../../../../../crates/core/src/pages/part_page.rs#L15)
 
-Indirect: 6 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Used by
 

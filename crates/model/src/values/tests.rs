@@ -46,7 +46,13 @@ fn each_list_has_the_machine_values_of_the_spec_in_its_order() {
             "calls",
             "constant",
             "class-name",
-            "reads-folder"
+            "reads-folder",
+            "runs-route",
+            "shows-page",
+            "includes-template",
+            "loads-script",
+            "uses-setting",
+            "sends-mail"
         ]
     );
     assert_eq!(
@@ -83,7 +89,8 @@ fn each_list_has_the_machine_values_of_the_spec_in_its_order() {
             "files",
             "folders",
             "shown-at",
-            "served-at"
+            "served-at",
+            "urls"
         ]
     );
     assert_eq!(
@@ -184,7 +191,12 @@ fn a_manifest_an_import_and_a_binding_are_exact() {
             FactKind::Package,
             FactKind::Consumes,
             FactKind::Runs,
-            FactKind::ClassName
+            FactKind::ClassName,
+            FactKind::RunsRoute,
+            FactKind::ShowsPage,
+            FactKind::IncludesTemplate,
+            FactKind::LoadsScript,
+            FactKind::SendsMail
         ]
     );
 }
@@ -209,7 +221,13 @@ fn the_facts_with_a_name() {
             FactKind::Calls,
             FactKind::Constant,
             FactKind::ClassName,
-            FactKind::ReadsFolder
+            FactKind::ReadsFolder,
+            FactKind::RunsRoute,
+            FactKind::ShowsPage,
+            FactKind::IncludesTemplate,
+            FactKind::LoadsScript,
+            FactKind::UsesSetting,
+            FactKind::SendsMail
         ]
     );
 }

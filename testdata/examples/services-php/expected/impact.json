@@ -227,6 +227,22 @@
     "open": "php-app:chosen",
     "selected": [
       {
+        "part": "config-folder:chosen/config",
+        "boxes": [
+          {
+            "part": "php-folder:chosen/app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:chosen/app",
+            "to": "config-folder:chosen/config",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
         "part": "database:postgresql",
         "boxes": [
           {
@@ -271,6 +287,10 @@
         "part": "php-folder:chosen/app",
         "boxes": [
           {
+            "part": "config-folder:chosen/config",
+            "mark": "uses-direct"
+          },
+          {
             "part": "database:postgresql",
             "mark": "uses-direct"
           },
@@ -280,6 +300,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "php-folder:chosen/app",
+            "to": "config-folder:chosen/config",
+            "mark": "uses-direct"
+          },
           {
             "from": "php-folder:chosen/app",
             "to": "database:postgresql",
@@ -400,6 +425,11 @@
   {
     "open": "php-app:fixed",
     "selected": [
+      {
+        "part": "config-folder:fixed/config",
+        "boxes": [],
+        "lines": []
+      },
       {
         "part": "database:mysql",
         "boxes": [
@@ -670,6 +700,22 @@
     "open": "php-folder:chosen/app",
     "selected": [
       {
+        "part": "config-folder:chosen/config",
+        "boxes": [
+          {
+            "part": "php-file:chosen/app/Pay.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:chosen/app/Pay.php",
+            "to": "config-folder:chosen/config",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
         "part": "database:postgresql",
         "boxes": [
           {
@@ -689,11 +735,20 @@
         "part": "php-file:chosen/app/Pay.php",
         "boxes": [
           {
+            "part": "config-folder:chosen/config",
+            "mark": "uses-direct"
+          },
+          {
             "part": "service:stripe",
             "mark": "uses-direct"
           }
         ],
         "lines": [
+          {
+            "from": "php-file:chosen/app/Pay.php",
+            "to": "config-folder:chosen/config",
+            "mark": "uses-direct"
+          },
           {
             "from": "php-file:chosen/app/Pay.php",
             "to": "service:stripe",
@@ -705,6 +760,10 @@
         "part": "php-folder:chosen/app",
         "boxes": [
           {
+            "part": "config-folder:chosen/config",
+            "mark": "uses-direct"
+          },
+          {
             "part": "database:postgresql",
             "mark": "uses-direct"
           },
@@ -714,6 +773,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "php-file:chosen/app/Pay.php",
+            "to": "config-folder:chosen/config",
+            "mark": "uses-direct"
+          },
           {
             "from": "php-file:chosen/app/Pay.php",
             "to": "service:stripe",

@@ -8,7 +8,7 @@ use crate::description::{Description, Text};
 use crate::map::{Part, Span};
 use crate::path::is_relative_path;
 use crate::stable_name::StableName;
-use crate::values::{FactName, Form, Role};
+use crate::values::{FactName, Form, Role, Station};
 
 pub(super) fn check_part(
     part: &Part,
@@ -82,9 +82,18 @@ pub(super) fn check_part(
             || part.facts.iter().all(|fact| match fact.name {
                 FactName::BaseClass | FactName::Module => !folder,
                 FactName::Files | FactName::Folders | FactName::ServedAt => folder,
+                FactName::Urls => part.stations.contains(&Station::WayIn),
                 _ => false,
             }),
-        "{name}: a code part has a fact other than base-class and module, or than files, folders and served-at"
+        "{name}: a code part has a fact other than base-class and module, or than files, folders and served-at, or than urls"
+    );
+    ensure!(
+        part.role.is_code() || part.stations.is_empty(),
+        "{name}: only a code part is a station of a request"
+    );
+    ensure!(
+        strictly_sorted(&part.stations),
+        "{name}: the stations are not sorted"
     );
     ensure!(
         !folder || !has_code_text(part),

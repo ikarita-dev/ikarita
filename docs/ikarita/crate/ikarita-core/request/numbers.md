@@ -1,0 +1,45 @@
+---
+type: Part
+title: "module ikarita-core::request::numbers"
+description: "The numbers on the boxes of a request (33a, \"The three sizes of an item\"): each one comes from the map data."
+x-ikarita-format: "1"
+---
+
+[Map](../../../README.md) › [crate `ikarita-core`](../../ikarita-core.md) › [module `ikarita-core::request`](../request.md) › module `ikarita-core::request::numbers`
+
+# module `ikarita-core::request::numbers`
+
+- Kind: module
+- Code: [`crates/core/src/request/numbers.rs`](../../../../../crates/core/src/request/numbers.rs)
+
+## What it does
+
+> The numbers on the boxes of a request (33a, "The three sizes of an
+> item"): each one comes from the map data.
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/request/numbers.rs:6`](../../../../../crates/core/src/request/numbers.rs#L6)
+
+## Used by
+
+- [module `ikarita-core::request::items`](items.md) · approximate · `use` line · [`crates/core/src/request/items.rs:9`](../../../../../crates/core/src/request/items.rs#L9)
+
+Indirect: 1 more part, through the parts above.
+
+## Neighbours
+
+```mermaid
+flowchart TB
+  crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita_core__request__items["module items"]
+  crate__ikarita_core__request__numbers["module numbers"]:::this
+  crate__ikarita_core__request__items -.-> crate__ikarita_core__request__numbers
+  crate__ikarita_core__request__numbers -.-> crate__ikarita_model
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

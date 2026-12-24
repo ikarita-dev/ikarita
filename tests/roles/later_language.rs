@@ -142,7 +142,7 @@ fn the_interactive_page_has_a_part_of_each_role() {
         .relations
         .retain(|relation| relation.from != job && relation.to != job);
     before.contents.retain(|content| content.part != job);
-    let views = Views::of(&now, Some(&before), "repo");
+    let views = Views::of(&now, Some(&before));
     let header = Header {
         made: 0,
         mode: Mode::File,
@@ -162,7 +162,7 @@ fn the_interactive_page_has_a_part_of_each_role() {
         description_files: None,
         served: false,
     };
-    let snapshot = snapshot_json(&header, &now.map, &views, &PartTree::default());
+    let snapshot = snapshot_json(&header, &now, &views, &PartTree::default(), &[]);
     for role in Role::ALL {
         assert!(snapshot.contains(&format!("\"role\":\"{role}\"")), "{role}");
     }

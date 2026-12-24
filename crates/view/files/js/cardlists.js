@@ -6,10 +6,16 @@ function section(cls, title, count, content) {
   return element('section', `card-section ${cls}`, [heading, content]);
 }
 
+// The first 30 rows, then the rest behind `and N more` (D314).
+function longList(cls, rows) {
+  return [element('ul', cls, rows.slice(0, 30)),
+    rows.length > 30 && element('details', 'more-items', [element('summary', null, `and ${rows.length - 30} more`), element('ul', cls, rows.slice(30))])];
+}
+
 // The lines of now of the level of the parent, and the parts at depth 2
 // or more of the impact walk (07b).
 function neighboursOf(part, { levels, relations, parts }) {
-  const level = levels.get(part.parent === null ? '' : part.parent);
+  const level = levels.get(part.parent ?? '');
   const lines = [];
   (level ? level.places.lines : []).forEach((place, at) => {
     if (!place.removed) lines.push({ from: place.from, to: place.to, line: level.data.lines[at] });
@@ -32,7 +38,7 @@ function neighbourSection(cls, title, items, indirect, world) {
     const how = line.exact ? 'exact' : 'approximate';
     return element('li', 'neighbour', [
       element('div', 'neighbour-head', [
-        element('span', line.exact ? 'line-sample' : 'line-sample approximate', null, { title: how }),
+        element('span', `line-sample ${how}`, null, { title: how }),
         partLink(world.parts.get(part), 'neighbour-part', world.go),
       ]),
       element('div', 'how', withCode(`${how}: ${foundWords(line, direct, reads)}`)),
@@ -58,7 +64,7 @@ function itemOrder(a, b) {
   const rank = (item) => (item.page ? 9 : INTERFACE_BADGES.findIndex(([value]) => value === item.item.interface));
   const [p, q] = [a.item.place, b.item.place];
   return rank(a) - rank(b) || codeOrder(a.item.label, b.item.label) || codeOrder(p.path, q.path)
-    || (p.line === null ? -1 : p.line) - (q.line === null ? -1 : q.line);
+    || (p.line ?? -1) - (q.line ?? -1);
 }
 
 // "Entry points and pages" of the part and its parts inside (D33, D111).
@@ -66,7 +72,8 @@ function entrySection(part, world) {
   const items = [];
   const owners = [part, ...insideParts(part.name, world.parts)];
   for (const owner of owners) {
-    for (const item of owner.entryPoints) items.push({ item, owner, page: false, change: null });
+    // The card of the way in has the routes in their own list (33a).
+    for (const item of owner.entryPoints) if (item.interface !== 'rest' || !hasFacts(part) || hasFiles(part)) items.push({ item, owner, page: false, change: null });
     for (const item of owner.pages) items.push({ item, owner, page: true, change: null });
   }
   const changes = world.view === 'change' && world.change
@@ -93,9 +100,5 @@ function entrySection(part, world) {
     ]),
     element('div', 'entry-place', placeNode(world.links, item.place, change === 'removed')),
   ]));
-  // The first 30 items, then the rest behind `and N more` (D314).
-  return section('entries', 'Entry points and pages', items.length, [
-    element('ul', 'entry-list', rows.slice(0, 30)),
-    rows.length > 30 && element('details', 'more-items', [element('summary', null, `and ${rows.length - 30} more`), element('ul', 'entry-list', rows.slice(30))]),
-  ]);
+  return section('entries', 'Entry points and pages', items.length, longList('entry-list', rows));
 }

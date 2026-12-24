@@ -22,7 +22,7 @@ fn pages(kind: Kind, path: &str, code: &str, views: &[&str]) -> (Vec<String>, Op
         kind,
     };
     let (pages, open) = views.of_file(path, files.code(path).expect("the code"));
-    let labels = pages.into_iter().map(|page| page.label).collect();
+    let labels = pages.into_iter().map(|shown| shown.page.label).collect();
     (labels, open.and_then(|entry| entry.place?.line))
 }
 

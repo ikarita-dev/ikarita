@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 582,
+      "width": 762,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 522,
+        "width": 702,
         "height": 192,
         "heightNow": 192
       },
@@ -54,17 +54,33 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 156,
+        "boxes": [
+          [
+            "config",
+            552,
+            182
+          ],
+          [
+            "internal/soil",
+            552,
+            232,
+            "1 file"
+          ]
+        ]
+      }
     },
     {
       "open": "go-module:.",
-      "width": 495,
+      "width": 675,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 434.8,
+        "width": 614.8,
         "height": 342,
         "heightNow": 342
       },
@@ -130,17 +146,33 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 156,
+        "boxes": [
+          [
+            "config",
+            464.8,
+            182
+          ],
+          [
+            "tools/planner",
+            464.8,
+            232,
+            "2 parts inside"
+          ]
+        ]
+      }
     },
     {
       "open": "go-module:tools/planner",
-      "width": 459,
+      "width": 603,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 398.8,
+        "width": 542.8,
         "height": 342,
         "heightNow": 342
       },
@@ -206,7 +238,18 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "tools/planner/templates",
+            428.8,
+            182,
+            "1 file"
+          ]
+        ]
+      }
     }
   ],
   "compared": null

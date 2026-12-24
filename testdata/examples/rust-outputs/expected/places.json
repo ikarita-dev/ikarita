@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 1058,
+      "width": 1227,
       "height": 628,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 998,
+        "width": 1167,
         "height": 492,
         "heightNow": 492
       },
@@ -142,17 +142,28 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 145,
+        "boxes": [
+          [
+            "crates",
+            1028,
+            182,
+            "14 parts inside"
+          ]
+        ]
+      }
     },
     {
       "open": "crate:out-desktop",
-      "width": 416,
+      "width": 572,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 355.6,
+        "width": 511.6,
         "height": 192,
         "heightNow": 192
       },
@@ -195,17 +206,28 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 132,
+        "boxes": [
+          [
+            "crates/out-desktop/src",
+            385.6,
+            182,
+            "1 part inside"
+          ]
+        ]
+      }
     },
     {
       "open": "crate:out-lib-and-bin",
-      "width": 445,
+      "width": 601,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 384.4,
+        "width": 540.4,
         "height": 192,
         "heightNow": 192
       },
@@ -248,17 +270,28 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 132,
+        "boxes": [
+          [
+            "crates/out-lib-and-bin/src",
+            414.4,
+            182,
+            "1 part inside"
+          ]
+        ]
+      }
     },
     {
       "open": "crate:out-worker-and-bin",
-      "width": 466,
+      "width": 622,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 406,
+        "width": 562,
         "height": 192,
         "heightNow": 192
       },
@@ -301,17 +334,28 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 132,
+        "boxes": [
+          [
+            "crates/out-worker-and-bin/src",
+            436,
+            182,
+            "1 part inside"
+          ]
+        ]
+      }
     },
     {
       "open": "crate:out-worker-and-desktop",
-      "width": 495,
+      "width": 651,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 434.8,
+        "width": 590.8,
         "height": 192,
         "heightNow": 192
       },
@@ -354,7 +398,18 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 132,
+        "boxes": [
+          [
+            "crates/out-worker-and-desktop/src",
+            464.8,
+            182,
+            "1 part inside"
+          ]
+        ]
+      }
     }
   ],
   "compared": null

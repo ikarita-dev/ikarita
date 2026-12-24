@@ -244,13 +244,13 @@
     },
     {
       "open": "php-app:desk",
-      "width": 409,
+      "width": 598,
       "height": 480,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 348.4,
+        "width": 537.4,
         "height": 192,
         "heightNow": 192
       },
@@ -316,7 +316,22 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 165,
+        "boxes": [
+          [
+            "desk/bin",
+            378.4,
+            182
+          ],
+          [
+            "desk/config/packages",
+            378.4,
+            232
+          ]
+        ]
+      }
     },
     {
       "open": "php-app:travel",
@@ -324,18 +339,18 @@
       "height": 480,
       "rowCount": 4,
       "frame": {
-        "x": 168.1,
+        "x": 88.5,
         "y": 134,
-        "width": 362.8,
+        "width": 522,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 182.1,
+        "x": 102.5,
         "y": 148,
         "width": 228.8,
         "height": 28,
-        "text": "Laravel app travel · 1 inside"
+        "text": "Laravel app travel · 2 inside"
       },
       "path": [
         {
@@ -355,15 +370,26 @@
           "height": 34
         }
       ],
-      "contains": "M429.2 64C429.2 95 296.5 95 296.5 126L296.5 142L296.5 148",
+      "contains": "M429.2 64C429.2 95 216.9 95 216.9 126L216.9 142L216.9 148",
       "boxes": [
+        {
+          "part": "config-folder:travel/config",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 128.5,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
         {
           "part": "php-folder:travel/app",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 247.5,
+          "x": 366.5,
           "y": 202,
           "width": 204,
           "height": 96
@@ -407,7 +433,7 @@
           "from": "php-folder:travel/app",
           "to": "js-app:guide",
           "removed": false,
-          "path": "M297.8 298L297.8 318L297.8 334C297.8 361.5 116 361.5 116 389",
+          "path": "M416.8 298L416.8 318L416.8 334C416.8 361.5 116 361.5 116 389",
           "arrow": {
             "x": 116,
             "y": 396,
@@ -418,7 +444,7 @@
           "from": "php-folder:travel/app",
           "to": "service:openai",
           "removed": false,
-          "path": "M349.5 298L349.5 318L349.5 334C349.5 361.5 322 361.5 322 389",
+          "path": "M468.5 298L468.5 318L468.5 334C468.5 361.5 322 361.5 322 389",
           "arrow": {
             "x": 322,
             "y": 396,
@@ -429,7 +455,7 @@
           "from": "php-folder:travel/app",
           "to": "web-address:acme.io",
           "removed": false,
-          "path": "M401.2 298L401.2 318L401.2 334C401.2 361.5 555.5 361.5 555.5 389",
+          "path": "M520.2 298L520.2 318L520.2 334C520.2 361.5 555.5 361.5 555.5 389",
           "arrow": {
             "x": 555.5,
             "y": 396,

@@ -438,13 +438,13 @@
     },
     {
       "open": "ruby-app:.",
-      "width": 373,
+      "width": 529,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 312.4,
+        "width": 468.4,
         "height": 342,
         "heightNow": 342
       },
@@ -532,7 +532,23 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 132,
+        "boxes": [
+          [
+            "agent",
+            342.4,
+            182,
+            "1 part inside"
+          ],
+          [
+            "config",
+            342.4,
+            232
+          ]
+        ]
+      }
     },
     {
       "open": "ruby-folder:app",

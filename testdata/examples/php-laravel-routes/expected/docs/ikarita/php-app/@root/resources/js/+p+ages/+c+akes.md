@@ -26,11 +26,18 @@ None.
 
 ## Used by
 
-None.
+- [folder `app`](../../../app.md) · exact · 1 relation of a part inside · [`app/Http/Controllers/CakeController.php:15`](../../../../../../../app/Http/Controllers/CakeController.php#L15)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__resources__js___Pp_Pages___Pc_Pakes["folder Cakes"]:::this
+  php_app___Aroot__app["folder app"]:::outside
+  php_app___Aroot__app --> php_app___Aroot__resources__js___Pp_Pages___Pc_Pakes
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```
 
 ## Inside
 

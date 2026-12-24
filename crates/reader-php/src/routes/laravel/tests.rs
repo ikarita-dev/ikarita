@@ -79,7 +79,7 @@ Route::get('two', [Orders::class, 'two'])->prefix('v2');
             "GET /v2/two Orders@two",
         ]
     );
-    let views: Vec<String> = drawn.views.iter().map(|v| format!("{v:?}")).collect();
+    let views: Vec<String> = drawn.views.iter().map(|v| format!("{:?}", v.0)).collect();
     assert_eq!(
         views,
         [

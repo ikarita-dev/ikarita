@@ -58,10 +58,12 @@ No description yet.
 ## Uses
 
 - [PostgreSQL database `PostgreSQL`](../../data-store/database-postgresql.md) · exact · 2 relations of parts inside · [`app/Models/Cake.php:5`](../../../../app/Models/Cake.php#L5)
+- [folder `resources`](resources.md) · exact · 4 relations of parts inside · [`app/Http/Controllers/CakeController.php:15`](../../../../app/Http/Controllers/CakeController.php#L15)
 
 ## Used by
 
 - [folder `resources`](resources.md) · approximate · 3 relations of parts inside · [`resources/js/cakes.js:7`](../../../../resources/js/cakes.js#L7)
+- [routes `routes`](routes.md) · exact · 5 relations of parts inside · [`routes/web.php:24`](../../../../routes/web.php#L24)
 
 ## Neighbours
 
@@ -70,20 +72,24 @@ flowchart TB
   data_store__database_postgresql[("PostgreSQL database PostgreSQL")]:::outside
   php_app___Aroot__resources["folder resources"]
   php_app___Aroot__app["folder app"]:::this
+  php_app___Aroot__routes["routes routes"]
   php_app___Aroot__resources -.-> php_app___Aroot__app
   php_app___Aroot__app --> data_store__database_postgresql
+  php_app___Aroot__app --> php_app___Aroot__resources
+  php_app___Aroot__routes --> php_app___Aroot__app
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```
 
 ## Inside
 
-This part has 4 parts inside, 2 related parts outside and 6 relations.
+This part has 4 parts inside, 3 related parts outside and 9 relations.
 
 ```mermaid
 flowchart TB
   data_store__database_postgresql[("PostgreSQL database PostgreSQL")]:::outside
   php_app___Aroot__resources["folder resources"]:::outside
+  php_app___Aroot__routes["routes routes"]:::outside
   subgraph php_app___Aroot__app ["folder app"]
     php_app___Aroot__app___Pc_Ponsole["folder Console"]
     php_app___Aroot__app___Ph_Pttp["folder Http"]
@@ -92,10 +98,13 @@ flowchart TB
   end
   php_app___Aroot__resources -.-> php_app___Aroot__app___Ph_Pttp
   php_app___Aroot__app___Pc_Ponsole --> php_app___Aroot__app___Pm_Podels
+  php_app___Aroot__app___Ph_Pttp --> php_app___Aroot__resources
   php_app___Aroot__app___Ph_Pttp --> php_app___Aroot__app___Pm_Pail
   php_app___Aroot__app___Ph_Pttp --> php_app___Aroot__app___Pm_Podels
+  php_app___Aroot__app___Pm_Pail --> php_app___Aroot__resources
   php_app___Aroot__app___Pm_Pail --> php_app___Aroot__app___Pm_Podels
   php_app___Aroot__app___Pm_Podels --> data_store__database_postgresql
+  php_app___Aroot__routes --> php_app___Aroot__app___Ph_Pttp
   classDef outside stroke-dasharray:4 3
 ```
 
@@ -104,9 +113,9 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [folder `app/Console`](app/+c+onsole.md) · No description yet. · uses 1, used by 0
-- [folder `app/Http`](app/+h+ttp.md) · No description yet. · uses 2, used by 1
+- [folder `app/Http`](app/+h+ttp.md) · No description yet. · uses 3, used by 2
 
 ### Row 2
 
-- [Laravel mails `app/Mail`](app/+m+ail.md) · No description yet. · uses 1, used by 1
+- [Laravel mails `app/Mail`](app/+m+ail.md) · No description yet. · uses 2, used by 1
 - [Eloquent models `app/Models`](app/+m+odels.md) · No description yet. · uses 1, used by 3

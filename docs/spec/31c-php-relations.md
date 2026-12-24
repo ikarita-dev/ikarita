@@ -4,7 +4,7 @@ title: "ikarita spec 31c — the PHP reader: relations, packages, services, data
 description: "Which relations the PHP reader gives: a class name that the name rules of PHP and the autoload map of composer.json resolve to a file (exact), a require of a fixed path (exact with __DIR__), the names that CakePHP resolves by its convention and function calls (approximate), the packages of the repository; what facades, container bindings and configuration give and do not give; and the facts for the catalog join: the packages of composer.json, the engine of the database, the environment variables, the new ecosystem packagist and its first rows. The third of seven files on the PHP reader; the owner accepted the plan on 2026-12-23."
 tags: [ikarita, spec, php, issue-9]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T09:06:49+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T20:54:26+09:00" }
 ---
 
 This file is the third of seven files on the PHP reader (release A).
@@ -188,6 +188,9 @@ The reader gives `PackageFact`s (21a) with the new ecosystem `packagist`
 The App never declares its framework as a database: only a file that uses
 it has the line.
 
+- **An error or a type is no use** (D771). A class whose name ends with
+  `Exception`, a query and a collection of the ORM, and the contracts of a
+  database do not prove that the file reads or writes.
 - **The column `lib`** of `packages.txt` holds the namespace of the
   package (`Stripe`, `Aws\S3`), on each row, as for `rubygems` (D408).
 - **`aws/aws-sdk-php` holds each service of AWS.** Its rows have a

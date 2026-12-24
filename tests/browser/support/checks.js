@@ -15,13 +15,16 @@ function inPage() {
   };
   const boxes = [...document.querySelectorAll('#map .box')];
 
-  // 3. No box overlaps another box or the box of the open part.
-  const shapes = boxes.map((box) => ({ part: box.dataset.part, r: box.querySelector('.shape').getBoundingClientRect() }));
+  // 3. No box overlaps another box or the box of the open part. A box can be
+  // completely in the frame of an open folder (33a).
+  const shapes = boxes.map((box) => ({ part: box.dataset.part, frame: box.classList.contains('open-folder'), r: box.querySelector('.shape').getBoundingClientRect() }));
   for (let i = 0; i < shapes.length; i += 1) {
     for (let j = i + 1; j < shapes.length; j += 1) {
       const [a, b] = [shapes[i].r, shapes[j].r];
       const x = Math.min(a.right, b.right) - Math.max(a.left, b.left);
       const y = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+      const isIn = (item, r, s) => item.frame && s.left > r.left && s.right < r.right && s.top > r.top && s.bottom < r.bottom;
+      if (isIn(shapes[i], a, b) || isIn(shapes[j], b, a)) continue;
       if (x > 0.5 && y > 0.5) problems.push(`3: box ${shapes[i].part} overlaps box ${shapes[j].part}`);
     }
   }
@@ -47,7 +50,9 @@ function inPage() {
         problems.push(`4: the summary is cut with no … in ${name(line)}`);
       }
     }
+    // An open folder and a small box have one line, not the lines of a box.
     const l1 = text.querySelector('.l1');
+    if (!l1) continue;
     const r1 = l1.getBoundingClientRect();
     for (const item of l1.children) {
       if (!shown(item)) continue;
@@ -124,8 +129,10 @@ function inPage() {
       const shape = at.tagName === 'text' && at.parentNode.classList.contains('sign') ? at.parentNode.querySelector('rect')
         : at.tagName === 'foreignObject' && at.parentNode.querySelector('.shape');
       if (shape) {
-        layers.push(parse(getComputedStyle(shape).fill));
-        break;
+        // The stage shows through a quiet box and through an open folder.
+        const fill = parse(getComputedStyle(shape).fill);
+        if (fill) layers.push(fill);
+        if (fill && fill[3] >= 1) break;
       }
       const color = parse(getComputedStyle(at).backgroundColor);
       if (color && color[3] > 0) layers.push(color);
@@ -165,9 +172,11 @@ function inPage() {
         problems.push('6: the card is not inside the stage');
       }
       const label = card.getAttribute('aria-label');
-      // The path box of an open folder shows its label without the `/` (20b).
-      const shown = selected.querySelector('.label').textContent;
-      if (label !== `Card of ${shown}` && label !== `Card of ${shown}/`) problems.push(`6: the card is ${label}`);
+      // The path box of an open folder shows its label without the `/` (20b),
+      // and a box can show a longer path than the name of its part (33a).
+      const shown = selected.querySelector('.label').textContent.replace(/\/$/, '');
+      const named = label.replace(/^Card of /, '').replace(/\/$/, '');
+      if (shown !== named && !shown.endsWith(`/${named}`) && !shown.startsWith(`${named}/`)) problems.push(`6: the card is ${label}`);
       const s = selected.querySelector('.shape').getBoundingClientRect();
       const limit = stageBox.left + stage.clientWidth - (card.offsetWidth + 12) - 16;
       const fits = s.width <= limit - stageBox.left - 16;

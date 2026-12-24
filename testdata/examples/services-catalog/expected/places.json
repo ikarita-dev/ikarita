@@ -169,13 +169,13 @@
     },
     {
       "open": "crate:api",
-      "width": 582,
+      "width": 745,
       "height": 480,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 522,
+        "width": 685,
         "height": 192,
         "heightNow": 192
       },
@@ -282,7 +282,18 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 139,
+        "boxes": [
+          [
+            "crates/api/src",
+            552,
+            182,
+            "2 parts inside"
+          ]
+        ]
+      }
     },
     {
       "open": "dir:crates",

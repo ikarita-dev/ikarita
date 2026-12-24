@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Finds the routes of a Symfony app: its route files in YAML and PHP, and the folders whose controllers they load.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit b2d7cb5.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit b2d7cb5. The code changed after this text.
 
 ## Entry points and pages
 
@@ -34,7 +34,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-php::entry_points`](../entry_points.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/entry_points.rs:17`](../../../../../crates/reader-php/src/entry_points.rs#L17)
+- [module `ikarita-reader-php::entry_points`](../entry_points.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/entry_points.rs:18`](../../../../../crates/reader-php/src/entry_points.rs#L18)
 
 ## Neighbours
 

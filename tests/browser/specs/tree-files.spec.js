@@ -8,6 +8,7 @@ const vm = require('node:vm');
 const { test, expect } = require('@playwright/test');
 const { ROOT } = require('../support/repo');
 const { NOT_COMMITTED } = require('../support/folders');
+const { LEAVING } = require('../support/leaving');
 const { pages, snapshot, snapshotText } = require('../support/page');
 
 const files = (names) => names.map((file) => fs.readFileSync(path.join(ROOT, 'crates/view/files/js', file), 'utf8')).join('\n');
@@ -59,12 +60,25 @@ test('a page that leaves the computer has no name of a file that is in no commit
   expect(fs.readFileSync(pages().library, 'utf8')).not.toContain(draft);
   const local = snapshotText(pages().libraryLocal);
   expect(local).toContain(draft);
-  // The button `Share` takes it out before the lock (14c, step 3).
-  const text = local.replaceAll('\\u003c', '<');
-  const { sharedSnapshot } = vm.runInNewContext(`${files(['sendshare.js']).replaceAll('{{NAME}}', 'x')}\n({ sharedSnapshot });`, { dataText: () => text });
-  const shared = sharedSnapshot('');
-  expect(shared).not.toContain(draft);
-  // Else it is the snapshot of `open --out` and `share`.
-  const file = snapshot(pages().library);
-  expect(JSON.parse(shared).tree).toEqual(file.tree);
+  expect(sentBy(pages().libraryLocal)).not.toContain(draft);
 });
+
+// The snapshot that the button `Share` of a local page locks (14c, step 3).
+function sentBy(page) {
+  const text = snapshotText(page).replaceAll('\\u003c', '<');
+  const { sharedSnapshot } = vm.runInNewContext(`${files(['words.js', 'sendshare.js']).replaceAll('{{NAME}}', 'x')}\n({ sharedSnapshot });`, { dataText: () => text });
+  return sharedSnapshot('');
+}
+
+for (const name of LEAVING) {
+  test(`${name}: the button Share sends the map of \`open --out\`, with no name of a file that is in no commit (D780)`, () => {
+    expect(snapshotText(pages()[`leaving-${name}-local`])).toContain('secretzq');
+    const out = fs.readFileSync(pages()[`leaving-${name}`], 'utf8');
+    expect(out).not.toContain('secretzq');
+    const sent = sentBy(pages()[`leaving-${name}-local`]);
+    expect(sent).not.toContain('secretzq');
+    const { made, mode, ...file } = snapshot(pages()[`leaving-${name}`]);
+    const { made: madeSent, mode: modeSent, ...rest } = JSON.parse(sent);
+    expect(rest).toEqual(file);
+  });
+}

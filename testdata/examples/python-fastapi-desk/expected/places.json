@@ -274,13 +274,13 @@
     },
     {
       "open": "python-app:backend",
-      "width": 430,
+      "width": 574,
       "height": 588,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 242,
-        "width": 370,
+        "width": 514,
         "height": 192,
         "heightNow": 192
       },
@@ -368,7 +368,17 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 120,
+        "boxes": [
+          [
+            "backend/tests",
+            400,
+            290
+          ]
+        ]
+      }
     },
     {
       "open": "python-folder:backend/app",

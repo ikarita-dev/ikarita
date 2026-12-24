@@ -101,6 +101,7 @@ impl Seen<'_, '_> {
 
     /// Takes the facts of one node.
     pub(super) fn take(&self, kind: &str, node: Node<'_>, file: &mut PhpFile) {
+        super::setting_names::read(kind, node, self.source, file);
         match kind {
             "method_declaration" => self.declared(node, file),
             "attribute" => self.attribute(node, file),

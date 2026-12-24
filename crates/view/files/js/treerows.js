@@ -17,6 +17,8 @@ function treeModel(data, changed) {
   const parts = [...data.now.parts, ...(data.change ? data.change.removedParts : [])];
   const left = new Set(changed ? parts : data.now.parts);
   const nodes = new Map();
+  // The rows by their path (D759).
+  const paths = new Map();
   const add = (parent, key, label, fields) => {
     const node = { key, parent, keys: [key], label, why: '', title: '', part: null, folder: false, sign: '', children: [], ...fields };
     node.steps = [{ name: label, part: node.part, title: node.title }];
@@ -51,6 +53,7 @@ function treeModel(data, changed) {
         : (words[word] ?? (folder || !owner ? '' : `part of ${partName(owner)}`));
       const node = add(parent, part ? part.name : `${folder ? 'dir:' : '/'}${path}`, name + slash,
         { part, folder, sign, why, title: [path + slash, part ? partName(part) : why].filter(Boolean).join(' · ') });
+      paths.set(path, node.key);
       under(node.key, more);
       if (folder) read(node.key, list.slice(start + found.length), `${path}/`, part || owner);
     }
@@ -100,5 +103,5 @@ function treeModel(data, changed) {
     return found;
   };
   leads('');
-  return { nodes, opened };
+  return { nodes, paths, opened };
 }

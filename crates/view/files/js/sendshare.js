@@ -27,28 +27,27 @@ function sendFailure(name, detail) {
 
 // Bytes as base64url with no padding (RFC 4648, section 5).
 function base64urlText(bytes) {
-  let text = '';
-  for (let at = 0; at < bytes.length; at += 3) {
-    const n = (bytes[at] << 16) | ((bytes[at + 1] || 0) << 8) | (bytes[at + 2] || 0);
-    const count = Math.ceil((Math.min(3, bytes.length - at) * 8) / 6);
-    for (let c = 0; c < count; c += 1) text += BASE64URL[(n >> (18 - 6 * c)) & 63];
-  }
-  return text;
+  return btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
 }
 
 // The snapshot as `share` makes it (14c, step 3): the mode `shared`, no
-// name of a person (D596), and nothing of the local server.
+// name of a person (D596), nothing of the local server, and the edits of
+// `leaving`: they take out each file that is in no commit (14a, D780).
 function sharedSnapshot(position) {
-  const data = JSON.parse(dataText());
+  const { leaving = [], ...data } = JSON.parse(dataText());
+  for (const [path, ...edit] of leaving) {
+    const last = path.pop();
+    const holder = path.reduce((at, key) => at && at[key], data);
+    if (!holder) continue;
+    if (edit.length === 3) holder[last] = [...holder[last].slice(0, edit[0]), ...edit[2], ...holder[last].slice(edit[0] + edit[1])];
+    else if (edit.length === 1) [holder[last]] = edit;
+    else delete holder[last];
+  }
   for (const { description } of [...data.now.parts, ...(data.change ? data.change.removedParts : [])]) {
     const own = description && description.descriptionFile;
     // `<tool>/<model>` and `unknown` stay.
     if (own && own.by && own.by !== 'unknown' && !/^(?!human).*\//.test(own.by)) own.by = 'a person';
   }
-  // No file that is in no commit and that no part names (D757).
-  const committed = (rows) => rows.filter((row) => !/^\d*\?\//.test(Array.isArray(row) ? row[0] : row))
-    .map((row) => (Array.isArray(row) ? committed(row) : row));
-  data.tree.rows = committed(data.tree.rows);
   return `${JSON.stringify({ ...data, mode: 'shared', start: position, descriptionFiles: null, served: false })}\n`;
 }
 

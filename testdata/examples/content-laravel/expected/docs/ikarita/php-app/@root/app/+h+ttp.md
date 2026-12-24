@@ -26,12 +26,13 @@ No description yet.
 ## Uses
 
 - [folder `app/Support`](+s+upport.md) · exact · 1 relation of a part inside · [`app/Http/Controllers/RecipeController.php:5`](../../../../../app/Http/Controllers/RecipeController.php#L5)
+- [templates `resources/views`](../resources-views.md) · exact · 1 relation of a part inside · [`app/Http/Controllers/RecipeController.php:18`](../../../../../app/Http/Controllers/RecipeController.php#L18)
 
 Indirect: 2 more parts, through the parts above.
 
 ## Used by
 
-None.
+- [routes `routes`](../routes.md) · exact · 1 relation of a part inside · [`routes/web.php:6`](../../../../../routes/web.php#L6)
 
 ## Neighbours
 
@@ -39,21 +40,30 @@ None.
 flowchart TB
   php_app___Aroot__app___Ph_Pttp["folder Http"]:::this
   php_app___Aroot__app___Ps_Pupport["folder Support"]
+  php_app___Aroot__routes["routes routes"]:::outside
+  php_app___Aroot__resources_views["templates resources/views"]:::outside
   php_app___Aroot__app___Ph_Pttp --> php_app___Aroot__app___Ps_Pupport
+  php_app___Aroot__app___Ph_Pttp --> php_app___Aroot__resources_views
+  php_app___Aroot__routes --> php_app___Aroot__app___Ph_Pttp
   classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
 ```
 
 ## Inside
 
-This part has 1 part inside, 1 related part outside and 1 relation.
+This part has 1 part inside, 3 related parts outside and 3 relations.
 
 ```mermaid
 flowchart TB
   php_app___Aroot__app___Ps_Pupport["folder Support"]:::outside
+  php_app___Aroot__routes["routes routes"]:::outside
+  php_app___Aroot__resources_views["templates resources/views"]:::outside
   subgraph php_app___Aroot__app___Ph_Pttp ["folder Http"]
     php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers["Laravel controllers Controllers"]
   end
   php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers --> php_app___Aroot__app___Ps_Pupport
+  php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers --> php_app___Aroot__resources_views
+  php_app___Aroot__routes --> php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers
   classDef outside stroke-dasharray:4 3
 ```
 
@@ -61,4 +71,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [Laravel controllers `app/Http/Controllers`](+h+ttp/+c+ontrollers.md) · No description yet. · uses 1, used by 0
+- [Laravel controllers `app/Http/Controllers`](+h+ttp/+c+ontrollers.md) · No description yet. · uses 2, used by 1

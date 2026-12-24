@@ -29,7 +29,7 @@ None.
 - [module `ikarita-reader-php::paths`](paths.md) · approximate · `use` line · [`crates/reader-php/src/commands.rs:5`](../../../../crates/reader-php/src/commands.rs#L5)
 - [module `ikarita-reader-php::views`](views.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/commands.rs:6`](../../../../crates/reader-php/src/commands.rs#L6)
 
-Indirect: 22 more parts, through the parts above.
+Indirect: 23 more parts, through the parts above.
 
 ## Used by
 

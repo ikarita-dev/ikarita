@@ -24,12 +24,21 @@ No description yet.
 
 ## Uses
 
-None.
+- [templates `templates`](../../../templates.md) · exact · 1 relation of a part inside · [`src/Controller/Admin/DashboardController.php:10`](../../../../../../../src/Controller/Admin/DashboardController.php#L10)
 
 ## Used by
 
-None.
+- [settings `config`](../../../config.md) · exact · 1 relation of a part inside · [`config/routes.php:18`](../../../../../../../config/routes.php#L18)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__config["settings config"]:::outside
+  php_app___Aroot__src___Pc_Pontroller___Pa_Pdmin___Pd_Pashboard_Pc_Pontroller_T2ephp["PHP file DashboardController.php"]:::this
+  php_app___Aroot__templates["templates templates"]:::outside
+  php_app___Aroot__config --> php_app___Aroot__src___Pc_Pontroller___Pa_Pdmin___Pd_Pashboard_Pc_Pontroller_T2ephp
+  php_app___Aroot__src___Pc_Pontroller___Pa_Pdmin___Pd_Pashboard_Pc_Pontroller_T2ephp --> php_app___Aroot__templates
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 582,
+      "width": 745,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 522,
+        "width": 685,
         "height": 342,
         "heightNow": 342
       },
@@ -99,7 +99,18 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 139,
+        "boxes": [
+          [
+            "crates",
+            552,
+            182,
+            "2 parts inside"
+          ]
+        ]
+      }
     }
   ],
   "compared": null

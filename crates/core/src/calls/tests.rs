@@ -22,6 +22,7 @@ fn part(kind: &PartKind, name: &str, parent: Option<&str>, word: &str) -> PartFa
 
 fn route(mut part: PartFact, label: &str) -> PartFact {
     part.entry_points.push(EntryPoint {
+        page: None,
         interface: Interface::Rest,
         label: label.to_owned(),
         pattern: "next-app-route".to_owned(),

@@ -2,15 +2,15 @@
   "now": [
     {
       "open": null,
-      "width": 582,
-      "height": 328,
+      "width": 751,
+      "height": 378,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 522,
-        "height": 192,
-        "heightNow": 192
+        "width": 691,
+        "height": 214,
+        "heightNow": 214
       },
       "head": {
         "x": 44,
@@ -54,17 +54,39 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 145,
+        "boxes": [
+          [
+            "app",
+            552,
+            182,
+            "15 parts inside"
+          ],
+          [
+            "config",
+            552,
+            232
+          ],
+          [
+            "lib",
+            552,
+            282,
+            "1 part inside"
+          ]
+        ]
+      }
     },
     {
       "open": "ruby-app:.",
-      "width": 582,
+      "width": 815,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 522,
+        "width": 755,
         "height": 192,
         "heightNow": 192
       },
@@ -118,7 +140,23 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 209,
+        "boxes": [
+          [
+            "config",
+            552,
+            182
+          ],
+          [
+            "gems/only-description",
+            552,
+            232,
+            "3 parts inside"
+          ]
+        ]
+      }
     },
     {
       "open": "ruby-app:gems/only-description",

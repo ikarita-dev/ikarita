@@ -18,8 +18,6 @@ x-ikarita-format: "1"
 
 The `description` in `composer.json`: The recipes of a cook, with one page for each.
 
-Not on the map: 1 configuration file.
-
 ## Entry points and pages
 
 - REST `GET /recipes` · [PHP file `app/Http/Controllers/RecipeController.php`](@root/app/+h+ttp/+c+ontrollers/+r+ecipe+c+ontroller~2ephp.md) · [`app/Http/Controllers/RecipeController.php:16`](../../../app/Http/Controllers/RecipeController.php#L16)
@@ -50,7 +48,7 @@ flowchart TB
 
 ## Inside
 
-This part has 1 part inside, 2 related parts outside and 2 relations.
+This part has 3 parts inside, 2 related parts outside and 4 relations.
 
 ```mermaid
 flowchart TB
@@ -58,9 +56,13 @@ flowchart TB
   data_store__content_folder_resources_T2fdata[("content folder resources/data")]:::outside
   subgraph php_app___Aroot ["Laravel app recipes · website"]
     php_app___Aroot__app["folder app"]
+    php_app___Aroot__routes["routes routes"]
+    php_app___Aroot__resources_views["templates resources/views"]
   end
   php_app___Aroot__app -.-> data_store__content_folder_content
   php_app___Aroot__app -.-> data_store__content_folder_resources_T2fdata
+  php_app___Aroot__app --> php_app___Aroot__resources_views
+  php_app___Aroot__routes --> php_app___Aroot__app
   classDef outside stroke-dasharray:4 3
 ```
 
@@ -68,4 +70,9 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [folder `app`](@root/app.md) · No description yet. · uses 2, used by 0
+- [routes `routes`](@root/routes.md) · Routes. · uses 1, used by 0
+
+### Row 2
+
+- [folder `app`](@root/app.md) · No description yet. · uses 3, used by 1
+- [templates `resources/views`](@root/resources-views.md) · Templates: files `2 .php`. · uses 0, used by 1

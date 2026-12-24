@@ -47,13 +47,13 @@
     },
     {
       "open": "crate:shop-mcp",
-      "width": 394,
+      "width": 550,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 334,
+        "width": 490,
         "height": 192,
         "heightNow": 192
       },
@@ -96,7 +96,18 @@
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [],
+      "quiet": {
+        "width": 132,
+        "boxes": [
+          [
+            "src",
+            364,
+            182,
+            "1 part inside"
+          ]
+        ]
+      }
     }
   ],
   "compared": null

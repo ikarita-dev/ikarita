@@ -240,6 +240,11 @@
     "open": "php-app:travel",
     "selected": [
       {
+        "part": "config-folder:travel/config",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "js-app:guide",
         "boxes": [
           {

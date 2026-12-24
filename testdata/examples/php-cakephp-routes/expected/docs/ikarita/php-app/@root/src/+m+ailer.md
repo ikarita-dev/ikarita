@@ -23,7 +23,7 @@ No description yet.
 
 ## Uses
 
-None.
+- [templates `templates`](../templates.md) · exact · 2 relations of parts inside · [`src/Mailer/BedMailer.php:12`](../../../../../src/Mailer/BedMailer.php#L12)
 
 ## Used by
 
@@ -31,21 +31,31 @@ None.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__src___Pm_Pailer["CakePHP mailers Mailer"]:::this
+  php_app___Aroot__templates["templates templates"]:::outside
+  php_app___Aroot__src___Pm_Pailer --> php_app___Aroot__templates
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```
 
 ## Inside
 
-This part has 1 part inside, 0 related parts outside and 0 relations.
+This part has 1 part inside, 1 related part outside and 1 relation.
 
 ```mermaid
 flowchart TB
+  php_app___Aroot__templates["templates templates"]:::outside
   subgraph php_app___Aroot__src___Pm_Pailer ["CakePHP mailers Mailer"]
     php_app___Aroot__src___Pm_Pailer___Pb_Ped_Pm_Pailer_T2ephp["PHP file BedMailer.php"]
   end
+  php_app___Aroot__src___Pm_Pailer___Pb_Ped_Pm_Pailer_T2ephp --> php_app___Aroot__templates
+  classDef outside stroke-dasharray:4 3
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 
 ### Row 1
 
-- [PHP file `src/Mailer/BedMailer.php`](+m+ailer/+b+ed+m+ailer~2ephp.md) · No description yet. · uses 0, used by 0
+- [PHP file `src/Mailer/BedMailer.php`](+m+ailer/+b+ed+m+ailer~2ephp.md) · No description yet. · uses 1, used by 0

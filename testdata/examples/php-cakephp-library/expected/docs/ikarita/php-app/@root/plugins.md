@@ -25,9 +25,13 @@ No description yet.
 - [MySQL database `MySQL`](../../data-store/database-mysql.md) · exact · 1 relation of a part inside · [`plugins/Fines/src/Model/Table/FinesTable.php:5`](../../../../plugins/Fines/src/Model/Table/FinesTable.php#L5)
 - [folder `src`](src.md) · approximate · 1 relation of a part inside · [`plugins/Fines/src/Controller/FinesController.php:14`](../../../../plugins/Fines/src/Controller/FinesController.php#L14)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
 - [folder `src`](src.md) · approximate · 1 relation of a part inside · [`src/Model/Table/BooksTable.php:16`](../../../../src/Model/Table/BooksTable.php#L16)
+
+Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 

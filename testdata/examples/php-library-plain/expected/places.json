@@ -47,13 +47,13 @@
     },
     {
       "open": "php-app:.",
-      "width": 502,
+      "width": 682,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 442,
+        "width": 622,
         "height": 342,
         "heightNow": 342
       },
@@ -119,7 +119,22 @@
             "direction": "down"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 156,
+        "boxes": [
+          [
+            "examples",
+            472,
+            182
+          ],
+          [
+            "tests",
+            472,
+            232
+          ]
+        ]
+      }
     },
     {
       "open": "php-folder:bin",

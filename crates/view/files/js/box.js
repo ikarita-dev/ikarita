@@ -35,12 +35,12 @@ function levelText(part, ending, width, readers) {
     ]),
     wraps ? element('div', 'label wraps', labelLines(part.label, width - 22)) : element('div', 'label', part.label),
   ];
-  if (part.description) {
+  if (part.line) {
+    lines.push(element('div', 'summary', withCode(part.line)));
+  } else if (part.description) {
     lines.push(element('div', 'summary', withCode(part.description.summary)));
-  } else if (!isCode(part)) {
+  } else if (!isCode(part) || hasFacts(part)) {
     lines.push(element('div', 'summary', boxFacts(part, width, wraps ? 1 : 2, readers)));
-  } else if (hasFiles(part)) {
-    lines.push(element('div', 'summary', boxFacts(part, width, 2, readers)));
   } else {
     lines.push(element('div', 'summary none', 'no description yet'));
   }
@@ -58,6 +58,8 @@ function levelText(part, ending, width, readers) {
 // 17 px padding on each side.
 function boxFacts(part, width, lines, readers) {
   const room = width - (part.role === 'outside' ? 34 : 22);
+  const chosen = part.chosen && chooser(part);
+  if (chosen) return ['chosen in ', element('code', null, chosen)];
   const words = packageWords(part, room, lines, readers);
   if (words) return words;
   const facts = storeFacts(part);

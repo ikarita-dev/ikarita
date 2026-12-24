@@ -10,6 +10,12 @@ x-ikarita-version: "0.0.0"
 
 ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows the parts at the top of the repository.
 
+## The path of a request
+
+In [Laravel app `bookings`](php-app/@root.md):
+
+- The files for the browser: [static folder `public`](php-app/@root/public.md)
+
 ## What the map did not look for
 
 - PHP code in configuration files
@@ -27,6 +33,8 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - tests, examples, benchmarks and build scripts
 - the content of Blade, Twig and PHP templates
 - the difference between a read and a write
+- the way in of this app: no pattern of this tool knows its routes
+  - [`composer.json`](../../composer.json)
 
 ## Descriptions
 

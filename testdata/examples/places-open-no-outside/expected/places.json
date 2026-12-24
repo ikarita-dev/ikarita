@@ -47,13 +47,13 @@
     },
     {
       "open": "crate:garden",
-      "width": 582,
+      "width": 745,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 522,
+        "width": 685,
         "height": 342,
         "heightNow": 342
       },
@@ -152,7 +152,18 @@
             "direction": "right"
           }
         }
-      ]
+      ],
+      "quiet": {
+        "width": 139,
+        "boxes": [
+          [
+            "crates/garden/src",
+            552,
+            182,
+            "3 parts inside"
+          ]
+        ]
+      }
     }
   ],
   "compared": null

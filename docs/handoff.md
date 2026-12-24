@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-24"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T16:53:32+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T19:02:01+09:00" }
 ---
 
 # Handoff — the state of 2026-12-24
@@ -17,7 +17,7 @@ and the newest entries of the [log](/log.md).
 - **Published:** `0.1.0-alpha.25` (2026-12-24, run 51527679141), tag
   `v0.1.0-alpha.25` on `c86dfbd9`. Fifteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
-- **No release is prepared.** Section 3 says what comes next.
+- **Prepared, not published:** `0.1.0-alpha.26` (section 2).
 - **Ruby, PHP and Python are complete as planned.** Ruby (issue #8, closed):
   `0.1.0-alpha.13` to `0.1.0-alpha.15`. PHP (issue #9, closed):
   `0.1.0-alpha.20` to `0.1.0-alpha.22`. Python (issue #10, closed):
@@ -25,7 +25,8 @@ and the newest entries of the [log](/log.md).
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** only the branches of the audit (below).
+- **Branches with work on them:** `release/0.1.0-alpha.26` (section 2), the
+  branches of the new map (section 3), and the branches of the audit (below).
   The branches of `0.1.0-alpha.19` to `0.1.0-alpha.25`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, are merged into
   `development`; delete them only with the owner's yes.
@@ -42,6 +43,16 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.26`** (prepared on `release/0.1.0-alpha.26`, not
+  published): release B of the content folders and the static folders
+  ([28a](/spec/28a-content-and-static-folders.md), D713 to D719): the folders
+  that Go and Rust code reads, embeds and serves, and the assets folder of a
+  Wrangler file; and the routes of CakePHP with `:controller` and `:action`
+  ([31e](/spec/31e-php-routes-views.md), D730 to D736). In Tatoeba, 190 of
+  190 public actions have a route (177 before). No new crate. The owner has
+  not confirmed D713 to D719 and D730 to D736. An update of
+  the tool does not make a text old when the code did not change (D760,
+  [29a](/spec/29a-description-file.md); not confirmed by the owner).
 - **`0.1.0-alpha.25`** (run 51527679141): release C of the Python reader
   ([32g](/spec/32g-python-jobs-addresses.md)), the last one: the schedules of
   Celery beat, APScheduler and Airflow, the services by address, the content
@@ -96,10 +107,9 @@ app and what a person does not need to understand it.
 
 The plan of the owner of 2026-12-23 (PHP, then Python) is built. Next:
 
-1. **Release B of the content folders and the static folders:** Go, Rust
-   and the source folder of a Wrangler file (D510). Built on
-   `feat/folders-go-rust`; the review and the release are open. The owner
-   has not confirmed D713 to D719.
+1. **The new map:** the specs `33a` and `33b`, on the branches
+   `docs/request-map-spec` and `feat/tree-list`. They are not merged, and
+   nothing of them is on `development`.
 2. **A command `ikarita uninstall`** (section 4). It needs a spec first.
 
 ## 4. Other open items

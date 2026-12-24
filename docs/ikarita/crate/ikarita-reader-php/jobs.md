@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Makes the jobs of a PHP app from the schedules that its code declares, with the file or the app that each one runs.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 41f3510.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 41f3510. The code changed after this text.
 
 ## Entry points and pages
 
@@ -30,7 +30,8 @@ None.
 - [module `ikarita-reader-php::kinds`](kinds.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-php/src/jobs.rs:10`](../../../../crates/reader-php/src/jobs.rs#L10)
 - [module `ikarita-reader-php::parse`](parse.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-php/src/jobs.rs:11`](../../../../crates/reader-php/src/jobs.rs#L11)
 - [module `ikarita-reader-php::parts`](parts.md) · approximate · `use` line · [`crates/reader-php/src/jobs.rs:12`](../../../../crates/reader-php/src/jobs.rs#L12)
-- [module `ikarita-reader-php::run`](run.md) · approximate · `use` line · [`crates/reader-php/src/jobs.rs:13`](../../../../crates/reader-php/src/jobs.rs#L13)
+- [module `ikarita-reader-php::request`](request.md) · approximate · `use` line · [`crates/reader-php/src/jobs.rs:13`](../../../../crates/reader-php/src/jobs.rs#L13)
+- [module `ikarita-reader-php::run`](run.md) · approximate · `use` line · [`crates/reader-php/src/jobs.rs:14`](../../../../crates/reader-php/src/jobs.rs#L14)
 
 Indirect: 16 more parts, through the parts above.
 
@@ -40,7 +41,7 @@ Indirect: 16 more parts, through the parts above.
 - [module `ikarita-reader-php::parse`](parse.md) · approximate · 1 relation of a part inside · [`crates/reader-php/src/parse/eval/chain.rs:6`](../../../../crates/reader-php/src/parse/eval/chain.rs#L6)
 - [module `ikarita-reader-php::routes`](routes.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-php/src/routes.rs:4`](../../../../crates/reader-php/src/routes.rs#L4)
 
-Indirect: 22 more parts, through the parts above.
+Indirect: 23 more parts, through the parts above.
 
 ## Neighbours
 

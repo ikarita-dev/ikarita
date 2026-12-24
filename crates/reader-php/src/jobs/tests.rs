@@ -93,12 +93,12 @@ foreach ($all as $one) { Schedule::command('fixed')->hourly(); }
         [
             "Gone | daily(), Gone | ",
             "Prune | daily()->at('05:00'), everyFiveMinutes(), App\\Jobs\\Prune | php-file:app/Jobs/Prune.php",
-            "closure at line 13 | cron('0 2 * * *') | php-app:.",
-            "fixed | hourly(), fixed | php-app:.",
-            "node | days([Schedule::MONDAY, 3]) | php-app:.",
+            "closure at line 13 | cron('0 2 * * *') | route-file:routes",
+            "fixed | hourly(), fixed | route-file:routes",
+            "node | days([Schedule::MONDAY, 3]) | route-file:routes",
             "orders:close | dailyAt('03:10'), weekly()->mondays()->at('13:00'), orders:close, orders:close --days=7, production, staging | php-file:app/Console/Commands/Close.php",
-            "oven:clean | hourly(), oven:clean {--deep} | php-app:.",
-            "prune old rows | daily(), model:prune | php-app:.",
+            "oven:clean | hourly(), oven:clean {--deep} | route-file:routes",
+            "prune old rows | daily(), model:prune | route-file:routes",
         ]
     );
     assert_eq!(
@@ -131,7 +131,7 @@ fn the_kernel_and_the_bootstrap_file_of_laravel() {
         [
             "a:b | daily(), a:b | php-app:.",
             "c:d | hourly(), c:d | php-app:.",
-            "e:f | yearly(), e:f | php-app:."
+            "e:f | yearly(), e:f | route-file:routes"
         ]
     );
 }

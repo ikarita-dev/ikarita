@@ -4,7 +4,7 @@ title: "ikarita spec 31e — the PHP reader, release B: routes, views and comman
 description: "How release B of the PHP reader reads the routes of Laravel (routes/*.php), Symfony (the attribute Route, routes.yaml, routes.php) and CakePHP (config/routes.php with its fallbacks) into REST entry points on the controller files, lists the Blade, Twig and CakePHP templates and the Inertia pages that a controller renders as its pages, and lists the commands of the three frameworks as CLI entry points; with the forms that give nothing and their entries. The fifth of seven files on the PHP reader; the owner accepted the plan on 2026-12-23."
 tags: [ikarita, spec, php, issue-9]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T17:15:49+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T20:54:26+09:00" }
 ---
 
 This file is the fifth of seven files on the PHP reader (release B,
@@ -43,10 +43,13 @@ its part, not a box (D576).
 - An `if` around routes: both branches count.
 - The limit is the `Budget` of 03c for each App.
 
+**From the path of a request** (33a), the route file of CakePHP and the folder
+`routes/` of Laravel are the part `route-file`, with an exact line to each file
+that answers a route, and an entry point has the page that its route shows.
+
 With the owner known, the App box gets the badge `REST`, and the card of
 each controller lists its routes. No line goes from a route file to the
-controllers: the route file is configuration (31b), and it would have a
-line to each controller.
+controllers in a Symfony app: the route file is configuration (31b).
 
 # Laravel
 
@@ -200,7 +203,8 @@ A view is an item of the interface `page` on the file that renders it, as
 the views of Rails (D416). It is no box, and there is no line (confirmed by
 the owner on 2026-12-23). Reason: the
 views folder of a real app has hundreds of files, and a person asks "which
-views does this controller show?", which the card answers.
+views does this controller show?", which the card answers. From 33a, the folders of the templates are parts
+with one line, `shows`, and a view is still no box.
 
 | Framework | The code | The file | Label |
 | --- | --- | --- | --- |

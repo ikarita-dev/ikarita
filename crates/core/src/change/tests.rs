@@ -206,6 +206,7 @@ fn description_not_updated_follows_its_three_rules() {
 #[test]
 fn entry_points_and_pages_new_and_removed() {
     let point = |label: &str, line: u32| EntryPoint {
+        page: None,
         interface: Interface::Rest,
         label: label.to_owned(),
         pattern: "axum-route".to_owned(),

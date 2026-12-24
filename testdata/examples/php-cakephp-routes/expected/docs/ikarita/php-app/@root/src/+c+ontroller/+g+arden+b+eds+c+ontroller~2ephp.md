@@ -29,19 +29,24 @@ x-ikarita-format: "1"
 
 ## Uses
 
-None.
+- [templates `templates`](../../templates.md) · exact · 1 relation of a part inside · [`src/Controller/GardenBedsController.php:15`](../../../../../../src/Controller/GardenBedsController.php#L15)
 
 ## Used by
 
+- [settings `config`](../../config.md) · exact · 1 relation of a part inside · [`config/routes.php:14`](../../../../../../config/routes.php#L14)
 - [browser code `assets`](../../assets.md) · approximate · 1 relation of a part inside · [`assets/beds.js:3`](../../../../../../assets/beds.js#L3)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  php_app___Aroot__config["settings config"]:::outside
   php_app___Aroot__assets["browser code assets"]:::outside
   php_app___Aroot__src___Pc_Pontroller___Pg_Parden_Pb_Peds_Pc_Pontroller_T2ephp["PHP file GardenBedsController.php"]:::this
+  php_app___Aroot__templates["templates templates"]:::outside
+  php_app___Aroot__config --> php_app___Aroot__src___Pc_Pontroller___Pg_Parden_Pb_Peds_Pc_Pontroller_T2ephp
   php_app___Aroot__assets -.-> php_app___Aroot__src___Pc_Pontroller___Pg_Parden_Pb_Peds_Pc_Pontroller_T2ephp
+  php_app___Aroot__src___Pc_Pontroller___Pg_Parden_Pb_Peds_Pc_Pontroller_T2ephp --> php_app___Aroot__templates
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

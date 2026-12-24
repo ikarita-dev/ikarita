@@ -35,7 +35,8 @@ function combinations(data, each) {
   return list.map((item) => ({ ...item, text: canonical(item, data.homeOpen) }));
 }
 
-for (const [example, key, each] of [['example-shop', 'shop', true], ['example-fleet', 'fleet', false]]) {
+for (const [example, key, each] of [['example-shop', 'shop', true], ['example-fleet', 'fleet', false],
+  ['a CakePHP app', 'library', true], ['a Laravel app', 'orders', true]]) {
   for (const ground of ['ink', 'paper']) {
     for (const size of WINDOWS) {
       test(`${example} on ${ground} in ${size.width} × ${size.height}`, async ({ page }) => {

@@ -7,6 +7,7 @@
 //! order that the spec gives, so the same level gives the same bytes on
 //! each computer (08b, "Numbers and sameness").
 
+mod arrow;
 mod aspect;
 #[cfg(any(test, feature = "reference"))]
 pub mod checks;
@@ -15,16 +16,25 @@ mod items;
 mod layout;
 mod now;
 mod number;
+mod of_request;
 mod output;
 mod path;
+mod quiet;
 mod routes;
 mod rows;
 
 use ikarita_model::StableName;
 
 use crate::levels::{Band, LevelPicture};
+use crate::request::Look;
 
+pub use arrow::{Arrow, Direction};
+pub(crate) use items::{outside_size, path_width};
 pub use number::Decimal;
+pub(crate) use of_request::path_places;
+pub use of_request::{RequestPlace, RowPlace, WordPlace};
+pub(crate) use quiet::{Block, QUIET_HEIGHT, QUIET_STEP, fit, quiet_width};
+pub use quiet::{QuietPlace, QuietPlaces};
 
 /// The size of a box of the band `code` or `store`, and of the box of the
 /// open part (08a).
@@ -139,6 +149,12 @@ pub struct LevelPlaces {
     pub boxes: Vec<BoxPlace>,
     /// In order of `from`, then `to`.
     pub lines: Vec<LinePlace>,
+    /// The files and folders with no box, in the frames of a request (33a).
+    pub rows: Vec<RowPlace>,
+    /// The line of the request, into the way in (33a).
+    pub request: Option<RequestPlace>,
+    /// The top folders with no part in the picture (33a, D759).
+    pub quiet: Option<QuietPlaces>,
     /// The places that the structure view and the impact view draw, when
     /// they are not these (08a, "The places of now"; D271): the same
     /// picture without the boxes of the change view only and without the
@@ -201,6 +217,11 @@ pub struct BoxPlace {
     pub y: Decimal,
     pub width: Decimal,
     pub height: Decimal,
+    /// Only in the picture of a request (33a): the size of the item, its
+    /// name with a final `/` for a folder, and its facts.
+    pub look: Option<Look>,
+    pub name: Option<String>,
+    pub text: Option<String>,
 }
 
 /// The route of one line: its path in the text form of 08b, and its
@@ -212,41 +233,26 @@ pub struct LinePlace {
     pub removed: bool,
     pub path: String,
     pub arrow: Arrow,
-}
-
-/// The point and the direction of the arrow head of a line.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct Arrow {
-    pub x: Decimal,
-    pub y: Decimal,
-    pub direction: Direction,
-}
-
-/// The direction of an arrow head.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Direction {
-    Down,
-    Up,
-    Right,
-}
-
-impl Direction {
-    /// The machine value: `down`, `up` or `right`.
-    #[must_use]
-    pub const fn as_str(self) -> &'static str {
-        match self {
-            Direction::Down => "down",
-            Direction::Up => "up",
-            Direction::Right => "right",
-        }
-    }
+    /// The word of the line (33a, "The words on the lines").
+    pub word: Option<WordPlace>,
+    /// True for a line that shows only with a selected end (33a).
+    pub quiet: bool,
 }
 
 /// The places of the picture of one level (08a, 08b). The order of the
 /// input does not matter.
 #[must_use]
 pub fn places(picture: &LevelPicture) -> LevelPlaces {
-    let level = items::Level::new(picture);
+    if let Some(request) = &picture.request {
+        return crate::request::places(picture, request);
+    }
+    quiet::with_block(picture, |least| parts_places(picture, least))
+}
+
+/// The places of the parts, with a frame of at least the height `least`.
+fn parts_places(picture: &LevelPicture, least: f64) -> LevelPlaces {
+    let mut level = items::Level::new(picture);
+    level.least = least;
     // 1. The rows and the order of the boxes of now.
     let (mut rows, limit) = aspect::page_rows(&level);
     let mut placement = layout::place(&level, &rows, false);

@@ -22,6 +22,7 @@ None.
 
 ## Uses
 
+- [settings `chosen/config`](../config.md) · approximate · uses `chosen/config/services.php` · [`chosen/app/Pay.php:12`](../../../../../chosen/app/Pay.php#L12)
 - [payment service `Stripe`](../../../outside-service/service-stripe.md) · exact · package `laravel/cashier` · [`chosen/app/Pay.php:5`](../../../../../chosen/app/Pay.php#L5)
 
 ## Used by
@@ -32,8 +33,10 @@ None.
 
 ```mermaid
 flowchart TB
+  php_app__chosen__config["settings config"]:::outside
   php_app__chosen__app___Pp_Pay_T2ephp["PHP file Pay.php"]:::this
   outside_service__service_stripe[/"payment service Stripe"/]:::outside
+  php_app__chosen__app___Pp_Pay_T2ephp -.-> php_app__chosen__config
   php_app__chosen__app___Pp_Pay_T2ephp --> outside_service__service_stripe
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

@@ -88,6 +88,7 @@ fn now_level(level: &Level) -> (Level, Vec<Option<usize>>) {
             .filter_map(|(at, name, text)| Some((number[*at]?, name.clone(), text.clone())))
             .collect(),
         head: level.head.clone(),
+        least: level.least,
     };
     (now, number)
 }

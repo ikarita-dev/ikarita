@@ -10,6 +10,7 @@ use crate::entries::{IN_CODE_JOBS, NO_CODE, entry};
 use crate::kinds::{PHP_APP, PHP_FILE, SYMFONY_SCHEDULE};
 use crate::parse::{HOLE, PhpFile, argument};
 use crate::parts::name;
+use crate::request::Folders;
 use crate::run::Run;
 
 pub(crate) mod laravel;
@@ -128,6 +129,7 @@ pub(crate) fn build(
     run: &Run,
     classes: &Classes<'_>,
     commands: &HashMap<(usize, String), StableName>,
+    folders: &[Folders],
     tasks: Vec<(usize, Task)>,
 ) -> Result<Jobs, ReaderError> {
     let mut by_job: BTreeMap<(&str, String, usize), Vec<Task>> = BTreeMap::new();
@@ -170,7 +172,11 @@ pub(crate) fn build(
                     .map(|name| fact(FactName::Environment, name)),
             );
             facts.push(fact(FactName::ScheduleFile, &task.place.path));
-            let app = || name(&PHP_APP, folder);
+            // The code of a closure is in the file of the schedule.
+            let app = || -> Result<StableName, ReaderError> {
+                let app = name(&PHP_APP, folder)?;
+                Ok(folders[*at].holder(&task.place.path, &app))
+            };
             let (target, found) = match &task.what {
                 What::Class(class) => {
                     facts.push(fact(FactName::Class, class));

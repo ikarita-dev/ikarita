@@ -92,117 +92,269 @@
     },
     {
       "open": "php-app:.",
-      "width": 486,
-      "height": 480,
-      "rowCount": 4,
+      "width": 1152,
+      "height": 660,
+      "rowCount": 2,
       "frame": {
-        "x": 57.6,
-        "y": 134,
-        "width": 370,
-        "height": 192,
-        "heightNow": 192
+        "x": 84,
+        "y": 84,
+        "width": 1044,
+        "height": 396,
+        "heightNow": 396
       },
       "head": {
-        "x": 71.6,
-        "y": 148,
-        "width": 236,
+        "x": 108,
+        "y": 94,
+        "width": 320,
         "height": 28,
-        "text": "Laravel app recipes · 1 inside"
+        "text": "Laravel app recipes · 2 files at the top"
       },
       "path": [
         {
           "name": null,
           "text": "content-laravel",
-          "x": 106.8,
-          "y": 30,
+          "x": 470.2,
+          "y": 24,
           "width": 141,
           "height": 34
         },
         {
           "name": "php-app:.",
           "text": "recipes",
-          "x": 281.8,
-          "y": 30,
+          "x": 645.2,
+          "y": 24,
           "width": 96.6,
           "height": 34
         }
       ],
-      "contains": "M330.1 64C330.1 95 189.6 95 189.6 126L189.6 142L189.6 148",
+      "contains": "M693.5 58V84",
       "boxes": [
+        {
+          "part": "route-file:routes",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 228,
+          "width": 228,
+          "height": 96,
+          "look": "large",
+          "name": "routes/",
+          "text": "2 URLs"
+        },
         {
           "part": "php-folder:app",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 140.6,
-          "y": 202,
+          "row": 0,
+          "x": 396,
+          "y": 132,
+          "width": 324,
+          "height": 300,
+          "look": "frame",
+          "name": "app/"
+        },
+        {
+          "part": "php-folder:app/Http",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 420,
+          "y": 180,
+          "width": 276,
+          "height": 168,
+          "look": "frame",
+          "name": "Http/"
+        },
+        {
+          "part": "php-folder:app/Http/Controllers",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 444,
+          "y": 228,
+          "width": 228,
+          "height": 96,
+          "look": "large",
+          "name": "Controllers/",
+          "text": "1 file for 2 URLs"
+        },
+        {
+          "part": "php-folder:app/Support",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 420,
+          "y": 381,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "Support/"
+        },
+        {
+          "part": "template-folder:resources/views",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 780,
+          "y": 132,
+          "width": 312,
+          "height": 96,
+          "look": "frame",
+          "name": "resources/views/"
+        },
+        {
+          "part": "template-folder:resources/views/recipes",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 804,
+          "y": 177,
+          "width": 264,
+          "height": 30,
+          "look": "small",
+          "name": "recipes/",
+          "text": "2 files"
+        },
+        {
+          "part": "content-folder:content",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 336,
+          "y": 540,
           "width": 204,
           "height": 96
         },
         {
-          "part": "content-folder:content",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 30,
-          "y": 396,
-          "width": 172,
-          "height": 54
-        },
-        {
           "part": "content-folder:resources/data",
-          "band": "used-by-level",
+          "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 236,
-          "y": 396,
-          "width": 219.2,
-          "height": 54
+          "row": 1,
+          "x": 576,
+          "y": 540,
+          "width": 204,
+          "height": 96
         }
       ],
       "lines": [
         {
-          "from": "php-folder:app",
+          "from": "php-folder:app/Http/Controllers",
+          "to": "php-folder:app/Support",
+          "removed": false,
+          "path": "M444 312L416 312Q408 312 408 320L408 378Q408 384 414 384L413 384",
+          "arrow": {
+            "x": 420,
+            "y": 384,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Http/Controllers",
+          "to": "template-folder:resources/views",
+          "removed": false,
+          "path": "M660 228L660 222Q660 216 666 216L773 216",
+          "arrow": {
+            "x": 780,
+            "y": 216,
+            "direction": "right"
+          },
+          "word": {
+            "text": "shows",
+            "x": 726,
+            "y": 207
+          }
+        },
+        {
+          "from": "php-folder:app/Http/Controllers",
+          "to": "template-folder:resources/views/recipes",
+          "removed": false,
+          "path": "M672 252L784 252Q792 252 792 244L792 210Q792 204 798 204L797 204",
+          "arrow": {
+            "x": 804,
+            "y": 204,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Support",
           "to": "content-folder:content",
           "removed": false,
-          "path": "M203.8 298L203.8 318L203.8 334C203.8 361.5 116 361.5 116 389",
+          "path": "M420 408L414 408Q408 408 408 414L408 533",
           "arrow": {
-            "x": 116,
-            "y": 396,
+            "x": 408,
+            "y": 540,
             "direction": "down"
           }
         },
         {
-          "from": "php-folder:app",
+          "from": "php-folder:app/Support",
           "to": "content-folder:resources/data",
           "removed": false,
-          "path": "M281.4 298L281.4 318L281.4 334C281.4 361.5 345.6 361.5 345.6 389",
+          "path": "M696 408L702 408Q708 408 708 414L708 533",
           "arrow": {
-            "x": 345.6,
-            "y": 396,
+            "x": 708,
+            "y": 540,
             "direction": "down"
           }
+        },
+        {
+          "from": "route-file:routes",
+          "to": "php-folder:app/Http/Controllers",
+          "removed": false,
+          "path": "M336 276L437 276",
+          "arrow": {
+            "x": 444,
+            "y": 276,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 357,
+            "y": 267
+          }
         }
-      ]
+      ],
+      "request": {
+        "path": "M12 276L101 276",
+        "arrow": {
+          "x": 108,
+          "y": 276,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 267
+        }
+      }
     },
     {
       "open": "php-folder:app",
-      "width": 486,
-      "height": 630,
-      "rowCount": 5,
+      "width": 747,
+      "height": 738,
+      "rowCount": 6,
       "frame": {
-        "x": 90,
-        "y": 134,
+        "x": 220.5,
+        "y": 242,
         "width": 305.2,
         "height": 342,
         "heightNow": 342
       },
       "head": {
-        "x": 104,
-        "y": 148,
+        "x": 234.5,
+        "y": 256,
         "width": 171.2,
         "height": 28,
         "text": "folder app · 2 inside"
@@ -211,7 +363,7 @@
         {
           "name": null,
           "text": "content-laravel",
-          "x": 62.8,
+          "x": 193.3,
           "y": 30,
           "width": 141,
           "height": 34
@@ -219,7 +371,7 @@
         {
           "name": "php-app:.",
           "text": "recipes",
-          "x": 237.8,
+          "x": 368.3,
           "y": 30,
           "width": 78.6,
           "height": 34
@@ -227,22 +379,33 @@
         {
           "name": "php-folder:app",
           "text": "app",
-          "x": 350.4,
+          "x": 480.9,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M386.4 64C386.4 95 189.6 95 189.6 126L189.6 142L189.6 148",
+      "contains": "M516.9 64C516.9 87 476.1 87 476.1 110L476.1 180C476.1 207 320.1 207 320.1 234L320.1 250L320.1 256",
       "boxes": [
+        {
+          "part": "route-file:routes",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 287.1,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
         {
           "part": "php-folder:app/Http",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 140.6,
-          "y": 202,
+          "row": 3,
+          "x": 271.1,
+          "y": 310,
           "width": 204,
           "height": 96
         },
@@ -251,9 +414,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 140.6,
-          "y": 352,
+          "row": 4,
+          "x": 271.1,
+          "y": 460,
           "width": 204,
           "height": 96
         },
@@ -262,9 +425,9 @@
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
+          "row": 5,
           "x": 30,
-          "y": 546,
+          "y": 654,
           "width": 172,
           "height": 54
         },
@@ -273,10 +436,21 @@
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
+          "row": 5,
           "x": 236,
-          "y": 546,
+          "y": 654,
           "width": 219.2,
+          "height": 54
+        },
+        {
+          "part": "template-folder:resources/views",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 489.2,
+          "y": 654,
+          "width": 227,
           "height": 54
         }
       ],
@@ -285,10 +459,21 @@
           "from": "php-folder:app/Http",
           "to": "php-folder:app/Support",
           "removed": false,
-          "path": "M242.6 298L242.6 345",
+          "path": "M334.3 406C334.3 429.5 373.1 429.5 373.1 453",
           "arrow": {
-            "x": 242.6,
-            "y": 352,
+            "x": 373.1,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:app/Http",
+          "to": "template-folder:resources/views",
+          "removed": false,
+          "path": "M411.9 406C411.9 429 492.1 429 492.1 452L492.1 564L492.1 576L492.1 592C492.1 619.5 602.7 619.5 602.7 647",
+          "arrow": {
+            "x": 602.7,
+            "y": 654,
             "direction": "down"
           }
         },
@@ -296,10 +481,10 @@
           "from": "php-folder:app/Support",
           "to": "content-folder:content",
           "removed": false,
-          "path": "M203.8 448L203.8 468L203.8 484C203.8 511.5 116 511.5 116 539",
+          "path": "M334.3 556L334.3 576L334.3 592C334.3 619.5 116 619.5 116 647",
           "arrow": {
             "x": 116,
-            "y": 546,
+            "y": 654,
             "direction": "down"
           }
         },
@@ -307,10 +492,21 @@
           "from": "php-folder:app/Support",
           "to": "content-folder:resources/data",
           "removed": false,
-          "path": "M281.4 448L281.4 468L281.4 484C281.4 511.5 345.6 511.5 345.6 539",
+          "path": "M411.9 556L411.9 576L411.9 592C411.9 619.5 345.6 619.5 345.6 647",
           "arrow": {
             "x": 345.6,
-            "y": 546,
+            "y": 654,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "route-file:routes",
+          "to": "php-folder:app/Http",
+          "removed": false,
+          "path": "M373.1 172C373.1 203 422.7 203 422.7 234L422.7 250L422.7 248L422.7 292C422.7 297.5 373.1 297.5 373.1 303",
+          "arrow": {
+            "x": 373.1,
+            "y": 310,
             "direction": "down"
           }
         }
@@ -319,18 +515,18 @@
     {
       "open": "php-folder:app/Http",
       "width": 527,
-      "height": 480,
-      "rowCount": 4,
+      "height": 588,
+      "rowCount": 5,
       "frame": {
         "x": 107.2,
-        "y": 134,
+        "y": 242,
         "width": 312.4,
         "height": 192,
         "heightNow": 192
       },
       "head": {
         "x": 121.2,
-        "y": 148,
+        "y": 256,
         "width": 178.4,
         "height": 28,
         "text": "folder Http · 1 inside"
@@ -369,16 +565,27 @@
           "height": 34
         }
       ],
-      "contains": "M460.2 64C460.2 95 210.4 95 210.4 126L210.4 142L210.4 148",
+      "contains": "M460.2 64C460.2 87 366.4 87 366.4 110L366.4 180C366.4 207 210.4 207 210.4 234L210.4 250L210.4 256",
       "boxes": [
+        {
+          "part": "route-file:routes",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 177.4,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
         {
           "part": "php-folder:app/Http/Controllers",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 161.4,
-          "y": 202,
+          "y": 310,
           "width": 204,
           "height": 96
         },
@@ -387,10 +594,21 @@
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 177.4,
-          "y": 396,
+          "row": 4,
+          "x": 46.9,
+          "y": 504,
           "width": 172,
+          "height": 54
+        },
+        {
+          "part": "template-folder:resources/views",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 252.9,
+          "y": 504,
+          "width": 227,
           "height": 54
         }
       ],
@@ -399,10 +617,32 @@
           "from": "php-folder:app/Http/Controllers",
           "to": "php-folder:app/Support",
           "removed": false,
-          "path": "M263.4 298L263.4 318L263.4 334L263.4 389",
+          "path": "M224.6 406L224.6 426L224.6 442C224.6 469.5 132.9 469.5 132.9 497",
+          "arrow": {
+            "x": 132.9,
+            "y": 504,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:app/Http/Controllers",
+          "to": "template-folder:resources/views",
+          "removed": false,
+          "path": "M302.2 406L302.2 426L302.2 442C302.2 469.5 366.4 469.5 366.4 497",
+          "arrow": {
+            "x": 366.4,
+            "y": 504,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "route-file:routes",
+          "to": "php-folder:app/Http/Controllers",
+          "removed": false,
+          "path": "M263.4 172C263.4 203 316.6 203 316.6 234L316.6 250L316.6 248L316.6 292C316.6 297.5 263.4 297.5 263.4 303",
           "arrow": {
             "x": 263.4,
-            "y": 396,
+            "y": 310,
             "direction": "down"
           }
         }
@@ -411,18 +651,18 @@
     {
       "open": "php-folder:app/Http/Controllers",
       "width": 688,
-      "height": 480,
-      "rowCount": 4,
+      "height": 588,
+      "rowCount": 5,
       "frame": {
         "x": 158.7,
-        "y": 134,
+        "y": 242,
         "width": 370,
         "height": 192,
         "heightNow": 192
       },
       "head": {
         "x": 172.7,
-        "y": 148,
+        "y": 256,
         "width": 236,
         "height": 28,
         "text": "Laravel controllers · 1 inside"
@@ -469,16 +709,27 @@
           "height": 34
         }
       ],
-      "contains": "M593.5 64C593.5 95 290.7 95 290.7 126L290.7 142L290.7 148",
+      "contains": "M593.5 64C593.5 87 465.8 87 465.8 110L465.8 180C465.8 207 290.7 207 290.7 234L290.7 250L290.7 256",
       "boxes": [
+        {
+          "part": "route-file:routes",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 257.7,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
         {
           "part": "php-file:app/Http/Controllers/RecipeController.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 241.7,
-          "y": 202,
+          "y": 310,
           "width": 204,
           "height": 96
         },
@@ -487,10 +738,21 @@
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 257.7,
-          "y": 396,
+          "row": 4,
+          "x": 127.2,
+          "y": 504,
           "width": 172,
+          "height": 54
+        },
+        {
+          "part": "template-folder:resources/views",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 333.2,
+          "y": 504,
+          "width": 227,
           "height": 54
         }
       ],
@@ -499,10 +761,32 @@
           "from": "php-file:app/Http/Controllers/RecipeController.php",
           "to": "php-folder:app/Support",
           "removed": false,
-          "path": "M343.7 298L343.7 318L343.7 334L343.7 389",
+          "path": "M304.9 406L304.9 426L304.9 442C304.9 469.5 213.2 469.5 213.2 497",
+          "arrow": {
+            "x": 213.2,
+            "y": 504,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/RecipeController.php",
+          "to": "template-folder:resources/views",
+          "removed": false,
+          "path": "M382.5 406L382.5 426L382.5 442C382.5 469.5 446.7 469.5 446.7 497",
+          "arrow": {
+            "x": 446.7,
+            "y": 504,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "route-file:routes",
+          "to": "php-file:app/Http/Controllers/RecipeController.php",
+          "removed": false,
+          "path": "M343.7 172C343.7 203 425.7 203 425.7 234L425.7 250L425.7 248L425.7 292C425.7 297.5 343.7 297.5 343.7 303",
           "arrow": {
             "x": 343.7,
-            "y": 396,
+            "y": 310,
             "direction": "down"
           }
         }
@@ -638,6 +922,90 @@
           "path": "M275.1 172C275.1 203 339.1 203 339.1 234L339.1 250L339.1 248L339.1 292C339.1 297.5 275.1 297.5 275.1 303",
           "arrow": {
             "x": 275.1,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "template-folder:resources/views",
+      "width": 507,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 46.7,
+        "y": 242,
+        "width": 413.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 60.7,
+        "y": 256,
+        "width": 279.2,
+        "height": 28,
+        "text": "templates resources/views · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-laravel",
+          "x": 30,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "php-app:.",
+          "text": "recipes",
+          "x": 205,
+          "y": 30,
+          "width": 78.6,
+          "height": 34
+        },
+        {
+          "name": "template-folder:resources/views",
+          "text": "resources/views",
+          "x": 317.6,
+          "y": 30,
+          "width": 159,
+          "height": 34
+        }
+      ],
+      "contains": "M397.1 64C397.1 87 356.3 87 356.3 110L356.3 180C356.3 207 200.3 207 200.3 234L200.3 250L200.3 256",
+      "boxes": [
+        {
+          "part": "php-folder:app",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 167.3,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "template-folder:resources/views/recipes",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 151.3,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-folder:app",
+          "to": "template-folder:resources/views/recipes",
+          "removed": false,
+          "path": "M253.3 172C253.3 203 356.9 203 356.9 234L356.9 250L356.9 248L356.9 292C356.9 297.5 253.3 297.5 253.3 303",
+          "arrow": {
+            "x": 253.3,
             "y": 310,
             "direction": "down"
           }

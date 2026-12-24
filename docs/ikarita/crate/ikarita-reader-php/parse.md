@@ -27,7 +27,7 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · 2 relations of parts inside · [`crates/reader-php/src/parse/address.rs:4`](../../../../crates/reader-php/src/parse/address.rs#L4)
 - [module `ikarita-reader-php::jobs`](jobs.md) · approximate · 1 relation of a part inside · [`crates/reader-php/src/parse/eval/chain.rs:6`](../../../../crates/reader-php/src/parse/eval/chain.rs#L6)
 
-Indirect: 21 more parts, through the parts above.
+Indirect: 22 more parts, through the parts above.
 
 ## Used by
 
@@ -48,7 +48,7 @@ Indirect: 21 more parts, through the parts above.
 - [module `ikarita-reader-php::used`](used.md) · approximate · `use` line · [`crates/reader-php/src/used.rs:7`](../../../../crates/reader-php/src/used.rs#L7)
 - [module `ikarita-reader-php::views`](views.md) · approximate · `use` line · [`crates/reader-php/src/views.rs:6`](../../../../crates/reader-php/src/views.rs#L6)
 
-Indirect: 9 more parts, through the parts above.
+Indirect: 10 more parts, through the parts above.
 
 ## Neighbours
 
@@ -56,7 +56,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 16 parts inside, 2 related parts outside and 32 relations.
+This part has 17 parts inside, 2 related parts outside and 34 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -65,7 +65,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-reader-php::parse::script`](parse/script.md) · Reads the calls of a file of routes, commands or providers in the order of the code; nothing runs. · uses 4, used by 0
-- [module `ikarita-reader-php::parse::walk`](parse/walk.md) · Walks the syntax tree of a PHP file and collects the names, calls, require lines and comments that become lines and descriptions on the map. · uses 13, used by 0
+- [module `ikarita-reader-php::parse::walk`](parse/walk.md) · Walks the syntax tree of a PHP file and collects the names, calls, require lines and comments that become lines and descriptions on the map. · uses 14, used by 0
 
 ### Row 2
 
@@ -75,7 +75,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita-reader-php::parse::address`](parse/address.md) · Finds the web addresses in PHP code, which of them a request reaches, and the local addresses with a port. · uses 2, used by 2
 - [module `ikarita-reader-php::parse::eval`](parse/eval.md) · Gives the value of a PHP expression from its tree, with the constants and the properties that the class of the file declares. · uses 4, used by 3
-- [module `ikarita-reader-php::parse::members`](parse/members.md) · Takes from a PHP class its methods, its attributes, the views that it names and the texts that name a command. · uses 3, used by 2
+- [module `ikarita-reader-php::parse::members`](parse/members.md) · Takes from a PHP class its methods, its attributes, the views that it names and the texts that name a command. · uses 4, used by 2
 - [module `ikarita-reader-php::parse::reads`](parse/reads.md) · Finds the paths that PHP code reads, as far as the text of the code fixes them. · uses 2, used by 1
 
 ### Row 4
@@ -90,5 +90,6 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 5
 
 - [module `ikarita-reader-php::parse::path`](parse/path.md) · Reads the path of a require line when its text is fixed, also with __DIR__, dirname and a constant of the file. · uses 0, used by 2
+- [module `ikarita-reader-php::parse::setting_names`](parse/setting_names.md) · Finds the names of the settings that a PHP file reads, with Config, Configure or config(), and never their values. · uses 0, used by 2
 - [module `ikarita-reader-php::parse::settings`](parse/settings.md) · Reads the settings of a PHP configuration file that returns an array. · uses 0, used by 1
 - [module `ikarita-reader-php::parse::value`](parse/value.md) · The value of a PHP expression as data: a text with a mark for each part that is not fixed, a class, a list, a closure, or a chain of calls. · uses 1, used by 4

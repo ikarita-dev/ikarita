@@ -29,13 +29,13 @@ None.
 - [module `ikarita-reader-php::parse`](parse.md) · approximate · `use` line · [`crates/reader-php/src/describe.rs:4`](../../../../crates/reader-php/src/describe.rs#L4)
 - [module `ikarita-reader-php::paths`](paths.md) · approximate · `use` line · [`crates/reader-php/src/describe.rs:5`](../../../../crates/reader-php/src/describe.rs#L5)
 
-Indirect: 19 more parts, through the parts above.
+Indirect: 20 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-php::parts`](parts.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parts.rs:10`](../../../../crates/reader-php/src/parts.rs#L10)
 
-Indirect: 24 more parts, through the parts above.
+Indirect: 25 more parts, through the parts above.
 
 ## Neighbours
 

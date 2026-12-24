@@ -31,8 +31,15 @@ None.
 
 ## Used by
 
-None.
+- [routes `routes`](../../../../routes.md) · exact · runs `POST /kitchen/oven/{oven}/open` · [`routes/kitchen.php:6`](../../../../../../../../routes/kitchen.php#L6)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pa_Pdmin___Po_Pven_Pc_Pontroller_T2ephp["PHP file OvenController.php"]:::this
+  php_app___Aroot__routes["routes routes"]:::outside
+  php_app___Aroot__routes --> php_app___Aroot__app___Ph_Pttp___Pc_Pontrollers___Pa_Pdmin___Po_Pven_Pc_Pontroller_T2ephp
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

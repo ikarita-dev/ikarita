@@ -24,7 +24,7 @@ None.
 
 - [JavaScript file `resources/js/cakes.js`](cakes~2ejs.md) · exact · import · [`resources/js/app.js:1`](../../../../../../resources/js/app.js#L1)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Used by
 

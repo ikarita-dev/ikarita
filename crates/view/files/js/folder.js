@@ -4,8 +4,7 @@
 // The counts of a folder in the change view (20a): each one that is not
 // 0, with its sign and its colour.
 function insideCounts(counts) {
-  return SUMMARY.slice(0, 3).filter(([key]) => counts[key] > 0)
-    .map(([key, cls, sign, word]) => [element('span', cls, `${sign}${counts[key]} ${word}`), ' · ']);
+  return SUMMARY.slice(0, 3).filter((key) => counts[key] > 0).map((key) => [countNode(counts, key, ''), ' · ']);
 }
 
 // `look` is { insideCount, open, items (the labels), counts (or null) }.
