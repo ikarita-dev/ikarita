@@ -6,6 +6,13 @@ use std::io::{Read, Write};
 use std::net::TcpStream;
 use std::time::Duration;
 
+/// The start of the answer of the proxy of wrangler when the Worker
+/// restarted while a request ran.
+const RESTARTED: &str = "Your worker restarted mid-request.";
+
+/// The most times that a request is sent again after a restart.
+const RESTARTS: usize = 3;
+
 /// One answer.
 #[derive(Debug)]
 pub struct Answer {
@@ -82,7 +89,23 @@ impl Request {
     }
 
     /// Sends the request to the service on `port` and reads the answer.
+    ///
+    /// The local runtime can load the Worker again shortly after its start,
+    /// because the file events of the prepared assets arrive late. Then its
+    /// proxy, not the service, answers a request that runs and asks to send
+    /// it again.
     pub fn send(&self, port: u16) -> Answer {
+        for _ in 0..RESTARTS {
+            let answer = self.send_once(port);
+            if answer.status != 503 || !answer.text().starts_with(RESTARTED) {
+                return answer;
+            }
+            eprintln!("{} {}: {RESTARTED}", self.method, self.path);
+        }
+        self.send_once(port)
+    }
+
+    fn send_once(&self, port: u16) -> Answer {
         let mut stream = TcpStream::connect(("127.0.0.1", port)).expect("a connection");
         stream
             .set_read_timeout(Some(Duration::from_secs(60)))

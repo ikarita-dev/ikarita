@@ -4,7 +4,7 @@
 use std::sync::atomic::{AtomicU32, Ordering};
 
 use super::http::{Answer, Request};
-use super::service::{OTHER_VERSION, Service, VERSION};
+use super::service::{Service, VERSION};
 
 static SENDER: AtomicU32 = AtomicU32::new(1);
 
