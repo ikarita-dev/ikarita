@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T13:34:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T13:39:55+09:00" }
 ---
 
 ## Question
@@ -653,7 +653,8 @@ D639, D679 and D700 to D710: the schedules, the services by address, the
 content and model files, the notebooks and the line from a website to the
 app beside it; `cargo install` first with Rust, D711) is prepared, and
 nothing is published. The branch starts from the merge of
-`fix/binstall-note` into `development` (b84127a6). It adds no crate: the list
+`fix/binstall-note` into `development` (b84127a6), and it has the speed test
+of D712 (9d2a9121). It adds no crate: the list
 of `.github/release/publish-new-crates.sh` is empty (its dry run says
 "nothing to publish"), and the job `crates` publishes the fifteen crates with
 Trusted Publishing. `cargo xtask view --check 0.1.0-alpha.25` passes; the
@@ -676,6 +677,10 @@ keeps format 8 and the snapshot version 10:
   - In `mixed-react-fastapi`, `open` on the old map gives exit 0, `check` of
     `0.1.0-alpha.24` on the new map gives exit 2, and a text that
     `0.1.0-alpha.24` wrote stays, with no mark that the code changed.
+- **For the lead, in the first CI run.** The speed test of the page now
+  compares with a fixed reference page on the same machine (D712, 12g). Read
+  the line `first picture on the normal machine` in the log of the job
+  `browser`: it should be near 250 ms.
 
 **What is built.** `.github/workflows/release.yml`, as
 [16b](/spec/16b-tests-release.md) says ("The release" and "The workflow
