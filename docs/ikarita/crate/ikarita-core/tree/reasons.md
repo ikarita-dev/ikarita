@@ -25,7 +25,7 @@ The doc comment:
 > Why each file has no box of its own (12d, "The reasons"; D754): what a
 > reader says, the part that has the file, the name of a known folder,
 > and what the file is by its name. A file that none of them knows says
-> that ikarita does not read it: the list never guesses.
+> that the tool does not read it: the list never guesses.
 
 ## Entry points and pages
 

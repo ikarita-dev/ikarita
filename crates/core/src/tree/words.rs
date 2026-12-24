@@ -1,17 +1,17 @@
 //! The words of the reasons (12d, "The reasons"), and what a file is by
 //! its name.
 
-use ikarita_model::LeftOutReason;
+use ikarita_model::{LeftOutReason, product_name};
 
 /// Code of a language that a reader reads, in no part.
 pub(super) const CODE: &str = "code in no part";
 /// A file that no rule knows.
-pub(super) const UNKNOWN: &str = "not read by ikarita";
+pub(super) const UNKNOWN: &str = concat!("not read by ", product_name!());
 /// A hidden file that no rule knows has no reason (D750).
 pub(super) const HIDDEN: &str = "";
 pub(super) const DOCUMENTS: &str = "documents";
 /// The committed map.
-pub(super) const MAP: &str = "the map of ikarita";
+pub(super) const MAP: &str = concat!("the map of ", product_name!());
 pub(super) const EMPTY: &str = "empty";
 pub(super) const THIRD_PARTY: &str = "third-party code";
 pub(super) const LINK: &str = "a link";

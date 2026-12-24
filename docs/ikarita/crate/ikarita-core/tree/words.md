@@ -18,7 +18,7 @@ The description file:
 
 > Holds the words of the reasons, and says what a file is by its name.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 94e2196.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 94e2196. The code changed after this text.
 
 The doc comment:
 

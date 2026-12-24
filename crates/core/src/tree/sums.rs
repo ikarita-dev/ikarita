@@ -48,7 +48,7 @@ impl Sum {
 
     /// The reason of the folder: the one of most of its files, and a second
     /// one when the first has less than half of them. `None` for a folder
-    /// with a box at or below it. What ikarita does not know counts only
+    /// with a box at or below it. What the tool does not know counts only
     /// when nothing else is there.
     pub fn reason(&self, part: impl Fn(&StableName) -> String) -> Option<String> {
         if self.has_part {
