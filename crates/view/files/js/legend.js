@@ -22,11 +22,11 @@ const VIEW_ENTRIES = {
     ['stale', 'The part changed, and its description did not.'],
     ['line m-new', 'a new relation: a "+" sign on the line'],
     ['line m-removed', 'a removed relation: a "−" sign, and the line is dashed'],
-    ['line quiet', 'a relation that did not change: quieter in this view'],
+    ['line quiet', 'a relation that did not change: quieter, or hidden in a picture with many lines'],
   ],
   impact: [
     ['box i-usedby direct', '▲ used by, direct: it uses the selected part'],
-    ['box i-usedby indirect', '▲ used by, indirect: through other parts'],
+    ['box i-usedby indirect', '▲ used by, indirect: through other parts. Point at it to see the way.'],
     ['box i-uses direct', '▼ uses, direct: the selected part uses it'],
     ['box i-uses indirect', '▼ uses, indirect: through other parts'],
   ],

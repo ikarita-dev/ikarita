@@ -132,7 +132,41 @@ function impactMarks(level, selected) {
     const direct = from || own.has(line.to);
     if (!both(own) && (direct || both(usedBy) || both(uses))) marks.set(lineKey(line.from, line.to), { uses: direct ? from : !both(usedBy), direct });
   }
-  return { seeds: own, boxes, lines: marks, usedBy: usedBy.size, uses: uses.size };
+  return { seeds: own, boxes, lines: marks, usedBy, uses, walked: lines };
+}
+
+// The shortest ways from a marked box to the selected part: the names of
+// the boxes and the keys of the lines on them (12c).
+function wayTo(impact, name) {
+  const mark = impact.boxes.get(name);
+  const boxes = new Set([name]);
+  const lines = new Set();
+  const depth = mark && (mark.uses ? impact.uses : impact.usedBy);
+  const at = (part) => (impact.seeds.has(part) ? 0 : depth.get(part));
+  for (const box of mark ? boxes : []) {
+    for (const line of impact.walked) {
+      const [near, far] = mark.uses ? [line.from, line.to] : [line.to, line.from];
+      if (far !== box || at(near) !== at(far) - 1) continue;
+      lines.add(lineKey(line.from, line.to));
+      boxes.add(near);
+    }
+  }
+  return { boxes, lines };
+}
+
+// One of these ways in words, in the direction of the lines "uses":
+// `A → B → C` (12c). `label` gives the label of a box.
+function wayWords(impact, name, label) {
+  const { uses } = impact.boxes.get(name);
+  const depth = uses ? impact.uses : impact.usedBy;
+  const way = [name];
+  for (let at = depth.get(name); at > 0; at -= 1) {
+    const last = way[way.length - 1];
+    const isNext = (part) => (at === 1 ? impact.seeds.has(part) : depth.get(part) === at - 1);
+    const line = impact.walked.find(({ from, to }) => (uses ? to === last && isNext(from) : from === last && isNext(to)));
+    way.push(uses ? line.from : line.to);
+  }
+  return (uses ? way.reverse() : way).map(label).join(' → ');
 }
 
 // The word of an impact mark on a box: `▲ used by · direct`.
