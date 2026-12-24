@@ -357,7 +357,8 @@ schedule files), PHP (the Laravel, Symfony and CakePHP apps, the Composer
 packages and the plain PHP websites, their folders and files, their class
 names and `require`, and the routes, views and commands of the three
 frameworks), Python (the Django, FastAPI and Flask apps, the
-packages and the scripts, their folders and files, and their imports) and Wrangler
+packages and the scripts, their folders and files, their imports, and the
+routes, templates and commands of the frameworks) and Wrangler
 (the data stores of the Workers, the websites that they serve, and
 their crons and queue consumers). The TypeScript and JavaScript reader
 also reads the crons of `vercel.json`. The Rust, Go, and TypeScript and
@@ -547,11 +548,20 @@ the models and modules that Django and SQLAlchemy name in a string, the
 services of the packages (also the AI services and the vector databases),
 the database engine and the static folders. An import of a name that an
 `__init__.py` repeats goes to the file that defines the name. ikarita runs
-no Python code and never opens `.env`. It does not find yet:
+no Python code and never opens `.env`. The card of a file lists the routes
+that it answers in Django, Django REST framework, FastAPI and Flask, with
+the prefix of each router, the templates that it shows, the pages of
+Streamlit, the commands of the manifest, Django, Click, Typer and Flask, and
+the tools of an MCP server. A part of a route that the code gives only when
+it runs shows as `…`. It does not find yet:
 
-- the routes, the templates and the commands of Python, the schedules, the
-  services by address, the content folders and the notebooks: later
-  releases;
+- the schedules, the services by address, the content folders and the
+  notebooks of Python: a later release;
+- the routes that a package or a function adds, for example Flask-RESTful
+  and `include("allauth.urls")`: the map shows the address or names the
+  place;
+- the commands of `argparse`, the resources and prompts of an MCP server,
+  and the tools of the older class `Server`;
 - a function that a signal, a plugin or a name in another string gives;
 - other web frameworks, for example Tornado, Sanic, Litestar and Django
   Ninja: their apps have a box, files and lines, with no word of their own;

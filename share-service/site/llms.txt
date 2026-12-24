@@ -34,8 +34,9 @@
   routes, views and commands of the three frameworks. Not yet: the
   schedules and content folders of PHP.
 - For Python: Django projects, FastAPI and Flask apps, packages and scripts,
-  with their imports, services, database engine and static folders. Not yet:
-  the routes, commands, schedules, content folders and notebooks.
+  with their imports, services, database engine and static folders, their
+  routes, templates and commands, and the tools of an MCP server. Not yet:
+  the schedules, content folders and notebooks.
 - Not covered yet: content and static folders of Go and Rust, and the
   source folder of a Wrangler file.
 

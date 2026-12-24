@@ -123,7 +123,7 @@
 <li>Each view that a file shows, for example <code>orders/show.blade.php</code>, is on its card under <strong>Entry points and pages</strong>; so is a page of Inertia. A command shows its name, for example <code>orders:close</code>.</li>
 <li>The description of a file is the <code>/** … */</code> block of its class. A block that only repeats the name, such as <code>Class Order</code>, counts as no description.</li>
 <li>A Composer package of the catalog gives the box of its service, for example <code>stripe/stripe-php</code>. The database engine comes from the configuration. When only a default names it, the card says so: the server can use another engine. {{NAME}} reads the name of the engine from <code>.env.example</code> and never opens <code>.env</code>.</li>
-<li>Not found yet: the <a href="#not-there">routes, views, commands and schedules of PHP</a>. So the map does not show which address of the website reaches a controller.</li>
+<li>Not found yet: the <a href="#not-there">schedules of PHP</a>.</li>
 </ul>
 </section>
 <section aria-labelledby="python">
@@ -133,6 +133,8 @@
 <li>The known files of Django have their own words, for example <code>Django models</code> and <code>Django views</code>, and so have a <code>FastAPI router</code>, a <code>Flask blueprint</code> and the files with <code>database models</code>. The tests, the migrations and a virtual environment have no box.</li>
 <li>Each import gives a line, also one inside a function or only for types. An <code>__init__.py</code> that only repeats names has no box: the line goes to the file that defines the name.</li>
 <li>A model or a module that Django names in a string, for example <code>ForeignKey("customers.Customer")</code> or <code>include("orders.urls")</code>, gives a dashed line.</li>
+<li>Each route is an entry point of the file that answers, for example <code>GET /api/v1/items/{id}</code>, at the line of its function. {{NAME}} follows the prefix of each router of FastAPI, each blueprint of Flask, and each <code>include</code> and router of Django. <code>ANY</code> says that the code names no method, <code>ANY /accounts/*</code> that a package answers there, and <code>…</code> that the code gives a part only when it runs.</li>
+<li>The templates that a view shows and the pages of Streamlit are on the card of the file, and so are the commands, as a person types them (<code>manage.py close_orders</code>, <code>parcel send</code>), and the tools of an MCP server (<code>tool find</code>).</li>
 <li>The description of a file is its docstring, or the docstring of its one class. A docstring that only repeats the name counts as no description.</li>
 <li>A package of the catalog gives the box of its service, for example <code>anthropic</code>, <code>stripe</code> or <code>qdrant-client</code>. The database engine comes from the settings. When only a default names it, the card says so. {{NAME}} never opens <code>.env</code>.</li>
 </ul>
@@ -166,13 +168,13 @@
 <li>a static folder that a configuration of the framework moves</li>
 <li>pages that show a content folder through more than 6 steps, or with no line of the map</li>
 <li>static and content folders of Go and Rust code</li>
-<li>content folders of PHP code</li>
+<li>content folders of PHP and Python code</li>
 </ul>
 <p>For Rust, it also does not look for code inside macro calls, relations through a re-export, a glob import or a method call, and code that a <code>cfg</code> condition or a feature turns off.</p>
 <p>For TypeScript and JavaScript, it does not find yet the routes of Express, Hono, Fastify, Remix and React Router, the server routes of Nuxt, the code that uses a database of Cloudflare, and the template of a Vue, Svelte or Astro component.</p>
 <p>For Ruby, it does not find yet the routes that a gem adds with a method, the content of a template, the tables and the queries of Active Record, a schedule in code, and a constant that Ruby finds through an ancestor or by a name in a string.</p>
 <p>For PHP, it does not find yet the routes that a package adds, the routes of a framework other than Laravel, Symfony and CakePHP, the schedules, the services by address, the content of a template, and a class that a service container, a facade, a hook of WordPress or a name in a string gives.</p>
-<p>For Python, it does not find yet the routes, the templates, the commands, the schedules, the services by address, the content folders, the notebooks, and a function that a signal or a plugin gives.</p>
+<p>For Python, it does not find yet the schedules, the services by address, the content folders, the notebooks, the routes that a package or a function adds, the commands of <code>argparse</code>, the resources and prompts of an MCP server, and a function that a signal or a plugin gives.</p>
 <p>The line at the bottom of the first picture names the languages that {{NAME}} cannot read, for example <code>not read: Shell 10 files</code>.</p>
 <p>When a limit applies to one place in the code, for example a file with a syntax error, the card of that part shows it under <strong>Not looked for here</strong>. The first page of the map, <code>docs/{{NAME}}/README.md</code>, lists each limit of your map.</p>
 </section>

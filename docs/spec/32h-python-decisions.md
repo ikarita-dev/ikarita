@@ -4,7 +4,7 @@ title: "ikarita spec 32h — the Python reader: the decisions for the lead, the 
 description: "The open decisions of the Python reader, each with the recommendation, the choice that the spec has and what would change with the other choice; the proposed rows D610 to D640; what stays out of all three releases and which platforms are not covered; the pages of the official documentation behind each rule with their versions; the public repositories of the measures; and what the author did not verify. The last of eight files on the Python reader. A draft."
 tags: [ikarita, spec, python, issue-10]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T00:44:43+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T09:56:24+09:00" }
 ---
 
 This file is the last of eight files on the Python reader (issue 10).
