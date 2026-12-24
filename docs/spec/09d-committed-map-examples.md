@@ -62,7 +62,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - pages that show a content folder through more than 6 steps, or with no line of the map
 - services that the code reaches by an address from configuration or a variable
 - static folders of Go code in a library other than net/http, Gin, Echo and Fiber
-- static folders of Rust code in a library other than tower-http, Actix, Rocket, Warp, rust-embed and include\_dir
+- static folders of Rust code in a library other than tower-http, Actix, Rocket, Warp, rust-embed and include_dir
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 - whether a Tauri command is registered
