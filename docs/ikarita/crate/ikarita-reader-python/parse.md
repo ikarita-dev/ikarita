@@ -58,7 +58,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 22 parts inside, 2 related parts outside and 56 relations.
+This part has 23 parts inside, 2 related parts outside and 60 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -73,7 +73,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 2
 
 - [module `ikarita-reader-python::parse::top`](parse/top.md) · Finds the names that a file gives at its top level, and says if an __init__.py only repeats names of other files. · uses 6, used by 1
-- [module `ikarita-reader-python::parse::walk`](parse/walk.md) · Visits each node of a parsed file one time and collects its facts. · uses 15, used by 4
+- [module `ikarita-reader-python::parse::walk`](parse/walk.md) · Visits each node of a parsed file one time and collects its facts. · uses 16, used by 4
 
 ### Row 3
 
@@ -93,13 +93,17 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 5
 
-- [module `ikarita-reader-python::parse::returns`](parse/returns.md) · Finds the parameter at the end of each value of a small function, so that the end of a path stays known. · uses 1, used by 1
+- [module `ikarita-reader-python::parse::returns`](parse/returns.md) · Finds the parameter at the end of each value of a small function, so that the end of a path stays known. · uses 2, used by 1
 
 ### Row 6
 
-- [module `ikarita-reader-python::parse::collect`](parse/collect.md) · Keeps the calls, the strings and the value of each name of a file, for the addresses and the paths. · uses 0, used by 4
+- [module `ikarita-reader-python::parse::collect`](parse/collect.md) · Keeps the calls, the strings and the value of each name of a file, for the addresses and the paths. · uses 1, used by 4
+- [module `ikarita-reader-python::parse::names`](parse/names.md) · Reads the imports of a file and says what each local name stands for. · uses 1, used by 11
+
+### Row 7
+
 - [module `ikarita-reader-python::parse::doc`](parse/doc.md) · Turns a docstring into a description: it cleans the spaces and drops a title, the sections of arguments and a licence. · uses 0, used by 2
 - [module `ikarita-reader-python::parse::errors`](parse/errors.md) · Finds the errors of a parsed file and the part that still counts, and knows the two gaps of the grammar. · uses 0, used by 1
-- [module `ikarita-reader-python::parse::names`](parse/names.md) · Reads the imports of a file and says what each local name stands for. · uses 0, used by 11
+- [module `ikarita-reader-python::parse::nodes`](parse/nodes.md) · The nodes of a tree as one list: a tree is walked one time, and each rule goes over the list, because a walk of tree-sitter costs more than a parse of a small file and its search of a parent starts at the root. · uses 0, used by 4
 - [module `ikarita-reader-python::parse::script`](parse/script.md) · Reads the packages in the inline metadata of a script. · uses 0, used by 2
 - [module `ikarita-reader-python::parse::setup`](parse/setup.md) · Reads the fixed texts of the call in a setup.py. · uses 0, used by 3

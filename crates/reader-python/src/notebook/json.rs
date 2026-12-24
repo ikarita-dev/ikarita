@@ -49,6 +49,13 @@ impl<'t> Json<'t> {
         self.take(b'"')?;
         let (start, line) = (self.at, self.line);
         let bytes = self.text.as_bytes();
+        // A picture in an output is one long string with no escape: the
+        // search of one character goes over it many bytes at a time.
+        let rest = self.text.get(start..)?;
+        let simple = rest.split('"').next().unwrap_or(rest);
+        if !simple.contains('\\') && !simple.contains('\n') {
+            self.at += simple.len();
+        }
         loop {
             match bytes.get(self.at)? {
                 b'"' => break,

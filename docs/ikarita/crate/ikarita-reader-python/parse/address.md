@@ -28,6 +28,8 @@ None.
 - [module `ikarita-reader-python::parse::collect`](collect.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-python/src/parse/address.rs:3`](../../../../../crates/reader-python/src/parse/address.rs#L3)
 - [module `ikarita-reader-python::parse::names`](names.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-python/src/parse/address.rs:4`](../../../../../crates/reader-python/src/parse/address.rs#L4)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
 - [module `ikarita-reader-python::parse::reads`](reads.md) · approximate · `use` line · [`crates/reader-python/src/parse/reads.rs:4`](../../../../../crates/reader-python/src/parse/reads.rs#L4)

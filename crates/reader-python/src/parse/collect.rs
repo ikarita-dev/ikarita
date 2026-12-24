@@ -1,7 +1,8 @@
 use std::collections::HashMap;
 
-use tree_sitter::{Node, Tree};
+use tree_sitter::Node;
 
+use super::nodes::{Item, Nodes};
 use super::{bare, children, text};
 
 /// The most calls and the most strings of one file.
@@ -32,23 +33,8 @@ pub(super) struct Collector<'t, 's> {
     pub strings: Vec<(Node<'t>, bool)>,
 }
 
-/// True for a string that stands alone: a docstring or a comment.
-pub(super) fn is_alone(string: Node<'_>) -> bool {
-    string
-        .parent()
-        .is_some_and(|parent| parent.kind() == "expression_statement")
-}
-
-/// True for a statement inside an `if` or a `try` of its function.
-fn is_choice(node: Node<'_>) -> bool {
-    let above = std::iter::successors(node.parent(), Node::parent);
-    above
-        .take_while(|node| !matches!(node.kind(), "function_definition" | "class_definition"))
-        .any(|node| matches!(node.kind(), "if_statement" | "try_statement"))
-}
-
 impl<'t, 's> Collector<'t, 's> {
-    pub(super) fn new(tree: &'t Tree, source: &'s str, limit: usize) -> Self {
+    pub(super) fn new(nodes: &Nodes<'t>, source: &'s str) -> Self {
         let mut found = Collector {
             source,
             scopes: vec![Scope {
@@ -59,61 +45,51 @@ impl<'t, 's> Collector<'t, 's> {
             calls: Vec::new(),
             strings: Vec::new(),
         };
-        let mut cursor = tree.walk();
-        // The places that the cursor is in, each with its depth.
-        let mut open: Vec<(usize, u32)> = vec![(0, 0)];
-        loop {
-            let node = cursor.node();
-            let full = found.calls.len() + found.strings.len() >= ITEMS;
-            let depth = cursor.depth();
+        // The places that the walk is in, each with its depth.
+        let mut open: Vec<(usize, usize)> = vec![(0, 0)];
+        nodes.each(|item, _| {
+            while open.len() > 1 && open.last().is_some_and(|(_, depth)| *depth >= item.depth) {
+                open.pop();
+            }
             let scope = open.last().map_or(0, |(scope, _)| *scope);
-            let deeper = node.start_byte() < limit
-                && !full
-                && (depth == 0 || !node.is_error())
-                && found.node(node, scope, depth, &mut open);
-            if deeper && cursor.goto_first_child() {
-                continue;
-            }
-            loop {
-                while open.len() > 1 && open.last().is_some_and(|(_, at)| *at >= cursor.depth()) {
-                    open.pop();
-                }
-                if cursor.goto_next_sibling() {
-                    break;
-                }
-                if !cursor.goto_parent() {
-                    return found;
-                }
-            }
-        }
+            let full = found.calls.len() + found.strings.len() >= ITEMS;
+            !full && found.node(nodes, item, scope, &mut open)
+        });
+        found
     }
 
     /// Keeps one node; false when its children give nothing.
     fn node(
         &mut self,
-        node: Node<'t>,
+        nodes: &Nodes<'t>,
+        item: &Item<'t>,
         scope: usize,
-        depth: u32,
-        open: &mut Vec<(usize, u32)>,
+        open: &mut Vec<(usize, usize)>,
     ) -> bool {
-        match node.kind() {
+        let node = item.node;
+        match item.kind {
             "comment" | "import_statement" | "import_from_statement" => return false,
             "string" | "concatenated_string" => {
-                if !is_alone(node) {
-                    let more = node.parent().is_some_and(|parent| {
-                        parent.kind() == "binary_operator"
-                            && parent.child_by_field_name("left").map(|left| left.id())
+                let parent = nodes.above(item).next();
+                // One that stands alone is a docstring or a comment.
+                if parent.is_none_or(|parent| parent.kind != "expression_statement") {
+                    let more = parent.is_some_and(|parent| {
+                        parent.kind == "binary_operator"
+                            && parent
+                                .node
+                                .child_by_field_name("left")
+                                .map(|left| left.id())
                                 == Some(node.id())
                     });
                     self.strings.push((node, more));
                 }
                 // An f-string can hold a call. The parts of a string in
                 // several parts are one string.
-                return node.kind() == "string" && node.named_child_count() > 1;
+                return item.kind == "string" && node.named_child_count() > 1;
             }
             "call" => self.calls.push((node, scope)),
             "class_definition" | "function_definition" | "lambda" => {
-                let class = if node.kind() == "class_definition" {
+                let class = if item.kind == "class_definition" {
                     let name = node.child_by_field_name("name");
                     name.map_or("", |name| text(name, self.source))
                 } else {
@@ -123,18 +99,23 @@ impl<'t, 's> Collector<'t, 's> {
                     above: scope,
                     class,
                 });
-                open.push((self.scopes.len() - 1, depth));
+                open.push((self.scopes.len() - 1, item.depth));
             }
             "decorated_definition" => self.property(node, scope),
             "assignment" | "named_expression" | "default_parameter" | "typed_default_parameter" => {
-                self.assignment(node, scope)
+                // A value in an `if` or a `try` of its function.
+                let choice = nodes
+                    .above(item)
+                    .take_while(|up| !matches!(up.kind, "function_definition" | "class_definition"))
+                    .any(|up| matches!(up.kind, "if_statement" | "try_statement"));
+                self.assignment(node, scope, choice);
             }
             _ => {}
         }
         true
     }
 
-    fn assignment(&mut self, node: Node<'t>, scope: usize) {
+    fn assignment(&mut self, node: Node<'t>, scope: usize, choice: bool) {
         let left = node
             .child_by_field_name("left")
             .or_else(|| node.child_by_field_name("name"));
@@ -156,7 +137,6 @@ impl<'t, 's> Collector<'t, 's> {
             _ => return,
         };
         // A value in an `if` after one outside it: the first is the default.
-        let choice = is_choice(node);
         self.values
             .entry((scope, name))
             .and_modify(|value| {

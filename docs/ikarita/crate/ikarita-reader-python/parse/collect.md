@@ -24,7 +24,7 @@ None.
 
 ## Uses
 
-None.
+- [module `ikarita-reader-python::parse::nodes`](nodes.md) · approximate · `use` line · [`crates/reader-python/src/parse/collect.rs:5`](../../../../../crates/reader-python/src/parse/collect.rs#L5)
 
 ## Used by
 
@@ -41,10 +41,12 @@ Indirect: 6 more parts, through the parts above.
 flowchart TB
   crate__ikarita_reader_python__parse__address["module address"]
   crate__ikarita_reader_python__parse__collect["module collect"]:::this
+  crate__ikarita_reader_python__parse__nodes["module nodes"]
   crate__ikarita_reader_python__parse__reads["module reads"]
   crate__ikarita_reader_python__parse__returns["module returns"]
   crate__ikarita_reader_python__parse__walk["module walk"]
   crate__ikarita_reader_python__parse__address -.-> crate__ikarita_reader_python__parse__collect
+  crate__ikarita_reader_python__parse__collect -.-> crate__ikarita_reader_python__parse__nodes
   crate__ikarita_reader_python__parse__reads -.-> crate__ikarita_reader_python__parse__collect
   crate__ikarita_reader_python__parse__returns -.-> crate__ikarita_reader_python__parse__collect
   crate__ikarita_reader_python__parse__walk -.-> crate__ikarita_reader_python__parse__collect

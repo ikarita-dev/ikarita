@@ -31,12 +31,12 @@ None.
 - [module `ikarita-reader-python::parse::names`](names.md) · approximate · `use` line · [`crates/reader-python/src/parse/classes.rs:8`](../../../../../crates/reader-python/src/parse/classes.rs#L8)
 - [module `ikarita-reader-python::parse::web`](web.md) · approximate · `use` line · [`crates/reader-python/src/parse/classes.rs:9`](../../../../../crates/reader-python/src/parse/classes.rs#L9)
 
-Indirect: 13 more parts, through the parts above.
+Indirect: 14 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-python::parse::top`](top.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/top.rs:9`](../../../../../crates/reader-python/src/parse/top.rs#L9)
-- [module `ikarita-reader-python::parse::walk`](walk.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/walk.rs:14`](../../../../../crates/reader-python/src/parse/walk.rs#L14)
+- [module `ikarita-reader-python::parse::walk`](walk.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/walk.rs:15`](../../../../../crates/reader-python/src/parse/walk.rs#L15)
 
 Indirect: 4 more parts, through the parts above.
 

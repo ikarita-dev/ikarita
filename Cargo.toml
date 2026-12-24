@@ -187,3 +187,10 @@ opt-level = 3
 
 [profile.dev.package.ikarita-reader-python]
 opt-level = 3
+
+# The hash of each file (07a). Unoptimized, the hash of the 44 MB of
+# notebooks of the speed test takes longer than their parse, and most on a
+# processor with no instruction for SHA-256: the test then measures the
+# build and not the tool.
+[profile.dev.package.sha2]
+opt-level = 3
