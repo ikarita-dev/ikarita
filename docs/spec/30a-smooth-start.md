@@ -1,10 +1,10 @@
 ---
 type: Spec
-title: "ikarita spec 30a — the smooth start: the install script, cargo binstall, llms.txt and the prompt for an agent"
-description: "How a person or a coding agent goes from nothing to a map with no Rust toolchain and no guess: the order of the ways to install, the install script at https://ikarita.dev/install.sh (its choices, its checks, its messages and its variables), the metadata of cargo binstall, the page https://ikarita.dev/llms.txt for agents, the section of the skill that says how to show the map to a person, the prompt for an agent on the site, the platforms covered and not covered, and the tests."
+title: "ikarita spec 30a — the smooth start: the install script, cargo binstall and llms.txt"
+description: "How a person or a coding agent goes from nothing to a map with no Rust toolchain and no guess: the order of the ways to install, the install script at https://ikarita.dev/install.sh (its choices, its checks, its messages and its variables), the metadata of cargo binstall, the page https://ikarita.dev/llms.txt for agents, the section of the skill that says how to show the map to a person, the way with an agent (30b), the platforms covered and not covered, and the tests."
 tags: [ikarita, spec, install, site, skill]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:53:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T10:04:03+09:00" }
 ---
 
 This file specifies the smooth start: a person, or a coding agent for a
@@ -19,9 +19,10 @@ map. So the first minutes count as much as the map.
 
 # The ways to install, in their order (D530)
 
-The guide (`/guide/`, section `Install`), the home page (section
-`Install`) and the README (section `Install`) show the ways in this
-order:
+Before each way by hand comes the way with an agent (D690,
+[30b](/spec/30b-agent-install.md)). The guide (`/guide/`, section
+`By hand`), the home page (section `Install`, `Or do it yourself`) and the
+README (section `Install`) then show the ways by hand in this order:
 
 1. **The install script**, for macOS and Linux:
    `curl -fsSL https://ikarita.dev/install.sh | sh`. It needs no Rust.
@@ -224,7 +225,8 @@ person sends to the site. It says:
 - the rules of "Show the map to the person" (below), in short form, with
   the reason: `open` and `share` make the map themselves, and
   `ikarita map` writes it into the repository (D551);
-- the links to the guide and to the repository.
+- at the top, that `setup.md` is the way to install ikarita for a person
+  (D695), and at the end the links to it, to the guide and to the repository.
 
 # The skill: "Show the map to the person" (D537)
 
@@ -251,27 +253,22 @@ template` opens a browser, for a person" (`0.1.0-alpha.19` removed that
 command, D590). The limit of the text goes
 from 100 to 115 lines (15, 10e).
 
-# The prompt for an agent (D538, D551)
+# The way with an agent (D690 to D698)
 
-The home page (section `Install`) and the guide page
-`Use it with your agent` (its first section, `Prompt for your agent`)
-show this text in a block with a `Copy` button. The page `Start` links
-to it.
+The first way to install is the agent of the person: it reads
+`https://ikarita.dev/setup.md` and follows it. The runbook, the line to
+paste and its places on the site are in
+[The install by an agent](/spec/30b-agent-install.md). That file replaces
+the prompt of D538 and D551, which named `llms.txt` and the commands.
 
-```text
-Read https://ikarita.dev/llms.txt. If `ikarita` is not installed, install it with the install script that the page gives. Then, in each repository that I name, run `ikarita open` to show me the map, and `ikarita share` to give me a link I can copy. Both make the map from the code and change no file. Do not run `ikarita map`: it writes the map into the repository.
-```
-
-The text names the commands and says why the agent does not run
-`ikarita map` (D551): a reader asked how `open` and `share` work with no
-`map`. They make the map themselves, from the code. They change no file of
-the working folder: `open` keeps the time of the last look and the cache
-of the compared map inside the folder `.git` (13a), its page is in the
+`open` and `share` make the map themselves, from the code. They change no
+file of the working folder: `open` keeps the time of the last look and the
+cache of the compared map inside the folder `.git` (13a), its page is in the
 cache folder of the user (10c), and `share` keeps the record of its links
 in the data folder of the user (14c). In a repository that already has
 `docs/ikarita/`, both also install the hooks and the merge driver, inside
 `.git`, when they are missing, as `map` and `check` do, but not in CI
-(11b); `llms.txt` and the guide page say it.
+(11b); `llms.txt`, `setup.md` and the guide say it.
 
 # The service (D539)
 
@@ -316,10 +313,10 @@ in the data folder of the user (14c). In a repository that already has
    `cargo binstall --manifest-path . ikarita@<version> --dry-run` (the
    metadata of the checkout and the archives of a published release).
 4. **The site** (14e, "Tests", 6, in Chromium, Firefox and WebKit): the
-   routes `/install.sh` and `/llms.txt` and their type; `Copy` of the
-   prompt and of each install command; the order of the ways; the page
-   `Start` links to the prompt; no sideways scroll, nothing cut, and
-   the contrast of AA of the new blocks.
+   routes `/install.sh` and `/llms.txt` and their type; `Copy` of each
+   install command; the order of the ways; no sideways scroll, nothing
+   cut, and the contrast of AA. The way with an agent has its own tests
+   (30b).
 5. **The service** (`share-service/src/site_tests.rs`): the two routes and
    their type.
 6. **The skill** (10e, "The tests of the skill"): the new command span
@@ -338,14 +335,15 @@ in the data folder of the user (14c). In a repository that already has
 | D535 | cargo binstall |
 | D536 | The page for agents: /llms.txt |
 | D537 | The skill: "Show the map to the person" |
-| D538 | The prompt for an agent |
+| D538 | The way with an agent (changed by D691) |
 | D539 | The service |
 | D540, D550 | Tests |
-| D551 | The prompt for an agent; The page for agents: /llms.txt |
+| D551 | The way with an agent (changed by D691); The page for agents: /llms.txt |
 
 # Related
 
 - [The shared page and the pages of the service](/spec/14e-shared-page.md)
+- [The install by an agent](/spec/30b-agent-install.md)
 - [The skill](/spec/15-skill.md)
 - [The commands: open, skill, share and hook](/spec/10c-commands-open-skill.md)
 - [The repository of ikarita](/spec/16a-repository.md)
