@@ -29,7 +29,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 28 relations of parts inside · [`crates/reader-python/Cargo.toml:11`](../../../crates/reader-python/Cargo.toml#L11)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 30 relations of parts inside · [`crates/reader-python/Cargo.toml:11`](../../../crates/reader-python/Cargo.toml#L11)
 
 ## Used by
 
@@ -49,7 +49,7 @@ flowchart TB
 
 ## Inside
 
-This part has 22 parts inside, 1 related part outside and 115 relations.
+This part has 23 parts inside, 1 related part outside and 123 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -62,21 +62,22 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [module `ikarita-reader-python::entry_points`](ikarita-reader-python/entry_points.md) · Adds the routes, the pages, the commands and the tools of Python to the parts that answer them. · uses 8, used by 1
+- [module `ikarita-reader-python::entry_points`](ikarita-reader-python/entry_points.md) · Adds the routes, the pages, the commands and the tools of Python to the parts that answer them. · uses 9, used by 1
 - [module `ikarita-reader-python::lines`](ikarita-reader-python/lines.md) · Draws the lines between Python files: the exact ones from imports, the dashed ones from names in strings, and the ones between Apps from the manifests. · uses 9, used by 1
-- [module `ikarita-reader-python::services`](ikarita-reader-python/services.md) · Finds the outside services and the databases that Python code declares and uses, and the variables that it reads. · uses 11, used by 1
-- [module `ikarita-reader-python::strings`](ikarita-reader-python/strings.md) · Finds the files of the models, modules and classes that a framework takes as a name in a string. · uses 6, used by 1
+- [module `ikarita-reader-python::pages`](ikarita-reader-python/pages.md) · Finds the templates that the code of Django, Flask and FastAPI shows. · uses 7, used by 1
 
 ### Row 3
 
 - [module `ikarita-reader-python::parts`](ikarita-reader-python/parts.md) · Makes the parts of a Python App: its box, its folders and its files, with their words, labels and descriptions. · uses 9, used by 6
-- [module `ikarita-reader-python::routes`](ikarita-reader-python/routes.md) · Collects the routes of the Python frameworks and the entries of what the code does not say. · uses 6, used by 1
-- [module `ikarita-reader-python::statics`](ikarita-reader-python/statics.md) · Finds the static folders of Django, Flask and FastAPI. · uses 7, used by 1
+- [module `ikarita-reader-python::routes`](ikarita-reader-python/routes.md) · Collects the routes of the Python frameworks and the entries of what the code does not say. · uses 6, used by 2
+- [module `ikarita-reader-python::services`](ikarita-reader-python/services.md) · Finds the outside services and the databases that Python code declares and uses, and the variables that it reads. · uses 11, used by 1
+- [module `ikarita-reader-python::statics`](ikarita-reader-python/statics.md) · Finds the static folders of Django, Flask and FastAPI. · uses 7, used by 2
+- [module `ikarita-reader-python::strings`](ikarita-reader-python/strings.md) · Finds the files of the models, modules and classes that a framework takes as a name in a string. · uses 6, used by 1
 
 ### Row 4
 
 - [module `ikarita-reader-python::databases`](ikarita-reader-python/databases.md) · Finds the one database engine of a Python App: from the settings of Django, a fixed address, a driver, .env.example or a default. · uses 6, used by 1
-- [module `ikarita-reader-python::look`](ikarita-reader-python/look.md) · Follows a name of the code to its value, its object, its function or its class, also in another file. · uses 5, used by 2
+- [module `ikarita-reader-python::look`](ikarita-reader-python/look.md) · Follows a name of the code to its value, its object, its function or its class, also in another file. · uses 5, used by 3
 - [module `ikarita-reader-python::run`](ikarita-reader-python/run.md) · Runs the reader: it finds the Apps, parses the kept files, and brings back a left-out file that kept code imports. · uses 6, used by 10
 - [module `ikarita-reader-python::words`](ikarita-reader-python/words.md) · Gives each App and part its word, for example FastAPI app, Django models or Flask blueprint, and the App its tags. · uses 6, used by 3
 
@@ -88,9 +89,9 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 6
 
-- [module `ikarita-reader-python::entries`](ikarita-reader-python/entries.md) · Holds the texts that say what the map did not look for in Python code. · uses 2, used by 4
+- [module `ikarita-reader-python::entries`](ikarita-reader-python/entries.md) · Holds the texts that say what the map did not look for in Python code. · uses 2, used by 5
 - [module `ikarita-reader-python::keep`](ikarita-reader-python/keep.md) · Decides which Python files are on the map, and why each other one is left out: tests, migrations, virtual environments, scripts, generated code. · uses 3, used by 4
 - [module `ikarita-reader-python::kinds`](ikarita-reader-python/kinds.md) · Declares the kinds of the Python parts: the App, the folder and the file. · uses 1, used by 4
 - [module `ikarita-reader-python::manifest`](ikarita-reader-python/manifest.md) · Holds the facts of the manifest of a Python App: its name, its description, its packages and the folders where a module name starts. · uses 2, used by 7
-- [module `ikarita-reader-python::parse`](ikarita-reader-python/parse.md) · Holds what the reader takes from one Python file, and starts the parse with tree-sitter. · uses 1, used by 13
-- [module `ikarita-reader-python::paths`](ikarita-reader-python/paths.md) · Knows the files and folders of the repository, and which file is Python code. · uses 1, used by 16
+- [module `ikarita-reader-python::parse`](ikarita-reader-python/parse.md) · Holds what the reader takes from one Python file, and starts the parse with tree-sitter. · uses 1, used by 14
+- [module `ikarita-reader-python::paths`](ikarita-reader-python/paths.md) · Knows the files and folders of the repository, and which file is Python code. · uses 1, used by 17

@@ -27,6 +27,13 @@ No description yet.
 - REST `POST /<language>/tickets/<int:pk>/` · [Django views `tickets/views.py`](tickets/views~2epy.md) · [`tickets/views.py:35`](../../../../tickets/views.py#L35)
 - REST `POST /<language>/tickets/<int:pk>/cancel/` · [Django views `tickets/views.py`](tickets/views~2epy.md) · [`tickets/views.py:26`](../../../../tickets/views.py#L26)
 - REST `POST /<language>/tickets/buy/` · [Django views `tickets/views.py`](tickets/views~2epy.md) · [`tickets/views.py:45`](../../../../tickets/views.py#L45)
+- Page `tickets/bought.html` · [Django views `tickets/views.py`](tickets/views~2epy.md) · [`tickets/templates/tickets/bought.html`](../../../../tickets/templates/tickets/bought.html)
+- Page `tickets/buy.html` · [Django views `tickets/views.py`](tickets/views~2epy.md) · [`tickets/templates/tickets/buy.html`](../../../../tickets/templates/tickets/buy.html)
+- Page `tickets/cancelled.html` · [Django views `tickets/views.py`](tickets/views~2epy.md) · [`tickets/templates/tickets/cancelled.html`](../../../../tickets/templates/tickets/cancelled.html)
+- Page `tickets/cancelled.txt` · [Django views `tickets/views.py`](tickets/views~2epy.md) · [`tickets/templates/tickets/cancelled.txt`](../../../../tickets/templates/tickets/cancelled.txt)
+- Page `tickets/edit.html` · [Django views `tickets/views.py`](tickets/views~2epy.md) · [`tickets/templates/tickets/edit.html`](../../../../tickets/templates/tickets/edit.html)
+- Page `tickets/home.html` · [Django views `tickets/views.py`](tickets/views~2epy.md) · [`tickets/templates/tickets/home.html`](../../../../tickets/templates/tickets/home.html)
+- Page `tickets/ticket_list.html` · [Django views `tickets/views.py`](tickets/views~2epy.md) · [`tickets/templates/tickets/ticket_list.html`](../../../../tickets/templates/tickets/ticket_list.html)
 
 ## Uses
 

@@ -21,6 +21,7 @@ No description yet.
 - REST `ANY /accounts/*` · [Django URLs `ferry/urls.py`](ferry/urls~2epy.md) · [`ferry/urls.py:15`](../../../../ferry/urls.py#L15)
 - REST `ANY /admin/*` · [Django URLs `ferry/urls.py`](ferry/urls~2epy.md) · [`ferry/urls.py:14`](../../../../ferry/urls.py#L14)
 - REST `GET /about/` · [Django URLs `ferry/urls.py`](ferry/urls~2epy.md) · [`ferry/urls.py:18`](../../../../ferry/urls.py#L18)
+- Page `about.html` · [Django URLs `ferry/urls.py`](ferry/urls~2epy.md) · [`templates/about.html`](../../../../templates/about.html)
 
 ## Uses
 

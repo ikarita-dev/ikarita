@@ -22,6 +22,8 @@ x-ikarita-format: "1"
 - REST `GET /contact` · [`library/pages.py:14`](../../../../../library/pages.py#L14)
 - REST `GET /index` · [`library/pages.py:9`](../../../../../library/pages.py#L9)
 - REST `POST /contact` · [`library/pages.py:14`](../../../../../library/pages.py#L14)
+- Page `contact.html` · [`library/templates/contact.html`](../../../../../library/templates/contact.html)
+- Page `index.html` · [`library/templates/index.html`](../../../../../library/templates/index.html)
 
 ## Uses
 

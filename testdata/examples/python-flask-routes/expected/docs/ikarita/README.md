@@ -30,6 +30,8 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - static and content folders of Go and Rust code
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
+- views with a name that is not a fixed text
+  - [`library/pages.py:16`](../../library/pages.py#L16)
 
 ## Descriptions
 

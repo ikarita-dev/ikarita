@@ -41,6 +41,11 @@
         "part": "python-folder:booking",
         "boxes": [],
         "lines": []
+      },
+      {
+        "part": "python-folder:report",
+        "boxes": [],
+        "lines": []
       }
     ]
   },
@@ -249,6 +254,10 @@
             "mark": "uses-direct"
           },
           {
+            "part": "python-file:booking/pages.py",
+            "mark": "uses-direct"
+          },
+          {
             "part": "python-folder:booking/routers",
             "mark": "uses-direct"
           }
@@ -286,6 +295,11 @@
           },
           {
             "from": "python-file:booking/main.py",
+            "to": "python-file:booking/pages.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:booking/main.py",
             "to": "python-folder:booking/routers",
             "mark": "uses-direct"
           },
@@ -298,6 +312,22 @@
             "from": "python-folder:booking/routers",
             "to": "python-file:booking/config.py",
             "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:booking/pages.py",
+        "boxes": [
+          {
+            "part": "python-file:booking/main.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:booking/main.py",
+            "to": "python-file:booking/pages.py",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -627,6 +657,41 @@
             "mark": "uses-direct"
           }
         ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:report",
+    "selected": [
+      {
+        "part": "python-file:report/app.py",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "python-folder:report",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "python-folder:report/pages",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "python-folder:report/pages",
+    "selected": [
+      {
+        "part": "python-file:report/pages/1_Rooms.py",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "python-folder:report/pages",
+        "boxes": [],
+        "lines": []
       }
     ]
   }

@@ -398,7 +398,16 @@
           }
         }
       ],
-      "pages": [],
+      "pages": [
+        {
+          "label": "about.html",
+          "pattern": "django-template",
+          "place": {
+            "path": "templates/about.html",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "ferry/urls.py",
         "line": null
@@ -585,7 +594,64 @@
           }
         }
       ],
-      "pages": [],
+      "pages": [
+        {
+          "label": "tickets/bought.html",
+          "pattern": "django-template",
+          "place": {
+            "path": "tickets/templates/tickets/bought.html",
+            "line": null
+          }
+        },
+        {
+          "label": "tickets/buy.html",
+          "pattern": "django-template",
+          "place": {
+            "path": "tickets/templates/tickets/buy.html",
+            "line": null
+          }
+        },
+        {
+          "label": "tickets/cancelled.html",
+          "pattern": "django-template",
+          "place": {
+            "path": "tickets/templates/tickets/cancelled.html",
+            "line": null
+          }
+        },
+        {
+          "label": "tickets/cancelled.txt",
+          "pattern": "django-template",
+          "place": {
+            "path": "tickets/templates/tickets/cancelled.txt",
+            "line": null
+          }
+        },
+        {
+          "label": "tickets/edit.html",
+          "pattern": "django-template",
+          "place": {
+            "path": "tickets/templates/tickets/edit.html",
+            "line": null
+          }
+        },
+        {
+          "label": "tickets/home.html",
+          "pattern": "django-template",
+          "place": {
+            "path": "tickets/templates/tickets/home.html",
+            "line": null
+          }
+        },
+        {
+          "label": "tickets/ticket_list.html",
+          "pattern": "django-template",
+          "place": {
+            "path": "tickets/templates/tickets/ticket_list.html",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "tickets/views.py",
         "line": null
@@ -879,6 +945,13 @@
     {
       "text": "the difference between a read and a write",
       "place": null
+    },
+    {
+      "text": "views with a name that is not a fixed text",
+      "place": {
+        "path": "tickets/views.py",
+        "line": 21
+      }
     }
   ],
   "leftOut": [

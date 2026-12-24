@@ -34,7 +34,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-4 of 16 parts have no description.
+6 of 21 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
@@ -42,6 +42,8 @@ The description of a part is its entry in `docs/ikarita/descriptions/`, else its
 - [JavaScript file `static/app.js`](js-app/static/app~2ejs.md) · [`static/app.js`](../../static/app.js)
 - [folder `booking`](python-app/@root/booking.md) · [`booking/__init__.py`](../../booking/__init__.py)
 - [folder `booking/routers`](python-app/@root/booking/routers.md) · [`booking/routers/__init__.py`](../../booking/routers/__init__.py)
+- [folder `report`](python-app/@root/report.md) · [`report/app.py`](../../report/app.py)
+- [folder `report/pages`](python-app/@root/report/pages.md) · [`report/pages/1_Rooms.py`](../../report/pages/1_Rooms.py)
 
 ## The top of the repository
 

@@ -12,6 +12,7 @@ mod kinds;
 mod lines;
 mod look;
 mod manifest;
+mod pages;
 mod parse;
 mod parts;
 mod paths;

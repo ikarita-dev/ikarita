@@ -112,6 +112,20 @@ at = 2026-12-24T07:57:33+09:00
 commit = "4d469bba535b9fc46a6b77b508f2a105afb80b35"
 code = "sha256:7eb9221ab6f795db"
 
+["module:ikarita-reader-python::pages"]
+text = "Finds the templates that the code of Django, Flask and FastAPI shows."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T09:25:48+09:00
+commit = "594e1daaeaaed291a9ba058a47172b581e1c1c73"
+code = "sha256:a7c98f73ca91a2cc"
+
+["module:ikarita-reader-python::pages::streamlit"]
+text = "Finds the pages of a Streamlit program and their addresses."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T09:25:49+09:00
+commit = "594e1daaeaaed291a9ba058a47172b581e1c1c73"
+code = "sha256:c253cc36f638828a"
+
 ["module:ikarita-reader-python::parse"]
 text = "Holds what the reader takes from one Python file, and starts the parse with tree-sitter."
 by = "claude-code/claude-opus-5-6"

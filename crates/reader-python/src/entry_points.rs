@@ -1,9 +1,10 @@
 use std::collections::{BTreeSet, HashMap};
 
-use ikarita_model::{EntryPoint, Interface, NotLookedFor, PartFact, Place};
+use ikarita_model::{EntryPoint, Interface, NotLookedFor, Page, PartFact, Place};
 
 use crate::apps::PyFiles;
 use crate::look::Look;
+use crate::pages::Pages;
 use crate::parts::Parts;
 use crate::paths::Repo;
 use crate::resolve::{Modules, Search};
@@ -28,6 +29,14 @@ impl Items<'_> {
             self.parts[at].entry_points.push(point);
         }
         true
+    }
+
+    fn page(&mut self, part: Option<&str>, page: Page) {
+        if let Some(at) = part.and_then(|part| self.at.get(part).copied())
+            && self.seen.insert((at, format!("page {}", page.label)))
+        {
+            self.parts[at].pages.push(page);
+        }
     }
 }
 
@@ -83,6 +92,20 @@ pub(crate) fn add(
                 place: route.place,
             },
         );
+    }
+    for (at, mine) in kept.iter().enumerate() {
+        let pages = Pages::new(&look, repo, at, mine);
+        for path in mine {
+            let Some(file) = files.code(path) else {
+                continue;
+            };
+            let shows = pages.of_file(path, file);
+            list.extend(shows.open);
+            for (owner, page) in shows.pages {
+                let part = of_file.get(&owner).map(|name| name.as_str());
+                items.page(part, page);
+            }
+        }
     }
     list.into_iter().collect()
 }

@@ -36,6 +36,8 @@ The doc comment:
 - REST `GET /search` · [Python file `library/search.py`](@root/library/search~2epy.md) · [`library/search.py:6`](../../../library/search.py#L6)
 - REST `POST /books/<int:book_id>/lend` · [Flask blueprint `library/books.py`](@root/library/books~2epy.md) · [`library/books.py:19`](../../../library/books.py#L19)
 - REST `POST /contact` · [Flask blueprint `library/pages.py`](@root/library/pages~2epy.md) · [`library/pages.py:14`](../../../library/pages.py#L14)
+- Page `contact.html` · [Flask blueprint `library/pages.py`](@root/library/pages~2epy.md) · [`library/templates/contact.html`](../../../library/templates/contact.html)
+- Page `index.html` · [Flask blueprint `library/pages.py`](@root/library/pages~2epy.md) · [`library/templates/index.html`](../../../library/templates/index.html)
 
 ## Uses
 

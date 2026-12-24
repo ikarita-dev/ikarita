@@ -29,6 +29,7 @@ x-ikarita-format: "1"
 - [Python file `booking/config.py`](config~2epy.md) · exact · import · [`booking/main.py:8`](../../../../../booking/main.py#L8)
 - [Python file `booking/health.py`](health~2epy.md) · exact · import · [`booking/main.py:9`](../../../../../booking/main.py#L9)
 - [FastAPI router `booking/live.py`](live~2epy.md) · exact · import · [`booking/main.py:6`](../../../../../booking/main.py#L6)
+- [FastAPI router `booking/pages.py`](pages~2epy.md) · exact · import · [`booking/main.py:6`](../../../../../booking/main.py#L6)
 - [folder `booking/routers`](routers.md) · exact · 2 relations of parts inside · [`booking/main.py:10`](../../../../../booking/main.py#L10)
 
 Indirect: 1 more part, through the parts above.

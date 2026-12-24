@@ -74,7 +74,8 @@
       "facts": [],
       "tags": [
         "fastapi",
-        "starlette"
+        "starlette",
+        "streamlit"
       ],
       "entryPoints": [],
       "pages": [],
@@ -400,6 +401,60 @@
       ]
     },
     {
+      "name": "python-file:booking/pages.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "FastAPI router",
+      "label": "pages.py",
+      "parent": "python-folder:booking",
+      "outputs": [],
+      "description": {
+        "summary": "Shows the page of one room.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Shows the page of one room.",
+          "place": {
+            "path": "booking/pages.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /rooms/{room_id}/page",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "booking/pages.py",
+            "line": 10
+          }
+        }
+      ],
+      "pages": [
+        {
+          "label": "room.html",
+          "pattern": "fastapi-template",
+          "place": {
+            "path": "booking/templates/room.html",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "booking/pages.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "booking/pages.py"
+      ]
+    },
+    {
       "name": "python-file:booking/routers/desks.py",
       "kind": "python-file",
       "role": "inside",
@@ -670,6 +725,85 @@
       ]
     },
     {
+      "name": "python-file:report/app.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "app.py",
+      "parent": "python-folder:report",
+      "outputs": [],
+      "description": {
+        "summary": "Starts the reports for the staff.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Starts the reports for the staff.",
+          "place": {
+            "path": "report/app.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "report/app.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "report/app.py"
+      ]
+    },
+    {
+      "name": "python-file:report/pages/1_Rooms.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "1_Rooms.py",
+      "parent": "python-folder:report/pages",
+      "outputs": [],
+      "description": {
+        "summary": "Shows how often each room was used.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Shows how often each room was used.",
+          "place": {
+            "path": "report/pages/1_Rooms.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/Rooms",
+          "pattern": "streamlit-page",
+          "place": {
+            "path": "report/pages/1_Rooms.py",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "report/pages/1_Rooms.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "report/pages/1_Rooms.py"
+      ]
+    },
+    {
       "name": "python-folder:booking",
       "kind": "python-folder",
       "role": "inside",
@@ -714,6 +848,48 @@
       "files": [
         "booking/routers/__init__.py"
       ]
+    },
+    {
+      "name": "python-folder:report",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "report",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "report/app.py",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "python-folder:report/pages",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "pages",
+      "parent": "python-folder:report",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "report/pages/1_Rooms.py",
+        "line": null
+      },
+      "span": null,
+      "files": []
     }
   ],
   "relations": [
@@ -810,6 +986,21 @@
     {
       "from": "python-file:booking/main.py",
       "to": "python-file:booking/live.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "booking/main.py",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:booking/main.py",
+      "to": "python-file:booking/pages.py",
       "exact": true,
       "found": [
         {

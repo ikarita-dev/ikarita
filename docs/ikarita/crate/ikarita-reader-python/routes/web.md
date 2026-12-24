@@ -32,7 +32,8 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-python::entry_points`](../entry_points.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/entry_points.rs:11`](../../../../../crates/reader-python/src/entry_points.rs#L11)
+- [module `ikarita-reader-python::entry_points`](../entry_points.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/entry_points.rs:12`](../../../../../crates/reader-python/src/entry_points.rs#L12)
+- [module `ikarita-reader-python::pages`](../pages.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/pages.rs:11`](../../../../../crates/reader-python/src/pages.rs#L11)
 - [module `ikarita-reader-python::routes::answers`](answers.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/routes/answers.rs:3`](../../../../../crates/reader-python/src/routes/answers.rs#L3)
 
 Indirect: 3 more parts, through the parts above.
@@ -45,10 +46,12 @@ flowchart TB
   crate__ikarita_reader_python__entries["module entries"]:::outside
   crate__ikarita_reader_python__entry_Upoints["module entry_points"]:::outside
   crate__ikarita_reader_python__look["module look"]:::outside
+  crate__ikarita_reader_python__pages["module pages"]:::outside
   crate__ikarita_reader_python__parse["module parse"]:::outside
   crate__ikarita_reader_python__routes__answers["module answers"]
   crate__ikarita_reader_python__routes__web["module web"]:::this
   crate__ikarita_reader_python__entry_Upoints -.-> crate__ikarita_reader_python__routes__web
+  crate__ikarita_reader_python__pages -.-> crate__ikarita_reader_python__routes__web
   crate__ikarita_reader_python__routes__answers -.-> crate__ikarita_reader_python__routes__web
   crate__ikarita_reader_python__routes__web -.-> crate__ikarita_model
   crate__ikarita_reader_python__routes__web -.-> crate__ikarita_reader_python__entries

@@ -48,6 +48,14 @@ Not on the map: 1 configuration file.
 - REST `POST /api/boats/{slug}/to-dock/` · [Python file `boats/api.py`](@root/boats/api~2epy.md) · [`boats/api.py:14`](../../../boats/api.py#L14)
 - REST `POST /api/trips/` · [Python file `boats/api.py`](@root/boats/api~2epy.md) · [`boats/api.py:25`](../../../boats/api.py#L25)
 - REST `PUT /api/boats/{slug}/` · [Python file `boats/api.py`](@root/boats/api~2epy.md) · [`boats/api.py:9`](../../../boats/api.py#L9)
+- Page `about.html` · [Django URLs `ferry/urls.py`](@root/ferry/urls~2epy.md) · [`templates/about.html`](../../../templates/about.html)
+- Page `tickets/bought.html` · [Django views `tickets/views.py`](@root/tickets/views~2epy.md) · [`tickets/templates/tickets/bought.html`](../../../tickets/templates/tickets/bought.html)
+- Page `tickets/buy.html` · [Django views `tickets/views.py`](@root/tickets/views~2epy.md) · [`tickets/templates/tickets/buy.html`](../../../tickets/templates/tickets/buy.html)
+- Page `tickets/cancelled.html` · [Django views `tickets/views.py`](@root/tickets/views~2epy.md) · [`tickets/templates/tickets/cancelled.html`](../../../tickets/templates/tickets/cancelled.html)
+- Page `tickets/cancelled.txt` · [Django views `tickets/views.py`](@root/tickets/views~2epy.md) · [`tickets/templates/tickets/cancelled.txt`](../../../tickets/templates/tickets/cancelled.txt)
+- Page `tickets/edit.html` · [Django views `tickets/views.py`](@root/tickets/views~2epy.md) · [`tickets/templates/tickets/edit.html`](../../../tickets/templates/tickets/edit.html)
+- Page `tickets/home.html` · [Django views `tickets/views.py`](@root/tickets/views~2epy.md) · [`tickets/templates/tickets/home.html`](../../../tickets/templates/tickets/home.html)
+- Page `tickets/ticket_list.html` · [Django views `tickets/views.py`](@root/tickets/views~2epy.md) · [`tickets/templates/tickets/ticket_list.html`](../../../tickets/templates/tickets/ticket_list.html)
 
 ## Uses
 

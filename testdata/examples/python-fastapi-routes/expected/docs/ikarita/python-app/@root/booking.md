@@ -29,6 +29,7 @@ No description yet.
 - REST `GET /echo` · [Python file `booking/main.py`](booking/main~2epy.md) · [`booking/main.py:32`](../../../../booking/main.py#L32)
 - REST `GET /health` · [Python file `booking/health.py`](booking/health~2epy.md) · [`booking/health.py:4`](../../../../booking/health.py#L4)
 - REST `GET /old/rooms` · [FastAPI router `booking/routers/rooms.py`](booking/routers/rooms~2epy.md) · [`booking/routers/rooms.py:10`](../../../../booking/routers/rooms.py#L10)
+- REST `GET /rooms/{room_id}/page` · [FastAPI router `booking/pages.py`](booking/pages~2epy.md) · [`booking/pages.py:10`](../../../../booking/pages.py#L10)
 - REST `GET /…/drafts/{draft_id}` · [FastAPI router `booking/routers/drafts.py`](booking/routers/drafts~2epy.md) · [`booking/routers/drafts.py:8`](../../../../booking/routers/drafts.py#L8)
 - REST `HEAD /health` · [Python file `booking/health.py`](booking/health~2epy.md) · [`booking/health.py:4`](../../../../booking/health.py#L4)
 - REST `PATCH /api/v1/rooms/{room_id}` · [FastAPI router `booking/routers/rooms.py`](booking/routers/rooms~2epy.md) · [`booking/routers/rooms.py:22`](../../../../booking/routers/rooms.py#L22)
@@ -39,6 +40,7 @@ No description yet.
 - REST `PUT /api/v1/rooms/{room_id}` · [FastAPI router `booking/routers/rooms.py`](booking/routers/rooms~2epy.md) · [`booking/routers/rooms.py:22`](../../../../booking/routers/rooms.py#L22)
 - REST `PUT /old/rooms/{room_id}` · [FastAPI router `booking/routers/rooms.py`](booking/routers/rooms~2epy.md) · [`booking/routers/rooms.py:22`](../../../../booking/routers/rooms.py#L22)
 - REST `WS /live/bookings` · [FastAPI router `booking/live.py`](booking/live~2epy.md) · [`booking/live.py:8`](../../../../booking/live.py#L8)
+- Page `room.html` · [FastAPI router `booking/pages.py`](booking/pages~2epy.md) · [`booking/templates/room.html`](../../../../booking/templates/room.html)
 
 ## Uses
 
@@ -54,40 +56,20 @@ None.
 
 ## Inside
 
-This part has 8 parts inside, 0 related parts outside and 9 relations.
+This part has 9 parts inside, 0 related parts outside and 10 relations.
 
-```mermaid
-flowchart TB
-  subgraph python_app___Aroot__booking ["folder booking"]
-    python_app___Aroot__booking__admin_T2epy["Python file admin.py"]
-    python_app___Aroot__booking__api_T2epy["FastAPI router api.py"]
-    python_app___Aroot__booking__cache_T2epy["Python file cache.py"]
-    python_app___Aroot__booking__config_T2epy["Python file config.py"]
-    python_app___Aroot__booking__health_T2epy["Python file health.py"]
-    python_app___Aroot__booking__live_T2epy["FastAPI router live.py"]
-    python_app___Aroot__booking__main_T2epy["Python file main.py"]
-    python_app___Aroot__booking__routers["folder routers"]
-  end
-  python_app___Aroot__booking__api_T2epy --> python_app___Aroot__booking__routers
-  python_app___Aroot__booking__main_T2epy --> python_app___Aroot__booking__admin_T2epy
-  python_app___Aroot__booking__main_T2epy --> python_app___Aroot__booking__api_T2epy
-  python_app___Aroot__booking__main_T2epy --> python_app___Aroot__booking__config_T2epy
-  python_app___Aroot__booking__main_T2epy --> python_app___Aroot__booking__health_T2epy
-  python_app___Aroot__booking__main_T2epy --> python_app___Aroot__booking__live_T2epy
-  python_app___Aroot__booking__main_T2epy --> python_app___Aroot__booking__routers
-  python_app___Aroot__booking__routers --> python_app___Aroot__booking__cache_T2epy
-  python_app___Aroot__booking__routers --> python_app___Aroot__booking__config_T2epy
-```
+The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 
 ### Row 1
 
-- [Python file `booking/main.py`](booking/main~2epy.md) · Starts the app and puts each router in its place. · uses 6, used by 0
+- [Python file `booking/main.py`](booking/main~2epy.md) · Starts the app and puts each router in its place. · uses 7, used by 0
 
 ### Row 2
 
 - [FastAPI router `booking/api.py`](booking/api~2epy.md) · Collects the routers of the first version of the API. · uses 1, used by 1
+- [folder `booking/routers`](booking/routers.md) · No description yet. · uses 2, used by 2
 
 ### Row 3
 
@@ -96,4 +78,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [Python file `booking/config.py`](booking/config~2epy.md) · Reads the settings of the app from the environment. · uses 0, used by 2
 - [Python file `booking/health.py`](booking/health~2epy.md) · Says if the app answers. · uses 0, used by 1
 - [FastAPI router `booking/live.py`](booking/live~2epy.md) · Sends each new booking to the open pages. · uses 0, used by 1
-- [folder `booking/routers`](booking/routers.md) · No description yet. · uses 2, used by 2
+- [FastAPI router `booking/pages.py`](booking/pages~2epy.md) · Shows the page of one room. · uses 0, used by 1

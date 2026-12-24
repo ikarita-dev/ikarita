@@ -113,14 +113,13 @@ const CALLS: [&str; 14] = [
 ];
 
 /// The calls that show a template, and the places of its name.
-const TEMPLATES: [(&str, &[usize]); 7] = [
+const TEMPLATES: [(&str, &[usize]); 6] = [
     ("render", &[1]),
     ("render_to_string", &[0]),
     ("get_template", &[0]),
     ("render_template", &[0]),
     ("TemplateResponse", &[0, 1]),
     ("SimpleTemplateResponse", &[0]),
-    ("render_block", &[0]),
 ];
 
 /// The functions and the methods of a body, with their decorators.

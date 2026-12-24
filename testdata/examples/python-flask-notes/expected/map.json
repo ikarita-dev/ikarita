@@ -213,7 +213,16 @@
           }
         }
       ],
-      "pages": [],
+      "pages": [
+        {
+          "label": "index.html",
+          "pattern": "flask-template",
+          "place": {
+            "path": "app/templates/index.html",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "app/main/routes.py",
         "line": null

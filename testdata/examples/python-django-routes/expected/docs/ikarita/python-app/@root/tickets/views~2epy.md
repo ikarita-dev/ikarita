@@ -27,6 +27,13 @@ x-ikarita-format: "1"
 - REST `POST /<language>/tickets/<int:pk>/` · [`tickets/views.py:35`](../../../../../tickets/views.py#L35)
 - REST `POST /<language>/tickets/<int:pk>/cancel/` · [`tickets/views.py:26`](../../../../../tickets/views.py#L26)
 - REST `POST /<language>/tickets/buy/` · [`tickets/views.py:45`](../../../../../tickets/views.py#L45)
+- Page `tickets/bought.html` · [`tickets/templates/tickets/bought.html`](../../../../../tickets/templates/tickets/bought.html)
+- Page `tickets/buy.html` · [`tickets/templates/tickets/buy.html`](../../../../../tickets/templates/tickets/buy.html)
+- Page `tickets/cancelled.html` · [`tickets/templates/tickets/cancelled.html`](../../../../../tickets/templates/tickets/cancelled.html)
+- Page `tickets/cancelled.txt` · [`tickets/templates/tickets/cancelled.txt`](../../../../../tickets/templates/tickets/cancelled.txt)
+- Page `tickets/edit.html` · [`tickets/templates/tickets/edit.html`](../../../../../tickets/templates/tickets/edit.html)
+- Page `tickets/home.html` · [`tickets/templates/tickets/home.html`](../../../../../tickets/templates/tickets/home.html)
+- Page `tickets/ticket_list.html` · [`tickets/templates/tickets/ticket_list.html`](../../../../../tickets/templates/tickets/ticket_list.html)
 
 ## Uses
 

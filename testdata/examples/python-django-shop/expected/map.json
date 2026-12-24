@@ -620,7 +620,16 @@
           }
         }
       ],
-      "pages": [],
+      "pages": [
+        {
+          "label": "orders/list.html",
+          "pattern": "django-template",
+          "place": {
+            "path": "orders/templates/orders/list.html",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "orders/views.py",
         "line": null

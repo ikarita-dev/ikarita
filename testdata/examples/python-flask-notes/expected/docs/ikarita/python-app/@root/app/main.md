@@ -19,6 +19,7 @@ No description yet.
 ## Entry points and pages
 
 - REST `GET /` · [Python file `app/main/routes.py`](main/routes~2epy.md) · [`app/main/routes.py:9`](../../../../../app/main/routes.py#L9)
+- Page `index.html` · [Python file `app/main/routes.py`](main/routes~2epy.md) · [`app/templates/index.html`](../../../../../app/templates/index.html)
 
 ## Uses
 

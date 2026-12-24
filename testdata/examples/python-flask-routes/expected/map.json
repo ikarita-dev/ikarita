@@ -350,7 +350,24 @@
           }
         }
       ],
-      "pages": [],
+      "pages": [
+        {
+          "label": "contact.html",
+          "pattern": "flask-template",
+          "place": {
+            "path": "library/templates/contact.html",
+            "line": null
+          }
+        },
+        {
+          "label": "index.html",
+          "pattern": "flask-template",
+          "place": {
+            "path": "library/templates/index.html",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "library/pages.py",
         "line": null
@@ -634,6 +651,13 @@
     {
       "text": "the difference between a read and a write",
       "place": null
+    },
+    {
+      "text": "views with a name that is not a fixed text",
+      "place": {
+        "path": "library/pages.py",
+        "line": 16
+      }
     }
   ],
   "leftOut": [],

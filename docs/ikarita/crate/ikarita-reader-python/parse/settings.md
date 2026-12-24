@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Reads the settings of Django that the map needs, for example INSTALLED_APPS and STATICFILES_DIRS.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4d469bb.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4d469bb. The code changed after this text.
 
 ## Entry points and pages
 

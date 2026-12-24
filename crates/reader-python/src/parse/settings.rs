@@ -15,7 +15,7 @@ pub(crate) struct Setting {
     pub paths: Vec<FilePath>,
 }
 
-const NAMES: [&str; 8] = [
+const NAMES: [&str; 9] = [
     "INSTALLED_APPS",
     "MIDDLEWARE",
     "AUTHENTICATION_BACKENDS",
@@ -24,6 +24,7 @@ const NAMES: [&str; 8] = [
     "STATIC_URL",
     "STATICFILES_DIRS",
     "REST_FRAMEWORK",
+    "TEMPLATES",
 ];
 
 /// The most texts of one setting.
@@ -46,6 +47,19 @@ pub(super) fn setting(
     };
     if name == "STATICFILES_DIRS" {
         setting.paths = list(value, source, names, paths);
+        return Some(setting);
+    }
+    // The folders of `DIRS` of each engine.
+    if name == "TEMPLATES" {
+        let engines = children(bare(value)).into_iter().flat_map(children);
+        setting.paths = engines
+            .filter(|pair| {
+                let key = pair.child_by_field_name("key");
+                key.and_then(|key| fixed_text(key, source)).as_deref() == Some("DIRS")
+            })
+            .filter_map(|pair| pair.child_by_field_name("value"))
+            .flat_map(|value| list(value, source, names, paths))
+            .collect();
         return Some(setting);
     }
     let mut todo = vec![bare(value)];

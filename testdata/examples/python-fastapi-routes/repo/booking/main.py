@@ -3,7 +3,7 @@ from fastapi import FastAPI
 from fastapi_users import FastAPIUsers
 from starlette.staticfiles import StaticFiles
 
-from booking import admin, live
+from booking import admin, live, pages
 from booking.api import api_router
 from booking.config import settings
 from booking.health import check
@@ -15,7 +15,7 @@ users = FastAPIUsers()
 app.include_router(api_router, prefix=settings.API_PREFIX)
 # The first address of the rooms still works.
 app.include_router(rooms.router, prefix="/old")
-for router in (desks.router, live.router):
+for router in (desks.router, live.router, pages.router):
     app.include_router(router)
 app.include_router(users.get_auth_router(), prefix="/auth")
 app.mount("/admin", admin.app)
