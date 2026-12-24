@@ -97,7 +97,8 @@ const DECORATORS: [&str; 18] = [
 ];
 
 /// The calls that add something.
-const CALLS: [&str; 14] = [
+const CALLS: [&str; 15] = [
+    "import_server",
     "include_router",
     "register_blueprint",
     "mount",

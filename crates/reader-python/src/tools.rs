@@ -3,8 +3,12 @@ use std::collections::{BTreeMap, BTreeSet};
 use ikarita_model::{NotLookedFor, Place};
 
 use crate::entries::{MCP_OTHER, TOOL_NOT_FIXED, entry};
-use crate::look::Look;
+use crate::look::{Look, Object};
 use crate::parse::{Act, Call, Expr, HOLE};
+
+/// The most servers inside one another, and the most starts of one server.
+const DEPTH: usize = 6;
+const STARTS: usize = 8;
 
 pub(crate) const TOOL: &str = "python-mcp-tool";
 
@@ -46,9 +50,59 @@ fn tool(look: &Look<'_>, path: &str, act: &Act) -> Option<(String, Place)> {
     Some((name, place.unwrap_or_else(|| Place::line(path, call.line))))
 }
 
+/// The servers that a server takes in, each with the start that it gives
+/// their names: `main.mount(jira, namespace="jira")` makes `jira_find` of
+/// `find`.
+type Mounts = BTreeMap<Object, Vec<(Object, String)>>;
+
+fn mounts(look: &Look<'_>, kept: &[&str]) -> Mounts {
+    let is = |path: &str, call: &Call| is_server(look, path, call);
+    let mut found = Mounts::new();
+    for path in kept {
+        let acts = look.file(path).map_or(&[][..], |file| &file.web.acts);
+        for Act { call, .. } in acts {
+            if !matches!(call.last(), "mount" | "import_server") {
+                continue;
+            }
+            let object = Expr::Name(call.object().to_owned());
+            let parents = look.objects(path, &object, call.line, &is);
+            let Some(child) = call.at(0, &["server"]).filter(|_| !parents.is_empty()) else {
+                continue;
+            };
+            let start = call.at(1, &["namespace", "prefix"]);
+            let start = start.map_or_else(String::new, |start| {
+                format!("{}_", look.text(path, start, call.line))
+            });
+            for child in look.objects(path, child, call.line, &is) {
+                let list = found.entry(child).or_default();
+                list.extend(parents.iter().map(|parent| (parent.clone(), start.clone())));
+            }
+        }
+    }
+    found
+}
+
+/// Each start of the names of the tools of a server.
+fn starts(mounts: &Mounts, server: &Object, left: usize) -> Vec<String> {
+    let (Some(list), Some(left)) = (mounts.get(server), left.checked_sub(1)) else {
+        return vec![String::new()];
+    };
+    let mut found = Vec::new();
+    for (parent, start) in list {
+        for before in starts(mounts, parent, left) {
+            let whole = format!("{before}{start}");
+            if found.len() < STARTS && !found.contains(&whole) {
+                found.push(whole);
+            }
+        }
+    }
+    found
+}
+
 /// The tools of the kept files of each App (32f, D634).
 pub(crate) fn tools(look: &Look<'_>, kept: &[&str]) -> Tools {
     let is = |path: &str, call: &Call| is_server(look, path, call);
+    let mounts = mounts(look, kept);
     let mut found = Tools::default();
     let mut other: BTreeMap<usize, Place> = BTreeMap::new();
     let mut servers: BTreeSet<usize> = BTreeSet::new();
@@ -73,7 +127,8 @@ pub(crate) fn tools(look: &Look<'_>, kept: &[&str]) -> Tools {
             }
             let object = Expr::Name(call.object().to_owned());
             // `def register(mcp):` says no type.
-            if call.object() != "mcp" && look.objects(path, &object, call.line, &is).is_empty() {
+            let objects = look.objects(path, &object, call.line, &is);
+            if call.object() != "mcp" && objects.is_empty() {
                 continue;
             }
             if !last.ends_with("tool") {
@@ -86,7 +141,14 @@ pub(crate) fn tools(look: &Look<'_>, kept: &[&str]) -> Tools {
                     let entry = entry(TOOL_NOT_FIXED, Some(place.clone()));
                     found.entries.push(entry);
                 }
-                found.list.push((format!("tool {name}"), place));
+                let starts = match objects.first() {
+                    Some(server) => starts(&mounts, server, DEPTH),
+                    None => vec![String::new()],
+                };
+                for start in starts {
+                    let label = format!("tool {start}{name}");
+                    found.list.push((label, place.clone()));
+                }
             }
         }
     }
@@ -100,6 +162,28 @@ pub(crate) fn tools(look: &Look<'_>, kept: &[&str]) -> Tools {
 #[cfg(test)]
 mod tests {
     use crate::routes::tests::items;
+
+    #[test]
+    fn a_server_in_a_server_gives_its_names_a_start() {
+        let found = items(&[
+            (
+                "a.py",
+                "from fastmcp import FastMCP\nfrom b import jira\nmain = FastMCP('m')\nmain.mount(jira, namespace='jira')\nmain.mount(main)\n@main.tool\ndef go(): pass\n",
+            ),
+            (
+                "b.py",
+                "from fastmcp import FastMCP\nclass Own(FastMCP[int]): pass\njira = Own('j')\nlow = FastMCP('l')\njira.mount(low, 'low')\n@jira.tool\ndef find(): pass\n@low.tool\ndef deep(): pass\n",
+            ),
+        ]);
+        assert_eq!(
+            found,
+            [
+                "tool go a.py:7",
+                "tool jira_find b.py:7",
+                "tool jira_low_deep b.py:9",
+            ]
+        );
+    }
 
     #[test]
     fn the_tools_of_a_server() {
