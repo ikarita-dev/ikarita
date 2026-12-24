@@ -83,7 +83,7 @@ impl<'a> Now<'a> {
         all.put_into(&mut now, &repository.root)?;
         let status = history.uncommitted()?;
         let mut other = without_hidden(run, repository, &now, &status, &all)?;
-        if let (true, Some(map)) = (leaves, other.take()) {
+        if leaves && let Some(map) = other.take() {
             now = map;
         }
         // The compared point, its map, the change and the ages.

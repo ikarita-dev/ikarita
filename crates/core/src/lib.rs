@@ -87,8 +87,21 @@ pub fn map_tree(
     readers: &[&dyn Reader],
     runner: &dyn CommandRunner,
 ) -> Result<CoreMap, CoreError> {
+    let tree = &without_map(tree);
     let facts = run_readers(tree, readers, runner)?;
     build_map(tree, facts, &DiskFiles::new(tree.root.clone()))
+}
+
+/// The tree without the committed map: its pages have the folders of the
+/// parts, for example `resources/views/`, so a reader could take them for
+/// the code (03a).
+fn without_map(tree: &Tree) -> Tree {
+    let folder = format!("{}/", map_folder());
+    let files = tree.files.iter().filter(|path| !path.starts_with(&folder));
+    Tree {
+        root: tree.root.clone(),
+        files: files.cloned().collect(),
+    }
 }
 
 #[cfg(test)]

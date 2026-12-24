@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the reader boundary"
 description: "Specifies what a reader is, what it receives and gives back, its errors, the rules that each reader obeys, the outside commands, and the patterns."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T18:26:34+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T21:41:58+09:00" }
 ---
 
 This file specifies the boundary between the readers and the core: what a
@@ -71,9 +71,9 @@ In each case:
   duplicate.
 - The root folder is an absolute path. A reader uses it only to read files
   and to run commands. It never puts it in a fact.
-- The list can contain the files of `docs/ikarita/`. No reader reads a
-  markdown file (`.md`, `.mdx`), so the committed map never changes the
-  facts.
+- The list never contains the files of `docs/ikarita/`: the core takes them
+  out. The pages have the folders of the parts, for example
+  `…/resources/views/`, so the committed map could else change the facts.
 
 ## Skipped folders
 

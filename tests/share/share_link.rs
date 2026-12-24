@@ -221,7 +221,7 @@ fn the_text_output_and_the_list() {
     let ran = run(&repo, &["share", "--service", &format!("{address}/")]);
     assert_eq!(ran.code, Some(0), "{}", ran.stderr);
     let lines: Vec<&str> = ran.stdout.lines().collect();
-    assert_eq!(lines.len(), 5, "{}", ran.stdout);
+    assert_eq!(lines.len(), 6, "{}", ran.stdout);
     let head = repo.git(&["rev-parse", "HEAD"]);
     assert_eq!(
         lines[0],

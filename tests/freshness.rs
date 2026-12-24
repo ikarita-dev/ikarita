@@ -36,6 +36,7 @@ mod freshness {
     pub mod merge_setting;
     pub mod merges;
     pub mod old_text;
+    pub mod old_text_request;
     pub mod old_tool;
     pub mod page;
     pub mod picks;

@@ -158,7 +158,7 @@ module.exports = async function setup() {
   content.git(['commit', '-q', '--no-verify', '-m', 'test']);
   content.git(['update-ref', 'refs/remotes/origin/main', 'HEAD']);
   pages.contentNotCommitted = out(scratch, 'content-not-committed.html');
-  content.run(['open', '--out', pages.contentNotCommitted]);
+  localPage(content, ['open'], pages.contentNotCommitted);
   pages.contentCases = out(scratch, 'content-cases.html');
   ScratchRepo.withComparedPoint(scratch, 'content-cases', 'content-cases').run(['open', '--out', pages.contentCases, '--since', 'HEAD~1']);
   pages.jobs = out(scratch, 'jobs.html');
