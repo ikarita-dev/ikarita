@@ -46,7 +46,7 @@ None.
 - [module `ikarita::position`](position.md) · approximate · 3 relations of parts inside · [`src/commands/now.rs:19`](../../../../src/commands/now.rs#L19)
 - [module `ikarita::readers`](readers.md) · approximate · path in the code · [`src/commands.rs:137`](../../../../src/commands.rs#L137)
 - [module `ikarita::repository`](repository.md) · approximate · `use` line, and 10 relations of parts inside · [`src/commands.rs:31`](../../../../src/commands.rs#L31)
-- [module `ikarita::serve`](serve.md) · approximate · 3 relations of parts inside · [`src/commands/open/served.rs:17`](../../../../src/commands/open/served.rs#L17)
+- [module `ikarita::serve`](serve.md) · approximate · 4 relations of parts inside · [`src/commands/open/served.rs:18`](../../../../src/commands/open/served.rs#L18)
 - [module `ikarita::settings`](settings.md) · approximate · 2 relations of parts inside · [`src/commands/check.rs:23`](../../../../src/commands/check.rs#L23)
 - [module `ikarita::setup`](setup.md) · approximate · 13 relations of parts inside · [`src/commands/check.rs:24`](../../../../src/commands/check.rs#L24)
 - [module `ikarita::sharing`](sharing.md) · approximate · 14 relations of parts inside · [`src/commands/open.rs:20`](../../../../src/commands/open.rs#L20)

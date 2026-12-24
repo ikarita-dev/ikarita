@@ -21,6 +21,41 @@ at = 2026-12-24T21:30:39+09:00
 commit = "4871be2e24b268a52c545d6c819c68047e6afa1b"
 code = "sha256:00015ca31ea0d8fa"
 
+["module:ikarita::serve::read"]
+text = "Gives the page the text of one file at the click of a person, so they can read a document or the code of a part in the map. It opens only a file of the list of the map, follows no symbolic link out of it, and refuses a file that usually holds a secret, a very large file and a file that is not text."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T01:45:00+09:00
+commit = "7de8d4cde869b4b22e5903f0a3f153b5708627bc"
+code = "sha256:44ad956ca36b2b7a"
+
+["module:ikarita::serve::read::html"]
+text = "Finds the plain text in a block of HTML of a Markdown file, so a README that starts with a logo and badges is easy to read. No tag of the file reaches the page."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T01:45:02+09:00
+commit = "7de8d4cde869b4b22e5903f0a3f153b5708627bc"
+code = "sha256:e29af622f123ff62"
+
+["module:ikarita::serve::read::links"]
+text = "Decides where a link of a document goes: an outside address, another file of the repository, a heading, or nowhere. No other kind of address reaches the page."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T01:45:04+09:00
+commit = "7de8d4cde869b4b22e5903f0a3f153b5708627bc"
+code = "sha256:addc8632796be48f"
+
+["module:ikarita::serve::read::markdown"]
+text = "Turns a Markdown file into a small tree that the page draws as a formatted document: headings, lists, tables, code and links. A document that is too deep or too large shows as plain text."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T01:45:01+09:00
+commit = "7de8d4cde869b4b22e5903f0a3f153b5708627bc"
+code = "sha256:e17fe51fad2479dc"
+
+["module:ikarita::serve::read::secret"]
+text = "Knows by its name a file that usually holds a password or a key, so the page never shows it."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T01:45:09+09:00
+commit = "7de8d4cde869b4b22e5903f0a3f153b5708627bc"
+code = "sha256:fe35328187b97333"
+
 ["module:ikarita::tree_json"]
 text = "Gives the list \"Parts\" the paths and changes of git, and writes its rows into the snapshot of the page."
 by = "claude-code/claude-opus-5-6"

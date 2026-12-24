@@ -30,6 +30,8 @@ function cardHead(part, removed, box, world) {
     buttons.push(cardButton(`Open · ${plural(inside, 'part', 'parts')} inside`, true, (keyboard) => world.open(part.name, keyboard)));
   }
   if (outside) buttons.push(cardButton('Go to this part', true, () => world.show(part.name)));
+  const { path, line } = part.code;
+  if (world.read && !removed && path && !hasFiles(part)) buttons.push(cardButton('Read the file', false, () => world.read(path, line)));
   buttons.push(cardButton('Close', false, () => world.close()));
   append(head, element('div', 'card-buttons', buttons));
   return head;

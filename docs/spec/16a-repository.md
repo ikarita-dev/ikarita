@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: layout and rules of the c
 description: "Specifies the Cargo workspace of ikarita, the crates and their responsibilities, the tree of folders, the view files, the share service, the skill file, the one definition of the name, and the rules of the code: size of a file, Rust, Go, Node.js, git and systems."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T13:34:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T00:53:58+09:00" }
 ---
 
 This file is the first of four files on the repository of ikarita itself:
@@ -191,6 +191,10 @@ files of one view (D84, D335).
   script is `"use strict";` and one function that runs at once, with the
   files inside it in the order of the list. A test checks that each file
   of `files/js/` and `files/css/` is in the list exactly one time.
+- The source keeps its comments. Each delivery, and the files that only the
+  local server sends, leave out the complete comment lines (D785). A
+  comment after code on its line stays, and no name, indent or other line
+  changes. A test compares each token of the source with the delivery.
 - Each of the three deliveries holds only the script files that it can
   run (D335). `lib.rs` names the files that each mode leaves out:
 

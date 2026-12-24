@@ -13,6 +13,7 @@ use crate::history::time;
 use crate::messages::{look_not_recorded, served_lines, server_failed};
 use crate::repository::Repository;
 use crate::serve::describe::Editor;
+use crate::serve::read::Reader;
 use crate::serve::routes::{Call, Site};
 use crate::serve::{FIRST_PORT, LAST_PORT, bind, new_key, serve};
 use crate::sharing::address::Address;
@@ -70,6 +71,7 @@ pub fn serve_page(
         view: ikarita_view::served::files(run.version),
         forward: forward(service.clone(), run.version.to_owned(), run.env.to_vec()),
         editor,
+        reader: Reader::new(repository.root.clone(), &repository.paths),
         map: now.map().clone(),
         remake: Box::new(again),
     };
