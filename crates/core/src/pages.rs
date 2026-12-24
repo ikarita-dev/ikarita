@@ -10,7 +10,7 @@ mod names;
 mod part_page;
 mod readme;
 mod relations;
-mod text;
+pub(crate) mod text;
 mod used_for;
 mod words;
 

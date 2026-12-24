@@ -63,6 +63,26 @@ pub fn description_removed(from: &str) -> Notice {
     }
 }
 
+/// `descriptions-renewed`: the texts whose code did not change, but whose
+/// part has more in it for this version (D760).
+#[must_use]
+pub fn descriptions_renewed(count: usize) -> Notice {
+    let (subject, their) = if count == 1 {
+        ("1 description has".to_owned(), "its part, and its")
+    } else {
+        (
+            format!("{count} descriptions have"),
+            "their parts, and their",
+        )
+    };
+    Notice {
+        code: "descriptions-renewed",
+        message: format!(
+            "{subject} a new code hash: this version of {NAME} finds more in {their} code did not change."
+        ),
+    }
+}
+
 /// `describe-unknown-part`.
 #[must_use]
 pub fn describe_unknown_part(text: &str) -> ErrorMessage {

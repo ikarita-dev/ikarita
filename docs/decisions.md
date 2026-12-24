@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T17:55:39+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T18:58:22+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -654,6 +654,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D734 | 2026-12-24 | **A controller of a CakePHP app with routes that no route reaches gives the entry `controllers that no route of the map reaches`,** with its file and its line. Without it, a person takes the controller for dead code, or does not see that the map misses a form. No entry: an abstract class, `AppController`, `ErrorController` (CakePHP calls it with no route), a base controller with no action, and an app where the map reads no route (31e). Decided by the worker; the owner has not confirmed it. |
 | D735 | 2026-12-24 | **The routes of a file that `config/routes.php` includes count,** in the scope of the `require`: `__DIR__ . '/routes/api.php'` and `CONFIG . 'routes/api.php'`. A path that is not fixed gives the entry of a `require` with no fixed path. A target that the code makes when it runs (`connect('/x/{action}', Urls::of(null))`) gives the entry `routes whose controller is not on the map`; before, the map gave the path to each controller of the scope, which was wrong (31e). Decided by the worker; the owner has not confirmed it. |
 | D736 | 2026-12-24 | **An action whose name `DashedRoute` changes has no route on the map; the entry `actions whose name no address reaches: DashedRoute of CakePHP changes it` gives its file and its line.** `DashedRoute` reads `add-agency` and `add_agency` as `addAgency` in CakePHP 3, 4 and 5, so no address reaches a method `add_agency`. It changes the action in the options of a `connect` too: there `'action' => 'add_agency'` works only with `InflectedRoute` or `Route`, which keep the name. From CakePHP 4 the capital letters must be the same too. An action that one route reaches has no entry (31e). Decided by the worker; the owner has not confirmed it. |
+| D760 | 2026-12-24 | **An update of the tool does not make a text old.** When `map` or the hook writes over the map of an older version, an entry gets the hash of now if the page at `HEAD` says that its text is current and this version gives the part the same hash at `HEAD` and now. Else it stays. Only `code` changes. The compare is of two hashes of this version and not of the changed files: so a file that goes counts, and a comment does not. `0.1.0-alpha.26` moves the files of a served folder out of the App, so without this rule each such App would say "The code changed after this text" (29a, "An update of the tool"). Proposed by the lead; the owner has not confirmed it. |
 
 # Notes
 

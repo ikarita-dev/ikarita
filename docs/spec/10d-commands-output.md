@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: JSON and messages"
 description: "Specifies the JSON result of ikarita map, check, open, hooks, skill and describe field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-20T09:47:39+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T18:58:22+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
@@ -349,6 +349,7 @@ always exits 0 (D73; [Freshness: the hooks](/spec/11a-freshness-hooks.md)).
 | `description-orphan` | warning (`map`, `check`, the hook) | an entry is no part of the map | `ikarita: <file> describes <stable name>, which is no part of the map. Run: ikarita describe --prune` |
 | `description-moved` | warning (`map`, the hook) | an entry followed its part | `ikarita: the description of <stable name> is now the description of <stable name>.` |
 | `description-removed` | warning (`map`, the hook) | an entry went with its part | `ikarita: removed the description of <stable name>: the part is gone.` |
+| `descriptions-renewed` | warning (`map`, the hook) | entries got a new hash of the same code at an update of the tool (D760) | `ikarita: <n> descriptions have a new code hash: this version of ikarita finds more in their parts, and their code did not change.` (`1 description has … its part, and its code`) |
 | `describe-unknown-part` | error (`describe`) | the text names no part | `ikarita: '<text>' is no part of the map. Give the path of its file from the root of the repository, or its stable name from its page in docs/ikarita/.` |
 | `describe-ambiguous` | error (`describe`) | a path of two parts or more | `ikarita: '<text>' is the path of <n> parts. Give one of these stable names:`, then each name on its line |
 | `describe-bad-text` | error (`describe`) | the text breaks a rule of 29a | `ikarita: the text cannot be a description. <rule>` |
