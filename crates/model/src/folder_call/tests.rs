@@ -4,11 +4,14 @@ use super::{
 };
 use crate::stable_name::StableName;
 
-const TREE: [&str; 14] = [
+const TREE: [&str; 17] = [
     "README.md",
     "app/.hidden/a.md",
     "app/data/a.json",
+    "app/mail/a.hbs",
     "app/migrations/1.md",
+    "app/mixed/a.hbs",
+    "app/mixed/a.json",
     "app/site/index.html",
     "app/sql/b.txt",
     "app/style/a.css",
@@ -87,6 +90,8 @@ fn two_places_give_an_entry_and_no_folder() {
 fn a_path_that_is_no_content_gives_nothing() {
     for path in [
         "tests/a.md",
+        // A folder with only templates.
+        "app/mail",
         "app/migrations",
         "app/sql",
         "app/views/a.html",
@@ -100,6 +105,12 @@ fn a_path_that_is_no_content_gives_nothing() {
         let found = facts(&[call(&["."], path, FolderUse::Read)]);
         assert_eq!(found, FolderFacts::default(), "{path}");
     }
+}
+
+#[test]
+fn a_folder_with_templates_and_other_files_is_content() {
+    let found = facts(&[call(&["app"], "mixed", FolderUse::Read)]);
+    assert_eq!(reads(&found), ["app/mixed"]);
 }
 
 #[test]

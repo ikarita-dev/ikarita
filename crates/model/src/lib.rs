@@ -46,7 +46,7 @@ pub use comments::{COMMENTS_LIMIT, Comments, CommentsRequest, unix_bytes, unix_t
 pub use description::{Description, EntryText, Text, writer_words};
 pub use folder_call::{
     FolderCall, FolderFacts, FolderUse, SERVED_NOT_FIXED, SERVED_NOT_HERE, SERVED_WITH_CODE,
-    TWO_FOLDERS, folder_facts, is_template, not_fixed, whole_folder,
+    TWO_FOLDERS, folder_facts, not_fixed, whole_folder,
 };
 pub use folder_part::{CONTENT_FOLDER, FOLDER_NOT_FIXED, ReadFact, STATIC_FOLDER};
 pub use json::ReadError;

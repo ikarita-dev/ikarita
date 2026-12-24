@@ -4,7 +4,7 @@ title: "ikarita spec 28a — content folders and static folders: the rule, the p
 description: "How the map shows the pieces of an app that are not code: a folder of content that the code reads (lessons, articles, data files) as a data part on level 1, and the static folder that a website serves (fonts, pictures, text files) as a part inside its App. One box for each folder, with facts in place of a description, a line from the parts that read it, and the fact `shown at`: the pages and routes that show the content. The stacks of the first release and of the second release. The owner accepted the design on 2026-12-23; release A (JavaScript and Ruby) is built."
 tags: [ikarita, spec, content, static, map-every-piece]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T17:35:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T17:55:39+09:00" }
 ---
 
 This file is the first of two files on the pieces of an app that are not
@@ -145,7 +145,7 @@ owner confirmed both forms on 2026-12-23.
 
 | Fact | Of | Value | Example |
 | --- | --- | --- | --- |
-| `files` | both | The number of files of the part for each extension, the most frequent first (equal numbers in byte order of the extension), at most 3, then the rest as `other`. A file with no extension counts under its name. A template of an engine (`.hbs`, `.j2`) that no read reaches does not count in a content folder (D717). | Card: `92 .mdx, 15 .md` · `12 .svg, 3 .woff2, 1 .ico, 3 other`. Box: `92 .mdx, 15 .md` · `12 .svg, 3 .woff2, 4 other` |
+| `files` | both | The number of files of the part for each extension, the most frequent first (equal numbers in byte order of the extension), at most 3, then the rest as `other`. A file with no extension counts under its name. It counts each file of the part, also a template of an engine, so the count agrees with the disk (D717). | Card: `92 .mdx, 15 .md` · `12 .svg, 3 .woff2, 1 .ico, 3 other`. Box: `92 .mdx, 15 .md` · `12 .svg, 3 .woff2, 4 other` |
 | `folders` | both | The names of the folders directly in it, in byte order, at most 5, then `…`. No fact when there is none. | `lessons, glossary` |
 | `shown-at` | content folder | The pages and routes that show the content ("Where the content is shown"). The card shows one item on each line. | `/learn, /learn/[slug], GET /api/search` |
 | `served-at` | static folder | The path where the website serves it | `/` |
