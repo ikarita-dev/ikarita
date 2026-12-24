@@ -7,6 +7,10 @@ use super::address::{NAMES, STEPS, called};
 use super::collect::{Collector, member, values};
 use super::{PhpFile, line_of, text};
 
+mod fixed;
+
+use fixed::{Fixed, PROJECT};
+
 /// Where a path that the code reads starts (28a, D583).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 pub(crate) enum ReadFrom {
@@ -81,7 +85,6 @@ const CONSTANTS: [(&str, &str); 5] = [
     ("WWW_ROOT", "webroot"),
     ("APP", "src"),
 ];
-const PROJECT: &str = "kernel.project_dir";
 
 /// True when the text of a file can hold one of the calls: one look at the
 /// name before each `(`.
@@ -105,47 +108,6 @@ pub(super) fn has_read(source: &str) -> bool {
             }),
         }
     })
-}
-
-/// A path as far as the code fixes it.
-struct Fixed {
-    from: ReadFrom,
-    path: String,
-    open: bool,
-}
-
-impl Fixed {
-    fn new(from: ReadFrom, path: &str) -> Self {
-        Fixed {
-            from,
-            path: path.to_owned(),
-            open: false,
-        }
-    }
-
-    /// A text; `%kernel.project_dir%/content` starts at the App folder.
-    fn text(path: &str) -> Self {
-        match path.strip_prefix("%kernel.project_dir%") {
-            Some(rest) => Fixed::new(ReadFrom::App, rest),
-            None if path == PROJECT => Fixed::new(ReadFrom::App, ""),
-            None => Fixed::new(ReadFrom::Plain, path),
-        }
-    }
-
-    /// Adds the next piece, or ends the fixed part: a name that the code can
-    /// still make longer does not count.
-    fn add(&mut self, piece: Option<Fixed>) {
-        if self.open {
-            return;
-        }
-        if let Some(piece) = piece {
-            self.path.push_str(&piece.path);
-            self.open = piece.open;
-        } else {
-            self.path.truncate(self.path.rfind('/').unwrap_or(0));
-            self.open = true;
-        }
-    }
 }
 
 struct Reader<'c, 't, 's> {

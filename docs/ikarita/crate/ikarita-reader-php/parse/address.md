@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Finds the web addresses in PHP code, which of them a request reaches, and the local addresses with a port.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 86ad929. The code changed after this text.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 2e6e6b5.
 
 ## Entry points and pages
 

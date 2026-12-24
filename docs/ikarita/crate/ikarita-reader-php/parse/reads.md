@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Finds the paths that PHP code reads, as far as the text of the code fixes them.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 86ad929. The code changed after this text.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 2e6e6b5.
 
 ## Entry points and pages
 
@@ -46,3 +46,20 @@ flowchart TB
   crate__ikarita_reader_php__parse__walk -.-> crate__ikarita_reader_php__parse__reads
   classDef this stroke-width:3px
 ```
+
+## Inside
+
+This part has 1 part inside, 0 related parts outside and 0 relations.
+
+```mermaid
+flowchart TB
+  subgraph crate__ikarita_reader_php__parse__reads ["module reads"]
+    crate__ikarita_reader_php__parse__reads__fixed["module fixed"]
+  end
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita-reader-php::parse::reads::fixed`](reads/fixed.md) · A path in PHP code as far as its text is fixed, with the folder where it starts. · uses 0, used by 0

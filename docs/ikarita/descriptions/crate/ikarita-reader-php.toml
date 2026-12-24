@@ -150,9 +150,9 @@ code = "sha256:6203fc4613be764c"
 ["module:ikarita-reader-php::parse::address"]
 text = "Finds the web addresses in PHP code, which of them a request reaches, and the local addresses with a port."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T08:59:15+09:00
-commit = "86ad92986afe7bb9d5bd848a5dd694ac68284c87"
-code = "sha256:343324fb9343e69a"
+at = 2026-12-24T09:13:58+09:00
+commit = "2e6e6b5208bf9f1adcd936b39c8b27a26b67ffd9"
+code = "sha256:a7d12ee7e7fcadcf"
 
 ["module:ikarita-reader-php::parse::annotation"]
 text = "Reads the routes that a doc comment of a PHP method or class holds, from before the attributes of PHP 8."
@@ -241,9 +241,16 @@ code = "sha256:0b340b73b76e5443"
 ["module:ikarita-reader-php::parse::reads"]
 text = "Finds the paths that PHP code reads, as far as the text of the code fixes them."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T08:59:16+09:00
-commit = "86ad92986afe7bb9d5bd848a5dd694ac68284c87"
-code = "sha256:12b23635451237b9"
+at = 2026-12-24T09:13:59+09:00
+commit = "2e6e6b5208bf9f1adcd936b39c8b27a26b67ffd9"
+code = "sha256:60ced529f21e3601"
+
+["module:ikarita-reader-php::parse::reads::fixed"]
+text = "A path in PHP code as far as its text is fixed, with the folder where it starts."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-24T09:14:00+09:00
+commit = "2e6e6b5208bf9f1adcd936b39c8b27a26b67ffd9"
+code = "sha256:ccae487f6fbbdb6d"
 
 ["module:ikarita-reader-php::parse::script"]
 text = "Reads the calls of a file of routes, commands or providers in the order of the code; nothing runs."
