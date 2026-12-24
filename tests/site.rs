@@ -126,8 +126,8 @@ fn each_place_to_install_says_that_windows_is_not_supported() {
 }
 
 /// The README and the page `Start` show the ways to install in their
-/// order (D530): the install script, cargo binstall, then cargo install
-/// with its needs.
+/// order (D530, D711): the install script, cargo install with its needs,
+/// then cargo binstall.
 #[test]
 fn the_ways_to_install_come_in_their_order() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
@@ -146,11 +146,39 @@ fn the_ways_to_install_come_in_their_order() {
         let script = at("/install.sh | sh");
         let binstall = at(&format!("cargo binstall {NAME}@"));
         let install = at(&format!("cargo install {NAME} --locked"));
-        assert!(script < binstall && binstall < install, "{place}");
+        assert!(script < install && install < binstall, "{place}");
         assert!(
             text.contains("needs Rust 1.89 or later and a C compiler"),
             "{place}"
         );
         assert!(!text.to_lowercase().contains("homebrew"), "{place}");
+    }
+}
+
+/// A command works for each person that its heading names (D711):
+/// cargo-binstall is an extra tool, so each place with its command says it
+/// before the command, and the home page does not have the command.
+#[test]
+fn each_place_with_cargo_binstall_says_that_it_is_an_extra_tool() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let source = |file: &str| {
+        let text = std::fs::read_to_string(root.join(file)).expect(file);
+        words(&text.replace("{{NAME}}", NAME))
+    };
+    let home = source("share-service/site/home.html");
+    assert!(!home.contains("binstall"), "home.html");
+    for file in [
+        "share-service/site/guide/start.html",
+        "share-service/site/llms.txt",
+        "README.md",
+    ] {
+        let text = source(file);
+        let command = format!("cargo binstall {NAME}@");
+        assert_eq!(text.matches(&command).count(), 1, "{file}");
+        let (before, _) = text.split_once(&command).expect("the command");
+        assert!(
+            before.contains("an extra tool of cargo, there is no build:"),
+            "{file}"
+        );
     }
 }

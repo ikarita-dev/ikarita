@@ -22,9 +22,10 @@ to wait for a yes. This page is the reference of the commands.
   {{NAME_UPPER}}_NO_SKILL=1 does not install the skill.
 - When the folder is not in PATH, the script prints the line to add. Until
   a new shell reads it, run ~/.local/bin/{{NAME}}.
-- With Rust: `cargo binstall {{NAME}}@{{VERSION}}` (no build), or
-  `cargo install {{NAME}} --locked --version {{VERSION}}` (it needs Rust
-  1.89 or later and a C compiler).
+- With Rust: `cargo install {{NAME}} --locked --version {{VERSION}}` builds
+  {{NAME}} in one to two minutes. It needs Rust 1.89 or later and a C
+  compiler. With cargo-binstall, an extra tool of cargo, there is no build:
+  `cargo binstall {{NAME}}@{{VERSION}}`.
 
 ## What the map shows
 

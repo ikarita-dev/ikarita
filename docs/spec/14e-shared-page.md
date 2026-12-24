@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the shared page"
 description: "Specifies what the browser does when it opens a shared link, each message, the line of a shared page, Share position in a shared page, the safety rules of the view and the headers, and the site of the share service: its pages, its guide and its live map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T10:04:03+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T13:02:26+09:00" }
 ---
 
 This file specifies the shared page: what the browser does from a shared
@@ -245,11 +245,12 @@ the `Copy` buttons, which show only with the script.
 - **The page `no-page`** is for an unknown address outside `/s/` and
   `/api/`: the heading `This page does not exist`, the line `No page of
   ikarita has this address.`, and links to the home page and to the guide.
-- The ways to install (30a, D530), on the home page and on `Start`, in
+- The ways to install (30a, D530, D711), on the home page and on `Start`, in
   this order: `curl -fsSL https://ikarita.dev/install.sh | sh`;
-  `cargo binstall ikarita@<version>`; on `Start` also
   `cargo install ikarita --locked --version <version>` with "needs Rust
-  1.89 or later and a C compiler" (the home page links to it). Each has
+  1.89 or later and a C compiler"; on `Start` also
+  `cargo binstall ikarita@<version>`, "an extra tool of cargo" (the home
+  page links to it). Each has
   the version of the site: cargo finds a pre-release only by its exact
   version, and the install script installs the version of the site
   (D531). Before them, the home page and `Start` show the way with an

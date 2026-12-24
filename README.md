@@ -143,18 +143,18 @@ folder is not in your `PATH`, it prints the line to add.
 `IKARITA_INSTALL_DIR=<folder>` another folder, and `IKARITA_NO_SKILL=1`
 no skill (`curl -fsSL https://ikarita.dev/install.sh | IKARITA_NO_SKILL=1 sh`).
 
-With Rust and [cargo-binstall](https://github.com/cargo-bins/cargo-binstall),
-cargo downloads the same binary, with no build:
-
-```sh
-cargo binstall ikarita@0.1.0-alpha.24
-```
-
-Or build it from source. `cargo install` needs Rust 1.89 or later and a C
-compiler:
+With Rust, `cargo install` builds ikarita in one to two minutes. It needs
+Rust 1.89 or later and a C compiler:
 
 ```sh
 cargo install ikarita --locked --version 0.1.0-alpha.24
+```
+
+With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall#installation),
+an extra tool of cargo, there is no build:
+
+```sh
+cargo binstall ikarita@0.1.0-alpha.24
 ```
 
 Each version is a pre-release for now, so both cargo commands name it.
