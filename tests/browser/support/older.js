@@ -125,7 +125,10 @@ function snapshotNine() {
 // 0.1.0-alpha.20 made for its site, kept as it was. 0.1.0-alpha.21 writes
 // the same snapshot version and format, so its view could open it too; the
 // share still opens with the view of 0.1.0-alpha.20, whose legend names
-// 0.1.0-alpha.20 (D84, D345).
+// 0.1.0-alpha.20 (D84, D345). A share of 0.1.0-alpha.21 holds the same
+// snapshot: the live map that 0.1.0-alpha.21 made for its site differs from
+// this one only in `made`, and it opens with the view of 0.1.0-alpha.21.
+// 0.1.0-alpha.22 writes the same snapshot version and format too.
 function snapshotTen() {
   return keptSnapshot('snapshot-10.json');
 }
@@ -143,8 +146,8 @@ function keptSnapshot(file) {
 // snapshot 7 with map data of format 5 in 0.1.0-alpha.13, 0.1.0-alpha.14,
 // 0.1.0-alpha.15, 0.1.0-alpha.16 and 0.1.0-alpha.17, a snapshot 8 in
 // 0.1.0-alpha.18, a snapshot 9 in 0.1.0-alpha.19, and a snapshot 10 in
-// 0.1.0-alpha.20. A release that adds a view to share-service/assets/v/
-// adds the form of its shares here.
+// 0.1.0-alpha.20 and 0.1.0-alpha.21. A release that adds a view to
+// share-service/assets/v/ adds the form of its shares here.
 const OLDER_FORMS = {
   '0.1.0-alpha.2': 'older',
   '0.1.0-alpha.3': 'older',
@@ -165,6 +168,7 @@ const OLDER_FORMS = {
   '0.1.0-alpha.18': 'older-eight',
   '0.1.0-alpha.19': 'older-nine',
   '0.1.0-alpha.20': 'older-ten',
+  '0.1.0-alpha.21': 'older-ten',
 };
 
 function olderForm(version) {

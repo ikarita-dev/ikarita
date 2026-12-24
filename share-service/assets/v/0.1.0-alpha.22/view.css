@@ -1,0 +1,972 @@
+/* The two grounds (12g, "The colour tokens"): each colour is defined once,
+   here. Ink, the default, is on :root, so the page is right before any
+   script runs. A ground changes the colours only (D97). */
+:root {
+  color-scheme: dark;
+  --bg: #1a1b26;
+  --panel: #1f2335;
+  --panel-2: #16161e;
+  --panel-3: #1e2030;
+  --text: #c0caf5;
+  --soft: #a9b1d6;
+  --muted: #7982a9;
+  --faint: #565f89;
+  --line: #292e42;
+  --line-bright: #3b4261;
+  --accent: #22c55e;
+  --accent-strong: #4ade80;
+  --accent-wash: rgba(34, 197, 94, 0.14);
+  --red: #f7768e;
+  --success: #9ece6a;
+  --amber: #e0af68;
+  --teal: #7dcfff;
+  --earth: #ff9e64;
+  --section-2: #bb9af7;
+  --section-4: #ff77c6;
+  --dot: rgba(192, 202, 245, 0.16);
+  --frame-fill: rgba(255, 255, 255, 0.025);
+  --box: var(--panel);
+  --box-out: var(--panel-2);
+  --box-line: var(--faint);
+  --chrome: var(--panel-2);
+  --raise: var(--panel);
+  --rest: 0.55;
+  --code-bg: var(--panel-3);
+  --wash: 16%;
+  --accent-fill: var(--accent);
+  --quiet: color-mix(in srgb, var(--soft) 35%, var(--muted));
+  --new: var(--success);
+  --changed: var(--amber);
+  --removed: var(--red);
+  --affected: var(--section-2);
+  --usedby: var(--teal);
+  --uses: var(--section-4);
+  --mono: "Inconsolata", ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+}
+
+:root[data-ground="paper"] {
+  color-scheme: light;
+  --bg: #e1e2e7;
+  --panel: rgba(31, 47, 102, 0.03);
+  --panel-2: rgba(31, 47, 102, 0.03);
+  --panel-3: rgba(31, 47, 102, 0.06);
+  --text: #1f2f66;
+  --soft: #4a5687;
+  --muted: #565f8a;
+  --faint: #8a92b2;
+  --line: rgba(31, 47, 102, 0.15);
+  --line-bright: rgba(31, 47, 102, 0.30);
+  --accent: #2e7de9;
+  --accent-strong: #1854a8;
+  --accent-wash: rgba(46, 125, 233, 0.10);
+  --red: #b81d45;
+  --success: #4e6832;
+  --amber: #7e590d;
+  --teal: #016675;
+  --earth: #934a16;
+  --section-2: #7a3fbf;
+  --section-4: #b02a6b;
+  --dot: rgba(31, 47, 102, 0.20);
+  --frame-fill: rgba(255, 255, 255, 0.55);
+  --box: color-mix(in srgb, var(--bg), #fff 55%);
+  --box-out: color-mix(in srgb, var(--bg), var(--text) 5%);
+  --chrome: color-mix(in srgb, var(--bg), var(--text) 3%);
+  --raise: var(--box);
+  --wash: 12%;
+  --accent-fill: var(--accent-strong);
+  --quiet: var(--soft);
+}
+/* The look (12g, "The look"): one monospace font, base text 13px, square
+   corners, 1 px borders, no shadow and no gradient (D98); and the
+   controls that each area uses (12a, "The bar"). */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  position: relative;
+  min-width: 1040px;
+  display: flex;
+  flex-direction: column;
+  font: 13px/1.45 var(--mono);
+  color: var(--text);
+  background: var(--bg);
+}
+button { font: inherit; color: inherit; border-radius: 0; margin: 0; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+code { font: 0.92em var(--mono); background: var(--code-bg); padding: 0 3px; }
+noscript { display: block; padding: 60px 16px; text-align: center; color: var(--soft); }
+
+/* A tool button. */
+.tool {
+  flex-shrink: 0;
+  border: 1px solid var(--line-bright);
+  background: var(--panel);
+  padding: 5px 10px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--soft);
+  cursor: pointer;
+}
+.tool:hover, .tool[aria-pressed="true"], .card-size:hover, .card-button:hover, .crumb:hover { border-color: var(--quiet); background: var(--panel-3); color: var(--text); }
+
+/* The small heading of an area, and the kind word of a part. */
+.aside-label, .legend-heading, .card-heading { font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--quiet); }
+.kind, .link-kind, .crumb-kind { font-size: 9.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: var(--quiet); }
+
+/* A panel over the page: the card, the legend and the tip. */
+.card, .legend, .tip { background: var(--raise); border: 1px solid var(--text); }
+
+/* A segment: one border around its buttons. */
+.segment {
+  flex-shrink: 0;
+  display: inline-flex;
+  border: 1px solid var(--line-bright);
+  background: var(--panel);
+}
+.segment button {
+  border: 0;
+  border-left: 1px solid var(--line-bright);
+  background: none;
+  padding: 5px 11px;
+  font-weight: 600;
+  color: var(--quiet);
+  cursor: pointer;
+}
+.segment button:first-child { border-left: 0; }
+.segment button:hover { background: var(--panel-3); color: var(--text); }
+.segment button[aria-pressed="true"] { background: var(--accent-fill); color: var(--bg); }
+
+/* The switch of the ground: a light segment that does not compete with
+   the view tabs. */
+.ground button { padding: 5px 9px; font-weight: 500; }
+.ground button[aria-pressed="true"] { background: var(--accent-wash); color: var(--accent-strong); }
+/* The bar and the note under it (12a, "The bar", "The note"). */
+.bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 50px;
+  padding: 0 14px;
+  background: var(--chrome);
+  border-bottom: 1px solid var(--line);
+}
+.name {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  text-decoration: none;
+}
+.name .mark {
+  position: relative;
+  width: 15px;
+  height: 15px;
+  background: var(--accent);
+}
+.name .mark::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 7px;
+  height: 7px;
+  background: var(--bg);
+}
+.name .word { font-size: 22px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+.name:hover .word { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.path { flex: 1; min-width: 0; }
+
+/* An item of the note does not break; when the items are longer than the
+   line, the next item starts a second line. */
+.note {
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 22px;
+  padding: 6px 16px;
+  background: var(--chrome);
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--quiet);
+}
+.note strong { color: var(--text); }
+.note .snapshot { border: 1px solid var(--line-bright); padding: 1px 8px; color: var(--soft); }
+/* The aside and the stage, with what lies over the picture (12a, "The
+   three areas", "The line of facts", "The size of the picture"). */
+.main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 256px minmax(0, 1fr);
+}
+.main.no-aside { grid-template-columns: minmax(0, 1fr); }
+.aside {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 0 16px;
+  background: var(--chrome);
+  border-right: 1px solid var(--line);
+}
+.aside-label { margin: 2px 14px 6px; }
+
+/* The dot grid moves with the picture: camera.js sets the step and the
+   offset (12a, "The three areas"; D499). */
+.stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background-color: var(--bg);
+  background-image: radial-gradient(circle at center, var(--dot) 1.1px, transparent 1.5px);
+  background-size: var(--dot-step, 20px) var(--dot-step, 20px);
+  background-position: var(--dot-x, 0) var(--dot-y, 0);
+}
+.map {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.map.moving { cursor: grabbing; }
+/* The map in a frame that takes the wheel (12b, "The map in a frame";
+   D170): a border inside the stage that takes no pointer. */
+.stage.active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  border: 2px solid var(--accent);
+  pointer-events: none;
+}
+
+.facts {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 32px;
+  padding: 0 200px 0 14px;
+  background: var(--chrome);
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--quiet);
+}
+.facts .facts-text { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+.size {
+  position: absolute;
+  right: 8px;
+  bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.size .tool { padding: 1px 8px; font-size: 12px; }
+.size .percent {
+  min-width: 40px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--quiet);
+}
+
+.error {
+  max-width: 560px;
+  margin: 60px auto 0;
+  padding: 0 16px;
+  text-align: center;
+}
+.error h1 { margin: 0 0 10px; font-size: 18px; font-weight: 700; color: var(--text); }
+.error p { margin: 0; color: var(--soft); }
+/* The drawing of a level (12b, 20b). A size here is a point of the
+   picture, which the page scales. */
+.box { cursor: pointer; outline: none; }
+.shape { fill: var(--box); stroke: var(--box-line); stroke-width: 1; }
+.shape-extra { fill: none; stroke: var(--box-line); stroke-width: 1; }
+.box.outside .shape { fill: var(--box-out); stroke: var(--line-bright); }
+.box.outside .shape-extra { stroke: var(--line-bright); }
+.box:hover .shape, .box.lit .shape, .box:focus-visible .shape { stroke: var(--soft); stroke-width: 1.6; }
+.box:hover .shape-extra, .box.lit .shape-extra, .box:focus-visible .shape-extra { stroke: var(--soft); }
+.box.selected .shape, .box.selected .shape-extra { stroke: var(--text); stroke-width: 2.4; }
+.frame, .contains { fill: none; stroke: var(--line-bright); stroke-width: 1; pointer-events: none; }
+/* The frame is a soft panel: the dots show through it (D499). */
+.frame { fill: var(--frame-fill); }
+.frame-head { pointer-events: none; }
+.frame-head .text { display: block; padding: 6px 6px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; font-weight: 600; color: var(--soft); }
+.frame-head .quiet { color: var(--quiet); }
+.path-box .shape { fill: var(--panel); stroke: var(--line-bright); }
+.path-box.open-part .shape { stroke: var(--text); stroke-width: 1.5; }
+.path-box.crumb { cursor: pointer; }
+.path-box.crumb:hover .shape { stroke: var(--soft); }
+.path-box .text { padding: 8px 10px 0; font-size: 12.5px; font-weight: 600; }
+.path-box .l1 { height: 18px; justify-content: center; }
+.path-box .stale-word { display: none; }
+.path-box .label { min-width: 0; overflow: hidden; font-size: 12.5px; line-height: 16px; text-overflow: ellipsis; white-space: nowrap; }
+
+/* The text of a box, in a foreignObject of the size of the box. The
+   words of a mark are in the text, so inside the box (12c). */
+.text {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 11px 6px;
+  overflow: hidden;
+  font: 11px/1.3 var(--mono);
+  color: var(--text);
+}
+.store > foreignObject .text { padding-top: 17px; }
+.folder > foreignObject .text { padding: 12px 11px 5px; }
+.folder .label { line-height: 16px; }
+.outside .text { padding: 11px 10px 6px; }
+.outside.store .text { padding-top: 13px; }
+/* An outside service leans, and a job points to the right (D216): the text
+   stays inside the shape. */
+.outside-service > foreignObject .text { padding-left: 17px; padding-right: 17px; }
+.job > foreignObject .text { padding-right: 17px; }
+.l1 {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 14px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.role-sign { flex-shrink: 0; fill: none; stroke: var(--quiet); stroke-width: 1.2; }
+.chip {
+  flex-shrink: 0;
+  padding: 0 5px;
+  border: 1px solid var(--line-bright);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 12px;
+  color: var(--soft);
+}
+.chip.outside-word { border-style: dashed; border-color: var(--faint); font-weight: 500; color: var(--quiet); }
+.label {
+  flex-shrink: 0;
+  margin-top: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+.outside .label { font-size: 12.5px; min-width: 0; }
+.outside .l2 { display: flex; align-items: center; gap: 6px; margin-top: 1px; }
+/* A long label has two tighter lines, and the description one that never
+   shrinks (D432, D450). */
+.label.wraps { line-height: 1.2; }
+.label.wraps span { display: block; overflow: hidden; text-overflow: ellipsis; }
+.label.wraps + .summary { flex-shrink: 0; -webkit-line-clamp: 1; line-clamp: 1; }
+.summary {
+  margin-top: 1px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow-wrap: anywhere;
+  color: var(--soft);
+}
+.summary.none { font-style: italic; }
+.summary code { font-size: 0.95em; }
+/* A package name never breaks at a hyphen (D442). */
+.summary code.whole { white-space: nowrap; }
+.l4 {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  height: 17px;
+  margin-top: auto;
+}
+.badges { display: flex; gap: 4px; min-width: 0; overflow: hidden; }
+.badge {
+  flex-shrink: 0;
+  padding: 0 4px;
+  border: 1px solid var(--line-bright);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 13px;
+  letter-spacing: 0.02em;
+  color: var(--soft);
+}
+.inside {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: auto;
+  padding: 0 5px 0 7px;
+  border: 1px solid var(--line-bright);
+  background: var(--box);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 15px;
+  white-space: nowrap;
+  color: var(--accent-fill);
+  cursor: pointer;
+}
+.inside:hover { border-color: var(--text); background: var(--text); color: var(--bg); }
+.inside .sign { font-size: 13px; line-height: 13px; margin-top: -1px; }
+
+/* The lines: the accent at rest, at the strength --rest (D93, D115).
+   --lc is the colour of a line and --lw its width; a mark changes them. */
+.line { --lc: var(--accent); --lw: 1; opacity: var(--rest); }
+.line .path { fill: none; stroke: var(--lc); stroke-width: var(--lw); }
+.line .head { fill: var(--lc); stroke: none; }
+.line .hit { fill: none; stroke: transparent; stroke-width: 9; pointer-events: stroke; }
+.line.approximate .path { stroke-dasharray: 5 4; }
+.line.lit { --lw: 2; opacity: 1; }
+.line.chosen { --lw: 2.8; opacity: 1; }
+
+/* A new level comes in (12b, "A new level"). */
+.entering { animation: enter 250ms ease-out; }
+@keyframes enter { from { opacity: 0.15; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .entering { animation: none; } }
+/* The marks (12c, "The marks"): the colour of each mark is --mk, and its
+   wash is --mk-wash, the fill of a box with that mark (12g). */
+.m-new { --mk: var(--new); }
+.m-changed { --mk: var(--changed); }
+.m-removed { --mk: var(--removed); }
+.m-affected { --mk: var(--affected); }
+.i-usedby { --mk: var(--usedby); }
+.i-uses { --mk: var(--uses); }
+.m-new, .m-changed, .m-removed, .m-affected, .i-usedby, .i-uses {
+  --mk-wash: color-mix(in srgb, var(--mk) var(--wash), var(--box));
+}
+
+/* A mark on a box: the border, the fill, the words. The mark stays under
+   the pointer; the selected box keeps its border --text. */
+.box.marked .shape { fill: var(--mk-wash); stroke: var(--mk); stroke-width: 1.6; }
+.box.marked .shape-extra, .frame.marked { stroke: var(--mk); }
+.box.m-removed .shape { stroke-dasharray: 7 4; }
+.frame.m-affected { stroke-dasharray: 1.6 3.4; }
+.box.m-affected .shape { stroke-dasharray: 1.6 3.4; stroke-linecap: round; stroke-width: 2; }
+.box.indirect .shape { fill: var(--box); stroke-width: 1; }
+.box.marked.selected .shape, .box.marked.selected .shape-extra { stroke: var(--text); stroke-width: 2.4; }
+.box.marked .kind, .box.marked .chip.outside-word { color: var(--soft); }
+.box.m-removed .label { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+/* The words of a mark are inside the box, where no line goes (12c): first
+   on line 1, where the kind word and the chips show only when they fit
+   whole; "description not updated" under a description of one line. */
+.mark-word, .stale-word {
+  flex-shrink: 0;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 0 6px;
+  border: 1px solid;
+  font: 700 10px/12px var(--mono);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+.mark-word { border-color: var(--mk); background: var(--mk); color: var(--bg); }
+.box.indirect .mark-word { background: var(--box); color: var(--mk); }
+.box.marked .l1 { flex-wrap: wrap; align-content: flex-start; }
+.path-box.marked .l1 { flex-wrap: nowrap; gap: 5px; }
+.path-box .mark-word { padding: 0 3px; }
+.stale-word { align-self: flex-start; margin-top: 1px; font-weight: 600; border-color: var(--earth); background: var(--box); color: var(--earth); }
+.box.stale .summary { -webkit-line-clamp: 1; line-clamp: 1; }
+.box.outside.stale .text { padding: 3px 6px 2px; }
+
+/* A mark on a line in the change view: the lines with no change are
+   quieter (D145); a new and a removed line carry their sign (D99). */
+.view-change .line { opacity: 0.32; }
+.line.m-new { --lc: var(--new); --lw: 2; opacity: 1; }
+.line.m-removed { --lc: var(--removed); --lw: 2; opacity: 1; }
+.line.m-removed .path { stroke-dasharray: 7 4; }
+.view-change .line.lit, .view-change .line.chosen { opacity: 1; }
+.line.marked.lit { --lw: 2; }
+.line.marked.chosen { --lw: 2.8; }
+.sign { pointer-events: none; }
+.sign rect { fill: var(--box); stroke: var(--lc); stroke-width: 1; }
+.sign text { font: 700 12px var(--mono); fill: var(--lc); text-anchor: middle; }
+
+/* The impact view with a selected part (12c, "The impact view"). */
+.box.dim { opacity: 0.4; }
+.has-focus .line { opacity: 0.2; }
+.line.i-usedby { --lc: var(--usedby); }
+.line.i-uses { --lc: var(--uses); }
+.view-impact .line.lit { --lc: var(--accent); --lw: 1; opacity: 1; }
+.has-focus .line.direct { --lw: 2.4; opacity: 1; }
+.has-focus .line.indirect { --lw: 1.2; opacity: 0.8; }
+.has-focus .line.indirect.lit { opacity: 1; }
+/* The view tabs, the summary of the change view and the sentence of the
+   impact view, the button `Legend` and the legend panel (12a, 12c). */
+.views button[aria-selected="true"] { background: var(--accent-fill); color: var(--bg); }
+
+.note .tallies { display: inline-flex; gap: 6px; margin-right: 10px; }
+.note .tally {
+  padding: 0 6px;
+  border: 1px solid var(--mk);
+  background: var(--mk-wash);
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--mk);
+}
+.note .impact-line { color: var(--soft); }
+.note .impact-sign { font-weight: 700; color: var(--mk); }
+.note .tally.zero { border-color: var(--line-bright); background: none; font-weight: 500; color: var(--quiet); }
+
+/* `Legend` is always highlighted (D185). */
+.facts .legend-button, .facts .legend-button:hover { padding: 2px 10px; border-color: var(--accent-fill); background: var(--accent-fill); font-size: 12px; color: var(--bg); }
+.facts .legend-button:hover, .facts .legend-button[aria-expanded="true"] { border-color: var(--text); }
+.facts .legend-button[aria-expanded="true"] { background: var(--text); }
+
+.legend {
+  position: absolute;
+  left: 12px;
+  bottom: 40px;
+  width: 400px;
+  max-height: calc(100% - 60px);
+  overflow-y: auto;
+  padding: 14px 16px;
+}
+.legend-heading { margin: 0 0 8px; }
+.legend-entries { margin: 0; padding: 0; list-style: none; }
+.legend-entries li {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 9px;
+  align-items: start;
+  padding: 3px 0;
+  font-size: 12px;
+  color: var(--soft);
+}
+.legend-entries .role-sign { margin: 3px 0 0 7px; }
+.legend-entries li.word-entry { grid-template-columns: 1fr; gap: 2px; }
+/* The last line: the tool and its version, quiet (D345). */
+.legend-version {
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font: 400 10.5px/14px var(--mono);
+  color: var(--quiet);
+}
+
+/* Under it, when the committed map is older: a line and a dot on
+   `Legend` in the colour of `not updated` (D497). */
+.legend-older { margin: 6px 0 0; font-size: 12px; color: var(--earth); }
+.facts .legend-button.older { position: relative; }
+.legend-button.older::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  background: var(--earth);
+}
+
+/* The samples of the legend. */
+.sample { display: inline-block; margin-top: 2px; }
+.sample.box { width: 26px; height: 16px; border: 2px solid var(--mk, var(--box-line)); background: var(--mk-wash, var(--box)); }
+.sample.box.m-removed { border-style: dashed; }
+.sample.box.m-affected { border-style: dotted; }
+.sample.box.indirect { border-width: 1px; background: var(--box); }
+.sample.box.outside { border: 1px solid var(--line-bright); background: var(--box-out); }
+.sample.line { position: relative; width: 26px; height: 0; margin-top: 9px; border-top: 2px solid var(--accent); opacity: var(--rest); }
+.sample.line.dashed { border-top-style: dashed; }
+.sample.line.quiet { opacity: 0.32; }
+.sample.line.contains { height: 0; border-top: 1px solid var(--line-bright); opacity: 1; }
+.sample.box.folder { border: 1px solid var(--box-line); background: linear-gradient(var(--box-line), var(--box-line)) 0 3px / 10px 1px no-repeat, var(--box); }
+.sample.line.m-new { border-top-color: var(--new); opacity: 1; }
+.sample.line.m-removed { border-top: 2px dashed var(--removed); opacity: 1; }
+.sign-sample {
+  position: absolute;
+  left: 7px;
+  top: -7px;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--mk);
+  background: var(--raise);
+  font: 700 10px/10px var(--mono);
+  text-align: center;
+  color: var(--mk);
+}
+.sample.frame { position: relative; width: 26px; height: 18px; border: 1px solid var(--line-bright); border-radius: 5px; background: var(--frame-fill); }
+.sample.frame::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 11px;
+  height: 6px;
+  border: 1px solid var(--box-line);
+}
+.word-sample {
+  justify-self: start;
+  padding: 0 6px;
+  border: 1px solid var(--earth);
+  background: var(--box);
+  font: 600 10px/14px var(--mono);
+  color: var(--earth);
+}
+.word-sample.none { padding: 0; border: 0; background: none; font: italic 400 11px/14px var(--mono); }
+/* The buttons `Parts` and `Share position`, the path, the tree, the tip
+   and the live region (12a, 12d, 12f). */
+.parts, .share { display: inline-flex; align-items: center; gap: 7px; }
+.parts-icon {
+  position: relative;
+  width: 13px;
+  height: 11px;
+  border: 1.5px solid currentColor;
+}
+.parts-icon::after {
+  content: "";
+  position: absolute;
+  left: 1.5px;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  background: currentColor;
+}
+
+/* The icon of `Share position` (D168). */
+.share-icon { flex-shrink: 0; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: square; }
+
+/* The path: each item but the open part becomes narrower when the path
+   is too long; the open part is never cut. */
+.path { display: flex; align-items: center; gap: 6px; overflow: hidden; }
+.path-root { padding: 4px 2px; font-size: 13px; font-weight: 500; white-space: nowrap; color: var(--quiet); }
+.crumb {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  padding: 3px 8px;
+  border: 1px solid var(--line-bright);
+  background: var(--panel);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--soft);
+  cursor: pointer;
+}
+.crumb:hover { text-decoration: underline; }
+.crumb.current, .crumb.current:hover {
+  flex-shrink: 0;
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
+  text-decoration: none;
+  cursor: default;
+}
+.crumb.current .crumb-kind { color: color-mix(in srgb, var(--bg) 72%, var(--text)); }
+.crumb-sign { flex-shrink: 0; font-size: 15px; color: var(--quiet); }
+.crumb.flash { animation: flash 450ms ease-out; }
+@keyframes flash {
+  from { outline: 2px solid var(--soft); outline-offset: 2px; }
+  to { outline: 2px solid transparent; outline-offset: 6px; }
+}
+
+/* The rows of the tree. */
+.tree { outline: none; }
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding-right: 6px;
+  font-size: 12.5px;
+  white-space: nowrap;
+  color: var(--soft);
+  cursor: pointer;
+  outline: none;
+}
+/* `display: block`, not the flex box of `.name` in the bar: the name is
+   one line of text, cut with `…`. */
+.row .name { display: block; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.row.repository .name { font-weight: 600; }
+.repo-icon { flex-shrink: 0; width: 14px; height: 14px; border: 2px solid var(--text); }
+.chev {
+  flex-shrink: 0;
+  width: 12px;
+  font-size: 14px;
+  line-height: 16px;
+  text-align: center;
+  color: var(--quiet);
+  transition: transform 0.12s;
+}
+.chev:not(.none):hover { background: var(--panel-3); color: var(--text); }
+.chev.turned { transform: rotate(90deg); }
+.icon { flex-shrink: 0; overflow: visible; }
+.icon path { fill: var(--box); stroke: var(--muted); stroke-width: 1.1; }
+.icon path.extra { fill: none; }
+/* A folder row (D167): an outline, and a quiet final `/`. */
+.folder-icon path { fill: none; stroke: var(--quiet); }
+.row .slash { color: var(--quiet); }
+.row.removed .name { text-decoration: line-through; color: var(--removed); }
+
+.row.open { background: color-mix(in srgb, var(--text) 6%, transparent); color: var(--text); }
+.row.open .name { font-weight: 700; }
+.row.open::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 2px;
+  width: 3px;
+  background: var(--text);
+}
+.row.selected { background: color-mix(in srgb, var(--text) 15%, transparent); color: var(--text); }
+.row.selected .slash { color: inherit; }
+.row.hint { outline: 1px dashed var(--line-bright); outline-offset: -1px; }
+.row:hover, .row.lit { outline: 1px solid var(--soft); outline-offset: -1px; color: var(--text); }
+.row:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
+
+/* A mark in a row (12c, "The marks in the tree"). */
+.tmark {
+  flex-shrink: 0;
+  min-width: 17px;
+  height: 16px;
+  padding: 0 3px;
+  border: 1px solid var(--mk);
+  background: var(--mk);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 14px;
+  text-align: center;
+  color: var(--bg);
+}
+.tmark.light { background: var(--mk-wash); color: var(--mk); }
+
+/* The tip of the copy, under the right end of the bar. Not fixed: in a
+   frame, WebKit then keeps the wheel and the page around does not scroll. */
+.tip {
+  position: absolute;
+  right: 14px;
+  top: 56px;
+  z-index: 10;
+  max-width: 640px;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: var(--soft);
+}
+.tip strong { color: var(--text); }
+.tip-command { display: block; margin: 2px 0 6px; overflow-wrap: anywhere; color: var(--text); }
+.tip-command:last-child { margin-bottom: 0; }
+.tip-line { margin-top: 6px; }
+/* The message of Share in a local page (D192). */
+.tip-field {
+  display: block;
+  width: 100%;
+  min-width: 480px;
+  margin: 4px 0 0;
+  padding: 3px 6px;
+  border: 1px solid var(--line-bright);
+  border-radius: 0;
+  background: var(--code-bg);
+  font: 12px var(--mono);
+  color: var(--text);
+}
+.tip-actions { display: flex; gap: 6px; margin-top: 8px; }
+.tip .tool { padding: 2px 9px; font-size: 12px; }
+.tip .tool:disabled { cursor: progress; opacity: 0.6; }
+.tool[aria-busy="true"] { cursor: progress; }
+
+/* The live region: read, not seen. */
+.live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chev { transition: none; }
+  .crumb.flash { animation: none; }
+}
+/* The card (12e): small over the right side of the stage, or large. */
+.card {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  bottom: 42px;
+  width: 380px;
+  display: flex;
+}
+.card-body { flex: 1; min-width: 0; overflow-y: auto; padding: 18px 20px 28px; container: card / inline-size; }
+.card-content { font-size: 13px; color: var(--text); }
+/* The ground of the button of the size: the text of a scrolled card goes
+   under it, and the head stays above it. */
+.card-content::before { content: ""; position: sticky; top: -18px; z-index: 1; display: block; height: 42px; margin: -18px -20px -24px; background: var(--raise); }
+.card-size {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--line-bright);
+  background: var(--raise);
+  color: var(--soft);
+  cursor: pointer;
+}
+.card-size path { fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: square; }
+
+/* The head: 34 px of room at its right for the button of the size. */
+.card-head { position: relative; z-index: 1; padding-right: 34px; }
+.card-kind { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 5px; }
+.card-label {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.card-label.removed { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.card-marks { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
+.card-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.card-button {
+  padding: 5px 11px;
+  border: 1px solid var(--line-bright);
+  background: var(--panel);
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+}
+.card-button.primary { border-color: var(--accent-fill); background: var(--accent-fill); color: var(--bg); }
+.card-button.primary:hover { opacity: 0.88; }
+
+.card-section { margin-top: 14px; padding: 14px 0 2px; border-top: 1px solid var(--line); }
+.card-heading { display: flex; align-items: center; gap: 7px; margin: 0 0 8px; }
+.count-chip {
+  padding: 0 5px;
+  border: 1px solid var(--line);
+  background: var(--panel-3);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--soft);
+}
+.card-section p { margin: 0 0 8px; }
+.doc { color: var(--soft); overflow-wrap: anywhere; }
+.block {
+  margin: 0 0 8px;
+  padding: 6px 8px;
+  overflow-x: auto;
+  background: var(--code-bg);
+  font: 0.92em/1.4 var(--mono);
+  color: var(--soft);
+}
+.text-block + .text-block, .used-group + .used-group { margin-top: 10px; }
+.text-from { margin-bottom: 2px; font-size: 12px; color: var(--quiet); }
+.no-description { color: var(--text); }
+.agent-will { color: var(--quiet); }
+.age, .removed-since, .left-out, .how { font-size: 12px; color: var(--quiet); }
+.age.earth { color: var(--earth); }
+.facts-list, .neighbours, .entry-list, .limit-list, .inside-list, .not-known-list, .used-list, .used-rows { margin: 0; padding: 0; list-style: none; }
+.not-known-list li { padding: 2px 0; font-size: 12.5px; color: var(--soft); }
+.not-known-list li::before { content: '– '; }
+.inside-list li { padding: 2px 0; }
+.limit { padding: 3px 0; font-size: 12px; color: var(--soft); }
+.fact { padding: 2px 0; overflow-wrap: anywhere; }
+.fact code { color: var(--soft); }
+.tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag {
+  padding: 0 7px;
+  border: 1px solid var(--line);
+  background: var(--panel-3);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--soft);
+}
+
+/* Entry points and pages. */
+.entry { padding: 4px 0; }
+.entry-head { position: relative; padding-left: 42px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.entry-badge { position: absolute; left: 0; top: 1px; min-width: 34px; text-align: center; }
+.entry-label { font-size: 12px; font-weight: 500; overflow-wrap: anywhere; }
+.entry-place { padding-left: 42px; }
+.item-chip {
+  padding: 0 5px;
+  border: 1px solid var(--mk);
+  background: var(--mk-wash);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--mk);
+}
+
+.more-items summary { padding: 4px 0; font-size: 12px; color: var(--soft); cursor: pointer; }
+
+/* Used for (D322). */
+.used-path { font-size: 11.5px; color: var(--quiet); overflow-wrap: anywhere; }
+.used-row { margin-top: 4px; padding: 2px 0 2px 10px; border-left: 2px solid var(--line-bright); }
+.used-row p { margin: 2px 0 0; }
+.used-more { font-size: 12px; font-style: italic; color: var(--earth); }
+
+/* Uses, Used by. */
+.neighbour { padding: 5px 0 6px; }
+.neighbour + .neighbour { border-top: 1px dashed var(--line); }
+.neighbour-head { display: flex; align-items: center; gap: 8px; }
+.line-sample { flex-shrink: 0; width: 26px; border-top: 2px solid var(--accent); opacity: var(--rest); }
+.line-sample.approximate { border-top-style: dashed; }
+.part-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.neighbour-part, .used-part { font-size: 12.5px; font-weight: 600; color: var(--text); }
+.part-link:hover { text-decoration: underline; }
+.owner, .indirect-count { font-size: 12px; color: var(--soft); }
+.places { display: flex; flex-direction: column; }
+.indirect-count, .none-here { margin: 6px 0 0; }
+.none-here { font-style: italic; color: var(--quiet); }
+
+/* A place in the code. */
+.place { font-size: 11px; overflow-wrap: anywhere; color: var(--soft); }
+.place.link {
+  color: var(--teal);
+  text-decoration: underline;
+  text-decoration-color: var(--line-bright);
+  text-underline-offset: 2px;
+}
+.place.link:hover { text-decoration-color: currentColor; }
+.stable-name { margin-top: 4px; font-size: 12px; color: var(--quiet); overflow-wrap: anywhere; }
+
+/* The order of the small card; the large card has two columns when its
+   content is 760 px wide or more. */
+.card-columns, .column-a, .column-b { display: contents; }
+.card-content { display: flex; flex-direction: column; }
+.about, .not-known { order: 1; }
+.tags { order: 2; }
+.entries { order: 3; }
+.uses { order: 4; }
+.used-by { order: 5; }
+.code { order: 6; }
+.limits { order: 7; }
+
+.card.large { inset: 0; z-index: 5; width: auto; border: 0; }
+.card.large .card-body { padding: 26px 40px 48px; }
+.card.large .card-content::before { top: -26px; margin: -26px 0 -16px; }
+.card.large .card-content { max-width: 1440px; margin: 0 auto; }
+.card.large .card-size { top: 10px; right: max(12px, calc((100% - 1520px) / 2 + 12px)); }
+@container card (min-width: 760px) {
+  .card.large .card-content, .card.large .column-a, .card.large .column-b { display: block; }
+  .card.large .card-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; }
+}
