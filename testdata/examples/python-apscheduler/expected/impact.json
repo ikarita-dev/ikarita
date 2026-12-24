@@ -1,0 +1,497 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "apscheduler-job:evening-water",
+        "boxes": [
+          {
+            "part": "python-app:.",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "apscheduler-job:evening-water",
+            "to": "python-app:.",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "apscheduler-job:look_at_the_tank",
+        "boxes": [
+          {
+            "part": "python-app:.",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "apscheduler-job:look_at_the_tank",
+            "to": "python-app:.",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "apscheduler-job:morning-water",
+        "boxes": [
+          {
+            "part": "python-app:.",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "apscheduler-job:morning-water",
+            "to": "python-app:.",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "apscheduler-job:switch_on",
+        "boxes": [
+          {
+            "part": "python-app:.",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "apscheduler-job:switch_on",
+            "to": "python-app:.",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:.",
+        "boxes": [
+          {
+            "part": "apscheduler-job:evening-water",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "apscheduler-job:look_at_the_tank",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "apscheduler-job:morning-water",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "apscheduler-job:switch_on",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "apscheduler-job:evening-water",
+            "to": "python-app:.",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "apscheduler-job:look_at_the_tank",
+            "to": "python-app:.",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "apscheduler-job:morning-water",
+            "to": "python-app:.",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "apscheduler-job:switch_on",
+            "to": "python-app:.",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-app:.",
+    "selected": [
+      {
+        "part": "apscheduler-job:evening-water",
+        "boxes": [
+          {
+            "part": "python-folder:garden",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "apscheduler-job:evening-water",
+            "to": "python-folder:garden",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "apscheduler-job:look_at_the_tank",
+        "boxes": [
+          {
+            "part": "python-file:clock.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:garden",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "apscheduler-job:look_at_the_tank",
+            "to": "python-file:clock.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clock.py",
+            "to": "python-folder:garden",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "apscheduler-job:morning-water",
+        "boxes": [
+          {
+            "part": "python-folder:garden",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "apscheduler-job:morning-water",
+            "to": "python-folder:garden",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "apscheduler-job:switch_on",
+        "boxes": [
+          {
+            "part": "python-folder:garden",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "apscheduler-job:switch_on",
+            "to": "python-folder:garden",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:.",
+        "boxes": [
+          {
+            "part": "apscheduler-job:evening-water",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "apscheduler-job:look_at_the_tank",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "apscheduler-job:morning-water",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "apscheduler-job:switch_on",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "apscheduler-job:evening-water",
+            "to": "python-folder:garden",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "apscheduler-job:look_at_the_tank",
+            "to": "python-file:clock.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "apscheduler-job:morning-water",
+            "to": "python-folder:garden",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "apscheduler-job:switch_on",
+            "to": "python-folder:garden",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:clock.py",
+        "boxes": [
+          {
+            "part": "apscheduler-job:look_at_the_tank",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:garden",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "apscheduler-job:look_at_the_tank",
+            "to": "python-file:clock.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clock.py",
+            "to": "python-folder:garden",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:garden",
+        "boxes": [
+          {
+            "part": "apscheduler-job:evening-water",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "apscheduler-job:look_at_the_tank",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "apscheduler-job:morning-water",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "apscheduler-job:switch_on",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clock.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "apscheduler-job:evening-water",
+            "to": "python-folder:garden",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "apscheduler-job:look_at_the_tank",
+            "to": "python-file:clock.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "apscheduler-job:morning-water",
+            "to": "python-folder:garden",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "apscheduler-job:switch_on",
+            "to": "python-folder:garden",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clock.py",
+            "to": "python-folder:garden",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:garden",
+    "selected": [
+      {
+        "part": "apscheduler-job:evening-water",
+        "boxes": [
+          {
+            "part": "python-file:garden/water.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "apscheduler-job:evening-water",
+            "to": "python-file:garden/water.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "apscheduler-job:morning-water",
+        "boxes": [
+          {
+            "part": "python-file:garden/water.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "apscheduler-job:morning-water",
+            "to": "python-file:garden/water.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "apscheduler-job:switch_on",
+        "boxes": [
+          {
+            "part": "python-file:garden/light.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "apscheduler-job:switch_on",
+            "to": "python-file:garden/light.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:clock.py",
+        "boxes": [
+          {
+            "part": "python-file:garden/light.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:garden/water.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:clock.py",
+            "to": "python-file:garden/light.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clock.py",
+            "to": "python-file:garden/water.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:garden/light.py",
+        "boxes": [
+          {
+            "part": "apscheduler-job:switch_on",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clock.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "apscheduler-job:switch_on",
+            "to": "python-file:garden/light.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clock.py",
+            "to": "python-file:garden/light.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:garden/water.py",
+        "boxes": [
+          {
+            "part": "apscheduler-job:evening-water",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "apscheduler-job:morning-water",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clock.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "apscheduler-job:evening-water",
+            "to": "python-file:garden/water.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "apscheduler-job:morning-water",
+            "to": "python-file:garden/water.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clock.py",
+            "to": "python-file:garden/water.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:garden",
+        "boxes": [
+          {
+            "part": "apscheduler-job:evening-water",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "apscheduler-job:morning-water",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "apscheduler-job:switch_on",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clock.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "apscheduler-job:evening-water",
+            "to": "python-file:garden/water.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "apscheduler-job:morning-water",
+            "to": "python-file:garden/water.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "apscheduler-job:switch_on",
+            "to": "python-file:garden/light.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clock.py",
+            "to": "python-file:garden/light.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clock.py",
+            "to": "python-file:garden/water.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

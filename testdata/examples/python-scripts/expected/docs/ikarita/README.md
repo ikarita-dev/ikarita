@@ -12,12 +12,12 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## What the map did not look for
 
-- Python schedules, addresses, content folders and notebooks
 - SQL tables
 - UTCP entry points
 - a static folder that a configuration of the framework moves
 - calls over the network with no fixed address or path in the code
 - calls through a trait
+- cron jobs of the server: no file of the repository declares them
 - entry points of frameworks with no pattern
 - functions and classes that a signal, a plugin or a name in a string gives
 - outside services and databases that no package of the catalog names
@@ -27,13 +27,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 
-## Languages that the map cannot read
-
-- Jupyter notebook: 1 file
-
 ## Descriptions
 
-4 of 7 parts have no description.
+5 of 8 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
@@ -41,6 +37,7 @@ The description of a part is its entry in `docs/ikarita/descriptions/`, else its
 - [Python file `data/words/clean.py`](python-app/@root/data/words/clean~2epy.md) · [`data/words/clean.py`](../../data/words/clean.py)
 - [folder `data`](python-app/@root/data.md) · [`data/words/clean.py`](../../data/words/clean.py)
 - [folder `data/words`](python-app/@root/data/words.md) · [`data/words/clean.py`](../../data/words/clean.py)
+- [notebook `explore.ipynb`](python-app/@root/explore~2eipynb.md) · [`explore.ipynb`](../../explore.ipynb)
 
 ## The top of the repository
 

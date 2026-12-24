@@ -1,19 +1,19 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use ikarita_model::{
-    Ecosystem, NotLookedFor, PackageFact, Place, ReaderError, StableName, VariableFact, catalog,
+    Address, AddressFact, Ecosystem, HOST_NOT_FIXED, ListenFact, LocalCallFact, NotLookedFor,
+    PackageFact, Place, ReaderError, StableName, VariableFact, address_of, catalog,
 };
 
-use crate::apps::PyFiles;
 use crate::databases::{DATABASE, engine};
 use crate::entries::{DEFAULT_ENGINE, ENV_DYNAMIC, NO_ENGINE, entry};
 use crate::kinds::PYTHON_APP;
+use crate::look::Look;
 use crate::manifest::{Manifest, Required};
-use crate::parse::{Import, Named, PyFile};
+use crate::parse::{Expr, HOLE, Import, Named, PyFile};
 use crate::parts::{Parts, name};
 use crate::paths::Repo;
 use crate::resolve::{Module, Modules};
-use crate::run::{Run, packages};
 
 /// The packages of AWS: a call names the service (32d).
 const AWS: [&str; 2] = ["aioboto3", "boto3"];
@@ -34,6 +34,10 @@ const ALIASES: [(&str, &str); 1] = [("django.contrib.gis.db", "django.db")];
 pub(crate) struct Services {
     pub packages: Vec<PackageFact>,
     pub variables: Vec<VariableFact>,
+    /// The addresses of the code, and the ports of its programs (32g).
+    pub addresses: Vec<AddressFact>,
+    pub locals: Vec<LocalCallFact>,
+    pub listens: Vec<ListenFact>,
     pub entries: Vec<NotLookedFor>,
 }
 
@@ -91,14 +95,13 @@ fn dotted(import: &Import) -> Vec<String> {
 /// `ReadFailed` when a file cannot be read.
 pub(crate) fn services(
     repo: &Repo<'_>,
-    run: &Run,
+    look: &Look<'_>,
     kept: &[Vec<&str>],
-    files: &PyFiles,
     parts: &Parts,
 ) -> Result<Services, ReaderError> {
+    let (run, files, modules) = (look.run, look.files, look.search.modules);
     let mut out = Services::default();
     let libs = Libs::new();
-    let modules = Modules::new(repo, &run.apps, packages(&run.apps));
     for (at, mine) in kept.iter().enumerate() {
         let manifest = run.apps.manifest(at);
         let engine = engine(repo, run, at, mine, files)?;
@@ -108,7 +111,7 @@ pub(crate) fn services(
             let (Some(file), Some(from)) = (files.code(path), parts.of_file.get(*path)) else {
                 continue;
             };
-            for ((package, variant), line) in used(&libs, &modules, at, path, file, manifest) {
+            for ((package, variant), line) in used(&libs, modules, at, path, file, manifest) {
                 let database = DATABASE.contains(&package);
                 if AWS.contains(&package) {
                     aws.extend(variant.clone());
@@ -138,6 +141,13 @@ pub(crate) fn services(
                 });
             }
             variables(&mut out, from, path, file);
+            addresses(&mut out, look, from, path, file);
+            let app = name(&PYTHON_APP, &run.apps.list[at].folder)?;
+            let ports = file.ports.iter();
+            out.listens.extend(ports.map(|port| ListenFact {
+                app: app.clone(),
+                port: *port,
+            }));
         }
         if let Some(place) = uses_engine {
             match &engine.default {
@@ -180,6 +190,12 @@ pub(crate) fn services(
             });
         }
     }
+    // One address for each part, host and request, at its lowest place.
+    out.addresses.sort();
+    out.addresses
+        .dedup_by(|b, a| (&a.from, &a.host, a.request) == (&b.from, &b.host, b.request));
+    out.listens.sort();
+    out.listens.dedup();
     // One fact for each variable of a part, at its lowest place.
     out.variables.sort();
     out.variables
@@ -263,6 +279,42 @@ fn variables(out: &mut Services, from: &StableName, path: &str, file: &PyFile) {
         out.entries
             .push(entry(ENV_DYNAMIC, Some(Place::line(path, line))));
     }
+}
+
+/// The addresses of one file, and of the settings that its requests name in
+/// another file (32g, D636).
+fn addresses(out: &mut Services, look: &Look<'_>, from: &StableName, path: &str, file: &PyFile) {
+    let place = |line| Place::line(path, line);
+    let mut add = |host: String, request, line| {
+        out.addresses.push(AddressFact {
+            from: from.clone(),
+            host,
+            request,
+            variable: None,
+            place: place(line),
+        });
+    };
+    for found in &file.addresses.found {
+        add(found.host.clone(), found.request, found.line);
+    }
+    for (name, line) in &file.addresses.named {
+        let text = look.text(path, &Expr::Name(name.clone()), *line);
+        let start = text.split(HOLE).next().unwrap_or_default();
+        if let Address::Host(host) = address_of(start, start == text) {
+            add(host, true, *line);
+        }
+    }
+    let locals = file.addresses.locals.iter();
+    out.locals.extend(locals.map(|local| LocalCallFact {
+        from: from.clone(),
+        port: local.port,
+        address: local.address.clone(),
+        variable: local.variable.clone(),
+        place: place(local.line),
+    }));
+    let open = file.addresses.open;
+    let open = open.map(|line| entry(HOST_NOT_FIXED, Some(place(line))));
+    out.entries.extend(open);
 }
 
 #[cfg(test)]

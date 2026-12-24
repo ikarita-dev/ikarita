@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Finds the Apps that no manifest shows: the Django projects, the folders of scripts and the programs beside another language; and the pyproject.toml files that are only data of a crate.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4d469bb.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4d469bb. The code changed after this text.
 
 ## Entry points and pages
 
@@ -27,7 +27,7 @@ None.
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`crates/reader-python/src/apps/signs.rs:3`](../../../../../crates/reader-python/src/apps/signs.rs#L3)
 - [module `ikarita-reader-python::keep`](../keep.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/apps/signs.rs:6`](../../../../../crates/reader-python/src/apps/signs.rs#L6)
 - [module `ikarita-reader-python::parse`](../parse.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/apps/signs.rs:7`](../../../../../crates/reader-python/src/apps/signs.rs#L7)
-- [module `ikarita-reader-python::paths`](../paths.md) · approximate · `use` line · [`crates/reader-python/src/apps/signs.rs:8`](../../../../../crates/reader-python/src/apps/signs.rs#L8)
+- [module `ikarita-reader-python::paths`](../paths.md) · approximate · `use` line · [`crates/reader-python/src/apps/signs.rs:9`](../../../../../crates/reader-python/src/apps/signs.rs#L9)
 
 ## Used by
 

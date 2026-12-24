@@ -70,6 +70,11 @@ impl Walk<'_> {
             self.of_app(node, made);
         }
         self.act(node, &last, above);
+        if above.last() != Some(&"decorator") {
+            let in_loop = above.contains(&"for_statement");
+            let name = if full.is_empty() { &last } else { &full };
+            self.job(node, name, None, in_loop);
+        }
         self.gradio |= GRADIO.contains(&full.as_str());
         self.launch |= last == "launch";
         match last.as_str() {
@@ -77,6 +82,12 @@ impl Walk<'_> {
                 if matches!(full.as_str(), "importlib.import_module" | "__import__") =>
             {
                 self.dynamic_import(node);
+            }
+            // `uvicorn.run(app, port=8000)`, `app.run(port=5000)` of Flask.
+            "run" if full == "uvicorn.run" || self.file.made.contains(&Made::Flask) => {
+                let port = arguments(node, self.source).of(&["port"]);
+                let port = port.and_then(|port| text(port, self.source).parse::<u16>().ok());
+                self.file.ports.extend(port);
             }
             "mount" => self.mount(node),
             "client" | "resource" if self.aws => {

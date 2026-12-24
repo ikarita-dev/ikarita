@@ -70,13 +70,13 @@
     },
     {
       "open": "python-app:.",
-      "width": 582,
+      "width": 820,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 522,
+        "width": 760,
         "height": 342,
         "heightNow": 342
       },
@@ -85,13 +85,13 @@
         "y": 148,
         "width": 214.4,
         "height": 28,
-        "text": "Python scripts . · 3 inside"
+        "text": "Python scripts . · 4 inside"
       },
       "path": [
         {
           "name": null,
           "text": "python-scripts",
-          "x": 171.4,
+          "x": 290.4,
           "y": 30,
           "width": 133.2,
           "height": 34
@@ -99,13 +99,13 @@
         {
           "name": "python-app:.",
           "text": ".",
-          "x": 338.6,
+          "x": 457.6,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M374.6 64C374.6 95 151.2 95 151.2 126L151.2 142L151.2 148",
+      "contains": "M493.6 64C493.6 95 151.2 95 151.2 126L151.2 142L151.2 148",
       "boxes": [
         {
           "part": "python-file:train.py",
@@ -130,12 +130,23 @@
           "height": 96
         },
         {
+          "part": "python-notebook:explore.ipynb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
           "part": "python-file:model.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 189,
+          "x": 308,
           "y": 352,
           "width": 204,
           "height": 96
@@ -146,7 +157,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 173.6,
+          "x": 292.6,
           "y": 546,
           "width": 234.8,
           "height": 54
@@ -157,9 +168,9 @@
           "from": "python-file:train.py",
           "to": "python-file:model.py",
           "removed": false,
-          "path": "M210.8 298C210.8 321.5 252.2 321.5 252.2 345",
+          "path": "M210.8 298C210.8 321.5 371.2 321.5 371.2 345",
           "arrow": {
-            "x": 252.2,
+            "x": 371.2,
             "y": 352,
             "direction": "down"
           }
@@ -168,9 +179,9 @@
           "from": "python-file:train.py",
           "to": "service:weights-and-biases",
           "removed": false,
-          "path": "M133.2 298C133.2 321 172 321 172 344L172 456L172 468L172 484C172 511.5 291 511.5 291 539",
+          "path": "M133.2 298C133.2 321 269.9 321 269.9 344L269.9 456L269.9 468L269.9 484C269.9 511.5 410 511.5 410 539",
           "arrow": {
-            "x": 291,
+            "x": 410,
             "y": 546,
             "direction": "down"
           }
@@ -179,9 +190,9 @@
           "from": "python-folder:data",
           "to": "python-file:model.py",
           "removed": false,
-          "path": "M410 298C410 321.5 329.8 321.5 329.8 345",
+          "path": "M410 298C410 321.5 448.8 321.5 448.8 345",
           "arrow": {
-            "x": 329.8,
+            "x": 448.8,
             "y": 352,
             "direction": "down"
           }

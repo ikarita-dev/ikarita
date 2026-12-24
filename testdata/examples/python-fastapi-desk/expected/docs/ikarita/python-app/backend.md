@@ -31,28 +31,32 @@ Not on the map: 1 test, 2 scripts.
 
 ## Used by
 
-None.
+- [Vite website `frontend`](../js-app/frontend.md) · approximate · 1 relation of a part inside · [`frontend/src/tickets.ts:2`](../../../frontend/src/tickets.ts#L2)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
   data_store__database_postgresql[("PostgreSQL database PostgreSQL")]
+  js_app__frontend("Vite website frontend")
   python_app__backend("FastAPI app backend · website"):::this
+  js_app__frontend -.-> python_app__backend
   python_app__backend --> data_store__database_postgresql
   classDef this stroke-width:3px
 ```
 
 ## Inside
 
-This part has 1 part inside, 1 related part outside and 1 relation.
+This part has 1 part inside, 2 related parts outside and 2 relations.
 
 ```mermaid
 flowchart TB
   data_store__database_postgresql[("PostgreSQL database PostgreSQL")]:::outside
+  js_app__frontend("Vite website frontend"):::outside
   subgraph python_app__backend ["FastAPI app backend · website"]
     python_app__backend__app["folder app"]
   end
+  js_app__frontend -.-> python_app__backend__app
   python_app__backend__app --> data_store__database_postgresql
   classDef outside stroke-dasharray:4 3
 ```
@@ -61,4 +65,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [folder `backend/app`](backend/app.md) · No description yet. · uses 1, used by 0
+- [folder `backend/app`](backend/app.md) · No description yet. · uses 1, used by 1

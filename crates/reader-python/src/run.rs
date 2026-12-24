@@ -144,10 +144,16 @@ fn keep_files(
                     ..
                 })
             );
-            if generated && let Some(code) = plan.get_mut(path) {
-                code.plan = Plan::Left(LeftOutReason::Generated);
+            // A notebook of another language is no code of Python.
+            let foreign = files.code(path).is_some_and(|file| file.foreign);
+            if let Some(code) = plan.get_mut(path) {
+                if generated {
+                    code.plan = Plan::Left(LeftOutReason::Generated);
+                } else if foreign {
+                    code.plan = Plan::Outside;
+                }
             }
-            !generated
+            !generated && !foreign
         });
         let reached = reached(&modules, plan, &round, files)?;
         kept.append(&mut round);

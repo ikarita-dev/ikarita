@@ -202,10 +202,6 @@
       }
     },
     {
-      "text": "Python schedules, addresses, content folders and notebooks",
-      "place": null
-    },
-    {
       "text": "Rust code inside macro calls",
       "place": null
     },
@@ -231,6 +227,10 @@
     },
     {
       "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "cron jobs of the server: no file of the repository declares them",
       "place": null
     },
     {

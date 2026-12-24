@@ -29,7 +29,7 @@ None.
 - [Python file `backend/app/crud.py`](crud~2epy.md) · exact · import · [`backend/app/crud.py:1`](../../../../../backend/app/crud.py#L1)
 - [folder `backend/app/api`](api.md) · exact · 2 relations of parts inside · [`backend/app/api/routes/agents.py:3`](../../../../../backend/app/api/routes/agents.py#L3)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

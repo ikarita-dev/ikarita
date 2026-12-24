@@ -29,6 +29,8 @@ None.
 - [Python file `backend/app/main.py`](main~2epy.md) · exact · 1 relation of a part inside · [`backend/app/main.py:7`](../../../../../backend/app/main.py#L7)
 - [folder `backend/app/api`](api.md) · exact · 1 relation of a part inside · [`backend/app/api/routes/tickets.py:6`](../../../../../backend/app/api/routes/tickets.py#L6)
 
+Indirect: 1 more part, through the parts above.
+
 ## Neighbours
 
 ```mermaid

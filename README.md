@@ -97,8 +97,9 @@ read yet:
 - The routes of Express, Hono, Fastify, Remix and React Router, and the
   server routes of Nuxt.
 - A job of another scheduler than Wrangler, `vercel.json`, Solid Queue,
-  sidekiq-cron, sidekiq-scheduler, whenever, Laravel and Symfony, for
-  example a cron of a server or a timer in code.
+  sidekiq-cron, sidekiq-scheduler, whenever, Laravel, Symfony, Celery
+  beat, APScheduler and Airflow, for example a cron of a server or a timer
+  in code.
 - The code of another language, for example Java or C#. The map
   names it with its number of files, for example `not read: Java 40
   files`.
@@ -390,15 +391,15 @@ JavaScript readers also give the packages and the addresses that the
 code uses; the Ruby reader gives the gems, the variables and the
 addresses, and the PHP reader the Composer packages, the variables, the
 addresses and the default database engine. The Python reader gives the
-packages of PyPI, the variables and the default database engine. The
+packages of PyPI, the variables, the addresses and the default database
+engine. The
 TypeScript and JavaScript reader also reads the import map of a Rails or a
 Symfony app. The core finds in them the packages and the hosts of the
 catalog of outside services and databases (`crates/model/catalog/`). A reader only reads files; the Rust reader also runs `cargo metadata`, and
 the Go reader `go list`. No reader builds or runs your code. The TypeScript and
-JavaScript reader, the Ruby reader and the PHP reader also give the static
+JavaScript reader and the readers of Ruby, PHP and Python also give the static
 folder of a website and the paths of the files that the code reads; the core finds
-the content folders from these paths. The Python reader gives only the static
-folders. The core
+the content folders from these paths. The core
 turns the facts of the readers into the map data: the parts, their
 relations, the parts inside each part and the place of each box. The same map data gives
 the committed map in `docs/ikarita/` (markdown pages with Mermaid
@@ -497,17 +498,20 @@ not show yet:
 The jobs come only from declared schedules: the crons and the queue
 consumers of a Wrangler file, the crons of `vercel.json`, and the
 schedule files of Solid Queue, sidekiq-cron, sidekiq-scheduler and
-whenever, and the schedules that the code of a Laravel or a Symfony app
-declares. A cron of a server, a timer in code, another scheduler package
-and the jobs of other hosts are not on the map. A schedule of GitHub
-Actions is CI, not a job of the app. The first page of the map lists what the map did not look for.
-
-The map shows the content folders that TypeScript, JavaScript, Ruby and
-PHP code reads, and the static folders of their websites and of Python
-apps. It does not show yet:
+whenever, the schedules that the code of a Laravel or a Symfony app
+declares, and the schedules of Celery beat, APScheduler and Airflow. A cron
+of a server, a timer in code, another scheduler package and the jobs of
+other hosts are not on the map. A schedule of GitHub Actions is CI, not a
+job of the app. The first page of the map lists what the map did not look
+for.
 
 
-- the content folders of Python, the content and static folders of Go and
+The map shows the content folders that TypeScript, JavaScript, Ruby, PHP
+and Python code reads, and the static folders of their websites. It does
+not show yet:
+
+
+- the content and static folders of Go and
   Rust code, and the source folder of a Wrangler file;
 - a content folder whose path is not a fixed text in the code. The first
   page of the map names the call;
@@ -586,10 +590,16 @@ that it answers in Django, Django REST framework, FastAPI and Flask, with
 the prefix of each router, the templates that it shows, the pages of
 Streamlit, the commands of the manifest, Django, Click, Typer and Flask, and
 the tools of an MCP server. A part of a route that the code gives only when
-it runs shows as `…`. It does not find yet:
+it runs shows as `…`. The schedules of Celery beat, APScheduler and Airflow
+are job boxes, with a line to their code. A request to a fixed address gives
+a line to the service of its host. A folder that the code reads (data,
+prompts, a trained model) is a box that says where it is shown. Each
+notebook is a box with its title and its imports; ikarita never reads an
+output. A call such as `fetch("/api/items")` of a website beside the app
+gives a dashed line to the route that answers. It does not find yet:
 
-- the schedules, the services by address, the content folders and the
-  notebooks of Python: a later release;
+- a schedule whose time comes from a name or the environment, or that a
+  database holds;
 - the routes that a package or a function adds, for example Flask-RESTful
   and `include("allauth.urls")`: the map shows the address or names the
   place;

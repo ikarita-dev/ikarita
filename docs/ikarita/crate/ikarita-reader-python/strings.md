@@ -31,7 +31,7 @@ None.
 - [module `ikarita-reader-python::run`](run.md) · approximate · `use` line · [`crates/reader-python/src/strings.rs:7`](../../../../crates/reader-python/src/strings.rs#L7)
 - [module `ikarita-reader-python::words`](words.md) · approximate · `use` line · [`crates/reader-python/src/strings.rs:8`](../../../../crates/reader-python/src/strings.rs#L8)
 
-Indirect: 7 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Used by
 

@@ -2,15 +2,15 @@
   "now": [
     {
       "open": null,
-      "width": 582,
-      "height": 478,
-      "rowCount": 4,
+      "width": 423,
+      "height": 628,
+      "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 522,
-        "height": 342,
-        "heightNow": 342
+        "width": 362.8,
+        "height": 492,
+        "heightNow": 492
       },
       "head": {
         "x": 44,
@@ -23,13 +23,13 @@
         {
           "name": null,
           "text": "python-fastapi-desk",
-          "x": 204.9,
+          "x": 125.3,
           "y": 30,
           "width": 172.2,
           "height": 34
         }
       ],
-      "contains": "M291 64C291 95 158.4 95 158.4 126L158.4 142L158.4 148",
+      "contains": "M211.4 64C211.4 95 158.4 95 158.4 126L158.4 142L158.4 148",
       "boxes": [
         {
           "part": "js-app:frontend",
@@ -37,7 +37,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 70,
+          "x": 109.4,
           "y": 202,
           "width": 204,
           "height": 96
@@ -47,9 +47,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 308,
-          "y": 202,
+          "row": 3,
+          "x": 109.4,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -58,22 +58,33 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 189,
-          "y": 352,
+          "row": 4,
+          "x": 109.4,
+          "y": 502,
           "width": 204,
           "height": 96
         }
       ],
       "lines": [
         {
+          "from": "js-app:frontend",
+          "to": "python-app:backend",
+          "removed": false,
+          "path": "M211.4 298L211.4 345",
+          "arrow": {
+            "x": 211.4,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
           "from": "python-app:backend",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M410 298C410 321.5 291 321.5 291 345",
+          "path": "M211.4 448L211.4 495",
           "arrow": {
-            "x": 291,
-            "y": 352,
+            "x": 211.4,
+            "y": 502,
             "direction": "down"
           }
         }
@@ -82,8 +93,8 @@
     {
       "open": "js-app:frontend",
       "width": 445,
-      "height": 328,
-      "rowCount": 3,
+      "height": 480,
+      "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
@@ -128,15 +139,38 @@
           "y": 202,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "python-app:backend",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 136.2,
+          "y": 396,
+          "width": 172,
+          "height": 54
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "js-folder:frontend/src",
+          "to": "python-app:backend",
+          "removed": false,
+          "path": "M222.2 298L222.2 318L222.2 334L222.2 389",
+          "arrow": {
+            "x": 222.2,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
     },
     {
       "open": "js-folder:frontend/src",
       "width": 459,
-      "height": 478,
-      "rowCount": 4,
+      "height": 630,
+      "rowCount": 5,
       "frame": {
         "x": 76.7,
         "y": 134,
@@ -200,6 +234,17 @@
           "y": 352,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "python-app:backend",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 143.3,
+          "y": 546,
+          "width": 172,
+          "height": 54
         }
       ],
       "lines": [
@@ -213,24 +258,35 @@
             "y": 352,
             "direction": "down"
           }
+        },
+        {
+          "from": "js-file:frontend/src/tickets.ts",
+          "to": "python-app:backend",
+          "removed": false,
+          "path": "M229.3 448L229.3 468L229.3 484L229.3 539",
+          "arrow": {
+            "x": 229.3,
+            "y": 546,
+            "direction": "down"
+          }
         }
       ]
     },
     {
       "open": "python-app:backend",
       "width": 430,
-      "height": 480,
-      "rowCount": 4,
+      "height": 588,
+      "rowCount": 5,
       "frame": {
         "x": 30,
-        "y": 134,
+        "y": 242,
         "width": 370,
         "height": 192,
         "heightNow": 192
       },
       "head": {
         "x": 44,
-        "y": 148,
+        "y": 256,
         "width": 236,
         "height": 28,
         "text": "FastAPI app backend · 1 inside"
@@ -253,16 +309,27 @@
           "height": 34
         }
       ],
-      "contains": "M318.1 64C318.1 95 162 95 162 126L162 142L162 148",
+      "contains": "M318.1 64L318.2 110L318.2 180C318.2 207 162 207 162 234L162 250L162 256",
       "boxes": [
+        {
+          "part": "js-app:frontend",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 128.8,
+          "y": 118,
+          "width": 172.4,
+          "height": 54
+        },
         {
           "part": "python-folder:backend/app",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 113,
-          "y": 202,
+          "y": 310,
           "width": 204,
           "height": 96
         },
@@ -271,22 +338,33 @@
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
+          "row": 4,
           "x": 114.8,
-          "y": 396,
+          "y": 504,
           "width": 200.4,
           "height": 54
         }
       ],
       "lines": [
         {
+          "from": "js-app:frontend",
+          "to": "python-folder:backend/app",
+          "removed": false,
+          "path": "M215 172C215 203 297 203 297 234L297 250L297 248L297 292C297 297.5 215 297.5 215 303",
+          "arrow": {
+            "x": 215,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
           "from": "python-folder:backend/app",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M215 298L215 318L215 334L215 389",
+          "path": "M215 406L215 426L215 442L215 497",
           "arrow": {
             "x": 215,
-            "y": 396,
+            "y": 504,
             "direction": "down"
           }
         }
@@ -295,18 +373,18 @@
     {
       "open": "python-folder:backend/app",
       "width": 820,
-      "height": 780,
-      "rowCount": 6,
+      "height": 888,
+      "rowCount": 7,
       "frame": {
         "x": 30,
-        "y": 134,
+        "y": 242,
         "width": 760,
         "height": 492,
         "heightNow": 492
       },
       "head": {
         "x": 44,
-        "y": 148,
+        "y": 256,
         "width": 171.2,
         "height": 28,
         "text": "folder app · 6 inside"
@@ -337,16 +415,27 @@
           "height": 34
         }
       ],
-      "contains": "M569.4 64C569.4 95 129.6 95 129.6 126L129.6 142L129.6 148",
+      "contains": "M569.4 64C569.4 87 306.8 87 306.8 110L306.8 180C306.8 207 129.6 207 129.6 234L129.6 250L129.6 256",
       "boxes": [
+        {
+          "part": "js-app:frontend",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 323.8,
+          "y": 118,
+          "width": 172.4,
+          "height": 54
+        },
         {
           "part": "python-file:backend/app/main.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 189,
-          "y": 202,
+          "y": 310,
           "width": 204,
           "height": 96
         },
@@ -355,9 +444,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 427,
-          "y": 202,
+          "y": 310,
           "width": 204,
           "height": 96
         },
@@ -366,9 +455,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
+          "row": 4,
           "x": 308,
-          "y": 352,
+          "y": 460,
           "width": 204,
           "height": 96
         },
@@ -377,9 +466,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
+          "row": 5,
           "x": 70,
-          "y": 502,
+          "y": 610,
           "width": 204,
           "height": 96
         },
@@ -388,9 +477,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
+          "row": 5,
           "x": 308,
-          "y": 502,
+          "y": 610,
           "width": 204,
           "height": 96
         },
@@ -399,9 +488,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
+          "row": 5,
           "x": 546,
-          "y": 502,
+          "y": 610,
           "width": 204,
           "height": 96
         },
@@ -410,22 +499,33 @@
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
+          "row": 6,
           "x": 309.8,
-          "y": 696,
+          "y": 804,
           "width": 200.4,
           "height": 54
         }
       ],
       "lines": [
         {
+          "from": "js-app:frontend",
+          "to": "python-folder:backend/app/api",
+          "removed": false,
+          "path": "M410 172L410 234L410 250L410 248L410 292L410 302L410 414C410 433.5 448.8 433.5 448.8 453",
+          "arrow": {
+            "x": 448.8,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
           "from": "python-file:backend/app/crud.py",
           "to": "python-file:backend/app/models.py",
           "removed": false,
-          "path": "M210.8 502C210.8 476 609.2 469 609.2 495",
+          "path": "M210.8 610C210.8 584 609.2 577 609.2 603",
           "arrow": {
             "x": 609.2,
-            "y": 502,
+            "y": 610,
             "direction": "down"
           }
         },
@@ -433,10 +533,10 @@
           "from": "python-file:backend/app/main.py",
           "to": "python-folder:backend/app/api",
           "removed": false,
-          "path": "M329.8 298C329.8 321.5 410 321.5 410 345",
+          "path": "M329.8 406C329.8 429.5 371.2 429.5 371.2 453",
           "arrow": {
-            "x": 410,
-            "y": 352,
+            "x": 371.2,
+            "y": 460,
             "direction": "down"
           }
         },
@@ -444,10 +544,10 @@
           "from": "python-file:backend/app/main.py",
           "to": "python-folder:backend/app/core",
           "removed": false,
-          "path": "M252.2 298C252.2 321 291 321 291 344L291 456C291 475.5 371.2 475.5 371.2 495",
+          "path": "M252.2 406C252.2 429 291 429 291 452L291 564C291 583.5 371.2 583.5 371.2 603",
           "arrow": {
             "x": 371.2,
-            "y": 502,
+            "y": 610,
             "direction": "down"
           }
         },
@@ -455,10 +555,10 @@
           "from": "python-file:backend/app/models.py",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M648 598L648 618L648 634C648 661.5 448.1 661.5 448.1 689",
+          "path": "M648 706L648 726L648 742C648 769.5 448.1 769.5 448.1 797",
           "arrow": {
             "x": 448.1,
-            "y": 696,
+            "y": 804,
             "direction": "down"
           }
         },
@@ -466,10 +566,10 @@
           "from": "python-folder:backend/app/api",
           "to": "python-file:backend/app/crud.py",
           "removed": false,
-          "path": "M358.3 448C358.3 471.5 133.2 471.5 133.2 495",
+          "path": "M358.3 556C358.3 579.5 133.2 579.5 133.2 603",
           "arrow": {
             "x": 133.2,
-            "y": 502,
+            "y": 610,
             "direction": "down"
           }
         },
@@ -477,10 +577,10 @@
           "from": "python-folder:backend/app/api",
           "to": "python-file:backend/app/models.py",
           "removed": false,
-          "path": "M461.7 448C461.7 471.5 686.8 471.5 686.8 495",
+          "path": "M461.7 556C461.7 579.5 686.8 579.5 686.8 603",
           "arrow": {
             "x": 686.8,
-            "y": 502,
+            "y": 610,
             "direction": "down"
           }
         },
@@ -488,10 +588,10 @@
           "from": "python-folder:backend/app/api",
           "to": "python-folder:backend/app/core",
           "removed": false,
-          "path": "M410 448C410 471.5 448.8 471.5 448.8 495",
+          "path": "M410 556C410 579.5 448.8 579.5 448.8 603",
           "arrow": {
             "x": 448.8,
-            "y": 502,
+            "y": 610,
             "direction": "down"
           }
         },
@@ -499,10 +599,10 @@
           "from": "python-folder:backend/app/core",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M410 598L410 618L410 634C410 661.5 371.9 661.5 371.9 689",
+          "path": "M410 706L410 726L410 742C410 769.5 371.9 769.5 371.9 797",
           "arrow": {
             "x": 371.9,
-            "y": 696,
+            "y": 804,
             "direction": "down"
           }
         }
@@ -561,15 +661,26 @@
           "height": 34
         }
       ],
-      "contains": "M538.5 64C538.5 87 426.5 87 426.5 110L426.5 180C426.5 207 273.1 207 273.1 234L273.1 250L273.1 256",
+      "contains": "M538.5 64C538.5 87 326.3 87 326.3 110L326.3 180C326.3 207 273.1 207 273.1 234L273.1 250L273.1 256",
       "boxes": [
+        {
+          "part": "js-app:frontend",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 136.9,
+          "y": 118,
+          "width": 172.4,
+          "height": 54
+        },
         {
           "part": "python-file:backend/app/main.py",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 240.1,
+          "x": 343.3,
           "y": 118,
           "width": 172,
           "height": 54
@@ -632,12 +743,23 @@
       ],
       "lines": [
         {
+          "from": "js-app:frontend",
+          "to": "python-folder:backend/app/api/routes",
+          "removed": false,
+          "path": "M223.1 172C223.1 203 374.1 203 374.1 234L374.1 250L374.1 248L374.1 292C374.1 297 207.1 297 207.1 302L207.1 414C207.1 433.5 287.3 433.5 287.3 453",
+          "arrow": {
+            "x": 287.3,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
           "from": "python-file:backend/app/api/main.py",
           "to": "python-folder:backend/app/api/routes",
           "removed": false,
-          "path": "M326.1 406L326.1 453",
+          "path": "M326.1 406C326.1 429.5 364.9 429.5 364.9 453",
           "arrow": {
-            "x": 326.1,
+            "x": 364.9,
             "y": 460,
             "direction": "down"
           }
@@ -646,7 +768,7 @@
           "from": "python-file:backend/app/main.py",
           "to": "python-file:backend/app/api/main.py",
           "removed": false,
-          "path": "M326.1 172C326.1 203 375.7 203 375.7 234L375.7 250L375.7 248L375.7 292C375.7 297.5 326.1 297.5 326.1 303",
+          "path": "M429.3 172C429.3 203 377.3 203 377.3 234L377.3 250L377.3 248L377.3 292C377.3 297.5 326.1 297.5 326.1 303",
           "arrow": {
             "x": 326.1,
             "y": 310,
@@ -749,7 +871,7 @@
           "height": 34
         }
       ],
-      "contains": "M605.2 64C605.2 87 442.8 87 442.8 110L442.8 180C442.8 207 189.2 207 189.2 234L189.2 250L189.2 256",
+      "contains": "M605.2 64C605.2 87 339.6 87 339.6 110L339.6 180C339.6 207 189.2 207 189.2 234L189.2 250L189.2 256",
       "boxes": [
         {
           "part": "python-file:backend/app/api/main.py",
@@ -757,9 +879,20 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 253.8,
+          "x": 150.6,
           "y": 118,
           "width": 172,
+          "height": 54
+        },
+        {
+          "part": "js-app:frontend",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 356.6,
+          "y": 118,
+          "width": 172.4,
           "height": 54
         },
         {
@@ -820,10 +953,21 @@
       ],
       "lines": [
         {
+          "from": "js-app:frontend",
+          "to": "python-file:backend/app/api/routes/tickets.py",
+          "removed": false,
+          "path": "M442.8 172C442.8 203 454.2 203 454.2 234L454.2 250L454.2 248L454.2 292C454.2 297.5 497.6 297.5 497.6 303",
+          "arrow": {
+            "x": 497.6,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
           "from": "python-file:backend/app/api/main.py",
           "to": "python-file:backend/app/api/routes/agents.py",
           "removed": false,
-          "path": "M307.1 172C307.1 203 302.6 203 302.6 234L302.6 250L302.6 248L302.6 292C302.6 297.5 220.8 297.5 220.8 303",
+          "path": "M203.9 172C203.9 203 302.6 203 302.6 234L302.6 250L302.6 248L302.6 292C302.6 297.5 220.8 297.5 220.8 303",
           "arrow": {
             "x": 220.8,
             "y": 310,
@@ -834,9 +978,9 @@
           "from": "python-file:backend/app/api/main.py",
           "to": "python-file:backend/app/api/routes/tickets.py",
           "removed": false,
-          "path": "M372.5 172C372.5 203 424.3 203 424.3 234L424.3 250L424.3 248L424.3 292C424.3 297.5 458.8 297.5 458.8 303",
+          "path": "M269.3 172C269.3 203 394.4 203 394.4 234L394.4 250L394.4 248L394.4 292C394.4 297.5 420 297.5 420 303",
           "arrow": {
-            "x": 458.8,
+            "x": 420,
             "y": 310,
             "direction": "down"
           }

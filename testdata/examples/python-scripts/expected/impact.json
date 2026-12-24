@@ -122,6 +122,11 @@
         ]
       },
       {
+        "part": "python-notebook:explore.ipynb",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "service:weights-and-biases",
         "boxes": [
           {

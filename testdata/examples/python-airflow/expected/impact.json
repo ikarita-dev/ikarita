@@ -1,0 +1,346 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "airflow-dag:daily_sales",
+        "boxes": [
+          {
+            "part": "python-app:.",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "airflow-dag:daily_sales",
+            "to": "python-app:.",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "airflow-dag:weekly_report",
+        "boxes": [
+          {
+            "part": "python-app:.",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "airflow-dag:weekly_report",
+            "to": "python-app:.",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:.",
+        "boxes": [
+          {
+            "part": "airflow-dag:daily_sales",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "airflow-dag:weekly_report",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "airflow-dag:daily_sales",
+            "to": "python-app:.",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "airflow-dag:weekly_report",
+            "to": "python-app:.",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-app:.",
+    "selected": [
+      {
+        "part": "airflow-dag:daily_sales",
+        "boxes": [
+          {
+            "part": "python-folder:dags",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "airflow-dag:daily_sales",
+            "to": "python-folder:dags",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "airflow-dag:weekly_report",
+        "boxes": [
+          {
+            "part": "python-folder:dags",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "airflow-dag:weekly_report",
+            "to": "python-folder:dags",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:.",
+        "boxes": [
+          {
+            "part": "airflow-dag:daily_sales",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "airflow-dag:weekly_report",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "airflow-dag:daily_sales",
+            "to": "python-folder:dags",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "airflow-dag:weekly_report",
+            "to": "python-folder:dags",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:dags",
+        "boxes": [
+          {
+            "part": "airflow-dag:daily_sales",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "airflow-dag:weekly_report",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "airflow-dag:daily_sales",
+            "to": "python-folder:dags",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "airflow-dag:weekly_report",
+            "to": "python-folder:dags",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:dags",
+    "selected": [
+      {
+        "part": "airflow-dag:daily_sales",
+        "boxes": [
+          {
+            "part": "python-file:dags/daily_sales.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:dags/sales",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "airflow-dag:daily_sales",
+            "to": "python-file:dags/daily_sales.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:dags/daily_sales.py",
+            "to": "python-folder:dags/sales",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "airflow-dag:weekly_report",
+        "boxes": [
+          {
+            "part": "python-file:dags/weekly_report.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "airflow-dag:weekly_report",
+            "to": "python-file:dags/weekly_report.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:dags/by_hand.py",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "python-file:dags/daily_sales.py",
+        "boxes": [
+          {
+            "part": "airflow-dag:daily_sales",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:dags/sales",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "airflow-dag:daily_sales",
+            "to": "python-file:dags/daily_sales.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:dags/daily_sales.py",
+            "to": "python-folder:dags/sales",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:dags/weekly_report.py",
+        "boxes": [
+          {
+            "part": "airflow-dag:weekly_report",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "airflow-dag:weekly_report",
+            "to": "python-file:dags/weekly_report.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:dags",
+        "boxes": [
+          {
+            "part": "airflow-dag:daily_sales",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "airflow-dag:weekly_report",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "airflow-dag:daily_sales",
+            "to": "python-file:dags/daily_sales.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "airflow-dag:weekly_report",
+            "to": "python-file:dags/weekly_report.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:dags/sales",
+        "boxes": [
+          {
+            "part": "airflow-dag:daily_sales",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:dags/daily_sales.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "airflow-dag:daily_sales",
+            "to": "python-file:dags/daily_sales.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:dags/daily_sales.py",
+            "to": "python-folder:dags/sales",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:dags/sales",
+    "selected": [
+      {
+        "part": "python-file:dags/daily_sales.py",
+        "boxes": [
+          {
+            "part": "python-file:dags/sales/add_up.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:dags/daily_sales.py",
+            "to": "python-file:dags/sales/add_up.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:dags/sales/add_up.py",
+        "boxes": [
+          {
+            "part": "python-file:dags/daily_sales.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:dags/daily_sales.py",
+            "to": "python-file:dags/sales/add_up.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:dags/sales",
+        "boxes": [
+          {
+            "part": "python-file:dags/daily_sales.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:dags/daily_sales.py",
+            "to": "python-file:dags/sales/add_up.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

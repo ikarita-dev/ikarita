@@ -1,0 +1,589 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "content-folder:data",
+        "boxes": [
+          {
+            "part": "python-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:.",
+            "to": "content-folder:data",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "content-folder:herbarium/prompts",
+        "boxes": [
+          {
+            "part": "python-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:.",
+            "to": "content-folder:herbarium/prompts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "content-folder:models",
+        "boxes": [
+          {
+            "part": "python-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:.",
+            "to": "content-folder:models",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:.",
+        "boxes": [
+          {
+            "part": "content-folder:data",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "content-folder:herbarium/prompts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "content-folder:models",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:.",
+            "to": "content-folder:data",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-app:.",
+            "to": "content-folder:herbarium/prompts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-app:.",
+            "to": "content-folder:models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-app:.",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:openai",
+        "boxes": [
+          {
+            "part": "python-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:.",
+            "to": "service:openai",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-app:.",
+    "selected": [
+      {
+        "part": "content-folder:data",
+        "boxes": [
+          {
+            "part": "python-folder:herbarium",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:herbarium",
+            "to": "content-folder:data",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "content-folder:herbarium/prompts",
+        "boxes": [
+          {
+            "part": "python-folder:herbarium",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:herbarium",
+            "to": "content-folder:herbarium/prompts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "content-folder:models",
+        "boxes": [
+          {
+            "part": "python-folder:herbarium",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:herbarium",
+            "to": "content-folder:models",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:.",
+        "boxes": [
+          {
+            "part": "content-folder:data",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "content-folder:herbarium/prompts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "content-folder:models",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:herbarium",
+            "to": "content-folder:data",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:herbarium",
+            "to": "content-folder:herbarium/prompts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:herbarium",
+            "to": "content-folder:models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:herbarium",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:herbarium",
+        "boxes": [
+          {
+            "part": "content-folder:data",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "content-folder:herbarium/prompts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "content-folder:models",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:herbarium",
+            "to": "content-folder:data",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:herbarium",
+            "to": "content-folder:herbarium/prompts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:herbarium",
+            "to": "content-folder:models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:herbarium",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:openai",
+        "boxes": [
+          {
+            "part": "python-folder:herbarium",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:herbarium",
+            "to": "service:openai",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:herbarium",
+    "selected": [
+      {
+        "part": "content-folder:data",
+        "boxes": [
+          {
+            "part": "python-file:herbarium/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:herbarium/names.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:herbarium/main.py",
+            "to": "python-file:herbarium/names.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:herbarium/names.py",
+            "to": "content-folder:data",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "content-folder:herbarium/prompts",
+        "boxes": [
+          {
+            "part": "python-file:herbarium/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:herbarium/stories.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:herbarium/main.py",
+            "to": "python-file:herbarium/stories.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:herbarium/stories.py",
+            "to": "content-folder:herbarium/prompts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "content-folder:models",
+        "boxes": [
+          {
+            "part": "python-file:herbarium/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:herbarium/names.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:herbarium/main.py",
+            "to": "python-file:herbarium/names.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:herbarium/names.py",
+            "to": "content-folder:models",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:herbarium/config.py",
+        "boxes": [
+          {
+            "part": "python-file:herbarium/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:herbarium/names.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:herbarium/main.py",
+            "to": "python-file:herbarium/names.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:herbarium/names.py",
+            "to": "python-file:herbarium/config.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:herbarium/main.py",
+        "boxes": [
+          {
+            "part": "content-folder:data",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "content-folder:herbarium/prompts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "content-folder:models",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:herbarium/config.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:herbarium/names.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:herbarium/stories.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:openai",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:herbarium/main.py",
+            "to": "python-file:herbarium/names.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:herbarium/main.py",
+            "to": "python-file:herbarium/stories.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:herbarium/names.py",
+            "to": "content-folder:data",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:herbarium/names.py",
+            "to": "content-folder:models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:herbarium/names.py",
+            "to": "python-file:herbarium/config.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:herbarium/stories.py",
+            "to": "content-folder:herbarium/prompts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:herbarium/stories.py",
+            "to": "service:openai",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:herbarium/names.py",
+        "boxes": [
+          {
+            "part": "content-folder:data",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "content-folder:models",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:herbarium/config.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:herbarium/main.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:herbarium/main.py",
+            "to": "python-file:herbarium/names.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:herbarium/names.py",
+            "to": "content-folder:data",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:herbarium/names.py",
+            "to": "content-folder:models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:herbarium/names.py",
+            "to": "python-file:herbarium/config.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:herbarium/stories.py",
+        "boxes": [
+          {
+            "part": "content-folder:herbarium/prompts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:herbarium/main.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:herbarium/main.py",
+            "to": "python-file:herbarium/stories.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:herbarium/stories.py",
+            "to": "content-folder:herbarium/prompts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:herbarium/stories.py",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:herbarium",
+        "boxes": [
+          {
+            "part": "content-folder:data",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "content-folder:herbarium/prompts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "content-folder:models",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:herbarium/names.py",
+            "to": "content-folder:data",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:herbarium/names.py",
+            "to": "content-folder:models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:herbarium/stories.py",
+            "to": "content-folder:herbarium/prompts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:herbarium/stories.py",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:openai",
+        "boxes": [
+          {
+            "part": "python-file:herbarium/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:herbarium/stories.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:herbarium/main.py",
+            "to": "python-file:herbarium/stories.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:herbarium/stories.py",
+            "to": "service:openai",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

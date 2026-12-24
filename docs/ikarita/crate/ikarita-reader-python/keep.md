@@ -26,18 +26,19 @@ None.
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/keep.rs:3`](../../../../crates/reader-python/src/keep.rs#L3)
 - [module `ikarita-reader-python::apps`](apps.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/keep.rs:5`](../../../../crates/reader-python/src/keep.rs#L5)
-- [module `ikarita-reader-python::paths`](paths.md) · approximate · `use` line · [`crates/reader-python/src/keep.rs:6`](../../../../crates/reader-python/src/keep.rs#L6)
+- [module `ikarita-reader-python::paths`](paths.md) · approximate · `use` line · [`crates/reader-python/src/keep.rs:7`](../../../../crates/reader-python/src/keep.rs#L7)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-python::apps`](apps.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-python/src/apps.rs:5`](../../../../crates/reader-python/src/apps.rs#L5)
-- [module `ikarita-reader-python::facts`](facts.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/facts.rs:8`](../../../../crates/reader-python/src/facts.rs#L8)
+- [module `ikarita-reader-python::facts`](facts.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/facts.rs:9`](../../../../crates/reader-python/src/facts.rs#L9)
 - [module `ikarita-reader-python::parts`](parts.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parts.rs:10`](../../../../crates/reader-python/src/parts.rs#L10)
+- [module `ikarita-reader-python::reads`](reads.md) · approximate · `use` line · [`crates/reader-python/src/reads.rs:5`](../../../../crates/reader-python/src/reads.rs#L5)
 - [module `ikarita-reader-python::run`](run.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/run.rs:6`](../../../../crates/reader-python/src/run.rs#L6)
 
-Indirect: 13 more parts, through the parts above.
+Indirect: 14 more parts, through the parts above.
 
 ## Neighbours
 
@@ -49,6 +50,7 @@ flowchart TB
   crate__ikarita_reader_python__keep["module keep"]:::this
   crate__ikarita_reader_python__parts["module parts"]
   crate__ikarita_reader_python__paths["module paths"]
+  crate__ikarita_reader_python__reads["module reads"]
   crate__ikarita_reader_python__run["module run"]
   crate__ikarita_reader_python__apps -.-> crate__ikarita_reader_python__keep
   crate__ikarita_reader_python__facts -.-> crate__ikarita_reader_python__keep
@@ -56,6 +58,7 @@ flowchart TB
   crate__ikarita_reader_python__keep -.-> crate__ikarita_reader_python__apps
   crate__ikarita_reader_python__keep -.-> crate__ikarita_reader_python__paths
   crate__ikarita_reader_python__parts -.-> crate__ikarita_reader_python__keep
+  crate__ikarita_reader_python__reads -.-> crate__ikarita_reader_python__keep
   crate__ikarita_reader_python__run -.-> crate__ikarita_reader_python__keep
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

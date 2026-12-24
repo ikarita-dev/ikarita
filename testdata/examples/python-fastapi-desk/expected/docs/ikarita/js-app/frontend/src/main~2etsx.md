@@ -24,6 +24,8 @@ None.
 
 - [TypeScript file `frontend/src/tickets.ts`](tickets~2ets.md) · exact · import · [`frontend/src/main.tsx:2`](../../../../../frontend/src/main.tsx#L2)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
 None.

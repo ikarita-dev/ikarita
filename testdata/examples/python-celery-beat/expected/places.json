@@ -1,0 +1,563 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 1058,
+      "height": 778,
+      "rowCount": 6,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 998,
+        "height": 642,
+        "heightNow": 642
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 221.6,
+        "height": 28,
+        "text": "python-celery-beat · 7 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-celery-beat",
+          "x": 446.8,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        }
+      ],
+      "contains": "M529 64C529 95 154.8 95 154.8 126L154.8 142L154.8 148",
+      "boxes": [
+        {
+          "part": "celery-beat:bake-bread",
+          "band": "job",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "celery-beat:close-the-day",
+          "band": "job",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "celery-beat:count_flour",
+          "band": "job",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "celery-beat:look-for-orders",
+          "band": "job",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 784,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "celery-beat:send-the-report",
+          "band": "job",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 427,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 427,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:redis",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 427,
+          "y": 652,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "celery-beat:bake-bread",
+          "to": "python-app:.",
+          "removed": false,
+          "path": "M172 298C172 321 350.5 321 350.5 344L350.5 456C350.5 475.5 470.9 475.5 470.9 495",
+          "arrow": {
+            "x": 470.9,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "celery-beat:close-the-day",
+          "to": "python-app:.",
+          "removed": false,
+          "path": "M410 298L410 344L410 456C410 475.5 509.6 475.5 509.6 495",
+          "arrow": {
+            "x": 509.6,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "celery-beat:count_flour",
+          "to": "python-app:.",
+          "removed": false,
+          "path": "M648 298L648 344L648 456C648 475.5 548.4 475.5 548.4 495",
+          "arrow": {
+            "x": 548.4,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "celery-beat:look-for-orders",
+          "to": "python-app:.",
+          "removed": false,
+          "path": "M886 298C886 321 707.5 321 707.5 344L707.5 456C707.5 475.5 587.1 475.5 587.1 495",
+          "arrow": {
+            "x": 587.1,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-app:.",
+          "to": "database:redis",
+          "removed": false,
+          "path": "M529 598L529 645",
+          "arrow": {
+            "x": 529,
+            "y": 652,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-app:.",
+      "width": 985,
+      "height": 588,
+      "rowCount": 5,
+      "frame": {
+        "x": 299.9,
+        "y": 242,
+        "width": 384.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 313.9,
+        "y": 256,
+        "width": 250.4,
+        "height": 28,
+        "text": "Python program bakery · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-celery-beat",
+          "x": 348.5,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "python-app:.",
+          "text": "bakery",
+          "x": 546.9,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M591.3 64C591.3 87 480.4 87 480.4 110L480.4 180C480.4 207 439.1 207 439.1 234L439.1 250L439.1 256",
+      "boxes": [
+        {
+          "part": "celery-beat:bake-bread",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 30,
+          "y": 118,
+          "width": 188,
+          "height": 54
+        },
+        {
+          "part": "celery-beat:close-the-day",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 252,
+          "y": 118,
+          "width": 211.4,
+          "height": 54
+        },
+        {
+          "part": "celery-beat:count_flour",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 497.4,
+          "y": 118,
+          "width": 195.8,
+          "height": 54
+        },
+        {
+          "part": "celery-beat:look-for-orders",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 727.2,
+          "y": 118,
+          "width": 227,
+          "height": 54
+        },
+        {
+          "part": "python-folder:bakery",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 390.1,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:redis",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 406.1,
+          "y": 504,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "celery-beat:bake-bread",
+          "to": "python-folder:bakery",
+          "removed": false,
+          "path": "M124 172C124 203 578.1 203 578.1 234L578.1 250L578.1 248L578.1 292C578.1 297.5 434 297.5 434 303",
+          "arrow": {
+            "x": 434,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "celery-beat:close-the-day",
+          "to": "python-folder:bakery",
+          "removed": false,
+          "path": "M357.7 172C357.7 203 581.3 203 581.3 234L581.3 250L581.3 248L581.3 292C581.3 297.5 472.7 297.5 472.7 303",
+          "arrow": {
+            "x": 472.7,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "celery-beat:count_flour",
+          "to": "python-folder:bakery",
+          "removed": false,
+          "path": "M595.3 172C595.3 203 584.5 203 584.5 234L584.5 250L584.5 248L584.5 292C584.5 297.5 511.5 297.5 511.5 303",
+          "arrow": {
+            "x": 511.5,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "celery-beat:look-for-orders",
+          "to": "python-folder:bakery",
+          "removed": false,
+          "path": "M840.7 172C840.7 203 593.1 203 593.1 234L593.1 250L593.1 248L593.1 292C593.1 297.5 550.2 297.5 550.2 303",
+          "arrow": {
+            "x": 550.2,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-folder:bakery",
+          "to": "database:redis",
+          "removed": false,
+          "path": "M492.1 406L492.1 426L492.1 442L492.1 497",
+          "arrow": {
+            "x": 492.1,
+            "y": 504,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-folder:bakery",
+      "width": 985,
+      "height": 738,
+      "rowCount": 6,
+      "frame": {
+        "x": 231.1,
+        "y": 242,
+        "width": 522,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 245.1,
+        "y": 256,
+        "width": 192.8,
+        "height": 28,
+        "text": "folder bakery · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-celery-beat",
+          "x": 295.5,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "python-app:.",
+          "text": "bakery",
+          "x": 493.9,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:bakery",
+          "text": "bakery",
+          "x": 599.9,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M644.3 64C644.3 87 480.4 87 480.4 110L480.4 180C480.4 207 341.5 207 341.5 234L341.5 250L341.5 256",
+      "boxes": [
+        {
+          "part": "celery-beat:bake-bread",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 30,
+          "y": 118,
+          "width": 188,
+          "height": 54
+        },
+        {
+          "part": "celery-beat:close-the-day",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 252,
+          "y": 118,
+          "width": 211.4,
+          "height": 54
+        },
+        {
+          "part": "celery-beat:count_flour",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 497.4,
+          "y": 118,
+          "width": 195.8,
+          "height": 54
+        },
+        {
+          "part": "celery-beat:look-for-orders",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 727.2,
+          "y": 118,
+          "width": 227,
+          "height": 54
+        },
+        {
+          "part": "python-file:bakery/celery.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 390.1,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:bakery/tasks.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 271.1,
+          "y": 460,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:bakery/settings.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 509.1,
+          "y": 460,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:redis",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 406.1,
+          "y": 654,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "celery-beat:bake-bread",
+          "to": "python-file:bakery/tasks.py",
+          "removed": false,
+          "path": "M124 172C124 203 453.3 203 453.3 234L453.3 250L453.3 248L453.3 292C453.3 297 284.9 297 284.9 302L284.9 414C284.9 433.5 311.1 433.5 311.1 453",
+          "arrow": {
+            "x": 311.1,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "celery-beat:close-the-day",
+          "to": "python-file:bakery/tasks.py",
+          "removed": false,
+          "path": "M357.7 172C357.7 203 456.5 203 456.5 234L456.5 250L456.5 248L456.5 292C456.5 297 367.6 297 367.6 302L367.6 414C367.6 433.5 342.1 433.5 342.1 453",
+          "arrow": {
+            "x": 342.1,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "celery-beat:count_flour",
+          "to": "python-file:bakery/tasks.py",
+          "removed": false,
+          "path": "M595.3 172C595.3 203 519.7 203 519.7 234L519.7 250L519.7 248L519.7 292C519.7 297 373.1 297 373.1 302L373.1 414L373.1 453",
+          "arrow": {
+            "x": 373.1,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "celery-beat:look-for-orders",
+          "to": "python-file:bakery/tasks.py",
+          "removed": false,
+          "path": "M840.7 172C840.7 203 681.6 203 681.6 234L681.6 250L681.6 248L681.6 292C681.6 297 611.1 297 611.1 302L611.1 414C611.1 433.5 435.1 433.5 435.1 453",
+          "arrow": {
+            "x": 435.1,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:bakery/celery.py",
+          "to": "database:redis",
+          "removed": false,
+          "path": "M492.1 406L492.1 452L492.1 564L492.1 576L492.1 592C492.1 619.5 524.8 619.5 524.8 647",
+          "arrow": {
+            "x": 524.8,
+            "y": 654,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:bakery/celery.py",
+          "to": "python-file:bakery/settings.py",
+          "removed": false,
+          "path": "M543.8 406C543.8 429.5 611.1 429.5 611.1 453",
+          "arrow": {
+            "x": 611.1,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:bakery/celery.py",
+          "to": "python-file:bakery/tasks.py",
+          "removed": false,
+          "path": "M440.4 406C440.4 429.5 404.1 429.5 404.1 453",
+          "arrow": {
+            "x": 404.1,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:bakery/tasks.py",
+          "to": "database:redis",
+          "removed": false,
+          "path": "M373.1 556L373.1 576L373.1 592C373.1 619.5 459.4 619.5 459.4 647",
+          "arrow": {
+            "x": 459.4,
+            "y": 654,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

@@ -5,7 +5,9 @@ use ikarita_model::ReaderError;
 use super::{App, Apps, PyFiles, Source, app, highest, text_of};
 use crate::keep::by_folder;
 use crate::parse::Made;
-use crate::paths::{Repo, at_or_below, file_name, folder_of, in_folder, is_python, upward};
+use crate::paths::{
+    Repo, at_or_below, file_name, folder_of, in_folder, is_code, is_python, upward,
+};
 
 /// The manifests of the other languages: a folder of scripts below one is a
 /// tool of that app (32a, D612).
@@ -69,7 +71,7 @@ pub(super) fn scripts(
     let code: Vec<&String> = repo
         .files
         .iter()
-        .filter(|path| is_python(path))
+        .filter(|path| is_code(path))
         .filter(|path| !list.iter().any(|app| at_or_below(&app.folder, path)))
         .filter(|path| crate::keep::by_path(repo, ".", path).is_none())
         .collect();
@@ -83,6 +85,8 @@ pub(super) fn scripts(
     let mut found: Vec<App> = highest(&folders)
         .map(|folder| app(repo, &Apps::default(), folder, Source::Scripts))
         .collect();
+    // A notebook beside another language is no program.
+    let beside: Vec<&String> = beside.into_iter().filter(|path| is_python(path)).collect();
     files.read_all(beside.iter().copied())?;
     let starts = |path: &str| {
         file_name(path) == "__main__.py"

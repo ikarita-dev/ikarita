@@ -4,7 +4,7 @@ title: "ikarita spec — the jobs"
 description: "The jobs of 0.1.0-alpha.7, only from declared schedules: the cron triggers and the queue consumers of a Wrangler file, and the crons of vercel.json; their parts, names, labels and facts; how a job connects to the part that runs it and to the queue that it takes messages from; the handlers of a JavaScript Worker; what is not a job; and the tests. The third of four files on 0.1.0-alpha.7."
 tags: [ikarita, spec, alpha-7]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T22:06:03+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T11:14:34+09:00" }
 ---
 
 This file is the third of four files on `0.1.0-alpha.7`. A job is code
@@ -224,6 +224,8 @@ small change of the committed map of such a user, on purpose.
 
 - [The declared schedules of Ruby](/spec/27e-ruby-rails-later.md):
   Solid Queue, sidekiq-cron and whenever (D418)
+- [The declared schedules of Python](/spec/32g-python-jobs-addresses.md):
+  Celery beat, APScheduler and Airflow (D635)
 
 - [Outside services and databases from known packages](/spec/21a-services-databases.md)
 - [The card, the pictures and the pages](/spec/21d-services-view.md)

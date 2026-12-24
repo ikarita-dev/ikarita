@@ -133,3 +133,30 @@ fn the_routes_of_flask_with_a_factory_and_a_loop() {
         ]
     );
 }
+
+#[test]
+fn a_function_that_puts_something_before_a_path_keeps_its_end() {
+    let found = items(&[
+        (
+            "app.py",
+            "from flask import Flask\nfrom rules import scoped, plus, percent, other, turned\napp = Flask(__name__)\n@app.route(scoped('/login'))\ndef a(): pass\n@app.route(plus('v1', '/b'))\ndef b(): pass\n@app.route(percent('/c'))\ndef c(): pass\n@app.route(other('/d'))\ndef d(): pass\n@app.route(turned('/e'))\ndef e(): pass\n",
+        ),
+        (
+            "rules.py",
+            "def scoped(rule):\n    if X:\n        return '/<org>{}'.format(rule)\n    return rule\ndef plus(a, rule: str):\n    return f'/{a}{rule}'\ndef percent(rule):\n    return '/x%s' % rule\ndef other(rule):\n    return rule + '/'\ndef turned(rule):\n    rule = rule.upper()\n    return rule\n",
+        ),
+    ]);
+    let routes: Vec<&String> = found
+        .iter()
+        .filter(|item| item.starts_with("GET"))
+        .collect();
+    assert_eq!(
+        routes,
+        [
+            "GET /… app.py:11",
+            "GET /…/b app.py:7",
+            "GET /…/c app.py:9",
+            "GET /…/login app.py:5",
+        ]
+    );
+}

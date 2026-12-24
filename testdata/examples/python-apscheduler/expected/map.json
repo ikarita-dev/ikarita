@@ -1,0 +1,453 @@
+{
+  "format": 8,
+  "parts": [
+    {
+      "name": "apscheduler-job:evening-water",
+      "kind": "apscheduler-job",
+      "role": "job",
+      "form": "plain",
+      "word": "scheduled job",
+      "label": "evening-water",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "local-schedule",
+          "value": "cron(hour=20)"
+        },
+        {
+          "name": "command",
+          "value": "water_all"
+        },
+        {
+          "name": "schedule-file",
+          "value": "clock.py"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "clock.py",
+        "line": 9
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "apscheduler-job:look_at_the_tank",
+      "kind": "apscheduler-job",
+      "role": "job",
+      "form": "plain",
+      "word": "scheduled job",
+      "label": "look_at_the_tank",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "local-schedule",
+          "value": "interval(minutes=10)"
+        },
+        {
+          "name": "command",
+          "value": "look_at_the_tank"
+        },
+        {
+          "name": "schedule-file",
+          "value": "clock.py"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "clock.py",
+        "line": 14
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "apscheduler-job:morning-water",
+      "kind": "apscheduler-job",
+      "role": "job",
+      "form": "plain",
+      "word": "scheduled job",
+      "label": "morning-water",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "local-schedule",
+          "value": "cron(hour=6, minute=30)"
+        },
+        {
+          "name": "command",
+          "value": "water_all"
+        },
+        {
+          "name": "schedule-file",
+          "value": "clock.py"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "clock.py",
+        "line": 8
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "apscheduler-job:switch_on",
+      "kind": "apscheduler-job",
+      "role": "job",
+      "form": "plain",
+      "word": "scheduled job",
+      "label": "switch_on",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "local-schedule",
+          "value": "CronTrigger.from_crontab(\"0 21 * * *\", timezone=\"Europe/Lisbon\")"
+        },
+        {
+          "name": "command",
+          "value": "switch_on"
+        },
+        {
+          "name": "schedule-file",
+          "value": "clock.py"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "clock.py",
+        "line": 10
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "python-app:.",
+      "kind": "python-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Python program",
+      "label": ".",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "requirements.txt"
+      ]
+    },
+    {
+      "name": "python-file:clock.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "clock.py",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": {
+        "summary": "Starts the scheduler and keeps it running.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Starts the scheduler and keeps it running.",
+          "place": {
+            "path": "clock.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "clock.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "clock.py"
+      ]
+    },
+    {
+      "name": "python-file:garden/light.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "light.py",
+      "parent": "python-folder:garden",
+      "outputs": [],
+      "description": {
+        "summary": "Switches the lamps.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Switches the lamps.",
+          "place": {
+            "path": "garden/light.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "garden/light.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "garden/light.py"
+      ]
+    },
+    {
+      "name": "python-file:garden/water.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "water.py",
+      "parent": "python-folder:garden",
+      "outputs": [],
+      "description": {
+        "summary": "Waters the plants.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Waters the plants.",
+          "place": {
+            "path": "garden/water.py",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "garden/water.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "garden/water.py"
+      ]
+    },
+    {
+      "name": "python-folder:garden",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "garden",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "garden/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "garden/__init__.py"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "apscheduler-job:evening-water",
+      "to": "python-file:garden/water.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs",
+          "place": {
+            "path": "clock.py",
+            "line": 9
+          },
+          "name": "water_all"
+        }
+      ]
+    },
+    {
+      "from": "apscheduler-job:look_at_the_tank",
+      "to": "python-file:clock.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs",
+          "place": {
+            "path": "clock.py",
+            "line": 14
+          },
+          "name": "look_at_the_tank"
+        }
+      ]
+    },
+    {
+      "from": "apscheduler-job:morning-water",
+      "to": "python-file:garden/water.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs",
+          "place": {
+            "path": "clock.py",
+            "line": 8
+          },
+          "name": "water_all"
+        }
+      ]
+    },
+    {
+      "from": "apscheduler-job:switch_on",
+      "to": "python-file:garden/light.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs",
+          "place": {
+            "path": "clock.py",
+            "line": 10
+          },
+          "name": "switch_on"
+        }
+      ]
+    },
+    {
+      "from": "python-file:clock.py",
+      "to": "python-file:garden/light.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "clock.py",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:clock.py",
+      "to": "python-file:garden/water.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "clock.py",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "cron jobs of the server: no file of the repository declares them",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "functions and classes that a signal, a plugin or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "job schedules in code",
+      "place": {
+        "path": "clock.py",
+        "line": 20
+      }
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static and content folders of Go and Rust code",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

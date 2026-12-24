@@ -2,9 +2,12 @@ use std::collections::HashMap;
 
 use tree_sitter::{Node, Tree};
 
+use super::address::{addresses, is_client};
+use super::collect::{Collector, is_alone};
 use super::errors::errors;
 use super::names::{Names, imports};
-use super::path::{Paths, path};
+use super::path::{FilePath, Paths, path};
+use super::reads::{has_read, reads};
 use super::refs::of_type;
 use super::setup::{Texts, texts};
 use super::top::{Statements, top};
@@ -26,6 +29,8 @@ pub(super) struct Walk<'s> {
     statements: Statements,
     /// The expressions that can still be read.
     pub(super) left: usize,
+    /// The signs of an address in the comments and the docstrings.
+    quoted: usize,
 }
 
 /// Visits each node of a tree with a cursor, not by recursion, and gives
@@ -56,6 +61,20 @@ fn each<'t>(
     }
 }
 
+/// The number of signs of an address in a text.
+fn signs(text: &str) -> usize {
+    text.matches("://").count()
+}
+
+/// True for a name whose path another file can use: a path from the file, or
+/// a text with a name such as `DATA_DIR`.
+fn names_a_path((name, path): &(String, FilePath)) -> bool {
+    path.from_file
+        || ["DIR", "PATH", "FOLDER", "FILE", "ROOT"]
+            .iter()
+            .any(|word| name.contains(word))
+}
+
 /// The facts of a tree.
 pub(super) fn facts_of(tree: &Tree, source: &str) -> PyFile {
     let (partial, limit) = errors(tree, source);
@@ -74,6 +93,7 @@ pub(super) fn facts_of(tree: &Tree, source: &str) -> PyFile {
         launch: false,
         statements: Statements::new(),
         left: super::web::EXPRESSIONS,
+        quoted: 0,
     };
     // The imports first: a name means what an import of any place gives it.
     each(tree, limit, |node, _| walk.import(node));
@@ -82,6 +102,22 @@ pub(super) fn facts_of(tree: &Tree, source: &str) -> PyFile {
         walk.file.made.insert(Made::Gradio);
     }
     walk.file.script = script::dependencies(source);
+    // A file is walked again only when its code can hold an address: many
+    // files have one only in the comment of their licence.
+    let client = walk.file.imports.iter().any(|i| is_client(&i.module));
+    let address = client || signs(source) > walk.quoted;
+    let read = has_read(source);
+    if address || read {
+        let collector = Collector::new(tree, source, limit);
+        if address {
+            addresses(&collector, &walk.names, &mut walk.file);
+        }
+        if read {
+            reads(&collector, &walk.names, &mut walk.file);
+        }
+    }
+    let paths = std::mem::take(&mut walk.paths);
+    walk.file.paths = paths.into_iter().filter(names_a_path).collect();
     let statements = std::mem::take(&mut walk.statements);
     let root = tree.root_node();
     top(
@@ -129,9 +165,20 @@ impl Walk<'_> {
             self.file.env.push(read);
         }
         match node.kind() {
-            "import_statement" | "import_from_statement" | "comment" => return false,
+            "import_statement" | "import_from_statement" => return false,
+            "comment" => {
+                self.quoted += signs(text(node, self.source));
+                return false;
+            }
+            "string" if is_alone(node) => {
+                self.quoted += signs(text(node, self.source));
+                return false;
+            }
             "call" => self.call(node, above),
-            "decorated_definition" => self.decorated(node),
+            "decorated_definition" => {
+                self.decorated(node);
+                self.timed(node);
+            }
             "for_statement" => self.each_of(node),
             "if_statement" if above.is_empty() || above == ["module"] => {
                 let test = node.child_by_field_name("condition");
@@ -174,6 +221,7 @@ impl Walk<'_> {
             )
         });
         self.set(node, choice, above);
+        self.beat(left, right);
         // `app.config["SQLALCHEMY_DATABASE_URI"]`, `DATABASES["default"]`
         let name = match left.kind() {
             "identifier" => text(left, self.source).to_owned(),

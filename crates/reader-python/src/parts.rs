@@ -8,9 +8,9 @@ use ikarita_model::{
 use crate::apps::{PyFiles, is_own};
 use crate::describe;
 use crate::keep::Plan;
-use crate::kinds::{PYTHON_APP, PYTHON_FILE, PYTHON_FOLDER};
+use crate::kinds::{PYTHON_APP, PYTHON_FILE, PYTHON_FOLDER, PYTHON_NOTEBOOK};
 use crate::paths::{
-    INIT, Repo, at_or_below, below, file_name, folder_of, folders_below, in_folder,
+    INIT, Repo, at_or_below, below, file_name, folder_of, folders_below, in_folder, is_notebook,
 };
 use crate::run::{Run, is_quiet};
 use crate::statics::statics;
@@ -142,12 +142,13 @@ pub(crate) fn parts(
             parts.list.push(part);
         }
         for path in &boxes {
-            let mut part = PartFact::new(
-                name(&PYTHON_FILE, path)?,
-                &PYTHON_FILE,
-                file_name(path),
-                Place::file(path),
-            );
+            let kind = if is_notebook(path) {
+                &PYTHON_NOTEBOOK
+            } else {
+                &PYTHON_FILE
+            };
+            let mut part =
+                PartFact::new(name(kind, path)?, kind, file_name(path), Place::file(path));
             part.parent = Some(parent_of(path));
             part.own_files = vec![(*path).to_owned()];
             let file = files.code(path);

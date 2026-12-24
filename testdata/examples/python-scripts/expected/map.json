@@ -24,9 +24,7 @@
         "line": null
       },
       "span": null,
-      "files": [
-        "explore.ipynb"
-      ]
+      "files": []
     },
     {
       "name": "python-file:data/words/clean.py",
@@ -199,6 +197,29 @@
       "files": []
     },
     {
+      "name": "python-notebook:explore.ipynb",
+      "kind": "python-notebook",
+      "role": "inside",
+      "form": "plain",
+      "word": "notebook",
+      "label": "explore.ipynb",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "explore.ipynb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "explore.ipynb"
+      ]
+    },
+    {
       "name": "service:weights-and-biases",
       "kind": "service",
       "role": "outside",
@@ -289,10 +310,6 @@
   ],
   "notLookedFor": [
     {
-      "text": "Python schedules, addresses, content folders and notebooks",
-      "place": null
-    },
-    {
       "text": "SQL tables",
       "place": null
     },
@@ -310,6 +327,10 @@
     },
     {
       "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "cron jobs of the server: no file of the repository declares them",
       "place": null
     },
     {
@@ -346,10 +367,5 @@
     }
   ],
   "leftOut": [],
-  "notRead": [
-    {
-      "language": "Jupyter notebook",
-      "files": 1
-    }
-  ]
+  "notRead": []
 }

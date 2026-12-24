@@ -31,7 +31,7 @@ None.
 ## Used by
 
 - [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line · [`crates/model/src/boundary.rs:23`](../../../../crates/model/src/boundary.rs#L23)
-- [module `ikarita-model::code_files`](code_files.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/model/src/code_files.rs:7`](../../../../crates/model/src/code_files.rs#L7)
+- [module `ikarita-model::code_files`](code_files.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/model/src/code_files.rs:8`](../../../../crates/model/src/code_files.rs#L8)
 - [module `ikarita-model::runner`](runner.md) · approximate · `use` line · [`crates/model/src/runner.rs:6`](../../../../crates/model/src/runner.rs#L6)
 
 Indirect: 1 more part, through the parts above.

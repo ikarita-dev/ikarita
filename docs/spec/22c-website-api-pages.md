@@ -4,7 +4,7 @@ title: "ikarita spec — the line from a website to its API, and the pages and r
 description: "How 0.1.0-alpha.8 draws a dashed line from a file of a website that calls a path of its own site (fetch('/api/…')) to the part that serves that path, exactly when the line is drawn and when it is not; and how the TypeScript and JavaScript reader lists the pages and the route handlers of Next.js (app router and pages router), Astro and SvelteKit from their file names, with the route path as label, so that a Vercel cron also reaches its route file. The third of four files on 0.1.0-alpha.8."
 tags: [ikarita, spec, alpha-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T10:10:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T12:46:01+09:00" }
 ---
 
 This file is the third of four files on `0.1.0-alpha.8`. It has two
@@ -208,6 +208,15 @@ For a file F of a website App A, the core finds the **servers** of A
    (27e, D421, D480). A Laravel, a Symfony and a CakePHP app do the same
    from `0.1.0-alpha.22` ([31f](/spec/31f-php-jobs-addresses.md), D584).
 
+4. **An App beside A** ([32g](/spec/32g-python-jobs-addresses.md), D639,
+   D708), when the cases 1 to 3 give no route for the path: the one other App
+   of level 1 that has a route for it. The first word of that route is a
+   fixed text. An App of Next.js, Astro or SvelteKit is no such App. With two
+   that can answer there is no line, and the entry `calls of a website that
+   two or more apps can answer`. A `Django project`, a `FastAPI app` and a
+   `Flask app` are also servers of the JavaScript in their own box, as in
+   case 3.
+
 A server is never F and never a part that contains F; such a server only
 counts for the match below.
 
@@ -219,8 +228,9 @@ fact when, segment by segment (the `/` between them; an empty segment does
 not count):
 
 - a segment of the route is equal to the segment of the path, or is
-  dynamic: `[x]`, `[x=m]`, `[[x]]`, `{x}`, `:x`, `$x`;
-- a catch-all segment of the route (`[...x]`, `{*x}`, `*x`) matches the
+  dynamic: `[x]`, `[x=m]`, `[[x]]`, `{x}`, `<x>`, `<int:x>`, `:x`, `$x`;
+- a catch-all segment of the route (`[...x]`, `{*x}`, `*x`, `<path:x>`,
+  `{x:path}`) matches the
   rest of the path, one segment or more; `[[...x]]` also matches none;
 - a closed path has as many segments as the route; an **open** path
   can have fewer, and its last segment only has to be the start of the

@@ -31,30 +31,35 @@ Indirect: 1 more part, through the parts above.
 
 ## Used by
 
+- [Vite website `frontend`](../../../js-app/frontend.md) · approximate · 1 relation of a part inside · [`frontend/src/tickets.ts:2`](../../../../../frontend/src/tickets.ts#L2)
 - [Python file `backend/app/main.py`](main~2epy.md) · exact · 1 relation of a part inside · [`backend/app/main.py:6`](../../../../../backend/app/main.py#L6)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  js_app__frontend("Vite website frontend"):::outside
   python_app__backend__app__crud_T2epy["Python file crud.py"]
   python_app__backend__app__main_T2epy["Python file main.py"]
   python_app__backend__app__models_T2epy["database models models.py"]
   python_app__backend__app__api["folder api"]:::this
   python_app__backend__app__core["folder core"]
+  js_app__frontend -.-> python_app__backend__app__api
   python_app__backend__app__main_T2epy --> python_app__backend__app__api
   python_app__backend__app__api --> python_app__backend__app__crud_T2epy
   python_app__backend__app__api --> python_app__backend__app__models_T2epy
   python_app__backend__app__api --> python_app__backend__app__core
   classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
 ```
 
 ## Inside
 
-This part has 2 parts inside, 4 related parts outside and 5 relations.
+This part has 2 parts inside, 5 related parts outside and 6 relations.
 
 ```mermaid
 flowchart TB
+  js_app__frontend("Vite website frontend"):::outside
   python_app__backend__app__crud_T2epy["Python file crud.py"]:::outside
   python_app__backend__app__main_T2epy["Python file main.py"]:::outside
   python_app__backend__app__models_T2epy["database models models.py"]:::outside
@@ -63,6 +68,7 @@ flowchart TB
     python_app__backend__app__api__main_T2epy["FastAPI router main.py"]
     python_app__backend__app__api__routes["folder routes"]
   end
+  js_app__frontend -.-> python_app__backend__app__api__routes
   python_app__backend__app__api__main_T2epy --> python_app__backend__app__api__routes
   python_app__backend__app__main_T2epy --> python_app__backend__app__api__main_T2epy
   python_app__backend__app__api__routes --> python_app__backend__app__crud_T2epy
@@ -79,4 +85,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [folder `backend/app/api/routes`](api/routes.md) · No description yet. · uses 3, used by 1
+- [folder `backend/app/api/routes`](api/routes.md) · No description yet. · uses 3, used by 2
