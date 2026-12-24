@@ -131,9 +131,18 @@ fn tree_text<'t>(source: &'t str, text: &str) -> Option<&'t str> {
 impl<'t> Look<'t> {
     /// The bindings and the plain arguments of the file, and its calls.
     fn collect(&mut self, calls: &mut Vec<Node<'t>>) {
-        let root = self.root.id();
+        // The functions around the node, each with its end: the nodes come
+        // in the order of the source, and a search of the parent is slow.
+        let mut functions: Vec<(usize, usize)> = Vec::new();
         for node in crate::patterns::nodes(self.root) {
+            while functions
+                .last()
+                .is_some_and(|(end, _)| *end <= node.start_byte())
+            {
+                functions.pop();
+            }
             match node.kind() {
+                kind if FUNCTIONS.contains(&kind) => functions.push((node.end_byte(), node.id())),
                 "const_spec" | "var_spec" | "short_var_declaration" | "assignment_statement" => {
                     let (left, right) = if matches!(node.kind(), "const_spec" | "var_spec") {
                         ("name", "value")
@@ -148,7 +157,7 @@ impl<'t> Look<'t> {
                     }
                     let values = node.child_by_field_name(right).map(items);
                     let values = values.unwrap_or_default();
-                    let scope = self.function(node).map_or(root, |f| f.id());
+                    let scope = functions.last().map_or(self.root.id(), |(_, id)| *id);
                     // `sub, err := fs.Sub(…)`: the first name has the value.
                     let pairs = if values.len() == 1 { 1 } else { names.len() };
                     for (name, value) in names.into_iter().zip(values).take(pairs) {

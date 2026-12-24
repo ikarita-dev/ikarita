@@ -154,13 +154,15 @@ impl<'t> Look<'t> {
 
     /// The values that a function returns first.
     fn results(&self, function: Node<'t>, found: &mut GoFolders) {
+        if !self.holds_files() {
+            return;
+        }
         let Some(name) = function.child_by_field_name("name") else {
             return;
         };
         for node in crate::patterns::nodes(function) {
-            let inside = self.function(node).is_some_and(|f| f.id() == function.id());
             if node.kind() == "return_statement"
-                && inside
+                && self.function(node).is_some_and(|f| f.id() == function.id())
                 && let Some(value) = items(node).first()
             {
                 let value = if value.kind() == "expression_list" {
@@ -175,12 +177,14 @@ impl<'t> Look<'t> {
         }
     }
 
+    /// True for a file that can hold or pass embedded files.
+    fn holds_files(&self) -> bool {
+        let mut paths = self.imports.values();
+        paths.any(|path| matches!(*path, "embed" | "io/fs"))
+    }
+
     fn flow(&self, to: &str, value: Node<'t>, found: &mut GoFolders) {
-        if !self
-            .imports
-            .values()
-            .any(|path| matches!(*path, "embed" | "io/fs"))
-        {
+        if !self.holds_files() {
             return;
         }
         for (from, under) in self.origins(value, &mut HashSet::new()) {
