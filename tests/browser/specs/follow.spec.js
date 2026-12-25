@@ -237,7 +237,7 @@ test.describe('with the local server', () => {
       await expect(page.locator('.card h2')).toHaveText('/repairs/{id}/close');
       // A folder of the other files opens to its files, each one a link.
       const passes = page.locator('.card .passes');
-      await passes.getByText('templates/layout/').click();
+      await passes.locator('summary', { hasText: 'templates/layout/' }).click();
       await passes.getByRole('button', { name: 'templates/layout/default.php' }).click();
       await expect(page.locator('.read')).toContainText('templates/layout/default.php');
     } finally {
