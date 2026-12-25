@@ -107,7 +107,7 @@ function requestNode({ path, arrow, word }) {
 // A folder as a part of the page (20a).
 function folderPart(name, label, parent, path, more) {
   return [name, {
-    name, role: 'folder', word: path.endsWith('/') ? 'folder' : 'file', label, parent, ...more,
+    name, role: 'folder', word: label.endsWith('/') ? 'folder' : 'file', label, parent, ...more,
     facts: [], outputs: [], tags: [], entryPoints: [], pages: [], code: { path, line: null },
   }];
 }
