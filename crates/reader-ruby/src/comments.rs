@@ -3,6 +3,8 @@
 use ikarita_model::{Comments, tokens};
 use tree_sitter::Parser;
 
+use crate::parse::repair;
+
 /// True for a Ruby file by its name.
 pub(crate) fn is_ruby(path: &str) -> bool {
     let name = path.rsplit('/').next().unwrap_or(path);
@@ -22,7 +24,10 @@ pub(crate) fn comments(text: &str) -> Option<Comments> {
     parser
         .set_language(&tree_sitter_ruby::LANGUAGE.into())
         .ok()?;
-    let tree = parser.parse(text, None)?;
+    let source = text;
+    let (tree, repaired) = repair::parse(&mut parser, source)?;
+    let text = repaired.as_ref().map_or(source, |own| own.text.as_str());
+    let place = |at: usize| repaired.as_ref().map_or(at, |own| own.in_source(at));
     if tree.root_node().has_error() {
         return None;
     }
@@ -33,10 +38,10 @@ pub(crate) fn comments(text: &str) -> Option<Comments> {
         let range = node.byte_range();
         if node.kind() == "comment" {
             if !is_directive(&text[range.clone()]) {
-                found.comments.push(range);
+                found.comments.push(place(range.start)..place(range.end));
             }
         } else if node.child_count() == 0 && text[range.clone()].contains('\n') {
-            found.solid.push(range);
+            found.solid.push(place(range.start)..place(range.end));
         } else if cursor.goto_first_child() {
             continue;
         }
@@ -78,6 +83,15 @@ mod tests {
             out.replace_range(range, "");
         }
         Some(out)
+    }
+
+    #[test]
+    fn a_comment_goes_from_a_file_with_a_form_that_the_grammar_refuses() {
+        let text = "def a = raise X, 1 # é one\ndef b(&)\n  c 1, & # two\nend\ndef d = raise Y # three\n# four\n";
+        assert_eq!(
+            rest(text).as_deref(),
+            Some("def a = raise X, 1 \ndef b(&)\n  c 1, & \nend\ndef d = raise Y \n\n")
+        );
     }
 
     #[test]

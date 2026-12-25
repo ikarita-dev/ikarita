@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T16:00:14+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T19:50:03+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -748,6 +748,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D887 | 2026-12-25 | **The first picture is the only App that answers requests, when it is in the root folder**, also with other Apps in the repository (33f, 07b). I6 has this rule for Rust; now it is the same for each framework. Proposed by the lead; the owner has not confirmed it. |
 | D888 | 2026-12-25 | **Rails comes before Next.js on the home page** (I9): first the path of a request for Rails, then a new example on the home page (`ruby-rails-workshop`), then Next.js. Confirmed by the owner on 2026-12-25. |
 | D889 | 2026-12-25 | **The general entry of D782 names Rails too**: `the path of a request in an app of a framework other than CakePHP, Laravel and Rails`. Proposed by the lead; the owner has not confirmed it. |
+| D895 | 2026-12-25 | **The Ruby reader changes two valid forms that the grammar refuses, and parses the file a second time** (27a; it adds to D401): a block with no name after a comma (`tag.div id: 1, &`), and a method of one line that calls with no parentheses (`def index = render json: x`). The reader lost all the code after them, also calls to a service. In ten public repositories 22 of 34 013 files had an error; now none has. No release of the grammar repairs it. Each token keeps its line and its column. Proposed by the lead; the owner has not confirmed it. |
 
 # Notes
 
