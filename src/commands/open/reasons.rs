@@ -98,7 +98,10 @@ mod tests {
             author: author.to_owned(),
             subject: "s".to_owned(),
             body: String::new(),
-            files: vec!["src/a.rs".to_owned(), "docs/ikarita/README.md".to_owned()],
+            files: vec![
+                "src/a.rs".to_owned(),
+                format!("docs/{}/README.md", ikarita_model::NAME),
+            ],
         };
         let one = commit_json(&reason("A Person"));
         assert_eq!(one["author"], "A Person");

@@ -18,7 +18,7 @@ The description file:
 
 > Gives the page of the local server the reasons of the changes: the commits since the compared point with the words of their messages, and the files that are not committed. No snapshot has them, so no shared map can hold a message.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-26, for commit 0db05fe.
+Written by claude-code/claude-opus-5-6 on 2026-12-26, for commit 0db05fe. The code changed after this text.
 
 The doc comment:
 
