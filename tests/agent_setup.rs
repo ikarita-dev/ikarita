@@ -146,8 +146,8 @@ fn each_place_to_install_shows_the_way_with_the_agent_first() {
 #[test]
 fn the_runbook_names_the_languages_of_the_home_page() {
     let home = source("share-service/site/home.html");
-    let (_, rest) = home.split_once("It reads ").expect("the languages");
-    let (languages, _) = rest.split_once(" code and draws").expect("their end");
+    let (_, rest) = home.split_once("Languages: ").expect("the languages");
+    let (languages, _) = rest.split_once('.').expect("their end");
     let setup = setup();
     let setup = setup.split_whitespace().collect::<Vec<_>>().join(" ");
     assert!(
