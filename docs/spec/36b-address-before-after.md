@@ -113,10 +113,12 @@ has none, and `save()` gives none: it can also change a table that exists.
 card says `The map compares the addresses …` in this time and shows its other
 parts. The second time, the answer is there at once.
 
-| Repository | Addresses | The middle | The bytes |
+| Repository | Addresses | The time | The bytes |
 | --- | --- | --- | --- |
-| a Rust app with several crates | 549 | 1.06 s | 65 to 1 563 |
-| BookStack (Laravel) | 257 | 1.65 s | 372 |
+| a Rust app with several crates | 549 | 1.0 to 2.9 s in 5 runs of 6 changes | 65 to 1 563 |
+| BookStack (Laravel) | 257 | 1.3 to 1.65 s, one change | 372 |
+
+A quiet machine has no measured number yet.
 
 # What never leaves the computer
 
