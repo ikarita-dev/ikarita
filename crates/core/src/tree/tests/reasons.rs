@@ -1,7 +1,15 @@
 //! The reason of a file and of a folder with no box (12d, D754).
 
+use std::collections::BTreeMap;
+
+use ikarita_model::{
+    Facts, Folder, PartFact, PartKind, Place, ReaderId, Role, StepFact, Stop, Tree,
+};
+
+use super::super::reasons::facts;
 use super::super::words::{kind, left_word};
 use super::*;
+use crate::run::ReaderFacts;
 
 #[test]
 fn a_folder_with_no_box_says_what_most_of_its_files_are() {
@@ -139,4 +147,81 @@ fn a_reason_never_repeats_the_name_of_its_row() {
     ] {
         assert!(list.iter().any(|row| row == line), "{line}: {list:#?}");
     }
+}
+
+const GO_MODULE: PartKind = PartKind::new("go-module", Role::App, "Go module");
+const GO_PACKAGE: PartKind = PartKind::new("go-package", Role::Inside, "Go package");
+
+/// The root package has the files beside `go.mod`, not each folder (D870).
+#[test]
+fn a_folder_below_a_root_package_says_what_is_in_it() {
+    let part = |name: &str, kind: &PartKind, label: &str| {
+        let mut part = PartFact::new(
+            crate::tests::name(name),
+            kind,
+            label,
+            Place::file("main.go"),
+        );
+        part.folder = Some(Folder::new(".").unwrap());
+        part
+    };
+    let app = part("go-module:.", &GO_MODULE, "a.dev/shop");
+    let mut root = part("go-package:.", &GO_PACKAGE, ".");
+    root.parent = Some(app.name.clone());
+    let paths = [
+        "contrib/a.conf",
+        "contrib/a.unit",
+        "contrib/b.unit",
+        "etc/a.unit",
+        "less/a.less",
+        "main.go",
+        "pages/a.tmpl",
+        "pages/b.tmpl",
+        "texts/mail.txt.tmpl",
+    ];
+    let files: Vec<String> = paths.map(str::to_owned).to_vec();
+    let tree = Tree {
+        root: "/none".into(),
+        files: files.clone(),
+    };
+    let page = StepFact {
+        from: Stop::file("main.go"),
+        to: Stop::file("pages/a.tmpl"),
+        sure: true,
+    };
+    let all = [ReaderFacts {
+        reader: ReaderId::Go,
+        facts: Facts {
+            steps: vec![page],
+            ..Facts::default()
+        },
+    }];
+    let owned = BTreeMap::from([(root.name.clone(), files)]);
+    let found = facts(&tree, &all, &[&app, &root], &owned);
+    let mut now = core(
+        MapMaker::new()
+            .tops(&["go-module:."])
+            .inside("go-module:.", &["go-package:."])
+            .with("go-module:.", |part| {
+                part.label = "a.dev/shop".to_owned();
+                part.word = "Go module".to_owned();
+            })
+            .with("go-package:.", |part| part.label = ".".to_owned())
+            .map,
+        &[],
+        &[],
+    );
+    now.tree = found;
+    let list = text(&rows(&now, &entries(&paths)));
+    let folders: Vec<&String> = list.iter().filter(|line| line.contains("/ {")).collect();
+    assert_eq!(
+        folders,
+        [
+            "contrib/ {settings}",
+            "etc/ {part of Go module a.dev/shop}",
+            "less/ {styles}",
+            "pages/ {HTML of the app}",
+            "texts/ {templates}",
+        ]
+    );
 }

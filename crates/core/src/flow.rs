@@ -140,13 +140,17 @@ pub(crate) fn folder_box(path: &str) -> StableName {
 }
 
 impl FlowPicture {
+    /// True when the frame is not one folder: the code of a module (33e).
+    pub(crate) fn is_module(&self) -> bool {
+        !self.name.ends_with('/')
+    }
+
     /// The quiet boxes: not the folders that are open, and with the words of
     /// the ones that a request reaches (33c). `home` is the folder of the App.
     pub(crate) fn name_tops(&self, home: &str, quiet: &mut Vec<TopFolder>) {
         let pages = self.pages.as_ref().map(|pages| pages.path.as_str());
         // The frame of a module is no folder at the top.
-        let is_module = !self.name.ends_with('/');
-        let source = (!is_module).then_some(self.source.as_str());
+        let source = (!self.is_module()).then_some(self.source.as_str());
         let open = [source, pages];
         quiet.retain(|folder| {
             let top = source::inside(home, &folder.path).and_then(|own| own.split('/').next());

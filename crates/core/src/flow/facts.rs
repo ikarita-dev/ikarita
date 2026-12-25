@@ -302,7 +302,8 @@ fn flow(
         let pages = pages_of_module(&shown, &files, home, &boxes);
         let is_drawn = |path: &str| {
             let is_page = pages.as_ref().is_some_and(|pages| below(path, &pages.path));
-            is_page || in_browser(path) || code.binary_search(&path).is_ok()
+            let in_box = boxes.iter().any(|own| below(path, own));
+            is_page || in_box || code.binary_search(&path).is_ok()
         };
         let seen = files.iter().copied().filter(|path| !is_left(path));
         let held = held(seen, home, made.keys(), is_drawn);

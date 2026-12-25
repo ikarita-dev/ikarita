@@ -9,6 +9,7 @@ use ikarita_model::{
     EntryPoint, Interface, NotLookedFor, Place, RouteStart, ServedFact, StepFact, TableFact,
 };
 
+mod folder_texts;
 mod gorm;
 mod handlers;
 mod index;
@@ -20,6 +21,7 @@ mod texts;
 mod values;
 mod words;
 
+pub(crate) use folder_texts::open_texts;
 pub(crate) use outline::{Outline, outline};
 
 use crate::package::ReadPackage;

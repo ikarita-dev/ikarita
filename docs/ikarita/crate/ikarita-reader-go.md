@@ -54,7 +54,7 @@ flowchart TB
 
 ## Inside
 
-This part has 21 parts inside, 1 related part outside and 63 relations.
+This part has 21 parts inside, 1 related part outside and 64 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -68,16 +68,16 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
+- [module `ikarita-reader-go::folders`](ikarita-reader-go/folders.md) · The folders that one Go file reads or serves (28a, "The second release"): the calls of `os`, `io/ioutil` and `path/filepath`, `//go:embed`, and the static folders of `net/http`, Gin, Echo and Fiber, with the path where the code serves each one. · uses 8, used by 1
 - [module `ikarita-reader-go::parse`](ikarita-reader-go/parse.md) · The parse of one Go file with `tree-sitter-go` (05a, "Rules for the whole reader"): a parse only, with no type-check. · uses 7, used by 6
 
 ### Row 3
 
 - [module `ikarita-reader-go::env`](ikarita-reader-go/env.md) · The environment variables that a Go file reads with a fixed name (21a, "VariableFact"): `os.Getenv` and `os.LookupEnv` with a string literal, through the name of the import of `"os"`. · uses 3, used by 1
-- [module `ikarita-reader-go::folders`](ikarita-reader-go/folders.md) · The folders that one Go file reads or serves (28a, "The second release"): the calls of `os`, `io/ioutil` and `path/filepath`, `//go:embed`, and the static folders of `net/http`, Gin, Echo and Fiber, with the path where the code serves each one. · uses 7, used by 1
 - [module `ikarita-reader-go::packages`](ikarita-reader-go/packages.md) · The packages of the catalog that the Go packages import, and the environment variables that they read (21a): the facts that the core joins with the catalog. · uses 3, used by 1
 - [module `ikarita-reader-go::patterns`](ikarita-reader-go/patterns.md) · The entry-point patterns of the Go reader (03c, 05c): each pattern is one small unit with its own example (D79). · uses 5, used by 7
 - [module `ikarita-reader-go::relations`](ikarita-reader-go/relations.md) · The relations of the Go reader (05b, "Relations"): the import table, one fact `go-import` for each pair and file with the lowest line, and the imports of an ambiguous path. · uses 2, used by 1
-- [module `ikarita-reader-go::request`](ikarita-reader-go/request.md) · The path of a request in a Go app (33e): the routes of the Go libraries with their joined prefixes, and the steps from each handler to the functions, the templates, the scripts and the tables that it can reach. · uses 4, used by 2
+- [module `ikarita-reader-go::request`](ikarita-reader-go/request.md) · The path of a request in a Go app (33e): the routes of the Go libraries with their joined prefixes, and the steps from each handler to the functions, the templates, the scripts and the tables that it can reach. · uses 4, used by 3
 
 ### Row 4
 

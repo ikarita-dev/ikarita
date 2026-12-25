@@ -1,0 +1,294 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 387,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 326.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 192.8,
+        "height": 28,
+        "text": "go-root-package · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-root-package",
+          "x": 122.9,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        }
+      ],
+      "contains": "M193.4 64C193.4 95 140.4 95 140.4 126L140.4 142L140.4 148",
+      "boxes": [
+        {
+          "part": "go-module:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 91.4,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "go-module:.",
+      "width": 804,
+      "height": 396,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 60,
+        "width": 696,
+        "height": 312,
+        "heightNow": 312
+      },
+      "head": {
+        "x": 96,
+        "y": 64,
+        "width": 402,
+        "height": 28,
+        "text": "Go module example.com/rootshop · 3 files at the top"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-root-package",
+          "x": 245.5,
+          "y": 12,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "go-module:.",
+          "text": "example.com/rootshop",
+          "x": 420.5,
+          "y": 12,
+          "width": 198,
+          "height": 34
+        }
+      ],
+      "contains": "M519.5 46V60",
+      "boxes": [
+        {
+          "part": "dir:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 96,
+          "y": 96,
+          "width": 252,
+          "height": 264,
+          "look": "frame",
+          "name": "Go packages",
+          "text": "3 files"
+        },
+        {
+          "part": "dir:pages",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 408,
+          "y": 96,
+          "width": 192,
+          "height": 96,
+          "look": "frame",
+          "name": "pages/"
+        },
+        {
+          "part": "file:main.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 132,
+          "width": 216,
+          "height": 88,
+          "look": "large",
+          "name": "main.go",
+          "text": "2 URLs in 1 file\n/, /static\nshows 1 page",
+          "kind": "routes"
+        },
+        {
+          "part": "go-package:assets/docs",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 256,
+          "width": 216,
+          "height": 28,
+          "look": "small",
+          "name": "assets/docs/",
+          "text": "no request"
+        },
+        {
+          "part": "go-package:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 292,
+          "width": 216,
+          "height": 28,
+          "look": "small",
+          "name": "other files",
+          "text": "1 file"
+        },
+        {
+          "part": "static-folder:static",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 408,
+          "y": 240,
+          "width": 192,
+          "height": 59,
+          "look": "large",
+          "name": "static/",
+          "text": "1 .css",
+          "kind": "static folder"
+        }
+      ],
+      "lines": [
+        {
+          "from": "dir:.",
+          "to": "dir:pages",
+          "removed": false,
+          "path": "M348 114L401 114",
+          "arrow": {
+            "x": 408,
+            "y": 114,
+            "direction": "right"
+          },
+          "word": {
+            "text": "shows",
+            "x": 356,
+            "y": 105
+          }
+        },
+        {
+          "from": "dir:pages",
+          "to": "static-folder:static",
+          "removed": false,
+          "path": "M504 192L504 233",
+          "arrow": {
+            "x": 504,
+            "y": 240,
+            "direction": "down"
+          },
+          "word": {
+            "text": "loads styles",
+            "x": 512,
+            "y": 222
+          }
+        },
+        {
+          "from": "file:main.go",
+          "to": "static-folder:static",
+          "removed": false,
+          "path": "M324 208L330 208Q336 208 336 214L336 346Q336 354 344 354L370 354Q378 354 378 346L378 272Q378 264 386 264L401 264",
+          "arrow": {
+            "x": 408,
+            "y": 264,
+            "direction": "right"
+          },
+          "quiet": true
+        }
+      ],
+      "rows": [
+        {
+          "part": "dir:pages",
+          "text": "about.tmpl",
+          "x": 408,
+          "y": 132,
+          "width": 192
+        },
+        {
+          "part": "dir:pages",
+          "text": "home.tmpl",
+          "x": 408,
+          "y": 156,
+          "width": 192
+        }
+      ],
+      "request": {
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      },
+      "quiet": {
+        "width": 156,
+        "boxes": [
+          [
+            "assets",
+            612,
+            96,
+            "1 part inside"
+          ],
+          [
+            "contrib",
+            612,
+            146
+          ],
+          [
+            "etc",
+            612,
+            196
+          ],
+          [
+            "scripts",
+            612,
+            246
+          ],
+          [
+            "styles",
+            612,
+            296,
+            "1 file"
+          ]
+        ]
+      },
+      "flow": {
+        "shared": [],
+        "captions": [
+          {
+            "text": "helpers · used by",
+            "x": 108,
+            "y": 244
+          }
+        ],
+        "summary": "2 URLs in 1 file · 1 page shown"
+      }
+    }
+  ],
+  "compared": null
+}

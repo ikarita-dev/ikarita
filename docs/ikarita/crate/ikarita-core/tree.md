@@ -34,10 +34,10 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 5 relations of parts inside · [`crates/core/src/tree.rs:20`](../../../../crates/core/src/tree.rs#L20)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 6 relations of parts inside · [`crates/core/src/tree.rs:20`](../../../../crates/core/src/tree.rs#L20)
 - [module `ikarita-core::build`](build.md) · approximate · 1 relation of a part inside · [`crates/core/src/tree/rows.rs:14`](../../../../crates/core/src/tree/rows.rs#L14)
-- [module `ikarita-core::not_read`](not_read.md) · approximate · 1 relation of a part inside · [`crates/core/src/tree/reasons.rs:12`](../../../../crates/core/src/tree/reasons.rs#L12)
-- [module `ikarita-core::run`](run.md) · approximate · 1 relation of a part inside · [`crates/core/src/tree/reasons.rs:13`](../../../../crates/core/src/tree/reasons.rs#L13)
+- [module `ikarita-core::not_read`](not_read.md) · approximate · 1 relation of a part inside · [`crates/core/src/tree/reasons.rs:14`](../../../../crates/core/src/tree/reasons.rs#L14)
+- [module `ikarita-core::run`](run.md) · approximate · 1 relation of a part inside · [`crates/core/src/tree/reasons.rs:15`](../../../../crates/core/src/tree/reasons.rs#L15)
 
 Indirect: 26 more parts, through the parts above.
 

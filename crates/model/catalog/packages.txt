@@ -75,6 +75,7 @@ go          | github.com/aws/aws-sdk-go-v2/service/sesv2      | -             | 
 go          | github.com/aws/aws-sdk-go-v2/service/sqs        | -             | -      | amazon-sqs
 go          | github.com/elastic/go-elasticsearch             | -             | -      | elasticsearch
 go          | github.com/getsentry/sentry-go                  | -             | -      | sentry
+go          | github.com/glebarez/sqlite                      | -             | -      | sqlite
 go          | github.com/go-sql-driver/mysql                  | -             | -      | mysql
 go          | github.com/go-telegram-bot-api/telegram-bot-api | -             | -      | telegram
 go          | github.com/go-telegram/bot                      | -             | -      | telegram

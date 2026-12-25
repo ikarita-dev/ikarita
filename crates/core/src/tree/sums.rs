@@ -11,6 +11,8 @@ use super::words::{CI, EMPTY, HIDDEN, MAP, THIRD_PARTY, UNKNOWN, new_word};
 pub(super) enum Why {
     Word(String),
     PartOf(StableName),
+    /// In the folder of this part, and not known.
+    Near(StableName),
 }
 
 /// The files at and below a folder, without the removed ones.
@@ -63,7 +65,11 @@ impl Sum {
         if names.first() == Some(&".github") && self.reasons.contains_key(&ci) {
             return Some(new_word(CI, names).to_owned());
         }
-        let weak = |why: &Why| matches!(why, Why::Word(word) if [HIDDEN, UNKNOWN, MAP].contains(&word.as_str()));
+        let weak = |why: &Why| match why {
+            Why::Word(word) => [HIDDEN, UNKNOWN, MAP].contains(&word.as_str()),
+            Why::Near(_) => true,
+            Why::PartOf(_) => false,
+        };
         let mut known: Vec<(&Why, usize)> = self.reasons.iter().map(|(w, n)| (w, *n)).collect();
         if !known.iter().all(|(why, _)| weak(why)) {
             known.retain(|(why, _)| !weak(why));
@@ -74,7 +80,7 @@ impl Sum {
         let most = if known[0].1 * 2 >= all { 1 } else { 2 };
         let words = known.iter().take(most).map(|(why, _)| match why {
             Why::Word(word) => new_word(word, names).to_owned(),
-            Why::PartOf(name) => part(name),
+            Why::PartOf(name) | Why::Near(name) => part(name),
         });
         let words: Vec<String> = words.filter(|word| !word.is_empty()).collect();
         Some(words.join(", "))

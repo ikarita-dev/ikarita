@@ -32,7 +32,7 @@ None.
 - [module `ikarita-reader-go::request::templates`](templates.md) · approximate · 1 relation of a part inside · [`crates/reader-go/src/request/templates/names.rs:10`](../../../../../crates/reader-go/src/request/templates/names.rs#L10)
 - [module `ikarita-reader-go::request::values`](values.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/request/values.rs:11`](../../../../../crates/reader-go/src/request/values.rs#L11)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Neighbours
 

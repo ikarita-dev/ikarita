@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 762,
+      "width": 756,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 702,
+        "width": 696,
         "height": 192,
         "heightNow": 192
       },
@@ -56,7 +56,7 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 156,
+        "width": 150,
         "boxes": [
           [
             "config",
@@ -74,13 +74,13 @@
     },
     {
       "open": "go-module:.",
-      "width": 675,
+      "width": 669,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 614.8,
+        "width": 608.8,
         "height": 342,
         "heightNow": 342
       },
@@ -148,7 +148,7 @@
         }
       ],
       "quiet": {
-        "width": 156,
+        "width": 150,
         "boxes": [
           [
             "config",

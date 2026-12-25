@@ -10,6 +10,7 @@ use crate::parse::GoParser;
 use crate::paths::folder_of;
 
 mod embed;
+mod open;
 
 /// The facts of a module in the root folder: its Go files with their text,
 /// and the other files of the tree.

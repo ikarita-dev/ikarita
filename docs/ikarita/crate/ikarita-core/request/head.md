@@ -24,8 +24,9 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/request/head.rs:4`](../../../../../crates/core/src/request/head.rs#L4)
-- [module `ikarita-core::levels`](../levels.md) · approximate · `use` line, path in the code · [`crates/core/src/request/head.rs:6`](../../../../../crates/core/src/request/head.rs#L6)
-- [module `ikarita-core::tree`](../tree.md) · approximate · `use` line · [`crates/core/src/request/head.rs:7`](../../../../../crates/core/src/request/head.rs#L7)
+- [module `ikarita-core::flow`](../flow.md) · approximate · `use` line, path in the code · [`crates/core/src/request/head.rs:6`](../../../../../crates/core/src/request/head.rs#L6)
+- [module `ikarita-core::levels`](../levels.md) · approximate · `use` line, path in the code · [`crates/core/src/request/head.rs:7`](../../../../../crates/core/src/request/head.rs#L7)
+- [module `ikarita-core::tree`](../tree.md) · approximate · `use` line · [`crates/core/src/request/head.rs:8`](../../../../../crates/core/src/request/head.rs#L8)
 
 ## Used by
 
@@ -36,10 +37,12 @@ None.
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita_core__flow["module flow"]:::outside
   crate__ikarita_core__levels["module levels"]:::outside
   crate__ikarita_core__request__head["module head"]:::this
   crate__ikarita_core__tree["module tree"]:::outside
   crate__ikarita_core__request__head -.-> crate__ikarita_model
+  crate__ikarita_core__request__head -.-> crate__ikarita_core__flow
   crate__ikarita_core__request__head -.-> crate__ikarita_core__levels
   crate__ikarita_core__request__head -.-> crate__ikarita_core__tree
   classDef this stroke-width:3px

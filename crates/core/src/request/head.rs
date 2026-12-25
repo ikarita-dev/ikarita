@@ -3,6 +3,7 @@
 
 use ikarita_model::{Map, Part, Role, StableName};
 
+use crate::flow::FlowPicture;
 use crate::levels::{Band, FOLDER_PREFIX, Holder, LevelPicture, home_open};
 use crate::tree::{PartTree, TopFolder, TreeFacts};
 
@@ -56,6 +57,8 @@ impl LevelPicture {
                 }
             }
         }
+        // The picture of a module says itself which folders it shows (33e).
+        let is_module = self.flow.as_ref().is_some_and(FlowPicture::is_module);
         self.quiet = top
             .folders
             .iter()
@@ -65,7 +68,7 @@ impl LevelPicture {
                     path.is_some_and(|path| rows_of(folder).any(|row| row == path))
                 };
                 !self.boxes.iter().any(|item| is_folder(item.part.as_str()))
-                    && !drawn.iter().any(|(part, path)| has_box(folder, part, path))
+                    && (is_module || !drawn.iter().any(|(part, path)| has_box(folder, part, path)))
             })
             .cloned()
             .collect();

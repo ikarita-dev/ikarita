@@ -32,6 +32,7 @@ Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
+- [module `ikarita-reader-go::request::folder_texts`](folder_texts.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/request/folder_texts.rs:9`](../../../../../crates/reader-go/src/request/folder_texts.rs#L9)
 - [module `ikarita-reader-go::request::gorm`](gorm.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-go/src/request/gorm.rs:11`](../../../../../crates/reader-go/src/request/gorm.rs#L11)
 - [module `ikarita-reader-go::request::handlers`](handlers.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/request/handlers.rs:7`](../../../../../crates/reader-go/src/request/handlers.rs#L7)
 - [module `ikarita-reader-go::request::reach`](reach.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/request/reach.rs:14`](../../../../../crates/reader-go/src/request/reach.rs#L14)

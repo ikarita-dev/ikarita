@@ -28,7 +28,7 @@ None.
 
 ## Used by
 
-- [crate `ikarita-core`](../ikarita-core.md) · approximate · 1 relation of a part inside · [`crates/core/src/folder_parts/served.rs:8`](../../../../crates/core/src/folder_parts/served.rs#L8)
+- [crate `ikarita-core`](../ikarita-core.md) · approximate · 2 relations of parts inside · [`crates/core/src/folder_parts/served.rs:8`](../../../../crates/core/src/folder_parts/served.rs#L8)
 - [crate `ikarita-reader-go`](../ikarita-reader-go.md) · approximate · 2 relations of parts inside · [`crates/reader-go/src/folders/embed.rs:5`](../../../../crates/reader-go/src/folders/embed.rs#L5)
 - [crate `ikarita-reader-php`](../ikarita-reader-php.md) · approximate · 1 relation of a part inside · [`crates/reader-php/src/paths.rs:2`](../../../../crates/reader-php/src/paths.rs#L2)
 - [crate `ikarita-reader-python`](../ikarita-reader-python.md) · approximate · 1 relation of a part inside · [`crates/reader-python/src/paths.rs:4`](../../../../crates/reader-python/src/paths.rs#L4)
