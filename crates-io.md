@@ -38,6 +38,11 @@ New since `0.1.0-alpha.32`: the view `Change` shows where and why the code chang
 - **Your agent writes the reason.** The rules in `AGENTS.md` and the skill ask it to
   say, in each commit, what was wrong or missing for the user, and never to invent it.
 
+Fixed:
+
+- In "Addresses to check", the title and the row `+N more` could give two different
+  numbers. Now both count addresses: GET and POST of one path are one address.
+
 What each app has now:
 
 | | CakePHP, Laravel | Ruby on Rails | Rust: Axum | Go: net/http, chi, Gin, Echo, gorilla/mux | Another framework |

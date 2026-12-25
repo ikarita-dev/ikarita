@@ -2697,6 +2697,8 @@ function checkList(numbers, mine, { routes, totals }) {
 
 const isFollowed = (mine, { files }) => files.some(([, runs]) => runs.some((list) => mine[list[0]]));
 
+const NO_ADDRESSES = 'The map does not know the addresses for this framework yet.';
+
 const isCan = (mine, { can, routes }, { parts }) => can.size > 0 && routes.some(({ owner }, number) => mine[number] && can.has(nearestApp(owner, parts).name));
 
 function usedWords(part, world, changed, can) {
@@ -2737,7 +2739,7 @@ function reachSection(part, world) {
   const quiet = (text) => element('p', 'none-here', text);
   if (!isFollowed(mine, world.reach)) {
     return changed || nearestApp(part, world.parts).outputs.includes('library') || answers(part, world) ? null
-      : show(null, quiet('The map does not know the addresses for this framework yet.'));
+      : show(null, quiet(NO_ADDRESSES));
   }
   const numbers = routeNumbers(part, world, changed);
   const can = isCan(mine, world.reach, world);
@@ -2751,7 +2753,8 @@ function checkRows(numbers, mine, used, can, world, most = REACH_ROWS) {
   const { sure, unsure, many, words } = checkList(numbers, mine, world.reach);
   const rows = routeGroups(sure.concat(unsure), world.ways).sort((a, b) => Boolean(b.sure) - Boolean(a.sure));
   const mixed = sure.length > 0;
-  const first = Math.min(most, many ? rows.filter((row) => row.sure).length : rows.length);
+  const shown = new Set([...new Set((many ? rows.filter((row) => row.sure) : rows).map((row) => row.path))].slice(0, most));
+  const [first, rest] = [true, false].map((own) => rows.filter((row) => shown.has(row.path) === own));
   const hints = [
     mixed && `Each of these routes ${can ? 'can use' : 'uses'} ${used}${unsure.length > 0 && !many ? '; with the word approximate, the code does not say it for sure' : ''}.`,
     many && `Many ${mixed ? 'other ' : ''}routes can use ${used}; the code does not say which.`,
@@ -2760,8 +2763,8 @@ function checkRows(numbers, mine, used, can, world, most = REACH_ROWS) {
   ];
   return [words, [
     element('p', 'route-hint', hints.filter(Boolean).join(' ')),
-    routeList(rows.slice(0, first), world, !mixed, !can),
-    rows.length > first && moreRows(`+${rows.length - first} more`, routeList(rows.slice(first), world, !mixed, !can)),
+    routeList(first, world, !mixed, !can),
+    rest.length > 0 && moreRows(`+${new Set(rest.map((row) => row.path)).size} more`, routeList(rest, world, !mixed, !can)),
   ]];
 }
 
@@ -3583,7 +3586,7 @@ function startMap(data) {
   world.edit = editor && data.served
     ? editor({ element, describe }, data, () => go({ ...state }, { replace: true })) : (part, texts) => texts;
   world.read = data.served ? globalThis.ikaritaReader?.({ element, paths: models.plain.paths }) : null;
-  const why = data.served ? globalThis.ikaritaWhy?.({ element, append, actionButton, section, plural, moreRows, holdsPath, routeNumbers, svgElement, arrowHead, markBox, clearMarks, markRows, paintReach, checkSection, docText, svg, world,
+  const why = data.served ? globalThis.ikaritaWhy?.({ element, append, actionButton, section, plural, moreRows, holdsPath, routeNumbers, svgElement, arrowHead, markBox, clearMarks, markRows, paintReach, checkSection, nearestApp, isFollowed, NO_ADDRESSES, docText, svg, world, paths: models.plain.paths,
     move: (next, how) => go({ ...state, ...next }, how) }) : null;
   const tree = makeTree(byId('aside'), {
     models, home: data.homeOpen, read: world.read, removed, open: openLevel, markOf: treeMark,

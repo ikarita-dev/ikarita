@@ -6,7 +6,7 @@
 
 /// The most bytes of the style and the script of each part, in the order of
 /// `FILES`: the edit, the text of a file, the reasons of the changes.
-pub const LIMITS: [usize; 3] = [24_000, 16_000, 18_500];
+pub const LIMITS: [usize; 3] = [24_000, 16_000, 20_000];
 
 const JS: &str = "text/javascript; charset=utf-8";
 const CSS: &str = "text/css; charset=utf-8";

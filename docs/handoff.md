@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:46:21+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T05:20:26+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -54,7 +54,7 @@ and the newest entries of the [log](/log.md).
 ## 2. The last releases
 
 - **`0.1.0-alpha.33`** (prepared, not published): where and why the code changed
-  ([36a](/spec/36a-where-and-why.md), D930 to D937): the view Change of the local
+  ([36a](/spec/36a-where-and-why.md), D930 to D939): the view Change of the local
   page lists the commits with the reason from their messages, and one change shows
   only its places. The messages are in no shared map. The block of `AGENTS.md` has a
   new rule 4. The style and the script have at most 211 500 bytes (D937). Map data

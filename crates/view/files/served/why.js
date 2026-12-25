@@ -6,7 +6,7 @@
 const FIRST_ROWS = 40;
 // With more addresses, only the way to the marked boxes is bright.
 const FEW_ADDRESSES = 10;
-// The rows of the addresses on the card, so that the places show too.
+// The addresses on the card, so that the places show too.
 const CARD_ADDRESSES = 6;
 // The files that are in no commit: the key of the position, and its row.
 const NOW = 'now';
@@ -17,7 +17,7 @@ const QUIET_WORDS = /^(documents|test code|CI)$/;
 // A document or a test in a folder of code.
 const QUIET_FILE = /\.(md|mdx|rst|adoc|txt)$|_test\.go$|\.(test|spec)\.\w+$|(^|\/)(tests?|__tests__)\//;
 
-function makeWhy({ element, append, actionButton, section, plural, moreRows, holdsPath, routeNumbers, svgElement, arrowHead, markBox, clearMarks, markRows, paintReach, checkSection, docText, svg, world, move }) {
+function makeWhy({ element, append, actionButton, section, plural, moreRows, holdsPath, routeNumbers, svgElement, arrowHead, markBox, clearMarks, markRows, paintReach, checkSection, nearestApp, isFollowed, NO_ADDRESSES, docText, svg, world, paths, move }) {
   let commits = [];
   const [about, live] = ['note', 'live'].map((id) => document.getElementById(id));
   const key = document.querySelector('meta[name="{{NAME}}-key"]').content;
@@ -46,6 +46,32 @@ function makeWhy({ element, append, actionButton, section, plural, moreRows, hol
   const placesOf = ({ files }) => boxes.map((place) => ({ ...place, paths: files.filter(place.holds) })).filter(({ paths }) => paths.length > 0)
     .map((place) => ({ ...place, quiet: place.quiet || place.paths.every((path) => QUIET_FILE.test(path)) }))
     .sort((a, b) => a.quiet - b.quiet);
+  // The App that holds a file, by the row of the file in the list "Parts".
+  function appOf(path) {
+    let at = path;
+    while (!paths.has(at) && at !== '') at = at.slice(0, Math.max(0, at.lastIndexOf('/')));
+    for (let node = world.nodes.get(paths.get(at) ?? ''); node; node = world.nodes.get(node.parent)) {
+      const part = node.part || world.parts.get(node.carries);
+      if (part) return nearestApp(part, world.parts);
+    }
+    return undefined;
+  }
+  // True when the map follows the requests of an App, false when it does not
+  // yet, and null for a program that answers none. The code of a library is
+  // followed from the Apps of its language that "can" reach it (33c).
+  const followed = new Map();
+  function follows(app) {
+    if (!app || followed.has(app)) return followed.get(app) ?? null;
+    const { reach, parts } = world;
+    const mine = reach.routes.map(({ owner }) => nearestApp(owner, parts) === app);
+    const kind = (name) => name.split(':')[0];
+    let is = null;
+    if (mine.includes(true)) is = isFollowed(mine, reach);
+    else if (app.outputs.includes('website')) is = false;
+    else if (app.outputs.includes('library') && [...reach.can].some((name) => kind(name) === kind(app.name))) is = true;
+    followed.set(app, is);
+    return is;
+  }
   // The same world, in which only the files of the commit changed.
   const only = ({ files }) => Object.create(world, { reach: { value: { ...world.reach, changed: new Set(files), signs: new Set() } } });
 
@@ -98,6 +124,7 @@ function makeWhy({ element, append, actionButton, section, plural, moreRows, hol
 
   // The marked boxes of the picture of a request that no bright line
   // touches: the reader looks for their way, and must know why there is none.
+  // Not in an App with no lines, because the map does not follow it.
   let alone = [];
   function readAlone(places) {
     alone = [];
@@ -108,7 +135,7 @@ function makeWhy({ element, append, actionButton, section, plural, moreRows, hol
     const tips = [...svg.querySelectorAll('.why-way > .head, .head.why-near')].map(tipOf);
     alone = places.filter(({ box, part, quiet }) => {
       const at = placeOf(box);
-      return !quiet && !names.has(part.name) && !tips.some((tip) => startsAt(at, tip)) && !ends.some((end) => endsAt(at, end));
+      return !quiet && follows(nearestApp(part, world.parts)) && !names.has(part.name) && !tips.some((tip) => startsAt(at, tip)) && !ends.some((end) => endsAt(at, end));
     });
     for (const { box } of alone) {
       box.querySelector('title').textContent += `: ${NO_LINE}`;
@@ -237,9 +264,24 @@ function makeWhy({ element, append, actionButton, section, plural, moreRows, hol
     return [element('p', 'why-source', ['From the commit message', author && ` · ${author}`]), docText(body)];
   }
 
+  // The addresses that use the code of the change, and what the map cannot
+  // say: with two Apps, by the name of the App. Null for a change of only
+  // documents, tests or files of the top folder.
+  function toCheck(commit, all) {
+    const code = all.filter(({ quiet }) => !quiet).flatMap((own) => own.paths).filter((path) => !QUIET_FILE.test(path));
+    if (code.length === 0) return null;
+    const list = checkSection(only(commit), CARD_ADDRESSES);
+    const apps = [...new Set(code.map(appOf))].filter((app) => follows(app) !== null);
+    const lines = apps.filter((app) => !list || !follows(app)).map((app) => element('p', 'none-here',
+      `${apps.length > 1 ? `${app.label}: ` : ''}${follows(app) ? 'The map found no address that uses this change.' : NO_ADDRESSES}`));
+    if (list) append(list, lines);
+    return list || (lines.length > 0 && section('to-check', 'Addresses to check', null, lines));
+  }
+
   function commitCard(commit) {
     const at = commits.indexOf(commit);
     const places = placesOf(commit);
+    const all = [...places, ...otherFolders(commit, places)].sort((a, b) => a.quiet - b.quiet);
     // The files of documents and tests stay closed.
     const place = (name, quiet, paths) => {
       const files = paths.map((path) => element('div', 'why-file', path));
@@ -254,9 +296,9 @@ function makeWhy({ element, append, actionButton, section, plural, moreRows, hol
         element('div', 'card-buttons', [actionButton('card-button', 'All changes', () => choose(null)), step('Newer', commits[at - 1]), step('Older', commits[at + 1])]),
       ]),
       section('why', 'Why', null, reason(commit)),
-      world.reach.routes.length > 0 && (checkSection(only(commit), CARD_ADDRESSES) || section('to-check', 'Addresses to check', null, element('p', 'none-here', 'The map found no address that uses this change.'))),
+      toCheck(commit, all),
       section('where', 'Where', plural(commit.files.length, 'file'), [
-        [...places, ...otherFolders(commit, places)].sort((a, b) => a.quiet - b.quiet).map(({ name, quiet, paths }) => place(name, quiet, paths)),
+        all.map(({ name, quiet, paths }) => place(name, quiet, paths)),
       ]),
     ];
   }
