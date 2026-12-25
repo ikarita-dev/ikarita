@@ -39,8 +39,11 @@ impl Draw<'_> {
             .take_while(|arg| !matches!(arg, Arg::Pair(..)))
             .filter_map(word)
             .collect();
-        let only = option(args, "only").map(words);
-        let except = option(args, "except").map(words).unwrap_or_default();
+        // `scope only: :index` counts for a resource with none of the two.
+        let has_own = option(args, "only").or(option(args, "except")).is_some();
+        let actions = if has_own { args } else { &scope.actions };
+        let only = option(actions, "only").map(words);
+        let except = option(actions, "except").map(words).unwrap_or_default();
         let param = option(args, "param")
             .and_then(word)
             .unwrap_or_else(|| "id".to_owned());
@@ -121,6 +124,8 @@ impl Draw<'_> {
                 }),
                 shallow: scope.shallow || shallow,
                 shallow_path: scope.shallow_path.clone(),
+                actions: scope.actions.clone(),
+                options: scope.options.clone(),
             };
             for concern in option(args, "concerns").map(words).unwrap_or_default() {
                 self.concern(&concern, &next, depth);

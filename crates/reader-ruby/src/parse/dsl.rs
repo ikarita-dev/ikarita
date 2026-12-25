@@ -50,6 +50,9 @@ pub(crate) struct DslCall {
     pub line: u32,
     /// True when the call has a block.
     pub block: bool,
+    /// The first name that the block takes: `|options|`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub param: Option<String>,
     /// The index of the call whose block holds this call.
     pub parent: Option<u32>,
     /// The arguments as written, for an `every` of whenever whose first
@@ -129,6 +132,7 @@ pub(super) fn dsl_of(tree: &Tree, source: &str) -> DslFile {
                 args: list.map(|list| arguments(list, source)).unwrap_or_default(),
                 line: line_of(node),
                 block: block.is_some(),
+                param: block.and_then(|block| param(block, source)),
                 parent,
                 written,
             });
@@ -149,6 +153,12 @@ pub(super) fn dsl_of(tree: &Tree, source: &str) -> DslFile {
         stack.extend(children.into_iter().rev());
     }
     file
+}
+
+/// The first name between the bars of a block.
+fn param(block: Node<'_>, source: &str) -> Option<String> {
+    let first = block.child_by_field_name("parameters")?.named_child(0)?;
+    (first.kind() == "identifier").then(|| cut(text(first, source)))
 }
 
 /// A text of at most `RECEIVER` bytes.

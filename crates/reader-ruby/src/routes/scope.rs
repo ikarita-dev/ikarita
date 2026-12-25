@@ -24,6 +24,41 @@ pub(crate) struct Resource {
     pub own_nested: String,
 }
 
+/// The options that `with_options` gives to each call of its block.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub(crate) struct Options {
+    /// For the calls with no receiver.
+    plain: Vec<Arg>,
+    /// For the calls of `|options|`, by this name; the nearest is last.
+    named: Vec<(String, Vec<Arg>)>,
+}
+
+impl Options {
+    /// The arguments of a call with the options around it; `None` for a
+    /// receiver that is no name of a `with_options`. The option of the call
+    /// itself wins, because the first one with a name counts.
+    pub(crate) fn of(&self, receiver: Option<&str>, args: &[Arg]) -> Option<Vec<Arg>> {
+        let more = match receiver {
+            None => &self.plain,
+            Some(name) => {
+                let mut named = self.named.iter().rev();
+                &named.find(|(own, _)| own == name)?.1
+            }
+        };
+        Some(args.iter().chain(more).cloned().collect())
+    }
+
+    /// The options in the block of `with_options` with these arguments.
+    pub(crate) fn enter(&self, param: Option<&str>, args: Vec<Arg>) -> Self {
+        let mut next = self.clone();
+        match param {
+            Some(name) => next.named.push((name.to_owned(), args)),
+            None => next.plain = args,
+        }
+        next
+    }
+}
+
 /// The scope of a block.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub(crate) struct Scope {
@@ -38,6 +73,9 @@ pub(crate) struct Scope {
     pub shallow: bool,
     /// The path of the shallow routes: the paths of the namespaces.
     pub shallow_path: String,
+    /// `only:` and `except:` of the `scope` or `namespace` around.
+    pub actions: Vec<Arg>,
+    pub options: Options,
 }
 
 /// A path with its segment: `""` and `orders` give `/orders`. A segment
@@ -98,6 +136,17 @@ impl Scope {
     pub(crate) fn enter(&self, method: &str, args: &[Arg]) -> Scope {
         let mut next = self.clone();
         let first = args.first().and_then(word);
+        if matches!(method, "namespace" | "scope") {
+            let own = ["only", "except"].iter().filter_map(|key| {
+                let value = option(args, key)?.clone();
+                let key = Box::new(Arg::Sym((*key).to_owned()));
+                Some(Arg::Pair(key, Box::new(value)))
+            });
+            let own: Vec<Arg> = own.collect();
+            if !own.is_empty() {
+                next.actions = own;
+            }
+        }
         match method {
             "namespace" => {
                 let Some(name) = first else {

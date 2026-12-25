@@ -7,7 +7,7 @@ fn dsl(source: &str) -> DslFile {
 }
 
 /// The routes as `METHOD path -> controller#action`.
-fn routes(drawn: &Drawn) -> Vec<String> {
+pub(super) fn routes(drawn: &Drawn) -> Vec<String> {
     drawn
         .routes
         .iter()
@@ -23,7 +23,7 @@ fn routes(drawn: &Drawn) -> Vec<String> {
         .collect()
 }
 
-fn of(source: &str) -> Drawn {
+pub(super) fn of(source: &str) -> Drawn {
     let file = dsl(source);
     draw(("config/routes.rb", &file), &[], &Inflections::default())
 }
