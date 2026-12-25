@@ -17,7 +17,7 @@ and the newest entries of the [log](/log.md).
 - **Published:** `0.1.0-alpha.29` (2026-12-25, run 51747034206), tag
   `v0.1.0-alpha.29` on `9c49a5e5`. Fifteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
-- **Final:** `0.1.0-alpha.30` (454c43e1).
+- **Final:** `0.1.0-alpha.30` (1cb4f78b).
 - **Prepared, not published:** `0.1.0-alpha.31` on `release/0.1.0-alpha.31`: the
   path of a request for Rails (I9), the names of the tables and the words of the
   services for CakePHP and Laravel, and the repair of the Ruby reader.

@@ -26,7 +26,7 @@ None.
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 5 relations of parts inside · [`crates/core/src/levels.rs:13`](../../../../crates/core/src/levels.rs#L13)
 - [module `ikarita-core::build`](build.md) · approximate · `use` line · [`crates/core/src/levels.rs:15`](../../../../crates/core/src/levels.rs#L15)
-- [module `ikarita-core::flow`](flow.md) · approximate · `use` line · [`crates/core/src/levels.rs:16`](../../../../crates/core/src/levels.rs#L16)
+- [module `ikarita-core::flow`](flow.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/levels.rs:16`](../../../../crates/core/src/levels.rs#L16)
 - [module `ikarita-core::request`](request.md) · approximate · `use` line, path in the code · [`crates/core/src/levels.rs:17`](../../../../crates/core/src/levels.rs#L17)
 - [module `ikarita-core::tree`](tree.md) · approximate · `use` line · [`crates/core/src/levels.rs:18`](../../../../crates/core/src/levels.rs#L18)
 
@@ -51,12 +51,13 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 5 parts inside, 2 related parts outside and 12 relations.
+This part has 5 parts inside, 3 related parts outside and 13 relations.
 
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_core__change["module change"]:::outside
+  crate__ikarita_core__flow["module flow"]:::outside
   subgraph crate__ikarita_core__levels ["module levels"]
     crate__ikarita_core__levels__folders["module folders"]
     crate__ikarita_core__levels___T69ndex["module index"]
@@ -71,6 +72,7 @@ flowchart TB
   crate__ikarita_core__levels__lines -.-> crate__ikarita_model
   crate__ikarita_core__levels__lines -.-> crate__ikarita_core__levels___T69ndex
   crate__ikarita_core__levels__one_Umap -.-> crate__ikarita_model
+  crate__ikarita_core__levels__one_Umap -.-> crate__ikarita_core__flow
   crate__ikarita_core__levels__one_Umap -.-> crate__ikarita_core__levels__folders
   crate__ikarita_core__levels__one_Umap -.-> crate__ikarita_core__levels___T69ndex
   crate__ikarita_core__levels__one_Umap -.-> crate__ikarita_core__levels__lines
@@ -83,7 +85,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-core::levels::one_map`](levels/one_map.md) · The levels of one map, and one level of now with the compared map (07b, "With a compared map"). · uses 4, used by 0
+- [module `ikarita-core::levels::one_map`](levels/one_map.md) · The levels of one map, and one level of now with the compared map (07b, "With a compared map"). · uses 5, used by 0
 - [module `ikarita-core::levels::texts`](levels/texts.md) · The texts of the path row and of the head of a picture (20b, "The path row", "The frame and its head"). · uses 2, used by 0
 
 ### Row 2

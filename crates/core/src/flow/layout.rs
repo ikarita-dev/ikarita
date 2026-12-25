@@ -218,7 +218,11 @@ impl<'a> Layout<'a> {
         layout.frame.width = right + PAD - LEFT;
         layout.quiet(picture, &mut bottom);
         // The path row is above the frame, never wider than it.
-        layout.frame.width = layout.frame.width.max(path_width(picture));
+        // The head of the frame is never cut.
+        let head = picture.head.as_deref().unwrap_or_default();
+        let head = on_grid(text_width(head, 74) + 24 + 48);
+        let least = path_width(picture).max(head);
+        layout.frame.width = layout.frame.width.max(least);
         layout.source.height = on_grid(bottom) - source.y;
         layout.frame.height = layout.source.bottom() + PAD - TOP;
         layout.outside(picture, flow, all);
