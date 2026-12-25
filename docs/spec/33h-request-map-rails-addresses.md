@@ -4,7 +4,7 @@ title: "ikarita spec 33h — the addresses to check in a Ruby on Rails app"
 description: "How the Ruby reader follows each route of a Rails app to the code, the views and the files for the browser that it can use, which steps are approximate, what gives no address, what the list can miss, and the comparison with five public apps."
 tags: [ikarita, spec, reader, ruby, rails, impact]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T05:04:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T07:07:00+09:00" }
 ---
 
 A person changes a model, a partial or a service of a Rails app and asks: which
@@ -37,7 +37,8 @@ address.
 | `perform_later`, `perform_async`, a method of a mailer | the job, the mailer and its view |
 | `authorize @repair` | `RepairPolicy` and its method |
 | `Current.user` | the class of `Current`, and what the code puts in it |
-| `render`, or an action with no `render` | the view, its layout, its partials; `render @repairs` shows `repairs/_repair` |
+| `render`, or an action with no `render` | the view, its layout, its partials; `render @repairs` shows `repairs/_repair`. An action that the class above has looks in the folder of its own class first |
+| `has_rich_text :body`, and a view that shows `note.body` | the layout of Action Text |
 | a view | the helpers and the methods of `helper_method`; the files for the browser; the controllers of Stimulus |
 
 The code that the app declares in `config.autoload_paths` is code of the app
@@ -77,7 +78,9 @@ when its code causes the event.
    each controller that shows a view defines the method, only these controllers
    count.
 3. A class has a method that its class above or a module has too. The code above
-   calls it, perhaps on another class.
+   calls it, perhaps on another class. The same is true when only the class below
+   has the method: `ApplicationController` calls `current_user` of a sign-in gem, and
+   one class below it has its own.
 4. `save` on a record that can be new or not.
 5. Each step after an approximate one.
 
@@ -106,10 +109,8 @@ through an object that the code does not name, is not in this list.` For example
   the map;
 - a method that `send` calls with a name from a variable;
 - a class that a file of settings names;
-- a view that Rails itself shows: the text of Action Text has the layout
-  `layouts/action_text/contents/_content`;
-- the view of a controller for an action that it takes from the class above, when
-  that action has `render :show`.
+- a rich text that a view shows in another form than `message.body` or
+  `message.body.to_s`: the layout of Action Text then has no address.
 
 The list can also have an address that never uses the file, because a value
 decides:
@@ -124,88 +125,83 @@ decides:
 # What the map covers
 
 This covers Rails, and Rails engines. The routes of Sinatra, Hanami, Grape and
-Roda have no path of a request and no addresses to check. The way of one address
+Roda have no path of a request and no addresses to check. An address of a mounted
+engine is the one that the engine writes, with no prefix of `mount`
+([27e](/spec/27e-ruby-rails-later.md)). The way of one address
 ([35a](/spec/35a-follow-one-address.md)) is not there for Rails.
 
 # The comparison with public apps
 
 Five public apps, read only, on 2026-12-26. A pair is one file with one address.
-The numbers are the ones of the code with `super` and the rules below.
+The numbers are the ones of the code with all rules below.
 
 | App | Routes | Pairs | Approximate pairs | Ruby files of the app with an address | Views with an address |
 | --- | --- | --- | --- | --- | --- |
 | lobsters | 204 | 6 932 | 792 | 123 of 137 | 130 of 134 |
-| once-campfire | 180 | 6 951 | 582 | 158 of 187 | 120 of 134 |
+| once-campfire | 180 | 6 955 | 588 | 158 of 187 | 121 of 134 |
 | rails-realworld-example-app | 19 | 129 | 12 | 12 of 15 | 10 of 13 |
 | mission_control-jobs (an engine) | 25 | 808 | 0 | 27 of 31 | 49 of 54 |
-| mastodon | 754 | 95 500 | 29 890 | 1 224 of 1 301 | 311 of 388 |
+| mastodon | 754 | 90 290 | 33 046 | 1 225 of 1 301 | 311 of 388 |
 
 `Pairs` has only the ones that are not approximate. The number of files is
 the one of `app/`. In `lib/` of the engine, 14 files have no address, because only
 the start of the engine loads them (D952). Some of them run for a request, through
 an object of a gem that the code does not name.
 
-**A random sample**, read by hand in the code: 80 pairs, 16 of each app, and 40
-approximate pairs. It is older than `super` and the rules below, so a new sample
-is necessary.
+**A random sample** of this code, read by hand: 80 pairs, 16 of each app, and 40
+approximate pairs (16 of mastodon, 10 of lobsters, 10 of once-campfire, 4 of
+rails-realworld-example-app; the engine has none).
 
 | | The address can use the file | It never does |
 | --- | --- | --- |
-| 80 pairs | 76 | 4: a value or a condition decides |
-| 40 approximate pairs | 26 | 14 |
+| 80 pairs | 76 | 4 |
+| 40 approximate pairs | 30 | 10 |
 
-About 13 of the 76 are right only because a class that the route uses names the
-module or the constant. The rule for a save with no check removes 3 of the 14. The first count
-was 27 and 13: a second reading found one more, a JSON view that Rails never shows
-at this address.
+An earlier sample, before the rules, had 76 and 4, and 26 and 14. A sample of 40 has a
+wide error, so 30 is not proved to be better than 26. About 17 of the 76 are right
+only because a class that the route uses names the module or the constant.
 
 ## Why an address is wrong
 
-"Of the 14" is the number in the sample. Each rule is built, but the last column
-says where it does not do all of its work.
+**The 4 of the 80:**
 
-| Cause | Of the 14 | The rule | What it does not do |
-| --- | --- | --- | --- |
-| A `save` with no check | 3 | the event has no check (D955) | – |
-| A condition, a type or a fixed value decides: `if:` of a callback, `case notifiable`, `return` before the call, `show_terms: false` | 6 | none: the map does not run the code | all of it |
-| The format: a page shows no JSON partial when it has the HTML one, and `render` in `format.json` shows no HTML view | 2 | the lookup of Rails | `formats: :html` in a controller still gives the JSON partial too |
-| A partial takes the method of another controller with the same name | 1 | the controller of the route wins | – |
-| `@story.save` when one action makes the story and this one finds it | 1 | the value that this action and its callbacks give | it does not know the class that `becomes!` names |
-| A class is only named, and a method that it replaces counts | 1 | the method counts only when the class above, or a file that names the class, calls it | it removes almost nothing in mastodon (below) |
+| Cause | Number | A rule that is possible |
+| --- | --- | --- |
+| The action always answers with `redirect_to`, but the list has the view with its name | 1 | the action has no view; 188 pairs in once-campfire |
+| `render layout: false`, but the list has the layout | 2 | this call has no layout |
+| A value of the path decides | 1 | none: the map does not run the code |
 
-**What `super` and the rules changed**, for all five apps:
+**The 10 of the 40:**
 
-| App | New pairs | Pairs that are gone | Approximate before, not now | Approximate pairs: new, gone |
-| --- | --- | --- | --- | --- |
-| lobsters | 0 | 0 | 17 | 0, 23 |
-| once-campfire | 92 | 70 | 0 | 50, 164 |
-| rails-realworld-example-app | 0 | 0 | 0 | 0, 0 |
-| mission_control-jobs | 0 | 0 | 0 | 0, 4 |
-| mastodon | 1 244 | 0 | 2 135 | 672, 0 |
+| Cause | Number | A rule that is possible |
+| --- | --- | --- |
+| A module or a class above calls a method that several controllers have, and the list has the one of another controller | 5 | the method of the controller of the route; at most 7 117 pairs in mastodon |
+| A type or a fixed value decides: `case notifiable`, a list of activities, a form with a fixed action, a new record with no parent | 5 | none |
 
-In once-campfire, 14 more pairs are approximate now and were not before.
+## What each rule did
 
-- **The 70 that are gone**, all read: 66 never use the file. Two use it: a JSON page
-  shows the text of a message, and Action Text puts its layout around it. The old
-  list had this layout only through an HTML partial that the page never shows. Two
-  more can use the class of an emoji, when a message has one.
-- **Of the 164 approximate ones that are gone, 12 were right.** Four need
-  `@room.becomes!(Rooms::Open)`: the callbacks of the new class run. Eight are the
-  JSON partials of a controller that takes `update` from the class above and has its
-  own `show.json`.
-- **The new pairs of mastodon** come from `push_bulk` and `perform_bulk`, which start a
-  job for each item (1 099), from a partial of a text e-mail (2), and from `super` with
-  or without a rule (143). Of 15 random ones of the first two groups, 14 can use the file and 1 never does: a fixed
-  value decides.
-- **Ten random new pairs of `super`:** 9 can use the file. One never does: the
-  controller asks for `formats: :html`, and the list has the JSON partial.
-- **A class that is only named** still counts in mastodon. A file that calls a class of
-  a gem (`Preloader.new(…).call`) looks as if it calls an object with no known class,
-  so `AccountSearchService#call` stays. In a simulation, the repair removes 2 744
-  approximate pairs and no other one.
-- **The 4 of the 80** all have a condition or a value: a moderation with no comment
-  (2), and a part of a form or a pin that this address never uses (2). No rule removes them. To
-  call each step in a condition approximate would move many right addresses too. The steps do not record a condition, so this loss is not measured.
+| Cause | The rule |
+| --- | --- |
+| A `save` with no check | the event has no check (D955) |
+| The format: a page shows no JSON partial when it has the HTML one; `render` in `format.json` shows no HTML view; `formats: :html` | the lookup of Rails |
+| A partial takes the method of another controller with the same name | the controller of the route wins |
+| `@story.save` when one action makes the story and another one finds it; `becomes!` | the value that this action and its callbacks give; the last callback wins |
+| A class is only named, and a method that it replaces counts | the method counts only when the class above, or a file that names the class, calls it. A call on a class of a gem is not such a call: 2 744 approximate pairs less in mastodon |
+| A method that only a class below has | approximate: 5 846 pairs in mastodon were exact and wrong or not proved |
+
+These rules add addresses:
+
+- `super` runs the method above.
+- `push_bulk` and `perform_bulk` start a job.
+- Ruby looks for the class above from outside the new class, so
+  `class Api::RoomsController < RoomsController` has the actions of
+  `RoomsController`. In mastodon two routes got 264 pairs, and no pair is gone.
+- An action of the class above shows the view of the class of the route.
+
+The 72 pairs that are gone in once-campfire were all read. 60 are HTML partials with
+their helpers and scripts, on a JSON page. 8 are the page `show.html` of an `update`
+that never shows it. 4 are JSON partials of a `create` with `formats: :html`. Two of
+the 72 can be right: the class of an emoji, when a message has one.
 
 # Proposed: the approximate addresses in one closed row
 
@@ -257,8 +253,9 @@ already, so its form does not change.
 - `crates/reader-ruby/src/tests/addresses.rs`: the callbacks with their options,
   the views, the events of a record, a name alone, the helper of a controller,
   and an engine that loads a file when it starts.
-- `crates/reader-ruby/src/tests/addresses/not_reached.rs`: each rule that takes
-  approximate addresses away.
+- `crates/reader-ruby/src/tests/addresses/`: `not_reached.rs` has each rule that takes
+  addresses away, `places.rs` an engine, `super` and the classes above and below,
+  `views.rs` the views that Rails finds by a rule.
 - `crates/reader-ruby/src/routes/options_tests.rs`: `with_options` (27e).
 - The examples `ruby-rails-workshop` and the other Rails examples have the lists
   in their expected maps.
