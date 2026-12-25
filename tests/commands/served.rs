@@ -121,6 +121,58 @@ fn open_in_a_terminal_serves_the_page_and_saves_a_description() {
     assert_eq!(stop(child), Some(0));
 }
 
+/// The messages of the commits are only in the answer of `/reasons`, and only
+/// for the page with the key; no page and no file holds one (36a, D935).
+#[test]
+fn the_reasons_need_the_key_and_are_in_no_page() {
+    let repo = TestRepo::with_example("js-imports");
+    repo.write("new.js", "export const a = 1;\n");
+    repo.commit_all();
+    repo.git(&[
+        "commit",
+        "-q",
+        "--amend",
+        "--no-verify",
+        "-m",
+        "Keep the cart",
+        "-m",
+        "The cart was empty after a reload.",
+    ]);
+    repo.write("later.js", "export const b = 1;\n");
+    let start_at = "view=change&commit=now";
+    let ran = repo.run(&["open", "--out", "out.html", "--since", "HEAD~1", start_at]);
+    assert_eq!(ran.code, Some(0), "{ran:?}");
+    let file = repo.read("out.html");
+    let (child, first, _) = start(&repo, &["open", "--since", "HEAD~1", start_at]);
+    let port = first.trim_end().rsplit(':').next().expect("a port");
+    let port = port.trim_end_matches('/');
+    let get = |path: &str, more: &str| {
+        ask(
+            port,
+            &format!("GET {path} HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n{more}\r\n"),
+        )
+    };
+    let page = get("/", "");
+    for text in [&file, &page] {
+        assert!(!text.contains("Keep the cart") && !text.contains("empty after a reload"));
+    }
+    // The start of a page that leaves names no commit.
+    assert!(page.contains("\"start\":\"view=change&commit=now\""));
+    assert!(file.contains("\"start\":\"view=change\""));
+    let key = page
+        .split("name=\"ikarita-key\" content=\"")
+        .nth(1)
+        .and_then(|rest| rest.split('"').next())
+        .expect("the key");
+    assert!(get("/reasons", "").starts_with("HTTP/1.1 403"));
+    let reasons = get("/reasons", &format!("X-Ikarita-Key: {key}\r\n"));
+    assert!(reasons.starts_with("HTTP/1.1 200"), "{reasons}");
+    assert!(reasons.contains("\"body\":\"The cart was empty after a reload.\""));
+    assert!(reasons.contains("\"files\":[\"new.js\"]"), "{reasons}");
+    assert!(reasons.contains("\"later.js\""), "{reasons}");
+    assert_eq!(stop(child), Some(0));
+}
+
 #[test]
 fn open_with_json_or_no_terminal_writes_one_file() {
     let repo = TestRepo::with_example("js-imports");

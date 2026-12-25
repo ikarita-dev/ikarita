@@ -17,7 +17,7 @@ pub struct Position {
     pub view: Option<String>,
     pub open: Option<String>,
     pub sel: Option<String>,
-    /// The commit whose places the change view marks (12h): only the page of
+    /// The commit whose places the change view marks (36a): only the page of
     /// the local server has the commits.
     pub commit: Option<String>,
     /// The label of an address that the page follows (35a).

@@ -18,7 +18,7 @@ The description file:
 
 > Reads the commits between two points from git, with the words that their authors wrote and the files of each one, so that the view Change can say why the code changed.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-26, for commit 0db05fe.
+Written by claude-code/claude-opus-5-6 on 2026-12-26, for commit 0db05fe. The code changed after this text.
 
 The doc comment:
 

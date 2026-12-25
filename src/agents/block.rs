@@ -42,6 +42,9 @@ Before you change code:
    in the same change. The first sentence says what the part does for the
    app. Never add description comments to code files.
 3. Never edit `docs/{NAME}/` by hand.
+4. When you commit, write the reason in the body of the message: what was
+   wrong or missing for the user, in words that a person who reads no code
+   understands. Do not say what the code does.
 
 Each commit prints the changed parts with no description. {NAME} writes
 this block and keeps it current: do not edit it.

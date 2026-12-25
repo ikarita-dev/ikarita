@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: the common rules"
 description: "Specifies the rules that apply to each command of ikarita: the repository, git, input, network, standard output and standard error, colour, exit codes, the form of the JSON output, options and usage errors, help and version, time limits, and the position text that open and share take."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T07:39:42+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:40:00+09:00" }
 ---
 
 This file is the first of five files on the commands of the tool. It
@@ -327,10 +327,10 @@ in the browser:
 A position that fails a step stops the command with the error
 `bad-position`, exit 2, before the command writes a page or sends a
 request. The `<reason>` of the message is one of: `the item '<item>' has
-no '='`, `'<key>' is not a key of a position (view, open, sel, follow)`, `the key
+no '='`, `'<key>' is not a key of a position (view, open, sel, commit, follow)`, `the key
 '<key>' is two times`, `the value of <key> is not valid UTF-8`, `'<value>'
 is not a view (structure, change, impact)`, `<name> is not a part of this map`,
-`'follow' cannot be together with 'sel' or 'view'`, `<label> is not an
+`'follow' cannot be together with 'sel' or 'view'`, `'commit' needs 'view=change'`, `<label> is not an
 address that this map can follow`.
 
 # Time limits

@@ -1,4 +1,4 @@
-// Where and why (12h): the commits since the compared point, in the words
+// Where and why (36a): the commits since the compared point, in the words
 // of their messages. Others wrote these texts: each one is a text node,
 // never HTML. Only the local server sends this file and the messages, so
 // no shared page and no page in a file has them.

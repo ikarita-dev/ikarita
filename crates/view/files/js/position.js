@@ -85,7 +85,7 @@ function resolvePosition(found, map) {
     if (map.onLevel(open, chosen, view)) sel = chosen;
     else notices.push(`The position names a part that is not in this picture: ${chosen}.`);
   }
-  // Only the local server has the commits (12h).
+  // Only the local server has the commits (36a).
   const commit = map.hasCommits && view === 'change' && found.commit ? found.commit.value : null;
   return { position: { view, open, sel, commit }, notices };
 }

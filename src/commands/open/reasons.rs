@@ -1,4 +1,4 @@
-//! The reasons of the changes for the page of the local server (12h): the
+//! The reasons of the changes for the page of the local server (36a): the
 //! commits since the compared point, with the words of their messages, and
 //! the files that are not committed.
 //!

@@ -112,6 +112,20 @@ fn an_address_that_the_page_follows() {
 }
 
 #[test]
+fn a_commit_of_the_change_view_and_no_commit_in_a_map_that_leaves() {
+    let text = "view=change&open=crate:x&commit=0123456789";
+    let position = Position::parse(text).expect("a position");
+    assert_eq!(position.canonical(None), text);
+    assert_eq!(
+        position.leaving().canonical(None),
+        "view=change&open=crate:x"
+    );
+    for other in ["", "&view=impact"] {
+        assert!(reason(&format!("commit=now{other}")).ends_with("'commit' needs 'view=change'."));
+    }
+}
+
+#[test]
 fn the_encoding_of_12f() {
     assert_eq!(encode("module:shop-api::routes"), "module:shop-api::routes");
     assert_eq!(encode("kv:CACHE@workers/a"), "kv:CACHE@workers/a");

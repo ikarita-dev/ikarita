@@ -58,7 +58,7 @@ pub struct Site<'a> {
     /// The map of the page, for the names of its parts.
     pub map: ikarita_model::Map,
     pub remake: Remake<'a>,
-    /// The reasons of the changes (12h). They are data: the key guards them.
+    /// The reasons of the changes (36a). They are data: the key guards them.
     pub reasons: Box<dyn Fn() -> serde_json::Value + Send + Sync + 'a>,
 }
 

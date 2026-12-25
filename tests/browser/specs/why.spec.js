@@ -1,4 +1,4 @@
-// Where and why (12h), in Chromium, Firefox and WebKit, with the local
+// Where and why (36a), in Chromium, Firefox and WebKit, with the local
 // server: the commits since the compared point with the words of their
 // messages, one commit on the picture, its address, and what never leaves
 // the computer.

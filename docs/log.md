@@ -2,6 +2,7 @@
 
 ## 2026-12-26
 
+- Where and why an agent changed the code (I10, [36a](/spec/36a-where-and-why.md), D930 to D937), on the branch `feat/change-reasons`; the version is not raised and nothing is published. The view Change of `ikarita open` lists the commits since the compared point with the reason from their messages, and the work that is not committed. One change on the picture marks only its places, with the way of a request to them. The card says that the words come from the commit message. No message is in a shared map or in the page of `open --out`. The block for agents and the skill ask for the reason in the body of each commit. The style and the script have at most 211 500 bytes.
 - The first picture of the page shows sooner (12g), on the branch `fix/first-picture-page`; the version is not raised and nothing is published. The page of `example-fleet` goes from 272 ms to about 254 ms on the normal machine (the limit is 300 ms), and the pages of five large repositories are 7 % to 22 % faster. The page looks the same. Before, the script asked the browser four times for a size while it started, and each time the browser laid out the complete page; now it asks one time. The rows of the change view and the addresses to check are made when a view or a card needs them. About 160 of the 254 ms are the same for each page with this style and script: to read the file, to read the script, and the first text of the browser.
 
 ## 2026-12-25

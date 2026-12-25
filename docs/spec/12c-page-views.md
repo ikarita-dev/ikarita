@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the views and the marks"
 description: "Specifies the three views of the interactive page, each mark with its colour on ink and on paper, its sign, its word and its border, the marks on boxes, on lines and in the tree, the summary of the change view, the impact view and its sentence, the legend panel and the legend of each view, and the rule of contrast."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T03:31:43+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:40:00+09:00" }
 ---
 
 This file specifies what each view of the interactive page shows, and how
@@ -150,6 +150,10 @@ only.
   made, the change view shows the boxes and lines of now with no mark, and
   the note shows, in place of the summary, the words of
   [The compared point](/spec/13a-compared-point.md) that say why.
+
+In the page of the local server, the list of the commits with their reasons
+stands beside the picture, and a person can select one
+([36a](/spec/36a-where-and-why.md)).
 
 # The impact view
 
