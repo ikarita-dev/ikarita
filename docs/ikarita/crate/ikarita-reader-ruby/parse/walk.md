@@ -34,7 +34,7 @@ None.
 - [module `ikarita-reader-ruby::parse::settings`](settings.md) · approximate · path in the code · [`crates/reader-ruby/src/parse/walk.rs:122`](../../../../../crates/reader-ruby/src/parse/walk.rs#L122)
 - [module `ikarita-reader-ruby::parse::shown`](shown.md) · approximate · path in the code · [`crates/reader-ruby/src/parse/walk.rs:248`](../../../../../crates/reader-ruby/src/parse/walk.rs#L248)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Used by
 

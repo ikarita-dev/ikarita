@@ -21,6 +21,7 @@ mod gemfile;
 mod inside;
 mod model;
 mod reads;
+mod redirects;
 pub(crate) mod repair;
 mod settings;
 mod shown;

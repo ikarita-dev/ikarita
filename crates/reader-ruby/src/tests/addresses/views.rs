@@ -73,3 +73,78 @@ fn a_rich_text_has_its_layout() {
         ],
     );
 }
+
+/// `show` always redirects; `edit` can show its view.
+#[test]
+fn an_action_that_always_redirects_has_no_view() {
+    let facts = app(&[
+        (
+            "config/routes.rb",
+            "Rails.application.routes.draw do\n  resources :rooms, only: %i[show edit]\nend\n",
+        ),
+        (
+            "app/controllers/rooms_controller.rb",
+            "class RoomsController < ApplicationController\n  def show\n    redirect_to \"/\"\n  end\n\n  def edit\n    redirect_to \"/\" if closed?\n  end\nend\n",
+        ),
+        ("app/views/rooms/show.html.erb", "<p>Room</p>\n"),
+        ("app/views/rooms/edit.html.erb", "<p>Room</p>\n"),
+        ("app/views/layouts/application.html.erb", "<%= yield %>\n"),
+    ]);
+    let layout = "app/views/layouts/application.html.erb";
+    check(
+        &facts,
+        &[
+            ("GET /rooms/:id", "app/views/rooms/show.html.erb", "none"),
+            ("GET /rooms/:id", layout, "none"),
+            (
+                "GET /rooms/:id/edit",
+                "app/views/rooms/edit.html.erb",
+                "exact",
+            ),
+            ("GET /rooms/:id/edit", layout, "exact"),
+        ],
+    );
+}
+
+/// Two actions show one view, and only one of them has the layout.
+#[test]
+fn a_call_or_a_class_can_leave_the_layout_out() {
+    let facts = app(&[
+        (
+            "config/routes.rb",
+            "Rails.application.routes.draw do\n  resources :rooms, only: %i[index show edit new]\n  resources :notes, only: %i[index show]\nend\n",
+        ),
+        (
+            "app/controllers/rooms_controller.rb",
+            "class RoomsController < ApplicationController\n  def index\n    respond_to do |format|\n      format.html { render layout: false }\n    end\n  end\n\n  def show\n  end\n\n  def edit\n    render :show, layout: false\n  end\n\n  def new\n    render :show, layout: \"wide\"\n  end\nend\n",
+        ),
+        (
+            "app/controllers/notes_controller.rb",
+            "class NotesController < ApplicationController\n  layout false, only: :index\n\n  def index\n  end\n\n  def show\n  end\nend\n",
+        ),
+        ("app/views/rooms/index.html.erb", "<p>Rooms</p>\n"),
+        ("app/views/rooms/show.html.erb", "<p>Room</p>\n"),
+        ("app/views/notes/index.html.erb", "<p>Notes</p>\n"),
+        ("app/views/notes/show.html.erb", "<p>Note</p>\n"),
+        ("app/views/layouts/application.html.erb", "<%= yield %>\n"),
+        ("app/views/layouts/wide.html.erb", "<%= yield %>\n"),
+    ]);
+    let layout = "app/views/layouts/application.html.erb";
+    let show = "app/views/rooms/show.html.erb";
+    check(
+        &facts,
+        &[
+            ("GET /rooms", "app/views/rooms/index.html.erb", "exact"),
+            ("GET /rooms", layout, "none"),
+            ("GET /rooms/:id", layout, "exact"),
+            ("GET /rooms/:id/edit", show, "exact"),
+            ("GET /rooms/:id/edit", layout, "none"),
+            ("GET /rooms/new", show, "exact"),
+            ("GET /rooms/new", layout, "none"),
+            ("GET /rooms/new", "app/views/layouts/wide.html.erb", "exact"),
+            ("GET /notes", "app/views/notes/index.html.erb", "exact"),
+            ("GET /notes", layout, "none"),
+            ("GET /notes/:id", layout, "exact"),
+        ],
+    );
+}

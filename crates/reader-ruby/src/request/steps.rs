@@ -224,9 +224,6 @@ fn of_views(
             follow.member(&Here::view(path, member, &inside.nestings), &from, steps);
         }
     }
-    for (page, layout) in &pages.layouts {
-        steps.add(&Stop::file(page), Stop::file(layout), true);
-    }
     Ok(())
 }
 

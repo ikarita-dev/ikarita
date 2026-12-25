@@ -59,6 +59,8 @@ pub(crate) struct Shows {
     pub page: String,
     pub label: String,
     pub mail: bool,
+    /// The view of the layout around it.
+    pub layout: Option<String>,
 }
 
 /// The folder of the views of an App.

@@ -15,7 +15,7 @@ pub(super) fn of_actions_above(follow: &Follow<'_>, answers: &[&Answer], steps: 
         for (view, layout) in follow.pages.of_class_above(files, &answer.file, action) {
             steps.add(&from, Stop::file(view), true);
             if let Some(layout) = layout {
-                steps.add(&Stop::file(view), Stop::file(layout), true);
+                steps.add(&from, Stop::file(layout), true);
             }
         }
     }
@@ -40,6 +40,11 @@ pub(super) fn of_code(follow: &Follow<'_>, steps: &mut Steps) {
             },
             |own| own.name.clone(),
         );
-        steps.add(&Stop::member(path, &name), Stop::file(&shows.page), true);
+        let from = Stop::member(path, &name);
+        steps.add(&from, Stop::file(&shows.page), true);
+        // Another action can show the same view with no layout.
+        if let Some(layout) = &shows.layout {
+            steps.add(&from, Stop::file(layout), true);
+        }
     }
 }

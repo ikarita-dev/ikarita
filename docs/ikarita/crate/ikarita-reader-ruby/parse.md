@@ -56,7 +56,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 17 parts inside, 2 related parts outside and 18 relations.
+This part has 18 parts inside, 2 related parts outside and 19 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -79,6 +79,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita-reader-ruby::parse::address`](parse/address.md) · The addresses of one Ruby file (22a, the address rule; 27e, "Services by address"; D419), from the strings, the calls and the bindings that the walk of `collect` keeps: the head of each argument of a request call and of each option of a client says which address the call reaches. · uses 2, used by 1
 - [module `ikarita-reader-ruby::parse::chain`](parse/chain.md) · One chain of calls (33h): `Repair.finished.find(id)` has the root `Repair` and the calls `finished` and `find`. · uses 1, used by 1
+- [module `ikarita-reader-ruby::parse::model`](parse/model.md) · The associations of a model and the methods of a file (27e, "The associations", "The routes"): each `belongs_to`, `has_one`, `has_many` and `has_and_belongs_to_many` with a symbol, and the line of each `def`, where a route places its action. · uses 1, used by 1
 
 ### Row 4
 
@@ -87,7 +88,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-reader-ruby::parse::constant`](parse/constant.md) · Reads the path of a constant in Ruby code, for example Billing::Refund, for the walk of a file and for the calls of Rails. · uses 0, used by 4
 - [module `ikarita-reader-ruby::parse::doc`](parse/doc.md) · The comments of a Ruby file that can be a description (27b, "The description of a file"; D405): the `#` block directly above a `class` or `module` line, and the first comment of the file. · uses 0, used by 1
 - [module `ikarita-reader-ruby::parse::env`](parse/env.md) · The reads of an environment variable (27c, "Variables"): `ENV["NAME"]`, `ENV.fetch("NAME")` with or without a default or a block, `ENV.key?("NAME")` and `ENV.include?("NAME")`; and the local addresses (27c, "Local addresses", D441). · uses 1, used by 1
-- [module `ikarita-reader-ruby::parse::model`](parse/model.md) · The associations of a model and the methods of a file (27e, "The associations", "The routes"): each `belongs_to`, `has_one`, `has_many` and `has_and_belongs_to_many` with a symbol, and the line of each `def`, where a route places its action. · uses 0, used by 1
+- [module `ikarita-reader-ruby::parse::redirects`](parse/redirects.md) · Whether an action always answers with a redirect or a head (33h): Rails then never shows the view with its name. · uses 0, used by 1
 
 ### Row 5
 

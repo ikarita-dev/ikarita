@@ -25,7 +25,7 @@ None.
 
 ## Uses
 
-None.
+- [module `ikarita-reader-ruby::parse::redirects`](redirects.md) · approximate · path in the code · [`crates/reader-ruby/src/parse/model.rs:107`](../../../../../crates/reader-ruby/src/parse/model.rs#L107)
 
 ## Used by
 
@@ -36,7 +36,9 @@ None.
 ```mermaid
 flowchart TB
   crate__ikarita_reader_ruby__parse__model["module model"]:::this
+  crate__ikarita_reader_ruby__parse__redirects["module redirects"]
   crate__ikarita_reader_ruby__parse__walk["module walk"]
+  crate__ikarita_reader_ruby__parse__model -.-> crate__ikarita_reader_ruby__parse__redirects
   crate__ikarita_reader_ruby__parse__walk -.-> crate__ikarita_reader_ruby__parse__model
   classDef this stroke-width:3px
 ```
