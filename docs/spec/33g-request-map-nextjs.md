@@ -47,8 +47,10 @@ that a file beside the page answers its form. With more than one other file:
 A line between two other folders shows with a click. The word `requests` gets its place
 before the other words between the two columns.
 
-**A folder at the top that calls a service or the database has a box** (D913),
-with its number of files. In Next.js no folder name says where the data goes.
+**A folder at the top that calls a service, or that reads a content folder,
+has a box** (D913),
+with its number of files. In Next.js no folder name says where the data goes. So a blog shows `app/` that
+`runs` `lib/`, and `lib/` that `reads content`.
 
 **Browser or server** (D914). A file whose first line is `"use client"` runs in
 the browser. The box of the pieces says `4 files, 2 run in the browser`, and the row of
@@ -145,6 +147,7 @@ database.
 | Data with Prisma or Drizzle | The tables, and the code that asks them |
 | Data with another library, with SQL as text or with a service such as Supabase | The service or the database and its line; no table names |
 | Data that another program gives (`fetch` of a backend) | The addresses outside, as in 22a |
+| A blog or a site with its text in files | The content folder, and the code that reads it |
 | Only static pages | The frame and the pieces; no database |
 | A route outside the folders: `rewrites`, `redirects`, a custom server | Not read |
 | Remix, SvelteKit, Nuxt, Astro | No such picture yet. The general entry of D782 says it |

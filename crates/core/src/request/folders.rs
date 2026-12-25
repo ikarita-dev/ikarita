@@ -227,8 +227,8 @@ impl Item {
     }
 }
 
-/// The box of a folder at the top that calls an outside service, or that asks
-/// the database: in an App whose folders are its routes, no other folder says
+/// The box of a folder at the top that calls an outside service, or that reads
+/// a content folder: in an App whose folders are its routes, no other folder says
 /// where the data goes.
 pub(super) fn show_callers(items: &mut [Item], index: &Index) {
     if !all_items(items).iter().any(|item| item.whole) {

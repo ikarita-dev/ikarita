@@ -179,3 +179,44 @@ fn the_lines_follow_the_request_and_come_back_from_the_browser() {
         assert_eq!(word(from, to).as_deref(), Some(expected), "{from} -> {to}");
     }
 }
+
+/// In a blog, `lib/` reads the text of the pages: no other box says it.
+#[test]
+fn a_folder_that_reads_a_content_folder_has_a_box() {
+    const CONTENT: PartKind = PartKind::new("content-folder", Role::Data, "content folder");
+    let mut map = next(1);
+    map.parts.extend([
+        part(&FOLDER, "lib", "lib", Some("js-app:.")),
+        file("lib/posts.ts"),
+        part(&CONTENT, "content", "content", None),
+    ]);
+    map.relations.extend([
+        uses(
+            "js-file:app/page.tsx",
+            "js-file:lib/posts.ts",
+            FactKind::Import,
+            None,
+        ),
+        uses(
+            "js-file:lib/posts.ts",
+            "content-folder:content",
+            FactKind::ReadsFolder,
+            Some("content"),
+        ),
+    ]);
+    let map = made(map.parts, map.relations);
+    let drawn = placed(&map);
+    assert_eq!(problems(&drawn), Vec::<String>::new());
+    let lib = name("js-folder:lib");
+    let own = drawn.boxes.iter().find(|item| item.part == lib);
+    assert_eq!(own.and_then(|item| item.look), Some(Look::Large));
+    let mut lines = drawn.lines.iter().filter(|line| line.from == lib);
+    let line = lines.next().expect("the line to the content");
+    assert_eq!(
+        (
+            line.quiet,
+            line.word.as_ref().map(|word| word.text.as_str())
+        ),
+        (false, Some("reads content"))
+    );
+}

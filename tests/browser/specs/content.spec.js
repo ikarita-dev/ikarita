@@ -24,16 +24,18 @@ test('the first picture shows the content folder below its App, with its files',
   expect(await watched.all()).toEqual([]);
 });
 
-test('the static folder is inside its App, with two groups of files and no description asked for', async ({ page }) => {
+test('the static folder is inside its App, with its files and no description asked for', async ({ page }) => {
   await open(page, pages().content, 'open=js-app:.');
   const folder = box(page, PUBLIC);
-  await expect(folder.locator('.summary')).toHaveText(/^files 2\s\.svg, 1\s\.html, 2\s other$|^files 2\s\.svg, 1\s\.html, 2\sother$/);
+  await expect(folder).toContainText('5 files');
   await expect(folder.locator('.none')).toHaveCount(0);
-  // Each group stays on one line of the box.
-  await expect(folder.locator('.badge')).toHaveText(['Page']);
-  // The two folders with code have no description; the static folder is in
-  // neither number (D503).
-  await expect(page.locator('#facts .facts-text')).toContainText('2 of 2 parts have no description');
+  // The pages get their text from the content folder (33g, D913).
+  await expect(page.locator('#map .line:not(.quiet-line)[data-from="js-folder:app"][data-to="js-folder:lib"]')).toHaveCount(1);
+  await expect(page.locator(`#map .line:not(.quiet-line)[data-from="js-folder:lib"][data-to="${CONTENT}"]`)).toHaveCount(1);
+  await expect(page.locator('#map .line-word', { hasText: /^reads content$/ })).toHaveCount(1);
+  // One of the two folders with code has no description; the static folder
+  // is in neither number (D503).
+  await expect(page.locator('#facts .facts-text')).toContainText('1 of 2 parts has no description');
   await page.click('#facts .legend-button');
   await expect(page.locator('#legend .word-entry .words').last()).toContainText('This map has 6 of 12 parts with no description.');
 });

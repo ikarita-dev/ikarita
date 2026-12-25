@@ -4,7 +4,7 @@
 
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 
-use ikarita_model::{FactKind, Map, Relation, Role, StableName};
+use ikarita_model::{FactKind, Map, Relation, Role, StableName, Station};
 
 use super::changed::{Changed, More};
 use super::items::{Builder, Cut};
@@ -108,8 +108,16 @@ pub(crate) fn with_request(
 }
 
 /// The parts that call an outside service with a name, or that send e-mails:
-/// a web address says less than a folder of the App.
+/// a web address says less than a folder of the App. In an App whose folders
+/// are its routes, also the ones that read a content folder: no folder name
+/// says it there (33g).
 fn callers(map: &Map) -> HashSet<&StableName> {
+    let whole = [Station::WayIn, Station::Answer, Station::Page];
+    let has_whole = map.parts.iter().any(|part| part.stations == whole);
+    let is_content = |name: &StableName| {
+        let found = map.parts.binary_search_by(|part| part.name.cmp(name));
+        found.is_ok_and(|at| map.parts[at].role == Role::Data && map.parts[at].is_folder_part())
+    };
     let is_service = |name: &StableName| {
         let found = map.parts.binary_search_by(|part| part.name.cmp(name));
         found.is_ok_and(|at| {
@@ -124,7 +132,7 @@ fn callers(map: &Map) -> HashSet<&StableName> {
     let calls = map
         .relations
         .iter()
-        .filter(|r| is_service(&r.to) || sends(r));
+        .filter(|r| is_service(&r.to) || sends(r) || has_whole && is_content(&r.to));
     calls.map(|relation| &relation.from).collect()
 }
 

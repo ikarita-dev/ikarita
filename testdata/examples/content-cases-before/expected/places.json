@@ -401,13 +401,13 @@
     },
     {
       "open": "js-app:apps/lessons",
-      "width": 540,
+      "width": 732,
       "height": 456,
       "rowCount": 2,
       "frame": {
         "x": 84,
         "y": 84,
-        "width": 432,
+        "width": 624,
         "height": 192,
         "heightNow": 192
       },
@@ -422,7 +422,7 @@
         {
           "name": null,
           "text": "content-cases-before",
-          "x": 144.7,
+          "x": 240.7,
           "y": 24,
           "width": 180,
           "height": 34
@@ -430,13 +430,13 @@
         {
           "name": "js-app:apps/lessons",
           "text": "lessons",
-          "x": 358.7,
+          "x": 454.7,
           "y": 24,
           "width": 96.6,
           "height": 34
         }
       ],
-      "contains": "M407 58V84",
+      "contains": "M503 58V84",
       "boxes": [
         {
           "part": "js-folder:apps/lessons/app",
@@ -471,13 +471,13 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 360,
+          "x": 444,
           "y": 132,
-          "width": 132,
-          "height": 42,
-          "look": "small",
+          "width": 228,
+          "height": 96,
+          "look": "large",
           "name": "lib/",
-          "text": "1 part inside"
+          "text": "1 file"
         },
         {
           "part": "content-folder:apps/lessons/content",
@@ -485,7 +485,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 192,
+          "x": 456,
           "y": 336,
           "width": 204,
           "height": 96
@@ -496,22 +496,26 @@
           "from": "js-folder:apps/lessons/app",
           "to": "js-folder:apps/lessons/lib",
           "removed": false,
-          "path": "M324 168L353 168",
+          "path": "M324 180L437 180",
           "arrow": {
-            "x": 360,
-            "y": 168,
+            "x": 444,
+            "y": 180,
             "direction": "right"
           },
-          "quiet": true
+          "word": {
+            "text": "runs",
+            "x": 369,
+            "y": 171
+          }
         },
         {
           "from": "js-folder:apps/lessons/app/learn",
           "to": "js-folder:apps/lessons/lib",
           "removed": false,
-          "path": "M300 180L306 180Q312 180 312 174L312 174Q312 168 318 168L353 168",
+          "path": "M300 192L437 192",
           "arrow": {
-            "x": 360,
-            "y": 168,
+            "x": 444,
+            "y": 192,
             "direction": "right"
           },
           "quiet": true
@@ -520,13 +524,12 @@
           "from": "js-folder:apps/lessons/lib",
           "to": "content-folder:apps/lessons/content",
           "removed": false,
-          "path": "M360 156L354 156Q348 156 348 162L348 329",
+          "path": "M552 228L552 329",
           "arrow": {
-            "x": 348,
+            "x": 552,
             "y": 336,
             "direction": "down"
-          },
-          "quiet": true
+          }
         }
       ],
       "request": {
@@ -641,13 +644,13 @@
     },
     {
       "open": "js-app:apps/pages",
-      "width": 540,
+      "width": 732,
       "height": 672,
       "rowCount": 2,
       "frame": {
         "x": 84,
         "y": 84,
-        "width": 432,
+        "width": 624,
         "height": 408,
         "heightNow": 408
       },
@@ -662,7 +665,7 @@
         {
           "name": null,
           "text": "content-cases-before",
-          "x": 152.5,
+          "x": 248.5,
           "y": 24,
           "width": 180,
           "height": 34
@@ -670,13 +673,13 @@
         {
           "name": "js-app:apps/pages",
           "text": "pages",
-          "x": 366.5,
+          "x": 462.5,
           "y": 24,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M407 58V84",
+      "contains": "M503 58V84",
       "boxes": [
         {
           "part": "js-folder:apps/pages/app",
@@ -795,13 +798,13 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 360,
+          "x": 444,
           "y": 132,
-          "width": 132,
-          "height": 42,
-          "look": "small",
+          "width": 228,
+          "height": 96,
+          "look": "large",
           "name": "lib/",
-          "text": "1 part inside"
+          "text": "1 file"
         },
         {
           "part": "content-folder:apps/pages/posts",
@@ -809,7 +812,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 192,
+          "x": 456,
           "y": 552,
           "width": 204,
           "height": 96
@@ -820,22 +823,26 @@
           "from": "js-folder:apps/pages/app",
           "to": "js-folder:apps/pages/lib",
           "removed": false,
-          "path": "M324 168L353 168",
+          "path": "M324 216L437 216",
           "arrow": {
-            "x": 360,
-            "y": 168,
+            "x": 444,
+            "y": 216,
             "direction": "right"
           },
-          "quiet": true
+          "word": {
+            "text": "runs",
+            "x": 369,
+            "y": 207
+          }
         },
         {
           "from": "js-folder:apps/pages/app/a",
           "to": "js-folder:apps/pages/lib",
           "removed": false,
-          "path": "M300 180L306 180Q312 180 312 174L312 174Q312 168 318 168L353 168",
+          "path": "M300 192L437 192",
           "arrow": {
-            "x": 360,
-            "y": 168,
+            "x": 444,
+            "y": 192,
             "direction": "right"
           },
           "quiet": true
@@ -844,10 +851,10 @@
           "from": "js-folder:apps/pages/app/b",
           "to": "js-folder:apps/pages/lib",
           "removed": false,
-          "path": "M300 216L306 216Q312 216 312 210L312 164Q312 156 320 156L353 156",
+          "path": "M300 216L437 216",
           "arrow": {
-            "x": 360,
-            "y": 156,
+            "x": 444,
+            "y": 216,
             "direction": "right"
           },
           "quiet": true
@@ -856,11 +863,11 @@
           "from": "js-folder:apps/pages/app/c",
           "to": "js-folder:apps/pages/lib",
           "removed": false,
-          "path": "M300 252L340 252Q348 252 348 244L348 174Q348 168 354 168L353 168",
+          "path": "M300 252L448 252Q456 252 456 244L456 235",
           "arrow": {
-            "x": 360,
-            "y": 168,
-            "direction": "right"
+            "x": 456,
+            "y": 228,
+            "direction": "up"
           },
           "quiet": true
         },
@@ -868,11 +875,11 @@
           "from": "js-folder:apps/pages/app/d",
           "to": "js-folder:apps/pages/lib",
           "removed": false,
-          "path": "M300 288L340 288Q348 288 348 280L348 174Q348 168 354 168L353 168",
+          "path": "M300 288L460 288Q468 288 468 280L468 235",
           "arrow": {
-            "x": 360,
-            "y": 168,
-            "direction": "right"
+            "x": 468,
+            "y": 228,
+            "direction": "up"
           },
           "quiet": true
         },
@@ -880,11 +887,11 @@
           "from": "js-folder:apps/pages/app/e",
           "to": "js-folder:apps/pages/lib",
           "removed": false,
-          "path": "M300 324L340 324Q348 324 348 316L348 174Q348 168 354 168L353 168",
+          "path": "M300 324L472 324Q480 324 480 316L480 235",
           "arrow": {
-            "x": 360,
-            "y": 168,
-            "direction": "right"
+            "x": 480,
+            "y": 228,
+            "direction": "up"
           },
           "quiet": true
         },
@@ -892,11 +899,11 @@
           "from": "js-folder:apps/pages/app/f",
           "to": "js-folder:apps/pages/lib",
           "removed": false,
-          "path": "M300 360L340 360Q348 360 348 352L348 174Q348 168 354 168L353 168",
+          "path": "M300 360L484 360Q492 360 492 352L492 235",
           "arrow": {
-            "x": 360,
-            "y": 168,
-            "direction": "right"
+            "x": 492,
+            "y": 228,
+            "direction": "up"
           },
           "quiet": true
         },
@@ -904,11 +911,11 @@
           "from": "js-folder:apps/pages/app/g",
           "to": "js-folder:apps/pages/lib",
           "removed": false,
-          "path": "M300 396L340 396Q348 396 348 388L348 174Q348 168 354 168L353 168",
+          "path": "M300 408L556 408Q564 408 564 400L564 235",
           "arrow": {
-            "x": 360,
-            "y": 168,
-            "direction": "right"
+            "x": 564,
+            "y": 228,
+            "direction": "up"
           },
           "quiet": true
         },
@@ -916,13 +923,17 @@
           "from": "js-folder:apps/pages/lib",
           "to": "content-folder:apps/pages/posts",
           "removed": false,
-          "path": "M492 168L532 168Q540 168 540 176L540 556Q540 564 532 564L403 564",
+          "path": "M552 228L552 545",
           "arrow": {
-            "x": 396,
-            "y": 564,
-            "direction": "left"
+            "x": 552,
+            "y": 552,
+            "direction": "down"
           },
-          "quiet": true
+          "word": {
+            "text": "reads apps/pages/posts",
+            "x": 381,
+            "y": 394
+          }
         }
       ],
       "request": {
@@ -941,15 +952,15 @@
     },
     {
       "open": "js-app:apps/paths",
-      "width": 756,
-      "height": 456,
+      "width": 732,
+      "height": 588,
       "rowCount": 2,
       "frame": {
         "x": 84,
         "y": 84,
-        "width": 648,
-        "height": 192,
-        "heightNow": 192
+        "width": 624,
+        "height": 324,
+        "heightNow": 324
       },
       "head": {
         "x": 108,
@@ -962,7 +973,7 @@
         {
           "name": null,
           "text": "content-cases-before",
-          "x": 260.5,
+          "x": 248.5,
           "y": 24,
           "width": 180,
           "height": 34
@@ -970,13 +981,13 @@
         {
           "name": "js-app:apps/paths",
           "text": "paths",
-          "x": 474.5,
+          "x": 462.5,
           "y": 24,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M515 58V84",
+      "contains": "M503 58V84",
       "boxes": [
         {
           "part": "js-folder:apps/paths/app",
@@ -1011,13 +1022,13 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 360,
-          "y": 182,
-          "width": 168,
-          "height": 42,
-          "look": "small",
+          "x": 444,
+          "y": 132,
+          "width": 228,
+          "height": 96,
+          "look": "large",
           "name": "src/",
-          "text": "2 parts inside"
+          "text": "2 files"
         },
         {
           "part": "content-folder:apps/paths/data",
@@ -1025,8 +1036,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 300,
-          "y": 336,
+          "x": 456,
+          "y": 468,
           "width": 204,
           "height": 96
         }
@@ -1036,10 +1047,10 @@
           "from": "js-file:apps/paths/app/page.tsx",
           "to": "js-folder:apps/paths/src",
           "removed": false,
-          "path": "M300 204L353 204",
+          "path": "M300 192L437 192",
           "arrow": {
-            "x": 360,
-            "y": 204,
+            "x": 444,
+            "y": 192,
             "direction": "right"
           },
           "quiet": true
@@ -1048,25 +1059,33 @@
           "from": "js-folder:apps/paths/app",
           "to": "js-folder:apps/paths/src",
           "removed": false,
-          "path": "M324 192L353 192",
+          "path": "M324 180L437 180",
           "arrow": {
-            "x": 360,
-            "y": 192,
+            "x": 444,
+            "y": 180,
             "direction": "right"
           },
-          "quiet": true
+          "word": {
+            "text": "runs",
+            "x": 369,
+            "y": 171
+          }
         },
         {
           "from": "js-folder:apps/paths/src",
           "to": "content-folder:apps/paths/data",
           "removed": false,
-          "path": "M360 216L354 216Q348 216 348 222L348 329",
+          "path": "M444 216L438 216Q432 216 432 222L432 472Q432 480 440 480L449 480",
           "arrow": {
-            "x": 348,
-            "y": 336,
-            "direction": "down"
+            "x": 456,
+            "y": 480,
+            "direction": "right"
           },
-          "quiet": true
+          "word": {
+            "text": "reads apps/paths/data",
+            "x": 268,
+            "y": 352
+          }
         }
       ],
       "request": {
@@ -1083,17 +1102,17 @@
         }
       },
       "quiet": {
-        "width": 168,
+        "width": 228,
         "boxes": [
           [
             "apps/paths/public",
-            360,
-            132
+            444,
+            276
           ],
           [
             "apps/paths/tests/fixtures",
-            540,
-            132
+            444,
+            326
           ]
         ]
       }
@@ -1346,13 +1365,13 @@
     },
     {
       "open": "js-app:apps/walk",
-      "width": 552,
+      "width": 732,
       "height": 456,
       "rowCount": 2,
       "frame": {
         "x": 84,
         "y": 84,
-        "width": 444,
+        "width": 624,
         "height": 192,
         "heightNow": 192
       },
@@ -1367,7 +1386,7 @@
         {
           "name": null,
           "text": "content-cases-before",
-          "x": 162.4,
+          "x": 252.4,
           "y": 24,
           "width": 180,
           "height": 34
@@ -1375,13 +1394,13 @@
         {
           "name": "js-app:apps/walk",
           "text": "walk",
-          "x": 376.4,
+          "x": 466.4,
           "y": 24,
           "width": 73.2,
           "height": 34
         }
       ],
-      "contains": "M413 58V84",
+      "contains": "M503 58V84",
       "boxes": [
         {
           "part": "js-folder:apps/walk/app",
@@ -1416,13 +1435,13 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 360,
+          "x": 444,
           "y": 132,
-          "width": 144,
-          "height": 42,
-          "look": "small",
+          "width": 228,
+          "height": 96,
+          "look": "large",
           "name": "lib/",
-          "text": "7 parts inside"
+          "text": "7 files"
         },
         {
           "part": "content-folder:apps/walk/notes",
@@ -1430,7 +1449,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 204,
+          "x": 456,
           "y": 336,
           "width": 204,
           "height": 96
@@ -1441,22 +1460,26 @@
           "from": "js-folder:apps/walk/app",
           "to": "js-folder:apps/walk/lib",
           "removed": false,
-          "path": "M324 168L353 168",
+          "path": "M324 180L437 180",
           "arrow": {
-            "x": 360,
-            "y": 168,
+            "x": 444,
+            "y": 180,
             "direction": "right"
           },
-          "quiet": true
+          "word": {
+            "text": "runs",
+            "x": 369,
+            "y": 171
+          }
         },
         {
           "from": "js-folder:apps/walk/app/far",
           "to": "js-folder:apps/walk/lib",
           "removed": false,
-          "path": "M300 180L306 180Q312 180 312 174L312 174Q312 168 318 168L353 168",
+          "path": "M300 192L437 192",
           "arrow": {
-            "x": 360,
-            "y": 168,
+            "x": 444,
+            "y": 192,
             "direction": "right"
           },
           "quiet": true
@@ -1465,13 +1488,17 @@
           "from": "js-folder:apps/walk/lib",
           "to": "content-folder:apps/walk/notes",
           "removed": false,
-          "path": "M360 156L354 156Q348 156 348 162L348 329",
+          "path": "M552 228L552 329",
           "arrow": {
-            "x": 348,
+            "x": 552,
             "y": 336,
             "direction": "down"
           },
-          "quiet": true
+          "word": {
+            "text": "reads apps/walk/notes",
+            "x": 560,
+            "y": 292
+          }
         }
       ],
       "request": {
