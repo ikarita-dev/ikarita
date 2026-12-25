@@ -196,3 +196,49 @@ fn a_method_of_a_class_below_is_approximate() {
         ],
     );
 }
+
+/// `validates :short_id` names a value, and `Rails.configuration` names the
+/// module of the framework, not the file of the app that opens it.
+#[test]
+fn a_value_and_a_module_of_a_gem_are_not_a_class_of_the_app() {
+    let facts = app(&[
+        (
+            "config/routes.rb",
+            "Rails.application.routes.draw do\n  resources :repairs, only: :update\nend\n",
+        ),
+        (
+            "app/controllers/repairs_controller.rb",
+            "class RepairsController < ApplicationController\n  def update\n    Repair.find(params[:id]).update!(state: Rails.configuration.x.state)\n    Tools.clean\n    head :ok\n  end\nend\n",
+        ),
+        (
+            "app/models/repair.rb",
+            "class Repair < ApplicationRecord\n  validates :short_id, presence: true\n  validates_with PriceValidator\nend\n",
+        ),
+        (
+            "app/models/short_id.rb",
+            "class ShortId\n  def make\n  end\nend\n",
+        ),
+        (
+            "app/validators/price_validator.rb",
+            "class PriceValidator < ActiveModel::Validator\n  def validate(record)\n  end\nend\n",
+        ),
+        (
+            "lib/rails/engine_extensions.rb",
+            "module Rails\n  module EngineExtensions\n    def run\n    end\n  end\nend\n",
+        ),
+        (
+            "lib/clean/all.rb",
+            "module Tools\n  def self.clean\n  end\n\n  class Broom\n  end\nend\n",
+        ),
+    ]);
+    let route = "PATCH /repairs/:id";
+    check(
+        &facts,
+        &[
+            (route, "app/validators/price_validator.rb", "exact"),
+            (route, "app/models/short_id.rb", "none"),
+            (route, "lib/rails/engine_extensions.rb", "none"),
+            (route, "lib/clean/all.rb", "exact"),
+        ],
+    );
+}

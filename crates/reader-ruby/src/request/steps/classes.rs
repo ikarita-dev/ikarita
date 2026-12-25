@@ -9,6 +9,7 @@ use crate::index::Index;
 use crate::parse::{Macro, Member, RbFile};
 use crate::paths::{at_or_below, in_folder};
 
+mod opens;
 mod said;
 
 use said::Names;
@@ -174,7 +175,8 @@ impl<'f> Classes<'f> {
     /// The file of a constant.
     pub(super) fn of(&self, name: &str, nesting: &[String]) -> Option<&'f str> {
         let path = self.index.resolve(name, nesting)?;
-        self.all.get_key_value(path).map(|(path, _)| *path)
+        let (path, class) = self.all.get_key_value(path)?;
+        (!opens::only_opens(class.file, path, name)).then_some(*path)
     }
 
     /// The file of a class with exactly this name.

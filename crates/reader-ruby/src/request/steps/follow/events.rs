@@ -59,7 +59,12 @@ impl<'f> Follow<'f> {
         let rules = &self.context.rules[self.at];
         let keys = own.options.iter();
         let keys = keys.map(|(key, _)| format!("{}Validator", rules.camel(key)));
-        for name in keys.chain(own.args.iter().cloned()) {
+        // `validates :short_id` names a value, and not the class `ShortId`.
+        let classes = own.args.iter().filter(|name| {
+            let mut letters = name.trim_start_matches("::").chars();
+            letters.next().is_some_and(char::is_uppercase)
+        });
+        for name in keys.chain(classes.cloned()) {
             if let Some(to) = self.classes.exact(&name) {
                 for method in ["", "validate_each", "validate"] {
                     let from = Stop::member(path, names::VALID);
