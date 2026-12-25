@@ -96,6 +96,7 @@ pub fn tables_json(made: &[TableMade]) -> Value {
         json!({
             "table": own.table,
             "places": own.places,
+            "was": own.was,
             "words": own.words.as_ref().map(|words| json!({
                 "text": words.text,
                 "place": words.place,
@@ -124,12 +125,16 @@ fn differs_json(found: &Differs) -> Value {
 
 fn change_json(own: &AddressChange) -> Value {
     let uses = |all: &[Used]| all.iter().map(use_json).collect::<Vec<_>>();
+    let functions = own.functions.iter();
+    let functions: Vec<Value> = functions
+        .map(|own| json!({ "name": own.name, "path": own.path }))
+        .collect();
     json!({
         "app": own.app,
         "label": own.label,
         "new": uses(&own.new),
         "noLonger": uses(&own.no_longer),
-        "functions": own.functions,
+        "functions": functions,
     })
 }
 
@@ -141,5 +146,5 @@ fn use_json(own: &Used) -> Value {
         WayUse::Calls(name) => ("calls", name.as_str()),
         WayUse::Shows(name) => ("shows", name.as_str()),
     };
-    json!({ "kind": kind, "name": name, "sure": own.sure, "label": own.label })
+    json!({ "kind": kind, "name": name, "sure": own.sure, "label": own.label, "paths": own.paths })
 }

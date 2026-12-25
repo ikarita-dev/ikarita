@@ -25,7 +25,14 @@ struct Function {
     /// The hash of its code with no comments: a function that only moves
     /// keeps it.
     code: String,
-    name: String,
+    at: ChangedFunction,
+}
+
+/// A function whose code is different, with its file.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct ChangedFunction {
+    pub name: String,
+    pub path: String,
 }
 
 /// The way of one address at one point.
@@ -33,8 +40,8 @@ struct Function {
 struct Way {
     /// The address as the code writes it.
     label: String,
-    /// Each use, with true when the code says it for sure.
-    uses: BTreeMap<WayUse, bool>,
+    /// Each use, with true when the code says it for sure, and its files.
+    uses: BTreeMap<WayUse, (bool, BTreeSet<String>)>,
     functions: BTreeSet<Function>,
 }
 
@@ -54,6 +61,8 @@ pub struct Used {
     pub sure: bool,
     /// The words of a service; else none.
     pub label: Option<String>,
+    /// The files whose code has the use.
+    pub paths: Vec<String>,
 }
 
 /// One address whose way or whose code is different.
@@ -63,8 +72,8 @@ pub struct AddressChange {
     pub label: String,
     pub new: Vec<Used>,
     pub no_longer: Vec<Used>,
-    /// The names of the changed functions on its way.
-    pub functions: Vec<String>,
+    /// The changed functions on its way.
+    pub functions: Vec<ChangedFunction>,
 }
 
 /// What is different between two points.
@@ -155,7 +164,10 @@ pub fn addresses(
         for ((first, name), own) in &file.functions {
             let function = (own.last > 0).then(|| Function {
                 code: code.line("lines", path, Some((*first, own.last))),
-                name: name.clone(),
+                at: ChangedFunction {
+                    name: name.clone(),
+                    path: path.clone(),
+                },
             });
             let mut numbers: BTreeSet<u32> = own.answers.iter().copied().collect();
             for ((_, what), Reached { sure, approximate }) in &own.uses {
@@ -163,7 +175,9 @@ pub fn addresses(
                     numbers.extend(list);
                     for number in list {
                         way(&mut found.ways, *number, &mut |way| {
-                            *way.uses.entry(what.clone()).or_default() |= is_sure;
+                            let own = way.uses.entry(what.clone()).or_default();
+                            own.0 |= is_sure;
+                            own.1.insert(path.clone());
                         });
                     }
                 }
@@ -195,13 +209,14 @@ impl Addresses {
     fn only(&self, way: &Way, other: &Way) -> Vec<Used> {
         let uses = way.uses.iter();
         uses.filter(|(what, _)| !other.uses.contains_key(what))
-            .map(|(what, sure)| Used {
+            .map(|(what, (sure, paths))| Used {
                 what: what.clone(),
                 sure: *sure,
                 label: match what {
                     WayUse::Calls(name) => self.labels.get(name).cloned(),
                     _ => None,
                 },
+                paths: paths.iter().cloned().collect(),
             })
             .collect()
     }
@@ -217,12 +232,12 @@ impl Addresses {
 
 /// The names of the functions of `after` whose code `before` does not have;
 /// with none, the ones that are only in `before`.
-fn changed_functions(before: &Way, after: &Way) -> Vec<String> {
-    let only = |own: &Way, other: &Way| -> Vec<String> {
+fn changed_functions(before: &Way, after: &Way) -> Vec<ChangedFunction> {
+    let only = |own: &Way, other: &Way| -> Vec<ChangedFunction> {
         let codes: BTreeSet<&str> = other.functions.iter().map(|own| &*own.code).collect();
         let own = own.functions.iter();
         let own = own.filter(|own| !codes.contains(&*own.code));
-        let names: BTreeSet<&String> = own.map(|own| &own.name).collect();
+        let names: BTreeSet<&ChangedFunction> = own.map(|own| &own.at).collect();
         names.into_iter().cloned().collect()
     };
     let now = only(after, before);

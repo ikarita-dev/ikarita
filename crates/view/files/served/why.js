@@ -21,6 +21,7 @@ function makeWhy({ element, append, actionButton, section, plural, moreRows, hol
   let commits = [];
   const [about, live] = ['note', 'live'].map((id) => document.getElementById(id));
   const key = document.querySelector('meta[name="{{NAME}}-key"]').content;
+  const differs = globalThis.{{NAME}}Differs({ element, append, actionButton, section, plural, moreRows, holdsPath, nearestApp, svg, world, key });
   const keyOf = (item) => item.commit.slice(0, 10);
   const chosen = () => commits.find((item) => keyOf(item) === world.commit) || null;
   fetch('/reasons', { headers: { 'X-{{NAME}}-Key': key } }).then((answer) => answer.json()).then((all) => {
@@ -264,11 +265,12 @@ function makeWhy({ element, append, actionButton, section, plural, moreRows, hol
     return [element('p', 'why-source', ['From the commit message', author && ` · ${author}`]), docText(body)];
   }
 
+  const codeOf = (all) => all.filter(({ quiet }) => !quiet).flatMap((own) => own.paths).filter((path) => !QUIET_FILE.test(path));
   // The addresses that use the code of the change, and what the map cannot
   // say: with two Apps, by the name of the App. Null for a change of only
   // documents, tests or files of the top folder.
   function toCheck(commit, all) {
-    const code = all.filter(({ quiet }) => !quiet).flatMap((own) => own.paths).filter((path) => !QUIET_FILE.test(path));
+    const code = codeOf(all);
     if (code.length === 0) return null;
     const list = checkSection(only(commit), CARD_ADDRESSES);
     const apps = [...new Set(code.map(appOf))].filter((app) => follows(app) !== null);
@@ -296,6 +298,7 @@ function makeWhy({ element, append, actionButton, section, plural, moreRows, hol
         element('div', 'card-buttons', [actionButton('card-button', 'All changes', () => choose(null)), step('Newer', commits[at - 1]), step('Older', commits[at + 1])]),
       ]),
       section('why', 'Why', null, reason(commit)),
+      codeOf(all).some((path) => follows(appOf(path))) && differs.section(commit.commit),
       toCheck(commit, all),
       section('where', 'Where', plural(commit.files.length, 'file'), [
         all.map(({ name, quiet, paths }) => place(name, quiet, paths)),
@@ -303,10 +306,17 @@ function makeWhy({ element, append, actionButton, section, plural, moreRows, hol
     ];
   }
 
+  const sayOnly = ({ subject: words }) => about.querySelector('.summary-line')?.replaceChildren(element('span', 'compared', `Only this change is marked: ${words}`));
   return {
     ready: () => commits.length > 0,
     choose,
-    // Marks only the places of the selected commit; false with none.
+    // The address on the picture, inside the change or not (36b).
+    follow(number, way) {
+      const commit = world.view === 'change' ? chosen() : null;
+      if (commit) sayOnly(commit);
+      differs.follow(number, way, commit && commit.commit);
+    },
+    // Marks the places of the selected commit; false with none.
     paint() {
       const commit = chosen();
       if (commit === null) return false;
@@ -331,11 +341,9 @@ function makeWhy({ element, append, actionButton, section, plural, moreRows, hol
     show(card) {
       readBoxes();
       const commit = chosen();
-      if (commit === null) card.fill('why', 'The changes, newest first', listCard());
-      else {
-        card.fill(commit.commit, `The change ${commit.subject}`, commitCard(commit));
-        about.querySelector('.summary-line')?.replaceChildren(element('span', 'compared', `Only this change is marked: ${commit.subject}`));
-      }
+      if (commit === null) return card.fill('why', 'The changes, newest first', listCard());
+      card.fill(commit.commit, `The change ${commit.subject}`, commitCard(commit));
+      return sayOnly(commit);
     },
   };
 }

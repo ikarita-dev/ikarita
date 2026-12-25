@@ -142,6 +142,7 @@ fn a_new_table_and_a_new_service_are_new_and_in_the_other_direction_no_longer() 
     let what: Vec<_> = own.new.iter().map(|used| &used.what).collect();
     assert_eq!(what[0], &WayUse::Writes("limits".to_owned()));
     assert!(matches!(what[1], WayUse::Calls(_)));
+    assert_eq!(own.new[0].paths, ["a.rs"]);
     // A person reads the words of the service, not its stable name.
     assert!(own.new[1].label.is_some());
     assert_eq!((what.len(), own.no_longer.len()), (2, 0));
@@ -179,7 +180,10 @@ fn a_changed_rule_with_the_same_tables_has_the_name_of_its_function() {
     let code = CODE.replace("write(1)", "write(2)");
     let found = between(&before, &app(&code, SIGN_IN, &["users"], false));
     assert!(found.changed.is_empty());
-    assert_eq!(found.same_way[0].functions, ["http::limit"]);
+    let [own] = &found.same_way[0].functions[..] else {
+        panic!("{found:?}")
+    };
+    assert_eq!((&*own.name, &*own.path), ("http::limit", "a.rs"));
 }
 
 #[test]
