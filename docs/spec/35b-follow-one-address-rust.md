@@ -4,7 +4,7 @@ title: "ikarita spec 35b — follow one address in a Rust app"
 description: "What the way of one address shows for a Rust app with Axum: the facts of the reader, the words of the card, the picture, the limits that the card always names, the check with public apps, and the decisions."
 tags: [ikarita, spec, page, request, rust]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T21:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T23:42:00+09:00" }
 ---
 
 [35a](/spec/35a-follow-one-address.md) says how a person follows one address,
@@ -95,16 +95,20 @@ address to the tables of the SQL texts.
 | Public app | Addresses compared | Tables on the map | Missing | Not in the code | Addresses with a gap sign |
 | --- | --- | --- | --- | --- | --- |
 | realworld-axum-sqlx | 19 of 19 | 52 | 0 | 0 | 0 |
-| docs.rs | 42 of 42 | 118 | 0 | 0 | 8 |
-| atuin | 28 of 28 | 56 | 0 | 0 | 0 |
-| windmill | 60 of 1 052 | 1 030 | 0 | 0 | 31 |
+| docs.rs | 42 of 42 (12 by hand) | 118 | 0 | 0 | 8 |
+| atuin | 28 of 28 (1 by hand) | 56 | 0 | 0 | 0 |
+| windmill | 58 of 1 052 (2 by hand) | 1 030 | 0 | 0 | 31 |
 
 - A table counts one time for each read and one time for each write.
-- In windmill, the code proves 883 of the 1 030. For the others the script
-  knows the function only by its name. In atuin this is so for each one,
-  because a trait is between the address and the database.
-- One address of windmill with a function of more than 400 lines is left out:
-  the script does not read it correctly.
+- **"Not in the code" is a weak check for a part of them.** The script proves
+  the step only when it knows the function for sure: 52 of 52 in
+  realworld-axum-sqlx, 66 of 118 in docs.rs, 883 of 1 030 in windmill and 0
+  of 56 in atuin, where a trait is between the address and the database. For
+  the others it finds a function with the same name that uses the table.
+- The script reads no closure as a handler. A person read these 15 in the code.
+- The 58 of windmill come from 60 taken at random. Two are not compared: the
+  script does not read a function of more than 400 lines, and it does not find
+  one other handler.
 
 **Two of the six public apps with Axum get no table.** crates.io (Diesel) and
 matrix-authentication-service (sea-query) write no text of SQL. Most of their

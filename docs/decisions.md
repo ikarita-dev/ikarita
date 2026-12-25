@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T21:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T23:42:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -765,7 +765,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D903 | 2026-12-25 | **A service that a file names outside its functions is `Perhaps it can call`** (35b): the code of the address passes the file, and the map does not prove the call. Proposed by the agent that built it; the owner has not confirmed it. |
 | D904 | 2026-12-25 | **A way that is not complete says so on its card** (35b): a query with no fixed text counts as a query whose table the map cannot name, and an app that uses Diesel, SeaORM or a similar library gets the name of the library when no table shows. A card with no sign looks complete to a person. Decided by the lead on 2026-12-25. The owner has not confirmed it. |
 | D905 | 2026-12-25 | **The way of an address on a large picture** (35b): the scale is never below 50 % (it amends D854), a shared line is strong only between boxes of the way, and words that do not fit go by their rank. Proposed by the agent that built it; the owner has not confirmed it. |
-| D906 | 2026-12-25 | **The limit of the style and the script is 209 000 bytes, not 204 000** (12g; it amends D893, inside D857). Follow one address for Rust needs it: the shared lines between the boxes of the way, the tables in a list by folder, the files that join the routers, and the words for an app with Diesel. The duplicate code went out first. The sizes: @SIZES@. The first picture stays under 300 ms (D339, D712). Decided by the lead inside D857; the owner has not confirmed the number. |
+| D906 | 2026-12-25 | **The limit of the style and the script is 209 000 bytes, not 204 000** (12g; it amends D893, inside D857). Follow one address for Rust needs it: the shared lines between the boxes of the way, the tables in a list by folder, the files that join the routers, and the words for an app with Diesel. The duplicate code went out first. The page has 207 894 bytes in the mode `local`, 197 866 in the mode `file` and 204 509 in the mode `shared`. The first picture stays under 300 ms (D339, D712). Decided by the lead inside D857; the owner has not confirmed the number. |
 
 # Notes
 
