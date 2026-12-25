@@ -899,6 +899,9 @@ data keeps format 9 and the snapshot has version 16 (D897):
     settings file too. The other 16 are Ruby apps, or have one.
   - No text of a description is lost. A Rails app gets new pages for its routes,
     its settings and its views.
+  - The examples `ruby-rails-services` and `ruby-rails-mounts` came later. The two
+    older versions and a new release build ran on them, with the same exit codes and
+    no text lost.
 - **The page of the local server.** Two release builds of this branch, before and
   after the repair (29c), sent the same map in turn, 11 loads each (macOS arm64).
   The first picture of ikarita itself takes 190 ms and not 517 ms, and the one of
