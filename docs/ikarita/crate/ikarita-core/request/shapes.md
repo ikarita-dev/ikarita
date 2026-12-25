@@ -34,7 +34,7 @@ None.
 - [module `ikarita-core::request::router`](router.md) · approximate · `use` line · [`crates/core/src/request/router.rs:9`](../../../../../crates/core/src/request/router.rs#L9)
 - [module `ikarita-core::request::words`](words.md) · approximate · `use` line · [`crates/core/src/request/words.rs:4`](../../../../../crates/core/src/request/words.rs#L4)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Neighbours
 

@@ -30,11 +30,13 @@ None.
 - [module `ikarita-core::request::layout`](layout.md) · approximate · `use` line · [`crates/core/src/request/items.rs:10`](../../../../../crates/core/src/request/items.rs#L10)
 - [module `ikarita-core::request::numbers`](numbers.md) · approximate · `use` line · [`crates/core/src/request/items.rs:11`](../../../../../crates/core/src/request/items.rs#L11)
 
-Indirect: 12 more parts, through the parts above.
+Indirect: 15 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-core::request::level`](level.md) · approximate · `use` line · [`crates/core/src/request/level.rs:10`](../../../../../crates/core/src/request/level.rs#L10)
+
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

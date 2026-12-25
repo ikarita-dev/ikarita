@@ -28,11 +28,11 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 13 relations of parts inside · [`crates/core/src/request.rs:27`](../../../../crates/core/src/request.rs#L27)
 - [module `ikarita-core::addresses`](addresses.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/level.rs:15`](../../../../crates/core/src/request/level.rs#L15)
 - [module `ikarita-core::change`](change.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/changed.rs:8`](../../../../crates/core/src/request/changed.rs#L8)
-- [module `ikarita-core::flow`](flow.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/data.rs:11`](../../../../crates/core/src/request/data.rs#L11)
-- [module `ikarita-core::levels`](levels.md) · approximate · 9 relations of parts inside · [`crates/core/src/request/data.rs:12`](../../../../crates/core/src/request/data.rs#L12)
+- [module `ikarita-core::flow`](flow.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/data.rs:12`](../../../../crates/core/src/request/data.rs#L12)
+- [module `ikarita-core::levels`](levels.md) · approximate · 9 relations of parts inside · [`crates/core/src/request/data.rs:13`](../../../../crates/core/src/request/data.rs#L13)
 - [module `ikarita-core::merge`](merge.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/join.rs:11`](../../../../crates/core/src/request/join.rs#L11)
 - [module `ikarita-core::places`](places.md) · approximate · 4 relations of parts inside · [`crates/core/src/request/deeper.rs:10`](../../../../crates/core/src/request/deeper.rs#L10)
-- [module `ikarita-core::run`](run.md) · approximate · 2 relations of parts inside · [`crates/core/src/request/data.rs:13`](../../../../crates/core/src/request/data.rs#L13)
+- [module `ikarita-core::run`](run.md) · approximate · 2 relations of parts inside · [`crates/core/src/request/data.rs:14`](../../../../crates/core/src/request/data.rs#L14)
 - [module `ikarita-core::tree`](tree.md) · approximate · 4 relations of parts inside · [`crates/core/src/request/deeper.rs:11`](../../../../crates/core/src/request/deeper.rs#L11)
 
 Indirect: 21 more parts, through the parts above.
@@ -54,7 +54,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 16 parts inside, 9 related parts outside and 57 relations.
+This part has 16 parts inside, 9 related parts outside and 58 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -62,20 +62,20 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
+- [module `ikarita-core::request::data`](request/data.md) · The tables of the models and the words outside an App in the picture of a request (33f): the names on the box of the models, their number on the database, and what the App does with each service. · uses 6, used by 2
 - [module `ikarita-core::request::deeper`](request/deeper.md) · The pictures below an App with a request (33a, "One level deeper"): a folder outside the picture shows its complete path, and the lines to the settings show only with their box. · uses 4, used by 0
 - [module `ikarita-core::request::head`](request/head.md) · The top folders of a picture (33a, D759): each folder at the top of the App, or of the repository, has a box; one with no part gets a quiet box. · uses 3, used by 0
 - [module `ikarita-core::request::join`](request/join.md) · The parts of a request that two readers know together (33b): the folder of the templates goes into the folder that another reader made, and a page of another reader gets its line and its station. · uses 3, used by 0
-- [module `ikarita-core::request::level`](request/level.md) · The level of an App with a request (33b, "The core"): the boxes of the open folders in place of the parts directly in the App, and the lines between them. · uses 9, used by 0
 - [module `ikarita-core::request::places`](request/places.md) · The places of the picture of a request (33b, "The core"): the page only draws them. · uses 4, used by 1
 
 ### Row 2
 
-- [module `ikarita-core::request::drawing`](request/drawing.md) · One picture of a request in the work: the boxes with their places, the routes of the lines around them, and the places of the words. · uses 7, used by 1
-- [module `ikarita-core::request::items`](request/items.md) · The frames and the boxes of the picture of an App (33a, "Which folders are open"): the folder of each station is open, and each part stays in its folder. · uses 5, used by 1
+- [module `ikarita-core::request::level`](request/level.md) · The level of an App with a request (33b, "The core"): the boxes of the open folders in place of the parts directly in the App, and the lines between them. · uses 9, used by 1
 
 ### Row 3
 
-- [module `ikarita-core::request::data`](request/data.md) · The tables of the models and the words outside an App in the picture of a request (33f): the names on the box of the models, their number on the database, and what the App does with each service. · uses 5, used by 2
+- [module `ikarita-core::request::drawing`](request/drawing.md) · One picture of a request in the work: the boxes with their places, the routes of the lines around them, and the places of the words. · uses 7, used by 1
+- [module `ikarita-core::request::items`](request/items.md) · The frames and the boxes of the picture of an App (33a, "Which folders are open"): the folder of each station is open, and each part stays in its folder. · uses 5, used by 1
 - [module `ikarita-core::request::layout`](request/layout.md) · The places of the frames and the boxes of an App (33b, "The core"): the columns from the way in to the pages, the rows of each column, and what is inside each frame. · uses 4, used by 3
 - [module `ikarita-core::request::outside`](request/outside.md) · The boxes outside the App in the picture of a request: the databases, the services, the jobs and the other Apps, below the frame of the App (33a, "The order"). · uses 4, used by 2
 - [module `ikarita-core::request::router`](request/router.md) · The route of each line of the picture of a request (33b, "The lines"): on the grid, from the side of one box to the side of another, never through a box, a head or a row. · uses 1, used by 1

@@ -26,11 +26,11 @@ None.
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/request/numbers.rs:6`](../../../../../crates/core/src/request/numbers.rs#L6)
 - [module `ikarita-core::request::data`](data.md) · approximate · path in the code · [`crates/core/src/request/numbers.rs:178`](../../../../../crates/core/src/request/numbers.rs#L178)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 18 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-core::request::data`](data.md) · approximate · path in the code · [`crates/core/src/request/data.rs:125`](../../../../../crates/core/src/request/data.rs#L125)
+- [module `ikarita-core::request::data`](data.md) · approximate · path in the code · [`crates/core/src/request/data.rs:127`](../../../../../crates/core/src/request/data.rs#L127)
 - [module `ikarita-core::request::items`](items.md) · approximate · `use` line · [`crates/core/src/request/items.rs:11`](../../../../../crates/core/src/request/items.rs#L11)
 
 Indirect: 1 more part, through the parts above.

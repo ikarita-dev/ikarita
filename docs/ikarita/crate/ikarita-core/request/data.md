@@ -25,10 +25,13 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/request/data.rs:8`](../../../../../crates/core/src/request/data.rs#L8)
-- [module `ikarita-core::flow`](../flow.md) · approximate · `use` line · [`crates/core/src/request/data.rs:11`](../../../../../crates/core/src/request/data.rs#L11)
-- [module `ikarita-core::levels`](../levels.md) · approximate · `use` line, path in the code · [`crates/core/src/request/data.rs:12`](../../../../../crates/core/src/request/data.rs#L12)
-- [module `ikarita-core::request::numbers`](numbers.md) · approximate · path in the code · [`crates/core/src/request/data.rs:125`](../../../../../crates/core/src/request/data.rs#L125)
-- [module `ikarita-core::run`](../run.md) · approximate · `use` line · [`crates/core/src/request/data.rs:13`](../../../../../crates/core/src/request/data.rs#L13)
+- [module `ikarita-core::flow`](../flow.md) · approximate · `use` line · [`crates/core/src/request/data.rs:12`](../../../../../crates/core/src/request/data.rs#L12)
+- [module `ikarita-core::levels`](../levels.md) · approximate · `use` line, path in the code · [`crates/core/src/request/data.rs:13`](../../../../../crates/core/src/request/data.rs#L13)
+- [module `ikarita-core::request::level`](level.md) · approximate · `use` line · [`crates/core/src/request/data.rs:10`](../../../../../crates/core/src/request/data.rs#L10)
+- [module `ikarita-core::request::numbers`](numbers.md) · approximate · path in the code · [`crates/core/src/request/data.rs:127`](../../../../../crates/core/src/request/data.rs#L127)
+- [module `ikarita-core::run`](../run.md) · approximate · `use` line · [`crates/core/src/request/data.rs:14`](../../../../../crates/core/src/request/data.rs#L14)
+
+Indirect: 14 more parts, through the parts above.
 
 ## Used by
 
@@ -39,22 +42,4 @@ Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_model("crate ikarita-model · library"):::outside
-  crate__ikarita_core__flow["module flow"]:::outside
-  crate__ikarita_core__levels["module levels"]:::outside
-  crate__ikarita_core__request__data["module data"]:::this
-  crate__ikarita_core__request__level["module level"]
-  crate__ikarita_core__request__numbers["module numbers"]
-  crate__ikarita_core__run["module run"]:::outside
-  crate__ikarita_core__request__data -.-> crate__ikarita_model
-  crate__ikarita_core__request__data -.-> crate__ikarita_core__flow
-  crate__ikarita_core__request__data -.-> crate__ikarita_core__levels
-  crate__ikarita_core__request__data -.-> crate__ikarita_core__request__numbers
-  crate__ikarita_core__request__data -.-> crate__ikarita_core__run
-  crate__ikarita_core__request__level -.-> crate__ikarita_core__request__data
-  crate__ikarita_core__request__numbers -.-> crate__ikarita_core__request__data
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

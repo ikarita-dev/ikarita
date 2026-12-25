@@ -294,6 +294,10 @@ fn the_line_to_a_service_starts_at_the_code_that_calls_it() {
         word(mailers, "template-folder:app/views/mailer"),
         (None, true)
     );
+    // The status line counts the lines that show.
+    let level = level(&rails(1), &BTreeMap::new());
+    let shown = drawn.lines.iter().filter(|line| !line.quiet).count();
+    assert_eq!(level.facts.relations, shown);
 }
 
 /// The folder of the text of the e-mails is under `+N more`, and the map

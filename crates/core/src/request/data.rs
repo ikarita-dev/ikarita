@@ -7,6 +7,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use ikarita_model::{CONFIG_FOLDER, Map, Part, Role, StableName, Station};
 
+use super::level::shown_lines;
 use super::{Item, Request, app_of};
 use crate::flow::{main_tables, notes, service_word};
 use crate::levels::{Band, Level, PictureBox};
@@ -118,6 +119,7 @@ fn add(level: &mut Level, map: &Map, app: &Part, tables: &[String]) {
         .map(|line| (&line.from, &line.to))
         .collect();
     name_services(request, &lines, map);
+    level.facts.relations = shown_lines(&level.lines, &request.lines);
 }
 
 /// `7 tables: repairs, bikes, customers +4`.

@@ -161,8 +161,8 @@ addresses, pages, scripts and tables were compared with the code by hand.
 
 | App | What is special | Size | Tables of the models | URLs and methods |
 | --- | --- | --- | --- | --- |
-| A forum (lobsters) | A second program, 17 jobs, routes in a `scope` | 69 % | 39 of 55 in the schema files; the others are of Solid Queue and of the cache | 204 |
-| A chat (once-campfire) | `Rooms::Open` is a kind of `Room`; 84 files for the browser | 73 % | 15 of 19 | 179 |
+| A forum (lobsters) | A second program, 17 jobs, routes in a `scope` | 74 % | 39 of 55 in the schema files; the others are of Solid Queue and of the cache | 204 |
+| A chat (once-campfire) | `Rooms::Open` is a kind of `Room`; 84 files for the browser | 71 % | 15 of 19 | 179 |
 | An API with JSON views (rails-realworld-example-app) | `jbuilder` | 92 % | 5 of 7 | 19 |
 | A social network (mastodon) | 176 controllers for `/`, a Node.js program in the same folder, two databases | 68 % | 115 of 123 | 780 |
 | An engine (mission_control-jobs) | No table of its own, a test app in the repository | 91 % | none | 22 URLs |

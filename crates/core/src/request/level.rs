@@ -122,6 +122,13 @@ fn callers(map: &Map) -> HashSet<&StableName> {
     calls.map(|relation| &relation.from).collect()
 }
 
+/// The number of the lines of now that the picture shows with no click.
+pub(super) fn shown_lines(lines: &[LevelLine], looks: &[LineLook]) -> usize {
+    let all = lines.iter().zip(looks);
+    all.filter(|(line, look)| !line.removed && !look.quiet)
+        .count()
+}
+
 /// The pages that the code shows; an e-mail has a relation of its own.
 fn shown(map: &Map) -> HashSet<&StableName> {
     let shows = |relation: &&Relation| {
@@ -208,11 +215,7 @@ fn make(
     let (lines, looks): (Vec<LevelLine>, Vec<LineLook>) = lines.into_values().unzip();
     let mut facts = level.facts;
     facts.outside = outside_now;
-    facts.relations = lines
-        .iter()
-        .zip(&looks)
-        .filter(|(line, look)| !line.removed && !look.quiet)
-        .count();
+    facts.relations = shown_lines(&lines, &looks);
     Level {
         boxes: all,
         lines,

@@ -38,7 +38,9 @@ Indirect: 11 more parts, through the parts above.
 
 ## Used by
 
-None.
+- [module `ikarita-core::request::data`](data.md) · approximate · `use` line · [`crates/core/src/request/data.rs:10`](../../../../../crates/core/src/request/data.rs#L10)
+
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 
