@@ -22,7 +22,7 @@ x-ikarita-format: "1"
 
 - Package: `activerecord in Gemfile`
 - Package: `pg ~> 1.5 in Gemfile`
-- engine set in: [`config/database.yml`](../../../config/database.yml)
+- engine set in: [`config/database.yml:2`](../../../config/database.yml#L2)
 
 ## Not known from the code
 

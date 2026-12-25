@@ -430,7 +430,7 @@
           "height": 96,
           "look": "large",
           "name": "Models/",
-          "text": "2 models"
+          "text": "2 tables: orders, customers"
         },
         {
           "part": "js-folder:resources",
@@ -522,7 +522,8 @@
           "x": 492,
           "y": 708,
           "width": 204,
-          "height": 96
+          "height": 96,
+          "text": "2 tables"
         },
         {
           "part": "service:s3",
@@ -613,6 +614,11 @@
             "x": 408,
             "y": 852,
             "direction": "right"
+          },
+          "word": {
+            "text": "keeps files",
+            "x": 282,
+            "y": 634
           }
         },
         {
@@ -652,6 +658,11 @@
             "x": 816,
             "y": 852,
             "direction": "left"
+          },
+          "word": {
+            "text": "takes payments",
+            "x": 836,
+            "y": 634
           }
         },
         {

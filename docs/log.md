@@ -2,6 +2,8 @@
 
 ## 2026-12-25
 
+- The test of the examples compares `ruby-rails-workshop` too. It left out each example with a `docs/ikarita/` folder, also when the folder has only descriptions.
+- The box of the models names its tables for CakePHP and Laravel, and the card of a database names the settings file with its line (33f, 21a, D894, D896), on the branch `feat/table-names`. Nothing is published.
 - The Ruby reader reads two valid forms that its grammar refuses (27a, D895), on the branch `fix/ruby-bare-ampersand`: a block with no name after a comma, and a method of one line that calls with no parentheses. The new example is `ruby-new-forms`. Nothing is published.
 - The path of a request for Rails (I9, [33f](/spec/33f-request-map-rails.md), D880 to D889) is built on the branch `feat/rails-request`; the version is not raised and nothing is published. The first picture of a Rails app goes from `config/routes.rb` to the controllers, the models with the names of their tables, the views, the scripts, the services and the e-mails. The new example is `ruby-rails-workshop`. The branch holds `feat/rust-request` too, and the style and the script have at most 200 000 bytes (D880).
 - The corrections of the path of a request for Rust (33c, D844 to D849), on the branch `feat/rust-request`; nothing is published. The owner confirmed the form of the picture. The static folder shows also when the program holds its files, the database says how many tables a request can reach, an SMTP library gives an e-mail server, a long list of helpers has the row `+N more`, and `for ...` counts only the steps that reach a table. The name of a part in the path has room for 60 characters. The snapshot is version 14.

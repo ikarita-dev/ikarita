@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T19:50:03+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T20:14:42+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -748,12 +748,15 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D887 | 2026-12-25 | **The first picture is the only App that answers requests, when it is in the root folder**, also with other Apps in the repository (33f, 07b). I6 has this rule for Rust; now it is the same for each framework. Proposed by the lead; the owner has not confirmed it. |
 | D888 | 2026-12-25 | **Rails comes before Next.js on the home page** (I9): first the path of a request for Rails, then a new example on the home page (`ruby-rails-workshop`), then Next.js. Confirmed by the owner on 2026-12-25. |
 | D889 | 2026-12-25 | **The general entry of D782 names Rails too**: `the path of a request in an app of a framework other than CakePHP, Laravel and Rails`. Proposed by the lead; the owner has not confirmed it. |
+| D894 | 2026-12-25 | **The box of the models names its tables for CakePHP and Laravel too, and the lines to the services have their words** (33f; it completes D883). The box counts the tables of its own folder, the database all tables of the App. The table of a model is a fact of its own, because it does not say that a request uses the table. A class that other models extend proves no table by its name: the code must write the name, or another file must use the table. The lead accepted the pictures of two public apps; the owner has not confirmed it. |
 | D895 | 2026-12-25 | **The Ruby reader changes two valid forms that the grammar refuses, and parses the file a second time** (27a; it adds to D401): a block with no name after a comma (`tag.div id: 1, &`), and a method of one line that calls with no parentheses (`def index = render json: x`). The reader lost all the code after them, also calls to a service. In ten public repositories 22 of 34 013 files had an error; now none has. No release of the grammar repairs it. Each token keeps its line and its column. Proposed by the lead; the owner has not confirmed it. |
+| D896 | 2026-12-25 | **The card of a database names the file that chooses the engine with its line** (21a, 33f): `engine set in config/database.yml:3`. The box can say the number of tables in that place, so the card must say it. A file that names several engines, a Prisma schema and a manifest have no line. A line that moves does not change the database in the view Change. Proposed by the lead; the owner has not confirmed it. |
 
 # Notes
 
 - D850–D857 come from the build of I4 (follow one address, 35a) on 2026-12-25. The owner confirmed D854 and decided D857; the lead proposed the others, and the owner has not confirmed them.
 - D840–D843 come from the build of I8 (a readable picture of the impact) on 2026-12-25. The lead proposed them; the owner has not confirmed them.
+- D894–D896 come from the names of the tables for CakePHP and Laravel and from the repair of the Ruby reader, on 2026-12-25. D890–D893 belong to other branches.
 - D880 and the numbers after it come from the path of a request for Rails (I9, 33f) on 2026-12-25; D880 is the size of the page after the join of I4 and I6. The owner confirmed D888; the lead proposed the others.
 - D858 and D859 come from two faults that the study of the path of a request for Go found (I6), on 2026-12-25.
 - D786–D794 come from the build of release C of 33a (the addresses to check, initiative I1) on 2026-12-25. The lead proposed them; the owner has not confirmed them.

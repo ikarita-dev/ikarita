@@ -18,7 +18,7 @@ The description file:
 
 > Finds the classes of a Rails app that send e-mails, and the mail service that the settings of production name. A class that only reads a setting of the e-mails does not count.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 820e8f6.
+Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 820e8f6. The code changed after this text.
 
 The doc comment:
 
@@ -31,7 +31,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`crates/reader-ruby/src/mail.rs:4`](../../../../crates/reader-ruby/src/mail.rs#L4)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/mail.rs:4`](../../../../crates/reader-ruby/src/mail.rs#L4)
 - [module `ikarita-reader-ruby::child`](child.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/mail.rs:6`](../../../../crates/reader-ruby/src/mail.rs#L6)
 - [module `ikarita-reader-ruby::parse`](parse.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/mail.rs:7`](../../../../crates/reader-ruby/src/mail.rs#L7)
 - [module `ikarita-reader-ruby::paths`](paths.md) · approximate · `use` line · [`crates/reader-ruby/src/mail.rs:8`](../../../../crates/reader-ruby/src/mail.rs#L8)

@@ -63,7 +63,7 @@
         },
         {
           "name": "schema",
-          "value": "config/database.yml"
+          "value": "config/database.yml:2"
         }
       ],
       "tags": [],
@@ -2001,7 +2001,7 @@
         },
         {
           "name": "schema",
-          "value": "config/environments/production.rb"
+          "value": "config/environments/production.rb:5"
         },
         {
           "name": "variable-by-name",

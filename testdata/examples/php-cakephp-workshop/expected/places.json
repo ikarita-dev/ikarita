@@ -243,7 +243,7 @@
           "height": 96,
           "look": "large",
           "name": "Controller/",
-          "text": "1 file for `/repairs`, 2 files for `/`"
+          "text": "3 files for 10 URLs"
         },
         {
           "part": "php-folder:src/Service",
@@ -283,7 +283,7 @@
           "height": 96,
           "look": "large",
           "name": "Model/",
-          "text": "5 tables"
+          "text": "4 tables: repairs, members, bikes +1"
         },
         {
           "part": "template-folder:templates",
@@ -391,7 +391,8 @@
           "x": 588,
           "y": 708,
           "width": 204,
-          "height": 96
+          "height": 96,
+          "text": "4 tables"
         }
       ],
       "lines": [

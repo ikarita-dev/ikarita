@@ -22,7 +22,7 @@
         },
         {
           "name": "schema",
-          "value": "backend/app/core/config.py"
+          "value": "backend/app/core/config.py:11"
         },
         {
           "name": "variable-by-name",

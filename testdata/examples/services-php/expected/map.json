@@ -83,11 +83,11 @@
         },
         {
           "name": "schema",
-          "value": "driver/config/packages/doctrine.yaml"
+          "value": "driver/config/packages/doctrine.yaml:3"
         },
         {
           "name": "schema",
-          "value": "fixed/config/database.php"
+          "value": "fixed/config/database.php:3"
         }
       ],
       "tags": [],
@@ -121,7 +121,7 @@
         },
         {
           "name": "default-of",
-          "value": "chosen/.env.example"
+          "value": "chosen/.env.example:2"
         },
         {
           "name": "variable-by-name",

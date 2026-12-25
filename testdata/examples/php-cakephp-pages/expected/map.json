@@ -46,7 +46,7 @@
         },
         {
           "name": "default-of",
-          "value": "config/app.php"
+          "value": "config/app.php:4"
         }
       ],
       "tags": [],

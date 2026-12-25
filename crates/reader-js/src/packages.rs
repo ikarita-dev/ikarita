@@ -219,7 +219,7 @@ fn engines(repo: &Repo<'_>, run: &Run, found: &mut Found) {
             match prisma::single(&schemas) {
                 Some((schema, provider)) => {
                     fact.variants = vec![provider.to_owned()];
-                    fact.schema = Some(schema.to_owned());
+                    fact.schema = Some(Place::file(schema));
                 }
                 None => {
                     let place = schemas

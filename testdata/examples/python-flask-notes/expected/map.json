@@ -44,7 +44,7 @@
         },
         {
           "name": "default-of",
-          "value": "config.py"
+          "value": "config.py:7"
         }
       ],
       "tags": [],

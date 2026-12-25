@@ -753,7 +753,7 @@
           "height": 96,
           "look": "large",
           "name": "Models/",
-          "text": "2 models"
+          "text": "2 tables: orders, cakes"
         },
         {
           "part": "js-folder:resources",
@@ -910,7 +910,8 @@
           "x": 480,
           "y": 780,
           "width": 204,
-          "height": 96
+          "height": 96,
+          "text": "2 tables"
         }
       ],
       "lines": [

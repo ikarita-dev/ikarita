@@ -22,7 +22,7 @@
         },
         {
           "name": "schema",
-          "value": "config/settings/base.py"
+          "value": "config/settings/base.py:25"
         }
       ],
       "tags": [],

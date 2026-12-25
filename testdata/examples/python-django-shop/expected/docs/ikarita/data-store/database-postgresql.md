@@ -26,7 +26,7 @@ x-ikarita-format: "1"
 
 - Package: `django in pyproject.toml`
 - Package: `psycopg >=3.3 in pyproject.toml`
-- engine set in: [`config/settings/base.py`](../../../config/settings/base.py)
+- engine set in: [`config/settings/base.py:25`](../../../config/settings/base.py#L25)
 
 ## Not known from the code
 

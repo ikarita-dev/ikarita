@@ -56,7 +56,7 @@
         },
         {
           "name": "schema",
-          "value": "config/database.yml"
+          "value": "config/database.yml:2"
         }
       ],
       "tags": [],

@@ -1,7 +1,7 @@
 //! The gems of the catalog, Active Record and the variables (27c, "Gems
 //! as services and databases", "Variables").
 
-use ikarita_model::{Facts, NotLookedFor};
+use ikarita_model::{Facts, NotLookedFor, Place};
 
 use super::read;
 
@@ -85,7 +85,8 @@ fn the_gems_of_the_catalog_are_declared_by_the_app_and_used_by_the_files() {
         .iter()
         .find(|fact| fact.name == "activerecord")
         .unwrap();
-    assert_eq!(record.schema.as_deref(), Some("config/database.yml"));
+    // The file names two engines: no line is the one of the two.
+    assert_eq!(record.schema, Some(Place::file("config/database.yml")));
     let pg = facts
         .packages
         .iter()
@@ -111,10 +112,7 @@ fn an_app_with_no_adapter_gives_no_variant() {
     assert_eq!(record.schema, None);
     let entry = NotLookedFor {
         text: "database packages that do not name their engine".to_owned(),
-        place: Some(ikarita_model::Place::line(
-            "app/models/application_record.rb",
-            1,
-        )),
+        place: Some(Place::line("app/models/application_record.rb", 1)),
     };
     assert!(facts.not_looked_for.contains(&entry));
 }
@@ -136,7 +134,7 @@ fn each_read_of_env_with_a_fixed_name_is_a_variable() {
     );
     let entry = NotLookedFor {
         text: "environment variables with a name that is not a fixed text".to_owned(),
-        place: Some(ikarita_model::Place::line("app/services/upload.rb", 4)),
+        place: Some(Place::line("app/services/upload.rb", 4)),
     };
     assert!(facts.not_looked_for.contains(&entry));
 }

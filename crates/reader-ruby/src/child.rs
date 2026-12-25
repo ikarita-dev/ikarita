@@ -58,8 +58,8 @@ pub(crate) enum Read {
     },
     Gemfile(Box<Gemfile>),
     Gemspec(Box<Gemspec>),
-    /// Each distinct `adapter:` of a `config/database.yml`.
-    Adapters(Vec<String>),
+    /// Each distinct `adapter:` of a `config/database.yml`, with its first line.
+    Adapters(Vec<(String, u32)>),
     /// The tables of a schema.
     Tables(Vec<String>),
     /// The calls of a file of calls as data (27e).
