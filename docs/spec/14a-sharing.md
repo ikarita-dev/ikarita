@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the snapshot and the link"
 description: "Specifies the two ways to share a map, the snapshot document that the local page and a shared link both hold, what a snapshot must never hold, and the form of a shared link and of the address of a share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T00:34:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:29:27+09:00" }
 ---
 
 This file is the first of six files on sharing. It specifies the two ways
@@ -388,6 +388,8 @@ The snapshot holds the values above and nothing else. It must never hold:
 
    `codeLinks.notCommitted` holds only the paths
    of the places of the map ([The card](/spec/12e-page-card.md), step 5).
+8. The message of a commit, in any part. Only the local server gives the
+   messages to its page ([36a](/spec/36a-where-and-why.md), D935).
 
 A test checks these rules on the snapshot of each example repository
 ("Tests").

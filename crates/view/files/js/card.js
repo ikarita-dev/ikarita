@@ -165,6 +165,11 @@ function makeCard(stage, covered, onSize) {
       fill(way, `Card of the address ${title}`, wayCard(way, title, world));
       if (focus) content.querySelector('.card-button').focus();
     },
+    // The list of the changes, and one change (`why.js`).
+    fill(key, label, nodes) {
+      card.classList.remove('of-way');
+      fill(key, label, nodes);
+    },
     isLarge: large,
     makeSmall() {
       setLarge(false);

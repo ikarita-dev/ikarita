@@ -16,35 +16,32 @@ always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.32`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.33`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.31`: in a Rust app with Axum, you can follow one address.
+New since `0.1.0-alpha.32`: the view `Change` shows where and why the code changed.
 
-- **Follow one address, for Rust with Axum.** Click the green mark on the box of
-  the routes, then click an address or paste a URL. The picture shows only the way
-  of this address, and the card says it in steps: the files that join the routers,
-  the function that answers, the tables that it can read and write, the services
-  and the page. CakePHP and Laravel have it since `0.1.0-alpha.29`.
-  - The tables come from the text of SQL, for example with sqlx, also the tables
-    that a query joins.
-  - When the way is not complete, the card says it. An app with Diesel or SeaORM
-    gets the name of the library and the words that tables can be missing.
-- **Many tables in a list by folder,** for each language. When an address uses more
-  than 6 tables, the card groups them, and the ones that it writes are first.
-- **The way of an address on a large picture is easier to read.** Its boxes keep a
-  size that you can read, and only the lines between them are strong.
-- **The page shows its first picture sooner.** In five large repositories it takes
-  7 % to 22 % less time.
+- **Where and why, for each change.** In `ikarita open`, the view `Change` lists the
+  commits since the compared point. Each one has the reason and the places that it
+  changed. Work that is not committed yet is the first row.
+  - Click a change. The picture marks only its places. The card has the reason, the
+    addresses to check and the files.
+  - For CakePHP, Laravel, Axum and Go, the picture also shows the way of a request
+    to these places. A place that no way reaches says `no line here`.
+- **The words come from the commit messages.** ikarita writes none of them. A commit
+  with no reason says `The commit gives no reason.`
+- **The messages never leave your computer.** A shared map and the page of `--out`
+  have no message.
+- **Your agent writes the reason.** The rules in `AGENTS.md` and the skill ask it to
+  say, in each commit, what was wrong or missing for the user, and never to invent it.
 
 Fixed:
 
-- An app in the root folder, for example a Rails app, opened one level too high when
-  a command line program beside it has a small local server. Now its picture is the
-  first one when it answers more than half of the addresses.
+- In "Addresses to check", the title and the row `+N more` could give two different
+  numbers. Now both count addresses: GET and POST of one path are one address.
 
 What each app has now:
 
@@ -53,32 +50,38 @@ What each app has now:
 | The path of a request | yes | yes | yes | yes | no: a box for each top folder |
 | Addresses to check | yes | not yet | yes | yes | no |
 | Follow one address | yes | not yet | yes, with the tables of SQL text (not of Diesel or SeaORM) | not yet | no |
+| Where and why the code changed | yes | yes, without the way of a request | yes | yes | yes, without the way of a request |
 
 **Another framework** is, for example, Symfony, Django, FastAPI, Flask, Next.js,
 Nuxt, SvelteKit, Astro, Express, Sinatra, Hanami, Actix, Rocket or Fiber. The map
 says in "What the map did not look for" that it does not have the path of a request
 for them.
 
-### When you update from `0.1.0-alpha.31`
+### When you update from `0.1.0-alpha.32`
 
-The committed map changes one time, and only its version:
+The committed map changes one time, and only its version. The block of rules in
+`AGENTS.md` changes one time too:
 
+- **The block has a new rule 4.** It asks your agent for the reason in the body of
+  each commit, in plain words, and to keep the style of your repository for the
+  subject. When `CLAUDE.md` has the block, it changes there too. To keep the block
+  as it is, set `IKARITA_NO_AGENTS=1`.
 - CI installs the version that the CI job file names. So CI stays on
-  `0.1.0-alpha.31` until you commit the new map.
-- With `0.1.0-alpha.32`, `ikarita check` fails until you run
+  `0.1.0-alpha.32` until you commit the new map.
+- With `0.1.0-alpha.33`, `ikarita check` fails until you run
   `ikarita map`, or commit, one time. Commit `docs/ikarita/`, `AGENTS.md`
   and the CI job file together.
 - Your descriptions stay as they are.
-- Then each person of the team needs `0.1.0-alpha.32`: an older ikarita
+- Then each person of the team needs `0.1.0-alpha.33`: an older ikarita
   never writes over the map of a newer one, and its `ikarita check` says
   which version to install.
 - A link that an older ikarita shared still opens, with the view of its
   own version. The map data keeps format 9 (`ikarita map --json`).
 
-An update from `0.1.0-alpha.30` or older changes more, and a link that
+An update from `0.1.0-alpha.31` or older changes more, and a link that
 `0.1.0-alpha.18` to `0.1.0-alpha.26` made can name files that you never
 committed: see the
-[README of 0.1.0-alpha.31](https://github.com/ikarita-dev/ikarita/blob/v0.1.0-alpha.31/README.md#status).
+[README of 0.1.0-alpha.32](https://github.com/ikarita-dev/ikarita/blob/v0.1.0-alpha.32/README.md#status).
 
 ### What ikarita reads
 
@@ -144,14 +147,14 @@ With Rust, `cargo install` builds ikarita in one to two minutes. It needs
 Rust 1.89 or later and a C compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.32
+cargo install ikarita --locked --version 0.1.0-alpha.33
 ```
 
 With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall#installation),
 an extra tool of cargo, there is no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.32
+cargo binstall ikarita@0.1.0-alpha.33
 ```
 
 Each version is a pre-release for now, so both cargo commands name it.
@@ -220,6 +223,8 @@ button `Share`. One click locks the map in the browser,
 sends only the locked map to the share service, copies the link and
 shows when the link stops, with a button to delete it. With no network,
 the page shows the command to run instead.
+In a terminal, the view `Change` also lists the commits with the reason from
+their messages. Only this server gives the messages, and only to its own page.
 `ikarita share` sends the same snapshot to a share service, locked on
 your computer, and prints a link. In both ways the key is only in the
 part of the link after `#`, so the service cannot read the map. Each
@@ -306,8 +311,8 @@ to miss:
 - Each `ikarita map` writes a short block of rules for any agent into
   `AGENTS.md` at the root, between `<!-- ikarita:start … -->` and
   `<!-- ikarita:end -->`, and keeps it current: read `docs/ikarita/`
-  before you change code, and write the description of each part that you
-  change and that has none. It makes
+  before you change code, write the description of each part that you
+  change and that has none, and write the reason in the body of each commit. It makes
   `AGENTS.md` when there is none, and never changes a line outside the
   block. It writes the block into
   `CLAUDE.md` too, only when that file exists and does not import
@@ -687,7 +692,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.32+source`). The first release
+with `+source` (for example `0.1.0-alpha.33+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that

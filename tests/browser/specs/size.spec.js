@@ -2,7 +2,7 @@
 // measures one thing (D336, D338): the page of `example-fleet` with
 // `example-fleet-before` as the compared point has at most 285 KB of data
 // and HTML, without its style and its script; and the style and the
-// script of a page, without the data, are at most 209 KB. This test
+// script of a page, without the data, are at most 211.5 KB. This test
 // measures the page of `open --out` (mode `file`) and the local page of
 // `open` (mode `local`); the Rust test of the view crate also measures
 // the view of the share service. 1 KB is 1000 bytes.
@@ -12,7 +12,7 @@ const { test, expect } = require('@playwright/test');
 const { pages } = require('../support/page');
 
 const PAGE_LIMIT = 285_000;
-const CODE_LIMIT = 209_000;
+const CODE_LIMIT = 211_500;
 
 // The bytes of each inline block except the data block: the script of
 // the ground, the style and the main script.
@@ -37,7 +37,7 @@ test('the data and the HTML of the page of example-fleet are at most 285 KB', ()
 });
 
 for (const [mode, name] of [['file', 'fleet'], ['local', 'shopLocal']]) {
-  test(`the style and the script of a page of the mode ${mode} are at most 209 KB together`, () => {
+  test(`the style and the script of a page of the mode ${mode} are at most 211.5 KB together`, () => {
     const bytes = codeBytes(fs.readFileSync(pages()[name], 'utf8'));
     console.log(`the style and the script of the mode ${mode}: ${bytes} bytes`);
     expect(bytes, `the style and the script have ${bytes} bytes`).toBeLessThanOrEqual(CODE_LIMIT);

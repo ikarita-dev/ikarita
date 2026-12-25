@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T05:42:44+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T05:46:10+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -17,8 +17,9 @@ and the newest entries of the [log](/log.md).
 - **Published:** `0.1.0-alpha.32` (2026-12-26, run 51840106662), tag
   `v0.1.0-alpha.32` on `a8c97e1f`. Fifteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
-- **In work:** where and why a change was made (I10), in `0.1.0-alpha.33`. Then
-  Next.js with the new home page (I9), which goes live only after the owner's
+- **Prepared, not published:** `0.1.0-alpha.33` on `release/0.1.0-alpha.33`:
+  where and why the code changed (I10).
+- **In work:** Next.js with the new home page (I9), which goes live only after the owner's
   yes, and the addresses to check for Rails (I9). The study of what an address
   does now that it did not do before (I12) waits for the owner's decision.
 - **Ruby, PHP and Python are complete as planned.** Ruby (issue #8, closed):
@@ -49,6 +50,13 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.33`** (prepared, not published): where and why the code changed
+  ([36a](/spec/36a-where-and-why.md), D930 to D939): the view Change of the local
+  page lists the commits with the reason from their messages, and one change shows
+  only its places. The messages are in no shared map. The block of `AGENTS.md` has a
+  new rule 4. The style and the script have at most 211 500 bytes (D937). Map data
+  format 9, snapshot 17. No new crate. The owner accepted the form (D930); the owner
+  has not confirmed the decisions of the lead.
 - **`0.1.0-alpha.32`** (run 51840106662): the way of one address for Rust
   with Axum ([35b](/spec/35b-follow-one-address-rust.md), D900 to D905); the App in
   the root folder is the first picture when it answers most of the addresses (D909);

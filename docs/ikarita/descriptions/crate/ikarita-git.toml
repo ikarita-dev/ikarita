@@ -1,0 +1,8 @@
+# The descriptions of the parts of ikarita-git. Write them with: ikarita describe
+
+["module:ikarita-git::reasons"]
+text = "Reads the commits between two points from git, with the words that their authors wrote and the files of each one, so that the view Change can say why the code changed."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-26T03:59:55+09:00
+commit = "0db05fe6062ba5e0f251ea8e42ec75e7416caf12"
+code = "sha256:ee0aafbacb43d25d"
