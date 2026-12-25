@@ -32,7 +32,7 @@ None.
 
 ## Used by
 
-- [module `ikarita::commands::open::served`](served.md) · approximate · `use` line · [`src/commands/open/served.rs:10`](../../../../../../src/commands/open/served.rs#L10)
+- [module `ikarita::commands::open::served`](served.md) · approximate · `use` line · [`src/commands/open/served.rs:8`](../../../../../../src/commands/open/served.rs#L8)
 
 ## Neighbours
 

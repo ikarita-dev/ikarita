@@ -132,11 +132,11 @@ impl<'a> History<'a> {
             .map_err(|error| of_git(&error))
     }
 
-    /// The commits since the compared commit, newest first, with no merge.
+    /// The commits after the compared commit up to `head`, newest first, with no merge.
     /// A failure gives none.
     #[must_use]
-    pub fn reasons(&self, commit: &str) -> Vec<Reason> {
-        self.git.reasons(self.top, commit).unwrap_or_default()
+    pub fn reasons(&self, commit: &str, head: &str) -> Vec<Reason> {
+        self.git.reasons(self.top, commit, head).unwrap_or_default()
     }
 
     /// The files that changed since the compared commit, with the letter of

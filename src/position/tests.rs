@@ -17,7 +17,7 @@ fn each_reason_of_the_steps_1_to_3() {
     );
     assert_eq!(
         reason("k=1"),
-        "the position 'k=1' is not valid: 'k' is not a key of a position (view, open, sel, follow)."
+        "the position 'k=1' is not valid: 'k' is not a key of a position (view, open, sel, commit, follow)."
     );
     assert_eq!(
         reason("sel=a&sel=b"),

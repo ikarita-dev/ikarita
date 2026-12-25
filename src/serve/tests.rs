@@ -50,6 +50,7 @@ fn site(root: PathBuf) -> Site<'static> {
             not_read: Vec::new(),
         },
         remake: Box::new(|_| None),
+        reasons: Box::new(|| json!({ "commits": [] })),
         files: std::sync::Mutex::default(),
         forward: Box::new(|call| {
             Ok(client::Answer {

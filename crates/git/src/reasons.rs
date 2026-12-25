@@ -1,4 +1,4 @@
-//! The commits between a point and `HEAD`, with the words that the author
+//! The commits between two points, with the words that the author
 //! wrote and the files of each one.
 
 use std::path::Path;
@@ -11,6 +11,8 @@ pub struct Reason {
     pub commit: String,
     /// The author time, in seconds since 1970.
     pub time: i64,
+    /// The name of the author; it can be empty.
+    pub author: String,
     pub subject: String,
     /// The text after the subject, as the author wrote it; it can be empty.
     pub body: String,
@@ -22,6 +24,7 @@ fn reason(record: &str) -> Option<Reason> {
     let mut fields = record.split('\0');
     let commit = fields.next()?.to_owned();
     let time = fields.next()?.parse().ok()?;
+    let author = fields.next()?.to_owned();
     let subject = fields.next()?.to_owned();
     let body = fields.next()?.trim().to_owned();
     let files = fields
@@ -32,6 +35,7 @@ fn reason(record: &str) -> Option<Reason> {
     Some(Reason {
         commit,
         time,
+        author,
         subject,
         body,
         files,
@@ -39,15 +43,15 @@ fn reason(record: &str) -> Option<Reason> {
 }
 
 impl Git {
-    /// The commits after `base` up to `HEAD`, newest first, with no merge:
+    /// The commits after `base` up to `head`, newest first, with no merge:
     /// the commits of a merge are in the list themselves.
     ///
     /// # Errors
     ///
     /// `Failed` when the call fails.
-    pub fn reasons(&self, top: &Path, base: &str) -> Result<Vec<Reason>, GitError> {
+    pub fn reasons(&self, top: &Path, base: &str, head: &str) -> Result<Vec<Reason>, GitError> {
         const COMMAND: &str = "git log";
-        let range = format!("{base}..HEAD");
+        let range = format!("{base}..{head}");
         let args = [
             "log",
             "--no-show-signature",
@@ -56,7 +60,7 @@ impl Git {
             "--name-only",
             "-M",
             "-z",
-            "--format=%x01%H%x00%at%x00%s%x00%b%x00",
+            "--format=%x01%H%x00%at%x00%an%x00%s%x00%b%x00",
             range.as_str(),
             "--",
         ];

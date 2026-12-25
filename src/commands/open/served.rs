@@ -5,9 +5,8 @@
 
 use std::ffi::OsString;
 
-use ikarita_view::served::ServedFile;
-
 use super::browser::open_address;
+use super::reasons::reasons;
 use crate::commands::Run;
 use crate::commands::now::Now;
 use crate::errors::ErrorMessage;
@@ -64,71 +63,25 @@ pub fn serve_page(
     }
     let address = format!("http://127.0.0.1:{port}/");
     let opened = open_address(&address, run.env);
-    let mut view = ikarita_view::served::files(run.version);
-    view.push(reasons_file(now));
     let site = Site {
         port,
         key,
         page: std::sync::Mutex::new(page),
         files: std::sync::Mutex::new(header.description_files.clone().unwrap_or_default()),
         policy,
-        view,
+        view: ikarita_view::served::files(run.version),
         forward: forward(service.clone(), run.version.to_owned(), run.env.to_vec()),
         editor,
         reader: Reader::new(repository.root.clone(), &repository.paths),
         map: now.map().clone(),
         remake: Box::new(again),
+        reasons: Box::new(|| reasons(now)),
     };
     let repository_name = crate::shown::shown(&now.repository);
     serve(&listener, &site, || {
         run.output
             .result(&served_lines(&repository_name, &address, opened));
     })
-}
-
-/// The commits since the compared point, in a file of their own: no
-/// snapshot has them, so no shared page and no page in a file can hold a
-/// message.
-fn reasons_file(now: &Now) -> ServedFile {
-    let reasons: Vec<_> = now
-        .compared
-        .commit
-        .iter()
-        .flat_map(|commit| now.history.reasons(commit))
-        .map(|reason| {
-            serde_json::json!({
-                "commit": reason.commit,
-                "day": time::utc_time(reason.time)[..10],
-                "subject": reason.subject,
-                "body": own_words(&reason.body),
-                "files": reason.files,
-            })
-        })
-        .collect();
-    ServedFile {
-        path: "/reasons.json",
-        kind: "application/json",
-        text: serde_json::Value::from(reasons).to_string(),
-    }
-}
-
-/// The body without its last lines for programs (`Signed-off-by: ...`) and
-/// without the block of data of a bot, which starts with `---`.
-fn own_words(body: &str) -> String {
-    let body = body.split("\n---\n").next().unwrap_or_default().trim_end();
-    let is_trailer = |line: &str| {
-        line.split_once(": ").is_some_and(|(key, _)| {
-            key.contains('-') && key.chars().all(|c| c.is_ascii_alphanumeric() || c == '-')
-        })
-    };
-    let mut lines: Vec<&str> = body.lines().collect();
-    while lines
-        .last()
-        .is_some_and(|line| line.trim().is_empty() || is_trailer(line))
-    {
-        lines.pop();
-    }
-    lines.join("\n")
 }
 
 /// The call of the share service with the share client of the tool (14c),

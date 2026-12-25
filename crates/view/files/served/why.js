@@ -1,25 +1,35 @@
-// Where and why: the commits since the compared point, in the words of
-// their messages. Others wrote these texts: each one is a text node, never
-// HTML. Only the local server sends this file and the messages, so no
-// shared page and no page in a file has them.
+// Where and why (12h): the commits since the compared point, in the words
+// of their messages. Others wrote these texts: each one is a text node,
+// never HTML. Only the local server sends this file and the messages, so
+// no shared page and no page in a file has them.
 
 const FIRST_ROWS = 40;
 // With more addresses, only the way to the marked boxes is bright.
 const FEW_ADDRESSES = 10;
 // The rows of the addresses on the card, so that the places show too.
 const CARD_ADDRESSES = 6;
+// The files that are in no commit: the key of the position, and its row.
+const NOW = 'now';
+const NO_LINE = 'no line here';
+const NO_REASON = 'The commit gives no reason.';
 // Rows of the list "Parts" whose files run in no request.
 const QUIET_WORDS = /^(documents|test code|CI)$/;
 // A document or a test in a folder of code.
 const QUIET_FILE = /\.(md|mdx|rst|adoc|txt)$|_test\.go$|\.(test|spec)\.\w+$|(^|\/)(tests?|__tests__)\//;
 
-function makeWhy({ element, append, actionButton, section, plural, moreRows, holdsPath, routeNumbers, svgElement, arrowHead, markBox, clearMarks, markRows, paintReach, checkSection, docText, svg, world, redraw }) {
+function makeWhy({ element, append, actionButton, section, plural, moreRows, holdsPath, routeNumbers, svgElement, arrowHead, markBox, clearMarks, markRows, paintReach, checkSection, docText, svg, world, move }) {
   let commits = [];
-  let chosen = null;
-  const about = document.getElementById('note');
-  fetch('/reasons.json').then((answer) => answer.json()).then((all) => {
-    commits = all;
-    if (world.view === 'change') redraw();
+  const [about, live] = ['note', 'live'].map((id) => document.getElementById(id));
+  const key = document.querySelector('meta[name="{{NAME}}-key"]').content;
+  const keyOf = (item) => item.commit.slice(0, 10);
+  const chosen = () => commits.find((item) => keyOf(item) === world.commit) || null;
+  fetch('/reasons', { headers: { 'X-{{NAME}}-Key': key } }).then((answer) => answer.json()).then((all) => {
+    commits = all.commits;
+    if (all.notCommitted.length > 0) commits.unshift({ commit: NOW, day: 'Now', subject: 'Not committed yet', body: '', files: all.notCommitted });
+    // A short hash that a person wrote is enough.
+    const same = world.commit && commits.find((item) => item.commit.startsWith(world.commit));
+    const notices = world.commit && !same ? [`The position names a commit that is not in this list of changes: ${world.commit}.`] : [];
+    if (world.view === 'change' || world.commit) move({ commit: same ? keyOf(same) : null }, { replace: true, redraw: true, notices });
   }).catch(() => {});
 
   // The name of a box as the picture has it: `telephony/`, `public_assets.rs`.
@@ -39,10 +49,13 @@ function makeWhy({ element, append, actionButton, section, plural, moreRows, hol
   // The same world, in which only the files of the commit changed.
   const only = ({ files }) => Object.create(world, { reach: { value: { ...world.reach, changed: new Set(files), signs: new Set() } } });
 
-  const choose = (commit) => {
-    chosen = commit;
-    redraw();
-  };
+  // The focus goes with the choice: to the card, and back to the row.
+  function choose(commit) {
+    const before = world.commit;
+    move({ commit: commit && keyOf(commit), sel: null }, {});
+    live.textContent = commit ? `Only this change is marked: ${commit.subject}` : 'The list of the changes';
+    (commit ? document.querySelector('.card .card-button') : document.querySelector(`.why-row[data-commit="${before}"]`) || document.querySelector('.why-row'))?.focus();
+  }
   // `feat(voice): ` is for programs: it stays, but quiet.
   function subject(text) {
     const [, kind, words] = /^([a-z]+(?:\([^)]*\))?!?: )?(.*)$/s.exec(text);
@@ -75,10 +88,38 @@ function makeWhy({ element, append, actionButton, section, plural, moreRows, hol
     const starts = [...group.querySelector('.path').getAttribute('d').matchAll(/M([\d.]+) ([\d.]+)H([\d.]+)/g)].map((found) => found.slice(1).map(Number));
     if (starts.length === 0) return null;
     const [[, , middle]] = starts;
-    const heads = [...group.querySelectorAll('.head')].map((node) => ({ node, tip: node.getAttribute('d').match(/[\d.]+/g).slice(0, 2).map(Number) }));
+    const heads = [...group.querySelectorAll('.head')].map((node) => ({ node, tip: tipOf(node) }));
     return { group, middle, from: starts.filter(([x]) => x !== middle).map(([x, y]) => [x, y]), heads };
   }
   const isAt = (box, y) => box.y <= y && y <= box.end;
+  const startsAt = (box, [x, y]) => Math.abs(box.x - x) < 4 && isAt(box, y);
+  const endsAt = (box, [x, y]) => Math.abs(box.right - x) < 4 && isAt(box, y);
+  const tipOf = (head) => head.getAttribute('d').match(/[\d.]+/g).slice(0, 2).map(Number);
+
+  // The marked boxes of the picture of a request that no bright line
+  // touches: the reader looks for their way, and must know why there is none.
+  let alone = [];
+  function readAlone(places) {
+    alone = [];
+    if (!svg.querySelector('.request')) return;
+    const names = new Set([...svg.querySelectorAll('.line.why-near')].flatMap(({ dataset }) => [dataset.from, dataset.to]));
+    // The start and the tip of each drawn way: `M<x> <y>H..V..H<x>`.
+    const ends = [...svg.querySelectorAll('.why-path')].map((node) => node.getAttribute('d').match(/[\d.]+/g).slice(0, 2).map(Number));
+    const tips = [...svg.querySelectorAll('.why-way > .head, .head.why-near')].map(tipOf);
+    alone = places.filter(({ box, part, quiet }) => {
+      const at = placeOf(box);
+      return !quiet && !names.has(part.name) && !tips.some((tip) => startsAt(at, tip)) && !ends.some((end) => endsAt(at, end));
+    });
+    for (const { box } of alone) {
+      box.querySelector('title').textContent += `: ${NO_LINE}`;
+      const line = box.querySelector('.item-line');
+      if (!line) box.querySelector('.mark-word').textContent = `~ ${NO_LINE}`;
+      else {
+        line.querySelector('.item-text')?.remove();
+        line.append(element('span', 'item-text why-alone', NO_LINE));
+      }
+    }
+  }
 
   // The boxes with the code that answers the addresses of these files.
   function answersOf(reach, holds) {
@@ -100,9 +141,9 @@ function makeWhy({ element, append, actionButton, section, plural, moreRows, hol
     const few = all.numbers.length <= FEW_ADDRESSES;
     const reached = reach.files.map(([path]) => path).filter((path) => reach.changed.has(path));
     const at = new Map(boxes.map((place) => [place, placeOf(place.box)]));
-    const starts = (place, [x, y]) => Math.abs(at.get(place).x - x) < 4 && isAt(at.get(place), y);
-    const ends = (place, [x, y]) => Math.abs(at.get(place).right - x) < 4 && isAt(at.get(place), y);
-    const tip = request.querySelector('.head').getAttribute('d').match(/[\d.]+/g).slice(0, 2).map(Number);
+    const starts = (place, tip) => startsAt(at.get(place), tip);
+    const ends = (place, end) => endsAt(at.get(place), end);
+    const tip = tipOf(request.querySelector('.head'));
     const routes = boxes.find((place) => starts(place, tip));
     if (!routes) return;
     request.classList.add('why-way');
@@ -155,9 +196,9 @@ function makeWhy({ element, append, actionButton, section, plural, moreRows, hol
     const isQuiet = code.length === 0;
     return element('li', null, actionButton(isQuiet ? 'why-row quiet' : 'why-row', [
       element('span', 'why-subject', subject(commit.subject)),
-      !isQuiet && element('span', commit.body ? 'why-reason' : 'why-reason none', commit.body.split(/\n\s*\n/)[0] || 'no reason given'),
+      !isQuiet && commit.commit !== NOW && element('span', commit.body ? 'why-reason' : 'why-reason none', commit.body.split(/\n\s*\n/)[0] || NO_REASON),
       element('span', 'why-places', placeWords((isQuiet ? all : code).map(({ name }) => name))),
-    ], () => choose(commit), { title: commit.day }));
+    ], () => choose(commit), { 'data-commit': keyOf(commit) }));
   }
 
   // Newest first, under the day of each commit.
@@ -168,19 +209,33 @@ function makeWhy({ element, append, actionButton, section, plural, moreRows, hol
   }
 
   // The older ones are made when the reader opens them.
+  let isOlderOpen = false;
   function olderRows() {
     const rows = element('div');
     const more = moreRows(`and ${commits.length - FIRST_ROWS} older`, rows);
-    more.addEventListener('toggle', () => append(rows, rowsOf(commits.slice(FIRST_ROWS))), { once: true });
+    const fill = () => rows.firstChild || append(rows, rowsOf(commits.slice(FIRST_ROWS)));
+    more.open = isOlderOpen;
+    if (isOlderOpen) fill();
+    more.addEventListener('toggle', () => {
+      isOlderOpen = more.open;
+      fill();
+    });
     return more;
   }
 
   const listCard = () => [
     element('div', 'card-head', element('h2', 'card-label', plural(commits.length, 'change'))),
-    element('p', 'why-hint', 'Newest first, in the words of the person or the agent that made the change. Select one to see where it is.'),
+    element('p', 'why-hint', 'Newest first. The words come from the commit messages: {{NAME}} writes none of them. Select a change to see where it is.'),
     rowsOf(commits.slice(0, FIRST_ROWS)),
     commits.length > FIRST_ROWS && olderRows(),
   ];
+
+  // The reason, and who says it: a person can ask if a program wrote it.
+  function reason({ commit, body, author }) {
+    if (commit === NOW) return element('p', 'none-here', 'This work is not committed yet, so it has no reason yet.');
+    if (!body) return element('p', 'none-here', NO_REASON);
+    return [element('p', 'why-source', ['From the commit message', author && ` · ${author}`]), docText(body)];
+  }
 
   function commitCard(commit) {
     const at = commits.indexOf(commit);
@@ -189,17 +244,17 @@ function makeWhy({ element, append, actionButton, section, plural, moreRows, hol
     const place = (name, quiet, paths) => {
       const files = paths.map((path) => element('div', 'why-file', path));
       return quiet ? element('details', 'why-place quiet', [element('summary', null, `${name} · ${plural(paths.length, 'file')}`), files])
-        : element('div', 'why-place', [element('b', null, name), files]);
+        : element('div', 'why-place', [element('b', null, name), alone.some((own) => own.name === name) && element('span', 'why-alone', NO_LINE), files]);
     };
     const step = (words, to) => to && actionButton('card-button', words, () => choose(to));
     return [
       element('div', 'card-head', [
         element('h2', 'card-label', subject(commit.subject)),
-        element('p', 'why-day', `${commit.day} · ${commit.commit.slice(0, 7)} · ${at + 1} of ${commits.length}`),
+        element('p', 'why-day', [commit.day, commit.commit !== NOW && commit.commit.slice(0, 7), `${at + 1} of ${commits.length}`].filter(Boolean).join(' · ')),
         element('div', 'card-buttons', [actionButton('card-button', 'All changes', () => choose(null)), step('Newer', commits[at - 1]), step('Older', commits[at + 1])]),
       ]),
-      section('why', 'Why', null, commit.body ? docText(commit.body) : element('p', 'none-here', 'no reason given')),
-      checkSection(only(commit), CARD_ADDRESSES) || section('to-check', 'Addresses to check', null, element('p', 'none-here', 'The map found no address that uses this change.')),
+      section('why', 'Why', null, reason(commit)),
+      world.reach.routes.length > 0 && (checkSection(only(commit), CARD_ADDRESSES) || section('to-check', 'Addresses to check', null, element('p', 'none-here', 'The map found no address that uses this change.'))),
       section('where', 'Where', plural(commit.files.length, 'file'), [
         [...places, ...otherFolders(commit, places)].sort((a, b) => a.quiet - b.quiet).map(({ name, quiet, paths }) => place(name, quiet, paths)),
       ]),
@@ -208,34 +263,36 @@ function makeWhy({ element, append, actionButton, section, plural, moreRows, hol
 
   return {
     ready: () => commits.length > 0,
-    // One step back from a commit to the list.
-    back: () => chosen !== null && (choose(null), true),
+    choose,
     // Marks only the places of the selected commit; false with none.
     paint() {
-      if (chosen === null) return false;
+      const commit = chosen();
+      if (commit === null) return false;
       readBoxes();
-      const places = placesOf(chosen);
+      const places = placesOf(commit);
       clearMarks(svg);
       svg.classList.add('shows-commit');
       for (const { box, quiet } of places) markBox(box, { classes: quiet ? ['m-changed', 'why-quiet'] : ['m-changed'], word: '~ changed', quiet });
       // The row `+n more` speaks of this change only.
       for (const more of svg.querySelectorAll('.more-row')) {
         const holds = holdsPath(world.parts.get(more.dataset.part) || { name: '', code: {} }, world);
-        const inside = chosen.files.some((path) => holds(path) && !places.some((place) => place.holds(path)));
+        const inside = commit.files.some((path) => holds(path) && !places.some((place) => place.holds(path)));
         more.textContent = more.textContent.replace(/, \d+ changed$/, '') + (inside ? ', changed inside' : '');
         more.classList.toggle('why-inside', inside);
       }
-      markRows(svg, only(chosen).reach);
-      paintReach(svg, only(chosen), null);
-      paintPath(chosen);
+      markRows(svg, only(commit).reach);
+      paintReach(svg, only(commit), null);
+      paintPath(commit);
+      readAlone(places);
       return true;
     },
     show(card) {
       readBoxes();
-      if (chosen === null) card.fill('why', 'The changes, newest first', listCard());
+      const commit = chosen();
+      if (commit === null) card.fill('why', 'The changes, newest first', listCard());
       else {
-        card.fill(chosen.commit, `The change ${chosen.subject}`, commitCard(chosen));
-        about.querySelector('.summary-line')?.replaceChildren(element('span', 'compared', `Only this change is marked: ${chosen.subject}`));
+        card.fill(commit.commit, `The change ${commit.subject}`, commitCard(commit));
+        about.querySelector('.summary-line')?.replaceChildren(element('span', 'compared', `Only this change is marked: ${commit.subject}`));
       }
     },
   };

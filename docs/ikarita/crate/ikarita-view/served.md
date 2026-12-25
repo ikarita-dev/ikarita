@@ -17,7 +17,7 @@ x-ikarita-format: "1"
 > The parts of the page that need the local server: the edit of a
 > description (29c; D526) and the text of a file (34a). Only the server
 > sends their scripts and styles, next to the page. No delivery of the page
-> holds them, so the limit of 209 000 bytes of each delivery stays (D336);
+> holds them, so the limit of 211 500 bytes of each delivery stays (D336);
 > each part has its own limit, with no minification.
 
 ## Entry points and pages
@@ -31,7 +31,7 @@ None.
 
 ## Used by
 
-- [crate `ikarita`](../ikarita.md) · approximate · 2 relations of parts inside · [`src/commands/open/served.rs:8`](../../../../src/commands/open/served.rs#L8)
+- [crate `ikarita`](../ikarita.md) · approximate · 2 relations of parts inside · [`src/commands/open/served.rs:72`](../../../../src/commands/open/served.rs#L72)
 
 ## Neighbours
 

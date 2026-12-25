@@ -22,14 +22,14 @@ function readText(text) {
   for (const item of text === '' ? [] : text.split('&')) {
     const at = item.indexOf('=');
     const key = item.slice(0, at);
-    if (at < 0 || !['view', 'open', 'sel', 'follow'].includes(key) || key in found) continue;
+    if (at < 0 || !['view', 'open', 'sel', 'commit', 'follow'].includes(key) || key in found) continue;
     const value = decodeValue(item.slice(at + 1));
     found[key] = { value, shown: value === null ? item.slice(at + 1) : value };
   }
   return found;
 }
 
-// The keys in the order `view`, `open`, `sel`, `follow`, each left out at
+// The keys in the order `view`, `open`, `sel`, `commit`, `follow`, each left out at
 // its default; `open=` is level 1 when home has an open part.
 function canonical(position, homeOpen) {
   const value = (name) => percent(name, /[A-Za-z0-9\-._~:/@]/);
@@ -37,6 +37,7 @@ function canonical(position, homeOpen) {
     position.view !== 'structure' && `view=${position.view}`,
     position.open !== homeOpen && `open=${position.open === null ? '' : value(position.open)}`,
     position.sel !== null && `sel=${value(position.sel)}`,
+    position.view === 'change' && position.commit && `commit=${value(position.commit)}`,
     position.follow && `follow=${value(position.follow)}`,
   ].filter(Boolean).join('&');
 }
@@ -84,7 +85,9 @@ function resolvePosition(found, map) {
     if (map.onLevel(open, chosen, view)) sel = chosen;
     else notices.push(`The position names a part that is not in this picture: ${chosen}.`);
   }
-  return { position: { view, open, sel }, notices };
+  // Only the local server has the commits (12h).
+  const commit = map.hasCommits && view === 'change' && found.commit ? found.commit.value : null;
+  return { position: { view, open, sel, commit }, notices };
 }
 
 // `k=<key>` of a shared page, always first after `#` (12f, "The address
