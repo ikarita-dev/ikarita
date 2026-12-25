@@ -37,7 +37,7 @@ None.
 ## Used by
 
 - [module `ikarita-reader-ruby::request::steps::callbacks`](callbacks.md) · approximate · `use` line · [`crates/reader-ruby/src/request/steps/callbacks.rs:11`](../../../../../../crates/reader-ruby/src/request/steps/callbacks.rs#L11)
-- [module `ikarita-reader-ruby::request::steps::shown`](shown.md) · approximate · `use` line · [`crates/reader-ruby/src/request/steps/shown.rs:6`](../../../../../../crates/reader-ruby/src/request/steps/shown.rs#L6)
+- [module `ikarita-reader-ruby::request::steps::shown`](shown.md) · approximate · `use` line · [`crates/reader-ruby/src/request/steps/shown.rs:7`](../../../../../../crates/reader-ruby/src/request/steps/shown.rs#L7)
 
 ## Neighbours
 

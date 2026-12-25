@@ -9,6 +9,7 @@ use super::read;
 
 mod not_reached;
 mod places;
+mod views;
 
 /// The code that starts each app of these tests.
 const BASE: &[(&str, &str)] = &[

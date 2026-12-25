@@ -10,7 +10,7 @@ use super::{Shows, Views};
 use crate::apps::App;
 use crate::child::RbFiles;
 use crate::index::Index;
-use crate::parse::{Def, ShownKind, ShownName};
+use crate::parse::{Def, RbFile, ShownKind, ShownName};
 use crate::paths::{at_or_below, in_folder};
 
 /// The pages of one App, from its controllers and its mailers.
@@ -50,10 +50,14 @@ impl<'a> Pages<'a> {
     }
 
     /// The views that one method shows, the page of the action first.
-    fn of_method(&self, levels: &[Level<'_>], def: &Def) -> Vec<(Rank, u32, &'a str)> {
+    fn of_method(
+        &self,
+        levels: &[Level<'_>],
+        file: Option<&RbFile>,
+        def: &Def,
+    ) -> Vec<(Rank, u32, &'a str)> {
         let folders: Vec<&str> = levels.iter().map(|level| level.prefix.as_str()).collect();
-        let named = levels.first().and_then(|level| level.file);
-        let named: Vec<&ShownName> = named
+        let named: Vec<&ShownName> = file
             .iter()
             .flat_map(|file| &file.shown)
             .filter(|shown| (def.line..=def.last).contains(&shown.line))
@@ -98,7 +102,7 @@ impl<'a> Pages<'a> {
         };
         let mut found: Vec<(u32, &'a str)> = Vec::new();
         for def in &file.defs {
-            let views = self.of_method(&levels, def);
+            let views = self.of_method(&levels, Some(file), def);
             found.extend(views.into_iter().map(|(_, line, view)| (line, view)));
         }
         self.show(&levels, path, found);
@@ -131,7 +135,7 @@ impl<'a> Pages<'a> {
         let levels = levels(self.app, self.index, files, path);
         let file = levels.first()?.file?;
         if let Some(def) = file.defs.iter().find(|def| def.name == action) {
-            let (_, _, view) = *self.of_method(&levels, def).first()?;
+            let (_, _, view) = *self.of_method(&levels, Some(file), def).first()?;
             return Some(self.views.label(view).to_owned());
         }
         let folders: Vec<&str> = levels.iter().map(|level| level.prefix.as_str()).collect();
@@ -147,6 +151,32 @@ impl<'a> Pages<'a> {
             );
         }
         Some(self.views.label(first).to_owned())
+    }
+
+    /// The views of an action that a class above has: Rails looks for them in
+    /// the folder of the class of the route first. Each one has its layout.
+    pub(super) fn of_class_above(
+        &self,
+        files: &RbFiles,
+        path: &str,
+        action: &str,
+    ) -> Vec<(&'a str, Option<&'a str>)> {
+        let levels = levels(self.app, self.index, files, path);
+        let mut own = levels.iter().enumerate().filter_map(|(at, level)| {
+            let file = level.file?;
+            let def = file.defs.iter().find(|def| def.name == action)?;
+            Some((at, file, def))
+        });
+        let Some((at, file, def)) = own.next() else {
+            return Vec::new();
+        };
+        if at == 0 {
+            return Vec::new();
+        }
+        let views = self.of_method(&levels, Some(file), def).into_iter();
+        views
+            .map(|(_, _, view)| (view, self.layout(&levels, view, false)))
+            .collect()
     }
 
     /// The layout around a view: the one that the class or a class above it

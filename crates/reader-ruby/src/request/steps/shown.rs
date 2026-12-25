@@ -2,8 +2,24 @@
 
 use ikarita_model::Stop;
 
+use super::super::Answer;
 use super::Steps;
 use super::follow::Follow;
+
+/// The views of each action that a route has from a class above.
+pub(super) fn of_actions_above(follow: &Follow<'_>, answers: &[&Answer], steps: &mut Steps) {
+    for answer in answers {
+        let action = answer.action.as_deref().unwrap_or_default();
+        let from = Stop::member(&answer.file, action);
+        let files = follow.context.files;
+        for (view, layout) in follow.pages.of_class_above(files, &answer.file, action) {
+            steps.add(&from, Stop::file(view), true);
+            if let Some(layout) = layout {
+                steps.add(&Stop::file(view), Stop::file(layout), true);
+            }
+        }
+    }
+}
 
 pub(super) fn of_code(follow: &Follow<'_>, steps: &mut Steps) {
     for shows in &follow.pages.shows {

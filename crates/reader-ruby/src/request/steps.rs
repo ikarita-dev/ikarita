@@ -133,6 +133,7 @@ fn steps(
             }
         }
         callbacks::of_routes(&follow, &own, &mut steps);
+        shown::of_actions_above(&follow, &own, &mut steps);
         of_names(context, &follow, &mut steps)?;
         of_views(context, &mut follow, &mut steps)?;
         follow.of_controllers(&mut steps);
