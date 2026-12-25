@@ -31,6 +31,15 @@ test('a file of a library crate has the routes of the app that reaches it', asyn
   expect(await addresses(page)).toEqual(['/loans POST', '/loans/{id} DELETE']);
 });
 
+test('a library that several apps use counts no page that the map does not follow', async ({ page }) => {
+  await open(page, pages().twoShops, 'view=impact&sel=js-app:ui');
+  // The fifth page is MDX: nobody knows what it uses.
+  await expect(section(page).locator('.count-chip')).toHaveText('4 of 4 routes');
+  await expect(section(page).locator('.route')).toHaveText('Every address4 routes');
+  await section(page).locator('.route').click();
+  expect((await section(page).locator('.route > span:first-child').allTextContents()).sort()).toEqual(['/bikes', '/cart', '/pay', '/staff']);
+});
+
 // The repository has a second app with the same root folder.
 test('the folder of the templates has its addresses, and each row says how many', async ({ page }) => {
   await at(page, `view=impact&sel=${TEMPLATES}`);
